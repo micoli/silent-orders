@@ -11,7 +11,7 @@ export const CARRY_SPEED = 1.6
 export const EYES = { standing: 1.5, crawling: 0.3 }
 export const CHEST = { standing: 1.2, crawling: 0.25 }
 
-// How far the team notices guards.
+// How far the team discovers guards. Those it knows of stay in sight at any distance, as long as nothing hides them.
 export const TEAM_SIGHT = 16
 // How long the team still follows a guard that something hides, so that they do not blink behind every wall.
 export const FOLLOW_SECONDS = 6

@@ -61,7 +61,7 @@ Kept in a single rules file and tuned by playing.
 
 ## Playing together
 
-- The team shares everything it sees. The map is known from the start; guards out of sight are still followed for 6 s, then show only their last known position, a plain blue figure which fades away in 4 s; bodies stay.
+- The team shares everything it sees. The map is known from the start; guards are discovered within 16 cells, then stay in sight at any distance while nothing hides them; guards out of sight are still followed for 6 s, then show only their last known position, a plain blue figure which fades away in 4 s; bodies stay.
 - A specialist can be handed over during the mission, and taken over when its player disconnects.
 - A plan holds one prepared action per specialist, all launched together by any player. It works the same alone or together.
 - Time never stops or slows when several players are in the mission. Alone, the game can be paused, and slows to 30% while aiming.
