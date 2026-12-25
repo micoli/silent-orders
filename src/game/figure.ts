@@ -122,11 +122,12 @@ export class Figure {
     for (const joint of JOINTS) pose.joints[joint].slerpQuaternions(left.pose.joints[joint], pose.joints[joint].clone(), t)
     pose.height = THREE.MathUtils.lerp(left.pose.height, pose.height, t)
     pose.pitch = THREE.MathUtils.lerp(left.pose.pitch, pose.pitch, t)
+    pose.roll = THREE.MathUtils.lerp(left.pose.roll, pose.roll, t)
     pose.rifle.grip.lerpVectors(left.pose.rifle.grip, pose.rifle.grip.clone(), t)
     pose.rifle.turn.slerpQuaternions(left.pose.rifle.turn, pose.rifle.turn.clone(), t)
   }
 
-  private show({ joints, height, pitch, rifle }: Pose): void {
+  private show({ joints, height, pitch, roll, rifle }: Pose): void {
     for (const [joint, object] of this.joints) object.quaternion.copy(joints[joint])
     this.rifle?.position.copy(rifle.grip)
     this.rifle?.quaternion.copy(rifle.turn)
@@ -134,7 +135,7 @@ export class Figure {
     if (this.pistol) this.pistol.visible = this.stance === 'aim'
     if (this.knife) this.knife.visible = this.stance === 'strike'
     // Turned around the hips, and centred on where they lie.
-    this.posture.rotation.x = pitch
+    this.posture.rotation.set(pitch, roll, 0)
     this.posture.position.set(this.stance === 'carried' ? CARRIED.aside : 0, height - HIP * Math.cos(pitch), -HIP * Math.sin(pitch))
   }
 

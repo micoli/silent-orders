@@ -29,6 +29,8 @@ export interface Pose {
   height: number
   // Turns the whole body, from upright to lying on its front.
   pitch: number
+  // Turns the hips around the length of the body, belly to the left.
+  roll: number
   rifle: { grip: THREE.Vector3; turn: THREE.Quaternion }
 }
 
@@ -51,6 +53,8 @@ const SOLE = 0.09
 const UPPER_ARM = 0.28
 const FOREARM = 0.31
 const SHOULDER = { x: 0.222, y: 0.46 }
+const HIP_ASIDE = 0.092
+const WAIST = 0.04
 
 export const JOINTS: Joint[] = [
   'torso',
@@ -60,7 +64,8 @@ export const JOINTS: Joint[] = [
   ),
 ]
 
-const { sin, cos, max, PI } = Math
+const { sin, cos, max, sqrt, PI } = Math
+const { clamp, lerp, smoothstep } = THREE.MathUtils
 const FRONT = new THREE.Vector3(0, 0, 1)
 // Left is on +x for who looks to +z.
 const signOf = (side: Side) => (side === 'left' ? 1 : -1)
@@ -70,7 +75,7 @@ const at = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z)
 // Bends an arm so that its hand gets to a point given from the waist, the elbow swung outwards by `out`.
 const reach = (side: Side, point: THREE.Vector3, out = 0.4) => {
   const gap = point.clone().sub(at(signOf(side) * SHOULDER.x, SHOULDER.y, 0))
-  const length = THREE.MathUtils.clamp(gap.length(), 0.12, UPPER_ARM + FOREARM - 0.002)
+  const length = clamp(gap.length(), 0.12, UPPER_ARM + FOREARM - 0.002)
   const bend = PI - Math.acos((UPPER_ARM ** 2 + FOREARM ** 2 - length ** 2) / (2 * UPPER_ARM * FOREARM))
   const hand = at(0, -UPPER_ARM - FOREARM * cos(bend), FOREARM * sin(bend)).normalize()
   const towards = gap.normalize()
@@ -83,6 +88,7 @@ class Draft implements Pose {
   joints = Object.fromEntries(JOINTS.map((joint) => [joint, new THREE.Quaternion()])) as Pose['joints']
   height = HIP
   pitch = 0
+  roll = 0
   rifle = { grip: at(0, 0, 0), turn: new THREE.Quaternion() }
   private readonly bends = { left: [0, 0], right: [0, 0] }
 
@@ -181,17 +187,73 @@ const aim = (draft: Draft, { armed }: Motion): Draft => {
 
 const kneel = (draft: Draft): Draft => draft.leg('left', 1.5, 1.55, { apart: 0.12 }).leg('right', -0.12, 1.5, { heel: -0.6 }).settle()
 
-const crawl = (draft: Draft, { phase, gait }: Motion): Draft => {
-  const pull = gait === 'still' ? 0.35 : sin(phase)
-  draft.height = 0.17
+// Lying down, places are given from the hips: x to the left, y ahead and z to the ground.
+interface Limb {
+  upper: 'arm' | 'leg'
+  lower: 'forearm' | 'shin'
+  lengths: readonly [number, number]
+  // How far from the ground the skin keeps the knee or the elbow.
+  thick: number
+}
+const LEG: Limb = { upper: 'leg', lower: 'shin', lengths: [THIGH, SHIN], thick: 0.068 }
+const ARM: Limb = { upper: 'arm', lower: 'forearm', lengths: [UPPER_ARM, FOREARM], thick: 0.055 }
+
+// Bends a limb from its root to a point, the knee or the elbow as low as the ground lets it, and outwards for the rest.
+const lay = (draft: Draft, side: Side, limb: Limb, trunk: THREE.Quaternion, root: THREE.Vector3, end: THREE.Vector3): void => {
+  const [upper, lower] = limb.lengths
+  const isLeg = limb === LEG
+  const axis = end.clone().sub(root)
+  const length = clamp(axis.length(), 0.2, upper + lower - 0.002)
+  axis.normalize()
+  const along = (upper ** 2 - lower ** 2 + length ** 2) / (2 * length)
+  const off = sqrt(upper ** 2 - along ** 2)
+  const down = at(0, 0, 1).addScaledVector(axis, -axis.z).normalize()
+  const outwards = new THREE.Vector3().crossVectors(axis, down).multiplyScalar(isLeg ? -signOf(side) : signOf(side))
+  const low = clamp((draft.height - limb.thick - root.z - axis.z * along) / (off * down.z), -1, 1)
+  const cap = down.multiplyScalar(low).addScaledVector(outwards, sqrt(1 - low ** 2))
+  const back = axis.clone().multiplyScalar(-along).addScaledVector(cap, -off).normalize()
+  const front = cap
+    .addScaledVector(back, -cap.dot(back))
+    .normalize()
+    .multiplyScalar(isLeg ? 1 : -1)
+  const aside = new THREE.Vector3().crossVectors(back, front)
+  const turn = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(aside, back, front))
+  draft.joints[`${limb.upper}-${side}`] = trunk.clone().invert().multiply(turn)
+  const bend = PI - Math.acos((upper ** 2 + lower ** 2 - length ** 2) / (2 * upper * lower))
+  draft.turn(`${limb.lower}-${side}`, isLeg ? bend : -bend)
+}
+
+const DRAW = 0.2
+const PUSH = 0.34
+// How far a limb is drawn up: quickly forward, then pushing while the body passes over it, then left to trail.
+const drawnAt = (phase: number): number => {
+  const turn = THREE.MathUtils.euclideanModulo(phase / (2 * PI), 1)
+  if (turn < DRAW) return smoothstep(turn / DRAW, 0, 1)
+  const pushed = clamp((turn - DRAW) / PUSH, 0, 1)
+  return 1 - lerp(pushed, smoothstep(pushed, 0, 1), 0.5)
+}
+
+// The hips roll away from the leg drawn up, which no hip could bring that far flat on its belly.
+const crawl = (draft: Draft, { phase, time }: Motion): Draft => {
+  const drawn = { left: drawnAt(phase), right: drawnAt(phase + PI) }
+  const lean = sin((drawn.left * PI) / 2) - sin((drawn.right * PI) / 2)
   draft.pitch = PI / 2
-  draft.turn('torso', -0.16, pull * 0.12).turn('head', -0.75, -pull * 0.12)
+  draft.roll = lean * 0.64
+  draft.height = 0.14 + Math.abs(lean) * 0.045
+  draft.turn('torso', -0.2 + sin(time * 1.7) * 0.01, -draft.roll * 0.8, -lean * 0.12).turn('head', -0.7, 0, lean * 0.1)
+  const hips = turned([0, draft.roll, 0])
+  const chest = hips.clone().multiply(draft.joints.torso)
   for (const side of ['left', 'right'] as const) {
-    const forth = pull * signOf(side)
-    draft.arm(side, 2.2 + forth * 0.45, 0.95 - forth * 0.45, 0.35)
-    const drawn = max(0, -forth)
-    draft.turn(`leg-${side}`, 0.02, signOf(side) * drawn * 1.3, signOf(side) * (0.12 + drawn * 0.75))
-    draft.turn(`shin-${side}`, 0.08 + drawn * 1.3).turn(`foot-${side}`, 0.9)
+    const sign = signOf(side)
+    const up = drawn[side]
+    const ankle = at(sign * lerp(0.13, 0.2, up), lerp(-0.766, -0.34, up), draft.height - lerp(0.1, 0.065, up))
+    lay(draft, side, LEG, hips, at(sign * HIP_ASIDE, 0, 0).applyQuaternion(hips), ankle)
+    draft.turn(`foot-${side}`, lerp(0.95, 0.45, up))
+    const reached = drawn[side === 'left' ? 'right' : 'left']
+    const shoulder = at(sign * SHOULDER.x, SHOULDER.y, 0)
+      .applyQuaternion(chest)
+      .add(at(0, WAIST, 0))
+    lay(draft, side, ARM, chest, shoulder, at(sign * lerp(0.2, 0.24, reached), lerp(0.62, 1, reached), draft.height - 0.05))
   }
   return draft
 }
