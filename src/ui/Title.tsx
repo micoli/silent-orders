@@ -10,9 +10,11 @@ interface Props {
   onOperations: () => void
   onTogether: () => void
   onNews: () => void
+  // Absent when the game is installed, or cannot be.
+  onInstall?: () => void
 }
 
-export const Title = ({ onPlay, onOperations, onTogether, onNews }: Props) => {
+export const Title = ({ onPlay, onOperations, onTogether, onNews, onInstall }: Props) => {
   const kept = MISSIONS.findLast(({ id }) => readTree(id).current !== null)
   const next = kept ?? MISSIONS.find(({ id }) => !medalsWon(id)) ?? MISSIONS[0]!
   return (
@@ -27,6 +29,7 @@ export const Title = ({ onPlay, onOperations, onTogether, onNews }: Props) => {
           { label: texts.operations, onUse: onOperations },
           { label: texts.together, onUse: onTogether },
           { label: texts.news, detail: texts.operation(operationOf(currentRelease())), onUse: onNews },
+          ...(onInstall ? [{ label: texts.installGame, onUse: onInstall }] : []),
         ]}
       />
     </div>
