@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import type { PlayState } from '../game/play'
 import { language, texts } from '../i18n/texts'
 import type { MissionJson } from '../shared/mission/schema'
@@ -10,16 +11,19 @@ interface Props {
   won: boolean
   // Absent when only the host may.
   onReplay?: () => void
+  // Absent without a save to go back to.
+  onBrowse?: () => void
   onQuit: () => void
+  children?: ReactNode
 }
 
-export const Debrief = ({ mission, summary, won, onReplay, onQuit }: Props) => (
+export const Debrief = ({ mission, summary, won, onReplay, onBrowse, onQuit, children }: Props) => (
   <Panel
     title={mission.name[language]}
     reference={texts.debrief}
     button={onReplay ? texts.replay : texts.waitingHost}
     onButton={onReplay}
-    others={[{ label: texts.back, onUse: onQuit }]}
+    others={[...(onBrowse ? [{ label: texts.saves, onUse: onBrowse }] : []), { label: texts.back, onUse: onQuit }]}
   >
     <p className={`stamp big ${won ? 'won' : ''}`}>{won ? texts.won : texts.lost}</p>
     <ul className="report">
@@ -28,5 +32,6 @@ export const Debrief = ({ mission, summary, won, onReplay, onQuit }: Props) => (
       ))}
     </ul>
     {won && <Medals earned={summary.medals} />}
+    {children}
   </Panel>
 )

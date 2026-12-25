@@ -1,10 +1,16 @@
-import type { Play, PlayState } from '../game/play'
+import type { Play } from '../game/play'
 import { texts } from '../i18n/texts'
 import { ToolButton } from './ToolButton'
 
-export const SaveButtons = ({ play, canLoad }: { play: Play } & Pick<PlayState, 'canLoad'>) => (
+interface Props {
+  play: Play
+  empty: boolean
+  onBrowse: () => void
+}
+
+export const SaveButtons = ({ play, empty, onBrowse }: Props) => (
   <div className="tools">
     <ToolButton icon="save" label={texts.save} onUse={() => play.save()} />
-    <ToolButton icon="load" label={texts.load} disabled={!canLoad} onUse={() => play.load()} />
+    <ToolButton icon="load" label={texts.saves} disabled={empty} onUse={onBrowse} />
   </div>
 )

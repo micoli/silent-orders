@@ -1,35 +1,25 @@
-import type { WorldState } from '../shared/world/world'
+import { EMPTY_TREE, type SaveTree } from '../shared/world/saveTree'
 
-export type Slot = 'quick' | 'auto'
-
-const keyOf = (mission: string, slot: Slot) => `silent-orders/${slot}/${mission}`
+const keyOf = (mission: string) => `silent-orders/saves/${mission}`
 
 // Kept on this device. A full or forbidden storage only means no save.
-export const keepSave = (mission: string, slot: Slot, state: WorldState): boolean => {
+export const keepTree = (mission: string, tree: SaveTree): boolean => {
   try {
-    localStorage.setItem(keyOf(mission, slot), JSON.stringify({ version: SAVE_VERSION, state }))
+    localStorage.setItem(keyOf(mission), JSON.stringify({ version: SAVE_VERSION, tree }))
     return true
   } catch {
     return false
   }
 }
 
-export const readSave = (mission: string, slot: Slot): WorldState | null => {
+export const readTree = (mission: string): SaveTree => {
   try {
-    const kept = JSON.parse(localStorage.getItem(keyOf(mission, slot)) ?? 'null')
-    return kept?.version === SAVE_VERSION ? kept.state : null
+    const kept = JSON.parse(localStorage.getItem(keyOf(mission)) ?? 'null')
+    return kept?.version === SAVE_VERSION ? kept.tree : EMPTY_TREE
   } catch {
-    return null
-  }
-}
-
-export const dropSave = (mission: string, slot: Slot): void => {
-  try {
-    localStorage.removeItem(keyOf(mission, slot))
-  } catch {
-    // Nothing was kept either.
+    return EMPTY_TREE
   }
 }
 
 // To raise whenever the state of a world changes shape.
-const SAVE_VERSION = 2
+const SAVE_VERSION = 3

@@ -1,5 +1,5 @@
 import { medalsWon } from '../game/medalBox'
-import { readSave } from '../game/saves'
+import { readTree } from '../game/saves'
 import { language, texts } from '../i18n/texts'
 import { currentRelease, operationOf } from '../releases/release'
 import { MISSIONS } from '../shared/mission/missions'
@@ -13,7 +13,7 @@ interface Props {
 }
 
 export const Title = ({ onPlay, onOperations, onTogether, onNews }: Props) => {
-  const kept = MISSIONS.findLast(({ id }) => readSave(id, 'auto'))
+  const kept = MISSIONS.findLast(({ id }) => readTree(id).current !== null)
   const next = kept ?? MISSIONS.find(({ id }) => !medalsWon(id)) ?? MISSIONS[0]!
   return (
     <div className="title">

@@ -1,26 +1,39 @@
 import type { Mission } from '../shared/mission/compile'
 import { TICK_SECONDS } from '../shared/world/rules'
-import { World, type WorldState } from '../shared/world/world'
+import {
+  addAutomatic,
+  addNamed,
+  hasProgress,
+  isAutomaticDue,
+  loadSave,
+  outlineOf,
+  removeSave,
+  renameSave,
+  type SaveOutline,
+  type SaveTree,
+  stateToResume,
+} from '../shared/world/saveTree'
+import { World } from '../shared/world/world'
 import { type Bodies, bodiesOf, type Driver, type Request } from './driver'
-import { keepSave, readSave } from './saves'
+import { keepTree, readTree } from './saves'
 
 // A player alone with the whole team, on this machine.
 export class LocalDriver implements Driver {
-  world: World
+  readonly world: World
   before: Bodies
   readonly shared = false
   private owed = 0
+  private tree: SaveTree
 
-  constructor(
-    private readonly mission: Mission,
-    saved: WorldState | null = null,
-  ) {
+  constructor(private readonly mission: Mission) {
+    this.tree = readTree(mission.id)
+    const saved = stateToResume(this.tree)
     this.world = saved ? World.restore(mission, saved) : new World(mission)
     this.before = bodiesOf(this.world)
   }
 
-  get canLoad(): boolean {
-    return readSave(this.mission.id, 'quick') !== null
+  get saves(): SaveOutline {
+    return outlineOf(this.tree)
   }
 
   owns(): boolean {
@@ -33,6 +46,7 @@ export class LocalDriver implements Driver {
       this.before = bodiesOf(this.world)
       this.world.step(TICK_SECONDS)
       this.owed -= TICK_SECONDS
+      if (isAutomaticDue(this.tree, this.world)) this.keep(addAutomatic(this.tree, this.world, Date.now()))
     }
     return this.owed / TICK_SECONDS
   }
@@ -48,21 +62,49 @@ export class LocalDriver implements Driver {
         world.launch()
         return true
       case 'save':
-        if (world.outcome !== 'playing') return false
-        world.saves++
-        return keepSave(this.mission.id, 'quick', world.save())
+        return this.save()
       case 'load':
-        return this.load()
+        return this.load(request.save)
+      case 'rename':
+        return this.keep(renameSave(this.tree, request.save, request.name))
+      case 'remove':
+        return this.keep(removeSave(this.tree, request.save))
     }
   }
 
-  private load(): boolean {
-    const saved = readSave(this.mission.id, 'quick')
-    if (!saved) return false
-    const { saves } = this.world
-    this.world = World.restore(this.mission, saved)
-    this.world.saves = Math.max(saves, saved.saves)
+  // A won mission is not gone on with.
+  leave(): void {
+    if (this.world.outcome === 'won') this.abandon()
+    else if (hasProgress(this.tree, this.world)) this.keep(addAutomatic(this.tree, this.world, Date.now()))
+  }
+
+  abandon(): void {
+    this.keep({ ...this.tree, current: null })
+  }
+
+  private save(): boolean {
+    const { world, tree } = this
+    if (world.outcome !== 'playing') return false
+    world.saves++
+    const added = addNamed(tree, world, Date.now())
+    if (added && this.keep(added)) return true
+    world.saves--
+    this.tree = tree
+    return false
+  }
+
+  private load(id: number): boolean {
+    const loaded = loadSave(this.tree, this.world, id, Date.now())
+    if (!loaded) return false
     this.before = bodiesOf(this.world)
+    this.owed = 0
+    this.keep(loaded)
     return true
+  }
+
+  // Goes on with the tree even when this device cannot store it.
+  private keep(tree: SaveTree): boolean {
+    this.tree = tree
+    return keepTree(this.mission.id, tree)
   }
 }

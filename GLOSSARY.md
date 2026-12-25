@@ -98,6 +98,32 @@ _Avoid_: Score, stats
 A distinction earned in a mission: fast, ghost or no death. It unlocks nothing.
 _Avoid_: Achievement, star
 
+### Saves
+
+**Save**:
+A moment of a mission kept to be played again from there. Its parent is the save the mission was being played from.
+_Avoid_: Checkpoint, slot, backup
+
+**Named save**:
+A save a player asked for, or gave a name to. The game names it until a player does.
+_Avoid_: Quick save, manual save
+
+**Automatic save**:
+A save the game makes by itself, added after the last one without replacing it. The oldest ones go when there are too many.
+_Avoid_: Autosave slot
+
+**Save tree**:
+All the saves of one mission, linked to their parents.
+_Avoid_: History, timeline, folder
+
+**Branch**:
+The saves that lead from the start of a mission to one save.
+_Avoid_: Path, thread
+
+**Proposal**:
+The one save a player asks the others to load, which needs the votes of more than half of the players present.
+_Avoid_: Request, poll
+
 ### Infiltration
 
 **Vision cone**:

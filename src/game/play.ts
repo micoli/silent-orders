@@ -6,14 +6,14 @@ import { type Body, heightOf } from '../shared/world/body'
 import { ABILITIES, type Ability, abilitiesOf, type Command, type Use } from '../shared/world/commands'
 import type { Guard } from '../shared/world/guard'
 import { type Medal, medalsOf } from '../shared/world/medals'
+import { isFull, lastNamed, type SaveOutline } from '../shared/world/saveTree'
 import type { Specialist, Uniform } from '../shared/world/specialist'
-import type { Outcome, World, WorldState } from '../shared/world/world'
+import type { Outcome, World } from '../shared/world/world'
 import type { Driver } from './driver'
 import { listenGestures } from './gestures'
 import { LessonDriver, type LessonStep } from './lesson'
 import { LocalDriver } from './localDriver'
 import { keepMedals } from './medalBox'
-import { dropSave, keepSave } from './saves'
 import { Stage } from './stage'
 
 const SELECT_REACH = { touch: 26, mouse: 16 }
@@ -31,7 +31,7 @@ const OCCASIONAL: Ability[] = ['take', 'heal', 'revive']
 // How fast the view goes to what a lesson shows, per second.
 const GLIDE = 3
 
-export type Notice = 'unreachable' | 'noTarget' | 'missed' | 'gone' | 'notYours' | 'saved' | 'notSaved' | 'loaded'
+export type Notice = 'unreachable' | 'noTarget' | 'missed' | 'gone' | 'notYours' | 'saved' | 'savesFull' | 'notSaved' | 'loaded'
 
 export interface PlayState {
   team: {
@@ -55,7 +55,7 @@ export interface PlayState {
   confirming: boolean
   // Whether what the player asks is kept for the plan.
   planning: boolean
-  canLoad: boolean
+  saves: SaveOutline
   shared: boolean
   viewed: number
   levels: number
@@ -110,11 +110,10 @@ export class Play {
 
   constructor(
     readonly json: MissionJson,
-    saved: WorldState | null = null,
     driver?: Driver,
   ) {
     this.mission = compile(json)
-    this.driver = driver ?? new LocalDriver(this.mission, saved)
+    this.driver = driver ?? new LocalDriver(this.mission)
     this.guide = this.driver instanceof LessonDriver ? this.driver : null
     this.paused = !this.driver.shared && !this.guide
     this.started = this.driver.shared || !!this.guide || this.world.time > 0
@@ -174,15 +173,13 @@ export class Play {
 
   // Alone, leaving the game keeps it for later.
   private keep(): void {
-    if (this.driver.shared || this.guide || !this.started) return
-    if (this.world.outcome === 'playing') keepSave(this.mission.id, 'auto', this.world.save())
-    else dropSave(this.mission.id, 'auto')
+    if (this.started) this.driver.leave?.()
   }
 
-  // Leaves for good: nothing is kept.
+  // The next game starts over, in a branch of its own.
   abandon(): void {
     this.started = false
-    dropSave(this.mission.id, 'auto')
+    this.driver.abandon?.()
   }
 
   resume(): void {
@@ -234,14 +231,30 @@ export class Play {
   }
 
   save(): void {
-    this.say(this.driver.request({ do: 'save' }) ? 'saved' : 'notSaved')
+    if (isFull(this.driver.saves)) this.say('savesFull')
+    else this.say(this.driver.request({ do: 'save' }) ? 'saved' : 'notSaved')
     this.refresh()
   }
 
-  load(): void {
+  // The last named save of the branch, unless told which one.
+  load(save = lastNamed(this.driver.saves)): void {
+    if (save === null) return
     this.disarm()
-    if (this.driver.request({ do: 'load' }) && !this.driver.shared) this.say('loaded')
+    if (this.driver.request({ do: 'load', save }) && !this.driver.shared) {
+      this.started = true
+      this.say('loaded')
+    }
     this.follow()
+    this.refresh()
+  }
+
+  renameSave(save: number, name: string): void {
+    this.driver.request({ do: 'rename', save, name })
+    this.refresh()
+  }
+
+  removeSave(save: number): void {
+    this.driver.request({ do: 'remove', save })
     this.refresh()
   }
 
@@ -524,7 +537,7 @@ export class Play {
       armed: this.armed,
       confirming: this.pending !== null && !!ABILITIES[this.pending.do].confirm,
       planning: this.planning,
-      canLoad: this.driver.canLoad,
+      saves: this.driver.saves,
       shared: this.driver.shared,
       viewed: this.viewed,
       levels: this.mission.levels.length,

@@ -12,6 +12,7 @@ import { Panel } from './Panel'
 import { PlanButtons } from './PlanButtons'
 import { Rules } from './Rules'
 import { SaveButtons } from './SaveButtons'
+import { SavesPanel } from './SavesPanel'
 import { StageCanvas } from './StageCanvas'
 import { Status } from './Status'
 import { TeamBar } from './TeamBar'
@@ -29,15 +30,28 @@ interface Props {
   players?: Partial<Record<SpecialistKind, string>>
   // What a shared game adds above the actions.
   extra?: ReactNode
+  // The proposal the players of a shared game vote on.
+  vote?: ReactNode
 }
 
-export const MissionScreen = ({ play, onReplay, onQuit, onShow, players, extra }: Props) => {
+export const MissionScreen = ({ play, onReplay, onQuit, onShow, players, extra, vote }: Props) => {
   const state = useSyncExternalStore(play.subscribe, play.getState)
   const { summary } = state
   const { json } = play
   const [menu, setMenu] = useState(false)
   const pause = () => (state.shared ? setMenu(true) : play.pause())
-  useShortcuts(play)
+  // Whether time goes on again once the saves are closed.
+  const [browsing, setBrowsing] = useState<{ thenResume: boolean } | null>(null)
+  const browse = () => {
+    setBrowsing({ thenResume: !state.shared && !state.paused && !summary })
+    play.pause()
+  }
+  const closeSaves = () => {
+    if (browsing?.thenResume) play.resume()
+    setBrowsing(null)
+  }
+  const toSaves = state.saves.saves.length > 0 ? [{ label: texts.saves, onUse: browse }] : []
+  useShortcuts(play, !browsing)
   useWakeLock()
   return (
     <>
@@ -47,7 +61,7 @@ export const MissionScreen = ({ play, onReplay, onQuit, onShow, players, extra }
         <div className="hud-top">
           <Status alarm={state.alarm} sealed={state.sealed} objectives={state.objectives} goals={json.objectives} />
           <div className="hud-corner">
-            <SaveButtons play={play} canLoad={state.canLoad} />
+            <SaveButtons play={play} empty={!state.saves.saves.length} onBrowse={browse} />
             <ViewButtons play={play} onPause={pause} />
           </div>
         </div>
@@ -62,13 +76,14 @@ export const MissionScreen = ({ play, onReplay, onQuit, onShow, players, extra }
               <PlanButtons play={play} state={state} />
               <OverlayButtons play={play} conesShown={state.conesShown} sightShown={state.sightShown} />
             </div>
+            {vote}
             {extra}
             <ActionBar play={play} state={state} />
           </div>
         </div>
       </div>
       {state.confirming && state.armed && !state.paused && !summary && <ConfirmMenu play={play} ability={state.armed} />}
-      {state.paused && !summary && (
+      {state.paused && !summary && !browsing && (
         <Panel
           kind="field"
           reference={texts.orderNumber(json.rank)}
@@ -76,6 +91,7 @@ export const MissionScreen = ({ play, onReplay, onQuit, onShow, players, extra }
           button={state.started ? texts.resume : texts.inPosition}
           onButton={() => play.resume()}
           others={[
+            ...toSaves,
             ...(onShow ? [{ label: texts.showMe, onUse: onShow }] : []),
             ...(state.started && onReplay ? [{ label: texts.restart, onUse: onReplay }] : []),
             { label: state.started ? texts.leave : texts.back, onUse: onQuit },
@@ -86,19 +102,47 @@ export const MissionScreen = ({ play, onReplay, onQuit, onShow, players, extra }
           <Rules open={state.started || json.rank === 0} />
         </Panel>
       )}
-      {menu && !summary && (
+      {menu && !summary && !browsing && (
         <Panel
           kind="field"
           title={json.name[language]}
           button={texts.resume}
           onButton={() => setMenu(false)}
-          others={[...(onReplay ? [{ label: texts.restart, onUse: onReplay }] : []), { label: texts.leave, onUse: onQuit }]}
+          others={[...toSaves, ...(onReplay ? [{ label: texts.restart, onUse: onReplay }] : []), { label: texts.leave, onUse: onQuit }]}
         >
           <p className="hint">{texts.neverPauses}</p>
           <Rules open />
         </Panel>
       )}
-      {summary && <Debrief mission={json} summary={summary} won={state.outcome === 'won'} onReplay={onReplay} onQuit={onQuit} />}
+      {summary && !browsing && (
+        <Debrief
+          mission={json}
+          summary={summary}
+          won={state.outcome === 'won'}
+          onReplay={onReplay}
+          onBrowse={toSaves[0]?.onUse}
+          onQuit={onQuit}
+        >
+          {vote}
+        </Debrief>
+      )}
+      {browsing && (
+        <SavesPanel
+          mission={json}
+          saves={state.saves}
+          loadLabel={state.shared ? texts.propose : undefined}
+          onLoad={(save) => {
+            play.load(save)
+            setMenu(false)
+            setBrowsing(null)
+          }}
+          onRename={(save, name) => play.renameSave(save, name)}
+          onRemove={onReplay && ((save) => play.removeSave(save))}
+          onClose={closeSaves}
+        >
+          {vote}
+        </SavesPanel>
+      )}
     </>
   )
 }

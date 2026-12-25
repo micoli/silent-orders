@@ -1,12 +1,13 @@
 import { useState } from 'react'
 import { LESSONS } from '../game/lesson'
 import { medalsWon } from '../game/medalBox'
-import { readSave } from '../game/saves'
 import { texts } from '../i18n/texts'
 import { MISSIONS, missionById } from '../shared/mission/missions'
 import { BackButton } from './BackButton'
 import { Dossier } from './Dossier'
 import { MissionList } from './MissionList'
+import { SavesPanel } from './SavesPanel'
+import { useKeptSaves } from './useKeptSaves'
 
 interface Props {
   onPlay: (mission: string) => void
@@ -18,7 +19,8 @@ export const Operations = ({ onPlay, onShow, onBack }: Props) => {
   const [chosen, setChosen] = useState(() => (MISSIONS.find(({ id }) => !medalsWon(id)) ?? MISSIONS[0]!).id)
   // On a small screen, the file covers the list once a mission is picked.
   const [open, setOpen] = useState(false)
-  const started = readSave(chosen, 'auto') !== null
+  const [browsing, setBrowsing] = useState(false)
+  const { saves, choose, rename, remove } = useKeptSaves(chosen)
   return (
     <div className={`screen operations ${open ? 'open' : ''}`}>
       <header>
@@ -34,10 +36,24 @@ export const Operations = ({ onPlay, onShow, onBack }: Props) => {
       />
       <Dossier key={chosen} mission={missionById(chosen)!}>
         <button className="main" onClick={() => onPlay(chosen)}>
-          {started ? texts.resumeMission : texts.launchMission}
+          {saves.current !== null ? texts.resumeMission : texts.launchMission}
         </button>
+        {saves.saves.length > 0 && <button onClick={() => setBrowsing(true)}>{texts.saves}</button>}
         {LESSONS[chosen] && <button onClick={() => onShow(chosen)}>{texts.showMe}</button>}
       </Dossier>
+      {browsing && (
+        <SavesPanel
+          mission={missionById(chosen)!}
+          saves={saves}
+          onLoad={(save) => {
+            choose(save)
+            onPlay(chosen)
+          }}
+          onRename={rename}
+          onRemove={remove}
+          onClose={() => setBrowsing(false)}
+        />
+      )}
     </div>
   )
 }

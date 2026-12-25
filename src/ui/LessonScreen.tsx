@@ -23,7 +23,7 @@ interface Props {
 
 export const LessonScreen = ({ json, onPlay, onQuit }: Props) => {
   const [round, setRound] = useState(0)
-  const play = useMemo(() => new Play(json, null, new LessonDriver(compile(json), LESSONS[json.id]!)), [json, round])
+  const play = useMemo(() => new Play(json, new LessonDriver(compile(json), LESSONS[json.id]!)), [json, round])
   const state = useSyncExternalStore(play.subscribe, play.getState)
   const { summary, lesson } = state
   useLessonKeys(play, onPlay)

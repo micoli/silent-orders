@@ -9,8 +9,9 @@ const useOrDrop = (play: Play, ability: Ability) => {
   else play.use(ability)
 }
 
-export const useShortcuts = (play: Play) =>
+export const useShortcuts = (play: Play, listening: boolean) =>
   useEffect(() => {
+    if (!listening) return
     const actions: Record<string, () => void> = {
       [CRAWL_KEY]: () => play.toggleCrawl(),
       v: () => play.toggleSight(),
@@ -39,4 +40,4 @@ export const useShortcuts = (play: Play) =>
     }
     addEventListener('keydown', press)
     return () => removeEventListener('keydown', press)
-  }, [play])
+  }, [play, listening])
