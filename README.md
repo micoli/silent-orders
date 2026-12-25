@@ -14,6 +14,7 @@ npm install
 |---|---|
 | `npm run dev` | The game on http://localhost:5260 |
 | `npm run phone` | The game on the local network, port 5261; stop `npm run dev` first |
+| `npm run models` | Regenerates the 3D models of `public/models` from `tools/props` |
 | `npm test` | Rules, without a browser |
 | `npm run lint`, `npm run build` | Checks before finishing a change |
 
@@ -21,6 +22,7 @@ npm install
 
 - `src/shared`: the rules, in pure TypeScript. `mission` is the format, its check and the missions; `space` the paths and sight; `world` the state of a mission.
 - `src/game`: rendering, gestures, and `Play`, which links one player's view to the world.
+- `tools/props`: the low-poly models, written in TypeScript as boxes and cylinders. Their footprints are in `src/shared/mission/catalog.ts`.
 - `src/ui`: the React interface. Player-facing strings are in `src/i18n`.
 
 Keyboard: `1` to `6` select a specialist, `C` crawls, `K`, `T`, `G` and `R` knife, stun, carry and revive, `Enter` confirms and `Escape` cancels, `P` pauses, `B` shows the vision cones, `V` what the specialist sees, `Q` and `E` turn the view, `Page Up` and `Page Down` change level.

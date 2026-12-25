@@ -1,20 +1,17 @@
 import * as THREE from 'three'
-import type { Point } from '../shared/geometry/polygon'
-import { distance } from '../shared/geometry/polygon'
+import { distance, type Point } from '../shared/geometry/polygon'
 import type { Segment } from '../shared/geometry/segment'
 import { LEVEL_HEIGHT, type Level, type Link, type Mission, WALL_HALF } from '../shared/mission/compile'
+import type { SurfaceKind } from '../shared/mission/schema'
+import { createProps, type Placed } from './props'
+import { surfaceMaterial } from './surfaces'
 
 const COLOURS = {
-  ground: 0x6f7d60,
-  floor: 0x9a8f7c,
-  room: 0xb09a78,
   ceiling: 0x6e675c,
   wall: 0xb5ab98,
   fence: 0x59645f,
-  furniture: 0x8f6a3e,
   link: 0xd9a441,
   extraction: 0x5fb3d9,
-  alarm: 0xd0392b,
 }
 const SLAB = 0.16
 // Walls of the level in view are cut low, so that they hide nobody behind them.
@@ -25,11 +22,11 @@ const material = (color: number) => new THREE.MeshLambertMaterial({ color })
 // Drawn upside down, so that lying flat turns its face up.
 const shapeOf = (points: Point[]) => new THREE.Shape(points.map(({ x, y }) => new THREE.Vector2(x, -y)))
 
-const slab = (points: Point[], color: number, lift: number, depth = 0) => {
+const slab = (points: Point[], look: number | SurfaceKind, lift: number, depth = 0) => {
   const geometry = depth
     ? new THREE.ExtrudeGeometry(shapeOf(points), { depth, bevelEnabled: false })
     : new THREE.ShapeGeometry(shapeOf(points))
-  const mesh = new THREE.Mesh(geometry, material(color))
+  const mesh = new THREE.Mesh(geometry, typeof look === 'number' ? material(look) : surfaceMaterial(look))
   mesh.rotation.x = -Math.PI / 2
   mesh.position.y = lift - depth
   mesh.receiveShadow = true
@@ -60,12 +57,6 @@ const fenceAlong = ({ a, b }: Segment) => {
     group.add(rail)
   }
   return group
-}
-
-const furnitureMesh = (points: Point[], height: number) => {
-  const mesh = slab(points, COLOURS.furniture, height, height)
-  mesh.castShadow = true
-  return mesh
 }
 
 const ladder = ({ from, to }: Link) => {
@@ -102,18 +93,6 @@ const stairs = ({ from, to }: Link) => {
   return group
 }
 
-const alarmBox = ({ x, y }: Point) => {
-  const group = new THREE.Group()
-  const post = new THREE.Mesh(new THREE.BoxGeometry(0.1, 1.2, 0.1), material(COLOURS.fence))
-  post.position.y = 0.6
-  const box = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.4, 0.4), material(COLOURS.alarm))
-  box.position.y = 1.3
-  box.castShadow = true
-  group.add(post, box)
-  group.position.set(x, 0, y)
-  return group
-}
-
 export interface LevelMesh {
   group: THREE.Group
   // Shows the level as seen while `viewed` is the level in view.
@@ -123,7 +102,7 @@ export interface LevelMesh {
 const fade = (group: THREE.Group, opacity: number) =>
   group.traverse((object) => {
     if (!(object instanceof THREE.Mesh)) return
-    const own = object.material as THREE.MeshLambertMaterial
+    const own = object.material as THREE.Material
     own.transparent = opacity < 1
     own.opacity = opacity
     own.depthWrite = opacity === 1
@@ -134,28 +113,36 @@ export const createLevelMesh = (level: Level, mission: Mission): LevelMesh => {
   const group = new THREE.Group()
   group.position.y = level.base
   const outdoors = level.index === 0
-  for (const points of level.floors) group.add(slab(points, outdoors ? COLOURS.ground : COLOURS.floor, 0, outdoors ? 0 : SLAB))
-  for (const { points } of level.rooms) group.add(slab(points, COLOURS.room, 0.015))
-  if (mission.extraction.level === level.index) group.add(slab(mission.extraction.points, COLOURS.extraction, 0.03))
+  for (const points of level.floors) group.add(slab(points, outdoors ? mission.ground : 'concrete', 0, outdoors ? 0 : SLAB))
+  level.surfaces.forEach(({ kind, points }, i) => group.add(slab(points, kind, 0.005 + (0.02 * i) / level.surfaces.length)))
+  for (const { points, floor } of level.rooms) group.add(slab(points, floor, 0.03))
+  if (mission.extraction.level === level.index) group.add(slab(mission.extraction.points, COLOURS.extraction, 0.035))
 
   const walls = level.barriers
     .filter(({ kind }) => kind === 'wall')
     .map((wall) => ({ top: wall.top, mesh: boxAlong(wall, wall.top, WALL_HALF, COLOURS.wall) }))
   group.add(...walls.map(({ mesh }) => mesh))
   for (const barrier of level.barriers) if (barrier.kind === 'fence') group.add(fenceAlong(barrier))
-  for (const { points, height } of level.furniture) group.add(furnitureMesh(points, height))
   for (const link of mission.links) {
     if (link.from.level === level.index) group.add(link.kind === 'ladder' ? ladder(link) : stairs(link))
   }
-  for (const alarm of mission.alarms) if (alarm.level === level.index) group.add(alarmBox(alarm))
   group.traverse((object) => {
     object.userData.casts = object.castShadow
+  })
+  let opacity = 1
+  const alarms: Placed[] = mission.alarms
+    .filter((alarm) => alarm.level === level.index)
+    .map(({ x, y }) => ({ model: 'alarm', x, y, turn: 0 }))
+  void createProps([...level.furniture, ...alarms]).then((props) => {
+    fade(props, opacity)
+    group.add(props)
   })
 
   return {
     group,
     view: (viewed) => {
-      fade(group, level.index > viewed ? 0.16 : 1)
+      opacity = level.index > viewed ? 0.16 : 1
+      fade(group, opacity)
       for (const { top, mesh } of walls) {
         // Just short of the floor above, which would otherwise show their tops.
         const height = level.index < viewed ? top - 0.02 : Math.min(top, CUT_HEIGHT)

@@ -1,77 +1,91 @@
 import * as THREE from 'three'
-import type { GuardKind, SpecialistKind } from '../shared/mission/schema'
+import type { GuardKind, MissionJson, SpecialistKind } from '../shared/mission/schema'
 import type { Body } from '../shared/world/body'
-
-interface Look {
-  coat: number
-  hat: number
-  armed?: boolean
-}
-
-const LOOKS: Record<SpecialistKind | GuardKind, Look> = {
-  infiltrator: { coat: 0x3f6b52, hat: 0x24382d },
-  marksman: { coat: 0x6b6a3f, hat: 0x3a3922 },
-  sapper: { coat: 0x9a5a34, hat: 0x5a3018 },
-  diver: { coat: 0x2f4f6e, hat: 0x1a2c3f },
-  spy: { coat: 0x5c5468, hat: 0x2f2a38 },
-  technician: { coat: 0x4a6f7a, hat: 0xc59a3a },
-  sentry: { coat: 0x857a5c, hat: 0x4d452f, armed: true },
-  patroller: { coat: 0x857a5c, hat: 0x4d452f, armed: true },
-  officer: { coat: 0x6f6650, hat: 0xa8322a, armed: true },
-}
-
-const BODY = new THREE.CylinderGeometry(0.2, 0.27, 0.8, 7)
-const HEAD = new THREE.IcosahedronGeometry(0.19, 1)
-const HAT = new THREE.CylinderGeometry(0.19, 0.22, 0.14, 8)
-const NOSE = new THREE.BoxGeometry(0.12, 0.08, 0.08)
-const GUN = new THREE.BoxGeometry(0.55, 0.08, 0.08)
-const SKIN = 0xe0b48c
-const SHOULDER = 1.15
+import { loadModel, meshesOf } from './models'
 
 export type Posture = 'standing' | 'low' | 'carried'
+
+const SHOULDER = 1.35
+const HALF_HEIGHT = 0.85
+const THICKNESS = 0.16
+const LIMBS = ['leg-left', 'leg-right', 'arm-left', 'arm-right'] as const
+const STRIDE: Record<(typeof LIMBS)[number], number> = { 'leg-left': 0.6, 'leg-right': -0.6, 'arm-left': -0.45, 'arm-right': 0.3 }
+
+const isGuard = (kind: SpecialistKind | GuardKind): kind is GuardKind => kind === 'sentry' || kind === 'patroller' || kind === 'officer'
+
+const modelOf = (kind: SpecialistKind | GuardKind, era: MissionJson['era']) => {
+  if (!isGuard(kind)) return kind
+  return `${kind === 'officer' ? 'officer' : 'guard'}-${era}`
+}
 
 export class Figure {
   readonly group = new THREE.Group()
   private readonly posture = new THREE.Group()
-  private readonly materials: THREE.MeshLambertMaterial[] = []
+  private readonly limbs = new Map<keyof typeof STRIDE, THREE.Object3D>()
+  private readonly materials: THREE.Material[] = []
+  private remembered = false
+  private model = ''
 
-  constructor(kind: SpecialistKind | GuardKind) {
-    const { coat, hat, armed } = LOOKS[kind]
-    this.add(BODY, coat, 0, 0.45)
-    this.add(HEAD, SKIN, 0, 1)
-    this.add(HAT, hat, 0, 1.15)
-    this.add(NOSE, SKIN, 0.2, 1)
-    if (armed) this.add(GUN, 0x22221f, 0.25, 0.62, 0.14)
+  constructor(
+    kind: SpecialistKind | GuardKind,
+    private readonly era: MissionJson['era'],
+  ) {
     this.group.add(this.posture)
+    this.wear(kind)
   }
 
-  private add(geometry: THREE.BufferGeometry, color: number, x: number, y: number, z = 0): void {
-    const material = new THREE.MeshLambertMaterial({ color })
-    const mesh = new THREE.Mesh(geometry, material)
-    mesh.position.set(x, y, z)
-    mesh.castShadow = true
-    this.materials.push(material)
-    this.posture.add(mesh)
+  // Also changes the outfit of someone who takes a uniform.
+  wear(kind: SpecialistKind | GuardKind): void {
+    const model = modelOf(kind, this.era)
+    if (model === this.model) return
+    this.model = model
+    void loadModel(model).then((shared) => {
+      if (model === this.model) this.dress(shared.clone())
+    })
+  }
+
+  private dress(model: THREE.Object3D): void {
+    this.dispose()
+    this.posture.clear()
+    for (const mesh of meshesOf(model)) {
+      const material = (mesh.material as THREE.Material).clone()
+      mesh.material = material
+      mesh.castShadow = true
+      this.materials.push(material)
+    }
+    for (const limb of LIMBS) this.limbs.set(limb, model.getObjectByName(limb)!)
+    this.posture.add(model)
+    this.fade()
   }
 
   pose({ x, y, z, facing, moving }: Body, posture: Posture, time: number): void {
     const carried = posture === 'carried'
-    this.group.position.set(x, z + (carried ? SHOULDER : 0), y)
-    this.group.rotation.y = -(carried ? facing + Math.PI / 2 : facing)
     const flat = posture !== 'standing'
-    this.posture.rotation.z = flat ? -Math.PI / 2 : 0
-    this.posture.position.set(flat ? -0.5 : 0, flat ? 0.25 : moving ? Math.abs(Math.sin(time * 11)) * 0.07 : 0, 0)
+    this.group.position.set(x, z + (carried ? SHOULDER : 0), y)
+    this.group.rotation.y = Math.PI / 2 - (carried ? facing + Math.PI / 2 : facing)
+    this.posture.rotation.x = flat ? Math.PI / 2 : 0
+    this.posture.position.set(0, flat ? THICKNESS : 0, flat ? -HALF_HEIGHT : 0)
+    const swing = moving && !carried ? Math.sin(time * (flat ? 6 : 10)) : 0
+    for (const [limb, object] of this.limbs) object.rotation.x = swing * STRIDE[limb] * (flat ? 0.5 : 1)
   }
 
   // A guard out of sight, drawn where the team last saw them.
   remember(remembered: boolean): void {
+    if (remembered === this.remembered) return
+    this.remembered = remembered
+    this.fade()
+  }
+
+  private fade(): void {
     for (const material of this.materials) {
-      material.transparent = remembered
-      material.opacity = remembered ? 0.35 : 1
+      material.transparent = this.remembered
+      material.opacity = this.remembered ? 0.35 : 1
+      material.needsUpdate = true
     }
   }
 
   dispose(): void {
     for (const material of this.materials) material.dispose()
+    this.materials.length = 0
   }
 }

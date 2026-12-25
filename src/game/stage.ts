@@ -9,6 +9,7 @@ import { Cones } from './cones'
 import { Figure } from './figure'
 import { GuardMark } from './guardMark'
 import { createCeilings, createLevelMesh, type LevelMesh } from './levelMesh'
+import { LIGHTING } from './lighting'
 import { VisibleArea } from './visibleArea'
 
 const ELEVATION = (52 * Math.PI) / 180
@@ -81,10 +82,11 @@ export class Stage {
   ) {
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true })
     this.renderer.shadowMap.enabled = true
-    this.scene.background = new THREE.Color(0x1a2320)
-    this.scene.add(new THREE.HemisphereLight(0xdfeaf2, 0x4c5648, 1.8), ...this.sun())
+    const { background, sky, ground, ambient } = LIGHTING[mission.light]
+    this.scene.background = new THREE.Color(background)
+    this.scene.add(new THREE.HemisphereLight(sky, ground, ambient), ...this.sun())
     this.layers = [...mission.levels.map((level) => createLevelMesh(level, mission)), ...createCeilings(mission)]
-    this.figures = mission.team.map(({ specialist }) => new Figure(specialist))
+    this.figures = mission.team.map(({ specialist }) => new Figure(specialist, mission.era))
     this.cones = new Cones(mission)
     this.sight = new VisibleArea(mission)
     this.scene.add(...this.layers.map(({ group }) => group), ...this.figures.map(({ group }) => group))
@@ -97,8 +99,8 @@ export class Stage {
   }
 
   private sun(): THREE.Object3D[] {
-    const { width, height } = this.mission
-    const sun = new THREE.DirectionalLight(0xfff0d2, 2.2)
+    const { width, height, light } = this.mission
+    const sun = new THREE.DirectionalLight(LIGHTING[light].sun, LIGHTING[light].strength)
     const reach = Math.hypot(width, height) / 2 + 2
     sun.position.set(width / 2 - 12, 30, height / 2 + 8)
     sun.target.position.set(width / 2, 0, height / 2)
@@ -205,7 +207,7 @@ export class Stage {
   }
 
   private addGuard({ id, kind }: Guard) {
-    const shown = { figure: new Figure(kind), mark: new GuardMark() }
+    const shown = { figure: new Figure(kind, this.mission.era), mark: new GuardMark() }
     this.guards.set(id, shown)
     this.scene.add(shown.figure.group, shown.mark.sprite)
     return shown

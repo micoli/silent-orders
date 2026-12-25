@@ -18,7 +18,7 @@ describe('canSee on one level', () => {
   })
 
   it('loses someone who crawls behind a crate, not someone who stands', () => {
-    const crate = { model: 'crate', shape: { x: 7, y: 5, width: 1, height: 2 }, height: 0.8 }
+    const crate = { model: 'crate-long', x: 7.5, y: 6, turn: 1 }
     const field = missionOf({ levels: [{ furniture: [crate] }] })
     expect(canSee(field, eye(0, 2, 6), chest(0, 8.5, 6))).toBe(true)
     expect(canSee(field, eye(0, 2, 6), chest(0, 8.5, 6, true))).toBe(false)

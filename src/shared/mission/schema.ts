@@ -3,6 +3,8 @@ import { z } from 'zod'
 export const ERAS = ['1943', 'cold-war', '2020s'] as const
 export const SPECIALISTS = ['infiltrator', 'marksman', 'sapper', 'diver', 'spy', 'technician'] as const
 export const GUARDS = ['sentry', 'patroller', 'officer'] as const
+export const SURFACES = ['grass', 'dirt', 'sand', 'snow', 'road', 'concrete', 'wood', 'tile', 'carpet', 'metal', 'water'] as const
+export const LIGHTS = ['day', 'dusk', 'night'] as const
 export const MAX_GUARDS = 25
 export const MAX_WIDTH = 80
 export const MAX_HEIGHT = 60
@@ -20,14 +22,19 @@ const spot = z.strictObject({ level: z.number().int().min(0), x: coordinate, y: 
 const stop = spot.extend({ wait: z.number().min(0).default(0), facing: z.number().min(-360).max(360).optional() })
 
 // A room is closed by walls along its outline and by a ceiling. A wall stands on its own; a fence stops people, not sight.
+// Furniture stands on its centre, turned clockwise by quarters; its size comes from the catalogue.
 // A door is an opening in whatever wall or fence it runs along.
 const level = z.strictObject({
   floors: z.array(shape).default([]),
-  rooms: z.array(z.strictObject({ name: z.string().min(1), shape })).default([]),
+  rooms: z.array(z.strictObject({ name: z.string().min(1), shape, floor: z.enum(SURFACES).default('concrete') })).default([]),
+  // Painted over the ground in order; nobody walks on water.
+  surfaces: z.array(z.strictObject({ kind: z.enum(SURFACES), shape })).default([]),
   walls: z.array(z.strictObject({ from: pair, to: pair })).default([]),
   fences: z.array(z.strictObject({ from: pair, to: pair })).default([]),
   doors: z.array(z.strictObject({ from: pair, to: pair })).default([]),
-  furniture: z.array(z.strictObject({ model: z.string().min(1), shape: rectangle, height: z.number().positive() })).default([]),
+  furniture: z
+    .array(z.strictObject({ model: z.string().min(1), x: coordinate, y: coordinate, turn: z.number().int().min(0).max(3).default(0) }))
+    .default([]),
 })
 
 export const missionSchema = z.strictObject({
@@ -35,6 +42,8 @@ export const missionSchema = z.strictObject({
   id: z.string().regex(/^[a-z0-9-]+$/),
   name: z.strictObject({ fr: z.string().min(1), en: z.string().min(1) }),
   era: z.enum(ERAS),
+  ground: z.enum(SURFACES).default('grass'),
+  light: z.enum(LIGHTS).default('day'),
   width: z.number().int().min(4).max(MAX_WIDTH),
   height: z.number().int().min(4).max(MAX_HEIGHT),
   team: z
@@ -58,6 +67,8 @@ export type MissionJson = z.infer<typeof missionSchema>
 export type LevelJson = MissionJson['levels'][number]
 export type ShapeJson = z.infer<typeof shape>
 export type SpecialistKind = (typeof SPECIALISTS)[number]
+export type SurfaceKind = (typeof SURFACES)[number]
+export type FurnitureJson = LevelJson['furniture'][number]
 export type GuardKind = (typeof GUARDS)[number]
 export type Stop = z.infer<typeof stop>
 export type Spot = z.infer<typeof spot>

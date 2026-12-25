@@ -31,7 +31,7 @@ describe('missionProblems', () => {
   })
 
   it('refuses a start inside furniture and an extraction walled in', () => {
-    const crate = { model: 'crate', shape: { x: 1.5, y: 1.5, width: 1, height: 1 }, height: 0.8 }
+    const crate = { model: 'crate', x: 2, y: 2 }
     expect(missionProblems(planOf({ levels: [{ furniture: [crate] }] }))).toEqual(['The infiltrator does not fit at their start'])
     const vault = { name: 'vault', shape: { x: 11, y: 7, width: 5, height: 5 } }
     expect(missionProblems(planOf({ levels: [{ rooms: [vault] }] }))).toEqual([

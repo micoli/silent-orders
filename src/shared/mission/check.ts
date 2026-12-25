@@ -1,6 +1,7 @@
 import { insidePolygon, polygonProblem } from '../geometry/polygon'
 import { edgesOf, runsAlong } from '../geometry/segment'
 import { findPath } from '../space/path'
+import { CATALOG } from './catalog'
 import { compile, fits, type Mission, pointsOf, segmentOf } from './compile'
 import { MAX_GUARDS, type MissionJson, missionSchema, type ShapeJson, type Spot } from './schema'
 
@@ -8,10 +9,10 @@ const MIN_DOOR = 1
 
 const problemsOfShapes = (json: MissionJson): string[] => {
   const shapes: [string, ShapeJson][] = [
-    ...json.levels.flatMap(({ floors, rooms, furniture }, i): [string, ShapeJson][] => [
+    ...json.levels.flatMap(({ floors, rooms, surfaces }, i): [string, ShapeJson][] => [
       ...floors.map((shape, k): [string, ShapeJson] => [`Floor ${k + 1} of level ${i}`, shape]),
       ...rooms.map(({ name, shape }): [string, ShapeJson] => [`Room ${name} of level ${i}`, shape]),
-      ...furniture.map(({ model, shape }): [string, ShapeJson] => [`A ${model} of level ${i}`, shape]),
+      ...surfaces.map(({ kind, shape }, k): [string, ShapeJson] => [`Surface ${k + 1} (${kind}) of level ${i}`, shape]),
     ]),
     ['The extraction', json.extraction.shape],
   ]
@@ -22,6 +23,14 @@ const problemsOfShapes = (json: MissionJson): string[] => {
     return points.some(({ x, y }) => x > json.width || y > json.height) ? [`${name} is outside the map`] : []
   })
 }
+
+const problemsOfFurniture = (json: MissionJson): string[] =>
+  json.levels.flatMap(({ furniture }, i) =>
+    furniture.flatMap(({ model, x, y }) => {
+      if (!CATALOG.has(model)) return [`There is no model named ${model}`]
+      return x > json.width || y > json.height ? [`A ${model} of level ${i} is outside the map`] : []
+    }),
+  )
 
 const problemsOfDoors = (json: MissionJson): string[] =>
   json.levels.flatMap(({ rooms, walls, fences, doors }, i) => {
@@ -109,6 +118,7 @@ export const missionProblems = (json: MissionJson): string[] => {
     ...twice,
     ...crowd,
     ...problemsOfShapes(json),
+    ...problemsOfFurniture(json),
     ...problemsOfLevels(json),
     ...problemsOfLinks(json),
     ...problemsOfDoors(json),

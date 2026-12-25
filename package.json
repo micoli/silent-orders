@@ -6,10 +6,11 @@
   "scripts": {
     "dev": "vite --port 5260 --strictPort",
     "phone": "vite --host 0.0.0.0 --port 5261 --strictPort",
-    "build": "tsc --noEmit && vite build",
+    "build": "tsc --noEmit && tsc --noEmit -p tools/props && vite build",
     "lint": "biome ci .",
     "format": "biome check --write .",
-    "test": "vitest run"
+    "test": "vitest run",
+    "models": "node tools/props/main.ts"
   },
   "dependencies": {
     "react": "^19.3.1",
@@ -19,6 +20,7 @@
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.11",
+    "@gltf-transform/core": "^4.5.1",
     "@types/node": "^24.19.4",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",

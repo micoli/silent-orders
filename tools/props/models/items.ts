@@ -1,0 +1,56 @@
+import { box, cyl, spread, tube } from '../kit.ts'
+
+export const documents = () => [
+  box(0, 0, 0.02, 0.42, 0.32, 0.05, 'khaki'),
+  box(0.02, -0.01, 0.07, 0.36, 0.28, 0.02, 'white'),
+  box(0, 0, 0.09, 0.08, 0.33, 0.01, 'red'),
+]
+export const briefcase = () => [
+  box(0, 0, 0, 0.5, 0.16, 0.36, 'wood_dark'),
+  box(0, 0, 0.36, 0.16, 0.04, 0.06, 'black'),
+  ...spread([-0.14, 0.14], (x) => box(x, -0.085, 0.24, 0.06, 0.02, 0.06, 'gold')),
+]
+export const tapes = () => spread([[0, 0, 0], [0.05, 0.03, 0.06], [-0.03, 0.02, 0.12]] as const, ([x, y, z]) => [cyl(x, y, z, 0.22, 0.05, 'black', 14), cyl(x, y, z + 0.05, 0.07, 0.01, 'steel', 8)]) // biome-ignore format: reels
+export const laptop = () => [
+  box(0, 0, 0, 0.46, 0.32, 0.03, 'steel'),
+  box(0, 0.16, 0.02, 0.46, 0.03, 0.32, 'black'),
+  box(0, 0.14, 0.05, 0.4, 0.01, 0.26, 'screen'),
+]
+export const codebook = () => [
+  box(0, 0, 0, 0.36, 0.28, 0.09, 'navy'),
+  box(0.02, 0, 0.015, 0.34, 0.26, 0.06, 'cream'),
+  box(0, 0, 0.09, 0.2, 0.05, 0.005, 'gold'),
+]
+export const vial = () => [
+  box(0, 0, 0, 0.4, 0.24, 0.12, 'steel'),
+  ...spread([-0.12, 0, 0.12], (x) => cyl(x, 0, 0.1, 0.04, 0.22, 'screen', 8)),
+]
+export const painting = () => [
+  box(0, 0, 0.02, 0.9, 0.08, 0.7, 'gold'),
+  box(0, -0.045, 0.09, 0.76, 0.01, 0.56, 'blue'),
+  box(0, -0.05, 0.09, 0.76, 0.01, 0.2, 'leaf'),
+]
+export const key = () => [
+  tube(0, 0, 0.06, 0.04, 0.34, 'gold', 'X', 6),
+  cyl(-0.2, 0, 0.03, 0.1, 0.06, 'gold', 8),
+  box(0.14, -0.06, 0.04, 0.05, 0.1, 0.04, 'gold'),
+]
+// What the sapper leaves behind.
+export const trap = () => [
+  cyl(0, 0, 0, 0.3, 0.05, 'iron', 10),
+  ...spread([0, 60, 120, 180, 240, 300], (a) =>
+    cyl(Math.cos((a * Math.PI) / 180) * 0.26, Math.sin((a * Math.PI) / 180) * 0.26, 0.05, 0.05, 0.14, 'steel', 4, 0.005),
+  ),
+]
+export const charge = () => [
+  ...spread([-0.1, 0, 0.1], (x) => tube(x, 0, 0.09, 0.06, 0.36, 'red', 'Y', 8)),
+  box(0, 0, 0.12, 0.2, 0.16, 0.08, 'black'),
+  box(0, -0.03, 0.2, 0.08, 0.05, 0.02, 'alert'),
+]
+export const grenade = () => [cyl(0, 0, 0, 0.08, 0.16, 'olive_dark', 8), cyl(0, 0, 0.16, 0.04, 0.05, 'steel', 6)]
+export const rubble = () => [
+  cyl(0, 0, 0, 0.8, 0.25, 'stone_dark', 7, 0.4),
+  box(0.4, 0.2, 0.1, 0.5, 0.12, 0.3, 'iron'),
+  box(-0.3, -0.3, 0.05, 0.3, 0.4, 0.3, 'black'),
+  box(-0.1, 0.4, 0.05, 0.2, 0.5, 0.2, 'iron'),
+]
