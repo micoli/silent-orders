@@ -277,3 +277,23 @@ describe('a round', () => {
     expect(play()).toBe(play())
   })
 })
+
+describe('steps beside a guard', () => {
+  const pass = (more: { crawling?: boolean; uniform?: boolean; y?: number; walls?: object[] } = {}) => {
+    const { crawling, uniform, y = 11.5, walls = [] } = more
+    const world = worldOf({ team: [{ specialist: 'spy', start: at(6, y) }, { specialist: 'sapper', start: at(1, 23) }], guards: [sentry(10, 10, 0)], levels: [{ walls }] }) // biome-ignore format: a plan
+    if (crawling) world.order('spy', { do: 'crawl' })
+    if (uniform) world.specialists[0]!.uniform = 'guard'
+    world.walkTo('spy', at(10, y))
+    run(world, 4, () => world.guards[0]!.state !== 'calm')
+    return world.guards[0]!.state
+  }
+
+  it('catch their attention from behind', () => expect(pass()).toBe('suspicion'))
+  it('are not heard when crawling, in uniform or a little further', () => {
+    expect(pass({ crawling: true })).toBe('calm')
+    expect(pass({ uniform: true })).toBe('calm')
+    expect(pass({ y: 13 })).toBe('calm')
+  })
+  it('are not heard through a wall', () => expect(pass({ walls: [{ from: [2, 10.8], to: [14, 10.8] }] })).toBe('calm'))
+})

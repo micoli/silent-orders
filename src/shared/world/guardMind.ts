@@ -2,8 +2,9 @@ import { angleGap, angleTo, radians } from '../geometry/angle'
 import { distance, insidePolygon } from '../geometry/polygon'
 import type { Spot } from '../mission/schema'
 import { nearestFree } from '../space/path'
+import { canSee } from '../space/sight'
 import { advance, halt, near, sendTo, spotOf } from './body'
-import { type Guard, zoneOf } from './guard'
+import { type Guard, guardEye, zoneOf } from './guard'
 import {
   ALARM_REACH,
   DETECTION_SECONDS,
@@ -21,7 +22,7 @@ import {
   TALK_SECONDS,
   WEARY_SECONDS,
 } from './rules'
-import type { Specialist } from './specialist'
+import { chestOf, type Specialist } from './specialist'
 import type { World } from './world'
 
 const TURN = { calm: 4, suspicion: 5, alert: 8, search: 7 }
@@ -82,6 +83,22 @@ export const hear = (world: World, guard: Guard, at: Spot): void => {
   guard.focus = spotOf(at)
   if (guard.state === 'calm') guard.state = 'suspicion'
   if (!sendTo(world.mission, guard, nearestFree(world.mission, at) ?? at)) halt(guard)
+}
+
+// Someone upright right beside a guard is heard, wherever the guard looks. A last leap to act is too quick for that.
+export const hearSteps = (world: World, who: Specialist): void => {
+  if (!who.moving || who.running || who.crawling || who.rose || who.climbed || (who.uniform && !isGivenAway(world, who))) return
+  const heard = world.guards.filter(
+    (guard) =>
+      guard.condition === 'up' &&
+      guard.state !== 'alert' &&
+      guard.level === who.level &&
+      distance(guard, who) <= NOISE.walk &&
+      canSee(world.mission, guardEye(guard), chestOf(who, false)),
+  )
+  if (!heard.length) return
+  world.noises.push({ ...spotOf(who), z: who.z, radius: NOISE.walk, age: 0 })
+  for (const guard of heard) hear(world, guard, who)
 }
 
 const isGivenAway = (world: World, who: Specialist): boolean => {

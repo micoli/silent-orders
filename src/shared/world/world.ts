@@ -6,7 +6,7 @@ import { canSee } from '../space/sight'
 import { advance, type Body, halt, heightOf, near, sendTo, spotOf } from './body'
 import type { Ability, Command } from './commands'
 import { type Guard, guardsOf, newGuard } from './guard'
-import { hear, startSearch, stepGuard } from './guardMind'
+import { hear, hearSteps, startSearch, stepGuard } from './guardMind'
 import { type Candidate, candidatesFor, hurtGuard, isAble, isPossible, pursue } from './orders'
 import {
   ALARM_SECONDS,
@@ -402,7 +402,10 @@ export class World {
     this.footstep -= seconds
     if (this.footstep > 0) return
     this.footstep = FOOTSTEP_SECONDS
-    for (const who of this.specialists) if (who.running && who.moving) this.makeNoise(who, NOISE.run)
+    for (const who of this.specialists) {
+      if (who.running && who.moving) this.makeNoise(who, NOISE.run)
+      hearSteps(this, who)
+    }
   }
 
   private hasLeft({ reinforcement, condition, state, legs, patrol, ...at }: Guard): boolean {

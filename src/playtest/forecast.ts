@@ -6,7 +6,7 @@ import type { Spot } from '../shared/mission/schema'
 import { canSee } from '../shared/space/sight'
 import { heightOf } from '../shared/world/body'
 import { type Guard, guardEye } from '../shared/world/guard'
-import { CHEST, CONE, OFFICER_EXPOSES, TICK_SECONDS } from '../shared/world/rules'
+import { CHEST, CONE, NOISE, OFFICER_EXPOSES, TICK_SECONDS } from '../shared/world/rules'
 import type { Uniform } from '../shared/world/specialist'
 import { World } from '../shared/world/world'
 
@@ -14,7 +14,7 @@ export const FRAME = 0.25
 const HORIZON = 120
 const TICKS = Math.round(FRAME / TICK_SECONDS)
 // What a careful player leaves between them and a cone.
-const SPARE = { cells: 0.5, angle: radians(6) }
+const SPARE = { cells: 0.5, steps: 0.4, angle: radians(6) }
 
 type Watcher = Pick<Guard, 'id' | 'kind' | 'level' | 'x' | 'y' | 'z' | 'facing' | 'condition' | 'state'>
 
@@ -163,7 +163,8 @@ export class Forecast {
       if (disguised && guard.kind !== 'officer') continue
       const [dx, dy] = [spot.x - guard.x, spot.y - guard.y]
       const gap = dx * dx + dy * dy
-      if (gap > reach * reach || (gap > 1 && dx * ahead.x + dy * ahead.y < CONE_COSINE * Math.sqrt(gap))) continue
+      const heard = !look.crawling && !disguised && Math.abs(guard.z - spot.z) < 1 && gap <= (NOISE.walk + SPARE.steps) ** 2
+      if (gap > reach * reach || (gap > 1 && !heard && dx * ahead.x + dy * ahead.y < CONE_COSINE * Math.sqrt(gap))) continue
       let seen = sight.get(key)
       if (seen === undefined) {
         const eye = guardEye(guard as Guard)

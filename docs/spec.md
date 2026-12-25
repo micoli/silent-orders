@@ -37,11 +37,11 @@ Three kinds: sentry, patroller, officer.
 | State | Entered when | Behaviour |
 |---|---|---|
 | Calm | Start, or a search that finds nothing | Holds the post or follows the patrol |
-| Suspicion | Noise, partial detection | Goes to look |
+| Suspicion | Noise, steps right beside them, partial detection | Goes to look |
 | Alert | Full detection, body found | Fights, or runs to an alarm |
 | Search | Target lost | Looks around the last known position |
 
-A guard who reaches an alarm calls reinforcements. The near zone of a vision cone notices anyone; the far zone only a standing specialist. Vision cones are shown by default and can be hidden with a button; a long press on a guard shows only that guard's. Someone crawling stands up by themself at the last moment when an order takes it (knife, stun, carry, talk, or a shot or a throw over cover), and lies down again after it. While the selected specialist crawls, a cone shows only what still threatens them: the near zone, cut by low cover.
+A guard who reaches an alarm calls reinforcements. The near zone of a vision cone notices anyone; the far zone only a standing specialist. Vision cones are shown by default and can be hidden with a button; a long press on a guard shows only that guard's. A guard hears someone walking within two cells wherever they look, unless a wall stands between them, the walker crawls, or a uniform makes them one of their own. Someone crawling stands up by themself at the last moment when an order takes it (knife, stun, carry, talk, or a shot or a throw over cover), and lies down again after it. While the selected specialist crawls, a cone shows only what still threatens them: the near zone, cut by low cover.
 
 The extraction is sealed while a guard is in alert or search.
 
@@ -56,7 +56,7 @@ Kept in a single rules file and tuned by playing.
 | Vision cone | 6 cells near, 12 far, 70° |
 | Full detection | 0.5 s near, 2 s far |
 | Search | 30 s |
-| Noise, run / pistol | 5 / 15 cells |
+| Noise, walk / run / pistol | 2 (nothing in between) / 5 / 15 cells |
 | Officer exposing the spy | 4 cells, 2 s |
 
 ## Playing together

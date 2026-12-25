@@ -141,14 +141,31 @@
       "do": "walk",
       "to": {
         "level": 0,
-        "x": 26.1,
-        "y": 8.5
+        "x": 22,
+        "y": 8
       },
       "running": false
     },
     "text": {
-      "fr": "Il traverse la réserve vers la porte est, sans croiser le regard de l’officier.",
-      "en": "He crosses the store to the east door, out of the officer’s sight."
+      "fr": "Il entre dans la réserve et longe le mur nord : à deux pas de l’officier, on l’entendrait marcher.",
+      "en": "He enters the store and keeps to the north wall: two paces from the officer, his steps would be heard."
+    }
+  },
+  {
+    "tick": 1195,
+    "who": "infiltrator",
+    "command": {
+      "do": "walk",
+      "to": {
+        "level": 0,
+        "x": 26.1,
+        "y": 8.4
+      },
+      "running": false
+    },
+    "text": {
+      "fr": "L’officier regarde vers l’est, un peu plus bas. L’infiltrateur se glisse jusqu’à la porte, hors de son cône.",
+      "en": "The officer looks east, further down. The infiltrator slips to the door, outside his cone."
     }
   },
   {
@@ -186,14 +203,14 @@
       "do": "walk",
       "to": {
         "level": 0,
-        "x": 28.5,
-        "y": 5.6
+        "x": 22,
+        "y": 8
       },
       "running": false
     },
     "text": {
-      "fr": "La première patrouille remonte vers le nord. L’espion prend le même chemin que l’infiltrateur.",
-      "en": "The first patrol goes back north. The spy takes the same way as the infiltrator."
+      "fr": "La première patrouille remonte vers le nord. L’espion prend le même chemin que l’infiltrateur, sans s’approcher de l’officier.",
+      "en": "The first patrol goes back north. The spy takes the same way as the infiltrator, keeping clear of the officer."
     }
   },
   {
@@ -214,14 +231,31 @@
     }
   },
   {
-    "tick": 1706,
+    "tick": 1690,
+    "who": "spy",
+    "command": {
+      "do": "walk",
+      "to": {
+        "level": 0,
+        "x": 28.5,
+        "y": 5.6
+      },
+      "running": false
+    },
+    "text": {
+      "fr": "L’officier a toujours le regard ailleurs. L’espion sort par la porte est et gagne la zone bleue.",
+      "en": "The officer still looks elsewhere. The spy leaves by the east door and reaches the blue zone."
+    }
+  },
+  {
+    "tick": 1720,
     "who": "spy",
     "command": {
       "do": "crawl"
     },
     "text": {
-      "fr": "L’espion arrive près de la zone bleue. Il finit en rampant, à l’abri des regards.",
-      "en": "The spy gets close to the blue zone. He crawls the rest, out of sight."
+      "fr": "Il finit en rampant : la patrouille de l’est n’est pas loin.",
+      "en": "He crawls the rest: the east patrol is not far."
     }
   },
   {

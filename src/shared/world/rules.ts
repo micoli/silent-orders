@@ -26,7 +26,8 @@ export const SEARCH_RADIUS = 5
 export const LOST_SECONDS = 1.5
 export const GUARD_SPEED = { calm: 1.5, suspicion: 1.9, alert: 3.2, search: 2.1 }
 
-export const NOISE = { run: 5, shot: 15, blast: 20 }
+// Steps are only heard with nothing in between.
+export const NOISE = { walk: 2, run: 5, shot: 15, blast: 20 }
 
 export const GUARD_FIRE = { seconds: 0.7, damage: 34, range: 7 }
 export const ALARM_SECONDS = 45
