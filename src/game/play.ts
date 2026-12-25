@@ -10,6 +10,7 @@ import type { Specialist, Uniform } from '../shared/world/specialist'
 import type { Outcome, World, WorldState } from '../shared/world/world'
 import type { Driver } from './driver'
 import { listenGestures } from './gestures'
+import { LessonDriver, type LessonStep } from './lesson'
 import { LocalDriver } from './localDriver'
 import { keepMedals } from './medalBox'
 import { dropSave, keepSave } from './saves'
@@ -26,6 +27,9 @@ const NOTICE_SECONDS = 2.5
 const AIM_PACE = 0.3
 // Shown only when there is someone or something to use them on.
 const OCCASIONAL: Ability[] = ['take', 'heal', 'revive']
+
+// How fast the view goes to what a lesson shows, per second.
+const GLIDE = 3
 
 export type Notice = 'unreachable' | 'noTarget' | 'missed' | 'gone' | 'notYours' | 'saved' | 'notSaved' | 'loaded'
 
@@ -64,6 +68,8 @@ export interface PlayState {
   sealed: boolean
   objectives: { index: number; done: boolean }[]
   outcome: Outcome
+  // What a lesson is showing.
+  lesson: { step: LessonStep | null; number: number; count: number; reading: boolean; hurried: boolean; crawling: boolean } | null
   summary: { seconds: number; alerts: number; alarms: number; killed: number; stunned: number; saves: number; medals: Medal[] } | null
 }
 
@@ -82,6 +88,8 @@ const blend = <T extends Body>(before: T | undefined, after: T, t: number): T =>
 export class Play {
   readonly mission: Mission
   private readonly driver: Driver
+  // Set when the game is a lesson to be watched.
+  private readonly guide: LessonDriver | null
   private readonly listeners = new Set<() => void>()
   private stage: Stage | null = null
   private selected = 0
@@ -107,8 +115,9 @@ export class Play {
   ) {
     this.mission = compile(json)
     this.driver = driver ?? new LocalDriver(this.mission, saved)
-    this.paused = !this.driver.shared
-    this.started = this.driver.shared || this.world.time > 0
+    this.guide = this.driver instanceof LessonDriver ? this.driver : null
+    this.paused = !this.driver.shared && !this.guide
+    this.started = this.driver.shared || !!this.guide || this.world.time > 0
     this.selected = Math.max(
       0,
       this.world.specialists.findIndex(({ kind }) => this.driver.owns(kind)),
@@ -165,7 +174,7 @@ export class Play {
 
   // Alone, leaving the game keeps it for later.
   private keep(): void {
-    if (this.driver.shared || !this.started) return
+    if (this.driver.shared || this.guide || !this.started) return
     if (this.world.outcome === 'playing') keepSave(this.mission.id, 'auto', this.world.save())
     else dropSave(this.mission.id, 'auto')
   }
@@ -268,6 +277,12 @@ export class Play {
     this.refresh()
   }
 
+  // In a lesson, goes straight to the next order.
+  skip(): void {
+    if (this.paused) this.resume()
+    this.guide?.skip()
+  }
+
   dropBody(): void {
     this.perform({ do: 'drop' })
     this.refresh()
@@ -335,7 +350,7 @@ export class Play {
   }
 
   private tap(at: Point, pointer: 'touch' | 'mouse', double: boolean): void {
-    if (this.paused || this.world.outcome !== 'playing' || !this.stage) return
+    if (this.guide || this.paused || this.world.outcome !== 'playing' || !this.stage) return
     if (this.armed !== null) return this.aim(at, AIM_REACH[pointer])
     const mates = this.world.specialists
       .map((body, id) => ({ id, body }))
@@ -401,8 +416,9 @@ export class Play {
 
   private frame(stage: Stage, seconds: number): void {
     this.clock += seconds
-    const slowed = this.armed !== null && !this.driver.shared
+    const slowed = this.armed !== null && !this.driver.shared && !this.guide
     const t = this.driver.advance(this.paused ? 0 : seconds * (slowed ? AIM_PACE : 1))
+    if (this.guide && !this.paused) this.present(this.guide, stage, seconds)
     if (this.current.level !== this.followed) this.follow()
     if (this.armed !== null && !this.world.can(this.current.kind, this.armed)) this.disarm()
     if (!this.world.guards.some(({ id, condition }) => id === this.watched && condition === 'up')) this.watched = null
@@ -429,7 +445,28 @@ export class Play {
     )
   }
 
+  // Shows an order as if the player were about to give it, and keeps who gets it in view.
+  private present({ steps, index, reading }: LessonDriver, stage: Stage, seconds: number): void {
+    const step = steps[index]
+    if (!step) return
+    this.selected = this.world.specialists.findIndex(({ kind }) => kind === step.who)
+    this.disarm()
+    if (reading && 'target' in step.command) {
+      this.armed = step.command.do
+      this.pending = step.command
+    }
+    const [goal = this.current] = this.targets()
+    const near = 1 - Math.exp(-seconds * GLIDE)
+    const towards = (from: number, a: number, b: number) => from + ((a + b) / 2 - from) * near
+    stage.centreOn({
+      x: towards(stage.centre.x, this.current.x, goal.x),
+      y: towards(stage.centre.y, this.current.y, goal.y),
+    })
+  }
+
   private targets(): (Point & { z: number })[] {
+    const shown = this.guide?.reading ? this.guide.steps[this.guide.index]!.command : null
+    if (shown?.do === 'walk') return [this.highOf(shown.to)]
     if (this.pending && 'at' in this.pending.target) return [this.highOf(this.pending.target.at)]
     if (this.armed === null) return []
     const chosen = JSON.stringify(this.pending?.target)
@@ -485,7 +522,7 @@ export class Play {
           return { ability, able: this.driver.owns(own) && world.can(own, ability), left: supply ? supplies[supply] : null }
         }),
       armed: this.armed,
-      confirming: this.pending !== null,
+      confirming: this.pending !== null && !!ABILITIES[this.pending.do].confirm,
       planning: this.planning,
       canLoad: this.driver.canLoad,
       shared: this.driver.shared,
@@ -500,6 +537,7 @@ export class Play {
       sealed,
       objectives: world.mission.objectives.map((_, index) => ({ index, done: world.isDone(index) })),
       outcome,
+      lesson: this.guide && this.describeLesson(this.guide),
       summary:
         outcome === 'playing'
           ? null
@@ -507,10 +545,15 @@ export class Play {
     }
   }
 
+  private describeLesson({ steps, index, reading, hurried }: LessonDriver): PlayState['lesson'] {
+    const crawling = this.current.crawling
+    return { step: steps[index] ?? null, number: index + 1, count: steps.length, reading, hurried, crawling }
+  }
+
   private refresh(): void {
     const next = this.describe()
     if (JSON.stringify(next) === JSON.stringify(this.state)) return
-    if (next.outcome === 'won' && this.state.outcome !== 'won') keepMedals(this.mission.id, next.summary!.medals)
+    if (!this.guide && next.outcome === 'won' && this.state.outcome !== 'won') keepMedals(this.mission.id, next.summary!.medals)
     this.state = next
     for (const listener of this.listeners) listener()
   }

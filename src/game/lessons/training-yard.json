@@ -1,0 +1,261 @@
+[
+  {
+    "tick": 20,
+    "who": "sapper",
+    "command": {
+      "do": "crawl"
+    },
+    "text": {
+      "fr": "Le sapeur se couche. En rampant, on ne le remarque pas dans la partie jaune des cônes.",
+      "en": "The sapper gets down. Crawling, nobody notices him in the yellow part of the cones."
+    }
+  },
+  {
+    "tick": 99,
+    "who": "sapper",
+    "command": {
+      "do": "walk",
+      "to": {
+        "level": 0,
+        "x": 4.5,
+        "y": 15.4
+      },
+      "running": false
+    },
+    "text": {
+      "fr": "La patrouille s’avance vers le sud. Il rampe jusqu’au passage dans la clôture.",
+      "en": "The patrol comes south. He crawls to the gap in the fence."
+    }
+  },
+  {
+    "tick": 183,
+    "who": "sapper",
+    "command": {
+      "do": "crawl"
+    },
+    "text": {
+      "fr": "La patrouille est passée : il se relève. Debout, on va plus vite.",
+      "en": "The patrol has gone by: he stands up. Walking is faster."
+    }
+  },
+  {
+    "tick": 191,
+    "who": "sapper",
+    "command": {
+      "do": "walk",
+      "to": {
+        "level": 0,
+        "x": 3.9,
+        "y": 6
+      },
+      "running": false
+    },
+    "text": {
+      "fr": "Il file au générateur, juste sous la sentinelle perchée, qui regarde ailleurs.",
+      "en": "He heads for the generator, right below the sentry on the platform, who looks elsewhere."
+    }
+  },
+  {
+    "tick": 290,
+    "who": "sapper",
+    "command": {
+      "do": "charge",
+      "target": {
+        "objective": 1
+      }
+    },
+    "text": {
+      "fr": "Il pose la charge sur le générateur. Elle explose vingt secondes plus tard.",
+      "en": "He sets the charge on the generator. It goes off twenty seconds later."
+    }
+  },
+  {
+    "tick": 363,
+    "who": "sapper",
+    "command": {
+      "do": "walk",
+      "to": {
+        "level": 0,
+        "x": 3.4,
+        "y": 12.9
+      },
+      "running": false
+    },
+    "text": {
+      "fr": "Il s’écarte pour échapper au souffle, puis attend. L’explosion va attirer les gardes.",
+      "en": "He moves away from the blast, then waits. The explosion will draw the guards."
+    }
+  },
+  {
+    "tick": 889,
+    "who": "infiltrator",
+    "command": {
+      "do": "walk",
+      "to": {
+        "level": 0,
+        "x": 16.6,
+        "y": 15.1
+      },
+      "running": false
+    },
+    "text": {
+      "fr": "Le bruit a attiré la patrouille et la sentinelle au générateur. L’infiltrateur en profite pour gagner la porte sud du poste radio.",
+      "en": "The noise drew the patrol and the sentry to the generator. The infiltrator uses it to reach the south door of the radio room."
+    }
+  },
+  {
+    "tick": 1063,
+    "who": "infiltrator",
+    "command": {
+      "do": "walk",
+      "to": {
+        "level": 0,
+        "x": 18.5,
+        "y": 9.4
+      },
+      "running": false
+    },
+    "text": {
+      "fr": "L’officier repart vers la réserve. L’infiltrateur entre derrière lui.",
+      "en": "The officer leaves for the store. The infiltrator goes in behind him."
+    }
+  },
+  {
+    "tick": 1105,
+    "who": "infiltrator",
+    "command": {
+      "do": "take",
+      "target": {
+        "objective": 0
+      }
+    },
+    "text": {
+      "fr": "Il prend les bandes sur le bureau.",
+      "en": "He takes the tapes from the desk."
+    }
+  },
+  {
+    "tick": 1127,
+    "who": "infiltrator",
+    "command": {
+      "do": "walk",
+      "to": {
+        "level": 0,
+        "x": 26.1,
+        "y": 8.5
+      },
+      "running": false
+    },
+    "text": {
+      "fr": "Il traverse la réserve vers la porte est, sans croiser le regard de l’officier.",
+      "en": "He crosses the store to the east door, out of the officer’s sight."
+    }
+  },
+  {
+    "tick": 1307,
+    "who": "infiltrator",
+    "command": {
+      "do": "walk",
+      "to": {
+        "level": 0,
+        "x": 28.5,
+        "y": 5.4
+      },
+      "running": false
+    },
+    "text": {
+      "fr": "À l’est, la patrouille repart vers le sud. Il gagne la zone bleue, celle de l’extraction.",
+      "en": "To the east, the patrol turns south. He reaches the blue zone, where the team leaves."
+    }
+  },
+  {
+    "tick": 1392,
+    "who": "infiltrator",
+    "command": {
+      "do": "crawl"
+    },
+    "text": {
+      "fr": "Il se couche dans la zone bleue : la patrouille de l’est reviendra par ici.",
+      "en": "He gets down in the blue zone: the east patrol will come back this way."
+    }
+  },
+  {
+    "tick": 1484,
+    "who": "spy",
+    "command": {
+      "do": "walk",
+      "to": {
+        "level": 0,
+        "x": 28.5,
+        "y": 5.6
+      },
+      "running": false
+    },
+    "text": {
+      "fr": "La première patrouille remonte vers le nord. L’espion prend le même chemin que l’infiltrateur.",
+      "en": "The first patrol goes back north. The spy takes the same way as the infiltrator."
+    }
+  },
+  {
+    "tick": 1676,
+    "who": "sapper",
+    "command": {
+      "do": "walk",
+      "to": {
+        "level": 0,
+        "x": 10.6,
+        "y": 5.4
+      },
+      "running": false
+    },
+    "text": {
+      "fr": "La patrouille redescend vers le sud. Le sapeur quitte sa cachette et passe par le nord.",
+      "en": "The patrol goes south again. The sapper leaves his shelter and goes round by the north."
+    }
+  },
+  {
+    "tick": 1706,
+    "who": "spy",
+    "command": {
+      "do": "crawl"
+    },
+    "text": {
+      "fr": "L’espion arrive près de la zone bleue. Il finit en rampant, à l’abri des regards.",
+      "en": "The spy gets close to the blue zone. He crawls the rest, out of sight."
+    }
+  },
+  {
+    "tick": 1793,
+    "who": "sapper",
+    "command": {
+      "do": "walk",
+      "to": {
+        "level": 0,
+        "x": 22.4,
+        "y": 5.4
+      },
+      "running": false
+    },
+    "text": {
+      "fr": "Les deux patrouilles sont au sud. Le sapeur longe le bâtiment.",
+      "en": "Both patrols are in the south. The sapper goes along the building."
+    }
+  },
+  {
+    "tick": 1944,
+    "who": "sapper",
+    "command": {
+      "do": "walk",
+      "to": {
+        "level": 0,
+        "x": 28.5,
+        "y": 4.9
+      },
+      "running": false
+    },
+    "text": {
+      "fr": "Il rejoint les autres. Objectifs atteints et équipe au complet dans la zone bleue : mission gagnée.",
+      "en": "He joins the others. Goals reached and the whole team in the blue zone: the mission is won."
+    }
+  }
+]

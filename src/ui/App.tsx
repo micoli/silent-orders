@@ -15,6 +15,7 @@ const loadRooms = () => import('../net/rooms')
 
 export const App = () => {
   const [mission, setMission] = useState<MissionJson | null>(null)
+  const [shown, setShown] = useState(false)
   const [room, setRoom] = useState<OpenRoom | null>(null)
 
   useEffect(() => {
@@ -43,6 +44,11 @@ export const App = () => {
   }
 
   if (room) return <Room code={room.code} session={room.session} onLeave={leave} />
-  if (mission) return <SoloGame json={mission} onQuit={() => setMission(null)} />
-  return <Home onAlone={(id) => setMission(missionById(id) ?? null)} onHost={host} onJoin={join} />
+  const open = (id: string, asLesson: boolean) => {
+    setShown(asLesson)
+    setMission(missionById(id) ?? null)
+  }
+
+  if (mission) return <SoloGame json={mission} shown={shown} onQuit={() => setMission(null)} />
+  return <Home onAlone={(id) => open(id, false)} onShow={(id) => open(id, true)} onHost={host} onJoin={join} />
 }

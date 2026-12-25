@@ -24,12 +24,14 @@ interface Props {
   // Absent when only the host may.
   onReplay?: () => void
   onQuit: () => void
+  // Present when the mission has a lesson to watch.
+  onShow?: () => void
   players?: Partial<Record<SpecialistKind, string>>
   // What a shared game adds above the actions.
   extra?: ReactNode
 }
 
-export const MissionScreen = ({ play, onReplay, onQuit, players, extra }: Props) => {
+export const MissionScreen = ({ play, onReplay, onQuit, onShow, players, extra }: Props) => {
   const state = useSyncExternalStore(play.subscribe, play.getState)
   const { summary } = state
   const { json } = play
@@ -74,6 +76,7 @@ export const MissionScreen = ({ play, onReplay, onQuit, players, extra }: Props)
           button={state.started ? texts.resume : texts.inPosition}
           onButton={() => play.resume()}
           others={[
+            ...(onShow ? [{ label: texts.showMe, onUse: onShow }] : []),
             ...(state.started && onReplay ? [{ label: texts.restart, onUse: onReplay }] : []),
             { label: state.started ? texts.leave : texts.back, onUse: onQuit },
           ]}

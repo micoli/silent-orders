@@ -10,11 +10,12 @@ import { TogetherForm } from './TogetherForm'
 
 interface Props {
   onAlone: (mission: string) => void
+  onShow: (mission: string) => void
   onHost: (arrival: Arrival) => void
   onJoin: (code: string, arrival: Arrival) => void
 }
 
-export const Home = ({ onAlone, onHost, onJoin }: Props) => {
+export const Home = ({ onAlone, onShow, onHost, onJoin }: Props) => {
   const [screen, setScreen] = useState<'title' | 'operations' | 'together'>(invitedTo() ? 'together' : 'title')
   const back = () => setScreen('title')
   return (
@@ -23,7 +24,7 @@ export const Home = ({ onAlone, onHost, onJoin }: Props) => {
       {screen === 'title' && (
         <Title onPlay={onAlone} onOperations={() => setScreen('operations')} onTogether={() => setScreen('together')} />
       )}
-      {screen === 'operations' && <Operations onPlay={onAlone} onBack={back} />}
+      {screen === 'operations' && <Operations onPlay={onAlone} onShow={onShow} onBack={back} />}
       {screen === 'together' && (
         <div className="screen narrow">
           <header>

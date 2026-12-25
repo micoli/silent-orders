@@ -12,6 +12,7 @@ type Tool =
   | 'rotateLeft'
   | 'rotateRight'
   | 'pause'
+  | 'play'
   | 'up'
   | 'down'
   | 'back'
@@ -55,6 +56,7 @@ export const ICON_PATHS: Record<IconName, string> = {
   rotateLeft: 'M8 4.500L4 8.500l4 4M4 8.500h10.500a5.500 5.500 0 0 1 0 11H9',
   rotateRight: 'M16 4.500l4 4-4 4M20 8.500H9.500a5.500 5.500 0 0 0 0 11H15',
   pause: 'M8.500 5v14M15.500 5v14',
+  play: 'M7 4.500l12 7.500-12 7.500z',
   up: 'M5 15l7-7 7 7',
   down: 'M5 9l7 7 7-7',
   back: 'M15 5l-7 7 7 7',
