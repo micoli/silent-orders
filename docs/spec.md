@@ -139,6 +139,7 @@ The mission check guarantees that every objective can be reached with the team's
 ## Technique
 
 - TypeScript, React, Three.js, Vite, Vitest, Biome; `@micoli/p2p-game` for the network. Published on GitHub Pages, in French and English, under the MIT licence.
+- The game can be installed as an app, and starts without a network to play alone.
 - Rules are pure TypeScript, tested without a browser. No rule in the interface or the rendering.
 - The host holds the only authoritative world, simulated at 20 Hz, which can be saved and restored for host migration.
 - `@micoli/p2p-game` keeps the whole hosted game on the device of the host, who finds it again by opening the same address within a day. The save tree of the players is part of that game.
