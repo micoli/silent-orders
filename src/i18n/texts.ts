@@ -100,6 +100,7 @@ const fr = {
   eras: { '1943': '1943', 'cold-war': 'Guerre froide', '2020s': 'Années 2020' },
   votes: (save: string, count: number, present: number) => `Recharger « ${save} » ? ${count}/${present}`,
   won: 'Mission accomplie',
+  done: 'Réussie',
   lost: 'Mission échouée',
   help: [
     'Touche le sol : marcher. Double toucher : courir, mais ça s’entend.',
@@ -284,6 +285,7 @@ const en: Texts = {
   eras: { '1943': '1943', 'cold-war': 'Cold War', '2020s': '2020s' },
   votes: (save, count, present) => `Load “${save}”? ${count}/${present}`,
   won: 'Mission accomplished',
+  done: 'Done',
   lost: 'Mission failed',
   help: [
     'Tap the ground to walk. Double tap to run, but it can be heard.',

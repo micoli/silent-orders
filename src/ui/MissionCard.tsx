@@ -22,6 +22,7 @@ export const MissionCard = ({ mission, chosen, onChoose }: Props) => {
           {texts.eras[mission.era]}
         </small>
       </span>
+      {won && <span className="stamp won">{texts.done}</span>}
       {won && <Medals earned={won} small />}
     </button>
   )
