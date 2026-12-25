@@ -1,0 +1,228 @@
+{
+  "format": 1,
+  "id": "dam",
+  "name": { "fr": "Le barrage", "en": "The dam" },
+  "era": "1943",
+  "ground": "grass",
+  "light": "night",
+  "width": 72,
+  "height": 40,
+  "rank": 18,
+  "briefing": {
+    "fr": "Une crête de béton large de trois pas, deux turbines au bout, et de l’eau des deux côtés. Il n’y a qu’un chemin, et ils le surveillent.",
+    "en": "A concrete crest three steps wide, two turbines at the far end and water on both sides. There is only one way, and they watch it."
+  },
+  "par": 600,
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 3, "y": 6 } },
+    { "specialist": "sapper", "start": { "level": 0, "x": 4.5, "y": 5 } },
+    { "specialist": "spy", "start": { "level": 0, "x": 3, "y": 8 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "name": "power house", "shape": { "x": 58, "y": 9, "width": 10, "height": 8 }, "floor": "concrete" },
+        { "name": "offices", "shape": { "x": 58, "y": 22, "width": 9, "height": 7 }, "floor": "tile" },
+        { "name": "gatehouse", "shape": { "x": 13, "y": 10.5, "width": 4, "height": 4 }, "floor": "wood" }
+      ],
+      "surfaces": [
+        { "kind": "water", "shape": { "x": 20, "y": 0, "width": 30, "height": 15 } },
+        { "kind": "water", "shape": { "x": 20, "y": 21, "width": 30, "height": 19 } },
+        { "kind": "concrete", "shape": { "x": 18, "y": 15, "width": 34, "height": 6 } },
+        { "kind": "concrete", "shape": { "x": 50, "y": 8, "width": 20, "height": 24 } }
+      ],
+      "fences": [
+        { "from": [12, 9], "to": [18, 9] },
+        { "from": [18, 9], "to": [18, 27] },
+        { "from": [18, 27], "to": [12, 27] },
+        { "from": [12, 27], "to": [12, 9] },
+        { "from": [52, 4], "to": [70, 4] },
+        { "from": [70, 4], "to": [70, 36] },
+        { "from": [70, 36], "to": [52, 36] },
+        { "from": [52, 36], "to": [52, 21] },
+        { "from": [52, 15], "to": [52, 4] }
+      ],
+      "doors": [
+        { "from": [12, 16], "to": [12, 19] },
+        { "from": [18, 16], "to": [18, 19] },
+        { "from": [58, 12], "to": [58, 13.5] },
+        { "from": [62, 17], "to": [63.5, 17] },
+        { "from": [68, 14], "to": [68, 15.5] },
+        { "from": [61, 22], "to": [62.5, 22] },
+        { "from": [58, 25], "to": [58, 26.5] },
+        { "from": [14.5, 14.5], "to": [16, 14.5] }
+      ],
+      "furniture": [
+        { "model": "desk", "x": 63.5, "y": 24.2, "turn": 0 },
+        { "model": "crate-stack", "x": 24, "y": 16, "turn": 0 },
+        { "model": "crate-stack", "x": 28.5, "y": 20, "turn": 0 },
+        { "model": "crate-stack", "x": 38.5, "y": 16, "turn": 0 },
+        { "model": "crate-stack", "x": 43, "y": 20, "turn": 0 },
+        { "model": "generator", "x": 46.5, "y": 15.9, "turn": 0 },
+        { "model": "crane", "x": 30.8, "y": 16.2, "turn": 0 },
+        { "model": "sandbags", "x": 19.5, "y": 16, "turn": 0 },
+        { "model": "searchlight", "x": 19, "y": 20.2, "turn": 0 },
+        { "model": "concrete-block", "x": 40, "y": 20, "turn": 0 },
+        { "model": "pipes", "x": 26, "y": 15.8, "turn": 0 },
+        { "model": "truck", "x": 61, "y": 31.2, "turn": 1 },
+        { "model": "fuel-drums", "x": 66, "y": 31, "turn": 0 },
+        { "model": "machine", "x": 53.5, "y": 12, "turn": 1 },
+        { "model": "lamppost", "x": 22, "y": 20.6, "turn": 0 },
+        { "model": "lamppost", "x": 36, "y": 15.4, "turn": 0 },
+        { "model": "lamppost", "x": 48, "y": 20.6, "turn": 0 },
+        { "model": "jeep", "x": 8, "y": 14, "turn": 0 },
+        { "model": "hut", "x": 7, "y": 24, "turn": 0 },
+        { "model": "gas-bottles", "x": 66.65, "y": 9.35, "turn": 0 },
+        { "model": "fuse-box", "x": 67.55, "y": 9.7, "turn": 1 },
+        { "model": "machine", "x": 59.2, "y": 16.25, "turn": 2 },
+        { "model": "cabinet", "x": 58.7, "y": 22.45, "turn": 0 },
+        { "model": "shelf", "x": 65.25, "y": 22.4, "turn": 0 },
+        { "model": "board", "x": 66.65, "y": 23.15, "turn": 1 },
+        { "model": "plant", "x": 66.55, "y": 26.45, "turn": 1 },
+        { "model": "safe", "x": 66.4, "y": 28.3, "turn": 1 },
+        { "model": "shelf", "x": 59.2, "y": 28.6, "turn": 2 },
+        { "model": "desk", "x": 61.15, "y": 28.4, "turn": 2 },
+        { "model": "cabinet", "x": 62.6, "y": 28.55, "turn": 2 },
+        { "model": "shelf", "x": 64.15, "y": 28.6, "turn": 2 },
+        { "model": "logs", "x": 3, "y": 26.5, "turn": 2 },
+        { "model": "rock", "x": 14, "y": 36, "turn": 3 },
+        { "model": "logs", "x": 11.5, "y": 5, "turn": 1 },
+        { "model": "rock", "x": 14.5, "y": 32.5, "turn": 3 },
+        { "model": "bush", "x": 14, "y": 30, "turn": 0 },
+        { "model": "bush", "x": 2.5, "y": 23, "turn": 0 },
+        { "model": "big-rock", "x": 7.5, "y": 27.5, "turn": 3 },
+        { "model": "pine", "x": 6.5, "y": 4, "turn": 1 },
+        { "model": "big-rock", "x": 5, "y": 20.5, "turn": 0 },
+        { "model": "big-rock", "x": 9, "y": 9, "turn": 2 },
+        { "model": "pine", "x": 3.5, "y": 29.5, "turn": 3 },
+        { "model": "logs", "x": 7.5, "y": 1.5, "turn": 2 },
+        { "model": "bush", "x": 4, "y": 10, "turn": 0 },
+        { "model": "rock", "x": 15, "y": 4.5, "turn": 1 },
+        { "model": "pine", "x": 2, "y": 31.5, "turn": 1 },
+        { "model": "tree", "x": 7.5, "y": 6.5, "turn": 0 },
+        { "model": "bush", "x": 14.5, "y": 24, "turn": 1 },
+        { "model": "tree", "x": 14.5, "y": 6.5, "turn": 1 },
+        { "model": "bush", "x": 8, "y": 18.5, "turn": 2 },
+        { "model": "bush", "x": 1, "y": 17, "turn": 1 },
+        { "model": "bush", "x": 11.5, "y": 1.5, "turn": 2 },
+        { "model": "tree", "x": 3, "y": 4, "turn": 2 },
+        { "model": "pine", "x": 5, "y": 7.5, "turn": 3 },
+        { "model": "logs", "x": 17, "y": 29.5, "turn": 2 },
+        { "model": "rock", "x": 17.5, "y": 36, "turn": 3 },
+        { "model": "pine", "x": 17.5, "y": 2, "turn": 1 },
+        { "model": "pine", "x": 11.5, "y": 35.5, "turn": 0 },
+        { "model": "tree", "x": 15.5, "y": 21, "turn": 0 },
+        { "model": "logs", "x": 15.5, "y": 18.5, "turn": 0 },
+        { "model": "pine", "x": 1, "y": 13.5, "turn": 2 },
+        { "model": "tree", "x": 5.5, "y": 16.5, "turn": 1 },
+        { "model": "bush", "x": 4, "y": 38.5, "turn": 0 },
+        { "model": "pine", "x": 2, "y": 2, "turn": 3 },
+        { "model": "tree", "x": 4.5, "y": 32.5, "turn": 1 },
+        { "model": "tree", "x": 8, "y": 39, "turn": 2 },
+        { "model": "tree", "x": 4.5, "y": 24, "turn": 3 },
+        { "model": "pine", "x": 1.5, "y": 20, "turn": 2 },
+        { "model": "pine", "x": 11.5, "y": 33, "turn": 3 },
+        { "model": "tree", "x": 5, "y": 18, "turn": 1 },
+        { "model": "bush", "x": 1.5, "y": 29, "turn": 3 },
+        { "model": "tree", "x": 17.5, "y": 4, "turn": 2 },
+        { "model": "pine", "x": 16.5, "y": 32, "turn": 2 },
+        { "model": "tree", "x": 12.5, "y": 7.5, "turn": 0 },
+        { "model": "rock", "x": 17.5, "y": 6, "turn": 2 },
+        { "model": "rock", "x": 13.5, "y": 21, "turn": 1 },
+        { "model": "tree", "x": 1.5, "y": 9, "turn": 0 },
+        { "model": "crate-long", "x": 64, "y": 6.5, "turn": 1 },
+        { "model": "pallet", "x": 58, "y": 6.5, "turn": 1 },
+        { "model": "crate-stack", "x": 53.5, "y": 21.5, "turn": 3 },
+        { "model": "crate", "x": 61.5, "y": 7, "turn": 1 },
+        { "model": "crate", "x": 68.5, "y": 23, "turn": 0 },
+        { "model": "barrels", "x": 66.5, "y": 6.5, "turn": 1 },
+        { "model": "crate", "x": 53.5, "y": 5.5, "turn": 2 },
+        { "model": "barrels", "x": 62, "y": 34.5, "turn": 0 },
+        { "model": "barrels", "x": 56.5, "y": 17, "turn": 3 },
+        { "model": "crate-long", "x": 53.5, "y": 27.5, "turn": 3 },
+        { "model": "crate-long", "x": 58, "y": 34.5, "turn": 2 },
+        { "model": "pallet", "x": 68.5, "y": 27.5, "turn": 3 }
+      ]
+    },
+    {
+      "floors": [{ "x": 58, "y": 22, "width": 9, "height": 7 }]
+    }
+  ],
+  "links": [{ "kind": "ladder", "from": { "level": 0, "x": 67.6, "y": 25 }, "to": { "level": 1, "x": 66.4, "y": 25 } }],
+  "guards": [
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 21, "y": 18, "wait": 6, "facing": 180 }, { "level": 0, "x": 49, "y": 18, "wait": 6, "facing": 0 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 34, "y": 16.6, "wait": 7, "facing": 270 }, { "level": 0, "x": 34, "y": 19.4, "wait": 7, "facing": 90 }],
+      "followers": 0
+    },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 16, "y": 20, "wait": 0, "facing": 90 }], "followers": 0 },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 10, "y": 17.5, "wait": 3, "facing": 180 }, { "level": 0, "x": 10, "y": 30, "wait": 3, "facing": 90 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 55, "y": 6, "wait": 3, "facing": 0 }, { "level": 0, "x": 55, "y": 34, "wait": 3, "facing": 90 }],
+      "followers": 1
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 60, "y": 19.5, "wait": 3, "facing": 180 },
+        { "level": 0, "x": 68.8, "y": 19.5, "wait": 3, "facing": 0 }
+      ],
+      "followers": 0
+    },
+    { "kind": "sentry", "patrol": [{ "level": 1, "x": 62, "y": 27, "wait": 0, "facing": 250 }], "followers": 0 },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 60, "y": 24, "wait": 5, "facing": 90 }, { "level": 0, "x": 64.5, "y": 26.8, "wait": 5, "facing": 270 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 59.5, "y": 14.5, "wait": 3, "facing": 0 },
+        { "level": 0, "x": 61.5, "y": 14.5, "wait": 3, "facing": 0 }
+      ],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 68.7, "y": 33, "wait": 3, "facing": 180 }, { "level": 0, "x": 55, "y": 33, "wait": 3, "facing": 180 }],
+      "followers": 0
+    },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 15, "y": 12.8, "wait": 0, "facing": 90 }], "followers": 0 }
+  ],
+  "alarms": [{ "level": 0, "x": 53.2, "y": 16 }, { "level": 0, "x": 17, "y": 22 }, { "level": 0, "x": 57, "y": 21 }],
+  "objectives": [
+    {
+      "kind": "destroy",
+      "name": { "fr": "Détruire la turbine nord", "en": "Destroy the northern turbine" },
+      "optional": false,
+      "target": { "level": 0, "x": 62.5, "y": 11.2, "model": "turbine", "turn": 0 }
+    },
+    {
+      "kind": "destroy",
+      "name": { "fr": "Détruire la turbine sud", "en": "Destroy the southern turbine" },
+      "optional": false,
+      "target": { "level": 0, "x": 66, "y": 14.6, "model": "turbine", "turn": 1 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Voler les plans du barrage", "en": "Steal the plans of the dam" },
+      "optional": false,
+      "item": "documents",
+      "at": { "level": 0, "x": 63.5, "y": 24.4 }
+    },
+    { "kind": "quiet", "name": { "fr": "Aucune alarme", "en": "No alarm" }, "optional": true }
+  ],
+  "reinforcements": { "entry": { "level": 0, "x": 69, "y": 30 }, "count": 5 },
+  "extraction": { "level": 0, "shape": { "x": 5, "y": 33, "width": 5, "height": 5 } }
+}

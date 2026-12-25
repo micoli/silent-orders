@@ -12,7 +12,7 @@
     "fr": "Harz, 1974. Un poste d’écoute note tout ce qui se dit de l’autre côté de la frontière. Volez ses bandes, faites sauter l’antenne et repartez par la forêt.",
     "en": "Harz, 1974. A listening post takes down all that is said across the border. Steal its tapes, blow up the antenna and leave through the forest."
   },
-  "par": 420,
+  "par": 240,
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 4, "y": 32 } },
     { "specialist": "spy", "start": { "level": 0, "x": 5.5, "y": 33 } },

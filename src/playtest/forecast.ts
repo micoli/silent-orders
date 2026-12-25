@@ -1,6 +1,7 @@
 import { angleGap, radians } from '../shared/geometry/angle'
 import { distance, insidePolygon } from '../shared/geometry/polygon'
-import { type Mission, NODE_STEP } from '../shared/mission/compile'
+import { lerp } from '../shared/geometry/segment'
+import { LEVEL_HEIGHT, type Link, type Mission, NODE_STEP } from '../shared/mission/compile'
 import type { Spot } from '../shared/mission/schema'
 import { canSee } from '../shared/space/sight'
 import { heightOf } from '../shared/world/body'
@@ -37,15 +38,25 @@ export interface Interval {
   to: number
 }
 
+const shared = (some: Interval[], others: Interval[]): Interval[] =>
+  some
+    .flatMap((a) => others.map((b) => ({ from: Math.max(a.from, b.from), to: Math.min(a.to, b.to) })))
+    .filter(({ from, to }) => from <= to)
+
 const CONE_COSINE = Math.cos(radians(CONE.degrees) / 2 + SPARE.angle)
 const EYE_GRID = 8
+// A click lands beside a spot, where a corner may no longer hide anyone.
+const AROUND = [[0, 0], [-0.25, -0.25], [0.25, -0.25], [-0.25, 0.25], [0.25, 0.25]] // biome-ignore format: offsets
+
+// What is seen from each place does not change during a mission: fences never hide anything.
+const sightsIn = new WeakMap<Mission, Map<string, Pose['sight']>>()
 
 // Where guards will be if nobody disturbs them, which a player learns by watching them for a while.
 export class Forecast {
   private readonly frames: Watcher[][] = []
   private readonly poses: Pose[]
   private readonly start: number
-  private readonly charges: number
+  private readonly charges: number[]
   private readonly known = new Map<number, Interval[]>()
 
   constructor(
@@ -59,7 +70,7 @@ export class Forecast {
     const speakers = copy.specialists.filter(({ order }) => order?.do === 'talk')
     copy.specialists.splice(0, copy.specialists.length, ...speakers)
     this.start = world.time
-    this.charges = world.charges.length
+    this.charges = world.charges.map(({ objective }) => objective)
     for (let i = 0; i <= HORIZON / FRAME; i++) {
       this.frames.push(copy.guards.map(({ id, kind, level, x, y, z, facing, condition, state }) => ({ id, kind, level, x, y, z, facing, condition, state }))) // biome-ignore format: a copy
       for (let k = 0; k < TICKS; k++) copy.step(TICK_SECONDS)
@@ -70,7 +81,12 @@ export class Forecast {
   holds(world: World): boolean {
     const index = Math.round((world.time - this.start) / FRAME)
     const frame = this.frames[index]
-    if (!frame || index > this.frames.length / 2 || frame.length !== world.guards.length || world.charges.length > this.charges)
+    if (
+      !frame ||
+      index > this.frames.length / 2 ||
+      frame.length !== world.guards.length ||
+      world.charges.some(({ objective }) => !this.charges.includes(objective))
+    )
       return false
     return world.guards.every((guard, i) => {
       const { condition, state, facing, ...at } = frame[i]!
@@ -83,25 +99,40 @@ export class Forecast {
     return this.frames[Math.round((time - this.start) / FRAME)]?.find((guard) => guard.id === id)
   }
 
-  // When nobody would notice someone standing at the node closest to a spot.
-  safeAt({ level, x, y }: Spot, { crawling, uniform }: Look): Interval[] {
+  // When nobody would notice someone at the node closest to a spot. A bold player leaves no spare time.
+  safeAt({ level, x, y }: Spot, { crawling, uniform }: Look, bold = false, height = heightOf(level)): Interval[] {
     const [column, row] = [Math.round(x / NODE_STEP), Math.round(y / NODE_STEP)]
-    const look = (crawling ? 1 : 0) + (uniform === null ? 0 : uniform === 'guard' ? 2 : 4)
-    const key = ((level * 256 + row) * 256 + column) * 8 + look
+    const look = (crawling ? 1 : 0) + (uniform === null ? 0 : uniform === 'guard' ? 2 : 4) + (bold ? 8 : 0)
+    const above = Math.round((height - heightOf(level) + LEVEL_HEIGHT) * 2)
+    const key = (((above * 4 + level) * 256 + row) * 256 + column) * 16 + look
     const known = this.known.get(key)
     if (known) return known
-    const safe = this.intervalsAt({ level, x: column * NODE_STEP, y: row * NODE_STEP }, { crawling, uniform }, key)
+    const safe = this.intervalsAt(
+      { level, x: column * NODE_STEP, y: row * NODE_STEP, z: height },
+      { crawling, uniform },
+      key,
+      bold ? 0 : Math.round(this.caution / FRAME),
+    )
     this.known.set(key, safe)
     return safe
   }
 
-  isSafe(spot: Spot, look: Look, time: number): boolean {
-    return this.safeAt(spot, look).some(({ from, to }) => time >= from && time <= to)
+  // When nobody would notice someone during the whole way through a link.
+  safeOn({ from, to }: Link, look: Look): Interval[] {
+    const [bottom, top] = [heightOf(from.level), heightOf(to.level)]
+    return [0.25, 0.5, 0.75]
+      .map((done) => this.safeAt({ level: from.level, ...lerp(from, to, done) }, look, false, bottom + (top - bottom) * done))
+      .reduce(shared)
+  }
+
+  isSafe(spot: Spot & { z?: number }, look: Look, time: number, bold = false): boolean {
+    return this.safeAt(spot, look, bold, spot.z).some(({ from, to }) => time >= from && time <= to)
   }
 
   private posesOf(): Pose[] {
     const poses = new Map<string, Pose>()
-    const sights = new Map<string, Pose['sight']>()
+    const sights = sightsIn.get(this.mission) ?? new Map<string, Pose['sight']>()
+    sightsIn.set(this.mission, sights)
     this.frames.forEach((guards, frame) => {
       for (const guard of guards) {
         if (guard.condition !== 'up') continue
@@ -122,13 +153,12 @@ export class Forecast {
     return [...poses.values()]
   }
 
-  private intervalsAt(spot: Spot, look: Look, key: number): Interval[] {
+  private intervalsAt(spot: Spot & { z: number }, look: Look, key: number, spare: number): Interval[] {
     const count = this.frames.length
-    const spare = Math.round(this.caution / FRAME)
     const watched = new Uint8Array(count)
     const disguised = look.uniform !== null && (look.uniform === 'officer' || !this.isRestricted(spot))
     const reach = (disguised ? OFFICER_EXPOSES.reach : look.crawling ? CONE.near : CONE.far) + SPARE.cells
-    const chest = { x: spot.x, y: spot.y, z: heightOf(spot.level) + (look.crawling ? CHEST.crawling : CHEST.standing) }
+    const chest = { x: spot.x, y: spot.y, z: spot.z + (look.crawling ? CHEST.crawling : CHEST.standing) }
     for (const { guard, ahead, frames, sight } of this.poses) {
       if (disguised && guard.kind !== 'officer') continue
       const [dx, dy] = [spot.x - guard.x, spot.y - guard.y]
@@ -136,7 +166,8 @@ export class Forecast {
       if (gap > reach * reach || (gap > 1 && dx * ahead.x + dy * ahead.y < CONE_COSINE * Math.sqrt(gap))) continue
       let seen = sight.get(key)
       if (seen === undefined) {
-        seen = canSee(this.mission, guardEye(guard as Guard), chest)
+        const eye = guardEye(guard as Guard)
+        seen = AROUND.some(([x, y]) => canSee(this.mission, eye, { ...chest, x: chest.x + x!, y: chest.y + y! }))
         sight.set(key, seen)
       }
       if (!seen) continue

@@ -1,0 +1,132 @@
+{
+  "format": 1,
+  "name": { "fr": "Le point de passage", "en": "The checkpoint" },
+  "width": 44,
+  "height": 28,
+  "briefing": {
+    "fr": "Berlin, 1961. La mallette d’un passeur est retenue au poste frontière. Un uniforme ouvre bien des portes, sauf sous le nez d’un officier.",
+    "en": "Berlin, 1961. A smuggler’s briefcase is held at the border post. A uniform opens many doors, except under the nose of an officer."
+  },
+  "levels": [
+    {
+      "floors": [],
+      "rooms": [
+        { "name": "customs", "shape": { "x": 29, "y": 3, "width": 8, "height": 6 }, "floor": "tile" },
+        { "name": "barracks", "shape": { "x": 29, "y": 18.5, "width": 8, "height": 6 }, "floor": "wood" },
+        { "name": "kiosk", "shape": { "x": 8, "y": 18, "width": 5, "height": 4 }, "floor": "tile" }
+      ],
+      "surfaces": [{ "kind": "road", "shape": { "x": 0, "y": 11, "width": 44, "height": 5 } }],
+      "walls": [{ "from": [20, 0], "to": [20, 10.5] }, { "from": [20, 16.5], "to": [20, 28] }],
+      "fences": [{ "from": [26, 0], "to": [26, 10.5] }, { "from": [26, 16.5], "to": [26, 28] }],
+      "doors": [{ "from": [32, 9], "to": [33.5, 9] }, { "from": [31, 18.5], "to": [32.5, 18.5] }, { "from": [13, 19.5], "to": [13, 21] }],
+      "furniture": [
+        { "model": "desk", "x": 35, "y": 5.3, "turn": 0 },
+        { "model": "concrete-block", "x": 12, "y": 12.5, "turn": 0 },
+        { "model": "concrete-block", "x": 14.5, "y": 14.8, "turn": 0 },
+        { "model": "barrier", "x": 21.5, "y": 12, "turn": 0 },
+        { "model": "barrier", "x": 24.5, "y": 14.8, "turn": 0 },
+        { "model": "hedgehog", "x": 22, "y": 4, "turn": 0 },
+        { "model": "hedgehog", "x": 24, "y": 6, "turn": 0 },
+        { "model": "hedgehog", "x": 22, "y": 22, "turn": 0 },
+        { "model": "hedgehog", "x": 24, "y": 24.5, "turn": 0 },
+        { "model": "black-car", "x": 8, "y": 13.5, "turn": 1 },
+        { "model": "truck", "x": 34, "y": 13.9, "turn": 1 },
+        { "model": "crate-stack", "x": 17, "y": 8.7, "turn": 0 },
+        { "model": "searchlight", "x": 21, "y": 8, "turn": 0 },
+        { "model": "lamppost", "x": 10, "y": 10.4, "turn": 0 },
+        { "model": "lamppost", "x": 30, "y": 10.4, "turn": 0 },
+        { "model": "lamppost", "x": 38, "y": 16.6, "turn": 0 },
+        { "model": "flag", "x": 27, "y": 9, "turn": 0 },
+        { "model": "van", "x": 5, "y": 6, "turn": 0 },
+        { "model": "dustbin", "x": 14.5, "y": 18.6, "turn": 0 },
+        { "model": "cottage", "x": 13, "y": 4, "turn": 0 },
+        { "model": "shelf", "x": 30.2, "y": 3.4, "turn": 0 },
+        { "model": "lockers", "x": 32.55, "y": 3.45, "turn": 0 },
+        { "model": "board", "x": 35.35, "y": 3.35, "turn": 0 },
+        { "model": "safe", "x": 36.4, "y": 6.7, "turn": 1 },
+        { "model": "shelf", "x": 35.7, "y": 8.6, "turn": 2 },
+        { "model": "lockers", "x": 29.45, "y": 4.5, "turn": 3 },
+        { "model": "board", "x": 29.35, "y": 6.3, "turn": 3 },
+        { "model": "plant", "x": 29.45, "y": 7.6, "turn": 3 },
+        { "model": "big-table", "x": 33, "y": 21.5, "turn": 0 },
+        { "model": "lockers", "x": 34.5, "y": 18.95, "turn": 0 },
+        { "model": "bunk", "x": 36.35, "y": 20.2, "turn": 1 },
+        { "model": "bunk", "x": 36.35, "y": 22.25, "turn": 1 },
+        { "model": "stove", "x": 29.65, "y": 23.9, "turn": 2 },
+        { "model": "bunk", "x": 32.15, "y": 23.85, "turn": 2 },
+        { "model": "lockers", "x": 35, "y": 24.05, "turn": 2 },
+        { "model": "bunk", "x": 29.65, "y": 20.2, "turn": 3 },
+        { "model": "lockers", "x": 29.45, "y": 22.05, "turn": 3 },
+        { "model": "metal-shelf", "x": 9.2, "y": 18.45, "turn": 0 },
+        { "model": "sacks", "x": 11.2, "y": 18.5, "turn": 0 },
+        { "model": "pallet", "x": 8.75, "y": 21.3, "turn": 2 },
+        { "model": "crate-long", "x": 10.4, "y": 21.3, "turn": 2 },
+        { "model": "tree", "x": 7.5, "y": 4.5, "turn": 2 },
+        { "model": "bench", "x": 16.5, "y": 2.5, "turn": 1 },
+        { "model": "tree", "x": 1, "y": 1.5, "turn": 3 },
+        { "model": "crate", "x": 18.5, "y": 6, "turn": 1 },
+        { "model": "tree", "x": 10.5, "y": 24.5, "turn": 3 },
+        { "model": "bench", "x": 1.5, "y": 22.5, "turn": 1 },
+        { "model": "tree", "x": 3.5, "y": 18, "turn": 1 },
+        { "model": "tree", "x": 8, "y": 10.5, "turn": 2 },
+        { "model": "crate", "x": 5.5, "y": 1, "turn": 3 },
+        { "model": "tree", "x": 7.5, "y": 26.5, "turn": 3 },
+        { "model": "crate-stack", "x": 42.5, "y": 2, "turn": 1 },
+        { "model": "barrels", "x": 28.5, "y": 17, "turn": 0 },
+        { "model": "crate-long", "x": 41, "y": 6.5, "turn": 3 },
+        { "model": "crate-long", "x": 36, "y": 26.5, "turn": 1 },
+        { "model": "crate-stack", "x": 39, "y": 2, "turn": 2 },
+        { "model": "crate-stack", "x": 42.5, "y": 17.5, "turn": 2 },
+        { "model": "sandbags", "x": 32.5, "y": 1, "turn": 0 }
+      ]
+    }
+  ],
+  "links": [],
+  "guards": [
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 23, "y": 10, "wait": 0, "facing": 180 }], "followers": 0 },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 16, "y": 13.5, "wait": 3, "facing": 180 }, { "level": 0, "x": 40, "y": 13.5, "wait": 3, "facing": 0 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 18, "y": 19, "wait": 3, "facing": 90 }, { "level": 0, "x": 18, "y": 25, "wait": 3, "facing": 180 }],
+      "followers": 0
+    },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 31.5, "y": 7.5, "wait": 5, "facing": 90 }, { "level": 0, "x": 34, "y": 10.2, "wait": 4, "facing": 0 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 39, "y": 5, "wait": 2, "facing": 270 }, { "level": 0, "x": 39, "y": 17.5, "wait": 2, "facing": 180 }],
+      "followers": 0
+    },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 23, "y": 17, "wait": 0, "facing": 270 }], "followers": 0 }
+  ],
+  "alarms": [{ "level": 0, "x": 28, "y": 10 }],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Reprendre la mallette", "en": "Take the briefcase back" },
+      "optional": false,
+      "item": "briefcase",
+      "at": { "level": 0, "x": 35, "y": 5.3 }
+    },
+    { "kind": "quiet", "name": { "fr": "Aucune alarme", "en": "No alarm" }, "optional": true }
+  ],
+  "restricted": [{ "level": 0, "shape": { "x": 29, "y": 3, "width": 8, "height": 6 } }],
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 3, "y": 24 } },
+    { "specialist": "spy", "start": { "level": 0, "x": 4.5, "y": 25 } }
+  ],
+  "id": "checkpoint",
+  "era": "cold-war",
+  "ground": "concrete",
+  "light": "night",
+  "rank": 3,
+  "par": 300,
+  "extraction": { "level": 0, "shape": { "x": 39.5, "y": 24, "width": 4, "height": 3.5 } }
+}

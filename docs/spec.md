@@ -11,9 +11,9 @@ Real-time infiltration in the browser, in the spirit of the Commandos series, wi
 
 ## First version
 
-One Cold War mission, three specialists (infiltrator, spy, sapper), two levels, one to three players.
+Twenty missions and a training yard, over the three eras, with three specialists (infiltrator, spy, sapper), up to three levels, one to three players. It was first planned with the Cold War pilot mission alone.
 
-Out of scope: the marksman, the diver, the technician, water, vehicles, dogs, searchlights, microphones, the other eras, escorting, progression, sharing missions between players.
+Out of scope: the marksman, the diver, the technician, swimming, driving, dogs, sweeping searchlights, microphones, threats of their own for each era, escorting, progression, sharing missions between players.
 
 ## Specialists
 
@@ -94,6 +94,10 @@ Every mission is proved winnable by one person before it is accepted: a simulate
 
 The debrief shows time, alarms, guards taken down and saves, with three medals: fast, ghost, no death. Nothing is unlocked.
 
+### The twenty missions
+
+They are numbered by growing difficulty, from three guards around an orchard to eighteen in a headquarters of three floors and three drones scattered over a base. How forgiving each one was to the simulated player is in [the playtest report](playtest.md).
+
 ### Pilot mission: listening post, Harz, 1974
 
 Steal the tapes, sabotage the antenna, extract. A fenced yard, a two-level building and a watchtower. Secondary objective: no alarm.
@@ -131,6 +135,7 @@ Each step is playable and checked on a phone.
 5. The three specialists, plans, saves.
 6. Playing together: sharing specialists, host migration.
 7. Pilot mission with editor point 5, debrief, medals.
+8. Twenty missions of growing difficulty, each proved winnable alone.
 
 Step 1 is done: the prototype, kept on the branch `prototype/stealth-touch`, was approved on 2026-12-25, which settles the controls above. Two of its answers changed this document: cones shown for all guards, and the sealed extraction.
 

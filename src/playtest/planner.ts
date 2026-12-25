@@ -1,4 +1,4 @@
-import { distance, type Point } from '../shared/geometry/polygon'
+import { distance } from '../shared/geometry/polygon'
 import { type Link, type Mission, NODE_STEP } from '../shared/mission/compile'
 import type { Spot } from '../shared/mission/schema'
 import { Heap } from '../shared/space/heap'
@@ -11,7 +11,7 @@ import type { Forecast, Interval } from './forecast'
 export interface Phase {
   finish: (spot: Spot, from: number, to: number) => number | null
   // Where to look first.
-  towards?: Point
+  towards?: Spot
   // The map once it is done, when that changes it.
   opens?: Mission
 }
@@ -39,6 +39,8 @@ interface State extends Waypoint {
 
 const POSTURE_SECONDS = 0.8
 const MAX_STATES = 400000
+// Above 1, a way slightly longer than the quickest is found much sooner.
+const EAGERNESS = 1.3
 const NEIGHBOURS = [-1, 0, 1].flatMap((dy) => [-1, 0, 1].map((dx) => ({ dx, dy }))).filter(({ dx, dy }) => dx || dy)
 
 const nodeOf = ({ columns, rows }: Mission, { level, x, y }: Spot) =>
@@ -68,8 +70,58 @@ const linksFrom = (mission: Mission, climbs: boolean) => {
   return ways
 }
 
+const fields = new WeakMap<Mission, Map<string, Float32Array>>()
+
+// How far each node is from the surroundings of a spot, on foot and whatever the guards do.
+const fieldTo = (mission: Mission, goal: Spot, climbs: boolean): Float32Array => {
+  const known = fields.get(mission) ?? new Map<string, Float32Array>()
+  fields.set(mission, known)
+  const key = `${goal.level}/${goal.x}/${goal.y}/${climbs}`
+  const field = known.get(key) ?? measure(mission, goal, climbs)
+  known.set(key, field)
+  return field
+}
+
+const AROUND = 2.5
+
+const measure = (mission: Mission, goal: Spot, climbs: boolean): Float32Array => {
+  const { columns, rows, levels } = mission
+  const costs = new Float32Array(columns * rows * levels.length).fill(Number.POSITIVE_INFINITY)
+  const links = linksFrom(mission, climbs)
+  const open = new Heap()
+  const reach = (node: number, cost: number) => {
+    if (cost >= costs[node]!) return
+    costs[node] = cost
+    open.push(node, cost)
+  }
+  levels[goal.level]!.free.forEach((free, i) => {
+    const gap = Math.hypot((i % columns) * NODE_STEP - goal.x, Math.floor(i / columns) * NODE_STEP - goal.y)
+    if (free && gap <= AROUND) reach(goal.level * columns * rows + i, gap / 2)
+  })
+  while (open.size) {
+    const node = open.pop()!
+    const level = Math.floor(node / (columns * rows))
+    const [column, row] = [node % columns, Math.floor(node / columns) % rows]
+    for (const { dx, dy } of NEIGHBOURS) {
+      const [c, r] = [column + dx, row + dy]
+      if (c < 0 || r < 0 || c >= columns || r >= rows || !levels[level]!.free[r * columns + c]) continue
+      reach(node + dy * columns + dx, costs[node]! + Math.hypot(dx, dy) * NODE_STEP)
+    }
+    for (const { to, link } of links.get(node) ?? []) reach(nodeOf(mission, to), costs[node]! + link.seconds * WALK_SPEED)
+  }
+  return costs
+}
+
 // The quickest way through all the phases without ever being noticed, waiting and crawling where it takes. Null when there is none.
-export const planWalk = (mission: Mission, forecast: Forecast, walker: Walker, time: number, phases: Phase[]): Waypoint[] | null => {
+// Thinking `ahead`, nobody counts on being late.
+export const planWalk = (
+  mission: Mission,
+  forecast: Forecast,
+  walker: Walker,
+  time: number,
+  phases: Phase[],
+  ahead = false,
+): Waypoint[] | null => {
   const { uniform, carrying, climbs } = walker
   const start = freeNodeNear(mission, walker)
   if (!start) return null
@@ -78,6 +130,7 @@ export const planWalk = (mission: Mission, forecast: Forecast, walker: Walker, t
   const best = new Map<string, number>()
   const states: State[] = []
   const open = new Heap()
+  const distances = phases.map(({ towards }, i) => towards && fieldTo(maps[i]!, towards, climbs))
   const paceOf = (crawling: boolean) => (carrying ? CARRY_SPEED : crawling ? CRAWL_SPEED : WALK_SPEED)
 
   const reach = (state: Omit<State, 'node'>) => {
@@ -85,8 +138,9 @@ export const planWalk = (mission: Mission, forecast: Forecast, walker: Walker, t
     const key = `${state.phase}/${node}/${state.crawling}/${state.safe.from}`
     if ((best.get(key) ?? Number.POSITIVE_INFINITY) <= state.time) return
     best.set(key, state.time)
-    const { towards } = phases[state.phase]!
-    open.push(states.push({ ...state, node }) - 1, state.time + (towards ? distance(state.spot, towards) / WALK_SPEED : 0))
+    const left = distances[state.phase]?.[node] ?? 0
+    if (left === Number.POSITIVE_INFINITY) return
+    open.push(states.push({ ...state, node }) - 1, state.time + (EAGERNESS * left) / WALK_SPEED)
   }
   // Goes to a spot in `seconds`, once it is safe there.
   const move = (parent: State, spot: Spot, crawling: boolean, seconds: number) => {
@@ -97,7 +151,22 @@ export const planWalk = (mission: Mission, forecast: Forecast, walker: Walker, t
     }
   }
 
-  const safeNow = forecast.safeAt(start, walker).find(({ from, to }) => time >= from && time <= to)
+  const takeLink = (parent: State, spot: Spot, link: Link) => {
+    const look = { crawling: parent.crawling, uniform }
+    for (const during of forecast.safeOn(link, look)) {
+      for (const safe of forecast.safeAt(spot, look)) {
+        const leaving = Math.max(parent.time, during.from, safe.from - link.seconds)
+        const arrival = leaving + link.seconds
+        if (leaving > parent.safe.to || arrival > during.to || arrival > safe.to) continue
+        reach({ ...parent, spot, time: arrival, safe, parent })
+      }
+    }
+  }
+
+  const holdsNow = ({ from, to }: Interval) => time >= from && time <= to
+  const calmNow = forecast.safeAt(start, walker).find(holdsNow)
+  if (ahead && !calmNow) return null
+  const safeNow = calmNow ?? forecast.safeAt(start, walker, true).find(holdsNow)
   // Someone already in sight has a moment to leave.
   reach({ spot: start, crawling: walker.crawling, time, phase: 0, safe: safeNow ?? { from: time, to: time + 1.5 }, parent: null })
 
@@ -125,8 +194,7 @@ export const planWalk = (mission: Mission, forecast: Forecast, walker: Walker, t
       const seconds = (Math.hypot(dx, dy) * NODE_STEP) / paceOf(crawling)
       move(state, { level: spot.level, x: (column + dx) * NODE_STEP, y: (row + dy) * NODE_STEP }, crawling, seconds)
     }
-    for (const { to, link } of links.get(state.node) ?? [])
-      if (state.time + link.seconds <= safe.to) move(state, to, crawling, link.seconds)
+    for (const { to, link } of links.get(state.node) ?? []) takeLink(state, to, link)
     if (!carrying) move(state, spot, !crawling, POSTURE_SECONDS)
   }
   return null

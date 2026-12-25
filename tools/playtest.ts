@@ -13,6 +13,7 @@ import type * as Missions from '../src/shared/mission/missions.ts'
 
 const SLOPPY_GAMES = 6
 const ATTEMPTS = 4
+const CALM_PACE = 28
 
 interface Game {
   won: boolean
@@ -64,7 +65,8 @@ const measure = async (id: string): Promise<string> => {
   const steady = await Promise.all(Array.from({ length: ATTEMPTS }, (_, i) => play(id, i + 1, false)))
   const sloppy = await Promise.all(Array.from({ length: SLOPPY_GAMES }, (_, i) => play(id, i + 100, true)))
   const quiet = steady.filter(({ won, alarms }) => won && !alarms).sort((a, b) => a.time - b.time)
-  const kept = quiet[Math.floor(quiet.length / 2)]
+  const calm = quiet.filter(({ clicks, time }) => (clicks.length / time) * 60 < CALM_PACE)
+  const kept = calm[Math.floor(calm.length / 2)]
   if (!kept) return `${id}: never won. ${steady.map(({ stuck }) => stuck).join(' | ')}`
   writeFileSync(`src/playtest/solutions/${id}.json`, `[\n${kept.clicks.map((click) => JSON.stringify(click)).join(',\n')}\n]\n`)
   const pace = (kept.clicks.length / kept.time) * 60

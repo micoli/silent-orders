@@ -8,7 +8,7 @@
   "width": 32,
   "height": 24,
   "rank": 0,
-  "par": 600,
+  "par": 180,
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 3, "y": 21 } },
     { "specialist": "spy", "start": { "level": 0, "x": 4.5, "y": 21 } },
@@ -75,12 +75,8 @@
     {
       "kind": "patroller",
       "patrol": [
-        { "level": 0, "x": 11.5, "y": 11, "wait": 2, "facing": 180 },
-        { "level": 0, "x": 11.5, "y": 15.8, "wait": 0 },
-        { "level": 0, "x": 20, "y": 15.8, "wait": 1 },
-        { "level": 0, "x": 20, "y": 21.5, "wait": 2, "facing": 180 },
-        { "level": 0, "x": 20, "y": 15.8, "wait": 0 },
-        { "level": 0, "x": 11.5, "y": 15.8, "wait": 1 }
+        { "level": 0, "x": 11.5, "y": 11, "wait": 4, "facing": 180 },
+        { "level": 0, "x": 11.5, "y": 21, "wait": 4, "facing": 180 }
       ],
       "followers": 0
     },
@@ -95,7 +91,7 @@
     { "kind": "sentry", "patrol": [{ "level": 1, "x": 4.5, "y": 6, "wait": 0, "facing": 60 }], "followers": 0 },
     {
       "kind": "officer",
-      "patrol": [{ "level": 0, "x": 19, "y": 12.5, "wait": 4, "facing": 200 }, { "level": 0, "x": 25, "y": 11, "wait": 4, "facing": 0 }],
+      "patrol": [{ "level": 0, "x": 19, "y": 12.5, "wait": 7, "facing": 200 }, { "level": 0, "x": 25, "y": 11, "wait": 7, "facing": 0 }],
       "followers": 0
     }
   ],

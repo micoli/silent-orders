@@ -1,0 +1,133 @@
+{
+  "format": 1,
+  "name": { "fr": "Le verger", "en": "The orchard" },
+  "width": 34,
+  "height": 26,
+  "briefing": {
+    "fr": "Normandie, 1943. Une estafette a oublié ses papiers dans une ferme réquisitionnée. Trois gardes, une porte de derrière et beaucoup de pommiers.",
+    "en": "Normandy, 1943. A courier left his papers in a requisitioned farm. Three guards, a back door and plenty of apple trees."
+  },
+  "levels": [
+    {
+      "floors": [],
+      "rooms": [
+        { "name": "kitchen", "shape": { "x": 14, "y": 8, "width": 5, "height": 6 }, "floor": "tile" },
+        { "name": "living room", "shape": { "x": 19, "y": 8, "width": 5, "height": 6 }, "floor": "wood" },
+        { "name": "barn", "shape": { "x": 5, "y": 4, "width": 6, "height": 5 }, "floor": "dirt" }
+      ],
+      "surfaces": [
+        { "kind": "dirt", "shape": { "x": 24.5, "y": 0, "width": 3, "height": 26 } },
+        { "kind": "dirt", "shape": { "x": 11, "y": 14.5, "width": 14, "height": 2 } }
+      ],
+      "walls": [],
+      "fences": [],
+      "doors": [
+        { "from": [16, 14], "to": [17.5, 14] },
+        { "from": [14, 10], "to": [14, 11.5] },
+        { "from": [19, 10.5], "to": [19, 12] },
+        { "from": [24, 10], "to": [24, 11.5] },
+        { "from": [7, 9], "to": [9, 9] }
+      ],
+      "furniture": [
+        { "model": "big-table", "x": 21.5, "y": 9.3, "turn": 0 },
+        { "model": "cottage", "x": 7, "y": 13.5, "turn": 0 },
+        { "model": "well", "x": 15.5, "y": 18.5, "turn": 0 },
+        { "model": "hay", "x": 10, "y": 10.6, "turn": 0 },
+        { "model": "hay", "x": 4, "y": 9.5, "turn": 0 },
+        { "model": "logs", "x": 28.8, "y": 10, "turn": 0 },
+        { "model": "market", "x": 28.8, "y": 14.5, "turn": 1 },
+        { "model": "hedge", "x": 18, "y": 20, "turn": 0 },
+        { "model": "hedge", "x": 20.2, "y": 20, "turn": 0 },
+        { "model": "hedge", "x": 9, "y": 18.5, "turn": 0 },
+        { "model": "jeep", "x": 28.8, "y": 18.5, "turn": 0 },
+        { "model": "signpost", "x": 24, "y": 17.4, "turn": 0 },
+        { "model": "bench", "x": 22.5, "y": 15.6, "turn": 0 },
+        { "model": "shelf", "x": 15.2, "y": 8.4, "turn": 0 },
+        { "model": "cabinet", "x": 18.55, "y": 8.7, "turn": 1 },
+        { "model": "cabinet", "x": 14.45, "y": 13.2, "turn": 3 },
+        { "model": "armchair", "x": 23.4, "y": 13.15, "turn": 1 },
+        { "model": "stove", "x": 20.15, "y": 13.4, "turn": 2 },
+        { "model": "sofa", "x": 21.65, "y": 13.4, "turn": 2 },
+        { "model": "plant", "x": 19.45, "y": 8.5, "turn": 3 },
+        { "model": "metal-shelf", "x": 6.2, "y": 4.45, "turn": 0 },
+        { "model": "sacks", "x": 8.2, "y": 4.5, "turn": 0 },
+        { "model": "pallet", "x": 10.3, "y": 4.75, "turn": 1 },
+        { "model": "pallet", "x": 5.7, "y": 5.75, "turn": 3 },
+        { "model": "hay", "x": 14, "y": 25, "turn": 1 },
+        { "model": "tree", "x": 8, "y": 22, "turn": 1 },
+        { "model": "tree", "x": 20.5, "y": 1, "turn": 3 },
+        { "model": "hay", "x": 12, "y": 22, "turn": 1 },
+        { "model": "tree", "x": 28, "y": 7.5, "turn": 0 },
+        { "model": "hay", "x": 12, "y": 19.5, "turn": 0 },
+        { "model": "tree", "x": 3.5, "y": 3, "turn": 2 },
+        { "model": "hay", "x": 18.5, "y": 3.5, "turn": 2 },
+        { "model": "hay", "x": 14, "y": 3, "turn": 2 },
+        { "model": "bush", "x": 26, "y": 23.5, "turn": 0 },
+        { "model": "bush", "x": 27.5, "y": 3.5, "turn": 0 },
+        { "model": "bush", "x": 9, "y": 25, "turn": 0 },
+        { "model": "bush", "x": 25, "y": 1.5, "turn": 1 },
+        { "model": "bush", "x": 1.5, "y": 4.5, "turn": 2 },
+        { "model": "tree", "x": 21.5, "y": 24, "turn": 1 },
+        { "model": "tree", "x": 26, "y": 7.5, "turn": 3 },
+        { "model": "tree", "x": 2, "y": 6.5, "turn": 0 },
+        { "model": "hay", "x": 2, "y": 20, "turn": 1 },
+        { "model": "tree", "x": 33, "y": 3, "turn": 0 },
+        { "model": "hay", "x": 2, "y": 16, "turn": 1 },
+        { "model": "tree", "x": 32, "y": 13, "turn": 3 },
+        { "model": "tree", "x": 31.5, "y": 6, "turn": 0 },
+        { "model": "tree", "x": 27, "y": 13, "turn": 1 },
+        { "model": "tree", "x": 14.5, "y": 1, "turn": 2 },
+        { "model": "tree", "x": 31, "y": 22, "turn": 3 },
+        { "model": "tree", "x": 25.5, "y": 9, "turn": 0 },
+        { "model": "tree", "x": 5.5, "y": 18.5, "turn": 3 },
+        { "model": "tree", "x": 14, "y": 6.5, "turn": 2 },
+        { "model": "tree", "x": 1, "y": 2, "turn": 2 },
+        { "model": "tree", "x": 29.5, "y": 5.5, "turn": 2 },
+        { "model": "tree", "x": 10.5, "y": 13, "turn": 1 },
+        { "model": "tree", "x": 18, "y": 24, "turn": 1 },
+        { "model": "tree", "x": 28, "y": 22, "turn": 3 },
+        { "model": "tree", "x": 20, "y": 25, "turn": 2 }
+      ]
+    }
+  ],
+  "links": [],
+  "guards": [
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 12.5, "y": 16, "wait": 4, "facing": 180 }, { "level": 0, "x": 25, "y": 16, "wait": 4, "facing": 0 }],
+      "followers": 0
+    },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 26, "y": 21, "wait": 0, "facing": 90 }], "followers": 0 },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 12.5, "y": 6.5, "wait": 4, "facing": 0 },
+        { "level": 0, "x": 12.5, "y": 12.5, "wait": 4, "facing": 180 }
+      ],
+      "followers": 0
+    }
+  ],
+  "alarms": [{ "level": 0, "x": 19.5, "y": 14.8 }],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Voler les papiers de l’estafette", "en": "Steal the courier’s papers" },
+      "optional": false,
+      "item": "documents",
+      "at": { "level": 0, "x": 21.5, "y": 9.3 }
+    },
+    { "kind": "quiet", "name": { "fr": "Aucune alarme", "en": "No alarm" }, "optional": true }
+  ],
+  "restricted": [],
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 3, "y": 22 } },
+    { "specialist": "spy", "start": { "level": 0, "x": 3.5, "y": 23.5 } }
+  ],
+  "id": "orchard",
+  "era": "1943",
+  "ground": "grass",
+  "light": "day",
+  "rank": 1,
+  "par": 240,
+  "extraction": { "level": 0, "shape": { "x": 29.5, "y": 7, "width": 4, "height": 4 } }
+}

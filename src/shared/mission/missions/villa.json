@@ -1,0 +1,208 @@
+{
+  "format": 1,
+  "id": "villa",
+  "name": { "fr": "La villa du collectionneur", "en": "The collector’s villa" },
+  "era": "2020s",
+  "ground": "grass",
+  "light": "dusk",
+  "width": 46,
+  "height": 34,
+  "rank": 14,
+  "briefing": {
+    "fr": "Côte ligure, 2024. Le tableau volé est au premier étage, la preuve des ventes sur le toit-terrasse. Le collectionneur paie bien ses gardes.",
+    "en": "Ligurian coast, 2024. The stolen painting is on the first floor, the proof of the sales on the roof terrace. The collector pays his guards well."
+  },
+  "par": 180,
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 3, "y": 31 } },
+    { "specialist": "spy", "start": { "level": 0, "x": 4.5, "y": 30 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "name": "lounge", "shape": { "x": 14, "y": 10, "width": 9, "height": 6 }, "floor": "tile" },
+        { "name": "kitchen", "shape": { "x": 23, "y": 10, "width": 8, "height": 6 }, "floor": "tile" },
+        { "name": "garage", "shape": { "x": 14, "y": 16, "width": 7, "height": 6 }, "floor": "concrete" }
+      ],
+      "surfaces": [
+        { "kind": "sand", "shape": { "x": 0, "y": 26, "width": 46, "height": 8 } },
+        { "kind": "water", "shape": { "x": 10, "y": 29, "width": 36, "height": 5 } },
+        { "kind": "tile", "shape": { "x": 12, "y": 8, "width": 22, "height": 15 } },
+        { "kind": "water", "shape": { "x": 36, "y": 10, "width": 6, "height": 9 } }
+      ],
+      "doors": [
+        { "from": [17, 16], "to": [19, 16] },
+        { "from": [23, 12], "to": [23, 13.5] },
+        { "from": [31, 12.5], "to": [31, 14] },
+        { "from": [14, 18], "to": [14, 20.5] }
+      ],
+      "furniture": [
+        { "model": "car", "x": 10, "y": 18, "turn": 0 },
+        { "model": "black-car", "x": 9.6, "y": 12.5, "turn": 0 },
+        { "model": "boat", "x": 7.5, "y": 30.4, "turn": 1 },
+        { "model": "hedge", "x": 35, "y": 8, "turn": 0 },
+        { "model": "hedge", "x": 35, "y": 21, "turn": 0 },
+        { "model": "bench", "x": 34.8, "y": 14, "turn": 1 },
+        { "model": "statue", "x": 24.5, "y": 7, "turn": 0 },
+        { "model": "fountain", "x": 29, "y": 5, "turn": 0 },
+        { "model": "camera", "x": 13.6, "y": 16.4, "turn": 0 },
+        { "model": "camera", "x": 31.4, "y": 16.4, "turn": 0 },
+        { "model": "rug", "x": 18.5, "y": 13, "turn": 0 },
+        { "model": "plant", "x": 14.5, "y": 10.45, "turn": 0 },
+        { "model": "shelf", "x": 15.85, "y": 10.4, "turn": 0 },
+        { "model": "cabinet", "x": 17.4, "y": 10.45, "turn": 0 },
+        { "model": "armchair", "x": 20.4, "y": 10.6, "turn": 0 },
+        { "model": "plant", "x": 14.45, "y": 11.5, "turn": 3 },
+        { "model": "shelf", "x": 14.4, "y": 12.85, "turn": 3 },
+        { "model": "big-table", "x": 27, "y": 13, "turn": 0 },
+        { "model": "cabinet", "x": 23.7, "y": 10.45, "turn": 0 },
+        { "model": "shelf", "x": 26.75, "y": 10.4, "turn": 0 },
+        { "model": "shelf", "x": 24.2, "y": 15.6, "turn": 2 },
+        { "model": "sacks", "x": 27.2, "y": 15.5, "turn": 2 },
+        { "model": "fuel-drums", "x": 20.2, "y": 18.2, "turn": 1 },
+        { "model": "metal-shelf", "x": 20.55, "y": 20.25, "turn": 1 },
+        { "model": "gas-bottles", "x": 15.15, "y": 21.65, "turn": 2 },
+        { "model": "workbench", "x": 17.65, "y": 21.4, "turn": 2 },
+        { "model": "rock", "x": 12.5, "y": 26, "turn": 3 },
+        { "model": "hedge", "x": 8.5, "y": 2.5, "turn": 1 },
+        { "model": "palm", "x": 13.5, "y": 3, "turn": 0 },
+        { "model": "hedge", "x": 31, "y": 18.5, "turn": 2 },
+        { "model": "rock", "x": 29, "y": 27.5, "turn": 2 },
+        { "model": "bush", "x": 17.5, "y": 2, "turn": 2 },
+        { "model": "bush", "x": 7, "y": 5.5, "turn": 1 },
+        { "model": "palm", "x": 6.5, "y": 12.5, "turn": 3 },
+        { "model": "palm", "x": 2.5, "y": 17.5, "turn": 2 },
+        { "model": "palm", "x": 5.5, "y": 20.5, "turn": 2 },
+        { "model": "tree", "x": 1, "y": 31.5, "turn": 3 },
+        { "model": "palm", "x": 16.5, "y": 25.5, "turn": 1 },
+        { "model": "palm", "x": 5, "y": 26.5, "turn": 0 },
+        { "model": "palm", "x": 1, "y": 8, "turn": 1 },
+        { "model": "rock", "x": 33.5, "y": 5.5, "turn": 0 },
+        { "model": "rock", "x": 6, "y": 16.5, "turn": 0 },
+        { "model": "tree", "x": 26.5, "y": 18.5, "turn": 2 },
+        { "model": "rock", "x": 14, "y": 1, "turn": 0 },
+        { "model": "hedge", "x": 3.5, "y": 7.5, "turn": 2 },
+        { "model": "palm", "x": 38, "y": 4, "turn": 0 },
+        { "model": "hedge", "x": 16, "y": 27.5, "turn": 0 },
+        { "model": "palm", "x": 42.5, "y": 15, "turn": 1 },
+        { "model": "hedge", "x": 1.5, "y": 24.5, "turn": 1 },
+        { "model": "tree", "x": 39, "y": 19.5, "turn": 1 },
+        { "model": "tree", "x": 26, "y": 1, "turn": 1 },
+        { "model": "bush", "x": 4, "y": 12, "turn": 3 },
+        { "model": "palm", "x": 24, "y": 1.5, "turn": 2 },
+        { "model": "palm", "x": 44, "y": 20.5, "turn": 3 },
+        { "model": "palm", "x": 26, "y": 21, "turn": 2 },
+        { "model": "hedge", "x": 39.5, "y": 6.5, "turn": 2 },
+        { "model": "tree", "x": 41, "y": 9, "turn": 2 },
+        { "model": "palm", "x": 2.5, "y": 15, "turn": 0 },
+        { "model": "tree", "x": 10.5, "y": 4, "turn": 1 },
+        { "model": "palm", "x": 35.5, "y": 27.5, "turn": 0 },
+        { "model": "bush", "x": 39.5, "y": 23, "turn": 0 },
+        { "model": "palm", "x": 28, "y": 18.5, "turn": 2 }
+      ]
+    },
+    {
+      "floors": [{ "x": 14, "y": 16, "width": 17, "height": 6 }],
+      "rooms": [
+        { "name": "gallery", "shape": { "x": 14, "y": 10, "width": 9, "height": 6 }, "floor": "wood" },
+        { "name": "bedroom", "shape": { "x": 23, "y": 10, "width": 8, "height": 6 }, "floor": "carpet" }
+      ],
+      "doors": [{ "from": [17.5, 16], "to": [19, 16] }, { "from": [23, 12], "to": [23, 13.5] }],
+      "furniture": [
+        { "model": "desk", "x": 21, "y": 11, "turn": 0 },
+        { "model": "sofa", "x": 19, "y": 20.8, "turn": 2 },
+        { "model": "plant", "x": 14.6, "y": 21.4, "turn": 0 },
+        { "model": "plant", "x": 30.4, "y": 21.4, "turn": 0 },
+        { "model": "armchair", "x": 24.5, "y": 20.8, "turn": 2 },
+        { "model": "stove", "x": 17.15, "y": 10.6, "turn": 0 },
+        { "model": "plant", "x": 22.55, "y": 10.5, "turn": 1 },
+        { "model": "armchair", "x": 21.15, "y": 15.4, "turn": 2 },
+        { "model": "stove", "x": 22.1, "y": 15.4, "turn": 2 },
+        { "model": "plant", "x": 23.5, "y": 10.45, "turn": 0 },
+        { "model": "shelf", "x": 24.85, "y": 10.4, "turn": 0 },
+        { "model": "plant", "x": 23.5, "y": 15.55, "turn": 2 },
+        { "model": "shelf", "x": 24.85, "y": 15.6, "turn": 2 },
+        { "model": "bed", "x": 26.9, "y": 15.35, "turn": 2 }
+      ]
+    },
+    {
+      "floors": [{ "x": 14, "y": 10, "width": 9, "height": 6 }],
+      "rooms": [{ "name": "study", "shape": { "x": 23, "y": 10, "width": 8, "height": 6 }, "floor": "wood" }],
+      "doors": [{ "from": [23, 12], "to": [23, 13.5] }],
+      "furniture": [
+        { "model": "desk", "x": 27, "y": 11.4, "turn": 0 },
+        { "model": "solar-panel", "x": 21, "y": 14.8, "turn": 0 },
+        { "model": "plant", "x": 23.5, "y": 10.45, "turn": 0 },
+        { "model": "cabinet", "x": 25.35, "y": 10.45, "turn": 0 },
+        { "model": "sofa", "x": 29.4, "y": 10.6, "turn": 0 },
+        { "model": "board", "x": 30.65, "y": 11.15, "turn": 1 },
+        { "model": "computer-desk", "x": 30.4, "y": 14.55, "turn": 1 },
+        { "model": "shelf", "x": 24.7, "y": 15.6, "turn": 2 },
+        { "model": "computer-desk", "x": 27.65, "y": 15.4, "turn": 2 },
+        { "model": "plant", "x": 23.45, "y": 15, "turn": 3 }
+      ]
+    }
+  ],
+  "links": [
+    { "kind": "stairs", "from": { "level": 0, "x": 29.8, "y": 15 }, "to": { "level": 1, "x": 29.8, "y": 11 } },
+    { "kind": "climb", "from": { "level": 0, "x": 19, "y": 9.4 }, "to": { "level": 1, "x": 19, "y": 10.6 } },
+    { "kind": "ladder", "from": { "level": 0, "x": 22, "y": 22.6 }, "to": { "level": 1, "x": 22, "y": 21.4 } },
+    { "kind": "stairs", "from": { "level": 1, "x": 15.2, "y": 14.8 }, "to": { "level": 2, "x": 15.2, "y": 11.2 } }
+  ],
+  "guards": [
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 12.8, "y": 8.5, "wait": 2, "facing": 180 },
+        { "level": 0, "x": 12.8, "y": 23.5, "wait": 2, "facing": 180 },
+        { "level": 0, "x": 33, "y": 23.5, "wait": 2, "facing": 0 },
+        { "level": 0, "x": 33, "y": 8.5, "wait": 2, "facing": 0 }
+      ],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 1, "x": 26, "y": 19, "wait": 3, "facing": 90 }, { "level": 1, "x": 16, "y": 19, "wait": 3, "facing": 180 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 2, "x": 18, "y": 15, "wait": 3, "facing": 90 }, { "level": 2, "x": 21.5, "y": 11, "wait": 3, "facing": 270 }],
+      "followers": 0
+    },
+    {
+      "kind": "officer",
+      "patrol": [
+        { "level": 0, "x": 21.8, "y": 14.6, "wait": 5, "facing": 180 },
+        { "level": 0, "x": 25, "y": 14.6, "wait": 5, "facing": 0 }
+      ],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 24, "y": 25.5, "wait": 3, "facing": 90 }, { "level": 0, "x": 43, "y": 25.5, "wait": 3, "facing": 90 }],
+      "followers": 0
+    },
+    { "kind": "sentry", "patrol": [{ "level": 1, "x": 28.5, "y": 14, "wait": 0, "facing": 180 }], "followers": 0 }
+  ],
+  "alarms": [{ "level": 0, "x": 24, "y": 9.2 }, { "level": 0, "x": 24, "y": 16.8 }],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Reprendre le tableau", "en": "Take the painting back" },
+      "optional": false,
+      "item": "painting",
+      "at": { "level": 1, "x": 21, "y": 11 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Voler les registres de vente", "en": "Steal the sales ledger" },
+      "optional": false,
+      "item": "laptop",
+      "at": { "level": 2, "x": 27, "y": 11.6 }
+    },
+    { "kind": "quiet", "name": { "fr": "Aucune alarme", "en": "No alarm" }, "optional": true }
+  ],
+  "reinforcements": { "entry": { "level": 0, "x": 44.5, "y": 2 }, "count": 2 },
+  "extraction": { "level": 0, "shape": { "x": 40, "y": 1.5, "width": 4, "height": 4 } }
+}

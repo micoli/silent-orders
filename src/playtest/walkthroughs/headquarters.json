@@ -1,0 +1,8 @@
+[
+  { "who": "infiltrator", "take": 0 },
+  { "who": "infiltrator", "go": [5, 46] },
+  { "who": "sapper", "take": 1 },
+  { "who": "sapper", "charge": 3 },
+  { "who": "infiltrator", "stun": 13 },
+  { "who": "infiltrator", "take": 2 }
+]

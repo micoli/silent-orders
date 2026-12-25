@@ -1,0 +1,13 @@
+[
+  { "tick": 12, "who": "infiltrator", "command": { "do": "walk", "to": { "level": 0, "x": 31.56, "y": 11.58 }, "running": false } },
+  { "tick": 191, "who": "infiltrator", "command": { "do": "walk", "to": { "level": 0, "x": 30.43, "y": 11.02 }, "running": false } },
+  { "tick": 213, "who": "infiltrator", "command": { "do": "walk", "to": { "level": 1, "x": 23.64, "y": 11.11 }, "running": false } },
+  { "tick": 260, "who": "spy", "command": { "do": "crawl" } },
+  { "tick": 338, "who": "infiltrator", "command": { "do": "take", "target": { "objective": 0 } } },
+  { "tick": 360, "who": "infiltrator", "command": { "do": "walk", "to": { "level": 0, "x": 12.37, "y": 2.49 }, "running": false } },
+  { "tick": 905, "who": "infiltrator", "command": { "do": "walk", "to": { "level": 0, "x": 4.14, "y": 14.53 }, "running": false } },
+  { "tick": 1083, "who": "spy", "command": { "do": "crawl" } },
+  { "tick": 1094, "who": "spy", "command": { "do": "walk", "to": { "level": 0, "x": 6.55, "y": 2.39 }, "running": false } },
+  { "tick": 1216, "who": "spy", "command": { "do": "walk", "to": { "level": 0, "x": 4.42, "y": 8.54 }, "running": false } },
+  { "tick": 1647, "who": "spy", "command": { "do": "walk", "to": { "level": 0, "x": 4.03, "y": 14.61 }, "running": false } }
+]

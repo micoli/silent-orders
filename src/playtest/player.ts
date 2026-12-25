@@ -64,7 +64,7 @@ class Player {
   private forecast: Forecast
   private tick = 0
   private step = ''
-  private readonly deadline = Date.now() + 40_000
+  private readonly deadline = Date.now() + 100_000
 
   constructor(
     private readonly mission: Mission,
@@ -83,12 +83,12 @@ class Player {
     })
     this.step = 'the extraction'
     const { level, points } = this.mission.extraction
-    const towards = points[0]!
+    const towards = { level, x: (points[0]!.x + points[2]!.x) / 2, y: (points[0]!.y + points[2]!.y) / 2 }
     const arrived = (who: Specialist) => who.level === level && insidePolygon(points, who)
     const leave: Phase = {
       towards,
       finish: (spot, from, to) =>
-        spot.level === level && to === Number.POSITIVE_INFINITY && [[0.4, 0], [-0.4, 0], [0, 0.4], [0, -0.4]].every(([dx, dy]) => insidePolygon(points, { x: spot.x + dx!, y: spot.y + dy! })) ? from : null, // biome-ignore format: a condition
+        spot.level === level && to >= from + REST && [[0.4, 0], [-0.4, 0], [0, 0.4], [0, -0.4]].every(([dx, dy]) => insidePolygon(points, { x: spot.x + dx!, y: spot.y + dy! })) ? from : null, // biome-ignore format: a condition
     }
     while (this.world.outcome === 'playing') {
       const next = this.world.specialists.find((who) => !arrived(who))
@@ -153,7 +153,8 @@ class Player {
       finish: (spot, from, to) => {
         for (let time = from; time <= Math.min(to, from + 60); time += FRAME) {
           const guard = this.forecast.guardAt(id, time)
-          if (guard?.level === spot.level && distance(guard, spot) <= 1.5) return time
+          if (guard?.level !== spot.level || distance(guard, spot) > 1.5) continue
+          if (canSee(this.world.mission, chestAt(spot), chestAt(guard))) return time
         }
         return null
       },
@@ -191,8 +192,8 @@ class Player {
   }
 
   // Anywhere out of sight for a good while.
-  private resting(isFine: (spot: Spot) => boolean = () => true): Phase {
-    return { finish: (spot, from, to) => (isFine(spot) && from + REST <= to ? from : null) }
+  private resting(isFine: (spot: Spot) => boolean = () => true, seconds = REST): Phase {
+    return { finish: (spot, from, to) => (isFine(spot) && from + seconds <= to ? from : null) }
   }
 
   // Goes where the first phase takes place, does it, and starts again when it failed.
@@ -225,7 +226,7 @@ class Player {
         lost++
         if (lost > PATIENCE) throw new GivenUp(`${kind} at ${who.level}/${who.x.toFixed(1)}/${who.y.toFixed(1)} sees no way`)
         this.mind(kind)
-        this.pass(1)
+        if (!this.retreat(kind, 4)) this.pass(1)
         continue
       }
       lost = 0
@@ -239,79 +240,131 @@ class Player {
         this.pass(Math.min(0.5, start - now))
         continue
       }
-      this.advance(who, first, now, delay)
+      if (!this.advance(who, first, now, delay, phases) && !this.retreat(kind, 4)) this.pass(0.5)
       this.mind(kind)
     }
   }
 
-  private planFor(who: Specialist, time: number, phases: Phase[]): Waypoint[] | null {
+  private planFor(who: Specialist, time: number, phases: Phase[], ahead = false): Waypoint[] | null {
     if (!this.forecast.holds(this.world)) this.forecast = new Forecast(this.mission, this.world, this.hand.caution)
     const walker = { ...who, carrying: who.carrying !== null, uniform: who.carrying === null ? who.uniform : null }
-    return planWalk(this.world.mission, this.forecast, { ...walker, climbs: who.kind === 'infiltrator' && !walker.carrying }, time, phases)
+    return planWalk(
+      this.world.mission,
+      this.forecast,
+      { ...walker, climbs: who.kind === 'infiltrator' && !walker.carrying },
+      time,
+      phases,
+      ahead,
+    )
   }
 
-  // The next click along a way: as far as one order goes without being noticed.
-  private advance(who: Specialist, way: Waypoint[], now: number, delay: number): void {
+  // The next click along a way: as far as one order goes without being noticed. Returns whether there was something to do or to wait for.
+  private advance(who: Specialist, way: Waypoint[], now: number, delay: number, phases: Phase[]): boolean {
+    const latest = this.hand.reaction[1]
+    const goesOn = (spot: Spot, crawling: boolean, time: number) =>
+      this.planFor({ ...who, ...spot, crawling }, time + 2 * latest, phases, true) !== null
     const change = way.findIndex(({ crawling }) => crawling !== who.crawling)
     const walked = change < 0 ? way : way.slice(0, change)
-    for (let i = walked.length - 1; i > 0; i = i > 24 ? i - 4 : i - 1) {
+    let tries = 0
+    let risky: Spot | null = null
+    for (let i = walked.length - 1; i > 0 && tries < 4; i = i > 24 ? i - 4 : i - 1) {
       const { spot, time } = walked[i]!
       if (spot.level === who.level && distance(spot, who) < 0.3) break
       const to = this.aimAt(spot, i === way.length - 1)
-      if (!this.stroll(who, to, now, time)) continue
-      this.pass(delay)
-      this.click(who.kind, { do: 'walk', to, running: false }, 0)
-      const frame = this.forecast
-      while (this.specialist(who.kind).moving && this.world.outcome === 'playing' && frame.holds(this.world)) {
-        this.mind(who.kind)
-        this.pass(0.25)
+      const arrival = this.stroll(who, to, now, time)
+      if (arrival === null) continue
+      tries++
+      if (!goesOn(to, who.crawling, arrival)) {
+        risky ??= to
+        continue
       }
-      return
+      return this.send(who.kind, to, delay)
     }
+    // Better to go back than to be caught here, and better to go on than to stay.
+    if (risky && !this.isCalm(who, who.crawling, 5)) return this.retreat(who.kind, 5) || this.send(who.kind, risky, delay)
     const leaves = way.find(({ spot }) => spot.level !== who.level || distance(spot, who) >= 0.3)
     if (change >= 0 && (!leaves || change <= way.indexOf(leaves))) {
       const wait = way[change]!.time - POSTURE_LEAD - now
-      if (wait <= 0) this.click(who.kind, { do: 'crawl' })
-      else this.pass(Math.min(wait, 1))
-      return
+      if (wait > 0) this.pass(Math.min(wait, 1))
+      else if (!goesOn(who, !who.crawling, now)) return false
+      else this.click(who.kind, { do: 'crawl' }, delay)
+      return true
     }
+    if (!leaves || leaves.time - now < 1.5) return false
     this.pass(0.25)
+    return true
   }
 
-  // Whether an order given now stays unnoticed on the way and until the moment planned there.
-  private stroll(who: Specialist, goal: Spot, now: number, until: number): boolean {
-    const body = structuredClone(who)
-    if (!sendTo(this.world.mission, body, goal, who.kind === 'infiltrator' && who.carrying === null)) return false
-    const speed = who.carrying !== null ? CARRY_SPEED : who.crawling ? CRAWL_SPEED : WALK_SPEED
-    const look = { crawling: who.crawling, uniform: who.carrying === null ? who.uniform : null }
-    const hunted = !this.forecast.isSafe(who, look, now)
-    for (let time = now + FRAME; body.legs.length || time < until; time += FRAME) {
-      advance(body, speed, FRAME)
-      if (!(hunted && time < now + 1.5) && !this.forecast.isSafe(body, look, time)) return false
-      if (time > now + 90) return false
+  private send(kind: SpecialistKind, to: Spot, delay: number): boolean {
+    this.pass(delay)
+    this.click(kind, { do: 'walk', to, running: false }, 0)
+    return this.arrive(kind)
+  }
+
+  private retreat(kind: SpecialistKind, notice: number): boolean {
+    return this.hide(kind, notice) && this.arrive(kind)
+  }
+
+  private arrive(kind: SpecialistKind): boolean {
+    const forecast = this.forecast
+    while (this.specialist(kind).moving && this.world.outcome === 'playing' && forecast.holds(this.world)) {
+      this.mind(kind)
+      this.pass(0.25)
     }
     return true
   }
 
-  // Looks after those who are not busy: they lie down or move away before someone sees them.
-  private mind(busy: SpecialistKind): void {
-    if (!this.forecast.holds(this.world)) this.forecast = new Forecast(this.mission, this.world, this.hand.caution)
+  private isCalm(who: Specialist, crawling: boolean, seconds: number): boolean {
     const { time } = this.world
-    for (const who of this.world.specialists) {
-      if (who.kind === busy || who.condition !== 'up' || who.legs.length || who.order) continue
-      const isFine = (crawling: boolean) =>
-        this.forecast.safeAt(who, { ...who, crawling }).some(({ from, to }) => time >= from && time + 6 <= to)
-      if (isFine(who.crawling)) continue
-      if (!who.crawling && isFine(true)) {
-        this.click(who.kind, { do: 'crawl' })
-        continue
-      }
-      const way = this.planFor(who, time + 0.4, [this.resting()])
-      if (!way) continue
-      const change = way.findIndex(({ crawling }) => crawling !== who.crawling)
-      if (change === 1) this.click(who.kind, { do: 'crawl' })
-      else this.click(who.kind, { do: 'walk', to: way[change < 0 ? way.length - 1 : change - 1]!.spot, running: false })
+    return this.forecast.safeAt(who, { ...who, crawling }).some(({ from, to }) => time >= from && time + seconds <= to)
+  }
+
+  // When an order given now gets there, null when someone would notice on the way or before the moment planned there.
+  private stroll(who: Specialist, goal: Spot, now: number, until: number): number | null {
+    const body = structuredClone(who)
+    if (!sendTo(this.world.mission, body, goal, who.kind === 'infiltrator' && who.carrying === null)) return null
+    const speed = who.carrying !== null ? CARRY_SPEED : who.crawling ? CRAWL_SPEED : WALK_SPEED
+    const look = { crawling: who.crawling, uniform: who.carrying === null ? who.uniform : null }
+    // Late already: they leave with no margin, unless a guard sees them anyway.
+    const late = !this.forecast.isSafe(who, look, now)
+    const seen = late && !this.forecast.isSafe(who, look, now, true)
+    let arrival = now
+    for (let time = now + FRAME; body.legs.length || time < Math.max(until, arrival + this.hand.reaction[1]); time += FRAME) {
+      if (body.legs.length) arrival = time
+      advance(body, speed, FRAME)
+      const isLeaving = late && time < now + 1.5
+      if (!(seen && isLeaving) && !this.forecast.isSafe(body, look, time, isLeaving)) return null
+      if (time > now + 90) return null
     }
+    return Math.max(arrival, until)
+  }
+
+  // Looks after those who are not busy.
+  private mind(busy: SpecialistKind): void {
+    for (const { kind } of this.world.specialists) if (kind !== busy) this.hide(kind, 6)
+  }
+
+  // Has someone lie down or move away when a guard is about to see them. Returns whether it took a click.
+  private hide(kind: SpecialistKind, notice: number): boolean {
+    if (!this.forecast.holds(this.world)) this.forecast = new Forecast(this.mission, this.world, this.hand.caution)
+    const who = this.specialist(kind)
+    const { time } = this.world
+    if (who.condition !== 'up' || who.legs.length || who.order) return false
+    if (this.isCalm(who, who.crawling, notice)) return false
+    if (!who.crawling && who.carrying === null && this.isCalm(who, true, REST)) return this.click(kind, { do: 'crawl' })
+    const way = [REST, REST / 4].reduce<Waypoint[] | null>((found, rest) => found ?? this.planFor(who, time + 0.4, [this.resting(undefined, rest)]), null) // biome-ignore format: a search
+    if (!way) return false
+    const change = way.findIndex(({ crawling }) => crawling !== who.crawling)
+    if (change === 1) return this.click(kind, { do: 'crawl' })
+    const walked = change < 0 ? way : way.slice(0, change)
+    const reached = walked.slice(1).flatMap(({ spot, time: until }) => {
+      const arrival = this.stroll(who, spot, time + 0.4, until)
+      return arrival === null ? [] : [{ spot, arrival }]
+    })
+    const goesOn = ({ spot, arrival }: (typeof reached)[number]) =>
+      this.planFor({ ...who, ...spot }, arrival + 2 * this.hand.reaction[1], [this.resting(undefined, REST / 4)], true) !== null
+    const last = reached.findLast(goesOn) ?? reached.at(-1) ?? walked[1]
+    return !!last && this.click(kind, { do: 'walk', to: last.spot, running: false })
   }
 
   private aimAt({ level, x, y }: Spot, careful: boolean): Spot {

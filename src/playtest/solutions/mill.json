@@ -1,0 +1,23 @@
+[
+  { "tick": 10, "who": "sapper", "command": { "do": "walk", "to": { "level": 0, "x": 4.57, "y": 17.98 }, "running": false } },
+  { "tick": 22, "who": "infiltrator", "command": { "do": "crawl" } },
+  { "tick": 46, "who": "sapper", "command": { "do": "walk", "to": { "level": 0, "x": 5.44, "y": 17.61 }, "running": false } },
+  { "tick": 93, "who": "sapper", "command": { "do": "walk", "to": { "level": 0, "x": 15.85, "y": 8.5 }, "running": false } },
+  { "tick": 228, "who": "sapper", "command": { "do": "walk", "to": { "level": 0, "x": 19.61, "y": 9.08 }, "running": false } },
+  { "tick": 280, "who": "sapper", "command": { "do": "walk", "to": { "level": 0, "x": 21.04, "y": 9.86 }, "running": false } },
+  { "tick": 305, "who": "sapper", "command": { "do": "walk", "to": { "level": 0, "x": 21.5, "y": 9.5 }, "running": false } },
+  { "tick": 322, "who": "sapper", "command": { "do": "walk", "to": { "level": 0, "x": 24.09, "y": 7.64 }, "running": false } },
+  { "tick": 362, "who": "sapper", "command": { "do": "charge", "target": { "objective": 0 } } },
+  { "tick": 436, "who": "sapper", "command": { "do": "walk", "to": { "level": 0, "x": 22.42, "y": 7.87 }, "running": false } },
+  { "tick": 546, "who": "sapper", "command": { "do": "walk", "to": { "level": 0, "x": 19.35, "y": 4.43 }, "running": false } },
+  { "tick": 628, "who": "sapper", "command": { "do": "crawl" } },
+  { "tick": 840, "who": "infiltrator", "command": { "do": "crawl" } },
+  { "tick": 847, "who": "infiltrator", "command": { "do": "walk", "to": { "level": 0, "x": 3.54, "y": 22.43 }, "running": false } },
+  { "tick": 907, "who": "sapper", "command": { "do": "crawl" } },
+  { "tick": 954, "who": "sapper", "command": { "do": "walk", "to": { "level": 0, "x": 18.62, "y": 6.58 }, "running": false } },
+  { "tick": 996, "who": "sapper", "command": { "do": "crawl" } },
+  { "tick": 1146, "who": "sapper", "command": { "do": "crawl" } },
+  { "tick": 1154, "who": "sapper", "command": { "do": "walk", "to": { "level": 0, "x": 16.06, "y": 10.87 }, "running": false } },
+  { "tick": 1211, "who": "sapper", "command": { "do": "walk", "to": { "level": 0, "x": 9.14, "y": 20.85 }, "running": false } },
+  { "tick": 1352, "who": "sapper", "command": { "do": "walk", "to": { "level": 0, "x": 4.86, "y": 22.4 }, "running": false } }
+]

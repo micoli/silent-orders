@@ -1,0 +1,140 @@
+{
+  "format": 1,
+  "name": { "fr": "Le moulin", "en": "The mill" },
+  "width": 38,
+  "height": 28,
+  "briefing": {
+    "fr": "Le vieux moulin alimente en courant tout le secteur. Un sapeur, une pince et une charge suffiront. Éloignez-vous avant l’explosion.",
+    "en": "The old mill powers the whole sector. One sapper, a pair of cutters and one charge will do. Get clear before it blows."
+  },
+  "levels": [
+    {
+      "floors": [],
+      "rooms": [
+        { "name": "turbine hall", "shape": { "x": 22, "y": 6, "width": 8, "height": 7 }, "floor": "concrete" },
+        { "name": "miller’s house", "shape": { "x": 22, "y": 16, "width": 6, "height": 4 }, "floor": "wood" }
+      ],
+      "surfaces": [
+        { "kind": "water", "shape": { "x": 12, "y": 0, "width": 4, "height": 8 } },
+        { "kind": "water", "shape": { "x": 12, "y": 11.5, "width": 4, "height": 16.5 } },
+        { "kind": "road", "shape": { "x": 0, "y": 8.3, "width": 20, "height": 2.9 } }
+      ],
+      "walls": [],
+      "fences": [
+        { "from": [18, 4], "to": [35, 4] },
+        { "from": [35, 4], "to": [35, 22] },
+        { "from": [35, 22], "to": [18, 22] },
+        { "from": [18, 22], "to": [18, 4] }
+      ],
+      "doors": [
+        { "from": [18, 8], "to": [18, 11.5] },
+        { "from": [26, 22], "to": [28, 22] },
+        { "from": [22, 8.5], "to": [22, 10] },
+        { "from": [25, 13], "to": [26.5, 13] },
+        { "from": [28, 17], "to": [28, 18.5] }
+      ],
+      "furniture": [
+        { "model": "truck", "x": 20.5, "y": 18.5, "turn": 0 },
+        { "model": "sacks", "x": 29.6, "y": 20.6, "turn": 0 },
+        { "model": "crate-stack", "x": 24, "y": 14.9, "turn": 0 },
+        { "model": "barrels", "x": 31, "y": 10, "turn": 0 },
+        { "model": "logs", "x": 34, "y": 12, "turn": 0 },
+        { "model": "hay", "x": 19.6, "y": 5.5, "turn": 0 },
+        { "model": "crate-long", "x": 30, "y": 23.2, "turn": 0 },
+        { "model": "boat", "x": 10.6, "y": 22, "turn": 0 },
+        { "model": "signpost", "x": 10, "y": 7.6, "turn": 0 },
+        { "model": "fuse-box", "x": 22.7, "y": 6.45, "turn": 0 },
+        { "model": "gas-bottles", "x": 29.2, "y": 6.35, "turn": 0 },
+        { "model": "machine", "x": 29.25, "y": 11.2, "turn": 1 },
+        { "model": "fuse-box", "x": 23.2, "y": 12.55, "turn": 2 },
+        { "model": "gas-bottles", "x": 29.2, "y": 12.65, "turn": 2 },
+        { "model": "cabinet", "x": 23.2, "y": 16.45, "turn": 0 },
+        { "model": "plant", "x": 24.05, "y": 16.45, "turn": 0 },
+        { "model": "shelf", "x": 25.4, "y": 16.4, "turn": 0 },
+        { "model": "plant", "x": 23, "y": 19.55, "turn": 2 },
+        { "model": "shelf", "x": 24.35, "y": 19.6, "turn": 2 },
+        { "model": "plant", "x": 22.45, "y": 17.5, "turn": 3 },
+        { "model": "rock", "x": 7.5, "y": 25.5, "turn": 1 },
+        { "model": "tree", "x": 24, "y": 26.5, "turn": 2 },
+        { "model": "pine", "x": 32, "y": 2.5, "turn": 2 },
+        { "model": "pine", "x": 7.5, "y": 22.5, "turn": 1 },
+        { "model": "tree", "x": 4, "y": 6, "turn": 1 },
+        { "model": "tree", "x": 35, "y": 24, "turn": 0 },
+        { "model": "tree", "x": 7, "y": 14.5, "turn": 0 },
+        { "model": "logs", "x": 5.5, "y": 3, "turn": 2 },
+        { "model": "pine", "x": 30.5, "y": 27, "turn": 3 },
+        { "model": "pine", "x": 37, "y": 26.5, "turn": 2 },
+        { "model": "bush", "x": 8, "y": 18, "turn": 1 },
+        { "model": "pine", "x": 9.5, "y": 13.5, "turn": 1 },
+        { "model": "bush", "x": 18.5, "y": 27, "turn": 1 },
+        { "model": "bush", "x": 23, "y": 23.5, "turn": 0 },
+        { "model": "pine", "x": 3.5, "y": 15.5, "turn": 2 },
+        { "model": "tree", "x": 16.5, "y": 27, "turn": 0 },
+        { "model": "bush", "x": 25, "y": 2, "turn": 2 },
+        { "model": "rock", "x": 32.5, "y": 25.5, "turn": 1 },
+        { "model": "pine", "x": 28, "y": 1, "turn": 0 },
+        { "model": "bush", "x": 17, "y": 2.5, "turn": 2 },
+        { "model": "bush", "x": 20.5, "y": 26.5, "turn": 1 },
+        { "model": "rock", "x": 1, "y": 21, "turn": 0 },
+        { "model": "tree", "x": 25.5, "y": 24, "turn": 3 },
+        { "model": "bush", "x": 11, "y": 4.5, "turn": 3 },
+        { "model": "bush", "x": 5, "y": 12.5, "turn": 3 },
+        { "model": "pine", "x": 6, "y": 20.5, "turn": 2 },
+        { "model": "tree", "x": 22.5, "y": 2.5, "turn": 3 },
+        { "model": "pine", "x": 5.5, "y": 16.5, "turn": 0 },
+        { "model": "tree", "x": 2, "y": 27, "turn": 1 },
+        { "model": "bush", "x": 6.5, "y": 6.5, "turn": 2 },
+        { "model": "bush", "x": 36, "y": 1.5, "turn": 2 },
+        { "model": "pine", "x": 10, "y": 16, "turn": 2 },
+        { "model": "rock", "x": 19.5, "y": 2, "turn": 3 },
+        { "model": "tree", "x": 18.5, "y": 24, "turn": 2 },
+        { "model": "pine", "x": 1, "y": 12, "turn": 1 },
+        { "model": "tree", "x": 31.5, "y": 16, "turn": 1 },
+        { "model": "barrel", "x": 20, "y": 7.5, "turn": 3 },
+        { "model": "sacks", "x": 20, "y": 13, "turn": 2 },
+        { "model": "crate", "x": 30, "y": 18.5, "turn": 2 }
+      ]
+    }
+  ],
+  "links": [],
+  "guards": [
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 20, "y": 14.3, "wait": 2, "facing": 90 }, { "level": 0, "x": 32, "y": 14.3, "wait": 2, "facing": 0 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 32.5, "y": 6, "wait": 3, "facing": 0 }, { "level": 0, "x": 32.5, "y": 20, "wait": 3, "facing": 90 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 9, "y": 9.7, "wait": 3, "facing": 180 }, { "level": 0, "x": 17, "y": 9.7, "wait": 2, "facing": 0 }],
+      "followers": 0
+    },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 30.5, "y": 17, "wait": 0, "facing": 0 }], "followers": 0 }
+  ],
+  "alarms": [{ "level": 0, "x": 21.3, "y": 11.5 }],
+  "objectives": [
+    {
+      "kind": "destroy",
+      "name": { "fr": "Faire sauter la turbine", "en": "Blow up the turbine" },
+      "optional": false,
+      "target": { "level": 0, "x": 26, "y": 8.5, "model": "turbine", "turn": 0 }
+    },
+    { "kind": "quiet", "name": { "fr": "Aucune alarme", "en": "No alarm" }, "optional": true }
+  ],
+  "restricted": [],
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 3, "y": 18 } },
+    { "specialist": "sapper", "start": { "level": 0, "x": 3, "y": 20 } }
+  ],
+  "id": "mill",
+  "era": "1943",
+  "ground": "grass",
+  "light": "dusk",
+  "rank": 2,
+  "par": 300,
+  "extraction": { "level": 0, "shape": { "x": 1.5, "y": 22, "width": 4, "height": 4 } }
+}

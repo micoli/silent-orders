@@ -1,0 +1,198 @@
+{
+  "format": 1,
+  "name": { "fr": "Le port aux conteneurs", "en": "The container port" },
+  "width": 60,
+  "height": 38,
+  "briefing": {
+    "fr": "Anvers, 2021. Dans ce labyrinthe de tôle, une mallette attend son acheteur et un drone attend son bateau. Ne laissez ni l’un ni l’autre.",
+    "en": "Antwerp, 2021. In this maze of steel a briefcase waits for its buyer and a drone for its ship. Leave neither behind."
+  },
+  "levels": [
+    {
+      "floors": [],
+      "rooms": [
+        { "name": "harbour office", "shape": { "x": 42, "y": 22, "width": 9, "height": 7 }, "floor": "tile" },
+        { "name": "customs store", "shape": { "x": 34, "y": 7, "width": 7, "height": 7 }, "floor": "concrete" }
+      ],
+      "surfaces": [
+        { "kind": "water", "shape": { "x": 0, "y": 0, "width": 60, "height": 5 } },
+        { "kind": "road", "shape": { "x": 12, "y": 16, "width": 46, "height": 4 } },
+        { "kind": "metal", "shape": { "x": 44, "y": 5, "width": 12, "height": 8 } }
+      ],
+      "walls": [],
+      "fences": [{ "from": [12, 36.5], "to": [58, 36.5] }, { "from": [12, 36.5], "to": [12, 20] }, { "from": [12, 16], "to": [12, 5] }],
+      "doors": [
+        { "from": [12, 28.5], "to": [12, 30.5] },
+        { "from": [42, 25], "to": [42, 26.5] },
+        { "from": [45, 22], "to": [46.5, 22] },
+        { "from": [36, 14], "to": [38, 14] }
+      ],
+      "furniture": [
+        { "model": "container", "x": 16, "y": 23.5, "turn": 0 },
+        { "model": "container", "x": 16, "y": 27.5, "turn": 0 },
+        { "model": "container", "x": 16, "y": 31.5, "turn": 0 },
+        { "model": "container", "x": 24, "y": 23.5, "turn": 0 },
+        { "model": "container", "x": 24, "y": 27.5, "turn": 0 },
+        { "model": "container", "x": 24, "y": 31.5, "turn": 0 },
+        { "model": "container", "x": 32, "y": 23.5, "turn": 0 },
+        { "model": "container", "x": 32, "y": 27.5, "turn": 0 },
+        { "model": "container", "x": 32, "y": 31.5, "turn": 0 },
+        { "model": "container", "x": 17, "y": 8.5, "turn": 0 },
+        { "model": "container", "x": 17, "y": 12.5, "turn": 0 },
+        { "model": "container", "x": 26, "y": 8.5, "turn": 0 },
+        { "model": "container", "x": 26, "y": 12.5, "turn": 0 },
+        { "model": "desk", "x": 48.5, "y": 24, "turn": 0 },
+        { "model": "crane", "x": 30.5, "y": 10, "turn": 0 },
+        { "model": "forklift", "x": 36.5, "y": 15.3, "turn": 0 },
+        { "model": "truck", "x": 57.6, "y": 12, "turn": 0 },
+        { "model": "crate-stack", "x": 14, "y": 33, "turn": 0 },
+        { "model": "crate-stack", "x": 33, "y": 20.7, "turn": 0 },
+        { "model": "barrels", "x": 41, "y": 33, "turn": 0 },
+        { "model": "crate-stack", "x": 46.5, "y": 15, "turn": 0 },
+        { "model": "pallet", "x": 14, "y": 14.4, "turn": 0 },
+        { "model": "boat", "x": 8, "y": 2.8, "turn": 1 },
+        { "model": "lamppost", "x": 30, "y": 15.6, "turn": 0 },
+        { "model": "lamppost", "x": 44.5, "y": 14.6, "turn": 0 },
+        { "model": "camera", "x": 41.6, "y": 29.3, "turn": 0 },
+        { "model": "dustbin", "x": 52, "y": 21.4, "turn": 0 },
+        { "model": "plant", "x": 50.55, "y": 22.5, "turn": 1 },
+        { "model": "cabinet", "x": 50.55, "y": 23.35, "turn": 1 },
+        { "model": "shelf", "x": 43.2, "y": 28.6, "turn": 2 },
+        { "model": "computer-desk", "x": 45.15, "y": 28.4, "turn": 2 },
+        { "model": "plant", "x": 47.4, "y": 28.55, "turn": 2 },
+        { "model": "cabinet", "x": 48.25, "y": 28.55, "turn": 2 },
+        { "model": "metal-shelf", "x": 35.2, "y": 7.45, "turn": 0 },
+        { "model": "sacks", "x": 38.2, "y": 7.5, "turn": 0 },
+        { "model": "crate", "x": 39.75, "y": 7.7, "turn": 0 },
+        { "model": "pallet", "x": 40.3, "y": 9.25, "turn": 1 },
+        { "model": "crate-long", "x": 40.3, "y": 11.9, "turn": 1 },
+        { "model": "sacks", "x": 34.5, "y": 9.15, "turn": 3 },
+        { "model": "crate", "x": 34.7, "y": 10.7, "turn": 3 },
+        { "model": "pallet", "x": 34.7, "y": 11.85, "turn": 3 },
+        { "model": "barrels", "x": 50.5, "y": 15, "turn": 1 },
+        { "model": "crate-long", "x": 45, "y": 10.5, "turn": 1 },
+        { "model": "dustbin", "x": 32, "y": 6.5, "turn": 0 },
+        { "model": "pallet", "x": 53, "y": 24, "turn": 1 },
+        { "model": "crate-long", "x": 54, "y": 7.5, "turn": 0 },
+        { "model": "tyres", "x": 53, "y": 10.5, "turn": 1 },
+        { "model": "pallet", "x": 53, "y": 32, "turn": 1 },
+        { "model": "pallet", "x": 49, "y": 12.5, "turn": 1 },
+        { "model": "barrels", "x": 31, "y": 13.5, "turn": 0 },
+        { "model": "pallet", "x": 44.5, "y": 30.5, "turn": 3 },
+        { "model": "pallet", "x": 56.5, "y": 31, "turn": 1 },
+        { "model": "pallet", "x": 53.5, "y": 14, "turn": 2 },
+        { "model": "tyres", "x": 40, "y": 23.5, "turn": 1 },
+        { "model": "dustbin", "x": 33.5, "y": 35, "turn": 0 },
+        { "model": "crate", "x": 46.5, "y": 6, "turn": 3 },
+        { "model": "pallet", "x": 36.5, "y": 34.5, "turn": 3 },
+        { "model": "barrels", "x": 22, "y": 35, "turn": 2 },
+        { "model": "crate", "x": 19, "y": 34.5, "turn": 2 },
+        { "model": "barrels", "x": 56.5, "y": 26, "turn": 3 },
+        { "model": "crate-long", "x": 40.5, "y": 35, "turn": 0 },
+        { "model": "tyres", "x": 40.5, "y": 27, "turn": 3 },
+        { "model": "barrels", "x": 42, "y": 31, "turn": 2 },
+        { "model": "rock", "x": 1, "y": 36, "turn": 3 },
+        { "model": "barrels", "x": 9.5, "y": 7, "turn": 0 },
+        { "model": "barrels", "x": 8, "y": 33.5, "turn": 2 },
+        { "model": "barrels", "x": 1.5, "y": 22.5, "turn": 3 },
+        { "model": "crate-stack", "x": 6, "y": 10.5, "turn": 2 },
+        { "model": "crate-stack", "x": 10, "y": 27.5, "turn": 3 },
+        { "model": "tree", "x": 6.5, "y": 36, "turn": 0 },
+        { "model": "tree", "x": 1.5, "y": 15, "turn": 0 },
+        { "model": "barrels", "x": 3.5, "y": 16, "turn": 3 },
+        { "model": "crate-stack", "x": 1.5, "y": 29.5, "turn": 2 },
+        { "model": "bush", "x": 10, "y": 20.5, "turn": 2 },
+        { "model": "barrels", "x": 7, "y": 31.5, "turn": 0 },
+        { "model": "tree", "x": 10, "y": 24, "turn": 1 },
+        { "model": "rock", "x": 1, "y": 32, "turn": 1 }
+      ]
+    },
+    {
+      "floors": [{ "x": 42, "y": 22, "width": 9, "height": 7 }],
+      "rooms": [],
+      "surfaces": [],
+      "walls": [],
+      "fences": [],
+      "doors": [],
+      "furniture": []
+    }
+  ],
+  "links": [{ "kind": "ladder", "from": { "level": 0, "x": 51.6, "y": 26 }, "to": { "level": 1, "x": 50.4, "y": 26 } }],
+  "guards": [
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 14, "y": 18, "wait": 2, "facing": 180 }, { "level": 0, "x": 55, "y": 18, "wait": 2, "facing": 0 }],
+      "followers": 1
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 20.5, "y": 21, "wait": 2, "facing": 270 }, { "level": 0, "x": 20.5, "y": 34, "wait": 2, "facing": 90 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 28.5, "y": 34, "wait": 2, "facing": 90 }, { "level": 0, "x": 28.5, "y": 21, "wait": 2, "facing": 270 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 38, "y": 21.5, "wait": 3, "facing": 180 }, { "level": 0, "x": 38, "y": 34, "wait": 3, "facing": 180 }],
+      "followers": 0
+    },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 44, "y": 24, "wait": 5, "facing": 180 }, { "level": 0, "x": 47, "y": 27.5, "wait": 5, "facing": 0 }],
+      "followers": 0
+    },
+    { "kind": "sentry", "patrol": [{ "level": 1, "x": 44.5, "y": 23.5, "wait": 0, "facing": 270 }], "followers": 0 },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 43.5, "y": 7, "wait": 3, "facing": 0 }, { "level": 0, "x": 43.5, "y": 14.8, "wait": 3, "facing": 90 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 55, "y": 14.5, "wait": 3, "facing": 180 }, { "level": 0, "x": 55, "y": 33, "wait": 3, "facing": 180 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 21.5, "y": 14.6, "wait": 3, "facing": 180 },
+        { "level": 0, "x": 21.5, "y": 6.2, "wait": 3, "facing": 90 }
+      ],
+      "followers": 0
+    }
+  ],
+  "alarms": [{ "level": 0, "x": 41.3, "y": 21 }, { "level": 0, "x": 42.5, "y": 15 }],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Voler la mallette", "en": "Steal the briefcase" },
+      "optional": false,
+      "item": "briefcase",
+      "at": { "level": 0, "x": 48.5, "y": 24.2 }
+    },
+    {
+      "kind": "destroy",
+      "name": { "fr": "Détruire le drone", "en": "Destroy the drone" },
+      "optional": false,
+      "target": { "level": 0, "x": 49, "y": 9.5, "model": "drone", "turn": 1 }
+    },
+    { "kind": "quiet", "name": { "fr": "Aucune alarme", "en": "No alarm" }, "optional": true }
+  ],
+  "restricted": [],
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 3, "y": 34 } },
+    { "specialist": "sapper", "start": { "level": 0, "x": 4.5, "y": 35 } },
+    { "specialist": "spy", "start": { "level": 0, "x": 3, "y": 32 } }
+  ],
+  "id": "container-port",
+  "era": "2020s",
+  "ground": "concrete",
+  "light": "night",
+  "rank": 12,
+  "par": 540,
+  "reinforcements": { "entry": { "level": 0, "x": 57.5, "y": 18 }, "count": 4 },
+  "extraction": { "level": 0, "shape": { "x": 44, "y": 33.6, "width": 7, "height": 2.6 } }
+}
