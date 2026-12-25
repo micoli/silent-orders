@@ -2,15 +2,15 @@ import * as THREE from 'three'
 import { radians } from '../shared/geometry/angle'
 import type { Mission } from '../shared/mission/compile'
 import { visibleStretches } from '../shared/space/stretches'
-import { type Guard, guardEye } from '../shared/world/guard'
+import { type Guard, guardEye, TOUCHING } from '../shared/world/guard'
 import { CHEST, CLOSE, CONE } from '../shared/world/rules'
 
 const RAYS = 28
 const WEDGE = radians(CONE.degrees) / RAYS
-// The rest of the turn, where only someone walking right beside the guard is noticed.
+// The rest of the turn, where a guard only notices who is right beside them.
 const SIDE_RAYS = Math.ceil((Math.PI * 2) / WEDGE) - RAYS
 const FLOATS_PER_PIECE = 18
-const CAPACITY = 25 * (RAYS * 6 + SIDE_RAYS) * FLOATS_PER_PIECE
+const CAPACITY = 25 * (RAYS * 6 + SIDE_RAYS * 2) * FLOATS_PER_PIECE
 const LIFT = 0.05
 // With more cones than this, they are redrawn ten times a second instead of at every frame.
 const MANY = 6
@@ -61,7 +61,7 @@ export class Cones {
           }
         }
       }
-      if (!crawling && guard.level <= viewed) this.drawAround(guard)
+      if (guard.level <= viewed) this.drawAround(guard, chest, crawling ? TOUCHING : CLOSE)
     }
     for (const { mesh, used } of [this.near, this.far]) {
       mesh.geometry.setDrawRange(0, used / 3)
@@ -69,12 +69,13 @@ export class Cones {
     }
   }
 
-  private drawAround(guard: Guard): void {
+  private drawAround(guard: Guard, chest: number, range: number): void {
     const height = this.mission.levels[guard.level]!.base + LIFT
     for (let i = 0; i < SIDE_RAYS; i++) {
       const angle = guard.facing + (i + 0.5 + RAYS / 2) * WEDGE
-      for (const [from, to] of visibleStretches(this.mission, guardEye(guard), angle, guard.level, CHEST.standing, CLOSE)) {
-        this.piece(this.far, guard, angle, height, from, to)
+      for (const [from, to] of visibleStretches(this.mission, guardEye(guard), angle, guard.level, chest, range)) {
+        this.piece(this.near, guard, angle, height, from, Math.min(to, TOUCHING))
+        this.piece(this.far, guard, angle, height, Math.max(from, TOUCHING), to)
       }
     }
   }

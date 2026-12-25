@@ -121,10 +121,8 @@ const isFooled = (world: World, guard: Guard, who: Specialist, seconds: number):
 }
 
 // How far a guard notices someone without looking at them.
-const feltFrom = (guard: Guard, who: Specialist): number => {
-  if (who.crawling) return 0
-  return who.moving && !who.rose && Math.abs(guard.z - who.z) < 1 ? CLOSE : TOUCHING
-}
+const feltFrom = (guard: Guard, who: Specialist): number =>
+  who.moving && !who.crawling && !who.rose && Math.abs(guard.z - who.z) < 1 ? CLOSE : TOUCHING
 
 const closestSeen = (world: World, guard: Guard, seconds: number) => {
   let seen: { target: Specialist; zone: 'near' | 'far'; gap: number } | null = null
