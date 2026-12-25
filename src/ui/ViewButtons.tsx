@@ -9,5 +9,8 @@ export const ViewButtons = ({ play }: { play: Play }) => (
     <button aria-label={texts.rotateRight} onClick={() => play.rotate(1)}>
       ↻
     </button>
+    <button aria-label={texts.paused} onClick={() => play.pause()}>
+      ⏸
+    </button>
   </div>
 )

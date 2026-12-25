@@ -1,3 +1,4 @@
+import type { PlayState } from '../game/play'
 import { texts } from '../i18n/texts'
 import type { SpecialistKind } from '../shared/mission/schema'
 
@@ -10,17 +11,26 @@ const ICONS: Record<SpecialistKind, string> = {
   technician: '🔧',
 }
 
+type Member = PlayState['team'][number]
+
 interface Props {
-  kind: SpecialistKind
-  level: number
+  member: Member
   selected: boolean
   onSelect: () => void
 }
 
-export const Portrait = ({ kind, level, selected, onSelect }: Props) => (
-  <button className={selected ? 'portrait on' : 'portrait'} aria-pressed={selected} onClick={onSelect}>
-    <span className="icon">{ICONS[kind]}</span>
-    {texts.specialists[kind]}
-    <small>{texts.level(level)}</small>
+const placeOf = ({ condition, downLeft, level }: Member) => {
+  if (condition === 'dead') return texts.dead
+  return condition === 'down' ? texts.down(downLeft) : texts.level(level)
+}
+
+export const Portrait = ({ member, selected, onSelect }: Props) => (
+  <button className={`portrait ${selected ? 'on' : ''} ${member.condition}`} aria-pressed={selected} onClick={onSelect}>
+    <span className="icon">{ICONS[member.kind]}</span>
+    {texts.specialists[member.kind]}
+    <small>{placeOf(member)}</small>
+    <span className="health">
+      <span style={{ width: `${member.health}%` }} />
+    </span>
   </button>
 )

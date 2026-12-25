@@ -130,6 +130,8 @@ Each step is playable and checked on a phone.
 6. Playing together: sharing specialists, host migration.
 7. Pilot mission with editor point 5, debrief, medals.
 
-Step 1 is done: the prototype, kept on the branch `prototype/stealth-touch`, was approved on 2026-12-25, which settles the controls above. Two of its answers changed this document: cones shown for all guards, and the sealed extraction. Whether all cones stay readable with 25 guards is to be checked in step 3.
+Step 1 is done: the prototype, kept on the branch `prototype/stealth-touch`, was approved on 2026-12-25, which settles the controls above. Two of its answers changed this document: cones shown for all guards, and the sealed extraction.
 
 Step 2 is built: mission format and check, levels, paths, sight, and a two-level training yard played with three specialists, without guards or abilities.
+
+Step 3 is built on the same yard, now guarded: patrols alone or in a group, the four states, noise, bodies, alarms and reinforcements, health, and the infiltrator's knife, stun and carrying, brought forward from step 5 because bodies need them. Officers patrol like any guard until the spy has a disguise to see through. Measured with 25 guards on 80 × 60 cells: a frame with all cones takes 2 ms, 5 ms at the 95th percentile, on a recent computer, and the cones stay readable at the widest zoom of a phone. A real phone is still to be measured.

@@ -1,0 +1,84 @@
+import * as THREE from 'three'
+import { radians } from '../shared/geometry/angle'
+import type { Mission } from '../shared/mission/compile'
+import { visibleStretches } from '../shared/space/stretches'
+import { type Guard, guardEye } from '../shared/world/guard'
+import { CHEST, CONE } from '../shared/world/rules'
+
+const RAYS = 28
+const WEDGE = radians(CONE.degrees) / RAYS
+const FLOATS_PER_PIECE = 18
+const CAPACITY = 25 * RAYS * 6 * FLOATS_PER_PIECE
+const LIFT = 0.05
+// With more cones than this, they are redrawn ten times a second instead of at every frame.
+const MANY = 6
+const REST_SECONDS = 0.1
+
+const zoneMesh = (color: number, opacity: number) => {
+  const geometry = new THREE.BufferGeometry()
+  geometry.setAttribute('position', new THREE.BufferAttribute(new Float32Array(CAPACITY), 3).setUsage(THREE.DynamicDrawUsage))
+  const material = new THREE.MeshBasicMaterial({ color, transparent: true, opacity, depthWrite: false, side: THREE.DoubleSide })
+  const mesh = new THREE.Mesh(geometry, material)
+  mesh.frustumCulled = false
+  mesh.renderOrder = 1
+  return { mesh, used: 0 }
+}
+
+// What guards would notice of a specialist, drawn on the ground of each level: for who crawls, the far zone is harmless and low cover hides.
+export class Cones {
+  private readonly near = zoneMesh(0xff5a3c, 0.38)
+  private readonly far = zoneMesh(0xf0c04a, 0.24)
+  private age = Number.POSITIVE_INFINITY
+  private drawn = ''
+
+  constructor(private readonly mission: Mission) {}
+
+  get meshes(): THREE.Mesh[] {
+    return [this.near.mesh, this.far.mesh]
+  }
+
+  update(guards: Guard[], viewed: number, crawling: boolean, seconds: number): void {
+    this.age += seconds
+    const key = `${guards.map(({ id }) => id)}|${viewed}|${crawling}`
+    if (key === this.drawn && guards.length > MANY && this.age < REST_SECONDS) return
+    this.age = 0
+    this.drawn = key
+    this.near.used = 0
+    this.far.used = 0
+    const range = crawling ? CONE.near : CONE.far
+    const chest = crawling ? CHEST.crawling : CHEST.standing
+    for (const guard of guards) {
+      const eye = guardEye(guard)
+      for (let i = 0; i < RAYS; i++) {
+        const angle = guard.facing + (i + 0.5 - RAYS / 2) * WEDGE
+        for (let level = 0; level <= viewed; level++) {
+          for (const [from, to] of visibleStretches(this.mission, eye, angle, level, chest, range)) {
+            const height = this.mission.levels[level]!.base + LIFT
+            this.piece(this.near, guard, angle, height, from, Math.min(to, CONE.near))
+            this.piece(this.far, guard, angle, height, Math.max(from, CONE.near), to)
+          }
+        }
+      }
+    }
+    for (const { mesh, used } of [this.near, this.far]) {
+      mesh.geometry.setDrawRange(0, used / 3)
+      mesh.geometry.getAttribute('position').needsUpdate = true
+    }
+  }
+
+  private piece(zone: { mesh: THREE.Mesh; used: number }, { x, y }: Guard, angle: number, z: number, from: number, to: number): void {
+    if (to <= from || zone.used + FLOATS_PER_PIECE > CAPACITY) return
+    const positions = (zone.mesh.geometry.getAttribute('position') as THREE.BufferAttribute).array as Float32Array
+    const corner = (side: number, reach: number) => {
+      const at = angle + (side * WEDGE) / 2
+      positions.set([x + Math.cos(at) * reach, z, y + Math.sin(at) * reach], zone.used)
+      zone.used += 3
+    }
+    corner(-1, from)
+    corner(-1, to)
+    corner(1, to)
+    corner(-1, from)
+    corner(1, to)
+    corner(1, from)
+  }
+}

@@ -14,6 +14,7 @@ const COLOURS = {
   furniture: 0x8f6a3e,
   link: 0xd9a441,
   extraction: 0x5fb3d9,
+  alarm: 0xd0392b,
 }
 const SLAB = 0.16
 // Walls of the level in view are cut low, so that they hide nobody behind them.
@@ -101,6 +102,18 @@ const stairs = ({ from, to }: Link) => {
   return group
 }
 
+const alarmBox = ({ x, y }: Point) => {
+  const group = new THREE.Group()
+  const post = new THREE.Mesh(new THREE.BoxGeometry(0.1, 1.2, 0.1), material(COLOURS.fence))
+  post.position.y = 0.6
+  const box = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.4, 0.4), material(COLOURS.alarm))
+  box.position.y = 1.3
+  box.castShadow = true
+  group.add(post, box)
+  group.position.set(x, 0, y)
+  return group
+}
+
 export interface LevelMesh {
   group: THREE.Group
   // Shows the level as seen while `viewed` is the level in view.
@@ -134,6 +147,7 @@ export const createLevelMesh = (level: Level, mission: Mission): LevelMesh => {
   for (const link of mission.links) {
     if (link.from.level === level.index) group.add(link.kind === 'ladder' ? ladder(link) : stairs(link))
   }
+  for (const alarm of mission.alarms) if (alarm.level === level.index) group.add(alarmBox(alarm))
   group.traverse((object) => {
     object.userData.casts = object.castShadow
   })

@@ -54,5 +54,33 @@
     { "kind": "ladder", "from": { "level": 0, "x": 25, "y": 14.5 }, "to": { "level": 1, "x": 25, "y": 13.5 } },
     { "kind": "ladder", "from": { "level": 0, "x": 4.5, "y": 8.5 }, "to": { "level": 1, "x": 4.5, "y": 7.5 } }
   ],
+  "guards": [
+    {
+      "kind": "patroller",
+      "followers": 1,
+      "patrol": [
+        { "level": 0, "x": 11.5, "y": 11, "wait": 2, "facing": 180 },
+        { "level": 0, "x": 11.5, "y": 15.8, "wait": 0 },
+        { "level": 0, "x": 20, "y": 15.8, "wait": 1 },
+        { "level": 0, "x": 20, "y": 21.5, "wait": 2, "facing": 180 },
+        { "level": 0, "x": 20, "y": 15.8, "wait": 0 },
+        { "level": 0, "x": 11.5, "y": 15.8, "wait": 1 }
+      ]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 29.5, "y": 12, "wait": 2, "facing": 90 },
+        { "level": 0, "x": 29.5, "y": 20.5, "wait": 2.5, "facing": 180 }
+      ]
+    },
+    { "kind": "sentry", "patrol": [{ "level": 1, "x": 4.5, "y": 6, "facing": 60 }] },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 19, "y": 12.5, "wait": 4, "facing": 200 }, { "level": 0, "x": 25, "y": 11, "wait": 4, "facing": 0 }]
+    }
+  ],
+  "alarms": [{ "level": 0, "x": 13.5, "y": 10 }, { "level": 0, "x": 27.5, "y": 11 }],
+  "reinforcements": { "entry": { "level": 0, "x": 16, "y": 2 }, "count": 3 },
   "extraction": { "level": 0, "shape": { "x": 28, "y": 3, "width": 2.5, "height": 3 } }
 }

@@ -9,8 +9,8 @@ interface Props {
 
 export const TeamBar = ({ play, team, selected }: Props) => (
   <div className="team">
-    {team.map(({ kind, level }, index) => (
-      <Portrait key={kind} kind={kind} level={level} selected={index === selected} onSelect={() => play.select(index)} />
+    {team.map((member, index) => (
+      <Portrait key={member.kind} member={member} selected={index === selected} onSelect={() => play.select(index)} />
     ))}
   </div>
 )

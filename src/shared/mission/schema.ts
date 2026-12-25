@@ -2,6 +2,8 @@ import { z } from 'zod'
 
 export const ERAS = ['1943', 'cold-war', '2020s'] as const
 export const SPECIALISTS = ['infiltrator', 'marksman', 'sapper', 'diver', 'spy', 'technician'] as const
+export const GUARDS = ['sentry', 'patroller', 'officer'] as const
+export const MAX_GUARDS = 25
 export const MAX_WIDTH = 80
 export const MAX_HEIGHT = 60
 
@@ -13,6 +15,9 @@ const polygon = z.strictObject({ points: z.array(pair).min(3) })
 const shape = z.union([rectangle, polygon])
 
 const spot = z.strictObject({ level: z.number().int().min(0), x: coordinate, y: coordinate })
+
+// A place a guard stops at, for `wait` seconds. `facing` is in degrees, 0 to the right of the plan and 90 down it; absent, the guard looks ahead.
+const stop = spot.extend({ wait: z.number().min(0).default(0), facing: z.number().min(-360).max(360).optional() })
 
 // A room is closed by walls along its outline and by a ceiling. A wall stands on its own; a fence stops people, not sight.
 // A door is an opening in whatever wall or fence it runs along.
@@ -39,6 +44,13 @@ export const missionSchema = z.strictObject({
   // The first level is outdoors: all of it is floor. The next ones only have the floors and rooms they list.
   levels: z.array(level).min(1).max(3),
   links: z.array(z.strictObject({ kind: z.enum(['ladder', 'stairs']), from: spot, to: spot })).default([]),
+  // A guard with one stop stays there; with several, they walk them in a loop. The followers walk behind.
+  guards: z
+    .array(z.strictObject({ kind: z.enum(GUARDS), patrol: z.array(stop).min(1), followers: z.number().int().min(0).max(3).default(0) }))
+    .default([]),
+  alarms: z.array(spot).default([]),
+  // The guards an alarm calls, and where they come in.
+  reinforcements: z.strictObject({ entry: spot, count: z.number().int().min(1).max(6) }).optional(),
   extraction: z.strictObject({ level: z.number().int().min(0), shape }),
 })
 
@@ -46,4 +58,6 @@ export type MissionJson = z.infer<typeof missionSchema>
 export type LevelJson = MissionJson['levels'][number]
 export type ShapeJson = z.infer<typeof shape>
 export type SpecialistKind = (typeof SPECIALISTS)[number]
+export type GuardKind = (typeof GUARDS)[number]
+export type Stop = z.infer<typeof stop>
 export type Spot = z.infer<typeof spot>

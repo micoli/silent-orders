@@ -1,0 +1,275 @@
+import { describe, expect, it } from 'vitest'
+import { missionOf } from '../mission/mission.fixture'
+import { TICK_SECONDS } from './rules'
+import type { Specialist } from './specialist'
+import { World } from './world'
+
+const run = (world: World, seconds: number, until: () => boolean = () => false) => {
+  for (let i = 0; i < seconds / TICK_SECONDS && !until(); i++) world.step(TICK_SECONDS)
+}
+const at = (x: number, y: number, more = {}) => ({ level: 0, x, y, ...more })
+const team = (infiltrator: object, spy: object = at(1, 23)) => [
+  { specialist: 'infiltrator', start: infiltrator },
+  { specialist: 'spy', start: spy },
+]
+const SIZE = { width: 30, height: 24 }
+const worldOf = (plan: Parameters<typeof missionOf>[0]) =>
+  new World(missionOf({ extraction: { level: 0, shape: { x: 27, y: 21, width: 2, height: 2 } }, ...plan }, SIZE))
+const sentry = (x: number, y: number, facing: number) => ({ kind: 'sentry', patrol: [at(x, y, { facing })] })
+const place = (who: Specialist, x: number, y: number) => Object.assign(who, { x, y })
+
+describe('detection', () => {
+  const seconds = (gap: number, crawling = false) => {
+    const world = worldOf({ team: team(at(5 + gap, 5)), guards: [sentry(5, 5, 0)] })
+    if (crawling) world.toggleCrawl('infiltrator')
+    run(world, 5, () => world.alerts > 0)
+    return world.alerts ? world.time : null
+  }
+
+  it('takes half a second up close and two seconds from afar', () => {
+    expect(seconds(4)).toBeCloseTo(0.5, 1)
+    expect(seconds(10)).toBeCloseTo(2, 1)
+    expect(seconds(13)).toBeNull()
+  })
+
+  it('misses who crawls in the far zone, not in the near one', () => {
+    expect(seconds(10, true)).toBeNull()
+    expect(seconds(4, true)).toBeCloseTo(0.5, 1)
+  })
+
+  it('ignores who stands behind', () => {
+    const world = worldOf({ team: team(at(3, 5)), guards: [sentry(5, 5, 0)] })
+    run(world, 5)
+    expect(world.guards[0]!.detection).toBe(0)
+  })
+
+  it('stops a guard who glimpses someone, who then goes back to their patrol', () => {
+    const patrol = [at(5, 5), at(5, 9)]
+    const world = worldOf({ team: team(at(20, 20)), guards: [{ kind: 'patroller', patrol }] })
+    const [guard] = world.guards
+    run(world, 0.5)
+    place(world.specialists[0]!, 5, 14.5)
+    run(world, 3, () => guard!.state === 'suspicion')
+    expect(guard!.state).toBe('suspicion')
+    place(world.specialists[0]!, 20, 20)
+    run(world, 25, () => guard!.state === 'calm')
+    expect(guard!.state).toBe('calm')
+    expect(world.alerts).toBe(0)
+  })
+})
+
+describe('patrols', () => {
+  it('walk their stops in a loop, wait there, and face the way asked', () => {
+    const patrol = [at(5, 5, { wait: 1 }), at(9, 5, { wait: 2, facing: 90 }), at(9, 9)]
+    const world = worldOf({ team: team(at(1, 22)), guards: [{ kind: 'patroller', patrol }] })
+    const [guard] = world.guards
+    run(world, 10, () => guard!.stop === 1 && !guard!.legs.length && guard!.wait > 0)
+    expect(guard).toMatchObject({ x: 9, y: 5 })
+    run(world, 1.5)
+    expect(guard!.facing).toBeCloseTo(Math.PI / 2, 1)
+    expect(guard).toMatchObject({ x: 9, y: 5 })
+    run(world, 20, () => guard!.stop === 0)
+    expect(guard!.stop).toBe(0)
+  })
+
+  it('keep their followers close', () => {
+    const patrol = [at(5, 5), at(25, 5)]
+    const world = worldOf({ team: team(at(1, 22)), guards: [{ kind: 'patroller', followers: 2, patrol }] })
+    run(world, 12)
+    const [leader, ...others] = world.guards
+    for (const follower of others) expect(Math.hypot(follower.x - leader!.x, follower.y - leader!.y)).toBeLessThan(5)
+  })
+
+  it('go on with the follower when the leader falls', () => {
+    const patrol = [at(5, 5), at(20, 5)]
+    const world = worldOf({ team: team(at(1, 22)), guards: [{ kind: 'patroller', followers: 1, patrol }] })
+    run(world, 2)
+    world.fell(world.guards[0]!, 'dead')
+    world.guards[0]!.found = true
+    run(world, 14)
+    expect(world.guards[1]!.x).toBeGreaterThan(12)
+  })
+})
+
+describe('noise', () => {
+  const hearing = (gap: number, running: boolean) => {
+    const world = worldOf({ team: team(at(5 - gap, 5)), guards: [sentry(5, 5, 0)] })
+    world.walkTo('infiltrator', at(5 - gap, 9), running)
+    run(world, 0.5)
+    return world.guards[0]!.state
+  }
+
+  it('gives away who runs close by, not who walks', () => {
+    expect(hearing(3, true)).toBe('suspicion')
+    expect(hearing(3, false)).toBe('calm')
+  })
+
+  it('does not carry further than five cells', () => {
+    const world = worldOf({ team: team(at(5, 15)), guards: [sentry(5, 5, 270)] })
+    world.walkTo('infiltrator', at(12, 15), true)
+    run(world, 2)
+    expect(world.guards[0]!.state).toBe('calm')
+  })
+})
+
+describe('bodies', () => {
+  it('are left by a knife or a fist from behind', () => {
+    for (const [ability, condition] of [
+      ['knife', 'dead'],
+      ['stun', 'stunned'],
+    ] as const) {
+      // biome-ignore format: pairs
+      const world = worldOf({ team: team(at(2, 5)), guards: [sentry(8, 5, 0)] })
+      expect(world.useOnGuard('infiltrator', ability, 0)).toBe(true)
+      run(world, 5)
+      expect(world.guards[0]!.condition).toBe(condition)
+      expect(world.alerts).toBe(0)
+    }
+  })
+
+  it('are only for the infiltrator to make', () => {
+    const world = worldOf({ team: team(at(2, 5), at(2, 6)), guards: [sentry(8, 5, 0)] })
+    expect(world.useOnGuard('spy', 'knife', 0)).toBe(false)
+  })
+
+  it('alert the guard who sees them, unless they were carried away', () => {
+    for (const hidden of [false, true]) {
+      const world = worldOf({ team: team(at(1, 22)), guards: [sentry(5, 5, 0), sentry(9, 5, 0)] })
+      world.fell(world.guards[1]!, 'dead')
+      if (hidden) Object.assign(world.guards[1]!, { x: 5, y: 15 })
+      run(world, 1)
+      expect(world.alerts).toBe(hidden ? 0 : 1)
+    }
+  })
+
+  it('are carried, slowly, and put down', () => {
+    const world = worldOf({ team: team(at(2, 5)), guards: [sentry(4, 5, 0)] })
+    world.fell(world.guards[0]!, 'stunned')
+    world.useOnGuard('infiltrator', 'carry', 0)
+    run(world, 3)
+    const [who] = world.specialists
+    expect(who!.carrying).toBe(0)
+    const from = who!.x
+    world.walkTo('infiltrator', at(20, 5), true)
+    run(world, 1)
+    expect(who!.x - from).toBeCloseTo(1.6, 1)
+    world.drop('infiltrator')
+    run(world, 1)
+    expect(world.guards[0]!.x).toBeLessThan(who!.x)
+  })
+
+  it('wake up after a while, even on a shoulder', () => {
+    const world = worldOf({ team: team(at(2, 5)), guards: [sentry(4, 5, 0)] })
+    world.fell(world.guards[0]!, 'stunned')
+    world.useOnGuard('infiltrator', 'carry', 0)
+    run(world, 85)
+    expect(world.guards[0]!.condition).toBe('stunned')
+    run(world, 6)
+    expect(world.guards[0]!.condition).toBe('up')
+    expect(world.specialists[0]!.carrying).toBeNull()
+  })
+
+  it('are woken by the guard who finds them', () => {
+    const world = worldOf({ team: team(at(1, 22)), guards: [sentry(5, 5, 0), sentry(9, 5, 0)] })
+    world.fell(world.guards[1]!, 'stunned')
+    run(world, 10)
+    expect(world.guards[1]!.condition).toBe('up')
+  })
+})
+
+describe('alarms', () => {
+  const plan = {
+    team: team(at(24, 23), at(25, 23)),
+    alarms: [at(5, 12)],
+    reinforcements: { entry: at(28, 2), count: 3 },
+    guards: [sentry(5, 5, 0), sentry(9, 5, 0)],
+  }
+
+  it('are rung by a guard who finds a body, and call reinforcements who leave in the end', () => {
+    const world = worldOf(plan)
+    world.fell(world.guards[1]!, 'dead')
+    run(world, 10, () => world.alarms > 0)
+    expect(world.alarms).toBe(1)
+    expect(world.guards).toHaveLength(5)
+    expect(world.sealed).toBe(true)
+    run(world, 120, () => world.guards.length === 2)
+    expect(world.guards).toHaveLength(2)
+    expect(world.sealed).toBe(false)
+  })
+
+  it('stay silent when the guard falls on the way', () => {
+    const world = worldOf(plan)
+    world.fell(world.guards[1]!, 'dead')
+    run(world, 5, () => world.guards[0]!.errand !== null)
+    world.fell(world.guards[0]!, 'dead')
+    run(world, 10)
+    expect(world.alarms).toBe(0)
+  })
+})
+
+describe('health', () => {
+  it('sends a specialist down under fire, and a teammate can revive them', () => {
+    const world = worldOf({ team: team(at(9, 5), at(9, 20)), guards: [sentry(5, 5, 0)] })
+    const [hit] = world.specialists
+    run(world, 6, () => hit!.condition === 'down')
+    expect(hit!.condition).toBe('down')
+    world.fell(world.guards[0]!, 'dead')
+    expect(world.revive('spy', 'infiltrator')).toBe(true)
+    run(world, 14, () => hit!.condition === 'up')
+    expect(hit).toMatchObject({ condition: 'up', health: 50 })
+  })
+
+  it('loses the mission when nobody comes within a minute', () => {
+    const world = worldOf({ team: team(at(9, 5)) })
+    world.hurt(world.specialists[0]!, 100)
+    run(world, 59)
+    expect(world.outcome).toBe('playing')
+    run(world, 2)
+    expect(world.outcome).toBe('lost')
+  })
+
+  it('loses at once when the whole team is down', () => {
+    const world = worldOf({})
+    for (const who of world.specialists) world.hurt(who, 100)
+    world.step(TICK_SECONDS)
+    expect(world.outcome).toBe('lost')
+  })
+})
+
+describe('what the team knows', () => {
+  it('keeps the last known position of a guard out of sight', () => {
+    const wall = { from: [0, 12], to: [30, 12] }
+    const world = worldOf({ levels: [{ walls: [wall] }], team: team(at(3, 8), at(4, 8)), guards: [sentry(9, 5, 0), sentry(9, 20, 0)] })
+    expect(world.sightings.get(0)).toMatchObject({ visible: true, x: 9, y: 5 })
+    expect(world.sightings.has(1)).toBe(false)
+    Object.assign(world.guards[0]!, { x: 9, y: 18 })
+    world.step(TICK_SECONDS)
+    expect(world.sightings.get(0)).toMatchObject({ visible: false, x: 9, y: 5 })
+  })
+
+  it('seals the extraction while a guard searches', () => {
+    const world = worldOf({ team: team(at(27.5, 21.5), at(28.5, 22.5)), guards: [sentry(5, 5, 180)] })
+    world.guards[0]!.state = 'search'
+    world.guards[0]!.timer = 3
+    run(world, 1)
+    expect(world.outcome).toBe('playing')
+    run(world, 5)
+    expect(world.outcome).toBe('won')
+  })
+})
+
+describe('a round', () => {
+  it('is the same again from the same seed', () => {
+    const play = () => {
+      const world = worldOf({
+        team: team(at(9, 9)),
+        guards: [sentry(5, 5, 45)],
+        alarms: [at(5, 12)],
+        reinforcements: { entry: at(28, 2), count: 3 },
+      })
+      run(world, 40)
+      return JSON.stringify([world.guards, world.specialists])
+    }
+    expect(play()).toBe(play())
+  })
+})

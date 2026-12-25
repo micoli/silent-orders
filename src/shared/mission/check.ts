@@ -2,7 +2,7 @@ import { insidePolygon, polygonProblem } from '../geometry/polygon'
 import { edgesOf, runsAlong } from '../geometry/segment'
 import { findPath } from '../space/path'
 import { compile, fits, type Mission, pointsOf, segmentOf } from './compile'
-import { type MissionJson, missionSchema, type ShapeJson, type Spot } from './schema'
+import { MAX_GUARDS, type MissionJson, missionSchema, type ShapeJson, type Spot } from './schema'
 
 const MIN_DOOR = 1
 
@@ -41,6 +41,9 @@ const problemsOfLevels = (json: MissionJson): string[] => {
       [`The bottom of ${kind} ${i + 1}`, from],
       [`The top of ${kind} ${i + 1}`, to],
     ]),
+    ...json.guards.flatMap(({ patrol }, i) => patrol.map((stop, k): [string, Spot] => [`Stop ${k + 1} of guard ${i + 1}`, stop])),
+    ...json.alarms.map((alarm, i): [string, Spot] => [`Alarm ${i + 1}`, alarm]),
+    ...(json.reinforcements ? [['The entry of the reinforcements', json.reinforcements.entry] as [string, Spot]] : []),
     ['The extraction', json.extraction],
   ]
   return spots
@@ -75,12 +78,44 @@ const problemsOfReach = (json: MissionJson, mission: Mission): string[] => {
   ]
 }
 
+const problemsOfGuards = (json: MissionJson, mission: Mission): string[] => {
+  const stands = ({ level, x, y }: Spot) => fits(mission.levels[level]!, { x, y })
+  const patrols = json.guards.flatMap(({ patrol }, i) => {
+    const blocked = patrol.flatMap((stop, k) => (stands(stop) ? [] : [`Stop ${k + 1} of guard ${i + 1} is blocked`]))
+    if (blocked.length || patrol.length < 2) return blocked
+    return patrol.flatMap((stop, k) => {
+      const next = (k + 1) % patrol.length
+      return findPath(mission, stop, patrol[next]!).length ? [] : [`Guard ${i + 1} cannot walk from stop ${k + 1} to stop ${next + 1}`]
+    })
+  })
+  const alarms = json.alarms.flatMap((alarm, i) => (stands(alarm) ? [] : [`Alarm ${i + 1} is blocked`]))
+  const { reinforcements } = json
+  if (!reinforcements) return [...patrols, ...alarms]
+  if (!json.alarms.length) return [...patrols, 'Reinforcements need an alarm to call them']
+  if (!stands(reinforcements.entry)) return [...patrols, ...alarms, 'The entry of the reinforcements is blocked']
+  const cutOff = json.alarms.flatMap((alarm, i) =>
+    findPath(mission, reinforcements.entry, alarm).length ? [] : [`The reinforcements cannot reach alarm ${i + 1}`],
+  )
+  return [...patrols, ...alarms, ...(alarms.length ? [] : cutOff)]
+}
+
 // Everything that keeps a mission from being played, empty when it can be.
 export const missionProblems = (json: MissionJson): string[] => {
   const kinds = json.team.map(({ specialist }) => specialist)
   const twice = new Set(kinds).size < kinds.length ? ['A specialist is in the team twice'] : []
-  const plan = [...twice, ...problemsOfShapes(json), ...problemsOfLevels(json), ...problemsOfLinks(json), ...problemsOfDoors(json)]
-  return plan.length ? plan : problemsOfReach(json, compile(json))
+  const guards = json.guards.reduce((sum, { followers }) => sum + 1 + followers, json.reinforcements?.count ?? 0)
+  const crowd = guards > MAX_GUARDS ? [`${guards} guards with the reinforcements, for at most ${MAX_GUARDS}`] : []
+  const plan = [
+    ...twice,
+    ...crowd,
+    ...problemsOfShapes(json),
+    ...problemsOfLevels(json),
+    ...problemsOfLinks(json),
+    ...problemsOfDoors(json),
+  ]
+  if (plan.length) return plan
+  const mission = compile(json)
+  return [...problemsOfReach(json, mission), ...problemsOfGuards(json, mission)]
 }
 
 export const parseMission = (data: unknown): MissionJson => {

@@ -23,4 +23,4 @@ npm install
 - `src/game`: rendering, gestures, and `Play`, which links one player's view to the world.
 - `src/ui`: the React interface. Player-facing strings are in `src/i18n`.
 
-Keyboard: `1` to `6` select a specialist, `C` crawls, `V` shows what they see, `Q` and `E` turn the view, `Page Up` and `Page Down` change level.
+Keyboard: `1` to `6` select a specialist, `C` crawls, `K`, `T`, `G` and `R` knife, stun, carry and revive, `Enter` confirms and `Escape` cancels, `P` pauses, `B` shows the vision cones, `V` what the specialist sees, `Q` and `E` turn the view, `Page Up` and `Page Down` change level.

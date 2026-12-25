@@ -40,6 +40,20 @@ describe('missionProblems', () => {
     ])
   })
 
+  it('refuses a patrol through a fence, a blocked alarm and too many guards', () => {
+    const at = (x: number, y: number) => ({ level: 0, x, y })
+    const levels = [{ fences: [{ from: [8, 0], to: [8, 12] }] }]
+    const extraction = { level: 0, shape: { x: 2, y: 8, width: 3, height: 3 } }
+    const guards = [{ kind: 'patroller', patrol: [at(5, 5), at(11, 5)] }]
+    expect(missionProblems(planOf({ levels, extraction, guards, alarms: [at(8, 5)] }))).toEqual([
+      'Guard 1 cannot walk from stop 1 to stop 2',
+      'Guard 1 cannot walk from stop 2 to stop 1',
+      'Alarm 1 is blocked',
+    ])
+    const crowd = Array.from({ length: 7 }, () => ({ kind: 'patroller', followers: 3, patrol: [at(5, 5)] }))
+    expect(missionProblems(planOf({ guards: crowd }))).toEqual(['28 guards with the reinforcements, for at most 25'])
+  })
+
   it('refuses a link to a level that does not exist', () => {
     expect(missionProblems(planOf({ links: HOUSE.links }))).toEqual(['The top of ladder 1 is on level 1, which does not exist'])
   })

@@ -2,14 +2,24 @@ import * as THREE from 'three'
 import { insideAny, type Point } from '../shared/geometry/polygon'
 import type { Mission } from '../shared/mission/compile'
 import type { Spot } from '../shared/mission/schema'
-import type { Specialist } from '../shared/world/world'
-import { createFigure, type Figure } from './figure'
+import type { Guard } from '../shared/world/guard'
+import type { Specialist } from '../shared/world/specialist'
+import type { Noise, Shot, Sighting } from '../shared/world/world'
+import { Cones } from './cones'
+import { Figure } from './figure'
+import { GuardMark } from './guardMark'
 import { createCeilings, createLevelMesh, type LevelMesh } from './levelMesh'
 import { VisibleArea } from './visibleArea'
 
 const ELEVATION = (52 * Math.PI) / 180
 const DISTANCE = 70
 const SPAN = { min: 7, start: 14, max: 34 }
+
+// Drawn at one cell and scaled to the reach of the noise, hence so thin.
+const noiseRing = () => {
+  const geometry = new THREE.RingGeometry(0.985, 1, 64).rotateX(-Math.PI / 2)
+  return new THREE.Mesh(geometry, new THREE.MeshBasicMaterial({ color: 0x9cc7ff, transparent: true, depthWrite: false }))
+}
 
 const ring = (radius: number, color: number) => {
   const mesh = new THREE.Mesh(
@@ -21,8 +31,19 @@ const ring = (radius: number, color: number) => {
   return mesh
 }
 
+const TRACERS = 6
+const NOISES = 4
+
 export interface Scene {
   specialists: Specialist[]
+  guards: Guard[]
+  sightings: ReadonlyMap<number, Sighting>
+  // The guards whose cone is shown.
+  coned: Guard[]
+  // Who an ability can be used on.
+  targets: { x: number; y: number; z: number }[]
+  shots: Shot[]
+  noises: Noise[]
   selected: number
   viewed: number
   sightShown: boolean
@@ -37,6 +58,14 @@ export class Stage {
   private readonly raycaster = new THREE.Raycaster()
   private readonly layers: LevelMesh[]
   private readonly figures: Figure[]
+  private readonly guards = new Map<number, { figure: Figure; mark: GuardMark }>()
+  private readonly cones: Cones
+  private readonly targetRings = Array.from({ length: 8 }, () => ring(0.55, 0xd9a441))
+  private readonly noiseRings = Array.from({ length: NOISES }, noiseRing)
+  private readonly tracers = Array.from(
+    { length: TRACERS },
+    () => new THREE.Line(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ color: 0xffe9a0 })),
+  )
   private readonly selection = ring(0.42, 0x8fe08a)
   private readonly goal = ring(0.28, 0xf2eee2)
   private readonly sight: VisibleArea
@@ -45,7 +74,6 @@ export class Stage {
   private yaw = Math.PI / 4
   private shownYaw = Math.PI / 4
   private shownViewed = -1
-  private sightAge = Number.POSITIVE_INFINITY
 
   constructor(
     private readonly canvas: HTMLCanvasElement,
@@ -56,10 +84,13 @@ export class Stage {
     this.scene.background = new THREE.Color(0x1a2320)
     this.scene.add(new THREE.HemisphereLight(0xdfeaf2, 0x4c5648, 1.8), ...this.sun())
     this.layers = [...mission.levels.map((level) => createLevelMesh(level, mission)), ...createCeilings(mission)]
-    this.figures = mission.team.map(({ specialist }) => createFigure(specialist))
+    this.figures = mission.team.map(({ specialist }) => new Figure(specialist))
+    this.cones = new Cones(mission)
     this.sight = new VisibleArea(mission)
     this.scene.add(...this.layers.map(({ group }) => group), ...this.figures.map(({ group }) => group))
-    this.scene.add(this.selection, this.goal, this.sight.mesh)
+    this.scene.add(this.selection, this.goal, this.sight.mesh, ...this.cones.meshes)
+    this.scene.add(...this.targetRings, ...this.noiseRings, ...this.tracers)
+    for (const tracer of this.tracers) tracer.frustumCulled = false
     this.resizing = new ResizeObserver(() => this.resize())
     this.resizing.observe(canvas)
     this.resize()
@@ -128,15 +159,14 @@ export class Stage {
     return { x: left + ((at.x + 1) / 2) * width, y: top + ((1 - at.y) / 2) * height }
   }
 
-  render({ specialists, selected, viewed, sightShown, time }: Scene, seconds: number): void {
+  render(scene: Scene, seconds: number): void {
+    const { specialists, selected, viewed, sightShown, time } = scene
     this.placeCamera(seconds)
     if (viewed !== this.shownViewed) for (const layer of this.layers) layer.view(viewed)
     const who = specialists[selected]!
     specialists.forEach((each, i) => {
-      const { group, pose } = this.figures[i]!
-      group.position.set(each.x, each.z, each.y)
-      group.rotation.y = -each.facing
-      pose(each, time)
+      const low = each.condition !== 'up' || (each.crawling && !each.climbed)
+      this.figures[i]!.pose(each, low ? 'low' : 'standing', time)
     })
     this.selection.visible = true
     this.selection.position.set(who.x, who.z + 0.05, who.y)
@@ -145,13 +175,64 @@ export class Stage {
     if (goal) this.goal.position.set(goal.x, this.mission.levels[goal.level]!.base + 0.05, goal.y)
 
     this.sight.mesh.visible = sightShown
-    this.sightAge += seconds
-    if (sightShown && (this.sightAge > 0.15 || viewed !== this.shownViewed)) {
-      this.sightAge = 0
-      this.sight.update(who, viewed)
-    }
+    if (sightShown) this.sight.update(who, viewed)
+    this.drawGuards(scene)
+    this.cones.update(scene.coned, viewed, who.crawling, seconds)
+    this.drawEvents(scene)
     this.shownViewed = viewed
     this.renderer.render(this.scene, this.camera)
+  }
+
+  private drawGuards({ guards, sightings, time }: Scene): void {
+    for (const [id, { figure, mark }] of this.guards) {
+      if (guards.some((guard) => guard.id === id)) continue
+      this.scene.remove(figure.group, mark.sprite)
+      figure.dispose()
+      mark.dispose()
+      this.guards.delete(id)
+    }
+    for (const guard of guards) {
+      const { figure, mark } = this.guards.get(guard.id) ?? this.addGuard(guard)
+      const known = sightings.get(guard.id)
+      figure.group.visible = !!known
+      mark.sprite.visible = false
+      if (!known) continue
+      const posture = guard.carried ? 'carried' : guard.condition === 'up' ? 'standing' : 'low'
+      figure.remember(!known.visible)
+      figure.pose(known.visible ? guard : { ...guard, ...known, moving: false }, posture, time)
+      if (known.visible) mark.update(guard)
+    }
+  }
+
+  private addGuard({ id, kind }: Guard) {
+    const shown = { figure: new Figure(kind), mark: new GuardMark() }
+    this.guards.set(id, shown)
+    this.scene.add(shown.figure.group, shown.mark.sprite)
+    return shown
+  }
+
+  private drawEvents({ targets, noises, shots }: Scene): void {
+    this.targetRings.forEach((mesh, i) => {
+      const target = targets[i]
+      mesh.visible = !!target
+      if (target) mesh.position.set(target.x, target.z + 0.06, target.y)
+    })
+    const latest = noises.slice(-NOISES)
+    this.noiseRings.forEach((mesh, i) => {
+      const noise = latest[i]
+      mesh.visible = !!noise
+      if (!noise) return
+      mesh.position.set(noise.x, noise.z + 0.05, noise.y)
+      mesh.scale.setScalar(noise.radius * Math.min(1, 0.4 + noise.age * 2))
+      mesh.material.opacity = Math.max(0, 0.8 - noise.age)
+    })
+    this.tracers.forEach((line, i) => {
+      const shot = shots[i]
+      line.visible = !!shot
+      if (!shot) return
+      const { from, to } = shot
+      line.geometry.setFromPoints([new THREE.Vector3(from.x, from.z + 0.7, from.y), new THREE.Vector3(to.x, to.z + 0.7, to.y)])
+    })
   }
 
   private placeCamera(seconds: number): void {
@@ -177,6 +258,7 @@ export class Stage {
 
   dispose(): void {
     this.resizing.disconnect()
+    for (const { mark } of this.guards.values()) mark.dispose()
     this.scene.traverse((object) => {
       if (!(object instanceof THREE.Mesh)) return
       object.geometry.dispose()

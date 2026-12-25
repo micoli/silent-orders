@@ -63,7 +63,7 @@ button.on {
   align-items: flex-start;
   gap: 8px;
 }
-.objective,
+.status,
 .notice {
   background: #141917c9;
   border-radius: 10px;
@@ -91,12 +91,10 @@ button.on {
 }
 .hud-actions {
   display: flex;
-  gap: 14px;
-  align-items: flex-end;
 }
 .portrait,
 .actions button {
-  min-width: 74px;
+  min-width: 72px;
   font-size: 12px;
 }
 .icon,
@@ -142,19 +140,80 @@ button.on {
   color: #1a1a14;
   font-weight: 700;
 }
+.status.sealed {
+  background: #8a5a1fe0;
+}
+.status.alarm {
+  background: #b8432fee;
+}
+.panel ul {
+  text-align: left;
+  padding-left: 18px;
+  margin: 0 0 14px;
+}
+.panel li {
+  margin: 5px 0;
+}
+.panel > div {
+  max-width: 460px;
+  margin: 12px;
+  max-height: calc(100vh - 24px);
+  overflow: auto;
+}
+.view-buttons button.on,
+.actions button.on {
+  background: #d9a441;
+}
+.actions.confirm button {
+  flex: 1;
+  min-width: 120px;
+  min-height: 56px;
+  font-size: 15px;
+}
+.actions button.go {
+  background: #b8432f;
+}
+.hud-actions {
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+.hud-tools {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+.portrait.down {
+  border-color: #ff6b52;
+  background: #6d2a20;
+  color: #fff;
+}
+.health {
+  display: block;
+  height: 5px;
+  margin-top: 3px;
+  border-radius: 3px;
+  background: #0008;
+  overflow: hidden;
+}
+.health span {
+  display: block;
+  height: 100%;
+  background: #7fbf6a;
+}
 @media (orientation: portrait) {
   .hud-bottom {
     flex-direction: column;
     align-items: stretch;
   }
   .hud-actions {
-    justify-content: space-between;
-  }
-  .hud-actions {
     order: -1;
+    align-items: stretch;
   }
-  .portrait {
+  .portrait,
+  .actions button {
     flex: 1;
     min-width: 0;
+    padding-inline: 2px;
   }
 }

@@ -131,6 +131,10 @@ _Avoid_: Alert
 The route a calm guard follows, with its stops.
 _Avoid_: Routine, path
 
+**Reinforcements**:
+The guards an alarm calls, who search where the threat was seen, then leave the map.
+_Avoid_: Backup
+
 **Body**:
 A guard killed or stunned, who alerts any guard that sees them and can be carried and hidden. A stunned one wakes up after a while.
 _Avoid_: Corpse

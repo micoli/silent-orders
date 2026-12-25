@@ -54,6 +54,9 @@ export interface Mission {
   slabs: Slab[]
   links: Link[]
   team: MissionJson['team']
+  guards: MissionJson['guards']
+  alarms: Spot[]
+  reinforcements: MissionJson['reinforcements']
   extraction: { level: number; points: Point[] }
 }
 
@@ -146,6 +149,9 @@ export const compile = (json: MissionJson): Mission => {
     slabs: [...floors, ...ceilings],
     links: json.links.map((link) => ({ ...link, seconds: LINK_SECONDS[link.kind] })),
     team: json.team,
+    guards: json.guards,
+    alarms: json.alarms,
+    reinforcements: json.reinforcements,
     extraction: { level: json.extraction.level, points: pointsOf(json.extraction.shape) },
   }
 }

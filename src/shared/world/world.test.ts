@@ -52,10 +52,10 @@ describe('World', () => {
     const world = new World(missionOf())
     world.walkTo('infiltrator', at(0, 13, 9))
     run(world, 8)
-    expect(world.extracted).toBe(false)
+    expect(world.outcome).toBe('playing')
     world.walkTo('spy', at(0, 14, 10))
     run(world, 8)
-    expect(world.extracted).toBe(true)
+    expect(world.outcome).toBe('won')
   })
 
   it('does not move for a place nobody can reach', () => {

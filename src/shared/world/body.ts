@@ -1,0 +1,93 @@
+import { angleTo } from '../geometry/angle'
+import { distance } from '../geometry/polygon'
+import { LEVEL_HEIGHT, type Mission } from '../mission/compile'
+import type { Spot } from '../mission/schema'
+import { findPath, type Leg } from '../space/path'
+
+// Anyone who walks the map. Plain data, like all the state of a world, so that a host can save it and hand it over.
+export interface Body extends Spot {
+  // Height above the lowest level, between two levels while climbing.
+  z: number
+  facing: number
+  moving: boolean
+  legs: Leg[]
+  // Seconds spent on the link of the first leg.
+  climbed: number
+}
+
+export const heightOf = (level: number) => level * LEVEL_HEIGHT
+
+export const bodyAt = ({ level, x, y }: Spot, facing = 0): Body => ({
+  level,
+  x,
+  y,
+  z: heightOf(level),
+  facing,
+  moving: false,
+  legs: [],
+  climbed: 0,
+})
+
+export const spotOf = ({ level, x, y }: Spot): Spot => ({ level, x, y })
+
+// Halfway up a ladder there is no turning back: whatever comes next starts from its end.
+const climbing = (body: Body): Leg[] => (body.climbed > 0 ? body.legs.slice(0, 1) : [])
+
+export const halt = (body: Body): void => {
+  body.legs = climbing(body)
+}
+
+// Whether there is a way; the body keeps to what it was doing when there is none.
+export const sendTo = (mission: Mission, body: Body, goal: Spot): boolean => {
+  const first = climbing(body)
+  const legs = findPath(mission, first[0]?.to ?? body, goal)
+  if (!legs.length) return false
+  body.legs = [...first, ...legs]
+  return true
+}
+
+export const near = (a: Spot, b: Spot, reach: number) => a.level === b.level && distance(a, b) <= reach
+
+// Both return the seconds left once the leg is over.
+const walk = (body: Body, { to }: Leg, speed: number, seconds: number): number => {
+  const gap = distance(body, to)
+  const reach = speed * seconds
+  if (reach < gap) {
+    body.x += ((to.x - body.x) / gap) * reach
+    body.y += ((to.y - body.y) / gap) * reach
+    return 0
+  }
+  body.x = to.x
+  body.y = to.y
+  body.legs.shift()
+  return seconds - gap / speed
+}
+
+const climb = (body: Body, { to, link }: Leg, seconds: number): number => {
+  const { from, seconds: total } = link!
+  body.climbed += seconds
+  const done = Math.min(1, body.climbed / total)
+  body.x = from.x + (to.x - from.x) * done
+  body.y = from.y + (to.y - from.y) * done
+  body.z = heightOf(from.level) + (heightOf(to.level) - heightOf(from.level)) * done
+  if (done < 1) return 0
+  const rest = body.climbed - total
+  body.level = to.level
+  body.climbed = 0
+  body.legs.shift()
+  return rest
+}
+
+// Moves along the legs and returns the way it is heading, null when it does not move.
+export const advance = (body: Body, speed: number, seconds: number): number | null => {
+  let left = seconds
+  let heading: number | null = null
+  while (left > 1e-9 && body.legs.length) {
+    const leg = body.legs[0]!
+    const from = leg.link?.from ?? body
+    if (distance(from, leg.to) > 1e-6) heading = angleTo(from, leg.to)
+    left = leg.link ? climb(body, leg, left) : walk(body, leg, speed, left)
+  }
+  body.moving = heading !== null
+  return heading
+}
