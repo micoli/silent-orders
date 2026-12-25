@@ -288,6 +288,20 @@
   text-align: center;
   font-size: 15px;
 }
+.squad button {
+  width: 100%;
+}
+.squad .name {
+  display: block;
+  overflow: hidden;
+  text-decoration: underline dotted;
+  text-overflow: ellipsis;
+  text-underline-offset: 3px;
+}
+.squad small {
+  display: block;
+  color: #5d543f;
+}
 .squad .face {
   height: 74px;
   margin-bottom: 3px;

@@ -3,10 +3,10 @@ import { medalsWon } from '../game/medalBox'
 import { language, texts } from '../i18n/texts'
 import type { MissionJson } from '../shared/mission/schema'
 import { Danger } from './Danger'
-import { Face } from './Face'
 import { Medals } from './Medals'
 import { ObjectiveList } from './ObjectiveList'
 import { ReconMap } from './ReconMap'
+import { Squad } from './Squad'
 
 export const Dossier = ({ mission, children }: { mission: MissionJson; children: ReactNode }) => {
   const { rank, name, era, light, briefing, team, guards, par, objectives } = mission
@@ -28,14 +28,7 @@ export const Dossier = ({ mission, children }: { mission: MissionJson; children:
         <p className="facts">
           <Danger rank={rank} /> {texts.guards(watch)} · {texts.timeToBeat(par)}
         </p>
-        <ul className="squad" aria-label={texts.teamTitle}>
-          {team.map(({ specialist }) => (
-            <li key={specialist}>
-              <Face kind={specialist} era={era} />
-              {texts.specialists[specialist]}
-            </li>
-          ))}
-        </ul>
+        <Squad team={team} era={era} />
         {won && <Medals earned={won} />}
       </div>
       <div className="orders">{children}</div>

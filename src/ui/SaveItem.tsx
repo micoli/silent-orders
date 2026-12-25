@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { language, texts } from '../i18n/texts'
+import { NAME_LENGTH } from '../shared/world/saveTree'
 import { Icon } from './Icon'
-import { RenameSave } from './RenameSave'
+import { RenameForm } from './RenameForm'
 import type { SaveRow } from './saveRows'
 
 interface Props {
@@ -54,8 +55,10 @@ export const SaveItem = ({ row, name, current, folded, chosen, loadLabel, onChoo
         )}
       </div>
       {chosen && asking === 'name' && onRename && (
-        <RenameSave
+        <RenameForm
+          label={texts.saveNameLabel}
           name={name}
+          maxLength={NAME_LENGTH}
           onCancel={() => setAsking(null)}
           onRename={(typed) => {
             if (typed !== name) onRename(typed)
