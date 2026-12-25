@@ -48,6 +48,49 @@ export const blob = ([x, y, z]: Vec3, [rx, ry, rz]: Vec3, color: Color, seed: nu
   }),
 })
 
+// Without what lies on the ground, which nobody sees and which would darken the edge.
+const grounded = (part: Part): Part => ({
+  ...part,
+  faces: part.faces.filter((face) => face.some((i) => part.vertices[i]![2] > 0)),
+})
+
+// Snow blown into a mound, whose foot spreads on the ground.
+export const mound = ([x, y]: readonly [number, number], [rx, ry, rz]: Vec3, color: Color, seed: number): Part =>
+  grounded({
+    color: palette.index(color),
+    smooth: true,
+    faces: SPHERE.faces,
+    vertices: SPHERE.vertices.map((way) => {
+      const reach = 1 + 0.12 * lump(way, seed)
+      return [x + way[0] * rx * reach, y + way[1] * ry * reach, rz * Math.max(0, way[2]) ** 1.7]
+    }),
+  })
+
+// A worn stone, half buried: a ball cut by a few planes, whose edges stay soft.
+export const stone = ([x, y, z]: Vec3, [rx, ry, rz]: Vec3, color: Color, seed: number): Part => {
+  const cuts = Array.from({ length: 7 }, (_, i): [way: Vec3, reach: number] => {
+    const angle = (2 * Math.PI * i) / 6 + 0.5 * jitter(seed * 20 + i)
+    const way: Vec3 =
+      i === 6
+        ? [0.2 * jitter(seed), 0.2 * jitter(seed + 9), 1]
+        : [Math.cos(angle), Math.sin(angle), 0.35 + 0.3 * jitter(seed * 20 + i + 10)]
+    return [unit(way), 0.8 + 0.08 * jitter(seed * 20 + i + 20)]
+  })
+  return grounded({
+    color: palette.index(color),
+    smooth: true,
+    faces: SPHERE.faces,
+    vertices: SPHERE.vertices.map((way, i) => {
+      const cut = cuts.reduce((least, [across, reach]) => {
+        const along = way[0] * across[0] + way[1] * across[1] + way[2] * across[2]
+        return along > 0 ? Math.min(least, reach / along) : least
+      }, 1.05)
+      const reach = cut * (1 + 0.035 * jitter(seed * 50 + i))
+      return [x + way[0] * rx * reach, y + way[1] * ry * reach, Math.max(0, z + way[2] * rz * reach)]
+    }),
+  })
+}
+
 // A trunk or a branch through each point, with its radius there.
 export const limb = (stations: readonly (readonly [x: number, y: number, z: number, radius: number])[], color: Color, sides = 6): Part => {
   const at = stations.map(([x, y, z]): Vec3 => [x, y, z])

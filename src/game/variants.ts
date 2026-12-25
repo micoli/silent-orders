@@ -7,6 +7,9 @@ export const VARIANTS: Record<string, number> = {
   palm: 2,
   bush: 3,
   hedge: 2,
+  rock: 3,
+  'big-rock': 2,
+  snowdrift: 2,
 }
 
 export const variantName = (model: string, index: number) => (index ? `${model}-${index + 1}` : model)

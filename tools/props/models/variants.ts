@@ -1,6 +1,7 @@
 import { bareTree, broadleaf, fir, palmTree, shrub, trimmedHedge } from '../plants.ts'
+import { boulderOf, driftOf, rockOf } from '../stones.ts'
 
-// Other drawings of the plants of `outdoors.ts`, which the game picks from the place they stand at.
+// Other drawings of the plants and stones of `outdoors.ts`, which the game picks from the place they stand at.
 export const tree2 = () => broadleaf(1)
 export const tree3 = () => broadleaf(2)
 export const pine2 = () => fir(1)
@@ -12,3 +13,7 @@ export const palm2 = () => palmTree(1)
 export const bush2 = () => shrub(1)
 export const bush3 = () => shrub(2)
 export const hedge2 = () => trimmedHedge(1)
+export const rock2 = () => rockOf(1)
+export const rock3 = () => rockOf(2)
+export const bigRock2 = () => boulderOf(1)
+export const snowdrift2 = () => driftOf(1)

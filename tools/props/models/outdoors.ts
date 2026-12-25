@@ -1,5 +1,6 @@
 import { box, corners, cyl, legs, shift, spread, tube } from '../kit.ts'
 import { bareTree, broadleaf, fir, palmTree, shrub, trimmedHedge } from '../plants.ts'
+import { boulderOf, driftOf, rockOf } from '../stones.ts'
 
 export const tree = () => broadleaf(0)
 export const pine = () => fir(0)
@@ -8,12 +9,8 @@ export const deadTree = () => bareTree(0)
 export const palm = () => palmTree(0)
 export const bush = () => shrub(0)
 export const hedge = () => trimmedHedge(0)
-export const rock = () => [cyl(0, 0, 0, 0.62, 0.55, 'stone_dark', 6, 0.42), cyl(0.05, 0.02, 0.55, 0.42, 0.25, 'stone', 6, 0.16)]
-export const bigRock = () => [
-  cyl(-0.25, 0, 0, 1.05, 1.1, 'stone_dark', 7, 0.7),
-  cyl(-0.25, 0, 1.1, 0.7, 0.7, 'stone', 7, 0.25),
-  cyl(0.75, 0.2, 0, 0.55, 0.8, 'stone', 6, 0.3),
-]
+export const rock = () => rockOf(0)
+export const bigRock = () => boulderOf(0)
 export const logs = () => [
   ...spread([-0.5, 0, 0.5], (y) => tube(0, y, 0.25, 0.25, 1.9, 'wood_dark', 'X', 8)),
   ...spread([-0.25, 0.25], (y) => tube(0, y, 0.67, 0.25, 1.9, 'wood', 'X', 8)),
@@ -91,7 +88,7 @@ export const graves = () =>
       0.3,
     ),
   )
-export const snowdrift = () => [cyl(-0.3, 0, 0, 0.75, 0.55, 'snow', 8, 0.3), cyl(0.4, 0.1, 0, 0.6, 0.4, 'snow', 8, 0.22)]
+export const snowdrift = () => driftOf(0)
 export const tyres = () => spread([[-0.4, 0, 3], [0.4, 0.05, 2]] as const, ([x, y, n]) => Array.from({ length: n }, (_, i) => cyl(x, y, i * 0.24, 0.38, 0.22, i % 2 ? 'black' : 'tyre', 12))) // biome-ignore format: stacks
 export const rails = () => [
   ...spread([-1.75, -1.25, -0.75, -0.25, 0.25, 0.75, 1.25, 1.75], (x) => box(x, 0, 0.004, 0.22, 2.2, 0.05, 'wood_dark')),
