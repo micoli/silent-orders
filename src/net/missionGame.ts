@@ -1,4 +1,5 @@
 import type { HostGame, HostGameFactory } from '@micoli/p2p-game'
+import { countStarted, countWon } from '../monitoring/missionMetrics'
 import { compile } from '../shared/mission/compile'
 import { MISSIONS, missionById } from '../shared/mission/missions'
 import type { SpecialistKind } from '../shared/mission/schema'
@@ -64,7 +65,9 @@ export class MissionGame implements HostGame<GameProtocol> {
     if (!this.world) return
     this.owed += seconds
     while (this.owed >= TICK_SECONDS) {
+      const wasPlaying = this.world.outcome === 'playing'
       this.world.step(TICK_SECONDS)
+      if (wasPlaying && this.world.outcome === 'won') countWon(missionById(this.mission)!)
       this.owed -= TICK_SECONDS
       if (isAutomaticDue(this.tree, this.world)) this.keep(addAutomatic(this.tree, this.world, Date.now(), this.proposal?.save))
     }
@@ -199,7 +202,9 @@ export class MissionGame implements HostGame<GameProtocol> {
       delete this.owners[kind]
       this.owners[kind] = playing.reduce((least, player) => (held(player.id) < held(least.id) ? player : least)).id
     }
-    this.world = new World(compile(missionById(this.mission)!))
+    const mission = missionById(this.mission)!
+    this.world = new World(compile(mission))
+    countStarted(mission)
     Object.assign(this, { tree: { ...this.tree, current: null }, proposal: null, owed: 0 })
     this.round++
     this.changes++
