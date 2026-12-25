@@ -1,0 +1,58 @@
+{
+  "format": 1,
+  "id": "training-yard",
+  "name": { "fr": "Terrain d’entraînement", "en": "Training yard" },
+  "era": "cold-war",
+  "width": 32,
+  "height": 24,
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 3, "y": 21 } },
+    { "specialist": "spy", "start": { "level": 0, "x": 4.5, "y": 21 } },
+    { "specialist": "sapper", "start": { "level": 0, "x": 3, "y": 19.5 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "name": "radio", "shape": { "x": 14, "y": 6, "width": 7, "height": 8 } },
+        { "name": "store", "shape": { "x": 21, "y": 6, "width": 6, "height": 8 } }
+      ],
+      "walls": [{ "from": [8, 17], "to": [13, 17] }, { "from": [18, 17], "to": [18, 21] }],
+      "fences": [
+        { "from": [1, 1], "to": [31, 1] },
+        { "from": [31, 1], "to": [31, 23] },
+        { "from": [31, 23], "to": [1, 23] },
+        { "from": [1, 23], "to": [1, 1] },
+        { "from": [1, 15], "to": [10, 15] }
+      ],
+      "doors": [
+        { "from": [4, 15], "to": [6, 15] },
+        { "from": [16, 14], "to": [17, 14] },
+        { "from": [21, 11], "to": [21, 12] },
+        { "from": [27, 8], "to": [27, 9] }
+      ],
+      "furniture": [
+        { "model": "crate", "shape": { "x": 9, "y": 19, "width": 2, "height": 1 }, "height": 0.8 },
+        { "model": "crate", "shape": { "x": 22, "y": 17, "width": 1, "height": 2 }, "height": 0.8 },
+        { "model": "crate", "shape": { "x": 27, "y": 17, "width": 2, "height": 1 }, "height": 0.8 },
+        { "model": "crate", "shape": { "x": 9, "y": 9, "width": 1, "height": 2 }, "height": 0.8 },
+        { "model": "table", "shape": { "x": 18, "y": 7, "width": 2, "height": 1 }, "height": 0.8 },
+        { "model": "shelf", "shape": { "x": 22, "y": 6.5, "width": 3, "height": 0.5 }, "height": 1.9 }
+      ]
+    },
+    {
+      "floors": [{ "x": 14, "y": 6, "width": 13, "height": 8 }, { "x": 3, "y": 5, "width": 3, "height": 3 }],
+      "rooms": [{ "name": "office", "shape": { "x": 21, "y": 6, "width": 6, "height": 5 } }],
+      "doors": [{ "from": [21, 8], "to": [21, 9] }],
+      "furniture": [
+        { "model": "table", "shape": { "x": 24, "y": 7, "width": 2, "height": 1 }, "height": 0.8 },
+        { "model": "crate", "shape": { "x": 18, "y": 12, "width": 1, "height": 1 }, "height": 0.8 }
+      ]
+    }
+  ],
+  "links": [
+    { "kind": "stairs", "from": { "level": 0, "x": 15, "y": 11.5 }, "to": { "level": 1, "x": 15, "y": 7.5 } },
+    { "kind": "ladder", "from": { "level": 0, "x": 25, "y": 14.5 }, "to": { "level": 1, "x": 25, "y": 13.5 } },
+    { "kind": "ladder", "from": { "level": 0, "x": 4.5, "y": 8.5 }, "to": { "level": 1, "x": 4.5, "y": 7.5 } }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 28, "y": 3, "width": 2.5, "height": 3 } }
+}

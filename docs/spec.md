@@ -76,12 +76,15 @@ Kept in a single rules file and tuned by playing.
 | Zoom, rotate by quarter turns | Two fingers |
 | Show only one vision cone | Long press on a guard |
 | Show or hide all cones | Button |
+| Take a ladder or stairs | Tap its end |
+| View another level | Buttons; the view follows the selected specialist when they change level |
+| Show what the selected specialist sees | Button |
 
 The mouse does the same, with keyboard shortcuts on top. Touch targets are at least 44 px and snap to the closest valid target. Phones work in both orientations, landscape recommended, down to 375 × 667; in portrait, portraits and abilities sit at the bottom.
 
 ## Rendering
 
-Low-poly 3D from an isometric camera. Levels above the selected specialist turn transparent.
+Low-poly 3D from an isometric camera. Levels above the one in view turn transparent, and the walls of the level in view are cut low.
 
 ## Missions
 
@@ -111,7 +114,7 @@ The mission check guarantees that every objective can be reached with the team's
 - Rules are pure TypeScript, tested without a browser. No rule in the interface or the rendering.
 - The host holds the only authoritative world, simulated at 20 Hz, which can be saved and restored for host migration.
 - `@micoli/p2p-game` keeps one saved game per code: save slots have to be added.
-- Paths use A* across levels, replacing the full grid search of Heist City.
+- Sight is exact in three dimensions and paths stay on a grid ([ADR 0006](adr/0006-exact-sight-and-paths-on-a-grid.md)). Paths use A* across levels, replacing the full grid search of Heist City.
 - A phone can host. A computer is preferred as successor, and the screen stays on during a mission. Alone, leaving the app pauses and saves.
 - Target: 30 frames per second on a four-year-old mid-range phone, 60 on a computer, with 25 guards on a map of 80 × 60 cells.
 
@@ -128,3 +131,5 @@ Each step is playable and checked on a phone.
 7. Pilot mission with editor point 5, debrief, medals.
 
 Step 1 is done: the prototype, kept on the branch `prototype/stealth-touch`, was approved on 2026-12-25, which settles the controls above. Two of its answers changed this document: cones shown for all guards, and the sealed extraction. Whether all cones stay readable with 25 guards is to be checked in step 3.
+
+Step 2 is built: mission format and check, levels, paths, sight, and a two-level training yard played with three specialists, without guards or abilities.

@@ -1,0 +1,26 @@
+# Silent Orders
+
+Real-time infiltration in the browser: one to six players lead a team of specialists through hand-made missions. Work in progress; see the [specification](docs/spec.md), the [glossary](GLOSSARY.md) and the [decisions](docs/adr).
+
+## Development
+
+Requires Node.js 24 or later.
+
+```bash
+npm install
+```
+
+| Command | What it does |
+|---|---|
+| `npm run dev` | The game on http://localhost:5260 |
+| `npm run phone` | The game on the local network, port 5261; stop `npm run dev` first |
+| `npm test` | Rules, without a browser |
+| `npm run lint`, `npm run build` | Checks before finishing a change |
+
+## Layout
+
+- `src/shared`: the rules, in pure TypeScript. `mission` is the format, its check and the missions; `space` the paths and sight; `world` the state of a mission.
+- `src/game`: rendering, gestures, and `Play`, which links one player's view to the world.
+- `src/ui`: the React interface. Player-facing strings are in `src/i18n`.
+
+Keyboard: `1` to `6` select a specialist, `C` crawls, `V` shows what they see, `Q` and `E` turn the view, `Page Up` and `Page Down` change level.
