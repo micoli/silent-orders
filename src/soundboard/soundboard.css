@@ -1,0 +1,26 @@
+body {
+  margin: 0 auto;
+  max-width: 1000px;
+  padding: 16px;
+  background: #1a2226;
+  color: #e8e4d6;
+  font:
+    16px / 1.4 system-ui,
+    sans-serif;
+}
+button {
+  min-height: 36px;
+  margin: 2px 6px 2px 0;
+}
+button[aria-pressed="true"] {
+  background: #d9a441;
+}
+td {
+  padding-right: 16px;
+}
+.kept {
+  color: #8fe08a;
+}
+.rejected {
+  color: #f08a7a;
+}

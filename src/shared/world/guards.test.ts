@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { FOLLOW_SECONDS, MEMORY_SECONDS, TICK_SECONDS } from './rules'
+import { FOLLOW_SECONDS, MEMORY_SECONDS, TEAM_SIGHT, TICK_SECONDS } from './rules'
 import type { Specialist } from './specialist'
 import { at, run, sentry, worldOf } from './world.fixture'
 
@@ -255,6 +255,17 @@ describe('what the team knows', () => {
     expect(world.sightings.get(0)).toMatchObject({ visible: false, x: 9, y: 18 })
     run(world, 1)
     expect(world.sightings.has(0)).toBe(false)
+  })
+
+  it('discovers a guard only within reach, then keeps them in sight at any distance while nothing hides them', () => {
+    const world = worldOf({ team: team(at(3, 8), at(3, 8)), guards: [sentry(3 + TEAM_SIGHT + 2, 8, 0)] })
+    run(world, 1)
+    expect(world.sightings.has(0)).toBe(false)
+    Object.assign(world.guards[0]!, { x: 3 + TEAM_SIGHT - 1 })
+    run(world, 1)
+    Object.assign(world.guards[0]!, { x: 3 + TEAM_SIGHT + 2 })
+    run(world, FOLLOW_SECONDS + MEMORY_SECONDS + 1)
+    expect(world.sightings.get(0)).toMatchObject({ visible: true, x: 3 + TEAM_SIGHT + 2 })
   })
 
   it('still sees a guard whose shoulder sticks out from behind a wall', () => {

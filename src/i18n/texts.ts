@@ -3,6 +3,8 @@ import type { MissionJson, SpecialistKind } from '../shared/mission/schema'
 import type { Ability, AbilityRule } from '../shared/world/commands'
 import type { Medal } from '../shared/world/medals'
 import { MAX_NAMED } from '../shared/world/saveTree'
+import type { Channel } from '../sound/catalog'
+import type { Talker, TalkLevel } from '../sound/settings'
 
 type Summary = NonNullable<PlayState['summary']>
 
@@ -60,6 +62,11 @@ const fr = {
   leave: 'Quitter la mission',
   back: 'Retour',
   neverPauses: 'À plusieurs, le temps ne s’arrête jamais.',
+  sound: 'Son',
+  mute: 'Couper le son',
+  volumes: { effects: 'Effets', voices: 'Voix', ambience: 'Ambiance' } satisfies Record<Channel, string>,
+  talkers: { guards: 'Gardes', team: 'Équipiers' } satisfies Record<Talker, string>,
+  talkLevels: { none: 'Muets', little: 'Discrets', all: 'Bavards' } satisfies Record<TalkLevel, string>,
   waitingHost: 'L’hôte décide de la suite',
   tagline: 'Infiltration en temps réel, seul ou jusqu’à six',
   alone: 'Jouer seul',
@@ -238,6 +245,11 @@ const en: Texts = {
   leave: 'Leave the mission',
   back: 'Back',
   neverPauses: 'With several players, time never stops.',
+  sound: 'Sound',
+  mute: 'Mute the sound',
+  volumes: { effects: 'Effects', voices: 'Voices', ambience: 'Ambience' },
+  talkers: { guards: 'Guards', team: 'Team' },
+  talkLevels: { none: 'Silent', little: 'Quiet', all: 'Chatty' },
   waitingHost: 'The host decides what comes next',
   tagline: 'Real-time infiltration, alone or up to six',
   alone: 'Play alone',

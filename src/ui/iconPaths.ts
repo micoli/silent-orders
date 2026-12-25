@@ -27,6 +27,8 @@ type Tool =
   | 'cover'
   | 'target'
   | 'guard'
+  | 'sound'
+  | 'muted'
 export type IconName = Ability | Medal | Tool
 
 // Strokes on a 24 by 24 grid.
@@ -71,6 +73,8 @@ export const ICON_PATHS: Record<IconName, string> = {
   cover: 'M3 19.500h18M5 19.500v-5h6v5M11 19.500v-5h6v5M8 14.500v-4h6v4',
   target: `${circle(12, 12, 6)}M12 2.500v5M12 16.500v5M2.500 12h5M16.500 12h5`,
   guard: `M4.500 11a7.500 7.500 0 0 1 15 0M3 11h18M7 11v3a5 5 0 0 0 10 0v-3M4 21.500c1-2.500 4-3 8-3s7 .500 8 3`,
+  sound: 'M4 9.500h3.500L12 5.500v13l-4.500-4H4zM15.500 9a4.500 4.500 0 0 1 0 6M18 6a8.500 8.500 0 0 1 0 12',
+  muted: 'M4 9.500h3.500L12 5.500v13l-4.500-4H4zM16 9.500l5 5M21 9.500l-5 5',
   fast: `${circle(12, 14, 7)}M12 14V10M9.500 3h5M12 3v4M18 7l1.500-1.500`,
   ghost: 'M5 20.500V11a7 7 0 0 1 14 0v9.500l-2.300-2-2.300 2-2.400-2-2.400 2-2.300-2zM9.500 10.500v1.500M14.500 10.500v1.500',
   bloodless: 'M12 2.500l7.500 3V11c0 5-3.200 8.500-7.500 10.500C7.700 19.500 4.500 16 4.500 11V5.500zM8.500 12l2.500 2.500 4.500-5',

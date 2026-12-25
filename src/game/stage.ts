@@ -7,6 +7,7 @@ import type { Guard } from '../shared/world/guard'
 import { ARM_REACH, FOLLOW_SECONDS, MEMORY_SECONDS } from '../shared/world/rules'
 import type { Specialist } from '../shared/world/specialist'
 import type { World } from '../shared/world/world'
+import type { Ear } from '../sound/speaker'
 import { Cones } from './cones'
 import { Figure } from './figure'
 import { GuardMark } from './guardMark'
@@ -23,6 +24,8 @@ const DISTANCE = 70
 // How opaque a guard just out of sight is.
 const REMEMBERED = 0.55
 const SPAN = { min: 7, start: 14, max: 34 }
+// How high the ear is, for each cell in view.
+const EAR_HEIGHT = 0.4
 
 // Drawn at one cell and scaled to the reach of the noise, hence so thin.
 const noiseRing = () => {
@@ -195,6 +198,18 @@ export class Stage {
     const at = new THREE.Vector3(x, z, y).project(this.camera)
     const { left, top, width, height } = this.canvas.getBoundingClientRect()
     return { x: left + ((at.x + 1) / 2) * width, y: top + ((1 - at.y) / 2) * height }
+  }
+
+  // Over what is looked at, the higher the wider the view, and turned like the camera.
+  get ear(): Ear {
+    const [sin, cos] = [Math.sin(this.shownYaw), Math.cos(this.shownYaw)]
+    const [rise, run] = [Math.sin(ELEVATION), Math.cos(ELEVATION)]
+    return {
+      ...this.centre,
+      z: this.span * EAR_HEIGHT,
+      forward: { x: -sin * run, y: -cos * run, z: -rise },
+      up: { x: -sin * rise, y: -cos * rise, z: run },
+    }
   }
 
   render(scene: Scene, seconds: number): void {

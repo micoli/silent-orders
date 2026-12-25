@@ -1,0 +1,100 @@
+import { describe, expect, it } from 'vitest'
+import { TICK_SECONDS } from '../shared/world/rules'
+import type { World } from '../shared/world/world'
+import { at, run, sentry, worldOf } from '../shared/world/world.fixture'
+import { type Cue, Cues } from './cues'
+
+const nameOf = (cue: Cue) => {
+  if (cue.kind === 'sound') return cue.name
+  return cue.kind === 'reply' ? `${cue.who}-${cue.situation}` : `guard-${cue.situation}`
+}
+
+// All that is heard while time goes by.
+const listen = (world: World, seconds: number): string[] => {
+  const cues = new Cues()
+  const heard: Cue[] = cues.read(world)
+  for (let i = 0; i < seconds / TICK_SECONDS; i++) {
+    world.step(TICK_SECONDS)
+    heard.push(...cues.read(world))
+  }
+  return heard.map(nameOf)
+}
+const team = (...kinds: [string, number, number][]) => kinds.map(([specialist, x, y]) => ({ specialist, start: at(x, y) }))
+const PAIR = team(['infiltrator', 5, 5], ['spy', 5, 20])
+
+describe('what is heard of the specialists', () => {
+  it('has steps that depend on the ground and on how they move', () => {
+    const world = worldOf({ team: PAIR, ground: 'snow' })
+    world.order('infiltrator', { do: 'walk', to: at(9, 5), running: false })
+    const walked = listen(world, 3)
+    expect(new Set(walked)).toEqual(new Set(['step-snow']))
+    expect(walked).toHaveLength(5)
+
+    world.toggleCrawl('infiltrator')
+    world.order('infiltrator', { do: 'walk', to: at(5, 5), running: false })
+    expect(new Set(listen(world, 3))).toEqual(new Set(['crawl-soft']))
+  })
+
+  it('has a blow, then a body that falls and is lifted', () => {
+    const world = worldOf({ team: team(['infiltrator', 10, 9.5], ['spy', 5, 20]), guards: [sentry(10, 10, 90)] })
+    const id = world.guards[0]!.id
+    world.order('infiltrator', { do: 'stun', target: { guard: id } })
+    expect(listen(world, 0.2)).toEqual(expect.arrayContaining(['stun', 'fall']))
+    world.order('infiltrator', { do: 'carry', target: { guard: id } })
+    expect(listen(world, 0.2)).toContain('lift')
+  })
+})
+
+describe('what is heard of the guards', () => {
+  const patrol = (x: number) => ({ kind: 'patroller', patrol: [at(x, 5), at(x, 12)] })
+  const walls = [{ from: [8, 0], to: [8, 24] }]
+
+  it('comes through a wall when a specialist is close', () => {
+    const near = worldOf({ team: PAIR, guards: [patrol(10)], levels: [{ walls }] })
+    expect(near.sightings.size).toBe(0)
+    expect(listen(near, 2)).toContain('step-grass')
+    const far = worldOf({ team: PAIR, guards: [patrol(20)], levels: [{ walls }] })
+    expect(listen(far, 2)).toEqual([])
+  })
+
+  it('has a cry, then a shot, when they see someone', () => {
+    const world = worldOf({ team: PAIR, guards: [sentry(9, 5, 180)] })
+    const heard = listen(world, 3)
+    expect(heard).toEqual(expect.arrayContaining(['guard-shout', 'rifle', 'hit', 'infiltrator-hurt']))
+    expect(heard).not.toContain('pistol')
+  })
+})
+
+describe('events', () => {
+  it('are heard once, even when only some states of the world are received', () => {
+    const world = worldOf({ team: team(['sapper', 5, 5], ['spy', 5, 20]) })
+    world.order('sapper', { do: 'grenade', target: { at: at(12, 5) } })
+    const cues = new Cues()
+    cues.read(world)
+    const heard: string[] = []
+    for (let i = 0; i < 20; i++) {
+      run(world, 3 * TICK_SECONDS)
+      heard.push(...cues.read(world).map(nameOf), ...cues.read(world).map(nameOf))
+    }
+    expect(heard.filter((name) => name === 'throw')).toHaveLength(1)
+    expect(heard.filter((name) => name === 'explosion')).toHaveLength(1)
+  })
+
+  it('are not invented when a save is loaded', () => {
+    const world = worldOf({ team: PAIR, guards: [sentry(9, 5, 180)] })
+    const cues = new Cues()
+    const saved = world.save()
+    run(world, 3)
+    cues.read(world)
+    world.adopt(saved)
+    expect(cues.read(world)).toEqual([])
+  })
+
+  it('never change the world', () => {
+    const plan = { team: PAIR, guards: [sentry(9, 5, 180)] }
+    const [heard, unheard] = [worldOf(plan), worldOf(plan)]
+    listen(heard, 5)
+    run(unheard, 5)
+    expect(heard.save()).toEqual(unheard.save())
+  })
+})

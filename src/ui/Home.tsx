@@ -1,7 +1,8 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { texts } from '../i18n/texts'
 import { arrivalOf, invitedTo, knownName } from '../net/identity'
 import type { Arrival } from '../net/protocol'
+import { playTitleAmbience } from '../sound/titleAmbience'
 import { BackButton } from './BackButton'
 import { Backdrop } from './Backdrop'
 import { InstallHelp } from './InstallHelp'
@@ -37,6 +38,7 @@ export const Home = ({ onAlone, onShow, onHost, onJoin, newRelease, releaseNotes
     setAsked(false)
   }
   const back = () => setScreen('title')
+  useEffect(playTitleAmbience, [])
   return (
     <>
       <Backdrop dimmed={screen !== 'title' || reading || install.helping} />

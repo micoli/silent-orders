@@ -424,7 +424,7 @@ export class World {
     const eyes = this.specialists.filter(({ condition }) => condition === 'up').map(eyeOf)
     for (const guard of this.guards) {
       const known = this.sightings.get(guard.id)
-      const seen = guard.carried || eyes.some((eye) => this.isInSight(eye, guard))
+      const seen = guard.carried || eyes.some((eye) => this.isInSight(eye, guard, known ? Number.POSITIVE_INFINITY : TEAM_SIGHT))
       if (!seen && !known) continue
       const since = seen ? this.time : known!.since
       const lost = this.time - since - FOLLOW_SECONDS
@@ -438,11 +438,11 @@ export class World {
   }
 
   // A head or a shoulder that sticks out is enough.
-  private isInSight(eye: Eye, guard: Guard): boolean {
+  private isInSight(eye: Eye, guard: Guard, range: number): boolean {
     const chest = chestOf(guard, guard.condition !== 'up')
-    if (canSee(this.mission, eye, chest, TEAM_SIGHT)) return true
+    if (canSee(this.mission, eye, chest, range)) return true
     const gap = distance(eye, guard)
-    if (guard.condition !== 'up' || gap > TEAM_SIGHT || gap === 0) return false
+    if (guard.condition !== 'up' || gap > range || gap === 0) return false
     const [aside, along] = [((guard.y - eye.y) / gap) * SHOULDER, ((guard.x - eye.x) / gap) * SHOULDER]
     return [
       { ...chest, z: guard.z + HEAD },

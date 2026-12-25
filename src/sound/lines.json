@@ -1,0 +1,98 @@
+{
+  "takes": { "select": 2, "accept": 2 },
+  "whispered": ["select", "accept", "refuse"],
+  "specialists": {
+    "infiltrator": {
+      "voice": "am_fenrir",
+      "lines": {
+        "select": [["Yes, *sir*?", "ready"], ["In *position*.", "firm"], ["Your *orders*?", "ready"]],
+        "accept": [["Aye *aye*, sir!", "eager"], ["*On* it.", "firm"], ["Consider it *done*.", "firm"], ["*Moving*.", "firm"]],
+        "refuse": [["*No*.", "flat"], ["*Can't* do.", "doubtful"], ["*Negative*.", "flat"]],
+        "hurt": [["*[Argh](/ˈɑɹɡ/)!* I'm hit!", "hurt"], ["*Ah!* Taking fire!", "hurt"]],
+        "down": [["I'm *down*... need help...", "fading"]],
+        "done": [["*Got* it.", "eager"]]
+      }
+    },
+    "spy": {
+      "voice": "bf_emma",
+      "lines": {
+        "select": [["*Yes*, darling?", "playful"], ["I'm *listening*.", "ready"], ["*Hm*?", "ready"]],
+        "accept": [
+          ["*Certainly*.", "playful"],
+          ["With *pleasure*.", "playful"],
+          ["As you *wish*.", "firm"],
+          ["Oh, how *exciting*.", "playful"]
+        ],
+        "refuse": [["I think *not*.", "doubtful"], ["*No*, no, no.", "playful"], ["*Impossible*.", "flat"]],
+        "hurt": [["*Ow!* How rude!", "hurt"], ["*Ah!* They saw me!", "hurt"]],
+        "down": [["I'm *down*... please, hurry...", "fading"]],
+        "done": [["*Lovely*. We have it.", "playful"]]
+      }
+    },
+    "sapper": {
+      "voice": "am_puck",
+      "lines": {
+        "select": [["*What's* up?", "playful"], ["*Yep*?", "ready"], ["Need something *broken*?", "playful"]],
+        "accept": [
+          ["[Oki](/ˈOki/) *[doki](/dˈOki/)*!", "playful"],
+          ["*Righto*!", "eager"],
+          ["You *got* it, boss!", "eager"],
+          ["*Easy*!", "playful"]
+        ],
+        "refuse": [["*Nope*!", "flat"], ["No *way*.", "doubtful"], ["*Uh*, no.", "doubtful"]],
+        "hurt": [["*Ouch!* Hey!", "hurt"], ["*[Argh](/ˈɑɹɡ/)!* That hurts!", "hurt"]],
+        "down": [["Boss... I'm *down*...", "fading"]],
+        "done": [["*Ha!* All done!", "eager"]]
+      }
+    }
+  },
+  "guards": {
+    "voices": ["am_michael", "bm_george", "bm_fable"],
+    "lines": {
+      "chatter": [
+        ["[wˈʌmbə dˈiku sOlˈɑf, mɛ tˈuɾi bənˈʌlO.]", "chatter"],
+        ["[ˈOlu mɪɡˈɑ tˈɛmpa, hˈuni?]", "chatter"],
+        ["[ʃələmˈu, ʃələmˈu. dˈɑpi kOnˈA.]", "chatter"],
+        ["[bɛ lˈutO fəmˈiɡə nˈʌp.]", "chatter"],
+        ["[sˈɑpO, nɪ ɡˈulə tˈɛm?]", "chatter"],
+        ["[hˈɛmi dˈʌpə… wˈɑlO, wˈɑlO.]", "chatter"],
+        ["[ˈɪʃmə kˈOlu fˈɛn dəmˈɑ.]", "chatter"],
+        ["[pʌ lˈɪbO! hˈA, pʌ lˈɪbO.]", "chatter"],
+        ["[fˈɑnə mˈuʃ, tˈɛlO nəbˈu.]", "chatter"],
+        ["[ˈu, zˈɪbə. ɡənˈA ɹˈOpu.]", "chatter"],
+        ["[mˈɛlu dɑ hˈOʃ, bˈɪnə sˈu.]", "chatter"],
+        ["[kˈɑb, kˈɑb… nˈɛ təlˈO wˈɪm.]", "chatter"]
+      ],
+      "puzzled": [
+        ["[hˈumɑ?]", "puzzled"],
+        ["[wˈOp? mɪ tˈɑlu?]", "puzzled"],
+        ["[dˈibO nˈɛʃ?]", "puzzled"],
+        ["[fˈɛlO?]", "puzzled"],
+        ["[ˈɑ… bˈʌlu nˈɪ?]", "puzzled"],
+        ["[mˈOʃ? ɡˈɛ tˈumə?]", "puzzled"]
+      ],
+      "shout": [
+        ["[ɡˈʌbɑ! ɡˈʌbɑ!]", "shout"],
+        ["[tˈOfɑ lˈi!]", "shout"],
+        ["[hˈA! hˈA! mʌkˈɑnO!]", "shout"],
+        ["[fˈɑʃO! dˈɛm!]", "shout"],
+        ["[wˈulɑ! ɡˈʌbɑ nˈO!]", "shout"],
+        ["[ˈO! ˈO! tˈɛkO!]", "shout"]
+      ],
+      "mutter": [
+        ["[nˈʌfə, nˈʌfə… lʌ mˈundi…]", "mutter"],
+        ["[pˈOlu wˈiʃ… mm…]", "mutter"],
+        ["[ˈufə dˈɑnO…]", "mutter"],
+        ["[kˈɛm bˈulə… nˈO…]", "mutter"],
+        ["[hˈɑ… ʃˈɪpO dˈɛl…]", "mutter"],
+        ["[mˈɛ tˈuɡə… mˈɛ…]", "mutter"]
+      ],
+      "relieved": [
+        ["[ˈɑ, fɪlˈupə.]", "relieved"],
+        ["[nOnˈO, bɛ tˈuli.]", "relieved"],
+        ["[bˈɑ. zˈumə nˈɪ.]", "relieved"],
+        ["[hˈɛ hˈɛ… lˈOpi.]", "relieved"]
+      ]
+    }
+  }
+}
