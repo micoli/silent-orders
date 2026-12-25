@@ -1,14 +1,17 @@
 import { useState } from 'react'
 import { texts } from '../i18n/texts'
-import { NAME_LENGTH } from '../shared/world/saveTree'
 
 interface Props {
+  label: string
   name: string
+  maxLength: number
+  // What an empty name falls back to.
+  placeholder?: string
   onRename: (name: string) => void
   onCancel: () => void
 }
 
-export const RenameSave = ({ name, onRename, onCancel }: Props) => {
+export const RenameForm = ({ label, name, maxLength, placeholder, onRename, onCancel }: Props) => {
   const [typed, setTyped] = useState(name)
   return (
     <form
@@ -21,9 +24,10 @@ export const RenameSave = ({ name, onRename, onCancel }: Props) => {
     >
       <input
         autoFocus
-        aria-label={texts.saveNameLabel}
+        aria-label={label}
         value={typed}
-        maxLength={NAME_LENGTH}
+        maxLength={maxLength}
+        placeholder={placeholder}
         onFocus={({ target }) => target.select()}
         onChange={({ target }) => setTyped(target.value)}
       />

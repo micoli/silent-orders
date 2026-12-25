@@ -3,6 +3,7 @@ import { language, texts } from '../i18n/texts'
 import { Icon } from './Icon'
 import { orderLabel } from './orderLabel'
 import { ToolButton } from './ToolButton'
+import { useSpecialistNames } from './useSpecialistNames'
 
 interface Props {
   play: Play
@@ -13,6 +14,7 @@ interface Props {
 
 export const LessonCard = ({ play, lesson, paused, onLeave }: Props) => {
   const { step, number, count, reading, hurried } = lesson
+  const names = useSpecialistNames()
   return (
     <aside className="lesson paper" aria-label={texts.lesson}>
       <p className="reference">
@@ -25,7 +27,7 @@ export const LessonCard = ({ play, lesson, paused, onLeave }: Props) => {
             <Icon name={step.command.do} />
           </span>
           <span>
-            <small>{texts.specialists[step.who]}</small>
+            <small>{names[step.who]}</small>
             {orderLabel(lesson)}
           </span>
         </h2>

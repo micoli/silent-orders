@@ -3,6 +3,7 @@ import { texts } from '../i18n/texts'
 import type { MissionJson } from '../shared/mission/schema'
 import { Face } from './Face'
 import { Icon } from './Icon'
+import { useSpecialistNames } from './useSpecialistNames'
 
 type Member = PlayState['team'][number]
 
@@ -25,11 +26,12 @@ const stateOf = ({ condition, downLeft, level, waiting }: Member) => {
 
 export const Portrait = ({ member, era, selected, shortcut, player, onSelect }: Props) => {
   const { kind, uniform, exposure, planned, condition, mine, health } = member
+  const names = useSpecialistNames()
   return (
     <button
       className={`portrait ${selected ? 'on' : ''} ${condition} ${mine ? '' : 'theirs'}`}
       aria-pressed={selected}
-      aria-label={texts.specialists[kind]}
+      aria-label={names[kind]}
       onClick={onSelect}
     >
       <Face kind={uniform === 'officer' ? 'officer' : uniform ? 'patroller' : kind} era={era} />
@@ -45,7 +47,7 @@ export const Portrait = ({ member, era, selected, shortcut, player, onSelect }: 
         </span>
       )}
       <span className="who">
-        {texts.specialists[kind]}
+        {names[kind]}
         <small>{player ?? stateOf(member)}</small>
       </span>
       <span className="health">

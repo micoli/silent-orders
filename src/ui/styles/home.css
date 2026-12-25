@@ -288,6 +288,32 @@
   text-align: center;
   font-size: 15px;
 }
+.squad button {
+  position: relative;
+  width: 100%;
+}
+.squad .badge {
+  color: var(--chalk);
+}
+.squad button:hover .badge {
+  background: var(--red);
+}
+.rename-hint {
+  margin-top: 4px;
+  font-size: 15px;
+  color: #5d543f;
+}
+.squad .name {
+  display: block;
+  overflow: hidden;
+  text-decoration: underline dotted;
+  text-overflow: ellipsis;
+  text-underline-offset: 3px;
+}
+.squad small {
+  display: block;
+  color: #5d543f;
+}
 .squad .face {
   height: 74px;
   margin-bottom: 3px;
