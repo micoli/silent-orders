@@ -91,13 +91,13 @@ export const guardEye = ({ x, y, z }: Body): Eye => ({ x, y, z: z + EYES.standin
 
 const HALF_CONE = radians(CONE.degrees) / 2
 // So close that nobody needs to be looked at to be felt.
-const TOUCHING = 0.6
+export const TOUCHING = 0.6
 
-// The zone of the vision cone a body is in, null when the guard cannot see it.
-export const zoneOf = (mission: Mission, guard: Guard, body: Body, low: boolean): 'near' | 'far' | null => {
+// The zone of the vision cone a body is in, null when the guard cannot see it. Closer than `around`, it counts as in the cone.
+export const zoneOf = (mission: Mission, guard: Guard, body: Body, low: boolean, around = TOUCHING): 'near' | 'far' | null => {
   const gap = distance(guard, body)
   if (gap > CONE.far) return null
-  if (gap > TOUCHING && Math.abs(angleGap(angleTo(guard, body), guard.facing)) > HALF_CONE) return null
+  if (gap > around && Math.abs(angleGap(angleTo(guard, body), guard.facing)) > HALF_CONE) return null
   if (!canSee(mission, guardEye(guard), chestOf(body, low))) return null
   return gap <= CONE.near ? 'near' : 'far'
 }

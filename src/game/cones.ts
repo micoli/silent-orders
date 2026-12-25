@@ -3,12 +3,14 @@ import { radians } from '../shared/geometry/angle'
 import type { Mission } from '../shared/mission/compile'
 import { visibleStretches } from '../shared/space/stretches'
 import { type Guard, guardEye } from '../shared/world/guard'
-import { CHEST, CONE } from '../shared/world/rules'
+import { CHEST, CLOSE, CONE } from '../shared/world/rules'
 
 const RAYS = 28
 const WEDGE = radians(CONE.degrees) / RAYS
+// The rest of the turn, where only someone walking right beside the guard is noticed.
+const SIDE_RAYS = Math.ceil((Math.PI * 2) / WEDGE) - RAYS
 const FLOATS_PER_PIECE = 18
-const CAPACITY = 25 * RAYS * 6 * FLOATS_PER_PIECE
+const CAPACITY = 25 * (RAYS * 6 + SIDE_RAYS) * FLOATS_PER_PIECE
 const LIFT = 0.05
 // With more cones than this, they are redrawn ten times a second instead of at every frame.
 const MANY = 6
@@ -59,10 +61,21 @@ export class Cones {
           }
         }
       }
+      if (!crawling && guard.level <= viewed) this.drawAround(guard)
     }
     for (const { mesh, used } of [this.near, this.far]) {
       mesh.geometry.setDrawRange(0, used / 3)
       mesh.geometry.getAttribute('position').needsUpdate = true
+    }
+  }
+
+  private drawAround(guard: Guard): void {
+    const height = this.mission.levels[guard.level]!.base + LIFT
+    for (let i = 0; i < SIDE_RAYS; i++) {
+      const angle = guard.facing + (i + 0.5 + RAYS / 2) * WEDGE
+      for (const [from, to] of visibleStretches(this.mission, guardEye(guard), angle, guard.level, CHEST.standing, CLOSE)) {
+        this.piece(this.far, guard, angle, height, from, to)
+      }
     }
   }
 

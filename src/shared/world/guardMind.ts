@@ -4,9 +4,10 @@ import type { Spot } from '../mission/schema'
 import { nearestFree } from '../space/path'
 import { canSee } from '../space/sight'
 import { advance, halt, near, sendTo, spotOf } from './body'
-import { type Guard, guardEye, zoneOf } from './guard'
+import { type Guard, guardEye, TOUCHING, zoneOf } from './guard'
 import {
   ALARM_REACH,
+  CLOSE,
   DETECTION_SECONDS,
   FORGET_SECONDS,
   GUARD_FIRE,
@@ -119,11 +120,17 @@ const isFooled = (world: World, guard: Guard, who: Specialist, seconds: number):
   return false
 }
 
+// How far a guard notices someone without looking at them.
+const feltFrom = (guard: Guard, who: Specialist): number => {
+  if (who.crawling) return 0
+  return who.moving && !who.rose && Math.abs(guard.z - who.z) < 1 ? CLOSE : TOUCHING
+}
+
 const closestSeen = (world: World, guard: Guard, seconds: number) => {
   let seen: { target: Specialist; zone: 'near' | 'far'; gap: number } | null = null
   for (const target of world.specialists) {
     if (target.condition !== 'up' || target.waiting) continue
-    const zone = zoneOf(world.mission, guard, target, target.crawling)
+    const zone = zoneOf(world.mission, guard, target, target.crawling, feltFrom(guard, target))
     if (!zone || (zone === 'far' && target.crawling) || isFooled(world, guard, target, seconds)) continue
     const gap = distance(guard, target)
     if (!seen || gap < seen.gap) seen = { target, zone, gap }

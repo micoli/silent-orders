@@ -295,5 +295,18 @@ describe('steps beside a guard', () => {
     expect(pass({ uniform: true })).toBe('calm')
     expect(pass({ y: 13 })).toBe('calm')
   })
+  const beside = (crawling: boolean) => {
+    const world = worldOf({ team: [{ specialist: 'spy', start: at(9.2, 10.4) }, { specialist: 'sapper', start: at(1, 23) }], guards: [sentry(10, 10, 0)] }) // biome-ignore format: a plan
+    if (crawling) world.order('spy', { do: 'crawl' })
+    world.walkTo('spy', at(9.7, 10.4))
+    run(world, 0.1)
+    return world
+  }
+  it('give away someone within a metre before the guard even turns', () => expect(beside(false).guards[0]!.detection).toBeGreaterThan(0))
+  it('never give away someone crawling behind a guard, however close', () => {
+    const world = beside(true)
+    run(world, 2)
+    expect(world.guards[0]!).toMatchObject({ detection: 0, state: 'calm' })
+  })
   it('are not heard through a wall', () => expect(pass({ walls: [{ from: [2, 10.8], to: [14, 10.8] }] })).toBe('calm'))
 })

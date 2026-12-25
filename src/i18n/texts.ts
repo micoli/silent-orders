@@ -82,7 +82,7 @@ const fr = {
   help: [
     'Touche le sol : marcher. Double toucher : courir, mais ça s’entend.',
     'Cône rouge : repéré même en rampant. Jaune : repéré seulement debout.',
-    'Debout, tes pas s’entendent à deux pas d’un garde, même dans son dos. Rampe : tu te relèveras pour frapper.',
+    'Debout, tes pas s’entendent à deux mètres d’un garde, même dans son dos. Dans le cercle jaune, à un mètre, il te repère. Rampe : tu te relèveras pour frapper.',
     'Un garde qui trouve un corps court à l’alarme, une boîte rouge. Cache les corps.',
     'Plan : prépare une action par spécialiste, puis lance-les ensemble.',
     'Un spécialiste à terre doit être relevé en moins d’une minute.',
@@ -233,7 +233,7 @@ const en: Texts = {
   help: [
     'Tap the ground to walk. Double tap to run, but it can be heard.',
     'Red cone: noticed even when crawling. Yellow: only when standing.',
-    'Standing, your steps are heard two paces from a guard, even from behind. Crawl: you will stand up to strike.',
+    'Standing, your steps are heard two metres from a guard, even from behind. In the yellow circle, one metre away, you are noticed. Crawl: you will stand up to strike.',
     'A guard who finds a body runs to the alarm, a red box. Hide the bodies.',
     'Plan: prepare one action per specialist, then launch them together.',
     'A specialist who is down must be revived within a minute.',

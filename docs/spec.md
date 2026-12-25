@@ -41,7 +41,7 @@ Three kinds: sentry, patroller, officer.
 | Alert | Full detection, body found | Fights, or runs to an alarm |
 | Search | Target lost | Looks around the last known position |
 
-A guard who reaches an alarm calls reinforcements. The near zone of a vision cone notices anyone; the far zone only a standing specialist. Vision cones are shown by default and can be hidden with a button; a long press on a guard shows only that guard's. A guard hears someone walking within two cells wherever they look, unless a wall stands between them, the walker crawls, or a uniform makes them one of their own. Someone crawling stands up by themself at the last moment when an order takes it (knife, stun, carry, talk, or a shot or a throw over cover), and lies down again after it. While the selected specialist crawls, a cone shows only what still threatens them: the near zone, cut by low cover.
+A guard who reaches an alarm calls reinforcements. The near zone of a vision cone notices anyone; the far zone only a standing specialist. Vision cones are shown by default and can be hidden with a button; a long press on a guard shows only that guard's. A guard hears someone walking within two cells wherever they look, unless a wall stands between them, the walker crawls, or a uniform makes them one of their own. Within one cell, drawn as a yellow circle, walking is noticed as if in the near zone; crawling outside the cone never is. Someone crawling stands up by themself at the last moment when an order takes it (knife, stun, carry, talk, or a shot or a throw over cover), and lies down again after it. While the selected specialist crawls, a cone shows only what still threatens them: the near zone, cut by low cover.
 
 The extraction is sealed while a guard is in alert or search.
 

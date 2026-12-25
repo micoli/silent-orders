@@ -15,6 +15,8 @@ export const CHEST = { standing: 1.2, crawling: 0.25 }
 export const TEAM_SIGHT = 16
 
 export const CONE = { near: 6, far: 12, degrees: 70 }
+// All around a guard, someone walking is noticed as if in front of them.
+export const CLOSE = 1
 export const DETECTION_SECONDS = { near: 0.5, far: 2 }
 export const FORGET_SECONDS = 2.5
 // The share of detection from which a guard stops to look.
