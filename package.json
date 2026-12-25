@@ -10,7 +10,8 @@
     "lint": "biome ci .",
     "format": "biome check --write .",
     "test": "vitest run",
-    "models": "node tools/props/main.ts"
+    "models": "node tools/props/main.ts",
+    "playtest": "node tools/playtest.ts"
   },
   "dependencies": {
     "@micoli/p2p-game": "github:micoli/p2p-game#v0.1.5",

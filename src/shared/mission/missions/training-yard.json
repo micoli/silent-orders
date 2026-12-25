@@ -7,6 +7,7 @@
   "light": "day",
   "width": 32,
   "height": 24,
+  "rank": 0,
   "par": 600,
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 3, "y": 21 } },
@@ -81,7 +82,7 @@
         { "level": 0, "x": 20, "y": 15.8, "wait": 0 },
         { "level": 0, "x": 11.5, "y": 15.8, "wait": 1 }
       ],
-      "followers": 1
+      "followers": 0
     },
     {
       "kind": "patroller",

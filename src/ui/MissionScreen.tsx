@@ -5,6 +5,7 @@ import type { SpecialistKind } from '../shared/mission/schema'
 import { ABILITIES } from '../shared/world/commands'
 import { ActionBar } from './ActionBar'
 import { LevelSwitch } from './LevelSwitch'
+import { Medals } from './Medals'
 import { OverlayButtons } from './OverlayButtons'
 import { Panel } from './Panel'
 import { PlanButtons } from './PlanButtons'
@@ -90,7 +91,9 @@ export const MissionScreen = ({ play, onReplay, onQuit, players, extra }: Props)
           button={onReplay ? texts.replay : texts.waitingHost}
           onButton={onReplay}
           others={[{ label: texts.back, onUse: onQuit }]}
-        />
+        >
+          {state.outcome === 'won' && <Medals earned={summary.medals} />}
+        </Panel>
       )}
     </>
   )

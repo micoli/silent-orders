@@ -2,16 +2,16 @@ import { distance, insidePolygon, type Point } from '../shared/geometry/polygon'
 import { distanceToSegment, edgesOf } from '../shared/geometry/segment'
 import { CATALOG } from '../shared/mission/catalog'
 import { footprintOf } from '../shared/mission/compile'
-import type { FurnitureJson, MissionJson, ShapeJson, Spot, Stop } from '../shared/mission/schema'
+import type { FurnitureJson, MissionJson, ObjectiveJson, ShapeJson, Spot, Stop } from '../shared/mission/schema'
 
 type Pair = [number, number]
 
-const SHAPES = ['floors', 'rooms', 'surfaces', 'extraction'] as const
+const SHAPES = ['floors', 'rooms', 'surfaces', 'extraction', 'restricted'] as const
 const LINES = ['walls', 'fences', 'doors'] as const
 const ON_LEVEL = ['floors', 'surfaces', 'rooms', 'walls', 'fences', 'doors', 'furniture'] as const
 const SINGLES = ['extraction', 'reinforcements'] as const
 // From the last drawn, and first picked, to the first drawn.
-export const LISTS = ['guards', 'team', 'alarms', 'reinforcements', 'links', 'furniture', 'doors', 'walls', 'fences', 'rooms', 'surfaces', 'extraction', 'floors'] as const // biome-ignore format: a list
+export const LISTS = ['guards', 'team', 'objectives', 'alarms', 'reinforcements', 'links', 'furniture', 'doors', 'walls', 'fences', 'rooms', 'surfaces', 'extraction', 'restricted', 'floors'] as const // biome-ignore format: a list
 
 export type ListName = (typeof LISTS)[number]
 
@@ -34,7 +34,7 @@ export const elementsOf = (json: MissionJson, level: number, list: ListName): El
   if (isOneOf(ON_LEVEL, list)) return json.levels[level]?.[list] ?? []
   if (list === 'extraction') return [json.extraction]
   if (list === 'reinforcements') return json.reinforcements ? [json.reinforcements] : []
-  return json[list as 'guards' | 'team' | 'alarms' | 'links']
+  return json[list as 'guards' | 'team' | 'alarms' | 'links' | 'objectives' | 'restricted']
 }
 
 export const elementAt = (json: MissionJson, level: number, { list, index }: Selection): Element | undefined =>
@@ -46,6 +46,12 @@ export const withElements = (json: MissionJson, level: number, list: ListName, e
   return { ...json, [list]: elements }
 }
 
+// Where an objective is; a quiet mission is an objective without a place.
+const placeOf = (objective: ObjectiveJson): { level: number } | null => {
+  if (objective.kind === 'quiet') return null
+  return objective.kind === 'take' ? objective.at : objective.kind === 'destroy' ? objective.target : objective
+}
+
 // Whether an element shows on a level.
 export const isShown = (list: ListName, element: Element, level: number): boolean => {
   if (isOnLevel(list)) return true
@@ -53,6 +59,7 @@ export const isShown = (list: ListName, element: Element, level: number): boolea
   if (list === 'team') return element.start.level === level
   if (list === 'links') return element.from.level === level || element.to.level === level
   if (list === 'reinforcements') return element.entry.level === level
+  if (list === 'objectives') return placeOf(element)?.level === level
   return element.level === level
 }
 
@@ -81,8 +88,15 @@ const mapSpot = <T extends Spot>(spot: T, map: (point: Pair, part: number) => Pa
   return { ...spot, x, y }
 }
 
+const mapObjective = (objective: ObjectiveJson, map: (point: Pair, part: number) => Pair): ObjectiveJson => {
+  if (objective.kind === 'take') return { ...objective, at: mapSpot(objective.at, map, 0) }
+  if (objective.kind === 'destroy') return { ...objective, target: mapSpot(objective.target, map, 0) }
+  return objective.kind === 'reach' ? { ...objective, shape: mapShape(objective.shape, map) } : objective
+}
+
 // Applies a change to every point of an element, or to the one named by `part`.
 export const mapPoints = (list: ListName, element: Element, map: (point: Pair, part: number) => Pair): Element => {
+  if (list === 'objectives') return mapObjective(element, map)
   if (isOneOf(SHAPES, list)) return { ...element, ...shapeWith(list, mapShape(shapeOf(list, element), map)) }
   if (isOneOf(LINES, list)) return { ...element, from: map(element.from, 0), to: map(element.to, 1) }
   if (list === 'guards') return { ...element, patrol: element.patrol.map((stop: Stop, i: number) => mapSpot(stop, map, i)) }
@@ -111,9 +125,13 @@ const isUnder = (list: ListName, element: Element, point: Point): boolean => {
   const points = pointsIn(list, element)
   if (isOneOf(SHAPES, list)) {
     // Large zones are picked by their edge, so that what lies inside stays within reach.
-    return list === 'surfaces' || list === 'extraction'
+    return list === 'surfaces' || list === 'extraction' || list === 'restricted'
       ? insidePolygon(points, point)
       : edgesOf(points).some((edge) => distanceToSegment(edge, point) < PICK / 2)
+  }
+  if (list === 'objectives' && points.length > 1) return insidePolygon(points, point)
+  if (list === 'objectives' && element.kind === 'destroy' && CATALOG.has(element.target.model)) {
+    return insidePolygon(footprintOf(element.target), point)
   }
   if (list === 'furniture') {
     return CATALOG.has(element.model) ? insidePolygon(footprintOf(element as FurnitureJson), point) : distance(points[0]!, point) < PICK

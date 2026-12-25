@@ -5,11 +5,13 @@ import type { MissionJson, SpecialistKind, Spot } from '../shared/mission/schema
 import { type Body, heightOf } from '../shared/world/body'
 import { ABILITIES, type Ability, abilitiesOf, type Command, type Use } from '../shared/world/commands'
 import type { Guard } from '../shared/world/guard'
+import { type Medal, medalsOf } from '../shared/world/medals'
 import type { Specialist, Uniform } from '../shared/world/specialist'
 import type { Outcome, World, WorldState } from '../shared/world/world'
 import type { Driver } from './driver'
 import { listenGestures } from './gestures'
 import { LocalDriver } from './localDriver'
+import { keepMedals } from './medalBox'
 import { dropSave, keepSave } from './saves'
 import { Stage } from './stage'
 
@@ -61,7 +63,7 @@ export interface PlayState {
   sealed: boolean
   objectives: { index: number; done: boolean }[]
   outcome: Outcome
-  summary: { seconds: number; alerts: number; alarms: number; killed: number; stunned: number; saves: number } | null
+  summary: { seconds: number; alerts: number; alarms: number; killed: number; stunned: number; saves: number; medals: Medal[] } | null
 }
 
 const blend = <T extends Body>(before: T | undefined, after: T, t: number): T => {
@@ -484,13 +486,17 @@ export class Play {
       sealed,
       objectives: world.mission.objectives.map((_, index) => ({ index, done: world.isDone(index) })),
       outcome,
-      summary: outcome === 'playing' ? null : { seconds: Math.round(time), alerts, alarms, killed, stunned, saves },
+      summary:
+        outcome === 'playing'
+          ? null
+          : { seconds: Math.round(time), alerts, alarms, killed, stunned, saves, medals: medalsOf(world, this.json.par) },
     }
   }
 
   private refresh(): void {
     const next = this.describe()
     if (JSON.stringify(next) === JSON.stringify(this.state)) return
+    if (next.outcome === 'won' && this.state.outcome !== 'won') keepMedals(this.mission.id, next.summary!.medals)
     this.state = next
     for (const listener of this.listeners) listener()
   }

@@ -16,6 +16,7 @@ npm install
 | | The mission editor on http://localhost:5260/editor.html |
 | `npm run phone` | The game on the local network, port 5261; stop `npm run dev` first |
 | `npm run models` | Regenerates the 3D models of `public/models` from `tools/props` |
+| `npm run playtest` | Plays every mission like one person would and keeps a won game of each; `-- mill embassy` for some only |
 | `npm test` | Rules, without a browser |
 | `npm run lint`, `npm run build` | Checks before finishing a change |
 
@@ -23,6 +24,7 @@ npm install
 
 - `src/shared`: the rules, in pure TypeScript. `mission` is the format, its check and the missions; `space` the paths and sight; `world` the state of a mission.
 - `src/net`: the shared game run by the host (`MissionGame`) and the sessions, on top of [p2p-game](https://github.com/micoli/p2p-game).
+- `src/playtest`: a player that gives one order at a time, late and slightly off, to prove that a mission can be won alone. `walkthroughs` holds its idea of each mission, `solutions` the games it won.
 - `src/game`: rendering, gestures, and `Play`, which links one player's view to the world.
 - `src/editor`: the mission editor, for development only. `tools/dev` gives it access to the mission files.
 - `tools/props`: the low-poly models, written in TypeScript as boxes and cylinders. Their footprints are in `src/shared/mission/catalog.ts`.

@@ -1,6 +1,7 @@
 import type { Notice, PlayState } from '../game/play'
 import type { SpecialistKind } from '../shared/mission/schema'
 import type { Ability, AbilityRule } from '../shared/world/commands'
+import type { Medal } from '../shared/world/medals'
 
 type Summary = NonNullable<PlayState['summary']>
 
@@ -45,6 +46,7 @@ const fr = {
   give: (name: string) => `Confier à ${name}`,
   takeOver: 'Prendre en main',
   handOver: 'Confier ce spécialiste',
+  medals: { fast: 'Rapide', ghost: 'Fantôme', bloodless: 'Sans mort' } satisfies Record<Medal, string>,
   eras: { '1943': '1943', 'cold-war': 'Guerre froide', '2020s': 'Années 2020' },
   votes: (count: number, present: number) => `Recharger la sauvegarde ? ${count}/${present}`,
   won: 'Équipe extraite',
@@ -166,6 +168,7 @@ const en: Texts = {
   give: (name) => `Hand over to ${name}`,
   takeOver: 'Take over',
   handOver: 'Hand this specialist over',
+  medals: { fast: 'Fast', ghost: 'Ghost', bloodless: 'No death' },
   eras: { '1943': '1943', 'cold-war': 'Cold War', '2020s': '2020s' },
   votes: (count, present) => `Load the save? ${count}/${present}`,
   won: 'Team extracted',

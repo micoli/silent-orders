@@ -90,6 +90,8 @@ Low-poly 3D from an isometric camera. Levels above the one in view turn transpar
 
 Format: [ADR 0004](adr/0004-a-mission-format-of-its-own.md). Objectives combine four bricks: take an item, destroy a target, reach a zone, extract the team. Secondary objectives are optional.
 
+Every mission is proved winnable by one person before it is accepted: a simulated player gives one order at a time, at most 30 a minute, without pausing, with the delay and the imprecision of a hand. The orders of a won game are kept and replayed by the tests, which also check that rushing without a look at the guards does not win unnoticed. See [ADR 0010](adr/0010-missions-are-proved-by-a-simulated-player.md).
+
 The debrief shows time, alarms, guards taken down and saves, with three medals: fast, ghost, no death. Nothing is unlocked.
 
 ### Pilot mission: listening post, Harz, 1974
@@ -133,6 +135,8 @@ Each step is playable and checked on a phone.
 Step 1 is done: the prototype, kept on the branch `prototype/stealth-touch`, was approved on 2026-12-25, which settles the controls above. Two of its answers changed this document: cones shown for all guards, and the sealed extraction.
 
 Step 2 is built: mission format and check, levels, paths, sight, and a two-level training yard played with three specialists, without guards or abilities.
+
+Step 7 is built: the pilot mission, the debrief with its three medals, which the device remembers, and the editor's point 5 with objectives, restricted zones, walls to climb and supplies.
 
 Step 6 is built: hosting and joining with a five-letter code, a link or a QR code; the lobby where players choose their specialists; handing over, taking over from someone who is away, plans launched by anyone, loading by majority, and host migration that prefers a computer to a phone. The next host starts from a copy at most two seconds old. Tested on an in-memory network and between two tabs of a browser, not yet between real devices.
 

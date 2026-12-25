@@ -137,3 +137,4 @@ export const CATALOG = new Map<string, Model>(
 
 // What a mission can ask to take: objects lying around, not furniture.
 export const ITEMS = ['documents', 'briefcase', 'tapes', 'laptop', 'codebook', 'vial', 'painting', 'key'] as const
+export type ItemName = (typeof ITEMS)[number]

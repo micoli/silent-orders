@@ -1,4 +1,5 @@
 import type { Point } from '../shared/geometry/polygon'
+import type { ItemName } from '../shared/mission/catalog'
 import type { GuardKind, MissionJson, SpecialistKind, SurfaceKind } from '../shared/mission/schema'
 import { SPECIALISTS } from '../shared/mission/schema'
 import { add, replace } from './edits'
@@ -19,6 +20,11 @@ export const TOOLS = {
   alarm: { label: 'Alarm', key: 'a', icon: '🚨' },
   reinforcements: { label: 'Reinforcements', key: 'n', icon: '🚚' },
   start: { label: 'Specialist', key: 't', icon: '🥷' },
+  take: { label: 'Take', key: 'k', icon: '💼' },
+  destroy: { label: 'Destroy', key: 'b', icon: '💥' },
+  reach: { label: 'Reach', key: 'h', icon: '📍' },
+  restricted: { label: 'Restricted', key: 'c', icon: '⛔' },
+  climb: { label: 'Climb', key: 'i', icon: '🌿' },
   extraction: { label: 'Extraction', key: 'x', icon: '🏁' },
 } as const
 
@@ -29,11 +35,14 @@ export interface Options {
   turn: number
   surface: SurfaceKind
   guard: GuardKind
+  item: ItemName
 }
+
+const GOAL = { name: { fr: 'Objectif', en: 'Objective' }, optional: false }
 
 // Drawn by dragging from a corner or an end to the other; the others are placed with a click.
 export const isDragged = (tool: Tool) =>
-  ['room', 'floor', 'surface', 'extraction', 'wall', 'fence', 'door', 'ladder', 'stairs'].includes(tool)
+  ['room', 'floor', 'surface', 'extraction', 'wall', 'fence', 'door', 'ladder', 'stairs', 'climb', 'reach', 'restricted'].includes(tool)
 
 export interface Outcome {
   json: MissionJson
@@ -67,6 +76,11 @@ export const drawn = (json: MissionJson, level: number, tool: Tool, a: Point, b:
       return add(json, level, 'fences', line)
     case 'door':
       return add(json, level, 'doors', line)
+    case 'restricted':
+      return flat ? null : add(json, level, 'restricted', { level, shape })
+    case 'reach':
+      return flat ? null : add(json, level, 'objectives', { ...GOAL, kind: 'reach', level, shape })
+    case 'climb':
     case 'ladder':
     case 'stairs':
       return add(json, level, 'links', { kind: tool, from: { level, ...a }, to: { level: level + 1, ...b } })
@@ -85,6 +99,10 @@ export const placed = (
 ): Outcome | null => {
   const spot = { level, ...at }
   if (tool === 'furniture') return add(json, level, 'furniture', { model: options.model, ...at, turn: options.turn })
+  if (tool === 'take') return add(json, level, 'objectives', { ...GOAL, kind: 'take', item: options.item, at: spot })
+  if (tool === 'destroy') {
+    return add(json, level, 'objectives', { ...GOAL, kind: 'destroy', target: { ...spot, model: options.model, turn: options.turn } })
+  }
   if (tool === 'alarm') return add(json, level, 'alarms', spot)
   if (tool === 'reinforcements') return add(json, level, 'reinforcements', { count: 3, ...json.reinforcements, entry: spot })
   if (tool === 'guard') {

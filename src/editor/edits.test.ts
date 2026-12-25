@@ -7,7 +7,7 @@ import { elementAt, elementsOf, pick, pickWithin, type Selection } from './eleme
 import { drawn, type Options, placed } from './tools'
 
 const yard = TRAINING_YARD
-const options: Options = { model: 'crate', turn: 1, surface: 'road', guard: 'sentry' }
+const options: Options = { model: 'crate', turn: 1, surface: 'road', guard: 'sentry', item: 'documents' }
 const room: Selection = { list: 'rooms', index: 0 }
 
 describe('editing a mission', () => {

@@ -37,6 +37,8 @@ export interface Picture {
   heat: Float32Array | null
 }
 
+const LINK_COLORS: Record<string, string> = { stairs: '#d9a441', ladder: '#b5651d', climb: '#3f9a45' }
+
 type Pen = CanvasRenderingContext2D
 
 const trace = (pen: Pen, points: Point[], closed: boolean) => {
@@ -132,13 +134,7 @@ const PAINT: Record<ListName, (pen: Pen, element: Element, points: Point[], leve
     label(pen, 'exit', middle(points))
   },
   links: (pen, { kind, from }, points, level) => {
-    line(
-      pen,
-      points,
-      kind === 'stairs' ? '#d9a441' : '#b5651d',
-      kind === 'stairs' ? 0.7 : 0.35,
-      kind === 'stairs' ? [0.2, 0.08] : [0.1, 0.1],
-    )
+    line(pen, points, LINK_COLORS[kind]!, kind === 'stairs' ? 0.7 : 0.35, kind === 'stairs' ? [0.2, 0.08] : [0.1, 0.1])
     label(pen, from.level === level ? '▲' : '▼', middle(points), 0.5)
   },
   alarms: (pen, _, [at]) => {
@@ -149,13 +145,24 @@ const PAINT: Record<ListName, (pen: Pen, element: Element, points: Point[], leve
     dot(pen, at!, 0.4, '#e08a1e')
     label(pen, `${count}`, at!, 0.45, '#ffffff')
   },
+  objectives: (pen, objective, points) => {
+    if (objective.kind === 'reach') area(pen, points, '#d9a44150', '#d9a441')
+    else if (objective.kind === 'destroy') {
+      if (CATALOG.has(objective.target.model)) area(pen, footprintOf(objective.target), '#c8402e90', '#c8402e')
+    } else if (points[0]) dot(pen, points[0], 0.35, '#d9a441')
+    if (points[0]) label(pen, objective.optional ? '☆' : '★', middle(points), 0.6)
+  },
+  restricted: (pen, _, points) => {
+    area(pen, points, '#c8402e28')
+    line(pen, [...points, points[0]!], '#c8402e', 0.12, [0.4, 0.25])
+  },
   team: (pen, { specialist }, [at]) => {
     dot(pen, at!, 0.38, SPECIALIST_COLORS[specialist]!, '#ffffff')
     label(pen, specialist[0].toUpperCase(), at!, 0.45, '#ffffff')
   },
   guards: (pen, guard, _, level, selected) => drawPatrol(pen, guard, level, selected),
 }
-const ORDER: ListName[] = ['floors', 'surfaces', 'rooms', 'extraction', 'links', 'furniture', 'fences', 'walls', 'doors', 'reinforcements', 'alarms', 'guards', 'team'] // biome-ignore format: a list
+const ORDER: ListName[] = ['floors', 'surfaces', 'rooms', 'extraction', 'restricted', 'links', 'furniture', 'fences', 'walls', 'doors', 'reinforcements', 'alarms', 'objectives', 'guards', 'team'] // biome-ignore format: a list
 
 const drawGrid = (pen: Pen, { json: { width, height }, view }: Picture) => {
   pen.lineWidth = 1 / view.zoom

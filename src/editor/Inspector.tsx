@@ -1,10 +1,12 @@
 import { CATALOG } from '../shared/mission/catalog'
-import { GUARDS, SPECIALISTS, SURFACES } from '../shared/mission/schema'
+import { GUARDS, LINKS, SPECIALISTS, SURFACES } from '../shared/mission/schema'
 import { Choice } from './Choice'
 import type { Element, Selection } from './elements'
 import { NumberField } from './NumberField'
+import { ObjectiveFields } from './ObjectiveFields'
 import { PatrolFields } from './PatrolFields'
 import { ShapeFields } from './ShapeFields'
+import { SuppliesFields } from './SuppliesFields'
 import { TextField } from './TextField'
 
 interface Props {
@@ -33,10 +35,12 @@ export const Inspector = ({ selection: { list, index }, element, onChange, onRem
       {list === 'furniture' && (
         <NumberField label="Quarter turns" step={1} value={element.turn} onChange={(turn = 0) => set({ turn: (turn + 4) % 4 })} />
       )}
-      {list === 'links' && <Choice label="Kind" value={element.kind} values={['ladder', 'stairs']} onChange={(kind) => set({ kind })} />}
+      {list === 'links' && <Choice label="Kind" value={element.kind} values={LINKS} onChange={(kind) => set({ kind })} />}
       {list === 'team' && (
         <Choice label="Specialist" value={element.specialist} values={SPECIALISTS} onChange={(specialist) => set({ specialist })} />
       )}
+      {list === 'team' && <SuppliesFields supplies={element.supplies} onChange={(supplies) => set({ supplies })} />}
+      {list === 'objectives' && <ObjectiveFields objective={element} onChange={onChange} />}
       {list === 'reinforcements' && <NumberField label="Count" step={1} value={element.count} onChange={(count = 1) => set({ count })} />}
       {['furniture', 'alarms', 'team', 'reinforcements'].includes(list) && (
         <>
@@ -44,7 +48,9 @@ export const Inspector = ({ selection: { list, index }, element, onChange, onRem
           <NumberField label="Y" value={place.y} onChange={(y = 0) => setPlace({ y })} />
         </>
       )}
-      {['rooms', 'surfaces', 'extraction'].includes(list) && <ShapeFields shape={element.shape} onChange={(shape) => set({ shape })} />}
+      {['rooms', 'surfaces', 'extraction', 'restricted'].includes(list) && (
+        <ShapeFields shape={element.shape} onChange={(shape) => set({ shape })} />
+      )}
       {list === 'floors' && <ShapeFields shape={element} onChange={onChange} />}
       {list === 'guards' && (
         <>

@@ -1,4 +1,4 @@
-import { CATALOG, GROUPS } from '../shared/mission/catalog'
+import { CATALOG, GROUPS, ITEMS } from '../shared/mission/catalog'
 import { GUARDS, SURFACES } from '../shared/mission/schema'
 import { Choice } from './Choice'
 import { ModelPicker } from './ModelPicker'
@@ -15,6 +15,9 @@ const HINTS: Partial<Record<Tool, string>> = {
   door: 'Drag along a wall or a fence.',
   ladder: 'Drag from the bottom, on this level, to the top, on the level above.',
   stairs: 'Drag from the bottom, on this level, to the top, on the level above.',
+  climb: 'For the infiltrator only. Drag from the bottom, on this level, to the top, on the level above.',
+  restricted: 'Where only an officer’s uniform is allowed.',
+  destroy: 'A target the sapper destroys with a charge.',
   guard: 'Click for a new guard, then click again for each stop of the patrol. Escape ends it.',
 }
 
@@ -27,7 +30,8 @@ export const ToolOptions = ({ tool, options, onChange }: Props) => (
     {tool === 'guard' && (
       <Choice label="Kind" value={options.guard} values={GUARDS} onChange={(guard) => onChange({ ...options, guard })} />
     )}
-    {tool === 'furniture' && (
+    {tool === 'take' && <Choice label="Item" value={options.item} values={ITEMS} onChange={(item) => onChange({ ...options, item })} />}
+    {(tool === 'furniture' || tool === 'destroy') && (
       <ModelPicker groups={GROUPS} catalog={CATALOG} value={options.model} onChange={(model) => onChange({ ...options, model })} />
     )}
   </section>

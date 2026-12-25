@@ -1,0 +1,377 @@
+import { distance, insidePolygon } from '../shared/geometry/polygon'
+import { closestOn, edgesOf } from '../shared/geometry/segment'
+import { cutAt, footprintOf, type Mission, withCut } from '../shared/mission/compile'
+import type { SpecialistKind, Spot } from '../shared/mission/schema'
+import { canSee } from '../shared/space/sight'
+import { advance, sendTo } from '../shared/world/body'
+import type { Ability, Command, Target } from '../shared/world/commands'
+import { ARM_REACH, CARRY_SPEED, CHARGE, CRAWL_SPEED, TAKE_REACH, TICK_SECONDS, WALK_SPEED } from '../shared/world/rules'
+import { chestAt, type Specialist } from '../shared/world/specialist'
+import { World } from '../shared/world/world'
+import { Forecast, FRAME } from './forecast'
+import { type Phase, planWalk, type Waypoint } from './planner'
+import type { Step, Walkthrough } from './walkthrough'
+
+export interface Hand {
+  // Seconds between deciding and clicking, at least and at most.
+  reaction: [number, number]
+  // How far from the aimed spot a click can land.
+  aim: number
+  // Seconds they leave between them and a cone, for want of precision.
+  caution: number
+}
+
+export const STEADY: Hand = { reaction: [0.3, 0.6], aim: 0.15, caution: 0.75 }
+export const SLOPPY: Hand = { reaction: [0.4, 1.3], aim: 0.35, caution: 1 }
+
+// One order given by the player.
+export interface Click {
+  tick: number
+  who: SpecialistKind
+  command: Command
+}
+
+export interface Playthrough {
+  world: World
+  clicks: Click[]
+  // Why the player gave up, null when the mission went to its end.
+  stuck: string | null
+}
+
+const PATIENCE = 30
+const LIMIT = 2400
+// Leaves room for a click that lands beside its target.
+const SLACK = 0.25
+const REST = 45
+const BLAST_SPARE = 1.5
+
+class GivenUp extends Error {}
+
+const seededRandom = (seed: number) => {
+  let state = seed
+  return () => {
+    state = (state + 0x6d2b79f5) | 0
+    let t = Math.imul(state ^ (state >>> 15), 1 | state)
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296
+  }
+}
+
+// Plays like one person: a single click at a time, late and slightly off, for whichever specialist needs it.
+class Player {
+  readonly clicks: Click[] = []
+  private readonly random: () => number
+  private forecast: Forecast
+  private tick = 0
+  private step = ''
+  private readonly deadline = Date.now() + 40_000
+
+  constructor(
+    private readonly mission: Mission,
+    readonly world: World,
+    private readonly hand: Hand,
+    seed: number,
+  ) {
+    this.random = seededRandom(seed)
+    this.forecast = new Forecast(mission, world, hand.caution)
+  }
+
+  play(steps: Walkthrough): void {
+    steps.forEach((step, i) => {
+      this.step = `step ${i + 1} ${JSON.stringify(step)}`
+      this.follow(step)
+    })
+    this.step = 'the extraction'
+    const { level, points } = this.mission.extraction
+    const towards = points[0]!
+    const arrived = (who: Specialist) => who.level === level && insidePolygon(points, who)
+    const leave: Phase = {
+      towards,
+      finish: (spot, from, to) =>
+        spot.level === level && to === Number.POSITIVE_INFINITY && [[0.4, 0], [-0.4, 0], [0, 0.4], [0, -0.4]].every(([dx, dy]) => insidePolygon(points, { x: spot.x + dx!, y: spot.y + dy! })) ? from : null, // biome-ignore format: a condition
+    }
+    while (this.world.outcome === 'playing') {
+      const next = this.world.specialists.find((who) => !arrived(who))
+      if (next) this.walk(next.kind, [leave], () => arrived(next))
+      else this.pass(1)
+      const down = this.world.specialists.find(({ condition }) => condition !== 'up')
+      if (down) throw new GivenUp(`${down.kind} is down`)
+      if (this.world.time > LIMIT) throw new GivenUp('the extraction stays closed')
+    }
+  }
+
+  private follow(step: Step): void {
+    const { who } = step
+    if ('go' in step) {
+      const [x, y, level = 0] = step.go
+      const goal = { level, x, y }
+      return this.walk(who, [this.standing(goal)], () => this.isNear(who, goal, 0.8))
+    }
+    if ('cut' in step) {
+      const [x, y, level = 0] = step.cut
+      const at = { level, x, y }
+      const cut = cutAt(this.world.mission, at)
+      if (!cut) throw new GivenUp('no fence there')
+      const { a, b } = cut.opening
+      const middle = { level, x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }
+      const phase = this.acting(4, middle, (spot) => spot.level === level && distance(spot, middle) <= ARM_REACH - SLACK)
+      const before = this.world.cuts.length
+      return this.act(who, 'cut', { at }, [{ ...phase, opens: withCut(this.world.mission, cut) }, this.resting()], () => this.world.cuts.length > before) // biome-ignore format: a call
+    }
+    if ('take' in step) {
+      const objective = this.mission.objectives[step.take]!
+      if (objective.kind !== 'take') throw new GivenUp('nothing to take')
+      const { at } = objective
+      const phase = this.acting(1.2, at, (spot) => spot.level === at.level && distance(spot, at) <= TAKE_REACH - SLACK && canSee(this.world.mission, chestAt(spot), chestAt(at))) // biome-ignore format: a call
+      return this.act(who, 'take', { objective: step.take }, [phase, this.resting()], () => this.world.done[step.take]!)
+    }
+    if ('charge' in step) {
+      const objective = this.mission.objectives[step.charge]!
+      if (objective.kind !== 'destroy') throw new GivenUp('nothing to destroy')
+      const { target } = objective
+      const sides = edgesOf(footprintOf(target))
+      const isClose = (spot: Spot) =>
+        spot.level === target.level && sides.some((side) => distance(closestOn(side, spot), spot) <= ARM_REACH - SLACK)
+      const away = this.resting((spot) => spot.level !== target.level || distance(spot, target) > CHARGE.radius + BLAST_SPARE)
+      const isSet = () => this.world.done[step.charge]! || this.world.charges.some(({ objective }) => objective === step.charge)
+      this.act(who, 'charge', { objective: step.charge }, [this.acting(4, target, isClose), away], isSet)
+      return this.walk(who, [away], () => this.world.done[step.charge]!)
+    }
+    if ('hide' in step) {
+      this.reachBody(who, 'carry', step.hide)
+      const [x, y, level = 0] = step.at
+      const goal = { level, x, y }
+      this.walk(who, [this.standing(goal)], () => this.isNear(who, goal, 0.8))
+      this.click(who, { do: 'drop' })
+      return
+    }
+    if ('uniform' in step) return this.reachBody(who, 'uniform', step.uniform)
+    const [ability, id] = 'stun' in step ? (['stun', step.stun] as const) : (['knife', step.knife] as const)
+    const isDown = () => this.guard(id).condition !== 'up'
+    const behind: Phase = {
+      towards: undefined,
+      finish: (spot, from, to) => {
+        for (let time = from; time <= Math.min(to, from + 60); time += FRAME) {
+          const guard = this.forecast.guardAt(id, time)
+          if (guard?.level === spot.level && distance(guard, spot) <= 1.5) return time
+        }
+        return null
+      },
+    }
+    return this.act(who, ability, { guard: id }, [behind], isDown)
+  }
+
+  private reachBody(who: SpecialistKind, ability: 'carry' | 'uniform', id: number): void {
+    const body = { ...this.guard(id) }
+    const phase = this.acting(1.5, body, (spot) => spot.level === body.level && distance(spot, body) <= ARM_REACH - SLACK)
+    const isDone = () => (ability === 'carry' ? this.guard(id).carried : this.guard(id).stripped)
+    this.act(who, ability, { guard: id }, ability === 'carry' ? [phase] : [phase, this.resting()], isDone)
+  }
+
+  private guard(id: number) {
+    return this.world.guards.find((guard) => guard.id === id)!
+  }
+
+  private specialist(kind: SpecialistKind): Specialist {
+    return this.world.specialists.find((who) => who.kind === kind)!
+  }
+
+  private isNear(kind: SpecialistKind, goal: Spot, reach: number): boolean {
+    const who = this.specialist(kind)
+    return who.level === goal.level && distance(who, goal) <= reach
+  }
+
+  private acting(least: number, towards: Spot, isThere: (spot: Spot) => boolean): Phase {
+    const seconds = least + this.hand.caution
+    return { towards, finish: (spot, from, to) => (isThere(spot) && from + seconds <= to ? from + seconds : null) }
+  }
+
+  private standing(goal: Spot): Phase {
+    return this.acting(REST, goal, (spot) => spot.level === goal.level && distance(spot, goal) <= 0.5)
+  }
+
+  // Anywhere out of sight for a good while.
+  private resting(isFine: (spot: Spot) => boolean = () => true): Phase {
+    return { finish: (spot, from, to) => (isFine(spot) && from + REST <= to ? from : null) }
+  }
+
+  // Goes where the first phase takes place, does it, and starts again when it failed.
+  private act(who: SpecialistKind, ability: Ability, target: Target, phases: Phase[], isDone: () => boolean): void {
+    const started = this.world.time
+    while (!isDone()) {
+      if (this.world.outcome !== 'playing') throw new GivenUp(this.world.outcome)
+      if (this.world.time > started + LIMIT / 4) throw new GivenUp('it never works')
+      this.walk(who, phases, null)
+      if (!this.click(who, { do: ability, target })) this.pass(0.5)
+      const isBusy = () => this.specialist(who).order !== null && !isDone()
+      while (isBusy() && this.world.outcome === 'playing') this.pass(TICK_SECONDS * 2)
+    }
+  }
+
+  // Walks until the first phase can start, or until `isOver`.
+  private walk(kind: SpecialistKind, phases: Phase[], isOver: (() => boolean) | null): void {
+    let lost = 0
+    while (this.world.outcome === 'playing') {
+      if (isOver?.() && !this.specialist(kind).moving) return
+      const who = this.specialist(kind)
+      if (who.climbed) {
+        this.pass(0.1)
+        continue
+      }
+      const delay = this.delay()
+      const now = this.world.time + delay
+      const way = this.planFor(who, now, phases)
+      if (!way) {
+        lost++
+        if (lost > PATIENCE) throw new GivenUp(`${kind} at ${who.level}/${who.x.toFixed(1)}/${who.y.toFixed(1)} sees no way`)
+        this.mind(kind)
+        this.pass(1)
+        continue
+      }
+      lost = 0
+      const first = way.filter(({ phase }) => phase === 0)
+      const isThere = first.every(({ spot }) => spot.level === who.level && distance(spot, who) < 0.6)
+      if (isThere && !isOver) {
+        const start = way[first.length]!.time
+        // For a moving guard, the moment counts too.
+        if (phases[0]!.towards || start - now < 0.6) return
+        this.mind(kind)
+        this.pass(Math.min(0.5, start - now))
+        continue
+      }
+      this.advance(who, first, now, delay)
+      this.mind(kind)
+    }
+  }
+
+  private planFor(who: Specialist, time: number, phases: Phase[]): Waypoint[] | null {
+    if (!this.forecast.holds(this.world)) this.forecast = new Forecast(this.mission, this.world, this.hand.caution)
+    const walker = { ...who, carrying: who.carrying !== null, uniform: who.carrying === null ? who.uniform : null }
+    return planWalk(this.world.mission, this.forecast, { ...walker, climbs: who.kind === 'infiltrator' && !walker.carrying }, time, phases)
+  }
+
+  // The next click along a way: as far as one order goes without being noticed.
+  private advance(who: Specialist, way: Waypoint[], now: number, delay: number): void {
+    const change = way.findIndex(({ crawling }) => crawling !== who.crawling)
+    const walked = change < 0 ? way : way.slice(0, change)
+    for (let i = walked.length - 1; i > 0; i = i > 24 ? i - 4 : i - 1) {
+      const { spot, time } = walked[i]!
+      if (spot.level === who.level && distance(spot, who) < 0.3) break
+      const to = this.aimAt(spot, i === way.length - 1)
+      if (!this.stroll(who, to, now, time)) continue
+      this.pass(delay)
+      this.click(who.kind, { do: 'walk', to, running: false }, 0)
+      const frame = this.forecast
+      while (this.specialist(who.kind).moving && this.world.outcome === 'playing' && frame.holds(this.world)) {
+        this.mind(who.kind)
+        this.pass(0.25)
+      }
+      return
+    }
+    const leaves = way.find(({ spot }) => spot.level !== who.level || distance(spot, who) >= 0.3)
+    if (change >= 0 && (!leaves || change <= way.indexOf(leaves))) {
+      const wait = way[change]!.time - POSTURE_LEAD - now
+      if (wait <= 0) this.click(who.kind, { do: 'crawl' })
+      else this.pass(Math.min(wait, 1))
+      return
+    }
+    this.pass(0.25)
+  }
+
+  // Whether an order given now stays unnoticed on the way and until the moment planned there.
+  private stroll(who: Specialist, goal: Spot, now: number, until: number): boolean {
+    const body = structuredClone(who)
+    if (!sendTo(this.world.mission, body, goal, who.kind === 'infiltrator' && who.carrying === null)) return false
+    const speed = who.carrying !== null ? CARRY_SPEED : who.crawling ? CRAWL_SPEED : WALK_SPEED
+    const look = { crawling: who.crawling, uniform: who.carrying === null ? who.uniform : null }
+    const hunted = !this.forecast.isSafe(who, look, now)
+    for (let time = now + FRAME; body.legs.length || time < until; time += FRAME) {
+      advance(body, speed, FRAME)
+      if (!(hunted && time < now + 1.5) && !this.forecast.isSafe(body, look, time)) return false
+      if (time > now + 90) return false
+    }
+    return true
+  }
+
+  // Looks after those who are not busy: they lie down or move away before someone sees them.
+  private mind(busy: SpecialistKind): void {
+    if (!this.forecast.holds(this.world)) this.forecast = new Forecast(this.mission, this.world, this.hand.caution)
+    const { time } = this.world
+    for (const who of this.world.specialists) {
+      if (who.kind === busy || who.condition !== 'up' || who.legs.length || who.order) continue
+      const isFine = (crawling: boolean) =>
+        this.forecast.safeAt(who, { ...who, crawling }).some(({ from, to }) => time >= from && time + 6 <= to)
+      if (isFine(who.crawling)) continue
+      if (!who.crawling && isFine(true)) {
+        this.click(who.kind, { do: 'crawl' })
+        continue
+      }
+      const way = this.planFor(who, time + 0.4, [this.resting()])
+      if (!way) continue
+      const change = way.findIndex(({ crawling }) => crawling !== who.crawling)
+      if (change === 1) this.click(who.kind, { do: 'crawl' })
+      else this.click(who.kind, { do: 'walk', to: way[change < 0 ? way.length - 1 : change - 1]!.spot, running: false })
+    }
+  }
+
+  private aimAt({ level, x, y }: Spot, careful: boolean): Spot {
+    const reach = careful ? Math.min(this.hand.aim, 0.2) : this.hand.aim
+    const off = () => (this.random() * 2 - 1) * reach
+    const round = (value: number, most: number) => Math.round(Math.max(0, Math.min(most, value)) * 100) / 100
+    return { level, x: round(x + off(), this.mission.width), y: round(y + off(), this.mission.height) }
+  }
+
+  private delay(): number {
+    const [least, most] = this.hand.reaction
+    return least + this.random() * (most - least)
+  }
+
+  private click(who: SpecialistKind, command: Command, delay = this.delay()): boolean {
+    this.pass(delay)
+    if (!this.world.order(who, command)) return false
+    this.clicks.push({ tick: this.tick, who, command })
+    this.world.specialists.find(({ kind }) => kind === who)!.moving ||= command.do === 'walk'
+    return true
+  }
+
+  private pass(seconds: number): void {
+    for (let left = seconds; left > 1e-6 && this.world.outcome === 'playing'; left -= TICK_SECONDS) {
+      this.world.step(TICK_SECONDS)
+      this.tick++
+    }
+    const down = this.world.specialists.find(({ condition }) => condition !== 'up')
+    if (down) throw new GivenUp(`${down.kind} is down`)
+    if (this.world.time > LIMIT) throw new GivenUp(`too long, at ${this.step}`)
+    if (Date.now() > this.deadline) throw new GivenUp('out of time')
+  }
+
+  get doing(): string {
+    return this.step
+  }
+}
+
+const POSTURE_LEAD = 0.8
+
+export const playThrough = (mission: Mission, steps: Walkthrough, hand: Hand, seed = 1): Playthrough => {
+  const player = new Player(mission, new World(mission), hand, seed)
+  const { world, clicks } = player
+  try {
+    player.play(steps)
+    return { world, clicks, stuck: world.outcome === 'won' ? null : `${world.outcome} during ${player.doing}` }
+  } catch (error) {
+    if (!(error instanceof GivenUp)) throw error
+    return { world, clicks, stuck: `${error.message}, during ${player.doing}` }
+  }
+}
+
+// Gives the same orders again, at the same moments.
+export const replay = (mission: Mission, clicks: Click[]): World => {
+  const world = new World(mission)
+  let tick = 0
+  for (const { tick: when, who, command } of clicks) {
+    for (; tick < when; tick++) world.step(TICK_SECONDS)
+    world.order(who, command)
+  }
+  for (let i = 0; i < 60 / TICK_SECONDS && world.outcome === 'playing'; i++) world.step(TICK_SECONDS)
+  return world
+}

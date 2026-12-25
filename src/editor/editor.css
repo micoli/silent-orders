@@ -159,3 +159,8 @@ h4 {
 .try a {
   color: #d9a441;
 }
+
+.objective {
+  border-bottom: 1px solid #4d574a;
+  margin-bottom: 8px;
+}
