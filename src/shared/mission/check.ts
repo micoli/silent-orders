@@ -1,9 +1,21 @@
-import { insidePolygon, polygonProblem } from '../geometry/polygon'
-import { edgesOf, runsAlong } from '../geometry/segment'
+import { distance, insidePolygon, polygonProblem } from '../geometry/polygon'
+import { distanceToSegment, edgesOf, runsAlong } from '../geometry/segment'
 import { findPath } from '../space/path'
+import { canSee } from '../space/sight'
+import { ARM_REACH, TAKE_REACH } from '../world/rules'
+import { chestAt } from '../world/specialist'
 import { CATALOG } from './catalog'
-import { compile, fits, type Mission, pointsOf, segmentOf } from './compile'
-import { MAX_GUARDS, type MissionJson, missionSchema, type ShapeJson, type Spot } from './schema'
+import { compile, fits, footprintOf, type Mission, pointsOf, segmentOf } from './compile'
+import {
+  type LevelJson,
+  MAX_GUARDS,
+  type MissionJson,
+  missionSchema,
+  type ObjectiveJson,
+  type ShapeJson,
+  type SpecialistKind,
+  type Spot,
+} from './schema'
 
 const MIN_DOOR = 1
 
@@ -15,6 +27,8 @@ const problemsOfShapes = (json: MissionJson): string[] => {
       ...surfaces.map(({ kind, shape }, k): [string, ShapeJson] => [`Surface ${k + 1} (${kind}) of level ${i}`, shape]),
     ]),
     ['The extraction', json.extraction.shape],
+    ...json.restricted.map(({ shape }, i): [string, ShapeJson] => [`Restricted zone ${i + 1}`, shape]),
+    ...json.objectives.flatMap((each, i): [string, ShapeJson][] => (each.kind === 'reach' ? [[`Objective ${i + 1}`, each.shape]] : [])),
   ]
   return shapes.flatMap(([name, shape]) => {
     const points = pointsOf(shape)
@@ -31,6 +45,20 @@ const problemsOfFurniture = (json: MissionJson): string[] =>
       return x > json.width || y > json.height ? [`A ${model} of level ${i} is outside the map`] : []
     }),
   )
+
+const spotOfObjective = (objective: ObjectiveJson): { level: number } | null => {
+  if (objective.kind === 'quiet') return null
+  return objective.kind === 'take' ? objective.at : objective.kind === 'destroy' ? objective.target : objective
+}
+
+const problemsOfTargets = (json: MissionJson): string[] =>
+  json.objectives.flatMap((objective) => {
+    if (objective.kind !== 'destroy') return []
+    if (!CATALOG.has(objective.target.model)) return [`There is no model named ${objective.target.model}`]
+    return json.team.some(({ specialist }) => specialist === 'sapper') || objective.optional
+      ? []
+      : ['Only a sapper can destroy a target, and there is none']
+  })
 
 const problemsOfDoors = (json: MissionJson): string[] =>
   json.levels.flatMap(({ rooms, walls, fences, doors }, i) => {
@@ -54,6 +82,11 @@ const problemsOfLevels = (json: MissionJson): string[] => {
     ...json.alarms.map((alarm, i): [string, Spot] => [`Alarm ${i + 1}`, alarm]),
     ...(json.reinforcements ? [['The entry of the reinforcements', json.reinforcements.entry] as [string, Spot]] : []),
     ['The extraction', json.extraction],
+    ...json.restricted.map((zone, i): [string, { level: number }] => [`Restricted zone ${i + 1}`, zone]),
+    ...json.objectives.flatMap((each, i): [string, { level: number }][] => {
+      const at = spotOfObjective(each)
+      return at ? [[`Objective ${i + 1}`, at]] : []
+    }),
   ]
   return spots
     .filter(([, { level }]) => level >= json.levels.length)
@@ -77,14 +110,32 @@ const problemsOfReach = (json: MissionJson, mission: Mission): string[] => {
     y: Math.floor(i / mission.columns) / 2,
   })).filter((spot) => insidePolygon(points, spot) && stands(spot))
   if (goals.length < json.team.length) return ['The extraction is too small for the team']
+  const reaches = ({ specialist, start }: MissionJson['team'][number], spot: Spot) =>
+    findPath(mission, start, spot, specialist === 'infiltrator').length > 0
+  const someone = (spot: Spot, only?: SpecialistKind) => json.team.some((who) => (!only || who.specialist === only) && reaches(who, spot))
   return [
-    ...json.team
-      .filter(({ start }) => !findPath(mission, start, goals[0]!).length)
-      .map(({ specialist }) => `The ${specialist} cannot reach the extraction`),
+    ...json.team.filter((who) => !reaches(who, goals[0]!)).map(({ specialist }) => `The ${specialist} cannot reach the extraction`),
     ...mission.links
-      .filter(({ to }) => !findPath(mission, json.team[0]!.start, to).length)
+      .filter(({ to }) => !someone(to))
       .map(({ kind, to }) => `The ${kind} at ${to.x}, ${to.y} leads to a place nobody can reach`),
+    ...json.objectives.flatMap((objective, i) => {
+      if (objective.kind === 'quiet') return []
+      const only = objective.kind === 'destroy' ? 'sapper' : undefined
+      return spotsAround(mission, objective).some((spot) => someone(spot, only)) ? [] : [`Nobody can reach objective ${i + 1}`]
+    }),
   ]
+}
+
+const spotsAround = (mission: Mission, objective: Exclude<ObjectiveJson, { kind: 'quiet' }>): Spot[] => {
+  const { level } = objective.kind === 'reach' ? objective : objective.kind === 'take' ? objective.at : objective.target
+  const points = Array.from({ length: mission.columns * mission.rows }, (_, i) => i)
+    .filter((i) => mission.levels[level]!.free[i])
+    .map((i) => ({ level, x: (i % mission.columns) / 2, y: Math.floor(i / mission.columns) / 2 }))
+  if (objective.kind === 'reach') return points.filter((point) => insidePolygon(pointsOf(objective.shape), point)).slice(0, 3)
+  if (objective.kind === 'take')
+    return points.filter((point) => distance(point, objective.at) <= TAKE_REACH && canSee(mission, chestAt(point), chestAt(objective.at)))
+  const sides = edgesOf(footprintOf(objective.target))
+  return points.filter((point) => sides.some((side) => distanceToSegment(side, point) <= ARM_REACH))
 }
 
 const problemsOfGuards = (json: MissionJson, mission: Mission): string[] => {
@@ -108,6 +159,9 @@ const problemsOfGuards = (json: MissionJson, mission: Mission): string[] => {
   return [...patrols, ...alarms, ...(alarms.length ? [] : cutOff)]
 }
 
+const isInFence = ({ rooms, walls }: LevelJson, door: LevelJson['doors'][number]) =>
+  !runsAlong([...rooms.flatMap(({ shape }) => edgesOf(pointsOf(shape))), ...walls.map(segmentOf)], segmentOf(door))
+
 // Everything that keeps a mission from being played, empty when it can be.
 export const missionProblems = (json: MissionJson): string[] => {
   const kinds = json.team.map(({ specialist }) => specialist)
@@ -122,10 +176,17 @@ export const missionProblems = (json: MissionJson): string[] => {
     ...problemsOfLevels(json),
     ...problemsOfLinks(json),
     ...problemsOfDoors(json),
+    ...problemsOfTargets(json),
   ]
   if (plan.length) return plan
-  const mission = compile(json)
-  return [...problemsOfReach(json, mission), ...problemsOfGuards(json, mission)]
+  // With a sapper, no fence stops the team; the guards still go around.
+  const opened = json.team.some(({ specialist }) => specialist === 'sapper')
+    ? {
+        ...json,
+        levels: json.levels.map((level) => ({ ...level, fences: [], doors: level.doors.filter((door) => !isInFence(level, door)) })),
+      }
+    : json
+  return [...problemsOfReach(json, compile(opened)), ...problemsOfGuards(json, compile(json))]
 }
 
 export const parseMission = (data: unknown): MissionJson => {

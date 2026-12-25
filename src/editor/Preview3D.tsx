@@ -12,7 +12,7 @@ export const Preview3D = ({ mission, viewed }: { mission: Mission; viewed: numbe
   useEffect(() => {
     const stage = new Stage(canvas.current!, mission)
     const world = new World(mission)
-    const sightings = new Map(world.guards.map((guard) => [guard.id, { ...guard, visible: true }]))
+    for (const guard of world.guards) world.sightings.set(guard.id, { ...guard, visible: true })
     stage.centreOn({ x: mission.width / 2, y: mission.height / 2 })
     stage.zoom(3)
     const release = listenGestures(canvas.current!, {
@@ -23,7 +23,7 @@ export const Preview3D = ({ mission, viewed }: { mission: Mission; viewed: numbe
       rotate: (quarters) => stage.rotate(quarters),
     })
     const { specialists, guards } = world
-    const scene = { specialists, guards, sightings, coned: [], targets: [], shots: [], noises: [], selected: 0, sightShown: false, time: 0 }
+    const scene = { world, specialists, guards, coned: [], targets: [], planned: [], range: null, selected: 0, sightShown: false, time: 0 }
     let request = 0
     const render = () => {
       stage.render({ ...scene, viewed: level.current }, 1 / 60)

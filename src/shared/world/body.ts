@@ -38,9 +38,9 @@ export const halt = (body: Body): void => {
 }
 
 // Whether there is a way; the body keeps to what it was doing when there is none.
-export const sendTo = (mission: Mission, body: Body, goal: Spot): boolean => {
+export const sendTo = (mission: Mission, body: Body, goal: Spot, climbs = false): boolean => {
   const first = climbing(body)
-  const legs = findPath(mission, first[0]?.to ?? body, goal)
+  const legs = findPath(mission, first[0]?.to ?? body, goal, climbs)
   if (!legs.length) return false
   body.legs = [...first, ...legs]
   return true

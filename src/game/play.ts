@@ -2,12 +2,15 @@ import { angleGap } from '../shared/geometry/angle'
 import { distance, type Point } from '../shared/geometry/polygon'
 import { compile, type Mission } from '../shared/mission/compile'
 import type { MissionJson, SpecialistKind, Spot } from '../shared/mission/schema'
-import type { Body } from '../shared/world/body'
+import { type Body, heightOf } from '../shared/world/body'
+import { ABILITIES, type Ability, abilitiesOf, type Command, type Use } from '../shared/world/commands'
 import type { Guard } from '../shared/world/guard'
-import { TICK_SECONDS } from '../shared/world/rules'
-import { type Ability, abilitiesOf, type Specialist } from '../shared/world/specialist'
-import { type Outcome, World } from '../shared/world/world'
+import type { Specialist, Uniform } from '../shared/world/specialist'
+import type { Outcome, World, WorldState } from '../shared/world/world'
+import type { Driver } from './driver'
 import { listenGestures } from './gestures'
+import { LocalDriver } from './localDriver'
+import { dropSave, keepSave } from './saves'
 import { Stage } from './stage'
 
 const SELECT_REACH = { touch: 26, mouse: 16 }
@@ -19,9 +22,10 @@ const LONGEST_FRAME = 0.25
 const NOTICE_SECONDS = 2.5
 // Alone, time slows down while choosing a target.
 const AIM_PACE = 0.3
-const TO_CONFIRM: Ability[] = ['knife']
+// Shown only when there is someone or something to use them on.
+const OCCASIONAL: Ability[] = ['take', 'heal', 'revive']
 
-export type Notice = 'unreachable' | 'noTarget' | 'missed' | 'gone'
+export type Notice = 'unreachable' | 'noTarget' | 'missed' | 'gone' | 'saved' | 'notSaved' | 'loaded'
 
 export interface PlayState {
   team: {
@@ -32,12 +36,19 @@ export interface PlayState {
     downLeft: number
     crawling: boolean
     carrying: boolean
+    uniform: Uniform | null
+    exposure: number
+    planned: Command['do'] | null
   }[]
   selected: number
-  abilities: Ability[]
+  abilities: { ability: Ability; able: boolean; left: number | null }[]
   armed: Ability | null
   // Whether the target is chosen and waits for a confirmation.
   confirming: boolean
+  // Whether what the player asks is kept for the plan.
+  planning: boolean
+  canLoad: boolean
+  shared: boolean
   viewed: number
   levels: number
   conesShown: boolean
@@ -47,8 +58,9 @@ export interface PlayState {
   notice: Notice | null
   alarm: boolean
   sealed: boolean
+  objectives: { index: number; done: boolean }[]
   outcome: Outcome
-  summary: { seconds: number; alerts: number; alarms: number } | null
+  summary: { seconds: number; alerts: number; alarms: number; killed: number; stunned: number; saves: number } | null
 }
 
 const blend = <T extends Body>(before: T | undefined, after: T, t: number): T => {
@@ -64,11 +76,10 @@ const blend = <T extends Body>(before: T | undefined, after: T, t: number): T =>
 
 // One player's view of a mission: what is selected and shown, on top of the world that holds the rules.
 export class Play {
-  readonly world: World
-  private readonly mission: Mission
+  readonly mission: Mission
+  private readonly driver: Driver
   private readonly listeners = new Set<() => void>()
   private stage: Stage | null = null
-  private before: { specialists: Specialist[]; guards: Map<number, Guard> }
   private selected = 0
   private viewed = 0
   private followed = 0
@@ -77,20 +88,28 @@ export class Play {
   // The only guard whose cone is shown, after a long press on them.
   private watched: number | null = null
   private armed: Ability | null = null
-  private pending: number | null = null
+  private pending: Use | null = null
+  private planning = false
   private paused = true
-  private started = false
+  private started: boolean
   private notice: { text: Notice; until: number } | null = null
   private clock = 0
-  private owed = 0
   private state: PlayState
 
-  constructor(json: MissionJson) {
+  constructor(
+    readonly json: MissionJson,
+    saved: WorldState | null = null,
+    driver?: Driver,
+  ) {
     this.mission = compile(json)
-    this.world = new World(this.mission)
-    this.before = this.copy()
+    this.driver = driver ?? new LocalDriver(this.mission, saved)
+    this.started = this.world.time > 0
     this.follow()
     this.state = this.describe()
+  }
+
+  get world(): World {
+    return this.driver.world
   }
 
   subscribe = (listener: () => void): (() => void) => {
@@ -112,7 +131,9 @@ export class Play {
       rotate: (quarters) => stage.rotate(quarters),
     })
     const hide = () => {
-      if (document.hidden) this.pause()
+      if (!document.hidden) return
+      this.pause()
+      this.keep()
     }
     document.addEventListener('visibilitychange', hide)
     let last = performance.now()
@@ -126,10 +147,24 @@ export class Play {
     return () => {
       cancelAnimationFrame(request)
       document.removeEventListener('visibilitychange', hide)
+      this.keep()
       release()
       stage.dispose()
       this.stage = null
     }
+  }
+
+  // Alone, leaving the game keeps it for later.
+  private keep(): void {
+    if (this.driver.shared || !this.started) return
+    if (this.world.outcome === 'playing') keepSave(this.mission.id, 'auto', this.world.save())
+    else dropSave(this.mission.id, 'auto')
+  }
+
+  // Leaves for good: nothing is kept.
+  abandon(): void {
+    this.started = false
+    dropSave(this.mission.id, 'auto')
   }
 
   resume(): void {
@@ -139,7 +174,7 @@ export class Play {
   }
 
   pause(): void {
-    this.paused = true
+    this.paused = !this.driver.shared
     this.refresh()
   }
 
@@ -158,7 +193,37 @@ export class Play {
   }
 
   toggleCrawl(): void {
-    this.world.toggleCrawl(this.current.kind)
+    this.perform({ do: 'crawl' })
+    this.refresh()
+  }
+
+  togglePlanning(): void {
+    this.planning = !this.planning
+    this.disarm()
+    this.refresh()
+  }
+
+  // Launches what is prepared, or forgets it.
+  launch(): void {
+    this.driver.request({ do: 'launch' })
+    this.planning = false
+    this.refresh()
+  }
+
+  forget(): void {
+    this.driver.request({ do: 'prepare', kind: this.current.kind, command: null })
+    this.refresh()
+  }
+
+  save(): void {
+    this.say(this.driver.request({ do: 'save' }) ? 'saved' : 'notSaved')
+    this.refresh()
+  }
+
+  load(): void {
+    this.disarm()
+    if (this.driver.request({ do: 'load' })) this.say('loaded')
+    this.follow()
     this.refresh()
   }
 
@@ -178,21 +243,30 @@ export class Play {
   }
 
   use(ability: Ability): void {
-    if (this.paused || !abilitiesOf(this.current.kind).includes(ability)) return
-    if (ability === 'carry' && this.current.carrying !== null) this.world.drop(this.current.kind)
-    else if (this.armed === ability) this.disarm()
-    else {
+    if (this.paused || !this.world.can(this.current.kind, ability)) return
+    if (this.armed === ability) {
       this.disarm()
-      if (this.candidates(ability).length) this.armed = ability
-      else this.say('noTarget')
+      return this.refresh()
+    }
+    this.disarm()
+    const candidates = this.world.targetsFor(this.current.kind, ability)
+    if (!this.isAimedAtGround(ability) && !candidates.length) this.say('noTarget')
+    else {
+      this.armed = ability
+      // Nothing to choose from.
+      if (candidates.length === 1 && ABILITIES[ability].on !== 'guard') this.choose({ do: ability, target: candidates[0]!.target })
     }
     this.refresh()
   }
 
+  dropBody(): void {
+    this.perform({ do: 'drop' })
+    this.refresh()
+  }
+
   confirm(): void {
-    if (this.armed === null || this.pending === null) return
-    const target = this.candidates(this.armed).find(({ id }) => id === this.pending)
-    if (!target?.act()) this.say('gone')
+    if (!this.pending) return
+    if (!this.perform(this.pending)) this.say('gone')
     this.disarm()
     this.refresh()
   }
@@ -225,28 +299,20 @@ export class Play {
     this.notice = { text, until: this.clock + NOTICE_SECONDS }
   }
 
-  private copy() {
-    return {
-      specialists: this.world.specialists.map((who) => ({ ...who })),
-      guards: new Map(this.world.guards.map((guard) => [guard.id, { ...guard }])),
-    }
+  // Asks for it now, or keeps it for the plan.
+  private perform(command: Command): boolean {
+    const { kind } = this.current
+    return this.driver.request(this.planning ? { do: 'prepare', kind, command } : { do: 'order', kind, command })
   }
 
-  // Who an ability can be used on now, and what using it on them does.
-  private candidates(ability: Ability): { id: number; body: Body; act: () => boolean }[] {
-    const { kind } = this.current
-    if (ability === 'revive') {
-      return this.world.teammatesFor(kind, ability).map((mate) => ({
-        id: this.world.specialists.indexOf(mate),
-        body: mate,
-        act: () => this.world.revive(kind, mate.kind),
-      }))
-    }
-    return this.world.guardsFor(kind, ability).map((guard) => ({
-      id: guard.id,
-      body: guard,
-      act: () => this.world.useOnGuard(kind, ability, guard.id),
-    }))
+  private isAimedAtGround(ability: Ability): boolean {
+    return ABILITIES[ability].on === 'ground' || ABILITIES[ability].on === 'fence'
+  }
+
+  private choose(use: Use): void {
+    this.notice = null
+    this.pending = use
+    if (!ABILITIES[use.do].confirm || this.planning) this.confirm()
   }
 
   private tap(at: Point, pointer: 'touch' | 'mouse', double: boolean): void {
@@ -259,18 +325,21 @@ export class Play {
     if (mate && !double) return this.select(mate.id)
     const spot = this.stage.spotAt(at, this.viewed)
     if (!spot || this.current.condition !== 'up') return
-    if (this.world.walkTo(this.current.kind, this.throughLink(spot), double)) this.notice = null
+    if (this.perform({ do: 'walk', to: this.throughLink(spot), running: double })) this.notice = null
     else this.say('unreachable')
     this.refresh()
   }
 
   private aim(at: Point, reach: number): void {
-    const target = this.closest(at, this.candidates(this.armed!), reach)
-    if (!target) this.say('missed')
-    else {
-      this.notice = null
-      this.pending = target.id
-      if (!TO_CONFIRM.includes(this.armed!)) return this.confirm()
+    const ability = this.armed!
+    if (this.isAimedAtGround(ability)) {
+      const spot = this.stage?.spotAt(at, this.viewed)
+      if (spot) this.choose({ do: ability, target: { at: spot } })
+    } else {
+      const targets = this.world.targetsFor(this.current.kind, ability).map((body) => ({ body, target: body.target }))
+      const chosen = this.closest(at, targets, reach)
+      if (chosen) this.choose({ do: ability, target: chosen.target })
+      else this.say('missed')
     }
     this.refresh()
   }
@@ -284,7 +353,7 @@ export class Play {
     this.watched = !guard || guard.id === this.watched ? null : guard.id
   }
 
-  private closest<T extends { body: Body }>(at: Point, among: T[], reach: number): T | undefined {
+  private closest<T extends { body: Spot & { z: number } }>(at: Point, among: T[], reach: number): T | undefined {
     const gapTo = ({ body }: T) => Math.min(...[0.1, 0.6, 1.1].map((height) => distance(at, this.stage!.toScreen(body, body.z + height))))
     return among
       .map((each) => ({ each, gap: gapTo(each) }))
@@ -307,30 +376,25 @@ export class Play {
 
   private frame(stage: Stage, seconds: number): void {
     this.clock += seconds
-    if (!this.paused) this.owed += seconds * (this.armed === null ? 1 : AIM_PACE)
-    while (this.owed >= TICK_SECONDS) {
-      this.before = this.copy()
-      this.world.step(TICK_SECONDS)
-      this.owed -= TICK_SECONDS
-    }
+    const slowed = this.armed !== null && !this.driver.shared
+    const t = this.driver.advance(this.paused ? 0 : seconds * (slowed ? AIM_PACE : 1))
     if (this.current.level !== this.followed) this.follow()
-    if (this.armed !== null && !this.candidates(this.armed).length) this.disarm()
+    if (this.armed !== null && !this.world.can(this.current.kind, this.armed)) this.disarm()
     if (!this.world.guards.some(({ id, condition }) => id === this.watched && condition === 'up')) this.watched = null
     this.refresh()
 
     const { world } = this
-    const t = this.owed / TICK_SECONDS
-    const guards = world.guards.map((guard) => blend(this.before.guards.get(guard.id), guard, t))
-    const targets = this.armed === null ? [] : this.candidates(this.armed)
+    const { before } = this.driver
+    const guards = world.guards.map((guard) => blend(before.guards.get(guard.id), guard, t))
     stage.render(
       {
-        specialists: world.specialists.map((who, i) => blend(this.before.specialists[i], who, t)),
+        world,
+        specialists: world.specialists.map((who, i) => blend(before.specialists[i], who, t)),
         guards,
-        sightings: world.sightings,
         coned: guards.filter((guard) => this.hasCone(guard)),
-        targets: targets.filter(({ id }) => this.pending === null || id === this.pending).map(({ body }) => body),
-        shots: world.shots,
-        noises: world.noises,
+        targets: this.targets(),
+        planned: this.planned(),
+        range: this.armed !== null && ABILITIES[this.armed].far ? ABILITIES[this.armed].reach : null,
         selected: this.selected,
         viewed: this.viewed,
         sightShown: this.sightShown,
@@ -340,15 +404,41 @@ export class Play {
     )
   }
 
+  private targets(): (Point & { z: number })[] {
+    if (this.pending && 'at' in this.pending.target) return [this.highOf(this.pending.target.at)]
+    if (this.armed === null) return []
+    const chosen = JSON.stringify(this.pending?.target)
+    return this.world.targetsFor(this.current.kind, this.armed).filter(({ target }) => !this.pending || JSON.stringify(target) === chosen)
+  }
+
+  // Where the prepared actions take place, for those that have a place.
+  private planned(): (Point & { z: number })[] {
+    return Object.values(this.world.prepared).flatMap((command) => {
+      if (command.do === 'walk') return [this.highOf(command.to)]
+      if (!('target' in command)) return []
+      if ('at' in command.target) return [this.highOf(command.target.at)]
+      if (!('guard' in command.target)) return []
+      const { guard } = command.target
+      const known = this.world.sightings.get(guard)
+      return known ? [known] : []
+    })
+  }
+
+  private highOf({ level, x, y }: Spot): Point & { z: number } {
+    return { x, y, z: heightOf(level) }
+  }
+
   private hasCone({ id, condition }: Guard): boolean {
     if (condition !== 'up' || !this.world.sightings.get(id)?.visible) return false
     return this.watched === null ? this.conesShown : id === this.watched
   }
 
   private describe(): PlayState {
-    const { specialists, outcome, time, alerts, alarms, alarmLeft, sealed } = this.world
+    const { world } = this
+    const { specialists, outcome, time, alerts, alarms, alarmLeft, sealed, killed, stunned, saves } = world
+    const { kind: own, supplies } = this.current
     return {
-      team: specialists.map(({ kind, level, condition, health, downLeft, crawling, carrying }) => ({
+      team: specialists.map(({ kind, level, condition, health, downLeft, crawling, carrying, uniform, exposure }) => ({
         kind,
         level,
         condition,
@@ -356,11 +446,22 @@ export class Play {
         downLeft: Math.ceil(downLeft),
         crawling,
         carrying: carrying !== null,
+        uniform,
+        exposure: Math.round(exposure * 10) / 10,
+        planned: world.prepared[kind]?.do ?? null,
       })),
       selected: this.selected,
-      abilities: abilitiesOf(this.current.kind),
+      abilities: abilitiesOf(own)
+        .filter((ability) => !OCCASIONAL.includes(ability) || world.targetsFor(own, ability).length)
+        .map((ability) => {
+          const { supply } = ABILITIES[ability]
+          return { ability, able: world.can(own, ability), left: supply ? supplies[supply] : null }
+        }),
       armed: this.armed,
       confirming: this.pending !== null,
+      planning: this.planning,
+      canLoad: this.driver.canLoad,
+      shared: this.driver.shared,
       viewed: this.viewed,
       levels: this.mission.levels.length,
       conesShown: this.conesShown,
@@ -370,8 +471,9 @@ export class Play {
       notice: this.notice && this.clock < this.notice.until ? this.notice.text : null,
       alarm: alarmLeft > 0,
       sealed,
+      objectives: world.mission.objectives.map((_, index) => ({ index, done: world.isDone(index) })),
       outcome,
-      summary: outcome === 'playing' ? null : { seconds: Math.round(time), alerts, alarms },
+      summary: outcome === 'playing' ? null : { seconds: Math.round(time), alerts, alarms, killed, stunned, saves },
     }
   }
 

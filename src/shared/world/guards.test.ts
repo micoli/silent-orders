@@ -1,21 +1,12 @@
 import { describe, expect, it } from 'vitest'
-import { missionOf } from '../mission/mission.fixture'
 import { TICK_SECONDS } from './rules'
 import type { Specialist } from './specialist'
-import { World } from './world'
+import { at, run, sentry, worldOf } from './world.fixture'
 
-const run = (world: World, seconds: number, until: () => boolean = () => false) => {
-  for (let i = 0; i < seconds / TICK_SECONDS && !until(); i++) world.step(TICK_SECONDS)
-}
-const at = (x: number, y: number, more = {}) => ({ level: 0, x, y, ...more })
 const team = (infiltrator: object, spy: object = at(1, 23)) => [
   { specialist: 'infiltrator', start: infiltrator },
   { specialist: 'spy', start: spy },
 ]
-const SIZE = { width: 30, height: 24 }
-const worldOf = (plan: Parameters<typeof missionOf>[0]) =>
-  new World(missionOf({ extraction: { level: 0, shape: { x: 27, y: 21, width: 2, height: 2 } }, ...plan }, SIZE))
-const sentry = (x: number, y: number, facing: number) => ({ kind: 'sentry', patrol: [at(x, y, { facing })] })
 const place = (who: Specialist, x: number, y: number) => Object.assign(who, { x, y })
 
 describe('detection', () => {
@@ -120,7 +111,7 @@ describe('bodies', () => {
     ] as const) {
       // biome-ignore format: pairs
       const world = worldOf({ team: team(at(2, 5)), guards: [sentry(8, 5, 0)] })
-      expect(world.useOnGuard('infiltrator', ability, 0)).toBe(true)
+      expect(world.order('infiltrator', { do: ability, target: { guard: 0 } })).toBe(true)
       run(world, 5)
       expect(world.guards[0]!.condition).toBe(condition)
       expect(world.alerts).toBe(0)
@@ -129,7 +120,7 @@ describe('bodies', () => {
 
   it('are only for the infiltrator to make', () => {
     const world = worldOf({ team: team(at(2, 5), at(2, 6)), guards: [sentry(8, 5, 0)] })
-    expect(world.useOnGuard('spy', 'knife', 0)).toBe(false)
+    expect(world.order('spy', { do: 'knife', target: { guard: 0 } })).toBe(false)
   })
 
   it('alert the guard who sees them, unless they were carried away', () => {
@@ -145,7 +136,7 @@ describe('bodies', () => {
   it('are carried, slowly, and put down', () => {
     const world = worldOf({ team: team(at(2, 5)), guards: [sentry(4, 5, 0)] })
     world.fell(world.guards[0]!, 'stunned')
-    world.useOnGuard('infiltrator', 'carry', 0)
+    world.order('infiltrator', { do: 'carry', target: { guard: 0 } })
     run(world, 3)
     const [who] = world.specialists
     expect(who!.carrying).toBe(0)
@@ -153,7 +144,7 @@ describe('bodies', () => {
     world.walkTo('infiltrator', at(20, 5), true)
     run(world, 1)
     expect(who!.x - from).toBeCloseTo(1.6, 1)
-    world.drop('infiltrator')
+    world.order('infiltrator', { do: 'drop' })
     run(world, 1)
     expect(world.guards[0]!.x).toBeLessThan(who!.x)
   })
@@ -161,7 +152,7 @@ describe('bodies', () => {
   it('wake up after a while, even on a shoulder', () => {
     const world = worldOf({ team: team(at(2, 5)), guards: [sentry(4, 5, 0)] })
     world.fell(world.guards[0]!, 'stunned')
-    world.useOnGuard('infiltrator', 'carry', 0)
+    world.order('infiltrator', { do: 'carry', target: { guard: 0 } })
     run(world, 85)
     expect(world.guards[0]!.condition).toBe('stunned')
     run(world, 6)
@@ -214,7 +205,7 @@ describe('health', () => {
     run(world, 6, () => hit!.condition === 'down')
     expect(hit!.condition).toBe('down')
     world.fell(world.guards[0]!, 'dead')
-    expect(world.revive('spy', 'infiltrator')).toBe(true)
+    expect(world.order('spy', { do: 'revive', target: { teammate: 'infiltrator' } })).toBe(true)
     run(world, 14, () => hit!.condition === 'up')
     expect(hit).toMatchObject({ condition: 'up', health: 50 })
   })

@@ -134,6 +134,8 @@ Step 1 is done: the prototype, kept on the branch `prototype/stealth-touch`, was
 
 Step 2 is built: mission format and check, levels, paths, sight, and a two-level training yard played with three specialists, without guards or abilities.
 
+Step 5 is built: the abilities of the three specialists, disguise, plans, objectives, quick save on the device and automatic save when leaving. Values settled on the way: a pistol shot does 50 damage out of a guard's 100, within 8 cells; a medkit gives 50 health; a stone is thrown within 10 cells and makes guards within 6 look for 4 s; a guard listens to the spy for 20 s, then not again for 30 s; a trap or a cut takes 2 and 3 s; a grenade reaches 8 cells and hurts within 2.5; a charge goes off after 20 s and hurts within 3. Talking needs a uniform and does not work on officers. Supplies are 8 bullets, 1 medkit, 2 traps and 2 grenades each, unless the mission says otherwise.
+
 Step 4 is built: the editor's points 1 to 4, and already redo, multiple selection, copy and paste from point 5. The simulation covers the first 90 seconds of calm patrols.
 
 Step 3 is built on the same yard, now guarded: patrols alone or in a group, the four states, noise, bodies, alarms and reinforcements, health, and the infiltrator's knife, stun and carrying, brought forward from step 5 because bodies need them. Officers patrol like any guard until the spy has a disguise to see through. Measured with 25 guards on 80 × 60 cells: a frame with all cones takes 2 ms, 5 ms at the 95th percentile, on a recent computer, and the cones stay readable at the widest zoom of a phone. A real phone is still to be measured.

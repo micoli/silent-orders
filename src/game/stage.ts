@@ -2,14 +2,16 @@ import * as THREE from 'three'
 import { insideAny, type Point } from '../shared/geometry/polygon'
 import type { Mission } from '../shared/mission/compile'
 import type { Spot } from '../shared/mission/schema'
+import { heightOf } from '../shared/world/body'
 import type { Guard } from '../shared/world/guard'
 import type { Specialist } from '../shared/world/specialist'
-import type { Noise, Shot, Sighting } from '../shared/world/world'
+import type { World } from '../shared/world/world'
 import { Cones } from './cones'
 import { Figure } from './figure'
 import { GuardMark } from './guardMark'
 import { createCeilings, createLevelMesh, type LevelMesh } from './levelMesh'
 import { LIGHTING } from './lighting'
+import { Things } from './things'
 import { VisibleArea } from './visibleArea'
 
 const ELEVATION = (52 * Math.PI) / 180
@@ -32,24 +34,36 @@ const ring = (radius: number, color: number) => {
   return mesh
 }
 
+const blast = () => {
+  const mesh = new THREE.Mesh(new THREE.SphereGeometry(1, 20, 12), new THREE.MeshBasicMaterial({ color: 0xffb347, transparent: true }))
+  mesh.visible = false
+  return mesh
+}
+
 const TRACERS = 6
 const NOISES = 4
 
 export interface Scene {
+  world: World
+  // As shown now, between two steps of the world.
   specialists: Specialist[]
   guards: Guard[]
-  sightings: ReadonlyMap<number, Sighting>
   // The guards whose cone is shown.
   coned: Guard[]
   // Who an ability can be used on.
   targets: { x: number; y: number; z: number }[]
-  shots: Shot[]
-  noises: Noise[]
+  // Around the selected specialist, how far they can aim.
+  range: number | null
+  // Where the prepared actions of the plan take place.
+  planned: { x: number; y: number; z: number }[]
   selected: number
   viewed: number
   sightShown: boolean
   time: number
 }
+
+// What someone in uniform looks like.
+const LOOKS: Record<string, 'patroller' | 'officer'> = { guard: 'patroller', officer: 'officer' }
 
 export class Stage {
   readonly centre: Point = { x: 0, y: 0 }
@@ -61,7 +75,7 @@ export class Stage {
   private readonly figures: Figure[]
   private readonly guards = new Map<number, { figure: Figure; mark: GuardMark }>()
   private readonly cones: Cones
-  private readonly targetRings = Array.from({ length: 8 }, () => ring(0.55, 0xd9a441))
+  private readonly targetRings = Array.from({ length: 12 }, () => ring(0.55, 0xd9a441))
   private readonly noiseRings = Array.from({ length: NOISES }, noiseRing)
   private readonly tracers = Array.from(
     { length: TRACERS },
@@ -69,17 +83,26 @@ export class Stage {
   )
   private readonly selection = ring(0.42, 0x8fe08a)
   private readonly goal = ring(0.28, 0xf2eee2)
+  private readonly things = new Things()
+  private readonly rangeRing = new THREE.Mesh(
+    new THREE.RingGeometry(0.985, 1, 64).rotateX(-Math.PI / 2),
+    new THREE.MeshBasicMaterial({ color: 0xd9a441, transparent: true, depthTest: false }),
+  )
+  private readonly planRings = Array.from({ length: 6 }, () => ring(0.4, 0xb48cff))
+  private readonly blasts = Array.from({ length: 3 }, blast)
   private readonly sight: VisibleArea
   private readonly resizing: ResizeObserver
   private span = SPAN.start
   private yaw = Math.PI / 4
   private shownYaw = Math.PI / 4
   private shownViewed = -1
+  private shownMission: Mission
 
   constructor(
     private readonly canvas: HTMLCanvasElement,
     private readonly mission: Mission,
   ) {
+    this.shownMission = mission
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true })
     this.renderer.shadowMap.enabled = true
     const { background, sky, ground, ambient } = LIGHTING[mission.light]
@@ -91,6 +114,7 @@ export class Stage {
     this.sight = new VisibleArea(mission)
     this.scene.add(...this.layers.map(({ group }) => group), ...this.figures.map(({ group }) => group))
     this.scene.add(this.selection, this.goal, this.sight.mesh, ...this.cones.meshes)
+    this.scene.add(this.things.group, this.rangeRing, ...this.planRings, ...this.blasts)
     this.scene.add(...this.targetRings, ...this.noiseRings, ...this.tracers)
     for (const tracer of this.tracers) tracer.frustumCulled = false
     this.resizing = new ResizeObserver(() => this.resize())
@@ -162,12 +186,15 @@ export class Stage {
   }
 
   render(scene: Scene, seconds: number): void {
-    const { specialists, selected, viewed, sightShown, time } = scene
+    const { world, specialists, selected, viewed, sightShown, time } = scene
+    this.showCuts(world.mission)
+    this.things.update(world, viewed, time)
     this.placeCamera(seconds)
     if (viewed !== this.shownViewed) for (const layer of this.layers) layer.view(viewed)
     const who = specialists[selected]!
     specialists.forEach((each, i) => {
       const low = each.condition !== 'up' || (each.crawling && !each.climbed)
+      this.figures[i]!.wear(LOOKS[each.uniform ?? 'none'] ?? each.kind)
       this.figures[i]!.pose(each, low ? 'low' : 'standing', time)
     })
     this.selection.visible = true
@@ -185,7 +212,14 @@ export class Stage {
     this.renderer.render(this.scene, this.camera)
   }
 
-  private drawGuards({ guards, sightings, time }: Scene): void {
+  private showCuts(mission: Mission): void {
+    if (mission === this.shownMission) return
+    this.shownMission = mission
+    mission.levels.forEach((level, i) => this.layers[i]!.refence?.(level))
+    this.shownViewed = -1
+  }
+
+  private drawGuards({ world: { sightings }, guards, time }: Scene): void {
     for (const [id, { figure, mark }] of this.guards) {
       if (guards.some((guard) => guard.id === id)) continue
       this.scene.remove(figure.group, mark.sprite)
@@ -213,7 +247,24 @@ export class Stage {
     return shown
   }
 
-  private drawEvents({ targets, noises, shots }: Scene): void {
+  private drawEvents({ world: { noises, shots, blasts }, targets, planned, range, specialists, selected }: Scene): void {
+    const who = specialists[selected]!
+    this.rangeRing.visible = range !== null
+    this.rangeRing.position.set(who.x, heightOf(who.level) + 0.06, who.y)
+    this.rangeRing.scale.setScalar(range ?? 1)
+    this.planRings.forEach((mesh, i) => {
+      const at = planned[i]
+      mesh.visible = !!at
+      if (at) mesh.position.set(at.x, at.z + 0.06, at.y)
+    })
+    this.blasts.forEach((mesh, i) => {
+      const each = blasts[i]
+      mesh.visible = !!each
+      if (!each) return
+      mesh.position.set(each.x, each.z + 0.3, each.y)
+      mesh.scale.setScalar(each.radius * Math.min(1, 0.3 + each.age * 3))
+      mesh.material.opacity = Math.max(0, 0.85 - each.age * 1.6)
+    })
     this.targetRings.forEach((mesh, i) => {
       const target = targets[i]
       mesh.visible = !!target

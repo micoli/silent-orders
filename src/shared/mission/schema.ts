@@ -1,10 +1,13 @@
 import { z } from 'zod'
+import { ITEMS } from './catalog.ts'
 
 export const ERAS = ['1943', 'cold-war', '2020s'] as const
 export const SPECIALISTS = ['infiltrator', 'marksman', 'sapper', 'diver', 'spy', 'technician'] as const
 export const GUARDS = ['sentry', 'patroller', 'officer'] as const
 export const SURFACES = ['grass', 'dirt', 'sand', 'snow', 'road', 'concrete', 'wood', 'tile', 'carpet', 'metal', 'water'] as const
 export const LIGHTS = ['day', 'dusk', 'night'] as const
+// Only the infiltrator climbs a marked wall.
+export const LINKS = ['ladder', 'stairs', 'climb'] as const
 export const MAX_GUARDS = 25
 export const MAX_WIDTH = 80
 export const MAX_HEIGHT = 60
@@ -17,6 +20,16 @@ const polygon = z.strictObject({ points: z.array(pair).min(3) })
 const shape = z.union([rectangle, polygon])
 
 const spot = z.strictObject({ level: z.number().int().min(0), x: coordinate, y: coordinate })
+
+const text = z.strictObject({ fr: z.string().min(1), en: z.string().min(1) })
+
+// How many of each a specialist brings; absent, the usual number.
+const supplies = z.strictObject({
+  bullets: z.number().int().min(0).optional(),
+  medkits: z.number().int().min(0).optional(),
+  traps: z.number().int().min(0).optional(),
+  grenades: z.number().int().min(0).optional(),
+})
 
 // A place a guard stops at, for `wait` seconds. `facing` is in degrees, 0 to the right of the plan and 90 down it; absent, the guard looks ahead.
 const stop = spot.extend({ wait: z.number().min(0).default(0), facing: z.number().min(-360).max(360).optional() })
@@ -37,33 +50,59 @@ const level = z.strictObject({
     .default([]),
 })
 
+const goal = { name: text, optional: z.boolean().default(false) }
+
+const objective = z.discriminatedUnion('kind', [
+  z.strictObject({ kind: z.literal('take'), ...goal, item: z.enum(ITEMS), at: spot }),
+  // The target is a piece of furniture, which only a charge destroys.
+  z.strictObject({
+    kind: z.literal('destroy'),
+    ...goal,
+    target: spot.extend({ model: z.string().min(1), turn: z.number().int().min(0).max(3).default(0) }),
+  }),
+  z.strictObject({ kind: z.literal('reach'), ...goal, level: z.number().int().min(0), shape }),
+  // No alarm rung from start to end.
+  z.strictObject({ kind: z.literal('quiet'), ...goal }),
+])
+
 export const missionSchema = z.strictObject({
   format: z.literal(1),
   id: z.string().regex(/^[a-z0-9-]+$/),
-  name: z.strictObject({ fr: z.string().min(1), en: z.string().min(1) }),
+  name: text,
   era: z.enum(ERAS),
   ground: z.enum(SURFACES).default('grass'),
   light: z.enum(LIGHTS).default('day'),
   width: z.number().int().min(4).max(MAX_WIDTH),
   height: z.number().int().min(4).max(MAX_HEIGHT),
+  // What the players read before they start.
+  briefing: text.optional(),
+  // The time to beat for the fast medal, in seconds.
+  par: z.number().int().positive().default(600),
   team: z
-    .array(z.strictObject({ specialist: z.enum(SPECIALISTS), start: spot }))
+    .array(z.strictObject({ specialist: z.enum(SPECIALISTS), start: spot, supplies: supplies.optional() }))
     .min(2)
     .max(6),
   // The first level is outdoors: all of it is floor. The next ones only have the floors and rooms they list.
   levels: z.array(level).min(1).max(3),
-  links: z.array(z.strictObject({ kind: z.enum(['ladder', 'stairs']), from: spot, to: spot })).default([]),
+  links: z.array(z.strictObject({ kind: z.enum(LINKS), from: spot, to: spot })).default([]),
   // A guard with one stop stays there; with several, they walk them in a loop. The followers walk behind.
   guards: z
     .array(z.strictObject({ kind: z.enum(GUARDS), patrol: z.array(stop).min(1), followers: z.number().int().min(0).max(3).default(0) }))
     .default([]),
   alarms: z.array(spot).default([]),
+  // On top of the extraction, always required.
+  objectives: z.array(objective).default([]),
+  // Where only an officer's uniform is allowed.
+  restricted: z.array(z.strictObject({ level: z.number().int().min(0), shape })).default([]),
   // The guards an alarm calls, and where they come in.
   reinforcements: z.strictObject({ entry: spot, count: z.number().int().min(1).max(6) }).optional(),
   extraction: z.strictObject({ level: z.number().int().min(0), shape }),
 })
 
 export type MissionJson = z.infer<typeof missionSchema>
+export type ObjectiveJson = MissionJson['objectives'][number]
+export type Supplies = z.infer<typeof supplies>
+export type LinkKind = (typeof LINKS)[number]
 export type LevelJson = MissionJson['levels'][number]
 export type ShapeJson = z.infer<typeof shape>
 export type SpecialistKind = (typeof SPECIALISTS)[number]

@@ -1,13 +1,10 @@
-import type { SpecialistKind, Spot } from '../mission/schema'
+import type { SpecialistKind, Spot, Supplies } from '../mission/schema'
 import type { Eye } from '../space/sight'
 import { type Body, bodyAt, heightOf } from './body'
-import { CHEST, EYES, HEALTH } from './rules'
+import type { Use } from './commands'
+import { CHEST, EYES, HEALTH, SUPPLIES } from './rules'
 
-export type Ability = 'knife' | 'stun' | 'carry' | 'revive'
-
-// What to do with hands once close enough. A target is the id of a guard, or the kind of a teammate to revive.
-export type Order =
-  { ability: 'knife' | 'stun' | 'carry'; guard: number; repath: number } | { ability: 'revive'; teammate: SpecialistKind; repath: number }
+export type Uniform = 'guard' | 'officer'
 
 export interface Specialist extends Body {
   kind: SpecialistKind
@@ -18,16 +15,21 @@ export interface Specialist extends Body {
   crawling: boolean
   running: boolean
   carrying: number | null
-  order: Order | null
-  // Seconds spent reviving the teammate of the order.
+  // What they are about to do, once close enough.
+  order: Use | null
+  // Seconds before they look for their way again.
+  repath: number
+  // Seconds spent on the order once close enough.
   worked: number
+  supplies: Required<Supplies>
+  uniform: Uniform | null
+  // From 0 to 1, how close an officer is to seeing through the uniform.
+  exposure: number
+  // Seconds during which their weapon still shows.
+  armedFor: number
 }
 
-const HANDS: Partial<Record<SpecialistKind, Ability[]>> = { infiltrator: ['knife', 'stun', 'carry'] }
-
-export const abilitiesOf = (kind: SpecialistKind): Ability[] => [...(HANDS[kind] ?? []), 'revive']
-
-export const newSpecialist = (kind: SpecialistKind, start: Spot): Specialist => ({
+export const newSpecialist = (kind: SpecialistKind, start: Spot, supplies: Supplies = {}): Specialist => ({
   ...bodyAt(start),
   kind,
   condition: 'up',
@@ -37,7 +39,12 @@ export const newSpecialist = (kind: SpecialistKind, start: Spot): Specialist => 
   running: false,
   carrying: null,
   order: null,
+  repath: 0,
   worked: 0,
+  supplies: { ...SUPPLIES, ...supplies },
+  uniform: null,
+  exposure: 0,
+  armedFor: 0,
 })
 
 export const eyeOf = ({ x, y, z, crawling }: Specialist): Eye => ({ x, y, z: z + (crawling ? EYES.crawling : EYES.standing) })

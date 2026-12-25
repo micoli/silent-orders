@@ -4,7 +4,7 @@ import type { Mission } from '../mission/compile'
 import type { GuardKind, MissionJson, Spot, Stop } from '../mission/schema'
 import { canSee, type Eye } from '../space/sight'
 import { type Body, bodyAt } from './body'
-import { CONE, EYES } from './rules'
+import { CONE, EYES, HEALTH } from './rules'
 import { chestOf } from './specialist'
 
 export type GuardState = 'calm' | 'suspicion' | 'alert' | 'search'
@@ -35,6 +35,13 @@ export interface Guard extends Body {
   // Whether another guard already found this body.
   found: boolean
   carried: boolean
+  // Whether someone already took their uniform.
+  stripped: boolean
+  health: number
+  // What a stone makes them look at, and for how long.
+  glance: { at: Spot; left: number } | null
+  // Seconds during which they ignore more talk or stones.
+  weary: number
   // Called by an alarm: they leave once calm again.
   reinforcement: boolean
 }
@@ -62,6 +69,10 @@ export const newGuard = (id: number, kind: GuardKind, patrol: Stop[], leader: nu
     wakesIn: 0,
     found: false,
     carried: false,
+    stripped: false,
+    health: HEALTH,
+    glance: null,
+    weary: 0,
     reinforcement: false,
   }
 }

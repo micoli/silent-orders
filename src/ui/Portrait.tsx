@@ -1,15 +1,6 @@
 import type { PlayState } from '../game/play'
 import { texts } from '../i18n/texts'
-import type { SpecialistKind } from '../shared/mission/schema'
-
-const ICONS: Record<SpecialistKind, string> = {
-  infiltrator: '🥷',
-  marksman: '🎯',
-  sapper: '🧨',
-  diver: '🤿',
-  spy: '🕵️',
-  technician: '🔧',
-}
+import { ABILITY_ICONS, SPECIALIST_ICONS } from './icons'
 
 type Member = PlayState['team'][number]
 
@@ -24,11 +15,19 @@ const placeOf = ({ condition, downLeft, level }: Member) => {
   return condition === 'down' ? texts.down(downLeft) : texts.level(level)
 }
 
+const iconOf = (planned: NonNullable<Member['planned']>) => {
+  if (planned === 'walk') return '👣'
+  if (planned === 'crawl') return '🐍'
+  return ABILITY_ICONS[planned === 'drop' ? 'carry' : planned]
+}
+
 export const Portrait = ({ member, selected, onSelect }: Props) => (
   <button className={`portrait ${selected ? 'on' : ''} ${member.condition}`} aria-pressed={selected} onClick={onSelect}>
-    <span className="icon">{ICONS[member.kind]}</span>
+    <span className="icon">{SPECIALIST_ICONS[member.kind]}</span>
     {texts.specialists[member.kind]}
     <small>{placeOf(member)}</small>
+    {member.uniform && <span className="badge">{member.exposure > 0 ? '👁' : member.uniform === 'officer' ? '🎖️' : '👔'}</span>}
+    {member.planned && <span className="badge planned">{iconOf(member.planned)}</span>}
     <span className="health">
       <span style={{ width: `${member.health}%` }} />
     </span>

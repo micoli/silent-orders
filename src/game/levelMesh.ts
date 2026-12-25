@@ -1,7 +1,7 @@
 import * as THREE from 'three'
 import { distance, type Point } from '../shared/geometry/polygon'
 import type { Segment } from '../shared/geometry/segment'
-import { LEVEL_HEIGHT, type Level, type Link, type Mission, WALL_HALF } from '../shared/mission/compile'
+import { LEVEL_HEIGHT, type Level, type Link, type Mission, pointsOf, WALL_HALF } from '../shared/mission/compile'
 import type { SurfaceKind } from '../shared/mission/schema'
 import { createProps, type Placed } from './props'
 import { surfaceMaterial } from './surfaces'
@@ -12,6 +12,10 @@ const COLOURS = {
   fence: 0x59645f,
   link: 0xd9a441,
   extraction: 0x5fb3d9,
+  reach: 0xd9a441,
+  restricted: 0xc8402e,
+  ivy: 0x3f7a45,
+  ivyLight: 0x5d9a55,
 }
 const SLAB = 0.16
 // Walls of the level in view are cut low, so that they hide nobody behind them.
@@ -41,6 +45,16 @@ const boxAlong = ({ a, b }: Segment, height: number, half: number, color: number
   mesh.castShadow = true
   mesh.receiveShadow = true
   return mesh
+}
+
+// A dashed line on the ground around a zone.
+const outline = (points: Point[], color: number) => {
+  const corners = [...points, points[0]!].map(({ x, y }) => new THREE.Vector3(x, 0.07, y))
+  const line = new THREE.Line(
+    new THREE.BufferGeometry().setFromPoints(corners),
+    new THREE.LineDashedMaterial({ color, dashSize: 0.4, gapSize: 0.25 }),
+  )
+  return line.computeLineDistances()
 }
 
 const fenceAlong = ({ a, b }: Segment) => {
@@ -77,6 +91,21 @@ const ladder = ({ from, to }: Link) => {
   return group
 }
 
+// Ivy, for the infiltrator to climb.
+const climbable = ({ from, to }: Link) => {
+  const group = new THREE.Group()
+  const middle = { x: (from.x + to.x) / 2, y: (from.y + to.y) / 2 }
+  for (let i = 0; i < 14; i++) {
+    const leaf = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.34, 0.3), material(i % 3 ? COLOURS.ivy : COLOURS.ivyLight))
+    leaf.position.set(0, 0.15 + (i / 14) * LEVEL_HEIGHT, Math.sin(i * 2.4) * 0.25)
+    leaf.rotation.x = Math.sin(i * 1.7) * 0.6
+    group.add(leaf)
+  }
+  group.position.set(middle.x, 0, middle.y)
+  group.rotation.y = -Math.atan2(to.y - from.y, to.x - from.x)
+  return group
+}
+
 const stairs = ({ from, to }: Link) => {
   const group = new THREE.Group()
   const steps = 10
@@ -93,10 +122,20 @@ const stairs = ({ from, to }: Link) => {
   return group
 }
 
+const LINK_MESHES = { ladder, stairs, climb: climbable }
+
+const fencesOf = ({ barriers }: Level) => {
+  const group = new THREE.Group()
+  for (const barrier of barriers) if (barrier.kind === 'fence') group.add(fenceAlong(barrier))
+  return group
+}
+
 export interface LevelMesh {
   group: THREE.Group
   // Shows the level as seen while `viewed` is the level in view.
   view: (viewed: number) => void
+  // Shows the fences as they are now that some were cut.
+  refence?: (level: Level) => void
 }
 
 const fade = (group: THREE.Group, opacity: number) =>
@@ -118,13 +157,19 @@ export const createLevelMesh = (level: Level, mission: Mission): LevelMesh => {
   for (const { points, floor } of level.rooms) group.add(slab(points, floor, 0.03))
   if (mission.extraction.level === level.index) group.add(slab(mission.extraction.points, COLOURS.extraction, 0.035))
 
+  for (const objective of mission.objectives) {
+    if (objective.kind === 'reach' && objective.level === level.index) group.add(outline(pointsOf(objective.shape), COLOURS.reach))
+  }
+  for (const zone of mission.restricted) if (zone.level === level.index) group.add(outline(zone.points, COLOURS.restricted))
+
   const walls = level.barriers
     .filter(({ kind }) => kind === 'wall')
     .map((wall) => ({ top: wall.top, mesh: boxAlong(wall, wall.top, WALL_HALF, COLOURS.wall) }))
   group.add(...walls.map(({ mesh }) => mesh))
-  for (const barrier of level.barriers) if (barrier.kind === 'fence') group.add(fenceAlong(barrier))
+  let fences = fencesOf(level)
+  group.add(fences)
   for (const link of mission.links) {
-    if (link.from.level === level.index) group.add(link.kind === 'ladder' ? ladder(link) : stairs(link))
+    if (link.from.level === level.index) group.add(LINK_MESHES[link.kind](link))
   }
   group.traverse((object) => {
     object.userData.casts = object.castShadow
@@ -140,6 +185,11 @@ export const createLevelMesh = (level: Level, mission: Mission): LevelMesh => {
 
   return {
     group,
+    refence: (cut) => {
+      group.remove(fences)
+      fences = fencesOf(cut)
+      group.add(fences)
+    },
     view: (viewed) => {
       opacity = level.index > viewed ? 0.16 : 1
       fade(group, opacity)

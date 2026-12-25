@@ -15,10 +15,14 @@ export const edgesOf = (points: Point[]): Segment[] => points.map((a, i) => ({ a
 const alongOf = ({ a, b }: Segment, p: Point) =>
   ((p.x - a.x) * (b.x - a.x) + (p.y - a.y) * (b.y - a.y)) / ((b.x - a.x) ** 2 + (b.y - a.y) ** 2)
 
-export const distanceToSegment = (segment: Segment, p: Point): number => {
+export const closestOn = (segment: Segment, p: Point): Point => {
   const { a, b } = segment
-  if (distance(a, b) < EPSILON) return distance(a, p)
-  return distance(p, lerp(a, b, Math.max(0, Math.min(1, alongOf(segment, p)))))
+  if (distance(a, b) < EPSILON) return a
+  return lerp(a, b, Math.max(0, Math.min(1, alongOf(segment, p))))
+}
+
+export const distanceToSegment = (segment: Segment, p: Point): number => {
+  return distance(p, closestOn(segment, p))
 }
 
 // How far along `ray`, from 0 to 1, it meets the segment; null when they do not meet or are parallel.

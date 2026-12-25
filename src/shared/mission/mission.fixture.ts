@@ -1,7 +1,7 @@
 import { compile } from './compile'
 import { type MissionJson, missionSchema } from './schema'
 
-type Plan = Partial<Record<'levels' | 'links' | 'extraction' | 'team' | 'guards' | 'alarms' | 'reinforcements', unknown>>
+type Plan = Partial<Record<keyof MissionJson, unknown>>
 
 // A 16 by 12 open field with two specialists, to be completed by each test.
 export const planOf = (plan: Plan = {}, size = { width: 16, height: 12 }): MissionJson =>

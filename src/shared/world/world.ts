@@ -1,25 +1,30 @@
 import { distance, insidePolygon } from '../geometry/polygon'
-import type { Mission } from '../mission/compile'
+import { type Cut, type Mission, pointsOf, withCut } from '../mission/compile'
 import type { SpecialistKind, Spot } from '../mission/schema'
 import { nearestFree } from '../space/path'
 import { canSee } from '../space/sight'
-import { advance, type Body, halt, near, sendTo, spotOf } from './body'
+import { advance, type Body, halt, heightOf, near, sendTo, spotOf } from './body'
+import type { Ability, Command } from './commands'
 import { type Guard, guardsOf, newGuard } from './guard'
 import { hear, startSearch, stepGuard } from './guardMind'
+import { type Candidate, candidatesFor, hurtGuard, isAble, isPossible, pursue } from './orders'
 import {
   ALARM_SECONDS,
-  ARM_REACH,
   CARRY_SPEED,
+  CHARGE,
+  CHEST,
   CRAWL_SPEED,
   DOWN_SECONDS,
+  FORGET_SECONDS,
+  GRENADE,
   NOISE,
-  REVIVE,
   RUN_SPEED,
   STUN_SECONDS,
   TEAM_SIGHT,
+  TRAP_REACH,
   WALK_SPEED,
 } from './rules'
-import { type Ability, abilitiesOf, chestOf, eyeOf, newSpecialist, type Order, type Specialist } from './specialist'
+import { chestOf, eyeOf, newSpecialist, type Specialist } from './specialist'
 
 export type Outcome = 'playing' | 'won' | 'lost'
 
@@ -36,6 +41,23 @@ export interface Noise extends High {
   age: number
 }
 
+export interface Blast extends High {
+  radius: number
+  age: number
+}
+
+export interface Grenade {
+  from: High
+  to: Spot
+  // Seconds before it goes off.
+  left: number
+}
+
+export interface Charge extends Spot {
+  objective: number
+  left: number
+}
+
 // What the team knows of a guard: where they are, or where they were last seen.
 export interface Sighting extends High {
   facing: number
@@ -44,33 +66,94 @@ export interface Sighting extends High {
 
 const SHOT_SECONDS = 0.15
 const NOISE_SECONDS = 0.6
+const BLAST_SECONDS = 0.5
 const FOOTSTEP_SECONDS = 0.3
-const PURSUIT_SECONDS = 0.25
+
+const aged = <T extends { age: number }>(events: T[], seconds: number, last: number) =>
+  events.filter((event) => (event.age += seconds) < last)
+
+const newState = (mission: Mission, seed: number) => ({
+  seed,
+  specialists: mission.team.map(({ specialist, start, supplies }) => newSpecialist(specialist, start, supplies)),
+  guards: guardsOf(mission.guards),
+  // One flag per objective of the mission.
+  done: mission.objectives.map(() => false),
+  cuts: [] as Cut[],
+  traps: [] as Spot[],
+  charges: [] as Charge[],
+  grenades: [] as Grenade[],
+  shots: [] as Shot[],
+  noises: [] as Noise[],
+  blasts: [] as Blast[],
+  // The plan: what each specialist will do once it is launched.
+  prepared: {} as Partial<Record<SpecialistKind, Command>>,
+  sightings: [] as [number, Sighting][],
+  time: 0,
+  alerts: 0,
+  alarms: 0,
+  // Seconds during which the last alarm still rings.
+  alarmLeft: 0,
+  killed: 0,
+  stunned: 0,
+  // How many times the players saved.
+  saves: 0,
+  outcome: 'playing' as Outcome,
+  nextGuard: 0,
+  footstep: 0,
+})
+
+// All that changes during a mission, as plain data.
+export type WorldState = ReturnType<typeof newState>
 
 // The authoritative state of a mission and its rules.
 export class World {
-  readonly specialists: Specialist[]
-  guards: Guard[]
-  shots: Shot[] = []
-  noises: Noise[] = []
-  readonly sightings = new Map<number, Sighting>()
-  time = 0
-  alerts = 0
-  alarms = 0
-  // Seconds during which the last alarm still rings.
-  alarmLeft = 0
-  outcome: Outcome = 'playing'
-  private nextGuard: number
-  private footstep = 0
+  readonly specialists!: Specialist[]
+  guards!: Guard[]
+  done!: boolean[]
+  cuts!: Cut[]
+  traps!: Spot[]
+  charges!: Charge[]
+  grenades!: Grenade[]
+  shots!: Shot[]
+  noises!: Noise[]
+  blasts!: Blast[]
+  prepared!: WorldState['prepared']
+  readonly sightings: Map<number, Sighting>
+  time!: number
+  alerts!: number
+  alarms!: number
+  alarmLeft!: number
+  killed!: number
+  stunned!: number
+  saves!: number
+  outcome!: Outcome
+  private seed!: number
+  private nextGuard!: number
+  private footstep!: number
 
   constructor(
-    readonly mission: Mission,
-    private seed = 1,
+    // Replaced when a fence is cut.
+    public mission: Mission,
+    seed = 1,
+    saved?: WorldState,
   ) {
-    this.specialists = mission.team.map(({ specialist, start }) => newSpecialist(specialist, start))
-    this.guards = guardsOf(mission.guards)
+    const { sightings, ...state } = saved ?? newState(mission, seed)
+    Object.assign(this, state)
+    this.sightings = new Map(sightings)
+    this.mission = this.cuts.reduce(withCut, mission)
+    if (saved) return
     this.nextGuard = this.guards.length
     this.look()
+  }
+
+  // `mission` as compiled, without the fences cut since.
+  static restore(mission: Mission, saved: WorldState): World {
+    return new World(mission, 0, structuredClone(saved))
+  }
+
+  save(): WorldState {
+    const { mission: _, sightings, ...state } = this
+    return structuredClone({ ...state, sightings: [...sightings] }) as unknown as WorldState
   }
 
   // Drawn from a seed kept with the state, so that a round can be replayed.
@@ -86,62 +169,90 @@ export class World {
     return this.guards.some(({ condition, state }) => condition === 'up' && (state === 'alert' || state === 'search'))
   }
 
+  isDone(objective: number): boolean {
+    return this.mission.objectives[objective]!.kind === 'quiet' ? this.alarms === 0 : this.done[objective]!
+  }
+
+  // Asks a specialist for something now. Returns whether they can try.
+  order(kind: SpecialistKind, command: Command): boolean {
+    const who = this.ready(kind)
+    if (!who) return false
+    switch (command.do) {
+      case 'walk':
+        return this.walkTo(kind, command.to, command.running) !== null
+      case 'crawl':
+        return this.toggleCrawl(kind)
+      case 'drop':
+        this.putDown(who)
+        return true
+      default:
+        if (!isPossible(this, who, command)) return false
+        Object.assign(who, { order: command, worked: 0, repath: 0, running: false })
+        halt(who)
+        return true
+    }
+  }
+
+  // Keeps an order for later; null forgets it.
+  prepare(kind: SpecialistKind, command: Command | null): boolean {
+    const who = this.ready(kind)
+    if (!who) return false
+    delete this.prepared[kind]
+    if (!command) return true
+    if ('target' in command && !isPossible(this, who, command)) return false
+    if (command.do === 'walk' && !nearestFree(this.mission, command.to)) return false
+    this.prepared[kind] = command
+    return true
+  }
+
+  launch(): void {
+    const { prepared } = this
+    this.prepared = {}
+    for (const { kind } of this.specialists) if (prepared[kind]) this.order(kind, prepared[kind])
+  }
+
+  can(kind: SpecialistKind, ability: Ability): boolean {
+    const who = this.ready(kind)
+    return !!who && isAble(who, ability)
+  }
+
+  targetsFor(kind: SpecialistKind, ability: Ability): Candidate[] {
+    const who = this.ready(kind)
+    return who ? candidatesFor(this, who, ability) : []
+  }
+
   // Sends a specialist as close as possible to a spot and returns where they will stop, or null when nowhere can be reached.
   walkTo(kind: SpecialistKind, spot: Spot, running = false): Spot | null {
     const who = this.ready(kind)
     const goal = nearestFree(this.mission, spot)
-    if (!who || !goal || !sendTo(this.mission, who, goal)) return null
-    who.order = null
-    who.running = running && who.carrying === null
+    if (!who || !goal || !this.send(who, goal)) return null
+    Object.assign(who, { order: null, worked: 0, running: running && who.carrying === null })
     if (who.running) who.crawling = false
     return goal
   }
 
-  toggleCrawl(kind: SpecialistKind): void {
+  send(who: Specialist, goal: Spot): boolean {
+    return sendTo(this.mission, who, goal, who.kind === 'infiltrator' && who.carrying === null)
+  }
+
+  toggleCrawl(kind: SpecialistKind): boolean {
     const who = this.ready(kind)
-    if (!who || who.carrying !== null) return
+    if (!who || who.carrying !== null) return false
     who.crawling = !who.crawling
     who.running = false
-  }
-
-  guardsFor(kind: SpecialistKind, ability: Ability): Guard[] {
-    const who = this.ready(kind)
-    if (!who || ability === 'revive' || !abilitiesOf(kind).includes(ability) || who.carrying !== null) return []
-    return this.guards.filter(({ id, condition, state, carried }) => {
-      if (!this.sightings.get(id)?.visible) return false
-      if (ability === 'carry') return condition !== 'up' && !carried
-      return condition === 'up' && state !== 'alert'
-    })
-  }
-
-  teammatesFor(kind: SpecialistKind, ability: Ability): Specialist[] {
-    if (ability !== 'revive' || !this.ready(kind)) return []
-    return this.specialists.filter((mate) => mate.kind !== kind && mate.condition === 'down')
-  }
-
-  useOnGuard(kind: SpecialistKind, ability: 'knife' | 'stun' | 'carry', guard: number): boolean {
-    if (!this.guardsFor(kind, ability).some(({ id }) => id === guard)) return false
-    return this.begin(kind, { ability, guard, repath: 0 })
-  }
-
-  revive(kind: SpecialistKind, teammate: SpecialistKind): boolean {
-    if (!this.teammatesFor(kind, 'revive').some((mate) => mate.kind === teammate)) return false
-    return this.begin(kind, { ability: 'revive', teammate, repath: 0 })
-  }
-
-  drop(kind: SpecialistKind): void {
-    const who = this.specialist(kind)
-    if (who) this.putDown(who)
+    return true
   }
 
   step(seconds: number): void {
     if (this.outcome !== 'playing') return
     this.time += seconds
     this.alarmLeft = Math.max(0, this.alarmLeft - seconds)
-    this.shots = this.shots.filter((shot) => (shot.age += seconds) < SHOT_SECONDS)
-    this.noises = this.noises.filter((noise) => (noise.age += seconds) < NOISE_SECONDS)
+    this.shots = aged(this.shots, seconds, SHOT_SECONDS)
+    this.noises = aged(this.noises, seconds, NOISE_SECONDS)
+    this.blasts = aged(this.blasts, seconds, BLAST_SECONDS)
     for (const who of this.specialists) this.stepSpecialist(who, seconds)
     this.stepNoise(seconds)
+    this.stepDevices(seconds)
     for (const guard of [...this.guards]) stepGuard(this, guard, seconds)
     this.guards = this.guards.filter((guard) => !this.hasLeft(guard))
     this.look()
@@ -158,6 +269,8 @@ export class World {
   }
 
   fell(guard: Guard, condition: 'stunned' | 'dead'): void {
+    if (condition === 'dead') this.killed++
+    else this.stunned++
     halt(guard)
     Object.assign(guard, { condition, wakesIn: STUN_SECONDS, detection: 0, errand: null, state: 'calm', found: false, moving: false })
   }
@@ -169,8 +282,14 @@ export class World {
     startSearch(this, guard, guard)
   }
 
+  // Sees through a disguise: the uniform is of no use any more.
+  expose(who: Specialist): void {
+    who.uniform = null
+    who.exposure = 0
+  }
+
   // Heard through walls, by whoever is close enough in three dimensions.
-  makeNoise(source: Body, radius: number): void {
+  makeNoise(source: High, radius: number): void {
     this.noises.push({ ...spotOf(source), z: source.z, radius, age: 0 })
     for (const guard of this.guards) {
       if (guard === source || Math.hypot(distance(guard, source), guard.z - source.z) > radius) continue
@@ -200,15 +319,6 @@ export class World {
     return this.outcome === 'playing' && who?.condition === 'up' ? who : undefined
   }
 
-  private begin(kind: SpecialistKind, order: Order): boolean {
-    const who = this.ready(kind)
-    if (!who) return false
-    who.order = order
-    who.worked = 0
-    who.running = false
-    return true
-  }
-
   private putDown(who: Specialist): void {
     const body = this.guards.find(({ id }) => id === who.carrying)
     who.carrying = null
@@ -219,11 +329,15 @@ export class World {
   private stepSpecialist(who: Specialist, seconds: number): void {
     if (who.condition === 'dead') return
     if (who.condition === 'down') {
-      const helped = this.specialists.some(({ order, worked }) => worked > 0 && order?.ability === 'revive' && order.teammate === who.kind)
+      const helped = this.specialists.some(
+        ({ order, worked }) => worked > 0 && order?.do === 'revive' && 'teammate' in order.target && order.target.teammate === who.kind,
+      )
       if (!helped) who.downLeft -= seconds
       if (who.downLeft <= 0) who.condition = 'dead'
     }
-    if (who.order) this.pursue(who, who.order, seconds)
+    who.armedFor = Math.max(0, who.armedFor - seconds)
+    who.exposure = Math.max(0, who.exposure - seconds / FORGET_SECONDS)
+    if (who.order) pursue(this, who, who.order, seconds)
     const pace = who.running ? RUN_SPEED : who.crawling ? CRAWL_SPEED : WALK_SPEED
     const heading = advance(who, who.carrying === null ? pace : CARRY_SPEED, seconds)
     if (heading !== null) who.facing = heading
@@ -232,45 +346,35 @@ export class World {
     if (body) Object.assign(body, { level: who.level, x: who.x, y: who.y, z: who.z })
   }
 
-  private pursue(who: Specialist, order: Order, seconds: number): void {
-    const target =
-      order.ability === 'revive'
-        ? this.teammatesFor(who.kind, 'revive').find(({ kind }) => kind === order.teammate)
-        : this.guards.find(({ id, condition, state, carried }) => {
-            if (id !== order.guard) return false
-            return order.ability === 'carry' ? condition !== 'up' && !carried : condition === 'up' && state !== 'alert'
-          })
-    if (!target) return this.giveUp(who)
-    if (near(who, target, ARM_REACH) && !who.climbed) {
-      halt(who)
-      return this.handle(who, order, target, seconds)
+  private stepDevices(seconds: number): void {
+    this.traps = this.traps.filter((trap) => {
+      const guard = this.guards.find((each) => each.condition === 'up' && !each.climbed && near(each, trap, TRAP_REACH))
+      if (guard) this.fell(guard, 'dead')
+      return !guard
+    })
+    for (const grenade of this.grenades) {
+      grenade.left -= seconds
+      if (grenade.left <= 0) this.explode(grenade.to, GRENADE, true)
     }
-    who.worked = 0
-    order.repath -= seconds
-    if (order.repath > 0) return
-    order.repath = PURSUIT_SECONDS
-    if (!sendTo(this.mission, who, nearestFree(this.mission, target) ?? target)) this.giveUp(who)
+    this.grenades = this.grenades.filter(({ left }) => left > 0)
+    for (const charge of this.charges) {
+      charge.left -= seconds
+      if (charge.left > 0) continue
+      this.done[charge.objective] = true
+      this.explode(charge, CHARGE, false)
+    }
+    this.charges = this.charges.filter(({ left }) => left > 0)
   }
 
-  private handle(who: Specialist, order: Order, target: Body, seconds: number): void {
-    if (order.ability === 'revive') {
-      who.worked += seconds
-      if (who.worked < REVIVE.seconds) return
-      Object.assign(target, { condition: 'up', health: REVIVE.health, downLeft: 0 })
-      return this.giveUp(who)
-    }
-    const guard = target as Guard
-    this.giveUp(who)
-    if (order.ability !== 'carry') return this.fell(guard, order.ability === 'knife' ? 'dead' : 'stunned')
-    guard.carried = true
-    who.carrying = guard.id
-    who.crawling = false
-  }
-
-  private giveUp(who: Specialist): void {
-    who.order = null
-    who.worked = 0
-    halt(who)
+  private explode(at: Spot, { radius, damage }: { radius: number; damage: number }, sheltered: boolean): void {
+    const centre = { ...spotOf(at), z: heightOf(at.level) }
+    const isHit = (body: Body, low: boolean) =>
+      Math.hypot(distance(body, at), body.z - centre.z) <= radius &&
+      (!sheltered || canSee(this.mission, { ...centre, z: centre.z + CHEST.crawling }, chestOf(body, low)))
+    this.blasts.push({ ...centre, radius, age: 0 })
+    for (const guard of this.guards) if (guard.condition !== 'dead' && isHit(guard, false)) hurtGuard(this, guard, damage, null)
+    for (const who of this.specialists) if (who.condition === 'up' && isHit(who, who.crawling)) this.hurt(who, damage)
+    this.makeNoise(centre, NOISE.blast)
   }
 
   private stepNoise(seconds: number): void {
@@ -303,6 +407,16 @@ export class World {
       this.outcome = 'lost'
       return
     }
+    this.mission.objectives.forEach((objective, i) => {
+      if (
+        objective.kind === 'reach' &&
+        this.specialists.some((who) => who.level === objective.level && insidePolygon(pointsOf(objective.shape), who))
+      ) {
+        // biome-ignore format: a condition
+        this.done[i] = true
+      }
+    })
+    if (this.mission.objectives.some(({ optional, kind }, i) => !optional && kind !== 'quiet' && !this.done[i])) return
     const { level, points } = this.mission.extraction
     const inside = (who: Specialist) => who.condition === 'up' && who.level === level && !who.climbed && insidePolygon(points, who)
     if (!this.sealed && this.specialists.every(inside)) this.outcome = 'won'

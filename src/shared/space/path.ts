@@ -92,7 +92,7 @@ const cachedHops = (mission: Mission) => {
 }
 
 // The legs to walk, in order; empty when the goal cannot be reached.
-export const findPath = (mission: Mission, from: Spot, goal: Spot): Leg[] => {
+export const findPath = (mission: Mission, from: Spot, goal: Spot, climbs = false): Leg[] => {
   if (from.level === goal.level && fits(mission.levels[goal.level]!, goal) && canWalkStraight(mission, from.level, from, goal)) {
     return [{ to: goal, link: null }]
   }
@@ -134,7 +134,9 @@ export const findPath = (mission: Mission, from: Spot, goal: Spot): Leg[] => {
       if (dx && dy && !(isFree(mission, level, column + dx, row) && isFree(mission, level, column, row + dy))) continue
       reach(node + dy * columns + dx, node, costs[node]! + Math.hypot(dx, dy) * NODE_STEP, null)
     }
-    for (const hop of hops.get(node) ?? []) reach(hop.node, node, costs[node]! + hop.cost, hop.link)
+    for (const hop of hops.get(node) ?? []) {
+      if (hop.link.kind !== 'climb' || climbs) reach(hop.node, node, costs[node]! + hop.cost, hop.link)
+    }
   }
   if (!Number.isFinite(costs[end]!)) return []
 

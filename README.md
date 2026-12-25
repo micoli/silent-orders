@@ -27,4 +27,4 @@ npm install
 - `tools/props`: the low-poly models, written in TypeScript as boxes and cylinders. Their footprints are in `src/shared/mission/catalog.ts`.
 - `src/ui`: the React interface. Player-facing strings are in `src/i18n`.
 
-Keyboard: `1` to `6` select a specialist, `C` crawls, `K`, `T`, `G` and `R` knife, stun, carry and revive, `Enter` confirms and `Escape` cancels, `P` pauses, `B` shows the vision cones, `V` what the specialist sees, `Q` and `E` turn the view, `Page Up` and `Page Down` change level.
+Keyboard: `1` to `6` select a specialist, `C` crawls, `F` fires, `X` takes, `H` heals and `R` revives; `K`, `T` and `G` knife, stun and carry; `U`, `Y` and `Z` take a uniform, talk and throw a stone; `W`, `A`, `D` and `S` cut, trap, set a charge and throw a grenade. `L` prepares a plan and `Space` launches it, `F5` saves and `F9` loads, `Enter` confirms and `Escape` cancels, `P` pauses, `B` shows the vision cones, `V` what the specialist sees, `Q` and `E` turn the view, `Page Up` and `Page Down` change level.

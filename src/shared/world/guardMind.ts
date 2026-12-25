@@ -1,5 +1,5 @@
 import { angleGap, angleTo, radians } from '../geometry/angle'
-import { distance } from '../geometry/polygon'
+import { distance, insidePolygon } from '../geometry/polygon'
 import type { Spot } from '../mission/schema'
 import { nearestFree } from '../space/path'
 import { advance, halt, near, sendTo, spotOf } from './body'
@@ -13,9 +13,13 @@ import {
   LOOK_SECONDS,
   LOST_SECONDS,
   NOISE,
+  OFFICER_EXPOSES,
   SEARCH_RADIUS,
   SEARCH_SECONDS,
+  STONE,
   SUSPICION_AT,
+  TALK_SECONDS,
+  WEARY_SECONDS,
 } from './rules'
 import type { Specialist } from './specialist'
 import type { World } from './world'
@@ -44,7 +48,7 @@ export const startSearch = (world: World, guard: Guard, focus: Spot): void => {
   if (!sendTo(world.mission, guard, nearestFree(world.mission, focus) ?? focus)) halt(guard)
 }
 
-const raise = (world: World, guard: Guard, focus: Spot): void => {
+export const raise = (world: World, guard: Guard, focus: Spot): void => {
   guard.focus = spotOf(focus)
   if (guard.state === 'alert') return
   world.alerts++
@@ -54,6 +58,12 @@ const raise = (world: World, guard: Guard, focus: Spot): void => {
   guard.repath = 0
   guard.errand = null
   halt(guard)
+}
+
+// A stone draws the eyes of a guard, not their steps.
+export const glance = (guard: Guard, at: Spot): void => {
+  if (guard.condition !== 'up' || guard.state !== 'calm' || guard.weary > 0) return
+  guard.glance = { at: spotOf(at), left: STONE.seconds }
 }
 
 const resume = (world: World, guard: Guard): void => {
@@ -74,12 +84,30 @@ export const hear = (world: World, guard: Guard, at: Spot): void => {
   if (!sendTo(world.mission, guard, nearestFree(world.mission, at) ?? at)) halt(guard)
 }
 
-const closestSeen = (world: World, guard: Guard) => {
+const isGivenAway = (world: World, who: Specialist): boolean => {
+  if (who.carrying !== null || who.armedFor > 0) return true
+  if (who.order?.do === 'uniform' && who.worked > 0) return true
+  if (who.uniform === 'officer') return false
+  return world.mission.restricted.some(({ level, points }) => level === who.level && insidePolygon(points, who))
+}
+
+// Whether a guard who sees a specialist takes them for one of their own. Up close, an officer comes to doubt it.
+const isFooled = (world: World, guard: Guard, who: Specialist, seconds: number): boolean => {
+  if (!who.uniform || isGivenAway(world, who)) return false
+  if (guard.kind !== 'officer' || distance(guard, who) > OFFICER_EXPOSES.reach) return true
+  who.exposure += seconds * (1 / OFFICER_EXPOSES.seconds + 1 / FORGET_SECONDS)
+  if (who.exposure < 1) return true
+  world.expose(who)
+  raise(world, guard, who)
+  return false
+}
+
+const closestSeen = (world: World, guard: Guard, seconds: number) => {
   let seen: { target: Specialist; zone: 'near' | 'far'; gap: number } | null = null
   for (const target of world.specialists) {
     if (target.condition !== 'up') continue
     const zone = zoneOf(world.mission, guard, target, target.crawling)
-    if (!zone || (zone === 'far' && target.crawling)) continue
+    if (!zone || (zone === 'far' && target.crawling) || isFooled(world, guard, target, seconds)) continue
     const gap = distance(guard, target)
     if (!seen || gap < seen.gap) seen = { target, zone, gap }
   }
@@ -208,6 +236,27 @@ const patrol = (world: World, guard: Guard, seconds: number): void => {
   sendTo(world.mission, guard, guard.patrol[guard.stop]!)
 }
 
+const speakerTo = (world: World, { id }: Guard) =>
+  world.specialists.find(({ order, worked }) => worked > 0 && order?.do === 'talk' && 'guard' in order.target && order.target.guard === id)
+
+const isDistracted = (world: World, guard: Guard, seconds: number): boolean => {
+  const speaker = speakerTo(world, guard)
+  if (speaker) {
+    guard.moving = false
+    turnTo(guard, angleTo(guard, speaker), seconds)
+    if (speaker.worked + seconds >= TALK_SECONDS) guard.weary = WEARY_SECONDS.talk
+    return true
+  }
+  if (!guard.glance) return false
+  guard.moving = false
+  turnTo(guard, angleTo(guard, guard.glance.at), seconds)
+  guard.glance.left -= seconds
+  if (guard.glance.left > 0) return true
+  guard.glance = null
+  guard.weary = WEARY_SECONDS.stone
+  return true
+}
+
 export const stepGuard = (world: World, guard: Guard, seconds: number): void => {
   if (guard.condition === 'dead') return
   if (guard.condition === 'stunned') {
@@ -215,13 +264,16 @@ export const stepGuard = (world: World, guard: Guard, seconds: number): void => 
     if (guard.wakesIn <= 0) world.wake(guard)
     return
   }
-  const seen = closestSeen(world, guard)
+  guard.weary = Math.max(0, guard.weary - seconds)
+  const seen = closestSeen(world, guard, seconds)
   const change = seen ? seconds / DETECTION_SECONDS[seen.zone] : -seconds / FORGET_SECONDS
   guard.detection = Math.max(0, Math.min(1, guard.detection + change))
   if (seen) {
     guard.focus = spotOf(seen.target)
-    if (guard.detection >= 1) raise(world, guard, seen.target)
-    else if (guard.detection >= SUSPICION_AT && guard.state !== 'alert') {
+    if (guard.detection >= 1) {
+      world.expose(seen.target)
+      raise(world, guard, seen.target)
+    } else if (guard.detection >= SUSPICION_AT && guard.state !== 'alert') {
       if (guard.state === 'calm') guard.state = 'suspicion'
       guard.timer = Math.max(guard.timer, LOOK_SECONDS)
       halt(guard)
@@ -236,5 +288,6 @@ export const stepGuard = (world: World, guard: Guard, seconds: number): void => 
   }
   if (guard.state === 'suspicion') return investigate(world, guard, !!seen, seconds)
   if (guard.state === 'search') return search(world, guard, seconds)
+  if (isDistracted(world, guard, seconds)) return
   patrol(world, guard, seconds)
 }

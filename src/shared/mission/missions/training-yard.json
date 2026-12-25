@@ -1,426 +1,121 @@
 {
   "format": 1,
   "id": "training-yard",
-  "name": {
-    "fr": "Terrain d’entraînement",
-    "en": "Training yard"
-  },
+  "name": { "fr": "Terrain d’entraînement", "en": "Training yard" },
   "era": "cold-war",
+  "ground": "grass",
+  "light": "day",
   "width": 32,
   "height": 24,
+  "par": 600,
   "team": [
-    {
-      "specialist": "infiltrator",
-      "start": {
-        "level": 0,
-        "x": 3,
-        "y": 21
-      }
-    },
-    {
-      "specialist": "spy",
-      "start": {
-        "level": 0,
-        "x": 4.5,
-        "y": 21
-      }
-    },
-    {
-      "specialist": "sapper",
-      "start": {
-        "level": 0,
-        "x": 3,
-        "y": 19.5
-      }
-    }
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 3, "y": 21 } },
+    { "specialist": "spy", "start": { "level": 0, "x": 4.5, "y": 21 } },
+    { "specialist": "sapper", "start": { "level": 0, "x": 3, "y": 19.5 } }
   ],
   "levels": [
     {
       "rooms": [
-        {
-          "name": "radio",
-          "shape": {
-            "x": 14,
-            "y": 6,
-            "width": 7,
-            "height": 8
-          },
-          "floor": "wood"
-        },
-        {
-          "name": "store",
-          "shape": {
-            "x": 21,
-            "y": 6,
-            "width": 6,
-            "height": 8
-          }
-        }
-      ],
-      "walls": [
-        {
-          "from": [8, 17],
-          "to": [13, 17]
-        },
-        {
-          "from": [18, 17],
-          "to": [18, 21]
-        }
-      ],
-      "fences": [
-        {
-          "from": [1, 1],
-          "to": [31, 1]
-        },
-        {
-          "from": [31, 1],
-          "to": [31, 23]
-        },
-        {
-          "from": [31, 23],
-          "to": [1, 23]
-        },
-        {
-          "from": [1, 23],
-          "to": [1, 1]
-        },
-        {
-          "from": [1, 15],
-          "to": [10, 15]
-        }
-      ],
-      "doors": [
-        {
-          "from": [4, 15],
-          "to": [6, 15]
-        },
-        {
-          "from": [16, 14],
-          "to": [17, 14]
-        },
-        {
-          "from": [21, 11],
-          "to": [21, 12]
-        },
-        {
-          "from": [27, 8],
-          "to": [27, 9]
-        }
-      ],
-      "furniture": [
-        {
-          "model": "crate-long",
-          "x": 10,
-          "y": 19.5
-        },
-        {
-          "model": "crate-long",
-          "x": 22.5,
-          "y": 18,
-          "turn": 1
-        },
-        {
-          "model": "crate-long",
-          "x": 28,
-          "y": 17.5
-        },
-        {
-          "model": "crate-long",
-          "x": 9.5,
-          "y": 10,
-          "turn": 1
-        },
-        {
-          "model": "radio",
-          "x": 19,
-          "y": 7
-        },
-        {
-          "model": "metal-shelf",
-          "x": 23.5,
-          "y": 6.6
-        },
-        {
-          "model": "desk",
-          "x": 19.6,
-          "y": 9.2,
-          "turn": 1
-        },
-        {
-          "model": "barrels",
-          "x": 24.8,
-          "y": 12.6
-        },
-        {
-          "model": "lamppost",
-          "x": 12.5,
-          "y": 21.5
-        },
-        {
-          "model": "truck",
-          "x": 6,
-          "y": 11.4,
-          "turn": 1
-        },
-        {
-          "model": "tree",
-          "x": 28.8,
-          "y": 21.8
-        },
-        {
-          "model": "bush",
-          "x": 2.2,
-          "y": 17.2
-        },
-        {
-          "model": "sandbags",
-          "x": 14.5,
-          "y": 19.2
-        },
-        {
-          "model": "flag",
-          "x": 12.6,
-          "y": 4.5
-        }
+        { "name": "radio", "shape": { "x": 14, "y": 6, "width": 7, "height": 8 }, "floor": "wood" },
+        { "name": "store", "shape": { "x": 21, "y": 6, "width": 6, "height": 8 }, "floor": "concrete" }
       ],
       "surfaces": [
-        {
-          "kind": "road",
-          "shape": {
-            "x": 11,
-            "y": 2,
-            "width": 3,
-            "height": 21
-          }
-        },
-        {
-          "kind": "concrete",
-          "shape": {
-            "x": 13,
-            "y": 5,
-            "width": 15,
-            "height": 10
-          }
-        }
+        { "kind": "road", "shape": { "x": 11, "y": 2, "width": 3, "height": 21 } },
+        { "kind": "concrete", "shape": { "x": 13, "y": 5, "width": 15, "height": 10 } }
+      ],
+      "walls": [{ "from": [8, 17], "to": [13, 17] }, { "from": [18, 17], "to": [18, 21] }],
+      "fences": [
+        { "from": [1, 1], "to": [31, 1] },
+        { "from": [31, 1], "to": [31, 23] },
+        { "from": [31, 23], "to": [1, 23] },
+        { "from": [1, 23], "to": [1, 1] },
+        { "from": [1, 15], "to": [10, 15] }
+      ],
+      "doors": [
+        { "from": [4, 15], "to": [6, 15] },
+        { "from": [16, 14], "to": [17, 14] },
+        { "from": [21, 11], "to": [21, 12] },
+        { "from": [27, 8], "to": [27, 9] }
+      ],
+      "furniture": [
+        { "model": "crate-long", "x": 10, "y": 19.5, "turn": 0 },
+        { "model": "crate-long", "x": 22.5, "y": 18, "turn": 1 },
+        { "model": "crate-long", "x": 28, "y": 17.5, "turn": 0 },
+        { "model": "crate-long", "x": 9.5, "y": 10, "turn": 1 },
+        { "model": "radio", "x": 19, "y": 7, "turn": 0 },
+        { "model": "metal-shelf", "x": 23.5, "y": 6.6, "turn": 0 },
+        { "model": "desk", "x": 19.6, "y": 9.2, "turn": 1 },
+        { "model": "barrels", "x": 24.8, "y": 12.6, "turn": 0 },
+        { "model": "lamppost", "x": 12.5, "y": 21.5, "turn": 0 },
+        { "model": "truck", "x": 6, "y": 11.4, "turn": 1 },
+        { "model": "tree", "x": 28.8, "y": 21.8, "turn": 0 },
+        { "model": "bush", "x": 2.2, "y": 17.2, "turn": 0 },
+        { "model": "sandbags", "x": 14.5, "y": 19.2, "turn": 0 },
+        { "model": "flag", "x": 12.6, "y": 4.5, "turn": 0 }
       ]
     },
     {
-      "floors": [
-        {
-          "x": 14,
-          "y": 6,
-          "width": 13,
-          "height": 8
-        },
-        {
-          "x": 3,
-          "y": 5,
-          "width": 3,
-          "height": 3
-        }
-      ],
-      "rooms": [
-        {
-          "name": "office",
-          "shape": {
-            "x": 21,
-            "y": 6,
-            "width": 6,
-            "height": 5
-          },
-          "floor": "carpet"
-        }
-      ],
-      "doors": [
-        {
-          "from": [21, 8],
-          "to": [21, 9]
-        }
-      ],
+      "floors": [{ "x": 14, "y": 6, "width": 13, "height": 8 }, { "x": 3, "y": 5, "width": 3, "height": 3 }],
+      "rooms": [{ "name": "office", "shape": { "x": 21, "y": 6, "width": 6, "height": 5 }, "floor": "carpet" }],
+      "doors": [{ "from": [21, 8], "to": [21, 9] }],
       "furniture": [
-        {
-          "model": "desk",
-          "x": 25,
-          "y": 6.9
-        },
-        {
-          "model": "cabinet",
-          "x": 26.6,
-          "y": 9.6,
-          "turn": 1
-        },
-        {
-          "model": "crate",
-          "x": 18.5,
-          "y": 12.5
-        }
+        { "model": "desk", "x": 25, "y": 6.9, "turn": 0 },
+        { "model": "cabinet", "x": 26.6, "y": 9.6, "turn": 1 },
+        { "model": "crate", "x": 18.5, "y": 12.5, "turn": 0 }
       ]
     }
   ],
   "links": [
-    {
-      "kind": "stairs",
-      "from": {
-        "level": 0,
-        "x": 15,
-        "y": 11.5
-      },
-      "to": {
-        "level": 1,
-        "x": 15,
-        "y": 7.5
-      }
-    },
-    {
-      "kind": "ladder",
-      "from": {
-        "level": 0,
-        "x": 25,
-        "y": 14.5
-      },
-      "to": {
-        "level": 1,
-        "x": 25,
-        "y": 13.5
-      }
-    },
-    {
-      "kind": "ladder",
-      "from": {
-        "level": 0,
-        "x": 4.5,
-        "y": 8.5
-      },
-      "to": {
-        "level": 1,
-        "x": 4.5,
-        "y": 7.5
-      }
-    }
+    { "kind": "stairs", "from": { "level": 0, "x": 15, "y": 11.5 }, "to": { "level": 1, "x": 15, "y": 7.5 } },
+    { "kind": "ladder", "from": { "level": 0, "x": 25, "y": 14.5 }, "to": { "level": 1, "x": 25, "y": 13.5 } },
+    { "kind": "ladder", "from": { "level": 0, "x": 4.5, "y": 8.5 }, "to": { "level": 1, "x": 4.5, "y": 7.5 } }
   ],
   "guards": [
     {
       "kind": "patroller",
-      "followers": 1,
       "patrol": [
-        {
-          "level": 0,
-          "x": 11.5,
-          "y": 11,
-          "wait": 2,
-          "facing": 180
-        },
-        {
-          "level": 0,
-          "x": 11.5,
-          "y": 15.8,
-          "wait": 0
-        },
-        {
-          "level": 0,
-          "x": 20,
-          "y": 15.8,
-          "wait": 1
-        },
-        {
-          "level": 0,
-          "x": 20,
-          "y": 21.5,
-          "wait": 2,
-          "facing": 180
-        },
-        {
-          "level": 0,
-          "x": 20,
-          "y": 15.8,
-          "wait": 0
-        },
-        {
-          "level": 0,
-          "x": 11.5,
-          "y": 15.8,
-          "wait": 1
-        }
-      ]
+        { "level": 0, "x": 11.5, "y": 11, "wait": 2, "facing": 180 },
+        { "level": 0, "x": 11.5, "y": 15.8, "wait": 0 },
+        { "level": 0, "x": 20, "y": 15.8, "wait": 1 },
+        { "level": 0, "x": 20, "y": 21.5, "wait": 2, "facing": 180 },
+        { "level": 0, "x": 20, "y": 15.8, "wait": 0 },
+        { "level": 0, "x": 11.5, "y": 15.8, "wait": 1 }
+      ],
+      "followers": 1
     },
     {
       "kind": "patroller",
       "patrol": [
-        {
-          "level": 0,
-          "x": 29.5,
-          "y": 12,
-          "wait": 2,
-          "facing": 90
-        },
-        {
-          "level": 0,
-          "x": 29.5,
-          "y": 20.5,
-          "wait": 2.5,
-          "facing": 180
-        }
-      ]
+        { "level": 0, "x": 29.5, "y": 12, "wait": 2, "facing": 90 },
+        { "level": 0, "x": 29.5, "y": 20.5, "wait": 2.5, "facing": 180 }
+      ],
+      "followers": 0
     },
-    {
-      "kind": "sentry",
-      "patrol": [
-        {
-          "level": 1,
-          "x": 4.5,
-          "y": 6,
-          "facing": 60
-        }
-      ]
-    },
+    { "kind": "sentry", "patrol": [{ "level": 1, "x": 4.5, "y": 6, "wait": 0, "facing": 60 }], "followers": 0 },
     {
       "kind": "officer",
-      "patrol": [
-        {
-          "level": 0,
-          "x": 19,
-          "y": 12.5,
-          "wait": 4,
-          "facing": 200
-        },
-        {
-          "level": 0,
-          "x": 25,
-          "y": 11,
-          "wait": 4,
-          "facing": 0
-        }
-      ]
+      "patrol": [{ "level": 0, "x": 19, "y": 12.5, "wait": 4, "facing": 200 }, { "level": 0, "x": 25, "y": 11, "wait": 4, "facing": 0 }],
+      "followers": 0
     }
   ],
-  "alarms": [
+  "alarms": [{ "level": 0, "x": 13.5, "y": 10 }, { "level": 0, "x": 27.5, "y": 11 }],
+  "objectives": [
     {
-      "level": 0,
-      "x": 13.5,
-      "y": 10
+      "kind": "take",
+      "name": { "fr": "Voler les bandes du poste radio", "en": "Steal the tapes of the radio room" },
+      "optional": false,
+      "item": "tapes",
+      "at": { "level": 0, "x": 19.5, "y": 9.2 }
     },
     {
-      "level": 0,
-      "x": 27.5,
-      "y": 11
-    }
+      "kind": "destroy",
+      "name": { "fr": "Saboter le générateur", "en": "Sabotage the generator" },
+      "optional": false,
+      "target": { "level": 0, "x": 5, "y": 5, "model": "generator", "turn": 0 }
+    },
+    { "kind": "quiet", "name": { "fr": "Aucune alarme", "en": "No alarm" }, "optional": true }
   ],
-  "reinforcements": {
-    "entry": {
-      "level": 0,
-      "x": 16,
-      "y": 2
-    },
-    "count": 3
-  },
-  "extraction": {
-    "level": 0,
-    "shape": {
-      "x": 28,
-      "y": 3,
-      "width": 2.5,
-      "height": 3
-    }
-  },
-  "ground": "grass"
+  "restricted": [{ "level": 0, "shape": { "x": 14, "y": 6, "width": 7, "height": 8 } }],
+  "reinforcements": { "entry": { "level": 0, "x": 16, "y": 2 }, "count": 3 },
+  "extraction": { "level": 0, "shape": { "x": 28, "y": 3, "width": 2.5, "height": 3 } }
 }

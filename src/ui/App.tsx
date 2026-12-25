@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Play } from '../game/play'
+import { readSave } from '../game/saves'
 import { TRAINING_YARD } from '../shared/mission/missions'
 import { type MissionJson, missionSchema } from '../shared/mission/schema'
 import { MissionScreen } from './MissionScreen'
@@ -15,8 +16,17 @@ export const App = () => {
       .then((response) => response.json())
       .then((data) => setMission(missionSchema.parse(data)))
   }, [])
-  const play = useMemo(() => mission && new Play(mission), [mission, round])
+  const play = useMemo(() => mission && new Play(mission, readSave(mission.id, 'auto')), [mission, round])
   if (import.meta.env.DEV) Object.assign(window, { play })
   if (!play) return null
-  return <MissionScreen key={round} play={play} onReplay={() => setRound(round + 1)} />
+  return (
+    <MissionScreen
+      key={round}
+      play={play}
+      onReplay={() => {
+        play.abandon()
+        setRound(round + 1)
+      }}
+    />
+  )
 }

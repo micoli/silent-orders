@@ -26,7 +26,7 @@ export const SEARCH_RADIUS = 5
 export const LOST_SECONDS = 1.5
 export const GUARD_SPEED = { calm: 1.5, suspicion: 1.9, alert: 3.2, search: 2.1 }
 
-export const NOISE = { run: 5, shot: 15 }
+export const NOISE = { run: 5, shot: 15, blast: 20 }
 
 export const GUARD_FIRE = { seconds: 0.7, damage: 34, range: 7 }
 export const ALARM_SECONDS = 45
@@ -35,7 +35,22 @@ export const ALARM_REACH = 25
 
 export const HEALTH = 100
 export const DOWN_SECONDS = 60
-export const REVIVE = { seconds: 4, health: 50 }
+export const REVIVED_HEALTH = 50
 export const STUN_SECONDS = 90
 // How close hands must be: to take down, carry or revive.
 export const ARM_REACH = 0.95
+// An item can lie on the far side of a table, but not behind a wall.
+export const TAKE_REACH = 1.4
+
+export const PISTOL = { damage: 50, drawnSeconds: 3 }
+export const HEAL = 50
+export const SUPPLIES = { bullets: 8, medkits: 1, traps: 2, grenades: 2 }
+export const TRAP_REACH = 0.5
+export const GRENADE = { flight: 1, radius: 2.5, damage: 100 }
+export const CHARGE = { fuse: 20, radius: 3, damage: 100 }
+export const STONE = { heard: 6, seconds: 4 }
+// How long a guard listens to the spy.
+export const TALK_SECONDS = 20
+// How long a guard then ignores more talk, or more stones.
+export const WEARY_SECONDS = { talk: 30, stone: 8 }
+export const OFFICER_EXPOSES = { reach: 4, seconds: 2 }

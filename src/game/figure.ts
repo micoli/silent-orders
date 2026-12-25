@@ -11,9 +11,11 @@ const THICKNESS = 0.16
 const LIMBS = ['leg-left', 'leg-right', 'arm-left', 'arm-right'] as const
 const STRIDE: Record<(typeof LIMBS)[number], number> = { 'leg-left': 0.6, 'leg-right': -0.6, 'arm-left': -0.45, 'arm-right': 0.3 }
 
-const isGuard = (kind: SpecialistKind | GuardKind): kind is GuardKind => kind === 'sentry' || kind === 'patroller' || kind === 'officer'
+type Look = SpecialistKind | GuardKind
 
-const modelOf = (kind: SpecialistKind | GuardKind, era: MissionJson['era']) => {
+const isGuard = (kind: Look): kind is GuardKind => kind === 'sentry' || kind === 'patroller' || kind === 'officer'
+
+const modelOf = (kind: Look, era: MissionJson['era']) => {
   if (!isGuard(kind)) return kind
   return `${kind === 'officer' ? 'officer' : 'guard'}-${era}`
 }
@@ -27,7 +29,7 @@ export class Figure {
   private model = ''
 
   constructor(
-    kind: SpecialistKind | GuardKind,
+    kind: Look,
     private readonly era: MissionJson['era'],
   ) {
     this.group.add(this.posture)
@@ -35,7 +37,7 @@ export class Figure {
   }
 
   // Also changes the outfit of someone who takes a uniform.
-  wear(kind: SpecialistKind | GuardKind): void {
+  wear(kind: Look): void {
     const model = modelOf(kind, this.era)
     if (model === this.model) return
     this.model = model
