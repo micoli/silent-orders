@@ -185,6 +185,28 @@ _Avoid_: Dead, knocked out
 A set of prepared actions, one per specialist at most, all launched at the same moment.
 _Avoid_: Queue, macro, shadow mode
 
+### Sound
+
+**Noise**:
+Something guards can hear, and which may draw them: steps, a run, a shot, an explosion.
+_Avoid_: Sound
+
+**Sound**:
+What a player hears. It never changes what a guard perceives.
+_Avoid_: Noise, audio
+
+**Reply**:
+What a specialist says to their player, such as when accepting or refusing an order. No guard hears it.
+_Avoid_: Bark, acknowledgement, voice line
+
+**Guard talk**:
+The words of a guard, in an invented language that is the same in all eras. Its tone alone tells their state.
+_Avoid_: Dialogue, NPC speech
+
+**Ambience**:
+The sounds of the surroundings of a mission, such as birds, an owl, cattle or distant cars. They tell nothing about the guards.
+_Avoid_: Background noise, music
+
 ### Releases
 
 **Release**:

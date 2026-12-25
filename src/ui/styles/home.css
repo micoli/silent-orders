@@ -414,3 +414,8 @@ input {
     font-size: 84px;
   }
 }
+.title-sound {
+  position: fixed;
+  bottom: var(--bottom);
+  right: var(--right);
+}

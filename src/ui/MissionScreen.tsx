@@ -13,6 +13,7 @@ import { PlanButtons } from './PlanButtons'
 import { Rules } from './Rules'
 import { SaveButtons } from './SaveButtons'
 import { SavesPanel } from './SavesPanel'
+import { SoundControls } from './SoundControls'
 import { StageCanvas } from './StageCanvas'
 import { Status } from './Status'
 import { TeamBar } from './TeamBar'
@@ -99,6 +100,7 @@ export const MissionScreen = ({ play, onReplay, onQuit, onShow, players, extra, 
         >
           {!state.started && json.briefing && <p className="briefing">{json.briefing[language]}</p>}
           {!state.started && <p className="hint">{texts.study}</p>}
+          <SoundControls />
           <Rules open={state.started || json.rank === 0} />
         </Panel>
       )}
@@ -111,6 +113,7 @@ export const MissionScreen = ({ play, onReplay, onQuit, onShow, players, extra, 
           others={[...toSaves, ...(onReplay ? [{ label: texts.restart, onUse: onReplay }] : []), { label: texts.leave, onUse: onQuit }]}
         >
           <p className="hint">{texts.neverPauses}</p>
+          <SoundControls />
           <Rules open />
         </Panel>
       )}

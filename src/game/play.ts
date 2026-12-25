@@ -9,6 +9,8 @@ import { type Medal, medalsOf } from '../shared/world/medals'
 import { isFull, lastNamed, type SaveOutline } from '../shared/world/saveTree'
 import type { Specialist, Uniform } from '../shared/world/specialist'
 import type { Outcome, World } from '../shared/world/world'
+import type { Situation } from '../sound/catalog'
+import { Soundscape } from '../sound/soundscape'
 import type { Driver } from './driver'
 import { listenGestures } from './gestures'
 import { LessonDriver, type LessonStep } from './lesson'
@@ -92,6 +94,9 @@ export class Play {
   private readonly guide: LessonDriver | null
   private readonly listeners = new Set<() => void>()
   private stage: Stage | null = null
+  private soundscape: Soundscape | null = null
+  // The last order of a lesson that was answered.
+  private answered = -1
   private selected = 0
   private viewed = 0
   private followed = 0
@@ -139,6 +144,7 @@ export class Play {
   attach(canvas: HTMLCanvasElement): () => void {
     const stage = new Stage(canvas, this.mission)
     this.stage = stage
+    this.soundscape = new Soundscape(this.mission)
     stage.centreOn(this.current)
     const release = listenGestures(canvas, {
       tap: (at, touch, double) => this.tap(at, touch ? 'touch' : 'mouse', double),
@@ -168,6 +174,8 @@ export class Play {
       release()
       stage.dispose()
       this.stage = null
+      this.soundscape?.dispose()
+      this.soundscape = null
     }
   }
 
@@ -199,6 +207,7 @@ export class Play {
     this.selected = index
     this.disarm()
     this.follow()
+    if (!this.paused && this.current.condition === 'up' && this.driver.owns(this.current.kind)) this.reply('select')
     this.refresh()
   }
 
@@ -281,8 +290,10 @@ export class Play {
     }
     this.disarm()
     const candidates = this.world.targetsFor(this.current.kind, ability)
-    if (!this.isAimedAtGround(ability) && !candidates.length) this.say('noTarget')
-    else {
+    if (!this.isAimedAtGround(ability) && !candidates.length) {
+      this.say('noTarget')
+      this.reply('refuse')
+    } else {
       this.armed = ability
       // Nothing to choose from.
       if (candidates.length === 1 && ABILITIES[ability].on !== 'guard') this.choose({ do: ability, target: candidates[0]!.target })
@@ -349,7 +360,13 @@ export class Play {
   // Asks for it now, or keeps it for the plan.
   private perform(command: Command): boolean {
     const { kind } = this.current
-    return this.driver.request(this.planning ? { do: 'prepare', kind, command } : { do: 'order', kind, command })
+    const accepted = this.driver.request(this.planning ? { do: 'prepare', kind, command } : { do: 'order', kind, command })
+    if (this.driver.owns(kind)) this.reply(accepted ? 'accept' : 'refuse')
+    return accepted
+  }
+
+  private reply(situation: Situation): void {
+    this.soundscape?.reply(this.world, this.current.kind, situation)
   }
 
   private isAimedAtGround(ability: Ability): boolean {
@@ -456,6 +473,15 @@ export class Play {
       },
       seconds,
     )
+    this.soundscape?.update({
+      world,
+      ear: stage.ear,
+      centre: { ...stage.centre, z: heightOf(this.viewed) },
+      seconds,
+      paused: this.paused,
+      hurried: !!this.guide?.hurried,
+      owns: (kind) => this.driver.owns(kind),
+    })
   }
 
   // Shows an order as if the player were about to give it, and keeps who gets it in view.
@@ -463,6 +489,10 @@ export class Play {
     const step = steps[index]
     if (!step) return
     this.selected = this.world.specialists.findIndex(({ kind }) => kind === step.who)
+    if (!reading && index !== this.answered) {
+      this.answered = index
+      this.reply('accept')
+    }
     this.disarm()
     if (reading && 'target' in step.command) {
       this.armed = step.command.do

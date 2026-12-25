@@ -1,0 +1,198 @@
+import { distance } from '../shared/geometry/polygon'
+import type { Mission } from '../shared/mission/compile'
+import type { SpecialistKind } from '../shared/mission/schema'
+import { heightOf } from '../shared/world/body'
+import type { Guard } from '../shared/world/guard'
+import { ALARM_SECONDS } from '../shared/world/rules'
+import type { World } from '../shared/world/world'
+import { ambienceOf } from './ambience'
+import { type EffectName, type GuardSituation, guardTalkOf, replyOf, type Situation, SOUNDS, type SoundName } from './catalog'
+import { type Cue, Cues, type Place } from './cues'
+import { EARSHOT, isHeard } from './earshot'
+import { GuardTalkPace } from './guardTalkPace'
+import { ReplyPace } from './replies'
+import { soundSettings } from './settings'
+import { type Ear, type Speaker, speaker } from './speaker'
+import { SurroundingCalls } from './surroundingCalls'
+
+export interface Moment {
+  world: World
+  ear: Ear
+  centre: Place
+  seconds: number
+  paused: boolean
+  // Whether time runs too fast for every step to be heard.
+  hurried: boolean
+  owns: (kind: SpecialistKind) => boolean
+}
+
+const SIREN = { loud: 0.16, quiet: 0.045, loudSeconds: 5 }
+const CHATTER_REST = { least: 30, most: 70 }
+// Each guard has a pitch of their own, and no two steps are quite the same.
+const GUARD_PITCHES = [1, 0.93, 1.06, 0.97, 1.1]
+const STEP_SPREAD = 0.12
+// Machines that hum: how long their sound lasts before it is played over itself, and how far it carries, in cells.
+const HUMS: Partial<Record<string, { name: EffectName; seconds: number; reach: number }>> = {
+  generator: { name: 'generator', seconds: 3.5, reach: 14 },
+  radio: { name: 'radio', seconds: 3.2, reach: 9 },
+}
+const MOST_HUMS = 2
+
+// How soon a guard the spy talks to answers.
+const ANSWER_SECONDS = 2
+
+const chatterRest = () => CHATTER_REST.least + Math.random() * (CHATTER_REST.most - CHATTER_REST.least)
+
+// All a player hears of a mission. It only looks at the world, and never changes it.
+export class Soundscape {
+  private readonly cues = new Cues()
+  private readonly pace = new ReplyPace()
+  private readonly talkPace = new GuardTalkPace()
+  private readonly calls: SurroundingCalls
+  private readonly hums: { at: Place; name: EffectName; seconds: number; reach: number; left: number }[]
+  private readonly stopTalk = new Map<number, () => void>()
+  private stopReply: (() => void) | null = null
+  private clock = 0
+  private untilChatter = chatterRest()
+  private silent = true
+  private prepared = false
+  private broken = false
+
+  constructor(
+    private readonly mission: Mission,
+    private readonly out: Speaker = speaker,
+  ) {
+    this.calls = new SurroundingCalls(out, ambienceOf(mission))
+    this.hums = mission.levels.flatMap(({ index, furniture }) =>
+      furniture.flatMap(({ model, x, y }) => {
+        const hum = HUMS[model]
+        return hum ? [{ ...hum, at: { x, y, z: heightOf(index) }, left: Math.random() * hum.seconds }] : []
+      }),
+    )
+  }
+
+  update(moment: Moment): void {
+    this.attempt(() => this.follow(moment))
+  }
+
+  private follow({ world, ear, centre, seconds, paused, hurried, owns }: Moment): void {
+    const cues = this.cues.read(world)
+    this.prepared ||= this.out.prepare(this.needed())
+    this.out.listen(ear)
+    const over = world.outcome !== 'playing'
+    if (paused || over) this.hush()
+    for (const cue of cues) if (!hurried || !isStep(cue)) this.play(cue, world, owns)
+    if (paused || over) return
+    this.silent = false
+    this.clock += seconds
+    this.calls.advance(seconds, centre)
+    this.ring(world.alarmLeft)
+    this.hum(seconds, centre)
+    this.chat(world, seconds)
+  }
+
+  // What a specialist answers to their own player.
+  reply(world: World, kind: SpecialistKind, situation: Situation): void {
+    this.attempt(() => this.answer(world, kind, situation))
+  }
+
+  // Better a silent game than one that stops.
+  private attempt(action: () => void): void {
+    if (this.broken) return
+    try {
+      action()
+    } catch (error) {
+      this.broken = true
+      console.error('The sound stopped working', error)
+    }
+  }
+
+  private answer(world: World, kind: SpecialistKind, situation: Situation): void {
+    if (!this.pace.allows(situation, this.clock, soundSettings().talk.team)) return
+    const name = replyOf(kind, situation, isWhispering(world, kind))
+    if (!name) return
+    this.stopReply?.()
+    this.stopReply = this.out.play(name, null)
+  }
+
+  dispose(): void {
+    this.silent = false
+    this.attempt(() => this.hush())
+  }
+
+  private needed(): SoundName[] {
+    const { calls } = ambienceOf(this.mission)
+    const speaking = ['guard', ...this.mission.team.map(({ specialist }) => specialist)]
+    return [...SOUNDS]
+      .filter(([name, { channel }]) => {
+        if (channel === 'effects') return true
+        return channel === 'ambience' ? calls.some((call) => call === name) : speaking.some((who) => name.startsWith(who))
+      })
+      .map(([name]) => name)
+  }
+
+  private hush(): void {
+    if (this.silent) return
+    this.silent = true
+    this.out.silence()
+  }
+
+  private play(cue: Cue, world: World, owns: Moment['owns']): void {
+    if (cue.kind === 'sound') return void this.out.play(cue.name, cue.at, isStep(cue) ? 1 + (Math.random() - 0.5) * STEP_SPREAD : 1)
+    if (cue.kind === 'talk') return this.talk(cue.guard, cue.situation, cue.at)
+    if (cue.situation === 'done' && !owns(cue.who)) return
+    this.answer(world, cue.who, cue.situation)
+  }
+
+  // A guard who has something new to say stops what they were saying.
+  private talk(guard: number, situation: GuardSituation, at: Place): void {
+    if (!this.talkPace.allows(guard, situation, this.clock, soundSettings().talk.guards)) return
+    this.stopTalk.get(guard)?.()
+    const stop = this.out.play(guardTalkOf(guard, situation), { ...at, z: at.z + 1.5 }, GUARD_PITCHES[guard % GUARD_PITCHES.length])
+    if (stop) this.stopTalk.set(guard, stop)
+  }
+
+  private chat(world: World, seconds: number): void {
+    const talkers = world.guards.filter((guard) => guard.condition === 'up' && guard.state === 'calm' && isHeard(world, guard))
+    const entertained = talkers.find((guard) => isListening(world, guard))
+    this.untilChatter -= seconds
+    if (entertained) this.untilChatter = Math.min(this.untilChatter, ANSWER_SECONDS)
+    if (this.untilChatter > 0) return
+    this.untilChatter = chatterRest()
+    const guard = entertained ?? talkers[Math.floor(Math.random() * talkers.length)]
+    if (guard) this.talk(guard.id, 'chatter', guard)
+  }
+
+  private ring(left: number): void {
+    const level = left > ALARM_SECONDS - SIREN.loudSeconds ? SIREN.loud : left > 0 ? SIREN.quiet : 0
+    this.out.setDrone('siren', level)
+  }
+
+  private hum(seconds: number, centre: Place): void {
+    for (const hum of this.hums) hum.left -= seconds
+    const close = this.hums
+      .map((hum) => ({ hum, gap: distance(hum.at, centre) }))
+      .filter(({ hum, gap }) => gap <= hum.reach)
+      .sort((a, b) => a.gap - b.gap)
+      .slice(0, MOST_HUMS)
+    for (const { hum } of close) {
+      if (hum.left > 0) continue
+      hum.left = hum.seconds
+      this.out.play(hum.name, hum.at)
+    }
+  }
+}
+
+const isListening = (world: World, { id }: Guard) =>
+  world.specialists.some(({ order, worked }) => order?.do === 'talk' && worked > 0 && 'guard' in order.target && order.target.guard === id)
+
+const isStep = (cue: Cue) => cue.kind === 'sound' && (cue.name.startsWith('step-') || cue.name.startsWith('crawl-'))
+
+// Lying down or close to a guard, one lowers one's voice.
+const isWhispering = (world: World, kind: SpecialistKind): boolean => {
+  const who = world.specialists.find((each) => each.kind === kind)
+  if (!who) return false
+  return (
+    who.crawling || world.guards.some((guard) => guard.condition === 'up' && Math.hypot(distance(who, guard), who.z - guard.z) <= EARSHOT)
+  )
+}

@@ -4,6 +4,7 @@ import { language, texts } from '../i18n/texts'
 import { currentRelease, operationOf } from '../releases/release'
 import { MISSIONS } from '../shared/mission/missions'
 import { MainMenu } from './MainMenu'
+import { MuteButton } from './MuteButton'
 
 interface Props {
   onPlay: (mission: string) => void
@@ -19,6 +20,9 @@ export const Title = ({ onPlay, onOperations, onTogether, onNews, onInstall }: P
   const next = kept ?? MISSIONS.find(({ id }) => !medalsWon(id)) ?? MISSIONS[0]!
   return (
     <div className="title">
+      <div className="title-sound">
+        <MuteButton />
+      </div>
       <h1>
         <span>Silent</span>
         <span>Orders</span>
