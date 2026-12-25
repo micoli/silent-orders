@@ -2,6 +2,7 @@ import type { Arrival as BaseArrival, Protocol } from '@micoli/p2p-game'
 import { z } from 'zod'
 import { SPECIALISTS, type SpecialistKind } from '../shared/mission/schema'
 import { commandSchema } from '../shared/world/commands'
+import { NAME_LENGTH, type SaveOutline, type SaveTree } from '../shared/world/saveTree'
 import type { WorldState } from '../shared/world/world'
 
 export interface Arrival extends BaseArrival {
@@ -10,6 +11,7 @@ export interface Arrival extends BaseArrival {
 }
 
 const kind = z.enum(SPECIALISTS)
+const save = z.number().int()
 
 // Whatever comes from another machine is checked before the host acts on it.
 export const actionSchema = z.discriminatedUnion('do', [
@@ -22,7 +24,9 @@ export const actionSchema = z.discriminatedUnion('do', [
   z.strictObject({ do: z.literal('prepare'), kind, command: commandSchema.nullable() }),
   z.strictObject({ do: z.literal('launch') }),
   z.strictObject({ do: z.literal('save') }),
-  z.strictObject({ do: z.literal('load') }),
+  z.strictObject({ do: z.literal('load'), save }),
+  z.strictObject({ do: z.literal('rename'), save, name: z.string().max(NAME_LENGTH) }),
+  z.strictObject({ do: z.literal('remove'), save }),
 ])
 export type Action = z.infer<typeof actionSchema>
 
@@ -36,12 +40,17 @@ export interface Player {
 
 export type Owners = Partial<Record<SpecialistKind, string>>
 
+// The save a player asks the others to load, and who agrees.
+export interface Proposal {
+  save: number
+  votes: string[]
+}
+
 interface Shared {
   mission: string
   players: Player[]
   owners: Owners
-  // Who asks to load the last save.
-  votes: string[]
+  proposal: Proposal | null
 }
 
 export interface Snapshot extends Shared {
@@ -49,7 +58,7 @@ export interface Snapshot extends Shared {
   host: string
   // How many times a mission was started, so that a new one is told from the one before.
   round: number
-  canLoad: boolean
+  saves: SaveOutline
   // Null before the mission starts.
   world: WorldState | null
 }
@@ -57,7 +66,7 @@ export interface Snapshot extends Shared {
 export interface GameSave extends Shared {
   round: number
   world: WorldState | null
-  kept: WorldState | null
+  tree: SaveTree
 }
 
 export interface GameProtocol extends Protocol {

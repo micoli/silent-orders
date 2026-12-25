@@ -2,6 +2,7 @@ import type { Notice, PlayState } from '../game/play'
 import type { MissionJson, SpecialistKind } from '../shared/mission/schema'
 import type { Ability, AbilityRule } from '../shared/world/commands'
 import type { Medal } from '../shared/world/medals'
+import { MAX_NAMED } from '../shared/world/saveTree'
 
 type Summary = NonNullable<PlayState['summary']>
 
@@ -86,7 +87,7 @@ const fr = {
   handOver: 'Confier ce spécialiste',
   medals: { fast: 'Rapide', ghost: 'Fantôme', bloodless: 'Sans mort' } satisfies Record<Medal, string>,
   eras: { '1943': '1943', 'cold-war': 'Guerre froide', '2020s': 'Années 2020' },
-  votes: (count: number, present: number) => `Recharger la sauvegarde ? ${count}/${present}`,
+  votes: (save: string, count: number, present: number) => `Recharger « ${save} » ? ${count}/${present}`,
   won: 'Mission accomplie',
   lost: 'Mission échouée',
   help: [
@@ -111,6 +112,7 @@ const fr = {
     gone: 'Impossible maintenant',
     notYours: 'Ce spécialiste est joué par quelqu’un d’autre',
     saved: 'Partie sauvegardée',
+    savesFull: `${MAX_NAMED} sauvegardes nommées : effaces-en une`,
     notSaved: 'Sauvegarde impossible',
     loaded: 'Partie rechargée',
   } satisfies Record<Notice, string>,
@@ -128,7 +130,18 @@ const fr = {
   launch: 'Lancer le plan',
   forget: 'Oublier',
   save: 'Sauvegarder',
-  load: 'Recharger la sauvegarde',
+  saves: 'Sauvegardes',
+  noSave: 'Aucune sauvegarde pour cette mission.',
+  objectivesDone: (done: number, count: number) => `${done}/${count} ${count > 1 ? 'objectifs' : 'objectif'}`,
+  automatic: 'automatique',
+  playedFrom: 'position actuelle',
+  foldBranch: 'Replier ou déplier la branche',
+  loadThis: 'Charger',
+  propose: 'Proposer de charger',
+  rename: 'Renommer',
+  saveNameLabel: 'Nom de la sauvegarde',
+  remove: 'Supprimer',
+  confirmRemoval: 'Confirmer la suppression',
   cancel: 'Annuler',
   abilities: {
     knife: 'Couteau',
@@ -248,7 +261,7 @@ const en: Texts = {
   handOver: 'Hand this specialist over',
   medals: { fast: 'Fast', ghost: 'Ghost', bloodless: 'No death' },
   eras: { '1943': '1943', 'cold-war': 'Cold War', '2020s': '2020s' },
-  votes: (count, present) => `Load the save? ${count}/${present}`,
+  votes: (save, count, present) => `Load “${save}”? ${count}/${present}`,
   won: 'Mission accomplished',
   lost: 'Mission failed',
   help: [
@@ -273,6 +286,7 @@ const en: Texts = {
     gone: 'Not possible now',
     notYours: 'Someone else plays this specialist',
     saved: 'Game saved',
+    savesFull: `${MAX_NAMED} named saves: delete one first`,
     notSaved: 'The game could not be saved',
     loaded: 'Game loaded',
   },
@@ -290,7 +304,18 @@ const en: Texts = {
   launch: 'Launch the plan',
   forget: 'Forget',
   save: 'Save',
-  load: 'Load the last save',
+  saves: 'Saves',
+  noSave: 'No save for this mission.',
+  objectivesDone: (done, count) => `${done}/${count} ${count > 1 ? 'objectives' : 'objective'}`,
+  automatic: 'automatic',
+  playedFrom: 'current position',
+  foldBranch: 'Fold or unfold the branch',
+  loadThis: 'Load',
+  propose: 'Propose to load',
+  rename: 'Rename',
+  saveNameLabel: 'Name of the save',
+  remove: 'Delete',
+  confirmRemoval: 'Confirm deletion',
   cancel: 'Cancel',
   abilities: {
     knife: 'Knife',

@@ -2,6 +2,7 @@ import type { GameSession, GameState } from '../net/gameSession'
 import type { Snapshot } from '../net/protocol'
 import type { Mission } from '../shared/mission/compile'
 import type { SpecialistKind } from '../shared/mission/schema'
+import type { SaveOutline } from '../shared/world/saveTree'
 import { World } from '../shared/world/world'
 import { type Bodies, bodiesOf, type Driver, type Request } from './driver'
 
@@ -27,8 +28,8 @@ export class SharedDriver implements Driver {
     this.before = bodiesOf(this.world)
   }
 
-  get canLoad(): boolean {
-    return this.snapshot.canLoad
+  get saves(): SaveOutline {
+    return this.snapshot.saves
   }
 
   owns(kind: SpecialistKind): boolean {

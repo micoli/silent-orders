@@ -7,6 +7,7 @@ import { compile } from '../shared/mission/compile'
 import { missionById } from '../shared/mission/missions'
 import { HandOver } from './HandOver'
 import { MissionScreen } from './MissionScreen'
+import { saveName } from './saveName'
 import { VoteButton } from './VoteButton'
 
 interface Props {
@@ -19,13 +20,13 @@ export const SharedMission = ({ session, snapshot, onLeave }: Props) => {
   const { driver, play } = useMemo(() => {
     const json = missionById(snapshot.mission)!
     const driver = new SharedDriver(compile(json), session, snapshot)
-    return { driver, play: new Play(json, null, driver) }
+    return { driver, play: new Play(json, driver) }
   }, [session, snapshot.round])
   useEffect(() => driver.connect(), [driver])
   const state = useSyncExternalStore(play.subscribe, play.getState)
   if (import.meta.env.DEV) Object.assign(window, { play })
 
-  const { players, owners, host, selfId, votes } = snapshot
+  const { players, owners, host, selfId, proposal, saves } = snapshot
   const hosting = host === selfId
   const names = Object.fromEntries(
     Object.entries(owners).map(([kind, id]) => {
@@ -34,17 +35,27 @@ export const SharedMission = ({ session, snapshot, onLeave }: Props) => {
     }),
   )
   const others = players.filter(({ id, away }) => id !== selfId && !away)
+  const proposed = saves.saves.find(({ id }) => id === proposal?.save)
   return (
     <MissionScreen
       play={play}
       players={names}
       onReplay={hosting ? () => session.act({ do: 'start' }) : undefined}
       onQuit={hosting ? () => session.act({ do: 'lobby' }) : onLeave}
+      vote={
+        proposal &&
+        proposed && (
+          <VoteButton
+            save={saveName(proposed, play.json.objectives)}
+            count={proposal.votes.length}
+            present={others.length + 1}
+            voted={proposal.votes.includes(selfId)}
+            onVote={() => play.load(proposal.save)}
+          />
+        )
+      }
       extra={
         <div className="shared">
-          {votes.length > 0 && (
-            <VoteButton count={votes.length} present={others.length + 1} voted={votes.includes(selfId)} onVote={() => play.load()} />
-          )}
           <HandOver
             kind={state.team[state.selected]!.kind}
             owner={players.find(({ id }) => id === owners[state.team[state.selected]!.kind])}

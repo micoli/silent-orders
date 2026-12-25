@@ -1,6 +1,7 @@
 import type { SpecialistKind } from '../shared/mission/schema'
 import type { Command } from '../shared/world/commands'
 import type { Guard } from '../shared/world/guard'
+import type { SaveOutline } from '../shared/world/saveTree'
 import type { Specialist } from '../shared/world/specialist'
 import type { World } from '../shared/world/world'
 
@@ -9,7 +10,9 @@ export type Request =
   | { do: 'prepare'; kind: SpecialistKind; command: Command | null }
   | { do: 'launch' }
   | { do: 'save' }
-  | { do: 'load' }
+  | { do: 'load'; save: number }
+  | { do: 'rename'; save: number; name: string }
+  | { do: 'remove'; save: number }
 
 export interface Bodies {
   specialists: Specialist[]
@@ -21,7 +24,7 @@ export interface Driver {
   readonly world: World
   // Where everyone was one step earlier, to draw what happens in between.
   readonly before: Bodies
-  readonly canLoad: boolean
+  readonly saves: SaveOutline
   // Whether time belongs to several players, and so never stops.
   readonly shared: boolean
   // Whether this player gives orders to a specialist.
@@ -30,6 +33,10 @@ export interface Driver {
   advance: (seconds: number) => number
   // Returns whether it can be done, as far as this machine knows.
   request: (request: Request) => boolean
+  // Keeps the game for later. Absent when someone else does.
+  leave?: () => void
+  // Gives the game up: it is not gone on with next time.
+  abandon?: () => void
 }
 
 export const bodiesOf = ({ specialists, guards }: World): Bodies => ({

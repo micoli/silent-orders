@@ -1,5 +1,6 @@
 .panel {
   position: fixed;
+  z-index: 2;
   inset: 0;
   display: grid;
   place-items: center;
@@ -93,4 +94,62 @@
   .report {
     font-size: 15px;
   }
+}
+.save-line {
+  display: flex;
+  align-items: center;
+}
+.save {
+  border-top: 1px solid #28241b2e;
+}
+.save.current {
+  box-shadow: -4px 0 0 var(--red);
+}
+.save.on {
+  background: #28241b14;
+}
+.save-name {
+  flex: 1;
+  min-width: 0;
+  min-height: 48px;
+  padding: 6px 10px;
+  text-align: left;
+}
+.save-name strong,
+.save-name small {
+  display: block;
+  overflow-wrap: anywhere;
+}
+.save-name small {
+  font: 13px / 1.4 var(--typed);
+  color: #5d543f;
+}
+.automatic .save-name strong {
+  font-weight: 400;
+  opacity: 0.75;
+}
+.fold {
+  width: 44px;
+  height: 44px;
+}
+.save-actions,
+.rename {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 16px;
+  padding: 0 10px 4px;
+}
+.save-actions button,
+.rename button {
+  min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.save-actions .grave {
+  color: var(--red);
+}
+.rename input {
+  min-height: 44px;
+  background: #fff6;
+  font-size: 17px;
 }

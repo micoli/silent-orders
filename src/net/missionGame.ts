@@ -3,6 +3,17 @@ import { compile } from '../shared/mission/compile'
 import { MISSIONS, missionById } from '../shared/mission/missions'
 import type { SpecialistKind } from '../shared/mission/schema'
 import { TICK_SECONDS } from '../shared/world/rules'
+import {
+  addAutomatic,
+  addNamed,
+  EMPTY_TREE,
+  isAutomaticDue,
+  loadSave,
+  outlineOf,
+  removeSave,
+  renameSave,
+  type SaveTree,
+} from '../shared/world/saveTree'
 import { World } from '../shared/world/world'
 import { lighten } from './lighten'
 import {
@@ -13,6 +24,7 @@ import {
   type GameSave,
   type Owners,
   type Player,
+  type Proposal,
   type Snapshot,
 } from './protocol'
 
@@ -28,10 +40,10 @@ export class MissionGame implements HostGame<GameProtocol> {
   private mission = MISSIONS[0]!.id
   private players: Player[] = []
   private owners: Owners = {}
-  private votes: string[] = []
+  private proposal: Proposal | null = null
   private round = 0
   private world: World | null = null
-  private kept: GameSave['kept'] = null
+  private tree: SaveTree = EMPTY_TREE
   private host = ''
   private owed = 0
   private changes = 0
@@ -54,6 +66,7 @@ export class MissionGame implements HostGame<GameProtocol> {
     while (this.owed >= TICK_SECONDS) {
       this.world.step(TICK_SECONDS)
       this.owed -= TICK_SECONDS
+      if (isAutomaticDue(this.tree, this.world)) this.keep(addAutomatic(this.tree, this.world, Date.now(), this.proposal?.save))
     }
   }
 
@@ -75,7 +88,7 @@ export class MissionGame implements HostGame<GameProtocol> {
   // During a mission the place stays, and anyone may take over the specialists.
   disconnect(id: string): void {
     this.changes++
-    this.votes = this.votes.filter((voter) => voter !== id)
+    this.withdraw(id)
     if (this.world) this.setAway(id, true)
     else this.forget(id)
   }
@@ -120,15 +133,20 @@ export class MissionGame implements HostGame<GameProtocol> {
       case 'launch':
         return this.world?.launch()
       case 'save':
-        return this.keep()
+        return this.addNamedSave()
       case 'load':
-        return this.vote(id)
+        return this.vote(id, action.save)
+      case 'rename':
+        return this.keep(renameSave(this.tree, action.save, action.name))
+      case 'remove':
+        if (id === this.host) this.remove(action.save)
+        return
     }
   }
 
   snapshotFor(id: string): Snapshot {
-    const { mission, players, owners, votes, round, host, kept, world } = this
-    return { selfId: id, host, mission, players, owners, votes, round, canLoad: kept !== null, world: world && lighten(world.save()) }
+    const { mission, players, owners, proposal, round, host, tree, world } = this
+    return { selfId: id, host, mission, players, owners, proposal, round, saves: outlineOf(tree), world: world && lighten(world.save()) }
   }
 
   successor(): string | null {
@@ -141,8 +159,8 @@ export class MissionGame implements HostGame<GameProtocol> {
   }
 
   save(): GameSave {
-    const { mission, players, owners, votes, round, kept, world } = this
-    return structuredClone({ mission, players, owners, votes, round, kept, world: world?.save() ?? null })
+    const { mission, players, owners, proposal, round, tree, world } = this
+    return structuredClone({ mission, players, owners, proposal, round, tree, world: world?.save() ?? null })
   }
 
   private playerOf(id: string): Player | undefined {
@@ -171,7 +189,7 @@ export class MissionGame implements HostGame<GameProtocol> {
     this.changes++
   }
 
-  // Also starts the mission over. Specialists nobody chose go to whoever has the fewest.
+  // Also starts the mission over, in a new branch. Specialists nobody chose go to whoever has the fewest.
   private start(): void {
     const playing = this.players.filter(({ away }) => !away)
     if (!playing.length) return
@@ -182,15 +200,15 @@ export class MissionGame implements HostGame<GameProtocol> {
       this.owners[kind] = playing.reduce((least, player) => (held(player.id) < held(least.id) ? player : least)).id
     }
     this.world = new World(compile(missionById(this.mission)!))
-    Object.assign(this, { kept: null, votes: [], owed: 0 })
+    Object.assign(this, { tree: { ...this.tree, current: null }, proposal: null, owed: 0 })
     this.round++
     this.changes++
   }
 
   private backToLobby(): void {
     this.world = null
-    this.kept = null
-    this.votes = []
+    this.tree = EMPTY_TREE
+    this.proposal = null
     for (const { id, away } of this.players) if (away) this.forget(id)
     this.changes++
   }
@@ -212,25 +230,41 @@ export class MissionGame implements HostGame<GameProtocol> {
     this.changes++
   }
 
-  private keep(): void {
-    if (this.world?.outcome !== 'playing') return
-    this.world.saves++
-    this.kept = this.world.save()
-    this.votes = []
+  private keep(tree: SaveTree): void {
+    this.tree = tree
     this.changes++
   }
 
-  // A second vote takes the first one back.
-  private vote(id: string): void {
-    if (!this.world || !this.kept) return
-    this.votes = this.votes.includes(id) ? this.votes.filter((voter) => voter !== id) : [...this.votes, id]
+  private addNamedSave(): void {
+    if (this.world?.outcome !== 'playing') return
+    this.world.saves++
+    const added = addNamed(this.tree, this.world, Date.now())
+    if (added) this.keep(added)
+    else this.world.saves--
+  }
+
+  private remove(save: number): void {
+    if (this.proposal?.save === save) this.proposal = null
+    this.keep(removeSave(this.tree, save))
+  }
+
+  private withdraw(id: string): void {
+    if (!this.proposal) return
+    const votes = this.proposal.votes.filter((voter) => voter !== id)
+    this.proposal = votes.length ? { ...this.proposal, votes } : null
+  }
+
+  // Proposing another save replaces the proposal. A second vote takes the first one back.
+  private vote(id: string, save: number): void {
+    if (!this.world || !this.tree.saves.some((each) => each.id === save)) return
     this.changes++
+    const votes = this.proposal?.save === save ? this.proposal.votes : []
+    if (votes.includes(id)) return this.withdraw(id)
+    this.proposal = { save, votes: [...votes, id] }
     const present = this.players.filter(({ away }) => !away).length
-    if (this.votes.length <= present / 2) return
-    const { saves } = this.world
-    this.world.adopt(structuredClone(this.kept))
-    this.world.saves = Math.max(saves, this.kept.saves)
-    this.votes = []
+    if (this.proposal.votes.length <= present / 2) return
+    this.keep(loadSave(this.tree, this.world, save, Date.now())!)
+    this.proposal = null
   }
 }
 

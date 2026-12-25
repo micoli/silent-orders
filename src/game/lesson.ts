@@ -2,6 +2,7 @@ import type { Mission } from '../shared/mission/compile'
 import type { SpecialistKind } from '../shared/mission/schema'
 import type { Command } from '../shared/world/commands'
 import { TICK_SECONDS } from '../shared/world/rules'
+import { EMPTY_TREE } from '../shared/world/saveTree'
 import { World } from '../shared/world/world'
 import { type Bodies, bodiesOf, type Driver } from './driver'
 import trainingYard from './lessons/training-yard.json'
@@ -27,7 +28,7 @@ export class LessonDriver implements Driver {
   readonly world: World
   before: Bodies
   readonly shared = false
-  readonly canLoad = false
+  readonly saves = EMPTY_TREE
   private tick = 0
   private given = 0
   private owed = 0

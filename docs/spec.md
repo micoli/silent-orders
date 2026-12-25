@@ -65,7 +65,17 @@ Kept in a single rules file and tuned by playing.
 - A specialist can be handed over during the mission, and taken over when its player disconnects.
 - A plan holds one prepared action per specialist, all launched together by any player. It works the same alone or together.
 - Time never stops or slows when several players are in the mission. Alone, the game can be paused, and slows to 30% while aiming.
-- Quick save is free. Any player can save; loading needs a majority of the players, so both when they are two.
+- Saving is free. Any player can save and rename a save; only the host deletes one. Loading needs a majority of the players, so both when they are two: a player proposes a save, which is their vote, and a new proposal replaces the one before.
+
+## Saves
+
+- The saves of a mission form a tree ([ADR 0011](adr/0011-saves-form-a-bounded-tree.md)): the parent of a save is the one the mission was being played from. The screen indents only where the tree forks, and branches can be folded.
+- A named save is made at once, without a question, and called after the time played and the last objective reached. It can be renamed later; renaming an automatic save makes it a named one.
+- An automatic save is added when an objective is reached and after 60 s of play since the last save, but never while a guard is in alert or a specialist is down: it waits for things to settle. One is also added when leaving and before loading another save, whatever the situation, unless nothing was played since the last save or the mission is over.
+- A tree keeps 20 named and 10 automatic saves. The oldest automatic one makes room; past 20 named ones, saving is refused with a short message.
+- Deleting a save keeps those that came after it, which move up to its parent.
+- Restarting starts a new branch. A mission goes on from its last save, unless it was won or restarted.
+- The tree of a shared game is apart from the host's own. It follows the game to the next host and is gone once back in the lobby.
 
 ## Controls
 
@@ -104,7 +114,7 @@ Format: [ADR 0004](adr/0004-a-mission-format-of-its-own.md). Objectives combine 
 
 Every mission is proved winnable by one person before it is accepted: a simulated player gives one order at a time, at most 30 a minute, without pausing, with the delay and the imprecision of a hand. The orders of a won game are kept and replayed by the tests, which also check that rushing without a look at the guards does not win unnoticed. See [ADR 0010](adr/0010-missions-are-proved-by-a-simulated-player.md).
 
-The debrief shows time, alarms, guards taken down and saves, with three medals: fast, ghost, no death. Nothing is unlocked.
+The debrief shows time, alarms, guards taken down and named saves, with three medals: fast, ghost, no death. Nothing is unlocked.
 
 ### The twenty missions
 
@@ -131,7 +141,7 @@ The mission check guarantees that every objective can be reached with the team's
 - TypeScript, React, Three.js, Vite, Vitest, Biome; `@micoli/p2p-game` for the network. Published on GitHub Pages, in French and English, under the MIT licence.
 - Rules are pure TypeScript, tested without a browser. No rule in the interface or the rendering.
 - The host holds the only authoritative world, simulated at 20 Hz, which can be saved and restored for host migration.
-- `@micoli/p2p-game` keeps the whole hosted game on the device of the host, who finds it again by opening the same address within a day. The quick save of the players is part of that game.
+- `@micoli/p2p-game` keeps the whole hosted game on the device of the host, who finds it again by opening the same address within a day. The save tree of the players is part of that game.
 - Sight is exact in three dimensions and paths stay on a grid ([ADR 0006](adr/0006-exact-sight-and-paths-on-a-grid.md)). Paths use A* across levels, replacing the full grid search of Heist City.
 - A phone can host. A computer is preferred as successor, and the screen stays on during a mission. Alone, leaving the app pauses and saves.
 - Target: 30 frames per second on a four-year-old mid-range phone, 60 on a computer, with 25 guards on a map of 80 × 60 cells.
