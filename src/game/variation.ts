@@ -1,5 +1,6 @@
 import * as THREE from 'three'
 import type { Placed } from './props'
+import { VARIANTS, variantName } from './variants'
 
 // How far each may turn from its place, in radians: any way for the round ones, barely for those whose footprint is longer than wide.
 const FREE = Math.PI
@@ -23,6 +24,8 @@ export const chance = (x: number, y: number, salt: number): number => {
   const value = Math.sin(x * 127.1 + y * 311.7 + salt * 74.7) * 43758.5453
   return value - Math.floor(value)
 }
+
+export const variantOf = ({ model, x, y }: Placed): string => variantName(model, Math.floor(chance(x, y, 10) * (VARIANTS[model] ?? 1)))
 
 export interface Variation {
   angle: number

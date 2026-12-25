@@ -1,37 +1,13 @@
 import { box, corners, cyl, legs, shift, spread, tube } from '../kit.ts'
+import { bareTree, broadleaf, fir, palmTree, shrub, trimmedHedge } from '../plants.ts'
 
-const fir = (x: number, y: number, h: number, snowy = false) => [
-  cyl(x, y, 0, 0.12, h * 0.3, 'wood_dark', 6),
-  ...spread([0, 1, 2], (i) => [
-    cyl(x, y, h * (0.22 + i * 0.24), 0.85 - i * 0.2, h * 0.34, i % 2 ? 'leaf' : 'leaf_dark', 7, 0.06),
-    ...(snowy ? [cyl(x, y, h * (0.42 + i * 0.24), 0.42 - i * 0.1, h * 0.145, 'snow', 7, 0.05)] : []),
-  ]),
-]
-
-export const tree = () => [
-  cyl(0, 0, 0, 0.15, 1.5, 'wood_dark', 7, 0.11),
-  cyl(0, 0, 1.2, 0.75, 0.6, 'leaf', 8, 1.05),
-  cyl(0, 0, 1.8, 1.05, 0.7, 'leaf', 8, 0.8),
-  cyl(0, 0, 2.5, 0.8, 0.5, 'leaf_dark', 8, 0.2),
-]
-export const pine = () => fir(0, 0, 3.4)
-export const snowyPine = () => fir(0, 0, 3.4, true)
-export const deadTree = () => [
-  cyl(0, 0, 0, 0.17, 1.6, 'wood_dark', 6, 0.1),
-  cyl(0, 0, 1.6, 0.1, 0.9, 'wood_dark', 5, 0.03),
-  tube(0.3, 0, 1.7, 0.05, 0.7, 'wood_dark', 'X', 5),
-  tube(0, 0.25, 1.35, 0.05, 0.6, 'wood_dark', 'Y', 5),
-]
-export const palm = () => [
-  ...spread([0, 1, 2, 3, 4], (i) => cyl(i * 0.05, 0, i * 0.55, 0.16 - i * 0.012, 0.56, i % 2 ? 'wood' : 'wood_light', 7)),
-  ...spread([-1, 1], (side) => [
-    box(0.2 + side * 0.65, 0, 2.7, 1.2, 0.3, 0.06, 'leaf'),
-    box(0.2, side * 0.65, 2.72, 0.3, 1.2, 0.06, 'leaf_dark'),
-    box(0.2 + side * 0.5, side * 0.5, 2.62, 0.7, 0.7, 0.05, 'leaf'),
-  ]),
-]
-export const bush = () => [cyl(-0.2, 0.05, 0, 0.42, 0.65, 'leaf', 7, 0.24), cyl(0.28, -0.08, 0, 0.36, 0.5, 'leaf_dark', 7, 0.2)]
-export const hedge = () => [box(0, 0, 0, 1.96, 0.6, 1.05, 'leaf_dark'), box(0, 0, 1.05, 1.8, 0.5, 0.1, 'leaf')]
+export const tree = () => broadleaf(0)
+export const pine = () => fir(0)
+export const snowyPine = () => fir(0, true)
+export const deadTree = () => bareTree(0)
+export const palm = () => palmTree(0)
+export const bush = () => shrub(0)
+export const hedge = () => trimmedHedge(0)
 export const rock = () => [cyl(0, 0, 0, 0.62, 0.55, 'stone_dark', 6, 0.42), cyl(0.05, 0.02, 0.55, 0.42, 0.25, 'stone', 6, 0.16)]
 export const bigRock = () => [
   cyl(-0.25, 0, 0, 1.05, 1.1, 'stone_dark', 7, 0.7),

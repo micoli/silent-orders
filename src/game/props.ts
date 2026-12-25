@@ -1,7 +1,7 @@
 import * as THREE from 'three'
 import type { FurnitureJson } from '../shared/mission/schema'
 import { loadModel, meshesOf } from './models'
-import { variationOf } from './variation'
+import { variantOf, variationOf } from './variation'
 
 export type Placed = FurnitureJson
 
@@ -33,11 +33,11 @@ const instancesOf = async (model: string, places: Placed[], shade: Shade): Promi
   })
 }
 
-// Drawn in one call per model, however many times it is placed.
+// Drawn in one call per model and variant, however many times it is placed.
 export const createProps = async (places: Placed[], shade = FULL): Promise<THREE.Group> => {
   const group = new THREE.Group()
   if (!places.length) return group
-  const byModel = Map.groupBy(places, ({ model }) => model)
+  const byModel = Map.groupBy(places, variantOf)
   const meshes = await Promise.all([...byModel].map(([model, each]) => instancesOf(model, each, shade)))
   return group.add(...meshes.flat())
 }

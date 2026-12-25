@@ -1,0 +1,12 @@
+// How many drawings a model has, all of the same footprint.
+export const VARIANTS: Record<string, number> = {
+  tree: 3,
+  pine: 3,
+  'snowy-pine': 3,
+  'dead-tree': 2,
+  palm: 2,
+  bush: 3,
+  hedge: 2,
+}
+
+export const variantName = (model: string, index: number) => (index ? `${model}-${index + 1}` : model)

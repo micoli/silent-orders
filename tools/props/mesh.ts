@@ -12,6 +12,8 @@ export interface Part {
   vertices: Vec3[]
   faces: number[][]
   color: number
+  // Shaded as one round surface instead of facets.
+  smooth?: boolean
   node?: Node
 }
 
