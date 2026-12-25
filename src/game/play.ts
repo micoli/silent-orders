@@ -1,3 +1,4 @@
+import { countStarted, countWon } from '../monitoring/missionMetrics'
 import { angleGap } from '../shared/geometry/angle'
 import { distance, type Point } from '../shared/geometry/polygon'
 import { compile, type Mission } from '../shared/mission/compile'
@@ -191,6 +192,7 @@ export class Play {
   }
 
   resume(): void {
+    if (!this.started) countStarted(this.json)
     this.started = true
     this.paused = false
     this.refresh()
@@ -596,7 +598,11 @@ export class Play {
   private refresh(): void {
     const next = this.describe()
     if (JSON.stringify(next) === JSON.stringify(this.state)) return
-    if (!this.guide && next.outcome === 'won' && this.state.outcome !== 'won') keepMedals(this.mission.id, next.summary!.medals)
+    if (!this.guide && next.outcome === 'won' && this.state.outcome !== 'won') {
+      keepMedals(this.mission.id, next.summary!.medals)
+      // The host counts a shared game, once for all its players.
+      if (!this.driver.shared) countWon(this.json)
+    }
     this.state = next
     for (const listener of this.listeners) listener()
   }

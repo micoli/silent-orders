@@ -45,6 +45,7 @@ The icons of `public/icons` are drawn from `icon.svg`, and from `tools/pwa/icon-
 - `src/sound`: what is heard, told from the state of the world, and the only module that knows howler. `tools/sounds` makes the files: effects from noise and sines or cut from CC0 recordings, voices with Kokoro.
 - `src/soundboard`: the listening page, for development only.
 - `src/releases`: the release being played, the one online and the release notes. `tools/release` names the releases and publishes their notes.
+- `src/monitoring`: errors and counts sent to Sentry. `mission.started` and `mission.won` carry `mission_name` and `mission_index`; lessons are not counted, and the host counts for a shared game. Off unless `VITE_SENTRY_DSN` is set at build time, which the CI reads from the repository variable of that name.
 - `src/pwa`: the installation of the game and its start offline. `tools/pwa` builds the service worker.
 - `src/ui`: the React interface. Player-facing strings are in `src/i18n`.
 
