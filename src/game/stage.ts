@@ -83,7 +83,7 @@ export class Stage {
   private readonly layers: LevelMesh[]
   private readonly figures: Figure[]
   private readonly guards = new Map<number, { figure: Figure; mark: GuardMark }>()
-  private readonly standing = new Set<number>()
+  private readonly awake = new Set<number>()
   private readonly cones: Cones
   private readonly targetRings = Array.from({ length: 12 }, () => ring(0.55, 0xd9a441))
   private readonly noiseRings = Array.from({ length: NOISES }, noiseRing)
@@ -249,9 +249,10 @@ export class Stage {
   // Shows the blow of whoever just took a guard down with their hands.
   private drawBlows({ guards, specialists }: Scene): void {
     for (const guard of guards) {
-      const fell = guard.condition !== 'up' && this.standing.has(guard.id)
-      if (guard.condition === 'up') this.standing.add(guard.id)
-      else this.standing.delete(guard.id)
+      const awake = guard.condition === 'up' || guard.condition === 'crying'
+      const fell = !awake && this.awake.has(guard.id)
+      if (awake) this.awake.add(guard.id)
+      else this.awake.delete(guard.id)
       if (!fell) continue
       const by = specialists.findIndex((who) => who.kind === 'infiltrator' && near(who, guard, ARM_REACH + 0.2))
       this.figures[by]?.strike()
@@ -277,6 +278,7 @@ export class Stage {
       figure.fade(known.visible ? 1 : REMEMBERED * left, isMemory)
       const running = guard.state === 'alert'
       figure.pose(known.visible ? guard : { ...guard, ...known, moving: false }, guardStanceOf(guard), running, time)
+      figure.tie(!!guard.tied)
       if (known.visible) mark.update(guard)
     }
   }

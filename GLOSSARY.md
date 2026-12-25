@@ -165,6 +165,10 @@ _Avoid_: Backup
 A guard killed or stunned, who alerts any guard that sees them and can be carried and hidden. A stunned one wakes up after a while.
 _Avoid_: Corpse
 
+**Tied**:
+Said of a guard whose hands and feet are bound. Once awake, they cry out but can neither move nor fight, until another guard frees them.
+_Avoid_: Bound, captured, prisoner
+
 **Uniform**:
 What the spy takes from a body and wears as a disguise, giving access to the restricted zones of its rank.
 _Avoid_: Costume, outfit

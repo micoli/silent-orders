@@ -209,7 +209,7 @@
       "running": false
     },
     "text": {
-      "fr": "La première patrouille remonte vers le nord. L’espion prend le même chemin que l’infiltrateur, sans s’approcher de l’officier.",
+      "fr": "La première patrouille remonte vers le nord. L’espionne prend le même chemin que l’infiltrateur, sans s’approcher de l’officier.",
       "en": "The first patrol goes back north. The spy takes the same way as the infiltrator, keeping clear of the officer."
     }
   },
@@ -243,7 +243,7 @@
       "running": false
     },
     "text": {
-      "fr": "L’officier a toujours le regard ailleurs. L’espion sort par la porte est et gagne la zone bleue.",
+      "fr": "L’officier a toujours le regard ailleurs. L’espionne sort par la porte est et gagne la zone bleue.",
       "en": "The officer still looks elsewhere. The spy leaves by the east door and reaches the blue zone."
     }
   },

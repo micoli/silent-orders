@@ -163,6 +163,13 @@ export class World {
   adopt({ sightings, ...state }: WorldState): void {
     const cuts = this.cuts?.length ?? 0
     Object.assign(this, state)
+    // Older saves know nothing of tied guards.
+    this.guards = state.guards.map((guard) => ({
+      ...guard,
+      tied: guard.tied ?? false,
+      cryIn: guard.cryIn ?? 0,
+      untying: guard.untying ?? 0,
+    }))
     this.sightings.clear()
     // Older saves do not tell when guards were seen.
     for (const [id, sighting] of sightings) this.sightings.set(id, { ...sighting, since: sighting.since ?? state.time })
@@ -300,14 +307,35 @@ export class World {
     if (condition === 'dead') this.killed++
     else this.stunned++
     halt(guard)
-    Object.assign(guard, { condition, wakesIn: STUN_SECONDS, detection: 0, errand: null, state: 'calm', found: false, moving: false })
+    Object.assign(guard, {
+      condition,
+      wakesIn: STUN_SECONDS,
+      detection: 0,
+      errand: null,
+      state: 'calm',
+      found: false,
+      moving: false,
+      cryIn: 0,
+      untying: 0,
+    })
   }
 
+  // A tied guard only gets their voice back, even on a shoulder.
   wake(guard: Guard): void {
+    if (guard.tied) {
+      guard.condition = 'crying'
+      guard.cryIn = 0
+      return
+    }
     const carrier = this.specialists.find(({ carrying }) => carrying === guard.id)
     if (carrier) this.putDown(carrier)
     guard.condition = 'up'
     startSearch(this, guard, guard)
+  }
+
+  untie(guard: Guard): void {
+    guard.tied = false
+    this.wake(guard)
   }
 
   // Sees through a disguise: the uniform is of no use any more.

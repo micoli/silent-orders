@@ -15,6 +15,9 @@ export type Stance =
   | 'carry'
   | 'carried'
   | 'down'
+  | 'tied'
+  // Tied and awake.
+  | 'struggle'
 
 export type Gait = 'still' | 'walk' | 'run'
 
@@ -266,6 +269,22 @@ const climb = (draft: Draft, { phase }: Motion): Draft => {
   return draft.turn('torso', 0.08).turn('head', -0.35).settle()
 }
 
+// On their back, wrists and ankles together, `effort` being how much they fight the ropes.
+const bound = (draft: Draft, time: number, effort: number): Draft => {
+  const heave = max(0, sin(time * 5)) * effort
+  for (const side of ['left', 'right'] as const) {
+    const sign = signOf(side)
+    draft.leg(side, 0.12 + heave * 0.5, 0.2 + heave * 0.9, { apart: -0.08 }).hand(side, sign * 0.05, 0.1, 0.22 + heave * 0.04)
+  }
+  draft.height = 0.13
+  draft.pitch = -PI / 2
+  draft
+    .turn('torso', 0.02 + heave * 0.25, sin(time * 3) * 0.12 * effort)
+    .turn('head', 0.05 + heave * 0.3, 0.3 + sin(time * 4) * 0.4 * effort)
+  draft.rifle = { grip: at(0.55, 0.2, -0.02), turn: turned([-1.4, 0.2, 0.1]) }
+  return draft
+}
+
 const POSES: Record<Stance, (draft: Draft, motion: Motion) => Draft> = {
   stand: (draft, motion) => {
     step(draft, motion)
@@ -351,6 +370,8 @@ const POSES: Record<Stance, (draft: Draft, motion: Motion) => Draft> = {
     draft.rifle = { grip: at(0.42, 0.2, -0.02), turn: turned([-1.4, 0.2, 0.1]) }
     return draft
   },
+  tied: (draft, { time }) => bound(draft, time, 0),
+  struggle: (draft, { time }) => bound(draft, time, 1),
 }
 
 export const poseOf = (motion: Motion): Pose => POSES[motion.stance](new Draft(), motion)

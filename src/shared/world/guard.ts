@@ -12,7 +12,8 @@ export type GuardState = 'calm' | 'suspicion' | 'alert' | 'search'
 export interface Guard extends Body {
   id: number
   kind: GuardKind
-  condition: 'up' | 'stunned' | 'dead'
+  // Crying is said of a tied guard who is awake.
+  condition: 'up' | 'stunned' | 'crying' | 'dead'
   state: GuardState
   // From 0 to 1, how close they are to recognising someone.
   detection: number
@@ -32,6 +33,11 @@ export interface Guard extends Body {
   // The alarm they are running to.
   errand: number | null
   wakesIn: number
+  tied: boolean
+  // Seconds before their next cry.
+  cryIn: number
+  // Seconds spent freeing a tied guard.
+  untying: number
   // Whether another guard already found this body.
   found: boolean
   carried: boolean
@@ -67,6 +73,9 @@ export const newGuard = (id: number, kind: GuardKind, patrol: Stop[], leader: nu
     repath: 0,
     errand: null,
     wakesIn: 0,
+    tied: false,
+    cryIn: 0,
+    untying: 0,
     found: false,
     carried: false,
     stripped: false,

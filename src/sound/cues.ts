@@ -18,6 +18,7 @@ export interface Place {
 export type Cue =
   | { kind: 'sound'; name: EffectName; at: Place | null }
   | { kind: 'talk'; guard: number; situation: GuardSituation; at: Place }
+  | { kind: 'cry'; guard: number; at: Place }
   | { kind: 'reply'; who: SpecialistKind; situation: Situation }
 
 // How far one goes between two sounds of steps, in cells.
@@ -37,6 +38,8 @@ interface HeardGuard extends Heard {
   state: GuardState
   carried: boolean
   stripped: boolean
+  tied: boolean
+  cryIn: number
 }
 interface HeardSpecialist extends Heard {
   health: number
@@ -61,8 +64,8 @@ const snapshotOf = (world: World, before: Snapshot | null): Snapshot => ({
   time: world.time,
   guards: new Map(
     world.guards.map((guard) => {
-      const { id, condition, state, carried, stripped } = guard
-      return [id, { ...placeOf(guard), walked: before?.guards.get(id)?.walked ?? 0, condition, state, carried, stripped }]
+      const { id, condition, state, carried, stripped, tied, cryIn } = guard
+      return [id, { ...placeOf(guard), walked: before?.guards.get(id)?.walked ?? 0, condition, state, carried, stripped, tied, cryIn }]
     }),
   ),
   specialists: new Map(
@@ -136,17 +139,20 @@ const blowOn = (world: World, before: Snapshot, guard: Guard): EffectName | null
   return guard.condition === 'dead' ? 'knife' : 'stun'
 }
 
+const isAwake = ({ condition }: { condition: Heard['condition'] }) => condition === 'up' || condition === 'crying'
+
 const guardCues = (world: World, before: Snapshot): Cue[] =>
   world.guards.flatMap((guard): Cue[] => {
     const was = before.guards.get(guard.id)
     if (!was) return []
     const cues: Cue[] = []
-    if (was.condition === 'up' && guard.condition !== 'up') {
+    if (isAwake(was) && !isAwake(guard)) {
       const blow = blowOn(world, before, guard)
-      cues.push(...(blow ? [sound(blow, guard)] : []), sound('fall', guard))
+      cues.push(...(blow ? [sound(blow, guard)] : []), ...(was.condition === 'up' ? [sound('fall', guard)] : []))
     }
     if (guard.carried !== was.carried) cues.push(sound(guard.carried ? 'lift' : 'drop', guard))
-    if (guard.stripped && !was.stripped) cues.push(sound('cloth', guard))
+    if ((guard.stripped && !was.stripped) || (guard.tied && !was.tied)) cues.push(sound('cloth', guard))
+    if (guard.condition === 'crying' && guard.cryIn > was.cryIn) cues.push({ kind: 'cry', guard: guard.id, at: placeOf(guard) })
     const turned = guard.condition === 'up' && was.condition === 'up' && guard.state !== was.state
     if (turned && isHeard(world, guard)) {
       cues.push({ kind: 'talk', guard: guard.id, situation: TALK[guard.state], at: placeOf(guard) })

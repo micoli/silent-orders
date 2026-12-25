@@ -21,10 +21,13 @@ export interface Candidate extends Spot {
 const REPATH_SECONDS = 0.25
 const STAND_OFF = 0.45
 
+const isAwake = ({ condition, carried }: Guard) => condition === 'up' || (condition === 'crying' && !carried)
+
 const GUARD_IS_FIT: Partial<Record<Ability, (guard: Guard) => boolean>> = {
-  knife: ({ condition, state }) => condition === 'up' && state !== 'alert',
-  stun: ({ condition, state }) => condition === 'up' && state !== 'alert',
-  shoot: ({ condition }) => condition === 'up',
+  knife: (guard) => isAwake(guard) && guard.state !== 'alert',
+  stun: (guard) => isAwake(guard) && guard.state !== 'alert',
+  tie: ({ condition, carried, tied }) => condition === 'stunned' && !carried && !tied,
+  shoot: (guard) => isAwake(guard),
   carry: ({ condition, carried }) => condition !== 'up' && !carried,
   uniform: ({ condition, carried, stripped }) => condition !== 'up' && !carried && !stripped,
   talk: ({ condition, state, kind, weary }) => condition === 'up' && state === 'calm' && kind !== 'officer' && weary <= 0,
@@ -120,6 +123,9 @@ const isInReach = (world: World, who: Specialist, ability: Ability, aim: Candida
 const EFFECTS: Record<Ability, (world: World, who: Specialist, aim: Candidate) => void> = {
   knife: (world, _, aim) => world.fell(guardOf(world, aim), 'dead'),
   stun: (world, _, aim) => world.fell(guardOf(world, aim), 'stunned'),
+  tie: (world, _, aim) => {
+    guardOf(world, aim).tied = true
+  },
   carry: (world, who, aim) => {
     const guard = guardOf(world, aim)
     guard.carried = true
@@ -172,7 +178,7 @@ const mateOf = (world: World, { target }: Candidate) =>
 export const hurtGuard = (world: World, guard: Guard, damage: number, from: Spot | null): void => {
   guard.health -= damage
   if (guard.health <= 0) return world.fell(guard, 'dead')
-  if (from) raise(world, guard, from)
+  if (from && guard.condition === 'up') raise(world, guard, from)
 }
 
 export const dropOrder = (who: Specialist): void => {

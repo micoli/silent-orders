@@ -139,6 +139,7 @@ export class Soundscape {
 
   private play(cue: Cue, world: World, owns: Moment['owns']): void {
     if (cue.kind === 'sound') return void this.out.play(cue.name, cue.at, isStep(cue) ? 1 + (Math.random() - 0.5) * STEP_SPREAD : 1)
+    if (cue.kind === 'cry') return this.cry(cue.guard, cue.at)
     if (cue.kind === 'talk') return this.talk(cue.guard, cue.situation, cue.at)
     if (cue.situation === 'done' && !owns(cue.who)) return
     this.answer(world, cue.who, cue.situation)
@@ -146,7 +147,15 @@ export class Soundscape {
 
   // A guard who has something new to say stops what they were saying.
   private talk(guard: number, situation: GuardSituation, at: Place): void {
-    if (!this.talkPace.allows(guard, situation, this.clock, soundSettings().talk.guards)) return
+    if (this.talkPace.allows(guard, situation, this.clock, soundSettings().talk.guards)) this.speak(guard, situation, at)
+  }
+
+  // Repeated as often as the rules say, unlike what guards say.
+  private cry(guard: number, at: Place): void {
+    if (soundSettings().talk.guards !== 'none') this.speak(guard, 'shout', at)
+  }
+
+  private speak(guard: number, situation: GuardSituation, at: Place): void {
     this.stopTalk.get(guard)?.()
     const stop = this.out.play(guardTalkOf(guard, situation), { ...at, z: at.z + 1.5 }, GUARD_PITCHES[guard % GUARD_PITCHES.length])
     if (stop) this.stopTalk.set(guard, stop)

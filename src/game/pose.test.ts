@@ -3,7 +3,7 @@ import { expect, it } from 'vitest'
 import { HIP, JOINTS, type Motion, type Pose, poseOf, type Stance } from './pose'
 
 const UPRIGHT: Stance[] = ['stand', 'ready', 'aim', 'hide', 'work', 'strike', 'talk', 'throw', 'carry', 'climb']
-const LYING: Stance[] = ['crawl', 'carried', 'down']
+const LYING: Stance[] = ['crawl', 'carried', 'down', 'tied', 'struggle']
 const motion = (stance: Stance, more: Partial<Motion> = {}): Motion => ({
   stance,
   gait: 'still',
