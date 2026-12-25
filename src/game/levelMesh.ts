@@ -3,6 +3,7 @@ import { distance, type Point } from '../shared/geometry/polygon'
 import type { Segment } from '../shared/geometry/segment'
 import { LEVEL_HEIGHT, type Level, type Link, type Mission, pointsOf, WALL_HALF } from '../shared/mission/compile'
 import type { SurfaceKind } from '../shared/mission/schema'
+import { inEra } from './eras'
 import { extended, isLoose, landMaterial, reachesBorder } from './land'
 import { createProps, type Placed } from './props'
 import { surfaceMaterial } from './surfaces'
@@ -215,7 +216,8 @@ export const createLevelMesh = (level: Level, mission: Mission): LevelMesh => {
   const alarms: Placed[] = mission.alarms
     .filter((alarm) => alarm.level === level.index)
     .map(({ x, y }) => ({ model: 'alarm', x, y, turn: 0 }))
-  void createProps([...level.furniture, ...alarms]).then((props) => {
+  const furniture = level.furniture.map((piece) => ({ ...piece, model: inEra(piece.model, mission.era) }))
+  void createProps([...furniture, ...alarms]).then((props) => {
     fade(props, opacity)
     group.add(props)
   })

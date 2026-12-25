@@ -1,12 +1,16 @@
 import { describe, expect, it } from 'vitest'
+import { DATED, inEra } from '../../src/game/eras'
 import { VARIANTS, variantName } from '../../src/game/variants'
 import { CATALOG, GROUPS, ITEMS } from '../../src/shared/mission/catalog'
+import { ERAS } from '../../src/shared/mission/schema'
 import { FURNITURE, MODELS } from './models'
 
-// Every drawing of every piece of furniture, with the name of the piece.
-const DRAWN = [...CATALOG].flatMap(([name, model]) =>
-  Array.from({ length: VARIANTS[name] ?? 1 }, (_, i) => ({ name, drawn: variantName(name, i), ...model })),
-)
+// Every drawing of every piece of furniture, for each era and each variant.
+const DRAWN = [...CATALOG].flatMap(([name, model]) => {
+  const variants = Array.from({ length: VARIANTS[name] ?? 1 }, (_, i) => variantName(name, i))
+  const drawings = new Set([...variants, ...ERAS.map((era) => inEra(name, era))])
+  return [...drawings].map((drawn) => ({ name, drawn, ...model }))
+})
 
 const extent = (name: string, axis: 0 | 1 | 2) => {
   const values = MODELS[name]!().flatMap(({ vertices }) => vertices.map((vertex) => vertex[axis]))
@@ -42,5 +46,9 @@ describe('the catalogue', () => {
 
   it('hides no higher than what is drawn', () => {
     for (const { drawn, cover } of DRAWN) expect(extent(drawn, 2)[1], drawn).toBeGreaterThan(cover - 0.05)
+  })
+
+  it('has a model of each dated one for every era', () => {
+    for (const name of DATED) for (const era of ERAS) expect(MODELS[inEra(name, era)], `${name} in ${era}`).toBeDefined()
   })
 })

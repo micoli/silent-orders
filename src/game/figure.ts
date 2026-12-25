@@ -2,6 +2,7 @@ import * as THREE from 'three'
 import { angleGap } from '../shared/geometry/angle'
 import type { GuardKind, MissionJson, SpecialistKind } from '../shared/mission/schema'
 import type { Body } from '../shared/world/body'
+import { inEra } from './eras'
 import { loadModel, meshesOf } from './models'
 import { type Gait, HIP, JOINTS, type Joint, PACE, type Pose, poseOf, type Stance } from './pose'
 
@@ -20,7 +21,7 @@ type Look = SpecialistKind | GuardKind
 const isGuard = (kind: Look): kind is GuardKind => kind === 'sentry' || kind === 'patroller' || kind === 'officer'
 
 export const modelOf = (kind: Look, era: MissionJson['era']) => {
-  if (!isGuard(kind)) return kind
+  if (!isGuard(kind)) return inEra(kind, era)
   return `${kind === 'officer' ? 'officer' : 'guard'}-${era}`
 }
 

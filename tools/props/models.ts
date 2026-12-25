@@ -6,16 +6,23 @@ import * as military from './models/military.ts'
 import * as office from './models/office.ts'
 import * as outdoors from './models/outdoors.ts'
 import * as people from './models/people.ts'
+import * as people2020s from './models/people2020s.ts'
+import * as peopleColdWar from './models/peopleColdWar.ts'
 import * as variants from './models/variants.ts'
 import * as vehicles from './models/vehicles.ts'
+import * as vehicles2020s from './models/vehicles2020s.ts'
+import * as vehiclesColdWar from './models/vehiclesColdWar.ts'
 
 const kebab = (name: string) => name.replace(/[A-Z]+/g, (upper) => `-${upper.toLowerCase()}`).replace(/([a-z])(\d)/, '$1-$2')
 
 const named = (group: Record<string, () => Part[]>) => Object.fromEntries(Object.entries(group).map(([name, make]) => [kebab(name), make]))
 
+// Without a suffix, a model is the one of 1943.
+const ERAS = [peopleColdWar, people2020s, vehiclesColdWar, vehicles2020s]
+
 export const FURNITURE = { containers, office, military, vehicles, industry, outdoors }
 
 export const MODELS: Record<string, () => Part[]> = Object.assign(
   {},
-  ...[...Object.values(FURNITURE), items, people, variants].map((group) => named(group as Record<string, () => Part[]>)),
+  ...[...Object.values(FURNITURE), items, people, variants, ...ERAS].map((group) => named(group as Record<string, () => Part[]>)),
 )

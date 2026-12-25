@@ -1,11 +1,6 @@
 import { box, type Color, cyl, shift, spread, tube } from '../kit.ts'
+import { lights, wheels } from '../wheels.ts'
 
-const wheels = (x: number, ys: number[], r = 0.36, w = 0.24) =>
-  spread([-x, x], (side) => ys.map((y) => tube(side, y, r, r, w, 'tyre', 'X', 12)))
-const lights = (x: number, y: number, z: number) => [
-  ...spread([-x, x], (side) => box(side, y, z, 0.2, 0.05, 0.14, 'lamp')),
-  ...spread([-x, x], (side) => box(side, -y, z, 0.2, 0.05, 0.1, 'red')),
-]
 const sedan = (paint: Color) => [
   box(0, 0, 0.32, 1.7, 3.8, 0.5, paint),
   box(0, 0.2, 0.82, 1.5, 2, 0.52, 'glass', [0.88, 0.72]),
