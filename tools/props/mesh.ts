@@ -3,6 +3,8 @@ export type Vec3 = readonly [number, number, number]
 // A part with a node is written to a child node named after it, whose origin is the pivot the game animates it around.
 export interface Node {
   name: string
+  // The node it moves with, the whole model when absent.
+  parent?: string
   pivot: Vec3
 }
 

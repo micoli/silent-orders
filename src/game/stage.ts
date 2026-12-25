@@ -2,8 +2,9 @@ import * as THREE from 'three'
 import { insideAny, type Point } from '../shared/geometry/polygon'
 import type { Mission } from '../shared/mission/compile'
 import type { Spot } from '../shared/mission/schema'
-import { heightOf } from '../shared/world/body'
+import { heightOf, near } from '../shared/world/body'
 import type { Guard } from '../shared/world/guard'
+import { ARM_REACH } from '../shared/world/rules'
 import type { Specialist } from '../shared/world/specialist'
 import type { World } from '../shared/world/world'
 import { Cones } from './cones'
@@ -11,6 +12,7 @@ import { Figure } from './figure'
 import { GuardMark } from './guardMark'
 import { createCeilings, createLevelMesh, type LevelMesh } from './levelMesh'
 import { LIGHTING } from './lighting'
+import { guardStanceOf, stanceOf } from './stances'
 import { Things } from './things'
 import { VisibleArea } from './visibleArea'
 
@@ -74,6 +76,7 @@ export class Stage {
   private readonly layers: LevelMesh[]
   private readonly figures: Figure[]
   private readonly guards = new Map<number, { figure: Figure; mark: GuardMark }>()
+  private readonly standing = new Set<number>()
   private readonly cones: Cones
   private readonly targetRings = Array.from({ length: 12 }, () => ring(0.55, 0xd9a441))
   private readonly noiseRings = Array.from({ length: NOISES }, noiseRing)
@@ -193,9 +196,8 @@ export class Stage {
     if (viewed !== this.shownViewed) for (const layer of this.layers) layer.view(viewed)
     const who = specialists[selected]!
     specialists.forEach((each, i) => {
-      const low = each.condition !== 'up' || (each.crawling && !each.climbed)
       this.figures[i]!.wear(LOOKS[each.uniform ?? 'none'] ?? each.kind)
-      this.figures[i]!.pose(each, low ? 'low' : 'standing', time)
+      this.figures[i]!.pose(each, stanceOf(each), each.running, time)
     })
     this.selection.visible = true
     this.selection.position.set(who.x, who.z + 0.05, who.y)
@@ -205,6 +207,7 @@ export class Stage {
 
     this.sight.mesh.visible = sightShown
     if (sightShown) this.sight.update(who, viewed)
+    this.drawBlows(scene)
     this.drawGuards(scene)
     this.cones.update(scene.coned, viewed, who.crawling, seconds)
     this.drawEvents(scene)
@@ -217,6 +220,18 @@ export class Stage {
     this.shownMission = mission
     mission.levels.forEach((level, i) => this.layers[i]!.refence?.(level))
     this.shownViewed = -1
+  }
+
+  // Shows the blow of whoever just took a guard down with their hands.
+  private drawBlows({ guards, specialists }: Scene): void {
+    for (const guard of guards) {
+      const fell = guard.condition !== 'up' && this.standing.has(guard.id)
+      if (guard.condition === 'up') this.standing.add(guard.id)
+      else this.standing.delete(guard.id)
+      if (!fell) continue
+      const by = specialists.findIndex((who) => who.kind === 'infiltrator' && near(who, guard, ARM_REACH + 0.2))
+      this.figures[by]?.strike()
+    }
   }
 
   private drawGuards({ world: { sightings }, guards, time }: Scene): void {
@@ -233,9 +248,9 @@ export class Stage {
       figure.group.visible = !!known
       mark.sprite.visible = false
       if (!known) continue
-      const posture = guard.carried ? 'carried' : guard.condition === 'up' ? 'standing' : 'low'
       figure.remember(!known.visible)
-      figure.pose(known.visible ? guard : { ...guard, ...known, moving: false }, posture, time)
+      const running = guard.state === 'alert'
+      figure.pose(known.visible ? guard : { ...guard, ...known, moving: false }, guardStanceOf(guard), running, time)
       if (known.visible) mark.update(guard)
     }
   }

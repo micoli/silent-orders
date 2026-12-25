@@ -46,6 +46,25 @@ export const box = (x: number, y: number, z: number, sx: number, sy: number, sz:
 export const cyl = (x: number, y: number, z: number, r: number, h: number, color: Color, sides = 10, top?: number) =>
   prism(sides, r, h, [x, y, z], palette.index(color), top)
 
+// A cylinder flattened front to back.
+export const oval = (x: number, y: number, z: number, rx: number, ry: number, h: number, color: Color, top = 1, sides = 10): Part => {
+  const part = prism(sides, rx, h, [0, 0, 0], palette.index(color), rx * top)
+  return { ...part, vertices: part.vertices.map(([px, py, pz]) => [x + px, y + (py * ry) / rx, z + pz]) }
+}
+
+export const ball = (x: number, y: number, z: number, r: number, color: Color, sides = 8) =>
+  lathe(
+    [-90, -45, 0, 45, 90].map((degrees) => {
+      const angle = (degrees * Math.PI) / 180
+      return [r * Math.cos(angle), r * Math.sin(angle)] as const
+    }),
+    sides,
+    color,
+    x,
+    y,
+    z,
+  )
+
 export const lathe = (profile: Profile, segments: number, color: Color, x = 0, y = 0, z = 0) =>
   lathePart(profile, segments, [x, y, z], palette.index(color))
 
@@ -70,5 +89,5 @@ export const turned = (parts: readonly Part[], degrees: number) => parts.map((pa
 export const spread = <T>(values: readonly T[], make: (value: T, index: number) => Part[] | Part) => values.flatMap(make)
 
 // Parts the game moves around a pivot: arms and legs.
-export const jointed = (name: string, pivot: Vec3, parts: readonly Part[]): Part[] =>
-  parts.map((part) => ({ ...part, node: { name, pivot } }))
+export const jointed = (name: string, pivot: Vec3, parts: readonly Part[], parent?: string): Part[] =>
+  parts.map((part) => ({ ...part, node: { name, pivot, parent } }))

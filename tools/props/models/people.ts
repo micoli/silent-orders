@@ -1,5 +1,5 @@
-import { box, type Color, cyl, jointed, spread, tube } from '../kit.ts'
-import type { Part } from '../mesh.ts'
+import { ball, box, type Color, cyl, jointed, oval, shift, spread, tube } from '../kit.ts'
+import type { Part, Vec3 } from '../mesh.ts'
 
 interface Outfit {
   coat: Color
@@ -7,48 +7,139 @@ interface Outfit {
   skin?: Color
   hair?: Color
   hands?: Color
+  boots?: Color
   // Drawn on the head, above 1.42.
   hat: Part[]
   // Drawn on the trunk.
   gear?: Part[]
+  // Carried across the chest; the others draw a pistol when they need one.
   rifle?: boolean
   long?: boolean
+  moustache?: boolean
+  knife?: boolean
 }
 
-const HIP = 0.78
-const SHOULDER = 1.28
+// Pivots of the joints, which `src/game/pose.ts` knows as well.
+const HIP = 0.86
+const KNEE = 0.47
+const ANKLE = 0.09
+const WAIST = 0.9
+const SHOULDER = 1.36
+const ELBOW = 1.08
+const WRIST = 0.82
+const NECK = 1.42
+const SIDES = [
+  [-1, 'right'],
+  [1, 'left'],
+] as const
+
+const headOf = ({ skin = 'skin', hair, hat, moustache }: Outfit) => [
+  oval(0, -0.01, 1.44, 0.085, 0.095, 0.09, skin, 1.3),
+  oval(0, 0, 1.53, 0.112, 0.124, 0.11, skin, 1),
+  oval(0, 0, 1.64, 0.112, 0.124, 0.06, skin, 0.55),
+  box(0, -0.13, 1.53, 0.035, 0.05, 0.06, skin, [0.7, 0.5]),
+  ...spread([-0.045, 0.045], (x) => box(x, -0.118, 1.575, 0.028, 0.02, 0.028, 'black')),
+  ...spread([-0.115, 0.115], (x) => box(x, 0.01, 1.53, 0.03, 0.05, 0.06, skin)),
+  ...(moustache ? [box(0, -0.125, 1.505, 0.1, 0.03, 0.022, 'wood_dark')] : []),
+  ...(hair ? [oval(0, 0.025, 1.5, 0.122, 0.118, 0.13, hair), oval(0, 0.012, 1.63, 0.122, 0.13, 0.075, hair, 0.6)] : []),
+  ...shift(hat, 0, 0, 0.05),
+]
+
+const trunkOf = ({ coat, skin = 'skin', gear = [] }: Outfit) => [
+  oval(0, 0, 0.86, 0.165, 0.12, 0.24, coat, 1.1),
+  oval(0, 0, 1.1, 0.182, 0.132, 0.2, coat, 1.12),
+  oval(0, 0, 1.3, 0.204, 0.148, 0.075, coat, 1.02),
+  oval(0, 0, 1.375, 0.208, 0.15, 0.065, coat, 0.42),
+  oval(0, 0, 0.88, 0.178, 0.133, 0.055, 'black'),
+  box(0, -0.133, 0.885, 0.05, 0.02, 0.045, 'gold'),
+  cyl(0, 0, 1.38, 0.062, 0.09, skin, 8),
+  ...gear,
+]
+
+const pistol = (x: number) => [
+  box(x, -0.05, WRIST - 0.18, 0.03, 0.05, 0.1, 'black'),
+  box(x, -0.02, WRIST - 0.2, 0.035, 0.15, 0.05, 'black'),
+]
+const blade = (x: number) => [
+  box(x, -0.01, WRIST - 0.24, 0.02, 0.045, 0.16, 'steel'),
+  box(x, -0.01, WRIST - 0.1, 0.03, 0.06, 0.06, 'black'),
+]
+
+const armOf = ({ coat, skin = 'skin', hands = skin, knife, rifle }: Outfit, side: -1 | 1, name: string) => {
+  const x = side * 0.222
+  const at = (z: number): Vec3 => [x, 0, z]
+  return [
+    ...jointed(
+      `arm-${name}`,
+      at(SHOULDER),
+      [ball(x, 0, SHOULDER, 0.075, coat), oval(x, 0, ELBOW, 0.052, 0.056, SHOULDER - ELBOW, coat, 1.3, 8)],
+      'torso',
+    ),
+    ...jointed(
+      `forearm-${name}`,
+      at(ELBOW),
+      [
+        ball(x, 0, ELBOW, 0.054, coat),
+        oval(x, 0, WRIST, 0.042, 0.046, ELBOW - WRIST, coat, 1.24, 8),
+        oval(x, 0, WRIST - 0.01, 0.048, 0.052, 0.035, coat, 1, 8),
+        box(x, -0.005, WRIST - 0.1, 0.05, 0.08, 0.1, hands, [0.9, 0.85]),
+        box(x - side * 0.03, -0.035, WRIST - 0.075, 0.025, 0.03, 0.06, hands),
+      ],
+      `arm-${name}`,
+    ),
+    ...(side < 0 && !rifle ? jointed('pistol', at(WRIST), pistol(x), 'forearm-right') : []),
+    ...(side < 0 && knife ? jointed('knife', at(WRIST), blade(x), 'forearm-right') : []),
+  ]
+}
+
+const legOf = ({ coat, trousers, boots = 'black', long }: Outfit, side: -1 | 1, name: string) => {
+  const x = side * 0.092
+  const at = (z: number): Vec3 => [x, 0, z]
+  return [
+    ...jointed(`leg-${name}`, at(HIP), [
+      oval(x, 0, KNEE, 0.066, 0.072, HIP - KNEE + 0.03, trousers, 1.32, 8),
+      ...(long ? [oval(side * 0.085, 0, 0.5, 0.135, 0.165, 0.42, coat, 0.78, 8)] : []),
+    ]),
+    ...jointed(
+      `shin-${name}`,
+      at(KNEE),
+      [
+        ball(x, 0, KNEE, 0.068, trousers),
+        oval(x, 0, 0.3, 0.06, 0.066, KNEE - 0.3, trousers, 1.08, 8),
+        oval(x, 0, ANKLE, 0.056, 0.062, 0.23, boots, 1.28, 8),
+      ],
+      `leg-${name}`,
+    ),
+    ...jointed(
+      `foot-${name}`,
+      at(ANKLE),
+      [
+        box(x, 0.01, 0.02, 0.105, 0.16, 0.11, boots, [0.9, 0.75]),
+        box(x, -0.1, 0.02, 0.105, 0.13, 0.07, boots, [0.85, 0.7]),
+        box(x, -0.04, 0, 0.112, 0.26, 0.025, 'tyre'),
+      ],
+      `shin-${name}`,
+    ),
+  ]
+}
+
+// Held at its grip, the barrel to the front.
+const RIFLE: Part[] = [
+  box(0, 0.14, WAIST - 0.03, 0.045, 0.24, 0.1, 'wood_dark', [0.9, 1]),
+  box(0, -0.06, WAIST - 0.01, 0.05, 0.22, 0.075, 'black'),
+  box(0, -0.29, WAIST, 0.045, 0.26, 0.055, 'wood_dark'),
+  tube(0, -0.42, WAIST + 0.045, 0.014, 0.42, 'black', 'Y', 6),
+  box(0, -0.1, WAIST - 0.12, 0.035, 0.07, 0.12, 'black'),
+  box(0, -0.6, WAIST + 0.05, 0.012, 0.02, 0.04, 'black'),
+]
 
 // About 1.75 tall, the height sight is computed with.
-const person = ({ coat, trousers, skin = 'skin', hair, hands = skin, hat, gear = [], rifle, long }: Outfit): Part[] => [
-  box(0, 0, HIP - 0.05, 0.4, 0.26, 0.57, coat, [1.12, 1]),
-  box(0, 0, HIP - 0.02, 0.43, 0.28, 0.07, 'black'),
-  ...(long ? [box(0, 0, 0.42, 0.5, 0.36, 0.36, coat, [0.82, 0.75])] : []),
-  cyl(0, 0, 1.28, 0.07, 0.1, skin, 6),
-  box(0, 0, 1.36, 0.24, 0.25, 0.27, skin, [0.95, 0.95]),
-  box(0, -0.135, 1.45, 0.05, 0.04, 0.06, skin),
-  ...(hair ? [box(0, 0.05, 1.42, 0.26, 0.2, 0.23, hair)] : []),
-  ...hat,
-  ...gear,
-  ...spread([-1, 1], (side) =>
-    jointed(
-      side < 0 ? 'leg-left' : 'leg-right',
-      [side * 0.11, 0, HIP],
-      [box(side * 0.11, 0, 0.1, 0.16, 0.19, HIP - 0.1, trousers), box(side * 0.11, -0.04, 0, 0.17, 0.3, 0.13, 'black')],
-    ),
-  ),
-  ...spread([-1, 1], (side) =>
-    jointed(
-      side < 0 ? 'arm-left' : 'arm-right',
-      [side * 0.27, 0, SHOULDER],
-      [
-        box(side * 0.28, 0, 0.82, 0.12, 0.15, 0.46, coat),
-        box(side * 0.28, -0.01, 0.72, 0.1, 0.12, 0.11, hands),
-        ...(rifle && side > 0
-          ? [tube(0.2, -0.2, 0.86, 0.025, 0.75, 'black', 'Y', 5), box(0.2, 0.12, 0.78, 0.05, 0.3, 0.12, 'wood_dark')]
-          : []),
-      ],
-    ),
-  ),
+const person = (outfit: Outfit): Part[] => [
+  oval(0, 0, HIP - 0.08, 0.15, 0.115, 0.14, outfit.trousers, 1.12),
+  ...jointed('torso', [0, 0, WAIST], trunkOf(outfit)),
+  ...jointed('head', [0, 0, NECK], headOf(outfit), 'torso'),
+  ...(outfit.rifle ? jointed('rifle', [0, 0, WAIST], RIFLE, 'torso') : []),
+  ...SIDES.flatMap(([side, name]) => [...armOf(outfit, side, name), ...legOf(outfit, side, name)]),
 ]
 
 const cap = (color: Color, peak: Color = 'black') => [
@@ -56,7 +147,11 @@ const cap = (color: Color, peak: Color = 'black') => [
   cyl(0, 0, 1.66, 0.18, 0.04, color, 10),
   box(0, -0.18, 1.6, 0.22, 0.12, 0.025, peak),
 ]
-const helmet = (color: Color) => [cyl(0, 0, 1.54, 0.19, 0.05, color, 10, 0.18), cyl(0, 0, 1.59, 0.175, 0.13, color, 10, 0.09)]
+const helmet = (color: Color) => [
+  oval(0, 0, 1.55, 0.175, 0.19, 0.03, color, 0.92, 12),
+  oval(0, 0, 1.58, 0.158, 0.17, 0.08, color, 0.92, 12),
+  oval(0, 0, 1.66, 0.145, 0.156, 0.055, color, 0.5, 12),
+]
 const beret = (color: Color) => [cyl(0.02, 0, 1.61, 0.15, 0.05, color, 10, 0.19), cyl(0.04, 0, 1.66, 0.19, 0.03, color, 10, 0.1)]
 const pouches = (color: Color) => [
   ...spread([-0.13, 0.13], (x) => box(x, -0.15, 0.84, 0.13, 0.07, 0.14, color)),
@@ -72,8 +167,13 @@ export const infiltrator = () =>
     coat: 'leaf_dark',
     trousers: 'black',
     hands: 'black',
-    hat: [box(0, 0, 1.54, 0.27, 0.28, 0.12, 'black'), box(0, 0, 1.34, 0.26, 0.27, 0.1, 'black')],
-    gear: [box(0.24, 0, 0.62, 0.05, 0.08, 0.2, 'steel')],
+    hat: [
+      oval(0, 0, 1.555, 0.124, 0.138, 0.05, 'black'),
+      oval(0, 0, 1.605, 0.124, 0.138, 0.055, 'black', 0.5),
+      oval(0, -0.005, 1.35, 0.1, 0.108, 0.115, 'black', 1.22),
+    ],
+    gear: [box(0.19, 0, 0.84, 0.04, 0.07, 0.2, 'black'), ...spread([-0.1, 0.1], (x) => box(x, -0.14, 0.95, 0.05, 0.03, 0.34, 'black'))],
+    knife: true,
   })
 export const marksman = () =>
   person({
@@ -122,6 +222,7 @@ export const officer1943 = () =>
     trousers: 'olive_dark',
     hat: cap('field_grey'),
     long: true,
+    moustache: true,
     gear: [box(0, -0.14, 1.12, 0.1, 0.02, 0.08, 'gold'), box(0, 0, 1.25, 0.46, 0.2, 0.04, 'red')],
   })
 export const guardColdWar = () =>

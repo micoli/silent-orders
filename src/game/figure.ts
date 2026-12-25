@@ -1,15 +1,19 @@
 import * as THREE from 'three'
+import { angleGap } from '../shared/geometry/angle'
 import type { GuardKind, MissionJson, SpecialistKind } from '../shared/mission/schema'
 import type { Body } from '../shared/world/body'
 import { loadModel, meshesOf } from './models'
+import { type Gait, HIP, JOINTS, type Joint, PACE, type Pose, poseOf, type Stance } from './pose'
 
-export type Posture = 'standing' | 'low' | 'carried'
-
-const SHOULDER = 1.35
-const HALF_HEIGHT = 0.85
-const THICKNESS = 0.16
-const LIMBS = ['leg-left', 'leg-right', 'arm-left', 'arm-right'] as const
-const STRIDE: Record<(typeof LIMBS)[number], number> = { 'leg-left': 0.6, 'leg-right': -0.6, 'arm-left': -0.45, 'arm-right': 0.3 }
+const CARRIED = { height: 1.47, aside: 0.16 }
+const CLIMB_PACE = 5
+const BLEND_SECONDS = 0.22
+const FALL_SECONDS = 0.45
+const STRIKE_SECONDS = 0.45
+// Beyond this between two frames, someone did not walk there.
+const JUMP = 1.5
+// How fast a body follows the way it faces.
+const TURN_RATE = 14
 
 type Look = SpecialistKind | GuardKind
 
@@ -20,18 +24,33 @@ const modelOf = (kind: Look, era: MissionJson['era']) => {
   return `${kind === 'officer' ? 'officer' : 'guard'}-${era}`
 }
 
+const smooth = (t: number) => t * t * (3 - 2 * t)
+
 export class Figure {
   readonly group = new THREE.Group()
   private readonly posture = new THREE.Group()
-  private readonly limbs = new Map<keyof typeof STRIDE, THREE.Object3D>()
+  private readonly joints = new Map<Joint, THREE.Object3D>()
+  private rifle: THREE.Object3D | undefined
+  private pistol: THREE.Object3D | undefined
+  private knife: THREE.Object3D | undefined
   private readonly materials: THREE.Material[] = []
   private remembered = false
   private model = ''
+  private stance: Stance = 'stand'
+  private shown: Pose | null = null
+  // The pose left behind when the stance changed, and how long ago.
+  private left: { pose: Pose; age: number } | null = null
+  private phase = 0
+  private time: number | null = null
+  private facing = 0
+  private strikeUntil = 0
+  private readonly soft: boolean
 
   constructor(
     kind: Look,
     private readonly era: MissionJson['era'],
   ) {
+    this.soft = !isGuard(kind)
     this.group.add(this.posture)
     this.wear(kind)
   }
@@ -55,20 +74,68 @@ export class Figure {
       mesh.castShadow = true
       this.materials.push(material)
     }
-    for (const limb of LIMBS) this.limbs.set(limb, model.getObjectByName(limb)!)
+    for (const joint of JOINTS) this.joints.set(joint, model.getObjectByName(joint)!)
+    this.rifle = model.getObjectByName('rifle')
+    this.pistol = model.getObjectByName('pistol')
+    this.knife = model.getObjectByName('knife')
     this.posture.add(model)
     this.fade()
   }
 
-  pose({ x, y, z, facing, moving }: Body, posture: Posture, time: number): void {
-    const carried = posture === 'carried'
-    const flat = posture !== 'standing'
-    this.group.position.set(x, z + (carried ? SHOULDER : 0), y)
-    this.group.rotation.y = Math.PI / 2 - (carried ? facing + Math.PI / 2 : facing)
-    this.posture.rotation.x = flat ? Math.PI / 2 : 0
-    this.posture.position.set(0, flat ? THICKNESS : 0, flat ? -HALF_HEIGHT : 0)
-    const swing = moving && !carried ? Math.sin(time * (flat ? 6 : 10)) : 0
-    for (const [limb, object] of this.limbs) object.rotation.x = swing * STRIDE[limb] * (flat ? 0.5 : 1)
+  // A blow too quick for the rules to show.
+  strike(): void {
+    this.strikeUntil = (this.time ?? 0) + STRIKE_SECONDS
+  }
+
+  pose({ x, y, z, facing, moving }: Body, asked: Stance, running: boolean, time: number): void {
+    const seconds = this.time === null ? 0 : Math.max(0, time - this.time)
+    const first = this.time === null
+    this.time = time
+    const stance = time < this.strikeUntil && asked !== 'down' ? 'strike' : asked
+    const gap = Math.hypot(x - this.group.position.x, y - this.group.position.z, z + this.lift(stance) - this.group.position.y)
+    const gait: Gait = !moving ? 'still' : running ? 'run' : 'walk'
+    if (!first && gap < JUMP) this.phase += gap * (stance === 'climb' || stance === 'crawl' ? CLIMB_PACE : PACE[gait])
+    this.facing = first || gap >= JUMP ? facing : this.facing + angleGap(facing, this.facing) * Math.min(1, seconds * TURN_RATE)
+    this.group.position.set(x, z + this.lift(stance), y)
+    this.group.rotation.y = Math.PI / 2 - this.facing + (stance === 'carried' ? Math.PI : 0)
+
+    if (stance !== this.stance && this.shown) this.left = { pose: this.shown, age: 0 }
+    this.stance = stance
+    const pose = poseOf({ stance, gait, phase: this.phase, time, armed: this.rifle ? 'rifle' : 'pistol', soft: this.soft })
+    this.shown = pose
+    if (this.left) this.blend(this.left, pose, seconds)
+    this.show(pose)
+  }
+
+  private lift(stance: Stance): number {
+    return stance === 'carried' ? CARRIED.height - HIP : 0
+  }
+
+  private blend(left: { pose: Pose; age: number }, pose: Pose, seconds: number): void {
+    left.age += seconds
+    const done = left.age / (this.stance === 'down' ? FALL_SECONDS : BLEND_SECONDS)
+    if (done >= 1) {
+      this.left = null
+      return
+    }
+    const t = smooth(done)
+    for (const joint of JOINTS) pose.joints[joint].slerpQuaternions(left.pose.joints[joint], pose.joints[joint].clone(), t)
+    pose.height = THREE.MathUtils.lerp(left.pose.height, pose.height, t)
+    pose.pitch = THREE.MathUtils.lerp(left.pose.pitch, pose.pitch, t)
+    pose.rifle.grip.lerpVectors(left.pose.rifle.grip, pose.rifle.grip.clone(), t)
+    pose.rifle.turn.slerpQuaternions(left.pose.rifle.turn, pose.rifle.turn.clone(), t)
+  }
+
+  private show({ joints, height, pitch, rifle }: Pose): void {
+    for (const [joint, object] of this.joints) object.quaternion.copy(joints[joint])
+    this.rifle?.position.copy(rifle.grip)
+    this.rifle?.quaternion.copy(rifle.turn)
+    if (this.rifle) this.rifle.visible = this.stance !== 'carried'
+    if (this.pistol) this.pistol.visible = this.stance === 'aim'
+    if (this.knife) this.knife.visible = this.stance === 'strike'
+    // Turned around the hips, and centred on where they lie.
+    this.posture.rotation.x = pitch
+    this.posture.position.set(this.stance === 'carried' ? CARRIED.aside : 0, height - HIP * Math.cos(pitch), -HIP * Math.sin(pitch))
   }
 
   // A guard out of sight, drawn where the team last saw them.

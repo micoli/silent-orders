@@ -92,16 +92,19 @@ export const writeGlb = async (path: string, name: string, parts: readonly Part[
     parts.filter((part) => part.node),
     (part) => JSON.stringify(part.node),
   )
-  animated.forEach((group) => {
-    const { name: nodeName, pivot } = group[0]!.node!
+  const joints = [...animated.values()].map((group) => {
+    const { name: nodeName, pivot, parent } = group[0]!.node!
     const [x, y, z] = pivot
-    root.addChild(
-      node(
-        nodeName,
-        group.map((part) => move(part, -x, -y, -z)),
-      ).setTranslation(toYUp(pivot) as [number, number, number]),
-    )
+    const own = group.map((part) => move(part, -x, -y, -z))
+    return { nodeName, pivot, parent, made: node(nodeName, own) }
   })
+  for (const { pivot, parent, made } of joints) {
+    const holder = joints.find(({ nodeName }) => nodeName === parent)
+    const [px, py, pz] = holder?.pivot ?? [0, 0, 0]
+    const [x, y, z] = pivot
+    made.setTranslation(toYUp([x - px, y - py, z - pz]) as [number, number, number])
+    ;(holder?.made ?? root).addChild(made)
+  }
   document.createScene('Scene').addChild(root)
   await new NodeIO().write(path, document)
   return triangles
