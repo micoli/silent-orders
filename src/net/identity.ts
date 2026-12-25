@@ -1,38 +1,33 @@
 import type { Arrival } from './protocol'
+import { holdToken, takeToken } from './token'
 
 const NAME = 'silent-orders/name'
-const TOKEN = 'silent-orders/token'
 const CODE_LETTERS = 'ABCDEFGHJKMNPQRSTUVWXYZ'
 const CODE_LENGTH = 5
 
-const read = (storage: Storage, key: string) => {
+const storedName = () => {
   try {
-    return storage.getItem(key)
+    return localStorage.getItem(NAME)
   } catch {
     return null
   }
 }
-const write = (storage: Storage, key: string, value: string) => {
+const storeName = (name: string) => {
   try {
-    storage.setItem(key, value)
+    localStorage.setItem(NAME, name)
   } catch {
     // The player simply types their name again next time.
   }
 }
 
-export const knownName = () => read(localStorage, NAME) ?? ''
+export const knownName = () => storedName() ?? ''
 
-// The token proves that a place is ours when we come back. Tabs used as separate players each need their own.
-const tokenIn = (storage: Storage) => {
-  const token = read(storage, TOKEN) ?? crypto.randomUUID()
-  write(storage, TOKEN, token)
-  return token
-}
+let token: Promise<string> | undefined
 
-export const arrivalOf = (name: string): Arrival => {
-  write(localStorage, NAME, name)
-  const separateTabs = import.meta.env.DEV && new URLSearchParams(location.search).has('tabs')
-  return { name, token: tokenIn(separateTabs ? sessionStorage : localStorage), handheld: matchMedia('(pointer: coarse)').matches }
+export const arrivalOf = async (name: string): Promise<Arrival> => {
+  storeName(name)
+  token ??= takeToken(sessionStorage, localStorage, holdToken)
+  return { name, token: await token, handheld: matchMedia('(pointer: coarse)').matches }
 }
 
 export const newCode = () => {

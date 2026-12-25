@@ -52,8 +52,8 @@ export const Home = ({ onAlone, onShow, onHost, onJoin, newRelease, releaseNotes
           <TogetherForm
             name={knownName()}
             code={invitedTo()}
-            onHost={(name) => onHost(arrivalOf(name))}
-            onJoin={(code, name) => onJoin(code, arrivalOf(name))}
+            onHost={async (name) => onHost(await arrivalOf(name))}
+            onJoin={async (code, name) => onJoin(code, await arrivalOf(name))}
           />
         </div>
       )}
