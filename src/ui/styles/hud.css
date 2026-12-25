@@ -427,6 +427,49 @@
     font-size: 15px;
   }
 }
+/* On a phone the actions stay on one line: they shrink down to a finger's width, then scroll. */
+@media (orientation: portrait) and (max-width: 600px), (max-height: 480px) {
+  .hud .team {
+    flex: none;
+  }
+  .hud-actions {
+    min-width: 0;
+  }
+  .actions {
+    flex-wrap: nowrap;
+    justify-content: safe center;
+    gap: 0;
+    max-width: 100%;
+    margin-block: -6px;
+    padding-block: 6px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+  .action {
+    flex: 0 1 auto;
+    min-width: 44px;
+  }
+  .action .disc {
+    width: min(50px, 100% - 4px);
+    height: auto;
+    aspect-ratio: 1;
+  }
+  .actions:has(> :nth-child(7)) .action {
+    font-size: 12px;
+  }
+}
+@media (orientation: portrait) and (max-width: 600px) {
+  .actions {
+    max-width: none;
+    margin-inline: calc(-1 * var(--left)) calc(-1 * var(--right));
+  }
+}
+@media (max-height: 480px) {
+  .action .disc {
+    width: min(46px, 100% - 4px);
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .alarm-edge,
   .radial {
