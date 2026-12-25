@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { TICK_SECONDS } from './rules'
+import { FOLLOW_SECONDS, MEMORY_SECONDS, TICK_SECONDS } from './rules'
 import type { Specialist } from './specialist'
 import { at, run, sentry, worldOf } from './world.fixture'
 
@@ -241,15 +241,19 @@ describe('health', () => {
 })
 
 describe('what the team knows', () => {
-  it('keeps the last known position of a guard out of sight', () => {
+  it('follows a guard out of sight for a while, then keeps only their last known position', () => {
     const wall = { from: [0, 12], to: [30, 12] }
     const world = worldOf({ levels: [{ walls: [wall] }], team: team(at(3, 8), at(4, 8)), guards: [sentry(9, 5, 0), sentry(9, 20, 0)] })
     expect(world.sightings.get(0)).toMatchObject({ visible: true, x: 9, y: 5 })
     expect(world.sightings.has(1)).toBe(false)
     Object.assign(world.guards[0]!, { x: 9, y: 18 })
-    world.step(TICK_SECONDS)
-    expect(world.sightings.get(0)).toMatchObject({ visible: false, x: 9, y: 5 })
-    run(world, 5)
+    run(world, FOLLOW_SECONDS - 0.5)
+    expect(world.sightings.get(0)).toMatchObject({ visible: true, x: 9, y: 18 })
+    run(world, 1)
+    Object.assign(world.guards[0]!, { x: 12, y: 18 })
+    run(world, MEMORY_SECONDS - 1)
+    expect(world.sightings.get(0)).toMatchObject({ visible: false, x: 9, y: 18 })
+    run(world, 1)
     expect(world.sightings.has(0)).toBe(false)
   })
 
@@ -267,8 +271,8 @@ describe('what the team knows', () => {
     const wall = { from: [0, 12], to: [30, 12] }
     const world = worldOf({ levels: [{ walls: [wall] }], team: team(at(3, 8), at(4, 8)), guards: [sentry(9, 5, 0)] })
     Object.assign(world.guards[0]!, { condition: 'dead', x: 9, y: 18 })
-    run(world, 5)
-    expect(world.sightings.get(0)).toMatchObject({ visible: false, x: 9, y: 5 })
+    run(world, FOLLOW_SECONDS + MEMORY_SECONDS + 1)
+    expect(world.sightings.get(0)).toMatchObject({ visible: false, x: 9, y: 18 })
   })
 
   it('seals the extraction while a guard searches', () => {

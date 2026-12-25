@@ -4,7 +4,7 @@ import type { Mission } from '../shared/mission/compile'
 import type { Spot } from '../shared/mission/schema'
 import { heightOf, near } from '../shared/world/body'
 import type { Guard } from '../shared/world/guard'
-import { ARM_REACH, MEMORY_SECONDS } from '../shared/world/rules'
+import { ARM_REACH, FOLLOW_SECONDS, MEMORY_SECONDS } from '../shared/world/rules'
 import type { Specialist } from '../shared/world/specialist'
 import type { World } from '../shared/world/world'
 import { Cones } from './cones'
@@ -258,7 +258,7 @@ export class Stage {
       mark.sprite.visible = false
       if (!known) continue
       const isMemory = !known.visible && guard.condition === 'up'
-      const left = isMemory ? 1 - (now - known.since) / MEMORY_SECONDS : 1
+      const left = isMemory ? 1 - Math.max(0, now - known.since - FOLLOW_SECONDS) / MEMORY_SECONDS : 1
       figure.fade(known.visible ? 1 : REMEMBERED * left, isMemory)
       const running = guard.state === 'alert'
       figure.pose(known.visible ? guard : { ...guard, ...known, moving: false }, guardStanceOf(guard), running, time)

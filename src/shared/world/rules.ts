@@ -13,7 +13,9 @@ export const CHEST = { standing: 1.2, crawling: 0.25 }
 
 // How far the team notices guards.
 export const TEAM_SIGHT = 16
-// How long the team remembers where a guard was, once out of sight.
+// How long the team still follows a guard that something hides, so that they do not blink behind every wall.
+export const FOLLOW_SECONDS = 6
+// How long it then remembers where it lost them.
 export const MEMORY_SECONDS = 4
 
 export const CONE = { near: 6, far: 12, degrees: 70 }
