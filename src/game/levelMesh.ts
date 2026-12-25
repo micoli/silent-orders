@@ -165,7 +165,7 @@ export const createLevelMesh = (level: Level, mission: Mission): LevelMesh => {
   const walls = level.barriers
     .filter(({ kind }) => kind === 'wall')
     .map((wall) => ({ top: wall.top, mesh: boxAlong(wall, wall.top, WALL_HALF, COLOURS.wall) }))
-  group.add(...walls.map(({ mesh }) => mesh))
+  for (const { mesh } of walls) group.add(mesh)
   let fences = fencesOf(level)
   group.add(fences)
   for (const link of mission.links) {

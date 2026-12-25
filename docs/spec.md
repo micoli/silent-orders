@@ -141,9 +141,11 @@ Step 1 is done: the prototype, kept on the branch `prototype/stealth-touch`, was
 
 Step 2 is built: mission format and check, levels, paths, sight, and a two-level training yard played with three specialists, without guards or abilities.
 
+Step 8 is built: the twenty missions, each won alone by the simulated player without raising an alarm; see [the report](playtest.md). It wins them in 1 to 10 minutes, short of the 15 to 25 minutes aimed at, but it knows the patrols beforehand and never hesitates; the time a person takes is still to be measured.
+
 Step 7 is built: the pilot mission, the debrief with its three medals, which the device remembers, and the editor's point 5 with objectives, restricted zones, walls to climb and supplies.
 
-Step 6 is built: hosting and joining with a five-letter code, a link or a QR code; the lobby where players choose their specialists; handing over, taking over from someone who is away, plans launched by anyone, loading by majority, and host migration that prefers a computer to a phone. The next host starts from a copy at most two seconds old. Tested on an in-memory network and between two tabs of a browser, not yet between real devices.
+Step 6 is built: hosting and joining with a five-letter code, a link or a QR code; the lobby where players choose their specialists; handing over, taking over from someone who is away, plans launched by anyone, loading by majority, and host migration that prefers a computer to a phone. The next host starts from a copy at most two seconds old. Tested on an in-memory network and between two tabs of a browser, including a host closed without warning, not yet between real devices.
 
 Step 5 is built: the abilities of the three specialists, disguise, plans, objectives, quick save on the device and automatic save when leaving. Values settled on the way: a pistol shot does 50 damage out of a guard's 100, within 8 cells; a medkit gives 50 health; a stone is thrown within 10 cells and makes guards within 6 look for 4 s; a guard listens to the spy for 20 s, then not again for 30 s; a trap or a cut takes 2 and 3 s; a grenade reaches 8 cells and hurts within 2.5; a charge goes off after 20 s and hurts within 3. Talking needs a uniform and does not work on officers. Supplies are 8 bullets, 1 medkit, 2 traps and 2 grenades each, unless the mission says otherwise.
 
