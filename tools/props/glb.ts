@@ -2,22 +2,42 @@ import { Document, type Material, NodeIO, TextureInfo } from '@gltf-transform/co
 import { move, type Part, type Vec3, weld } from './mesh.ts'
 import type { Palette } from './palette.ts'
 
+const unit = ([x, y, z]: Vec3): Vec3 => {
+  const length = Math.hypot(x, y, z) || 1
+  return [x / length, y / length, z / length]
+}
+
+// Its length is twice the area of the face.
 const newellNormal = (points: readonly Vec3[]): Vec3 => {
-  const sum = [0, 0, 0]
+  const sum: [number, number, number] = [0, 0, 0]
   points.forEach(([x, y, z], i) => {
     const [nx, ny, nz] = points[(i + 1) % points.length]!
-    sum[0]! += (y - ny) * (z + nz)
-    sum[1]! += (z - nz) * (x + nx)
-    sum[2]! += (x - nx) * (y + ny)
+    sum[0] += (y - ny) * (z + nz)
+    sum[1] += (z - nz) * (x + nx)
+    sum[2] += (x - nx) * (y + ny)
   })
-  const length = Math.hypot(sum[0]!, sum[1]!, sum[2]!) || 1
-  return [sum[0]! / length, sum[1]! / length, sum[2]! / length]
+  return sum
+}
+
+// The mean of the faces around each vertex, the largest counting most.
+const vertexNormals = ({ vertices, faces }: Part): Vec3[] => {
+  const sums = vertices.map((): [number, number, number] => [0, 0, 0])
+  for (const face of faces) {
+    const [x, y, z] = newellNormal(face.map((i) => vertices[i]!))
+    for (const i of face) {
+      const sum = sums[i]!
+      sum[0] += x
+      sum[1] += y
+      sum[2] += z
+    }
+  }
+  return sums.map(unit)
 }
 
 // The models are built Z up with the front on -Y; glTF is Y up with the front on +Z.
 const toYUp = ([x, y, z]: Vec3): Vec3 => [x, z, -y]
 
-// Flat shading: every face gets the face normal and the UV of its palette cell, so vertices are only shared by coplanar faces of one colour.
+// Flat shading, unless the part is smooth: every face gets the face normal and the UV of its palette cell, so vertices are only shared by coplanar faces of one colour.
 const flatten = (parts: readonly Part[], palette: Palette<string>) => {
   const positions: number[] = []
   const normals: number[] = []
@@ -34,12 +54,14 @@ const flatten = (parts: readonly Part[], palette: Palette<string>) => {
     known.set(key, positions.length / 3 - 1)
     return positions.length / 3 - 1
   }
-  parts.map(weld).forEach(({ vertices, faces, color }) => {
+  parts.map(weld).forEach((part) => {
+    const { vertices, faces, color, smooth } = part
     const uv = palette.uv(color)
+    const rounded = smooth ? vertexNormals(part) : null
     faces.forEach((face) => {
       const points = face.map((i) => vertices[i]!)
-      const normal = toYUp(newellNormal(points))
-      const corners = points.map((point) => vertex(toYUp(point), normal, uv))
+      const flat = unit(newellNormal(points))
+      const corners = face.map((i) => vertex(toYUp(vertices[i]!), toYUp(rounded?.[i] ?? flat), uv))
       for (let i = 1; i < corners.length - 1; i++) indices.push(corners[0]!, corners[i]!, corners[i + 1]!)
     })
   })

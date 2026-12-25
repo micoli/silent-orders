@@ -1,11 +1,13 @@
 import * as THREE from 'three'
-import type { GuardKind, SpecialistKind } from '../shared/mission/schema'
+import type { GuardKind, MissionJson, SpecialistKind } from '../shared/mission/schema'
 import type { Body } from '../shared/world/body'
+import { inEra } from './eras'
 import { Figure } from './figure'
 import { loadModel, meshesOf } from './models'
 import type { Stance } from './pose'
 import { surfaceMaterial } from './surfaces'
 
+const ERA: MissionJson['era'] = 'cold-war'
 const NIGHT = 0x10232c
 const BEAM = { length: 26, radius: 3.2, sweep: 0.55, pace: 0.32 }
 const TOWER: [number, number] = [9, -13]
@@ -105,7 +107,7 @@ export class TitleScene {
   private readonly camera = new THREE.PerspectiveCamera(34, 1, 0.1, 80)
   private readonly searchlight = beam()
   private readonly team = TEAM.map(([kind, x, y, stance, degrees]) => ({
-    figure: new Figure(kind, 'cold-war'),
+    figure: new Figure(kind, ERA),
     body: bodyAt(x, y, (degrees * Math.PI) / 180),
     stance,
   }))
@@ -124,7 +126,7 @@ export class TitleScene {
     this.scene.background = new THREE.Color(NIGHT)
     this.scene.fog = new THREE.Fog(NIGHT, 12, 34)
     const kinds: GuardKind[] = ['patroller', 'sentry']
-    ;[this.guard, this.lookout] = kinds.map((kind) => new Figure(kind, 'cold-war')) as [Figure, Figure]
+    ;[this.guard, this.lookout] = kinds.map((kind) => new Figure(kind, ERA)) as [Figure, Figure]
     this.build()
     this.resizing = new ResizeObserver(() => this.resize())
     this.resizing.observe(canvas)
@@ -154,7 +156,7 @@ export class TitleScene {
   }
 
   private async place(model: string, x: number, y: number, degrees: number): Promise<void> {
-    const prop = (await loadModel(model)).clone()
+    const prop = (await loadModel(inEra(model, ERA))).clone()
     for (const mesh of meshesOf(prop)) {
       mesh.castShadow = true
       mesh.receiveShadow = true

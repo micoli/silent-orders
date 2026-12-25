@@ -3,6 +3,8 @@ import { distance, type Point } from '../shared/geometry/polygon'
 import type { Segment } from '../shared/geometry/segment'
 import { LEVEL_HEIGHT, type Level, type Link, type Mission, pointsOf, WALL_HALF } from '../shared/mission/compile'
 import type { SurfaceKind } from '../shared/mission/schema'
+import { inEra } from './eras'
+import { extended, isLoose, landMaterial, reachesBorder } from './land'
 import { createProps, type Placed } from './props'
 import { surfaceMaterial } from './surfaces'
 import { isWatchtower } from './watchtower'
@@ -27,14 +29,44 @@ const material = (color: number) => new THREE.MeshLambertMaterial({ color })
 // Drawn upside down, so that lying flat turns its face up.
 const shapeOf = (points: Point[]) => new THREE.Shape(points.map(({ x, y }) => new THREE.Vector2(x, -y)))
 
-export const slab = (points: Point[], look: number | SurfaceKind, lift: number, depth = 0) => {
+const materialOf = (look: number | SurfaceKind | THREE.Material) => {
+  if (typeof look === 'number') return material(look)
+  return typeof look === 'string' ? surfaceMaterial(look) : look
+}
+
+export const slab = (points: Point[], look: number | SurfaceKind | THREE.Material, lift: number, depth = 0) => {
   const geometry = depth
     ? new THREE.ExtrudeGeometry(shapeOf(points), { depth, bevelEnabled: false })
     : new THREE.ShapeGeometry(shapeOf(points))
-  const mesh = new THREE.Mesh(geometry, typeof look === 'number' ? material(look) : surfaceMaterial(look))
+  const mesh = new THREE.Mesh(geometry, materialOf(look))
   mesh.rotation.x = -Math.PI / 2
   mesh.position.y = lift - depth
   mesh.receiveShadow = true
+  return mesh
+}
+
+// Room for an edge that strays outwards.
+const STRAY = 0.5
+
+const boundsOf = (points: Point[]): Point[] => {
+  const [xs, ys] = [points.map(({ x }) => x), points.map(({ y }) => y)]
+  const [left, right] = [Math.min(...xs) - STRAY, Math.max(...xs) + STRAY]
+  const [top, bottom] = [Math.min(...ys) - STRAY, Math.max(...ys) + STRAY]
+  return [
+    { x: left, y: top },
+    { x: right, y: top },
+    { x: right, y: bottom },
+    { x: left, y: bottom },
+  ]
+}
+
+const outdoorSurface = (points: Point[], kind: SurfaceKind, lift: number, mission: Mission) => {
+  if (!isLoose(kind) && !reachesBorder(points, mission)) return slab(points, kind, lift)
+  const outline = extended(points, mission)
+  const mesh = slab(boundsOf(outline), landMaterial(kind, mission, outline), lift)
+  mesh.userData.blended = true
+  // After the land around the map, in the order they are painted.
+  mesh.renderOrder = lift - 0.5
   return mesh
 }
 
@@ -141,7 +173,7 @@ export interface LevelMesh {
 
 export const fade = (group: THREE.Group, opacity: number) =>
   group.traverse((object) => {
-    if (!(object instanceof THREE.Mesh)) return
+    if (!(object instanceof THREE.Mesh) || object.userData.blended) return
     const own = object.material as THREE.Material
     own.transparent = opacity < 1
     own.opacity = opacity
@@ -156,7 +188,10 @@ export const createLevelMesh = (level: Level, mission: Mission): LevelMesh => {
   for (const points of level.floors) {
     if (!isWatchtower(mission, level, points)) group.add(slab(points, outdoors ? mission.ground : 'concrete', 0, outdoors ? 0 : SLAB))
   }
-  level.surfaces.forEach(({ kind, points }, i) => group.add(slab(points, kind, 0.005 + (0.02 * i) / level.surfaces.length)))
+  level.surfaces.forEach(({ kind, points }, i) => {
+    const lift = 0.005 + (0.02 * i) / level.surfaces.length
+    group.add(outdoors ? outdoorSurface(points, kind, lift, mission) : slab(points, kind, lift))
+  })
   for (const { points, floor } of level.rooms) group.add(slab(points, floor, 0.03))
   if (mission.extraction.level === level.index) group.add(slab(mission.extraction.points, COLOURS.extraction, 0.035))
 
@@ -181,7 +216,8 @@ export const createLevelMesh = (level: Level, mission: Mission): LevelMesh => {
   const alarms: Placed[] = mission.alarms
     .filter((alarm) => alarm.level === level.index)
     .map(({ x, y }) => ({ model: 'alarm', x, y, turn: 0 }))
-  void createProps([...level.furniture, ...alarms]).then((props) => {
+  const furniture = level.furniture.map((piece) => ({ ...piece, model: inEra(piece.model, mission.era) }))
+  void createProps([...furniture, ...alarms]).then((props) => {
     fade(props, opacity)
     group.add(props)
   })

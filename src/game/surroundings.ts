@@ -1,47 +1,64 @@
 import * as THREE from 'three'
+import { insideAny, type Point } from '../shared/geometry/polygon'
 import type { Mission } from '../shared/mission/compile'
-import { LIGHTING } from './lighting'
-import { surfaceMaterial } from './surfaces'
+import type { SurfaceKind } from '../shared/mission/schema'
+import { extended, landMaterial, MARGIN } from './land'
+import { slab } from './levelMesh'
+import { createProps, type Placed } from './props'
+import { chance, isWild } from './variation'
 
-const MARGIN = 16
-const PIXELS = 256
+// Far enough for a tree not to hide the edge of the map.
+const WILD = { from: 3.6, to: 11, step: 3, share: 0.45 }
 
-// Opaque next to the map, gone at the margin.
-const fading = (width: number, height: number) => {
-  const canvas = document.createElement('canvas')
-  canvas.width = PIXELS
-  canvas.height = PIXELS
-  const pen = canvas.getContext('2d')!
-  const image = pen.createImageData(PIXELS, PIXELS)
-  const outside = (at: number, size: number) => Math.max(0, Math.abs((at / PIXELS - 0.5) * (size + 2 * MARGIN)) - size / 2)
-  for (let y = 0; y < PIXELS; y++) {
-    for (let x = 0; x < PIXELS; x++) {
-      const gap = Math.hypot(outside(x + 0.5, width), outside(y + 0.5, height)) / MARGIN
-      const i = (y * PIXELS + x) * 4
-      image.data[i + 1] = 255 * Math.max(0, 1 - gap) ** 1.6
-      image.data[i + 3] = 255
+// What grows around a map which has nothing of its own.
+const GROWING: Partial<Record<SurfaceKind, string[]>> = {
+  grass: ['tree', 'tree', 'bush'],
+  snow: ['snowy-pine', 'snowy-pine', 'rock'],
+  sand: ['rock'],
+  dirt: ['bush', 'rock'],
+}
+
+const outsideOf = ({ width, height }: Mission, { x, y }: Point) => Math.hypot(Math.max(-x, 0, x - width), Math.max(-y, 0, y - height))
+
+export const wildlandOf = (mission: Mission): Placed[] => {
+  const growing = GROWING[mission.ground]
+  if (!growing) return []
+  const { surfaces, furniture } = mission.levels[0]!
+  const own = furniture.map(({ model }) => model).filter(isWild)
+  const models = own.length ? own : growing
+  const crossed = surfaces.map(({ points }) => extended(points, mission))
+  const places: Placed[] = []
+  for (let row = -WILD.to; row < mission.height + WILD.to; row += WILD.step) {
+    for (let column = -WILD.to; column < mission.width + WILD.to; column += WILD.step) {
+      if (chance(column, row, 6) > WILD.share) continue
+      const at = { x: column + chance(column, row, 7) * WILD.step, y: row + chance(column, row, 8) * WILD.step }
+      const gap = outsideOf(mission, at)
+      if (gap < WILD.from || gap > WILD.to || insideAny(crossed, at)) continue
+      places.push({ model: models[Math.floor(chance(column, row, 9) * models.length)]!, ...at, turn: 0 })
     }
   }
-  pen.putImageData(image, 0, 0)
-  return new THREE.CanvasTexture(canvas)
+  return places
+}
+
+const landAround = (mission: Mission) => {
+  const { width, height, ground } = mission
+  const corners = [
+    { x: -MARGIN, y: -MARGIN },
+    { x: width + MARGIN, y: -MARGIN },
+    { x: width + MARGIN, y: height + MARGIN },
+    { x: -MARGIN, y: height + MARGIN },
+  ]
+  const mesh = slab(corners, landMaterial(ground, mission), -0.03)
+  mesh.renderOrder = -1
+  return mesh
 }
 
 // The land around the map, fading into the dark, where nobody goes.
-export const createSurroundings = ({ width, height, ground, light }: Mission): THREE.Mesh => {
-  const geometry = new THREE.PlaneGeometry(width + 2 * MARGIN, height + 2 * MARGIN).rotateX(-Math.PI / 2)
-  const position = geometry.getAttribute('position')
-  geometry.setAttribute('uv1', geometry.getAttribute('uv').clone())
-  const uv = geometry.getAttribute('uv')
-  for (let i = 0; i < uv.count; i++) uv.setXY(i, position.getX(i) + width / 2, -position.getZ(i) - height / 2)
-  const material = surfaceMaterial(ground)
-  material.alphaMap = fading(width, height)
-  material.alphaMap.channel = 1
-  material.transparent = true
-  material.depthWrite = false
-  // Darker than the ground of the map, so that its edge stays clear.
-  material.color.set(LIGHTING[light].background).lerp(new THREE.Color(0xffffff), 0.45)
-  const mesh = new THREE.Mesh(geometry, material)
-  mesh.position.set(width / 2, -0.03, height / 2)
-  mesh.renderOrder = -1
-  return mesh
+export const createSurroundings = (mission: Mission): THREE.Group => {
+  const group = new THREE.Group().add(landAround(mission))
+  void createProps(wildlandOf(mission), (place) => 0.5 * (1 - outsideOf(mission, place) / MARGIN)).then((props) => {
+    for (const mesh of props.children) mesh.castShadow = false
+    group.add(props)
+  })
+  return group
 }

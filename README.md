@@ -41,7 +41,7 @@ The icons of `public/icons` are drawn from `icon.svg`, and from `tools/pwa/icon-
 - `src/playtest`: a player that gives one order at a time, late and slightly off, to prove that a mission can be won alone. `walkthroughs` holds its idea of each mission, `solutions` the games it won.
 - `src/game`: rendering, gestures, and `Play`, which links one player's view to the world.
 - `src/editor`: the mission editor, for development only. `tools/dev` gives it access to the mission files.
-- `tools/props`: the low-poly models, written in TypeScript as boxes and cylinders. Their footprints are in `src/shared/mission/catalog.ts`.
+- `tools/props`: the low-poly models, written in TypeScript as boxes and cylinders. People and vehicles have one drawing per era: the plain name is 1943, `-cold-war` and `-2020s` the others, and `src/game/eras.ts` lists them. Their footprints are in `src/shared/mission/catalog.ts`.
 - `src/sound`: what is heard, told from the state of the world, and the only module that knows howler. `tools/sounds` makes the files: effects from noise and sines or cut from CC0 recordings, voices with Kokoro.
 - `src/soundboard`: the listening page, for development only.
 - `src/releases`: the release being played, the one online and the release notes. `tools/release` names the releases and publishes their notes.

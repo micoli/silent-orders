@@ -1,6 +1,16 @@
 import { describe, expect, it } from 'vitest'
+import { DATED, inEra } from '../../src/game/eras'
+import { VARIANTS, variantName } from '../../src/game/variants'
 import { CATALOG, GROUPS, ITEMS } from '../../src/shared/mission/catalog'
+import { ERAS } from '../../src/shared/mission/schema'
 import { FURNITURE, MODELS } from './models'
+
+// Every drawing of every piece of furniture, for each era and each variant.
+const DRAWN = [...CATALOG].flatMap(([name, model]) => {
+  const variants = Array.from({ length: VARIANTS[name] ?? 1 }, (_, i) => variantName(name, i))
+  const drawings = new Set([...variants, ...ERAS.map((era) => inEra(name, era))])
+  return [...drawings].map((drawn) => ({ name, drawn, ...model }))
+})
 
 const extent = (name: string, axis: 0 | 1 | 2) => {
   const values = MODELS[name]!().flatMap(({ vertices }) => vertices.map((vertex) => vertex[axis]))
@@ -15,27 +25,30 @@ describe('the catalogue', () => {
     // The alarm box is placed by the missions' alarms, not as furniture.
     expect(CATALOG.size).toBe(made - 1)
     for (const name of [...CATALOG.keys(), ...ITEMS]) expect(MODELS[name], name).toBeDefined()
+    for (const { drawn } of DRAWN) expect(MODELS[drawn], drawn).toBeDefined()
   })
 
   it('keeps models inside their footprint and near its size', () => {
-    const off = [...CATALOG]
-      .filter(([name]) => !OVERHANGING.includes(name))
-      .flatMap(([name, { width, depth }]) =>
-        (
-          [
-            [0, width],
-            [1, depth],
-          ] as const
-        ).flatMap(([axis, size]) => {
-          // biome-ignore format: axes
-          const [from, to] = extent(name, axis)
-          return Math.max(-from, to) < size / 2 + 0.12 && to - from > size * 0.7 ? [] : [`${name}: ${from} to ${to} for ${size}`]
-        }),
-      )
+    const off = DRAWN.filter(({ name }) => !OVERHANGING.includes(name)).flatMap(({ drawn, width, depth }) =>
+      (
+        [
+          [0, width],
+          [1, depth],
+        ] as const
+      ).flatMap(([axis, size]) => {
+        // biome-ignore format: axes
+        const [from, to] = extent(drawn, axis)
+        return Math.max(-from, to) < size / 2 + 0.12 && to - from > size * 0.7 ? [] : [`${drawn}: ${from} to ${to} for ${size}`]
+      }),
+    )
     expect(off).toEqual([])
   })
 
   it('hides no higher than what is drawn', () => {
-    for (const [name, { cover }] of CATALOG) expect(extent(name, 2)[1], name).toBeGreaterThan(cover - 0.05)
+    for (const { drawn, cover } of DRAWN) expect(extent(drawn, 2)[1], drawn).toBeGreaterThan(cover - 0.05)
+  })
+
+  it('has a model of each dated one for every era', () => {
+    for (const name of DATED) for (const era of ERAS) expect(MODELS[inEra(name, era)], `${name} in ${era}`).toBeDefined()
   })
 })

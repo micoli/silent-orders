@@ -1,6 +1,7 @@
 import * as THREE from 'three'
 import { LEVEL_HEIGHT, type Mission } from '../shared/mission/compile'
 import type { World } from '../shared/world/world'
+import { inEra } from './eras'
 import { loadModel, meshesOf } from './models'
 
 interface Thing {
@@ -22,7 +23,7 @@ const thingsOf = ({ mission, done, traps, charges, grenades }: World): Thing[] =
     }
     if (objective.kind !== 'destroy') return []
     const { level, x, y, turn, model } = objective.target
-    return [{ key: `target-${i}-${done[i]}`, model: done[i] ? 'rubble' : model, x, y, z: level * LEVEL_HEIGHT, turn }]
+    return [{ key: `target-${i}-${done[i]}`, model: done[i] ? 'rubble' : inEra(model, mission.era), x, y, z: level * LEVEL_HEIGHT, turn }]
   }),
   ...traps.map(({ level, x, y }) => ({ key: `trap-${level}-${x}-${y}`, model: 'trap', x, y, z: level * LEVEL_HEIGHT, turn: 0 })),
   ...charges.map(({ level, x, y, objective }) => ({
