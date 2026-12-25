@@ -4,6 +4,7 @@ import { language, texts } from '../i18n/texts'
 import type { SpecialistKind } from '../shared/mission/schema'
 import { ABILITIES } from '../shared/world/commands'
 import { ActionBar } from './ActionBar'
+import { ConfirmMenu } from './ConfirmMenu'
 import { Debrief } from './Debrief'
 import { LevelSwitch } from './LevelSwitch'
 import { OverlayButtons } from './OverlayButtons'
@@ -64,6 +65,7 @@ export const MissionScreen = ({ play, onReplay, onQuit, players, extra }: Props)
           </div>
         </div>
       </div>
+      {state.confirming && state.armed && !state.paused && !summary && <ConfirmMenu play={play} ability={state.armed} />}
       {state.paused && !summary && (
         <Panel
           kind="field"

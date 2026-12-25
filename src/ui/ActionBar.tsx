@@ -1,23 +1,10 @@
 import type { Play, PlayState } from '../game/play'
 import { texts } from '../i18n/texts'
 import { ActionButton } from './ActionButton'
-import { Icon } from './Icon'
 import { ABILITY_KEYS, CRAWL_KEY } from './keys'
 
 export const ActionBar = ({ play, state }: { play: Play; state: PlayState }) => {
   const { condition, crawling, carrying, planned, mine } = state.team[state.selected]!
-  if (state.confirming) {
-    return (
-      <div className="actions confirm">
-        <button onClick={() => play.cancel()}>
-          <Icon name="cancel" /> {texts.cancel}
-        </button>
-        <button className="go" onClick={() => play.confirm()}>
-          <Icon name="confirm" /> {texts.confirm[state.armed!]}
-        </button>
-      </div>
-    )
-  }
   const unable = condition !== 'up' || !mine
   if (carrying) {
     return (

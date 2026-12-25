@@ -73,7 +73,7 @@ Kept in a single rules file and tuned by playing.
 |---|---|
 | Walk / run | Tap / double tap the ground |
 | Select a specialist | Tap them or their portrait |
-| Use an ability | Tap it, then its target; the range is previewed, and noisy or lethal actions ask to confirm |
+| Use an ability | Tap it, then its target; the range is previewed, and noisy or lethal actions ask to confirm in a ring drawn around the target |
 | Move the view | Drag with one finger |
 | Zoom, rotate by quarter turns | Two fingers |
 | Show only one vision cone | Long press on a guard |

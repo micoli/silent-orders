@@ -290,6 +290,16 @@ export class Play {
     return this.stage?.toScreen(spot, this.mission.levels[spot.level]!.base) ?? null
   }
 
+  // Where what waits for a confirmation is drawn, at the waist of a guard.
+  targetOnScreen = (): Point | null => {
+    if (!this.pending || !this.stage) return null
+    const [target] = this.targets()
+    if (!target) return null
+    return this.stage.toScreen(target, target.z + ('guard' in this.pending.target ? 0.8 : 0))
+  }
+
+  slide = (dx: number, dy: number): void => this.stage?.pan(dx, dy)
+
   private get current(): Specialist {
     return this.world.specialists[this.selected]!
   }
@@ -352,6 +362,8 @@ export class Play {
       const targets = this.world.targetsFor(this.current.kind, ability).map((body) => ({ body, target: body.target }))
       const chosen = this.closest(at, targets, reach)
       if (chosen) this.choose({ do: ability, target: chosen.target })
+      // Tapping beside closes the menu around a target.
+      else if (this.pending) this.disarm()
       else this.say('missed')
     }
     this.refresh()

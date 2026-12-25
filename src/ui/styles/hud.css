@@ -283,20 +283,55 @@
   text-align: center;
   text-shadow: none;
 }
-.confirm button {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  min-width: 150px;
-  min-height: 58px;
-  padding: 0 20px;
-  background: var(--glass);
-  font: 400 19px / 1 var(--stencil);
-  text-transform: uppercase;
+.radial {
+  position: fixed;
+  top: -104px;
+  left: -104px;
+  width: 208px;
+  height: 208px;
+  visibility: hidden;
+  pointer-events: none;
+  animation: unfold 0.14s ease-out;
 }
-.confirm .go {
-  background: var(--red);
+.radial button {
+  position: absolute;
+  inset: 0;
+  pointer-events: auto;
+  background: rgb(from var(--tone) r g b / 66%);
+  --tone: #111c20;
+}
+.radial .grave {
+  --tone: var(--red);
+}
+.radial button:hover,
+.radial button:focus-visible {
+  --tone: #37494c;
+}
+.radial .grave:hover,
+.radial .grave:focus-visible {
+  --tone: #d4543c;
+}
+.radial span {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  translate: -50% -50%;
+  font: 400 15px / 1 var(--stencil);
+  text-transform: uppercase;
+  filter: drop-shadow(0 1px 2px #000);
+}
+.radial .icon {
+  width: 26px;
+  height: 26px;
+}
+@keyframes unfold {
+  from {
+    scale: 0.6;
+    opacity: 0;
+  }
 }
 .shared {
   display: flex;
@@ -373,9 +408,6 @@
     width: 50px;
     height: 50px;
   }
-  .confirm button {
-    flex: 1;
-  }
 }
 @media (max-height: 480px) {
   .portrait {
@@ -396,7 +428,8 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .alarm-edge {
+  .alarm-edge,
+  .radial {
     animation: none;
   }
 }
