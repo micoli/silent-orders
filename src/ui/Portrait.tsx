@@ -1,42 +1,56 @@
 import type { PlayState } from '../game/play'
 import { texts } from '../i18n/texts'
-import { ABILITY_ICONS, SPECIALIST_ICONS } from './icons'
+import type { MissionJson } from '../shared/mission/schema'
+import { Face } from './Face'
+import { Icon } from './Icon'
 
 type Member = PlayState['team'][number]
 
 interface Props {
   member: Member
+  era: MissionJson['era']
   selected: boolean
+  shortcut: number
   // Who plays them, when it is not the only player.
   player?: string
   onSelect: () => void
 }
 
-const placeOf = ({ condition, downLeft, level }: Member) => {
+const stateOf = ({ condition, downLeft, level, waiting }: Member) => {
   if (condition === 'dead') return texts.dead
-  return condition === 'down' ? texts.down(downLeft) : texts.level(level)
+  if (condition === 'down') return texts.down(downLeft)
+  if (waiting) return texts.waiting
+  return level ? texts.level(level) : ''
 }
 
-const iconOf = (planned: NonNullable<Member['planned']>) => {
-  if (planned === 'walk') return '👣'
-  if (planned === 'crawl') return '🐍'
-  return ABILITY_ICONS[planned === 'drop' ? 'carry' : planned]
+export const Portrait = ({ member, era, selected, shortcut, player, onSelect }: Props) => {
+  const { kind, uniform, exposure, planned, condition, mine, health } = member
+  return (
+    <button
+      className={`portrait ${selected ? 'on' : ''} ${condition} ${mine ? '' : 'theirs'}`}
+      aria-pressed={selected}
+      aria-label={texts.specialists[kind]}
+      onClick={onSelect}
+    >
+      <Face kind={uniform === 'officer' ? 'officer' : uniform ? 'patroller' : kind} era={era} />
+      <kbd>{shortcut}</kbd>
+      {uniform && exposure > 0 && (
+        <span className="badge exposed">
+          <Icon name="sight" />
+        </span>
+      )}
+      {planned && (
+        <span className="badge planned">
+          <Icon name={planned} />
+        </span>
+      )}
+      <span className="who">
+        {texts.specialists[kind]}
+        <small>{player ?? stateOf(member)}</small>
+      </span>
+      <span className="health">
+        <span style={{ width: `${health}%` }} />
+      </span>
+    </button>
+  )
 }
-
-export const Portrait = ({ member, selected, player, onSelect }: Props) => (
-  <button
-    className={`portrait ${selected ? 'on' : ''} ${member.condition} ${member.mine ? '' : 'theirs'}`}
-    aria-pressed={selected}
-    onClick={onSelect}
-  >
-    <span className="icon">{SPECIALIST_ICONS[member.kind]}</span>
-    {texts.specialists[member.kind]}
-    <small>{placeOf(member)}</small>
-    {player && <small className="player">{player}</small>}
-    {member.uniform && <span className="badge">{member.exposure > 0 ? '👁' : member.uniform === 'officer' ? '🎖️' : '👔'}</span>}
-    {member.planned && <span className="badge planned">{iconOf(member.planned)}</span>}
-    <span className="health">
-      <span style={{ width: `${member.health}%` }} />
-    </span>
-  </button>
-)

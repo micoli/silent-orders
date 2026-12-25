@@ -1,19 +1,20 @@
 import { texts } from '../i18n/texts'
 import { MEDALS, type Medal } from '../shared/world/medals'
-
-const ICONS: Record<Medal, string> = { fast: '⏱️', ghost: '👻', bloodless: '🕊️' }
+import { Icon } from './Icon'
 
 interface Props {
   earned: Medal[]
-  // Only the icons.
+  // Only the discs.
   small?: boolean
 }
 
 export const Medals = ({ earned, small = false }: Props) => (
   <span className={`medals ${small ? 'small' : ''}`}>
     {MEDALS.map((medal) => (
-      <span key={medal} className={earned.includes(medal) ? '' : 'missed'} title={texts.medals[medal]}>
-        {ICONS[medal]}
+      <span key={medal} className={`medal ${earned.includes(medal) ? '' : 'missed'}`} title={texts.medals[medal]}>
+        <i>
+          <Icon name={medal} />
+        </i>
         {!small && <small>{texts.medals[medal]}</small>}
       </span>
     ))}

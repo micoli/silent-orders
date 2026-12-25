@@ -1,4 +1,5 @@
 import { texts } from '../i18n/texts'
+import { Icon } from './Icon'
 
 interface Props {
   count: number
@@ -8,7 +9,7 @@ interface Props {
 }
 
 export const VoteButton = ({ count, present, voted, onVote }: Props) => (
-  <button className={voted ? 'on' : ''} aria-pressed={voted} onClick={onVote}>
-    ↩️ {texts.votes(count, present)}
+  <button className={`plain ${voted ? 'on' : ''}`} aria-pressed={voted} onClick={onVote}>
+    <Icon name="load" /> {texts.votes(count, present)}
   </button>
 )

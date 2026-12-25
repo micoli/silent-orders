@@ -1,0 +1,94 @@
+.panel {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: var(--top) var(--right) var(--bottom) var(--left);
+  background: #060c0fb8;
+}
+.panel > .paper {
+  pointer-events: auto;
+  display: grid;
+  gap: 14px;
+  width: min(480px, 100%);
+  max-height: 100%;
+  padding: 26px 30px 20px;
+  overflow: auto;
+  animation: slide-in 0.25s ease-out;
+}
+.panel .reference {
+  margin-bottom: -8px;
+}
+.panel.field {
+  pointer-events: none;
+  place-items: center start;
+  padding-left: clamp(12px, 4vw, 60px);
+  background: linear-gradient(90deg, #060c0fd0, transparent 60%);
+}
+.panel.field > .paper {
+  width: min(420px, 100%);
+}
+.hint {
+  line-height: 1.35;
+}
+.rules summary {
+  min-height: 32px;
+  font: 400 18px / 32px var(--stencil);
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.rules li {
+  padding: 6px 0;
+  line-height: 1.25;
+}
+.rules li + li {
+  border-top: 1px solid #28241b2e;
+}
+.stamp.big {
+  position: static;
+  justify-self: start;
+  font-size: 30px;
+  transform: rotate(-4deg);
+  animation: stamp 0.3s 0.25s ease-in backwards;
+}
+.stamp.won {
+  color: #2f6a3a;
+}
+@keyframes stamp {
+  from {
+    transform: rotate(-4deg) scale(2.2);
+    opacity: 0;
+  }
+}
+.report {
+  font: 17px / 1.6 var(--typed);
+}
+
+@media (orientation: portrait) {
+  .panel.field {
+    place-items: end center;
+    padding-left: var(--left);
+    background: linear-gradient(0deg, #060c0fd0, transparent 70%);
+  }
+  .panel.field > .paper {
+    width: min(480px, 100%);
+    max-height: 62vh;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .panel > .paper,
+  .stamp.big,
+  .dossier {
+    animation: none;
+  }
+}
+@media (max-height: 480px) {
+  .panel > .paper {
+    gap: 8px;
+    padding: 14px 24px 10px;
+  }
+  .panel .briefing,
+  .report {
+    font-size: 15px;
+  }
+}

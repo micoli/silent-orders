@@ -1,26 +1,21 @@
 import { useEffect } from 'react'
 import type { Play } from '../game/play'
+import { ABILITY_NAMES, type Ability } from '../shared/world/commands'
+import { ABILITY_KEYS, CRAWL_KEY } from './keys'
+
+const useOrDrop = (play: Play, ability: Ability) => {
+  const { team, selected } = play.getState()
+  if (ability === 'carry' && team[selected]!.carrying) play.dropBody()
+  else play.use(ability)
+}
 
 export const useShortcuts = (play: Play) =>
   useEffect(() => {
     const actions: Record<string, () => void> = {
-      c: () => play.toggleCrawl(),
+      [CRAWL_KEY]: () => play.toggleCrawl(),
       v: () => play.toggleSight(),
       b: () => play.toggleCones(),
-      k: () => play.use('knife'),
-      t: () => play.use('stun'),
-      g: () => (play.getState().team[play.getState().selected]!.carrying ? play.dropBody() : play.use('carry')),
-      r: () => play.use('revive'),
-      f: () => play.use('shoot'),
-      x: () => play.use('take'),
-      h: () => play.use('heal'),
-      u: () => play.use('uniform'),
-      y: () => play.use('talk'),
-      z: () => play.use('stone'),
-      w: () => play.use('cut'),
-      a: () => play.use('trap'),
-      d: () => play.use('charge'),
-      s: () => play.use('grenade'),
+      ...Object.fromEntries(ABILITY_NAMES.map((ability) => [ABILITY_KEYS[ability], () => useOrDrop(play, ability)])),
       l: () => play.togglePlanning(),
       ' ': () => play.launch(),
       F5: () => play.save(),

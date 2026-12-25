@@ -1,0 +1,217 @@
+@import "@fontsource/saira-stencil-one/latin.css";
+@import "@fontsource/barlow-condensed/latin-500.css";
+@import "@fontsource/barlow-condensed/latin-700.css";
+@import "@fontsource/special-elite/latin.css";
+
+:root {
+  --night: #0a1418;
+  --glass: #0a1418cc;
+  --line: #a9c3c433;
+  --chalk: #ece5d2;
+  --mist: #9db3b4;
+  --paper: #d5c9ab;
+  --paper-dark: #b9ab88;
+  --ink: #28241b;
+  --red: #c23a24;
+  --amber: #e6a93c;
+  --green: #8fc07a;
+  --stencil: "Saira Stencil One", Impact, sans-serif;
+  --plain: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --typed: "Special Elite", "Courier New", monospace;
+  --top: max(12px, env(safe-area-inset-top));
+  --right: max(12px, env(safe-area-inset-right));
+  --bottom: max(12px, env(safe-area-inset-bottom));
+  --left: max(12px, env(safe-area-inset-left));
+}
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: var(--night);
+  color: var(--chalk);
+  font: 500 17px / 1.3 var(--plain);
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+p,
+ul,
+h1,
+h2,
+figure {
+  margin: 0;
+  padding: 0;
+}
+ul {
+  list-style: none;
+}
+h1,
+h2 {
+  font: 400 1em / 1 var(--stencil);
+  text-transform: uppercase;
+}
+button {
+  pointer-events: auto;
+  touch-action: manipulation;
+  font: inherit;
+  color: inherit;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 3px;
+}
+.icon {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vertical-align: middle;
+}
+
+.main {
+  min-height: 52px;
+  padding: 8px 28px;
+  color: #fff4e4;
+  background: var(--red);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%);
+  font: 400 19px / 1.1 var(--stencil);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  transition: background 0.15s;
+}
+.main:hover:not(:disabled) {
+  background: #dc4a31;
+}
+
+.paper {
+  position: relative;
+  color: var(--ink);
+  background:
+    linear-gradient(100deg, #fff3 0%, transparent 22% 70%, #0001 100%),
+    repeating-linear-gradient(3deg, transparent 0 3px, #5a4a2009 3px 4px), var(--paper);
+  box-shadow:
+    0 1px 0 #fff6 inset,
+    0 18px 50px #000a;
+}
+.paper h2 {
+  font-size: 30px;
+}
+.paper .reference {
+  font: 14px / 1.3 var(--typed);
+  color: #5d543f;
+}
+.briefing {
+  font: 17px / 1.45 var(--typed);
+  user-select: text;
+}
+.stamp {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  padding: 3px 10px 0;
+  border: 3px solid;
+  color: var(--red);
+  font: 400 20px / 1.3 var(--stencil);
+  text-transform: uppercase;
+  transform: rotate(7deg);
+  mix-blend-mode: multiply;
+  opacity: 0.75;
+}
+.orders {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  align-items: center;
+}
+.orders button:not(.main) {
+  min-height: 48px;
+  padding: 0 6px;
+  font-size: 18px;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+}
+
+.face {
+  display: block;
+  overflow: hidden;
+  background: radial-gradient(circle at 60% 30%, #56686a, #182326 75%);
+}
+.face img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.medals {
+  display: flex;
+  gap: 18px;
+}
+.medal {
+  text-align: center;
+}
+.medal i {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  margin: 0 auto 4px;
+  border-radius: 50%;
+  color: #4a3410;
+  background: radial-gradient(circle at 35% 28%, #ffe9ad, #d9a13a 55%, #8f6219);
+  box-shadow:
+    0 0 0 3px #a87a28,
+    0 3px 8px #0006;
+}
+.medal i .icon {
+  width: 32px;
+  height: 32px;
+}
+.medal small {
+  display: block;
+  font-size: 15px;
+}
+.medal.missed i {
+  color: inherit;
+  opacity: 0.35;
+  background: none;
+  box-shadow: 0 0 0 2px;
+}
+.medal.missed small {
+  opacity: 0.55;
+}
+.medals.small {
+  gap: 4px;
+}
+.medals.small i {
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  box-shadow: 0 0 0 1px #a87a28;
+}
+.medals.small i .icon {
+  width: 14px;
+  height: 14px;
+  stroke-width: 2.4;
+}
+.medals.small .missed {
+  display: none;
+}

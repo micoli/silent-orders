@@ -4,11 +4,12 @@ import { language, texts } from '../i18n/texts'
 import type { SpecialistKind } from '../shared/mission/schema'
 import { ABILITIES } from '../shared/world/commands'
 import { ActionBar } from './ActionBar'
+import { Debrief } from './Debrief'
 import { LevelSwitch } from './LevelSwitch'
-import { Medals } from './Medals'
 import { OverlayButtons } from './OverlayButtons'
 import { Panel } from './Panel'
 import { PlanButtons } from './PlanButtons'
+import { Rules } from './Rules'
 import { SaveButtons } from './SaveButtons'
 import { StageCanvas } from './StageCanvas'
 import { Status } from './Status'
@@ -30,6 +31,7 @@ interface Props {
 export const MissionScreen = ({ play, onReplay, onQuit, players, extra }: Props) => {
   const state = useSyncExternalStore(play.subscribe, play.getState)
   const { summary } = state
+  const { json } = play
   const [menu, setMenu] = useState(false)
   const pause = () => (state.shared ? setMenu(true) : play.pause())
   useShortcuts(play)
@@ -37,9 +39,10 @@ export const MissionScreen = ({ play, onReplay, onQuit, players, extra }: Props)
   return (
     <>
       <StageCanvas play={play} />
-      <div className="hud">
+      {state.alarm && <div className="alarm-edge" />}
+      <div className={`hud ${state.paused || summary ? 'resting' : ''}`}>
         <div className="hud-top">
-          <Status alarm={state.alarm} sealed={state.sealed} objectives={state.objectives} goals={play.json.objectives} />
+          <Status alarm={state.alarm} sealed={state.sealed} objectives={state.objectives} goals={json.objectives} />
           <div className="hud-corner">
             <SaveButtons play={play} canLoad={state.canLoad} />
             <ViewButtons play={play} onPause={pause} />
@@ -49,7 +52,7 @@ export const MissionScreen = ({ play, onReplay, onQuit, players, extra }: Props)
           {state.notice ? texts.notices[state.notice] : state.armed && !state.confirming ? texts.aim[ABILITIES[state.armed].on] : ''}
         </p>
         <div className="hud-bottom">
-          <TeamBar play={play} team={state.team} selected={state.selected} players={players} />
+          <TeamBar play={play} era={json.era} team={state.team} selected={state.selected} players={players} />
           <div className="hud-actions">
             <div className="hud-tools">
               <LevelSwitch play={play} viewed={state.viewed} levels={state.levels} />
@@ -63,38 +66,34 @@ export const MissionScreen = ({ play, onReplay, onQuit, players, extra }: Props)
       </div>
       {state.paused && !summary && (
         <Panel
-          title={state.started ? texts.paused : play.json.name[language]}
-          text={play.json.briefing?.[language]}
-          lines={texts.help}
-          button={state.started ? texts.resume : texts.play}
+          kind="field"
+          reference={texts.orderNumber(json.rank)}
+          title={state.started ? texts.paused : json.name[language]}
+          button={state.started ? texts.resume : texts.inPosition}
           onButton={() => play.resume()}
           others={[
             ...(state.started && onReplay ? [{ label: texts.restart, onUse: onReplay }] : []),
             { label: state.started ? texts.leave : texts.back, onUse: onQuit },
           ]}
-        />
+        >
+          {!state.started && json.briefing && <p className="briefing">{json.briefing[language]}</p>}
+          {!state.started && <p className="hint">{texts.study}</p>}
+          <Rules open={state.started || json.rank === 0} />
+        </Panel>
       )}
       {menu && !summary && (
         <Panel
-          title={play.json.name[language]}
-          text={texts.neverPauses}
-          lines={texts.help}
+          kind="field"
+          title={json.name[language]}
           button={texts.resume}
           onButton={() => setMenu(false)}
           others={[...(onReplay ? [{ label: texts.restart, onUse: onReplay }] : []), { label: texts.leave, onUse: onQuit }]}
-        />
-      )}
-      {summary && (
-        <Panel
-          title={state.outcome === 'won' ? texts.won : texts.lost}
-          lines={texts.summary(summary)}
-          button={onReplay ? texts.replay : texts.waitingHost}
-          onButton={onReplay}
-          others={[{ label: texts.back, onUse: onQuit }]}
         >
-          {state.outcome === 'won' && <Medals earned={summary.medals} />}
+          <p className="hint">{texts.neverPauses}</p>
+          <Rules open />
         </Panel>
       )}
+      {summary && <Debrief mission={json} summary={summary} won={state.outcome === 'won'} onReplay={onReplay} onQuit={onQuit} />}
     </>
   )
 }

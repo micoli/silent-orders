@@ -19,7 +19,7 @@ type Look = SpecialistKind | GuardKind
 
 const isGuard = (kind: Look): kind is GuardKind => kind === 'sentry' || kind === 'patroller' || kind === 'officer'
 
-const modelOf = (kind: Look, era: MissionJson['era']) => {
+export const modelOf = (kind: Look, era: MissionJson['era']) => {
   if (!isGuard(kind)) return kind
   return `${kind === 'officer' ? 'officer' : 'guard'}-${era}`
 }

@@ -2,8 +2,10 @@ import type { ReactNode } from 'react'
 
 interface Props {
   title: string
-  text?: string
-  lines: string[]
+  // Above the title.
+  reference?: string
+  // `field` leaves the map in sight, and free to be moved.
+  kind?: 'field' | 'full'
   children?: ReactNode
   button: string
   // Absent when there is nothing to do but wait.
@@ -11,25 +13,22 @@ interface Props {
   others?: { label: string; onUse: () => void }[]
 }
 
-export const Panel = ({ title, text, lines, button, onButton, others = [], children }: Props) => (
-  <div className="panel">
-    <div role="dialog" aria-label={title}>
-      <h1>{title}</h1>
-      {text && <p className="text">{text}</p>}
-      <ul>
-        {lines.map((line) => (
-          <li key={line}>{line}</li>
-        ))}
-      </ul>
+export const Panel = ({ title, reference, kind = 'full', button, onButton, others = [], children }: Props) => (
+  <div className={`panel ${kind}`}>
+    <div className="paper" role="dialog" aria-label={title}>
+      {reference && <p className="reference">{reference}</p>}
+      <h2>{title}</h2>
       {children}
-      <button disabled={!onButton} onClick={onButton}>
-        {button}
-      </button>
-      {others.map(({ label, onUse }) => (
-        <button key={label} className="plain" onClick={onUse}>
-          {label}
+      <div className="orders">
+        <button className="main" disabled={!onButton} onClick={onButton}>
+          {button}
         </button>
-      ))}
+        {others.map(({ label, onUse }) => (
+          <button key={label} onClick={onUse}>
+            {label}
+          </button>
+        ))}
+      </div>
     </div>
   </div>
 )

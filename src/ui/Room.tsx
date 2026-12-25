@@ -18,9 +18,7 @@ export const Room = ({ code, session, onLeave }: Props) => {
     <>
       {snapshot && !snapshot.world && <Lobby code={code} session={session} snapshot={snapshot} onLeave={onLeave} />}
       {snapshot?.world && <SharedMission key={snapshot.round} session={session} snapshot={snapshot} onLeave={onLeave} />}
-      {(error || !snapshot) && (
-        <Panel title={texts.room(code)} lines={[]} button={error ? texts.errors[error] : texts.connecting} others={leave} />
-      )}
+      {(error || !snapshot) && <Panel title={texts.room(code)} button={error ? texts.errors[error] : texts.connecting} others={leave} />}
     </>
   )
 }

@@ -2,7 +2,10 @@ import { useState } from 'react'
 import { texts } from '../i18n/texts'
 import { arrivalOf, invitedTo, knownName } from '../net/identity'
 import type { Arrival } from '../net/protocol'
-import { MissionList } from './MissionList'
+import { BackButton } from './BackButton'
+import { Backdrop } from './Backdrop'
+import { Operations } from './Operations'
+import { Title } from './Title'
 import { TogetherForm } from './TogetherForm'
 
 interface Props {
@@ -12,29 +15,29 @@ interface Props {
 }
 
 export const Home = ({ onAlone, onHost, onJoin }: Props) => {
-  const [together, setTogether] = useState(invitedTo() !== '')
+  const [screen, setScreen] = useState<'title' | 'operations' | 'together'>(invitedTo() ? 'together' : 'title')
+  const back = () => setScreen('title')
   return (
-    <div className="home">
-      <h1>Silent Orders</h1>
-      <p>{texts.tagline}</p>
-      <div className="tabs">
-        <button className={together ? '' : 'on'} onClick={() => setTogether(false)}>
-          {texts.alone}
-        </button>
-        <button className={together ? 'on' : ''} onClick={() => setTogether(true)}>
-          {texts.together}
-        </button>
-      </div>
-      {together ? (
-        <TogetherForm
-          name={knownName()}
-          code={invitedTo()}
-          onHost={(name) => onHost(arrivalOf(name))}
-          onJoin={(code, name) => onJoin(code, arrivalOf(name))}
-        />
-      ) : (
-        <MissionList onChoose={onAlone} />
+    <>
+      <Backdrop dimmed={screen !== 'title'} />
+      {screen === 'title' && (
+        <Title onPlay={onAlone} onOperations={() => setScreen('operations')} onTogether={() => setScreen('together')} />
       )}
-    </div>
+      {screen === 'operations' && <Operations onPlay={onAlone} onBack={back} />}
+      {screen === 'together' && (
+        <div className="screen narrow">
+          <header>
+            <BackButton onUse={back} />
+            <h1>{texts.together}</h1>
+          </header>
+          <TogetherForm
+            name={knownName()}
+            code={invitedTo()}
+            onHost={(name) => onHost(arrivalOf(name))}
+            onJoin={(code, name) => onJoin(code, arrivalOf(name))}
+          />
+        </div>
+      )}
+    </>
   )
 }

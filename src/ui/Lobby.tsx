@@ -2,6 +2,7 @@ import { texts } from '../i18n/texts'
 import type { GameSession } from '../net/gameSession'
 import type { Snapshot } from '../net/protocol'
 import { missionById } from '../shared/mission/missions'
+import { BackButton } from './BackButton'
 import { Invite } from './Invite'
 import { MissionCard } from './MissionCard'
 import { MissionList } from './MissionList'
@@ -19,8 +20,11 @@ export const Lobby = ({ code, session, snapshot, onLeave }: Props) => {
   const mission = missionById(snapshot.mission)!
   const hosting = host === selfId
   return (
-    <div className="home lobby">
-      <h1>{texts.room(code)}</h1>
+    <div className="screen lobby">
+      <header>
+        <BackButton onUse={onLeave} />
+        <h1>{texts.room(code)}</h1>
+      </header>
       <div className="columns">
         <section>
           <Invite code={code} />
@@ -42,6 +46,7 @@ export const Lobby = ({ code, session, snapshot, onLeave }: Props) => {
                 <SpecialistChoice
                   key={specialist}
                   kind={specialist}
+                  era={mission.era}
                   owner={owner?.name}
                   mine={owner?.id === selfId}
                   onToggle={() => session.act(owner ? { do: 'give', kind: specialist, to: null } : { do: 'claim', kind: specialist })}
@@ -52,7 +57,6 @@ export const Lobby = ({ code, session, snapshot, onLeave }: Props) => {
           <button className="main" disabled={!hosting} onClick={() => session.act({ do: 'start' })}>
             {hosting ? texts.start : texts.waitStart}
           </button>
-          <button onClick={onLeave}>{texts.back}</button>
           <h2>{texts.chooseMission}</h2>
           {hosting ? (
             <MissionList chosen={mission.id} onChoose={(id) => session.act({ do: 'choose', mission: id })} />

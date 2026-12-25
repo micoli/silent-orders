@@ -13,6 +13,7 @@ import { GuardMark } from './guardMark'
 import { createCeilings, createLevelMesh, type LevelMesh } from './levelMesh'
 import { LIGHTING } from './lighting'
 import { guardStanceOf, stanceOf } from './stances'
+import { createSurroundings } from './surroundings'
 import { Things } from './things'
 import { VisibleArea } from './visibleArea'
 
@@ -26,10 +27,10 @@ const noiseRing = () => {
   return new THREE.Mesh(geometry, new THREE.MeshBasicMaterial({ color: 0x9cc7ff, transparent: true, depthWrite: false }))
 }
 
-const ring = (radius: number, color: number) => {
+const ring = (radius: number, color: number, depthTest = false) => {
   const mesh = new THREE.Mesh(
     new THREE.RingGeometry(radius - 0.08, radius, 40).rotateX(-Math.PI / 2),
-    new THREE.MeshBasicMaterial({ color, transparent: true, depthTest: false }),
+    new THREE.MeshBasicMaterial({ color, transparent: true, depthTest }),
   )
   mesh.renderOrder = 2
   mesh.visible = false
@@ -84,7 +85,7 @@ export class Stage {
     { length: TRACERS },
     () => new THREE.Line(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ color: 0xffe9a0 })),
   )
-  private readonly selection = ring(0.42, 0x8fe08a)
+  private readonly selection = ring(0.5, 0x8fe08a, true)
   private readonly goal = ring(0.28, 0xf2eee2)
   private readonly things = new Things()
   private readonly rangeRing = new THREE.Mesh(
@@ -115,6 +116,7 @@ export class Stage {
     this.figures = mission.team.map(({ specialist }) => new Figure(specialist, mission.era))
     this.cones = new Cones(mission)
     this.sight = new VisibleArea(mission)
+    this.scene.add(createSurroundings(mission))
     this.scene.add(...this.layers.map(({ group }) => group), ...this.figures.map(({ group }) => group))
     this.scene.add(this.selection, this.goal, this.sight.mesh, ...this.cones.meshes)
     this.scene.add(this.things.group, this.rangeRing, ...this.planRings, ...this.blasts)
