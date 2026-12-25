@@ -12,7 +12,8 @@
     "test": "vitest run",
     "models": "node tools/props/main.ts",
     "sounds": "docker build -t silent-orders-sounds tools/sounds && docker run --rm --network none -v \"$PWD/src/sound/lines.json:/lines.json:ro\" -v \"$PWD/public/sounds:/out\" silent-orders-sounds",
-    "playtest": "node tools/playtest.ts"
+    "playtest": "node tools/playtest.ts",
+    "prepare": "git config core.hooksPath .githooks"
   },
   "dependencies": {
     "@fontsource/barlow-condensed": "^5.3.1",

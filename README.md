@@ -4,7 +4,7 @@ Real-time infiltration in the browser: one to six players lead a team of special
 
 ## Development
 
-Requires Node.js 24 or later.
+Requires Node.js 24 or later. [mise](https://mise.jdx.dev) provides gitleaks, which looks for secrets before each commit.
 
 ```bash
 npm install
