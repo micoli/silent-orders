@@ -17,6 +17,8 @@ interface Outfit {
   long?: boolean
   moustache?: boolean
   knife?: boolean
+  // A narrow waist, thinner arms, painted lips and hair down to the shoulders.
+  woman?: boolean
 }
 
 // Pivots of the joints, which `src/game/pose.ts` knows as well.
@@ -33,7 +35,12 @@ const SIDES = [
   [1, 'left'],
 ] as const
 
-const headOf = ({ skin = 'skin', hair, hat, moustache }: Outfit) => [
+const longHair = (hair: Color) => [
+  oval(0, 0.055, 1.37, 0.135, 0.085, 0.26, hair, 0.92),
+  ...spread([-0.118, 0.118], (x) => box(x, -0.02, 1.4, 0.045, 0.12, 0.24, hair)),
+]
+
+const headOf = ({ skin = 'skin', hair, hat, moustache, woman }: Outfit) => [
   oval(0, -0.01, 1.44, 0.085, 0.095, 0.09, skin, 1.3),
   oval(0, 0, 1.53, 0.112, 0.124, 0.11, skin, 1),
   oval(0, 0, 1.64, 0.112, 0.124, 0.06, skin, 0.55),
@@ -42,16 +49,32 @@ const headOf = ({ skin = 'skin', hair, hat, moustache }: Outfit) => [
   ...spread([-0.115, 0.115], (x) => box(x, 0.01, 1.53, 0.03, 0.05, 0.06, skin)),
   ...(moustache ? [box(0, -0.125, 1.505, 0.1, 0.03, 0.022, 'wood_dark')] : []),
   ...(hair ? [oval(0, 0.025, 1.5, 0.122, 0.118, 0.13, hair), oval(0, 0.012, 1.63, 0.122, 0.13, 0.075, hair, 0.6)] : []),
+  ...(woman ? [box(0, -0.115, 1.492, 0.055, 0.03, 0.02, 'red')] : []),
+  ...(woman && hair ? longHair(hair) : []),
   ...shift(hat, 0, 0, 0.05),
 ]
 
-const trunkOf = ({ coat, skin = 'skin', gear = [] }: Outfit) => [
+const womanTrunk = (coat: Color) => [
+  oval(0, 0, 0.86, 0.178, 0.13, 0.14, coat, 0.74),
+  oval(0, 0, 1, 0.132, 0.1, 0.16, coat, 1.34),
+  oval(0, -0.02, 1.16, 0.177, 0.146, 0.1, coat, 0.98),
+  oval(0, -0.018, 1.26, 0.174, 0.143, 0.11, coat, 1.03),
+  oval(0, 0, 1.37, 0.184, 0.132, 0.065, coat, 0.42),
+  oval(0, 0, 0.98, 0.142, 0.11, 0.05, 'black'),
+  box(0, -0.112, 0.982, 0.05, 0.02, 0.045, 'gold'),
+]
+
+const manTrunk = (coat: Color) => [
   oval(0, 0, 0.86, 0.165, 0.12, 0.24, coat, 1.1),
   oval(0, 0, 1.1, 0.182, 0.132, 0.2, coat, 1.12),
   oval(0, 0, 1.3, 0.204, 0.148, 0.075, coat, 1.02),
   oval(0, 0, 1.375, 0.208, 0.15, 0.065, coat, 0.42),
   oval(0, 0, 0.88, 0.178, 0.133, 0.055, 'black'),
   box(0, -0.133, 0.885, 0.05, 0.02, 0.045, 'gold'),
+]
+
+const trunkOf = ({ coat, skin = 'skin', gear = [], woman }: Outfit) => [
+  ...(woman ? womanTrunk(coat) : manTrunk(coat)),
   cyl(0, 0, 1.38, 0.062, 0.09, skin, 8),
   ...gear,
 ]
@@ -65,23 +88,24 @@ const blade = (x: number) => [
   box(x, -0.01, WRIST - 0.1, 0.03, 0.06, 0.06, 'black'),
 ]
 
-const armOf = ({ coat, skin = 'skin', hands = skin, knife, rifle }: Outfit, side: -1 | 1, name: string) => {
+const armOf = ({ coat, skin = 'skin', hands = skin, knife, rifle, woman }: Outfit, side: -1 | 1, name: string) => {
   const x = side * 0.222
+  const slim = woman ? 0.82 : 1
   const at = (z: number): Vec3 => [x, 0, z]
   return [
     ...jointed(
       `arm-${name}`,
       at(SHOULDER),
-      [ball(x, 0, SHOULDER, 0.075, coat), oval(x, 0, ELBOW, 0.052, 0.056, SHOULDER - ELBOW, coat, 1.3, 8)],
+      [ball(x, 0, SHOULDER, 0.075 * slim, coat), oval(x, 0, ELBOW, 0.052 * slim, 0.056 * slim, SHOULDER - ELBOW, coat, 1.3, 8)],
       'torso',
     ),
     ...jointed(
       `forearm-${name}`,
       at(ELBOW),
       [
-        ball(x, 0, ELBOW, 0.054, coat),
-        oval(x, 0, WRIST, 0.042, 0.046, ELBOW - WRIST, coat, 1.24, 8),
-        oval(x, 0, WRIST - 0.01, 0.048, 0.052, 0.035, coat, 1, 8),
+        ball(x, 0, ELBOW, 0.054 * slim, coat),
+        oval(x, 0, WRIST, 0.042 * slim, 0.046 * slim, ELBOW - WRIST, coat, 1.24, 8),
+        oval(x, 0, WRIST - 0.01, 0.048 * slim, 0.052 * slim, 0.035, coat, 1, 8),
         box(x, -0.005, WRIST - 0.1, 0.05, 0.08, 0.1, hands, [0.9, 0.85]),
         box(x - side * 0.03, -0.035, WRIST - 0.075, 0.025, 0.03, 0.06, hands),
       ],
@@ -204,12 +228,14 @@ export const spy = () =>
     coat: 'wood_dark',
     trousers: 'black',
     hat: [
-      cyl(0, 0, 1.58, 0.25, 0.025, 'wood_dark', 12),
+      cyl(0, 0, 1.58, 0.225, 0.025, 'wood_dark', 12),
       cyl(0, 0, 1.6, 0.15, 0.13, 'wood_dark', 10, 0.12),
-      cyl(0, 0, 1.605, 0.155, 0.03, 'black', 10),
+      cyl(0, 0, 1.605, 0.155, 0.03, 'red', 10),
     ],
+    hair: 'copper',
+    woman: true,
     long: true,
-    gear: [box(0, -0.14, 1.05, 0.06, 0.02, 0.24, 'red')],
+    gear: [cyl(0, 0, 1.4, 0.09, 0.045, 'red', 8), box(0.05, -0.145, 1.2, 0.06, 0.03, 0.2, 'red')],
   })
 export const technician = () =>
   person({ coat: 'blue', trousers: 'navy', hat: cap('blue', 'navy'), hair: 'black', gear: [box(0.24, 0, 0.7, 0.1, 0.26, 0.2, 'red')] })

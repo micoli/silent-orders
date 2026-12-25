@@ -185,7 +185,7 @@ const fr = {
     marksman: 'Tireur',
     sapper: 'Sapeur',
     diver: 'Nageur',
-    spy: 'Espion',
+    spy: 'Espionne',
     technician: 'Technicien',
   } satisfies Record<SpecialistKind, string>,
 }
