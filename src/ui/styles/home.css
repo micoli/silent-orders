@@ -186,12 +186,11 @@
 }
 
 .dossier {
-  display: grid;
-  grid-template: auto auto minmax(140px, 1fr) auto auto / 1fr;
+  --edge: 28px;
+  --foot: 20px;
   gap: 8px;
-  padding: 24px 28px 20px;
+  padding: 24px var(--edge) 0;
   margin-bottom: 16px;
-  overflow: auto;
   animation: slide-in 0.25s ease-out;
 }
 @keyframes slide-in {
@@ -205,6 +204,7 @@
   font-size: clamp(26px, 2.6vw, 38px);
 }
 .dossier figure {
+  flex: 1 0 140px;
   min-height: 0;
   margin: 6px 0;
   border: 7px solid #ebe5d5;
@@ -364,10 +364,10 @@ input {
     display: none;
   }
   .operations.open .dossier {
-    display: grid;
-    grid-template-rows: auto auto 190px auto auto;
-    align-content: start;
-    padding: 18px;
+    --edge: 18px;
+    --foot: 18px;
+    display: flex;
+    padding-top: 18px;
   }
   .operations.open .missions {
     display: none;
@@ -375,9 +375,8 @@ input {
   .missions {
     grid-template-columns: repeat(auto-fill, minmax(138px, 1fr));
   }
-  .dossier .orders {
-    position: sticky;
-    bottom: -4px;
+  .dossier figure {
+    flex: 0 0 190px;
   }
   .dossier .main {
     width: 100%;

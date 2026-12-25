@@ -8,12 +8,12 @@
 }
 .panel > .paper {
   pointer-events: auto;
-  display: grid;
+  --edge: 30px;
+  --foot: 20px;
   gap: 14px;
   width: min(480px, 100%);
   max-height: 100%;
-  padding: 26px 30px 20px;
-  overflow: auto;
+  padding: 26px var(--edge) 0;
   animation: slide-in 0.25s ease-out;
 }
 .panel .reference {
@@ -46,7 +46,7 @@
 }
 .stamp.big {
   position: static;
-  justify-self: start;
+  align-self: start;
   font-size: 30px;
   transform: rotate(-4deg);
   animation: stamp 0.3s 0.25s ease-in backwards;
@@ -84,8 +84,10 @@
 }
 @media (max-height: 480px) {
   .panel > .paper {
+    --edge: 24px;
+    --foot: 10px;
     gap: 8px;
-    padding: 14px 24px 10px;
+    padding-top: 14px;
   }
   .panel .briefing,
   .report {

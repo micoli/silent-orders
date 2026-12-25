@@ -110,6 +110,25 @@ button:disabled {
     0 1px 0 #fff6 inset,
     0 18px 50px #000a;
 }
+/* What is too long scrolls behind the buttons, which stay at the bottom. */
+.panel > .paper,
+.dossier {
+  display: flex;
+  flex-direction: column;
+  overflow: auto;
+}
+.panel > .paper > *,
+.dossier > * {
+  flex-shrink: 0;
+}
+:is(.panel > .paper, .dossier) > .orders {
+  position: sticky;
+  z-index: 1;
+  bottom: 0;
+  margin: 0 calc(-1 * var(--edge));
+  padding: 10px var(--edge) var(--foot);
+  background: linear-gradient(transparent, var(--paper) 10px);
+}
 .paper h2 {
   font-size: 30px;
 }
