@@ -7,6 +7,8 @@ import { type MissionJson, missionSchema } from '../shared/mission/schema'
 import { Home } from './Home'
 import { Room } from './Room'
 import { SoloGame } from './SoloGame'
+import { useNewRelease } from './useNewRelease'
+import { useReleaseNotes } from './useReleaseNotes'
 
 const isTrying = import.meta.env.DEV && new URLSearchParams(location.search).has('try')
 
@@ -17,6 +19,8 @@ export const App = () => {
   const [mission, setMission] = useState<MissionJson | null>(null)
   const [shown, setShown] = useState(false)
   const [room, setRoom] = useState<OpenRoom | null>(null)
+  const newRelease = useNewRelease()
+  const releaseNotes = useReleaseNotes()
 
   useEffect(() => {
     if (!isTrying) return
@@ -50,5 +54,14 @@ export const App = () => {
   }
 
   if (mission) return <SoloGame json={mission} shown={shown} onQuit={() => setMission(null)} />
-  return <Home onAlone={(id) => open(id, false)} onShow={(id) => open(id, true)} onHost={host} onJoin={join} />
+  return (
+    <Home
+      onAlone={(id) => open(id, false)}
+      onShow={(id) => open(id, true)}
+      onHost={host}
+      onJoin={join}
+      newRelease={newRelease}
+      releaseNotes={releaseNotes}
+    />
+  )
 }

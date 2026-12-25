@@ -1,6 +1,7 @@
 import { medalsWon } from '../game/medalBox'
 import { readSave } from '../game/saves'
 import { language, texts } from '../i18n/texts'
+import { currentRelease, operationOf } from '../releases/release'
 import { MISSIONS } from '../shared/mission/missions'
 import { MainMenu } from './MainMenu'
 
@@ -8,9 +9,10 @@ interface Props {
   onPlay: (mission: string) => void
   onOperations: () => void
   onTogether: () => void
+  onNews: () => void
 }
 
-export const Title = ({ onPlay, onOperations, onTogether }: Props) => {
+export const Title = ({ onPlay, onOperations, onTogether, onNews }: Props) => {
   const kept = MISSIONS.findLast(({ id }) => readSave(id, 'auto'))
   const next = kept ?? MISSIONS.find(({ id }) => !medalsWon(id)) ?? MISSIONS[0]!
   return (
@@ -24,6 +26,7 @@ export const Title = ({ onPlay, onOperations, onTogether }: Props) => {
           { label: kept ? texts.resumeGame : texts.newGame, detail: next.name[language], onUse: () => onPlay(next.id) },
           { label: texts.operations, onUse: onOperations },
           { label: texts.together, onUse: onTogether },
+          { label: texts.news, detail: texts.operation(operationOf(currentRelease())), onUse: onNews },
         ]}
       />
     </div>

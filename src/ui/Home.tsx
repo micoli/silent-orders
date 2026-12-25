@@ -4,25 +4,43 @@ import { arrivalOf, invitedTo, knownName } from '../net/identity'
 import type { Arrival } from '../net/protocol'
 import { BackButton } from './BackButton'
 import { Backdrop } from './Backdrop'
+import { NewReleaseBanner } from './NewReleaseBanner'
 import { Operations } from './Operations'
+import { ReleaseNotesPanel } from './ReleaseNotesPanel'
 import { Title } from './Title'
 import { TogetherForm } from './TogetherForm'
+import type { NewRelease } from './useNewRelease'
+import type { ReleaseNotes } from './useReleaseNotes'
 
 interface Props {
   onAlone: (mission: string) => void
   onShow: (mission: string) => void
   onHost: (arrival: Arrival) => void
   onJoin: (code: string, arrival: Arrival) => void
+  newRelease: NewRelease | null
+  releaseNotes: ReleaseNotes
 }
 
-export const Home = ({ onAlone, onShow, onHost, onJoin }: Props) => {
+export const Home = ({ onAlone, onShow, onHost, onJoin, newRelease, releaseNotes }: Props) => {
   const [screen, setScreen] = useState<'title' | 'operations' | 'together'>(invitedTo() ? 'together' : 'title')
+  const [asked, setAsked] = useState(false)
+  const reading = screen === 'title' && (asked || releaseNotes.unseen)
+  const read = () => {
+    if (releaseNotes.notes?.length === 0) releaseNotes.onRetry()
+    setAsked(true)
+  }
+  const closeNotes = () => {
+    releaseNotes.onSeen()
+    setAsked(false)
+  }
   const back = () => setScreen('title')
   return (
     <>
-      <Backdrop dimmed={screen !== 'title'} />
-      {screen === 'title' && (
-        <Title onPlay={onAlone} onOperations={() => setScreen('operations')} onTogether={() => setScreen('together')} />
+      <Backdrop dimmed={screen !== 'title' || reading} />
+      {screen === 'title' && !reading && newRelease && <NewReleaseBanner {...newRelease} />}
+      {reading && <ReleaseNotesPanel notes={releaseNotes.notes} onClose={closeNotes} />}
+      {screen === 'title' && !reading && (
+        <Title onPlay={onAlone} onOperations={() => setScreen('operations')} onTogether={() => setScreen('together')} onNews={read} />
       )}
       {screen === 'operations' && <Operations onPlay={onAlone} onShow={onShow} onBack={back} />}
       {screen === 'together' && (

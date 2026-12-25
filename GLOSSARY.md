@@ -158,3 +158,17 @@ _Avoid_: Dead, knocked out
 **Plan**:
 A set of prepared actions, one per specialist at most, all launched at the same moment.
 _Avoid_: Queue, macro, shadow mode
+
+### Releases
+
+**Release**:
+A version of the game put online, which players are offered to load when they are still on an older one.
+_Avoid_: Build, update, deployment
+
+**Operation name**:
+The two words that name a release, such as Silent Falcon. It has nothing to do with a mission.
+_Avoid_: Version number, code name
+
+**Release note**:
+What a release changes for the players, told in the game in their language. A release may have none.
+_Avoid_: Changelog, patch notes

@@ -20,6 +20,12 @@ npm install
 | `npm test` | Rules, without a browser |
 | `npm run lint`, `npm run build` | Checks before finishing a change |
 
+## Releases
+
+Every push to `main` is checked, deployed to https://micoli.github.io/silent-orders/ and released under an operation name, such as `2026.12.25.01-silent-falcon`. An open page looks for a newer release at start, when it comes back to the front and every ten minutes, and offers to load it on the title screen.
+
+The release note is written in the body of the pull request with `node tools/release/publishNote.ts pull <number> <note.json>`, or afterwards with `release <tag>`; the `release-note` skill tells how. The game shows it once after an update, and the title screen gives access to all of them.
+
 ## Layout
 
 - `src/shared`: the rules, in pure TypeScript. `mission` is the format, its check and the missions; `space` the paths and sight; `world` the state of a mission.
@@ -28,6 +34,7 @@ npm install
 - `src/game`: rendering, gestures, and `Play`, which links one player's view to the world.
 - `src/editor`: the mission editor, for development only. `tools/dev` gives it access to the mission files.
 - `tools/props`: the low-poly models, written in TypeScript as boxes and cylinders. Their footprints are in `src/shared/mission/catalog.ts`.
+- `src/releases`: the release being played, the one online and the release notes. `tools/release` names the releases and publishes their notes.
 - `src/ui`: the React interface. Player-facing strings are in `src/i18n`.
 
 To try a shared game on one computer, open `http://localhost:5260/?tabs` in two tabs: they talk to each other without any network. The local network is served over HTTPS with a self-signed certificate, which browsers require for peer connections.
