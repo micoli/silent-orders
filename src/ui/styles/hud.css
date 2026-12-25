@@ -70,10 +70,51 @@
   color: var(--amber);
   opacity: 1;
 }
-.levels span {
-  min-width: 58px;
-  text-align: center;
-  text-shadow: 0 1px 4px #000;
+.levels {
+  position: absolute;
+  top: 50%;
+  right: var(--right);
+  translate: 0 -50%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  display: flex;
+  flex-direction: column-reverse;
+  background: var(--night);
+  box-shadow:
+    0 0 0 2px var(--line),
+    0 4px 12px #000a;
+}
+.levels button {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 5px;
+  min-width: 78px;
+  min-height: 48px;
+  padding: 4px 10px;
+  font-weight: 700;
+  line-height: 1;
+}
+.levels button + button {
+  border-bottom: 2px solid var(--line);
+}
+.levels button:hover:not(.on) {
+  background: #37494c;
+}
+.levels .on {
+  color: var(--night);
+  background: var(--amber);
+}
+.crew {
+  display: flex;
+  gap: 4px;
+}
+.crew i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
 }
 
 .status-box {
@@ -410,6 +451,9 @@
   }
 }
 @media (max-height: 480px) {
+  .levels {
+    top: 40%;
+  }
   .portrait {
     width: 70px;
   }

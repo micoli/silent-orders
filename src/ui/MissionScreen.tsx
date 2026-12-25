@@ -69,11 +69,11 @@ export const MissionScreen = ({ play, onReplay, onQuit, onShow, players, extra, 
         <p className="notice" role="status">
           {state.notice ? texts.notices[state.notice] : state.armed && !state.confirming ? texts.aim[ABILITIES[state.armed].on] : ''}
         </p>
+        <LevelSwitch play={play} viewed={state.viewed} levels={state.levels} team={state.team} />
         <div className="hud-bottom">
           <TeamBar play={play} era={json.era} team={state.team} selected={state.selected} players={players} />
           <div className="hud-actions">
             <div className="hud-tools">
-              <LevelSwitch play={play} viewed={state.viewed} levels={state.levels} />
               <PlanButtons play={play} state={state} />
               <OverlayButtons play={play} conesShown={state.conesShown} sightShown={state.sightShown} />
             </div>
