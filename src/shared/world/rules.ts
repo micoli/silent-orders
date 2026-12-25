@@ -33,7 +33,7 @@ export const LOST_SECONDS = 1.5
 export const GUARD_SPEED = { calm: 1.5, suspicion: 1.9, alert: 3.2, search: 2.1 }
 
 // Steps are only heard with nothing in between.
-export const NOISE = { walk: 2, run: 5, shot: 15, blast: 20 }
+export const NOISE = { walk: 2, run: 5, shot: 15, blast: 20, cry: 10 }
 
 export const GUARD_FIRE = { seconds: 0.7, damage: 34, range: 7 }
 export const ALARM_SECONDS = 45
@@ -44,6 +44,10 @@ export const HEALTH = 100
 export const DOWN_SECONDS = 60
 export const REVIVED_HEALTH = 50
 export const STUN_SECONDS = 90
+// How often a tied guard who is awake cries out.
+export const CRY_SECONDS = 8
+// How long another guard takes to free them, and from how close.
+export const UNTIE = { seconds: 3, reach: 1.2 }
 // How close hands must be: to take down, carry or revive.
 export const ARM_REACH = 0.95
 // How close someone crawling gets before standing up to act; from further when the guard walks away, faster than they crawl.

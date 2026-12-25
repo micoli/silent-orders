@@ -4,6 +4,7 @@ export const CRAWL_KEY = 'c'
 export const ABILITY_KEYS: Record<Ability, string> = {
   knife: 'k',
   stun: 't',
+  tie: 'n',
   carry: 'g',
   shoot: 'f',
   take: 'x',

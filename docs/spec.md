@@ -20,7 +20,7 @@ Out of scope: the marksman, the diver, the technician, swimming, driving, dogs, 
 | Who | Abilities |
 |---|---|
 | Everyone | Walk, run (noisy), crawl, pick up, heal, revive, fire a pistol (noisy, weak) |
-| Infiltrator | Knife (silent, lethal), stun (90 s), carry and hide a body, climb marked walls |
+| Infiltrator | Knife (silent, lethal), stun (90 s), tie up a stunned guard (3 s), carry and hide a body, climb marked walls |
 | Spy | Take the uniform of a body, hold a guard's attention by talking, make a guard look elsewhere |
 | Sapper | Cut a fence, set a trap that silently takes down the guard who steps on it, set a timed charge, throw a grenade |
 
@@ -43,7 +43,9 @@ Three kinds: sentry, patroller, officer.
 
 A guard who reaches an alarm calls reinforcements. The near zone of a vision cone notices anyone; the far zone only a standing specialist. Vision cones are shown by default and can be hidden with a button; a long press on a guard shows only that guard's. A guard hears someone walking within two cells wherever they look, unless a wall stands between them, the walker crawls, or a uniform makes them one of their own. Within one cell, drawn as a yellow circle, walking is noticed as if in the near zone; within 0.6, drawn in red, anyone is, even crawling. Someone crawling stands up by themself at the last moment when an order takes it (knife, stun, carry, talk, or a shot or a throw over cover), and lies down again after it. While the selected specialist crawls, a cone shows only what still threatens them: the near zone, cut by low cover.
 
-The extraction is sealed while a guard is in alert or search.
+A tied guard still wakes up 90 s after the blow, but sees nothing and cannot move: they cry out at once, then every 8 s, even on a shoulder. The cry is a noise like any other, which tells where they are and not where the team is. They can be stunned again, killed, carried or stripped of their uniform. A guard who sees them is alerted as by a body, then frees them in 3 s once beside them, and both search around. The cry alone does not count as an alert. The button to tie up shows only when a stunned guard in sight can be tied.
+
+The extraction is sealed while a guard is in alert or search. A tied guard never seals it.
 
 A specialist who waits for their first order kneels and is noticed by nobody, so that the map and its patrols can be studied for as long as needed. The clock of the debrief starts with the first order.
 
@@ -56,7 +58,7 @@ Kept in a single rules file and tuned by playing.
 | Vision cone | 6 cells near, 12 far, 70° |
 | Full detection | 0.5 s near, 2 s far |
 | Search | 30 s |
-| Noise, walk / run / pistol | 2 (nothing in between) / 5 / 15 cells |
+| Noise, walk / run / cry of a tied guard / pistol | 2 (nothing in between) / 5 / 10 / 15 cells |
 | Officer exposing the spy | 4 cells, 2 s |
 
 ## Playing together

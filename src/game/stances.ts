@@ -24,6 +24,8 @@ export const stanceOf = (who: Specialist): Stance => {
 
 export const guardStanceOf = (guard: Guard): Stance => {
   if (guard.carried) return 'carried'
+  if (guard.condition === 'crying') return 'struggle'
+  if (guard.tied) return 'tied'
   if (guard.condition !== 'up') return 'down'
   if (climbs(guard)) return 'climb'
   if (guard.state === 'alert') return 'aim'

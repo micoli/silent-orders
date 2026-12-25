@@ -29,7 +29,7 @@ const NOTICE_SECONDS = 2.5
 // Alone, time slows down while choosing a target.
 const AIM_PACE = 0.3
 // Shown only when there is someone or something to use them on.
-const OCCASIONAL: Ability[] = ['take', 'heal', 'revive']
+const OCCASIONAL: Ability[] = ['tie', 'take', 'heal', 'revive']
 
 // How fast the view goes to what a lesson shows, per second.
 const GLIDE = 3

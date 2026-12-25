@@ -8,6 +8,7 @@ import { type Guard, guardEye, TOUCHING, zoneOf } from './guard'
 import {
   ALARM_REACH,
   CLOSE,
+  CRY_SECONDS,
   DETECTION_SECONDS,
   FORGET_SECONDS,
   GUARD_FIRE,
@@ -21,6 +22,7 @@ import {
   STONE,
   SUSPICION_AT,
   TALK_SECONDS,
+  UNTIE,
   WEARY_SECONDS,
 } from './rules'
 import { chestOf, type Specialist } from './specialist'
@@ -196,6 +198,37 @@ const chase = (world: World, guard: Guard, seconds: number): void => {
   if (!runToAlarm(world, guard)) startSearch(world, guard, guard.focus)
 }
 
+const isFreeing = (world: World, guard: Guard, seconds: number): boolean => {
+  const captive = world.guards.find(
+    (body) =>
+      body.tied &&
+      body.condition !== 'dead' &&
+      body.found &&
+      !body.carried &&
+      near(body, guard, UNTIE.reach) &&
+      zoneOf(world.mission, guard, body, true, UNTIE.reach) !== null,
+  )
+  if (!captive || guard.climbed) {
+    guard.untying = 0
+    return false
+  }
+  guard.moving = false
+  turnTo(guard, angleTo(guard, captive), seconds)
+  guard.untying += seconds
+  if (guard.untying < UNTIE.seconds) return true
+  guard.untying = 0
+  world.untie(captive)
+  startSearch(world, guard, captive)
+  return true
+}
+
+const cry = (world: World, guard: Guard, seconds: number): void => {
+  guard.cryIn -= seconds
+  if (guard.cryIn > 0) return
+  guard.cryIn = CRY_SECONDS
+  world.makeNoise(guard, NOISE.cry)
+}
+
 const lookAround = (guard: Guard, seconds: number) => {
   guard.facing += Math.sin(guard.timer * 2.5) * seconds * 1.4
 }
@@ -215,7 +248,7 @@ const investigate = (world: World, guard: Guard, seen: boolean, seconds: number)
 const search = (world: World, guard: Guard, seconds: number): void => {
   guard.timer -= seconds
   for (const body of world.guards) {
-    if (body.condition === 'stunned' && body.found && !body.carried && near(body, guard, 1.2)) world.wake(body)
+    if (body.condition === 'stunned' && !body.tied && body.found && !body.carried && near(body, guard, 1.2)) world.wake(body)
   }
   if (guard.timer <= 0 && !guard.climbed) return resume(world, guard)
   if (!go(guard, seconds)) return
@@ -286,6 +319,7 @@ export const stepGuard = (world: World, guard: Guard, seconds: number): void => 
     if (guard.wakesIn <= 0) world.wake(guard)
     return
   }
+  if (guard.condition === 'crying') return cry(world, guard, seconds)
   guard.weary = Math.max(0, guard.weary - seconds)
   const seen = closestSeen(world, guard, seconds)
   const change = seen ? seconds / DETECTION_SECONDS[seen.zone] : -seconds / FORGET_SECONDS
@@ -308,6 +342,8 @@ export const stepGuard = (world: World, guard: Guard, seconds: number): void => 
     if (seen && guard.detection >= SUSPICION_AT) return fight(world, guard, seen.target, seconds)
     return chase(world, guard, seconds)
   }
+  if (seen) guard.untying = 0
+  else if (isFreeing(world, guard, seconds)) return
   if (guard.state === 'suspicion') return investigate(world, guard, !!seen, seconds)
   if (guard.state === 'search') return search(world, guard, seconds)
   if (isDistracted(world, guard, seconds)) return

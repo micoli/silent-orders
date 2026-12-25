@@ -6,6 +6,7 @@ import { type Cue, Cues } from './cues'
 
 const nameOf = (cue: Cue) => {
   if (cue.kind === 'sound') return cue.name
+  if (cue.kind === 'cry') return 'cry'
   return cue.kind === 'reply' ? `${cue.who}-${cue.situation}` : `guard-${cue.situation}`
 }
 
@@ -46,6 +47,14 @@ describe('what is heard of the specialists', () => {
 })
 
 describe('what is heard of the guards', () => {
+  it('has a cry every eight seconds from who is tied', () => {
+    const world = worldOf({ team: PAIR, guards: [sentry(25, 5, 0)] })
+    const [guard] = world.guards
+    world.fell(guard!, 'stunned')
+    Object.assign(guard!, { tied: true, wakesIn: 1 })
+    expect(listen(world, 12).filter((name) => name === 'cry')).toHaveLength(2)
+  })
+
   const patrol = (x: number) => ({ kind: 'patroller', patrol: [at(x, 5), at(x, 12)] })
   const walls = [{ from: [8, 0], to: [8, 24] }]
 

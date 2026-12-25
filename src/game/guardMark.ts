@@ -8,10 +8,11 @@ const SIGNS = {
   alert: { text: '!', color: '#ff5a3c' },
   search: { text: '…', color: '#ff9a5c' },
 }
+const CRYING = { text: '!!', color: '#ffd08a' }
 const SIZE = 64
 const STEPS = 16
 
-// The sign above a guard: their state, and a gauge for their detection or for how long they stay stunned.
+// The sign above a guard: their state, and a gauge for their detection or for how long they stay stunned. A tied guard who is awake has none.
 export class GuardMark {
   readonly sprite: THREE.Sprite
   private readonly canvas = document.createElement('canvas')
@@ -29,10 +30,11 @@ export class GuardMark {
 
   update({ x, y, z, condition, state, detection, wakesIn, carried }: Guard): void {
     const stunned = condition === 'stunned'
-    const { text, color } = stunned ? { text: 'z', color: '#9cc7ff' } : SIGNS[state]
-    const gauge = Math.round((stunned ? wakesIn / STUN_SECONDS : detection) * STEPS)
+    const crying = condition === 'crying'
+    const { text, color } = stunned ? { text: 'z', color: '#9cc7ff' } : crying ? CRYING : SIGNS[state]
+    const gauge = Math.round((stunned ? wakesIn / STUN_SECONDS : crying ? 0 : detection) * STEPS)
     this.sprite.visible = condition !== 'dead' && (text !== '' || gauge > 0)
-    this.sprite.position.set(x, z + (carried ? 2.2 : stunned ? 1 : 1.8), y)
+    this.sprite.position.set(x, z + (carried ? 2.2 : stunned || crying ? 1 : 1.8), y)
     const key = `${text}${gauge}`
     if (!this.sprite.visible || key === this.drawn) return
     this.drawn = key

@@ -157,6 +157,7 @@ const fr = {
   abilities: {
     knife: 'Couteau',
     stun: 'Assommer',
+    tie: 'Ligoter',
     carry: 'Porter',
     shoot: 'Pistolet',
     take: 'Prendre',
@@ -340,6 +341,7 @@ const en: Texts = {
   abilities: {
     knife: 'Knife',
     stun: 'Stun',
+    tie: 'Tie up',
     carry: 'Carry',
     shoot: 'Pistol',
     take: 'Take',

@@ -24,12 +24,31 @@ export const modelOf = (kind: Look, era: MissionJson['era']) => {
   return `${kind === 'officer' ? 'officer' : 'guard'}-${era}`
 }
 
+// How far down the joint, then half the width and half the depth.
+const ROPES: [Joint, number, number, number][] = [
+  ['torso', -0.26, 0.25, 0.18],
+  ['torso', -0.12, 0.23, 0.18],
+  ['forearm-left', 0.24, 0.065, 0.065],
+  ['forearm-right', 0.24, 0.065, 0.065],
+  ['shin-left', 0.26, 0.09, 0.09],
+  ['shin-right', 0.26, 0.09, 0.09],
+]
+
+const ropeAround = ([, along, width, depth]: (typeof ROPES)[number]): THREE.Mesh => {
+  const rope = new THREE.Mesh(new THREE.CylinderGeometry(1, 1, 0.06, 10), new THREE.MeshStandardMaterial({ color: 0xe08a2e }))
+  rope.scale.set(width, 1, depth)
+  rope.position.y = -along
+  return rope
+}
+
 const smooth = (t: number) => t * t * (3 - 2 * t)
 
 export class Figure {
   readonly group = new THREE.Group()
   private readonly posture = new THREE.Group()
   private readonly joints = new Map<Joint, THREE.Object3D>()
+  private ropes: THREE.Mesh[] = []
+  private isTied = false
   private rifle: THREE.Object3D | undefined
   private pistol: THREE.Object3D | undefined
   private knife: THREE.Object3D | undefined
@@ -72,6 +91,13 @@ export class Figure {
   private dress(model: THREE.Object3D): void {
     this.dispose()
     this.posture.clear()
+    for (const joint of JOINTS) this.joints.set(joint, model.getObjectByName(joint)!)
+    this.ropes = ROPES.map((rope) => {
+      const mesh = ropeAround(rope)
+      mesh.visible = this.isTied
+      this.joints.get(rope[0])!.add(mesh)
+      return mesh
+    })
     for (const mesh of meshesOf(model)) {
       const material = (mesh.material as THREE.Material).clone()
       mesh.material = material
@@ -79,12 +105,16 @@ export class Figure {
       this.materials.push(material)
       this.meshes.push(mesh)
     }
-    for (const joint of JOINTS) this.joints.set(joint, model.getObjectByName(joint)!)
     this.rifle = model.getObjectByName('rifle')
     this.pistol = model.getObjectByName('pistol')
     this.knife = model.getObjectByName('knife')
     this.posture.add(model)
     this.applyOpacity()
+  }
+
+  tie(tied: boolean): void {
+    this.isTied = tied
+    for (const rope of this.ropes) rope.visible = tied
   }
 
   // A blow too quick for the rules to show.
@@ -118,7 +148,7 @@ export class Figure {
 
   private blend(left: { pose: Pose; age: number }, pose: Pose, seconds: number): void {
     left.age += seconds
-    const done = left.age / (this.stance === 'down' ? FALL_SECONDS : BLEND_SECONDS)
+    const done = left.age / (this.stance === 'down' || this.stance === 'tied' ? FALL_SECONDS : BLEND_SECONDS)
     if (done >= 1) {
       this.left = null
       return
@@ -168,6 +198,8 @@ export class Figure {
 
   dispose(): void {
     for (const material of this.materials) material.dispose()
+    for (const rope of this.ropes) rope.geometry.dispose()
+    this.ropes = []
     this.materials.length = 0
     this.meshes.length = 0
     this.memory.dispose()
