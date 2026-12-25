@@ -253,6 +253,16 @@ describe('what the team knows', () => {
     expect(world.sightings.has(0)).toBe(false)
   })
 
+  it('still sees a guard whose shoulder sticks out from behind a wall', () => {
+    const behind = (y: number) => {
+      const wall = { from: [6, 2], to: [6, 8] }
+      const world = worldOf({ levels: [{ walls: [wall] }], team: team(at(3, 8), at(3, 8)), guards: [sentry(9, y, 0)] })
+      return world.sightings.get(0)?.visible ?? false
+    }
+    expect(behind(7.8)).toBe(true)
+    expect(behind(7)).toBe(false)
+  })
+
   it('never forgets where a body lies', () => {
     const wall = { from: [0, 12], to: [30, 12] }
     const world = worldOf({ levels: [{ walls: [wall] }], team: team(at(3, 8), at(4, 8)), guards: [sentry(9, 5, 0)] })

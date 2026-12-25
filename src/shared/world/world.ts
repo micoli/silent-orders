@@ -2,7 +2,7 @@ import { distance, insidePolygon } from '../geometry/polygon'
 import { type Cut, type Mission, pointsOf, withCut } from '../mission/compile'
 import type { SpecialistKind, Spot } from '../mission/schema'
 import { nearestFree } from '../space/path'
-import { canSee } from '../space/sight'
+import { canSee, type Eye } from '../space/sight'
 import { advance, type Body, halt, heightOf, near, sendTo, spotOf } from './body'
 import type { Ability, Command } from './commands'
 import { type Guard, guardsOf, newGuard } from './guard'
@@ -67,6 +67,8 @@ export interface Sighting extends High {
   since: number
 }
 
+const HEAD = 1.7
+const SHOULDER = 0.3
 const SHOT_SECONDS = 0.15
 const NOISE_SECONDS = 0.6
 const BLAST_SECONDS = 0.5
@@ -420,8 +422,7 @@ export class World {
   private look(): void {
     const eyes = this.specialists.filter(({ condition }) => condition === 'up').map(eyeOf)
     for (const guard of this.guards) {
-      const chest = chestOf(guard, guard.condition !== 'up')
-      const visible = guard.carried || eyes.some((eye) => canSee(this.mission, eye, chest, TEAM_SIGHT))
+      const visible = guard.carried || eyes.some((eye) => this.isInSight(eye, guard))
       const known = this.sightings.get(guard.id)
       if (visible) this.sightings.set(guard.id, { ...spotOf(guard), z: guard.z, facing: guard.facing, visible, since: this.time })
       else if (known) known.visible = false
@@ -429,6 +430,20 @@ export class World {
       if (!visible && known && guard.condition === 'up' && this.time - known.since >= MEMORY_SECONDS) this.sightings.delete(guard.id)
     }
     for (const id of this.sightings.keys()) if (!this.guards.some((guard) => guard.id === id)) this.sightings.delete(id)
+  }
+
+  // A head or a shoulder that sticks out is enough.
+  private isInSight(eye: Eye, guard: Guard): boolean {
+    const chest = chestOf(guard, guard.condition !== 'up')
+    if (canSee(this.mission, eye, chest, TEAM_SIGHT)) return true
+    const gap = distance(eye, guard)
+    if (guard.condition !== 'up' || gap > TEAM_SIGHT || gap === 0) return false
+    const [aside, along] = [((guard.y - eye.y) / gap) * SHOULDER, ((guard.x - eye.x) / gap) * SHOULDER]
+    return [
+      { ...chest, z: guard.z + HEAD },
+      { ...chest, x: chest.x - aside, y: chest.y + along },
+      { ...chest, x: chest.x + aside, y: chest.y - along },
+    ].some((part) => canSee(this.mission, eye, part))
   }
 
   private settle(): void {
