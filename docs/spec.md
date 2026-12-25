@@ -113,7 +113,7 @@ The mission check guarantees that every objective can be reached with the team's
 - TypeScript, React, Three.js, Vite, Vitest, Biome; `@micoli/p2p-game` for the network. Published on GitHub Pages, in French and English, under the MIT licence.
 - Rules are pure TypeScript, tested without a browser. No rule in the interface or the rendering.
 - The host holds the only authoritative world, simulated at 20 Hz, which can be saved and restored for host migration.
-- `@micoli/p2p-game` keeps one saved game per code: save slots have to be added.
+- `@micoli/p2p-game` keeps the whole hosted game on the device of the host, who finds it again by opening the same address within a day. The quick save of the players is part of that game.
 - Sight is exact in three dimensions and paths stay on a grid ([ADR 0006](adr/0006-exact-sight-and-paths-on-a-grid.md)). Paths use A* across levels, replacing the full grid search of Heist City.
 - A phone can host. A computer is preferred as successor, and the screen stays on during a mission. Alone, leaving the app pauses and saves.
 - Target: 30 frames per second on a four-year-old mid-range phone, 60 on a computer, with 25 guards on a map of 80 × 60 cells.
@@ -133,6 +133,8 @@ Each step is playable and checked on a phone.
 Step 1 is done: the prototype, kept on the branch `prototype/stealth-touch`, was approved on 2026-12-25, which settles the controls above. Two of its answers changed this document: cones shown for all guards, and the sealed extraction.
 
 Step 2 is built: mission format and check, levels, paths, sight, and a two-level training yard played with three specialists, without guards or abilities.
+
+Step 6 is built: hosting and joining with a five-letter code, a link or a QR code; the lobby where players choose their specialists; handing over, taking over from someone who is away, plans launched by anyone, loading by majority, and host migration that prefers a computer to a phone. The next host starts from a copy at most two seconds old. Tested on an in-memory network and between two tabs of a browser, not yet between real devices.
 
 Step 5 is built: the abilities of the three specialists, disguise, plans, objectives, quick save on the device and automatic save when leaving. Values settled on the way: a pistol shot does 50 damage out of a guard's 100, within 8 cells; a medkit gives 50 health; a stone is thrown within 10 cells and makes guards within 6 look for 4 s; a guard listens to the spy for 20 s, then not again for 30 s; a trap or a cut takes 2 and 3 s; a grenade reaches 8 cells and hurts within 2.5; a charge goes off after 20 s and hurts within 3. Talking needs a uniform and does not work on officers. Supplies are 8 bullets, 1 medkit, 2 traps and 2 grenades each, unless the mission says otherwise.
 

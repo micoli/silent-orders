@@ -22,9 +22,12 @@ npm install
 ## Layout
 
 - `src/shared`: the rules, in pure TypeScript. `mission` is the format, its check and the missions; `space` the paths and sight; `world` the state of a mission.
+- `src/net`: the shared game run by the host (`MissionGame`) and the sessions, on top of [p2p-game](https://github.com/micoli/p2p-game).
 - `src/game`: rendering, gestures, and `Play`, which links one player's view to the world.
 - `src/editor`: the mission editor, for development only. `tools/dev` gives it access to the mission files.
 - `tools/props`: the low-poly models, written in TypeScript as boxes and cylinders. Their footprints are in `src/shared/mission/catalog.ts`.
 - `src/ui`: the React interface. Player-facing strings are in `src/i18n`.
+
+To try a shared game on one computer, open `http://localhost:5260/?tabs` in two tabs: they talk to each other without any network. The local network is served over HTTPS with a self-signed certificate, which browsers require for peer connections.
 
 Keyboard: `1` to `6` select a specialist, `C` crawls, `F` fires, `X` takes, `H` heals and `R` revives; `K`, `T` and `G` knife, stun and carry; `U`, `Y` and `Z` take a uniform, talk and throw a stone; `W`, `A`, `D` and `S` cut, trap, set a charge and throw a grenade. `L` prepares a plan and `Space` launches it, `F5` saves and `F9` loads, `Enter` confirms and `Escape` cancels, `P` pauses, `B` shows the vision cones, `V` what the specialist sees, `Q` and `E` turn the view, `Page Up` and `Page Down` change level.

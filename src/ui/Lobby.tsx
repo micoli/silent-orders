@@ -1,0 +1,66 @@
+import { texts } from '../i18n/texts'
+import type { GameSession } from '../net/gameSession'
+import type { Snapshot } from '../net/protocol'
+import { missionById } from '../shared/mission/missions'
+import { Invite } from './Invite'
+import { MissionCard } from './MissionCard'
+import { MissionList } from './MissionList'
+import { SpecialistChoice } from './SpecialistChoice'
+
+interface Props {
+  code: string
+  session: GameSession
+  snapshot: Snapshot
+  onLeave: () => void
+}
+
+export const Lobby = ({ code, session, snapshot, onLeave }: Props) => {
+  const { players, host, selfId, owners } = snapshot
+  const mission = missionById(snapshot.mission)!
+  const hosting = host === selfId
+  return (
+    <div className="home lobby">
+      <h1>{texts.room(code)}</h1>
+      <div className="columns">
+        <section>
+          <Invite code={code} />
+          <h2>{texts.players}</h2>
+          <ul>
+            {players.map(({ id, name, away }) => (
+              <li key={id}>
+                {name} <small>{[id === host && texts.hostMark, away && texts.away].filter(Boolean).join(', ')}</small>
+              </li>
+            ))}
+          </ul>
+        </section>
+        <section>
+          <p>{texts.chooseSpecialists}</p>
+          <div className="team">
+            {mission.team.map(({ specialist }) => {
+              const owner = players.find(({ id }) => id === owners[specialist])
+              return (
+                <SpecialistChoice
+                  key={specialist}
+                  kind={specialist}
+                  owner={owner?.name}
+                  mine={owner?.id === selfId}
+                  onToggle={() => session.act(owner ? { do: 'give', kind: specialist, to: null } : { do: 'claim', kind: specialist })}
+                />
+              )
+            })}
+          </div>
+          <button className="main" disabled={!hosting} onClick={() => session.act({ do: 'start' })}>
+            {hosting ? texts.start : texts.waitStart}
+          </button>
+          <button onClick={onLeave}>{texts.back}</button>
+          <h2>{texts.chooseMission}</h2>
+          {hosting ? (
+            <MissionList chosen={mission.id} onChoose={(id) => session.act({ do: 'choose', mission: id })} />
+          ) : (
+            <MissionCard mission={mission} chosen onChoose={() => {}} />
+          )}
+        </section>
+      </div>
+    </div>
+  )
+}

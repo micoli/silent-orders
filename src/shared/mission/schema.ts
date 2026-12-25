@@ -74,6 +74,8 @@ export const missionSchema = z.strictObject({
   light: z.enum(LIGHTS).default('day'),
   width: z.number().int().min(4).max(MAX_WIDTH),
   height: z.number().int().min(4).max(MAX_HEIGHT),
+  // Its place in the list, from the easiest to the hardest.
+  rank: z.number().int().min(0).default(0),
   // What the players read before they start.
   briefing: text.optional(),
   // The time to beat for the fast medal, in seconds.

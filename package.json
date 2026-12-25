@@ -5,7 +5,7 @@
   "license": "MIT",
   "scripts": {
     "dev": "vite --port 5260 --strictPort",
-    "phone": "vite --host 0.0.0.0 --port 5261 --strictPort",
+    "phone": "vite --mode lan --host 0.0.0.0 --port 5261 --strictPort",
     "build": "tsc --noEmit && tsc --noEmit -p tools/props && vite build",
     "lint": "biome ci .",
     "format": "biome check --write .",
@@ -13,6 +13,7 @@
     "models": "node tools/props/main.ts"
   },
   "dependencies": {
+    "@micoli/p2p-game": "github:micoli/p2p-game#v0.1.5",
     "qrcode.react": "^4.2.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
@@ -26,6 +27,7 @@
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@types/three": "^0.187.0",
+    "@vitejs/plugin-basic-ssl": "^2.3.0",
     "@vitejs/plugin-react": "^6.3.1",
     "typescript": "^7.0.2",
     "vite": "^8.4.1",

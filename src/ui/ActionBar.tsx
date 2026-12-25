@@ -4,7 +4,7 @@ import { ActionButton } from './ActionButton'
 import { ABILITY_ICONS } from './icons'
 
 export const ActionBar = ({ play, state }: { play: Play; state: PlayState }) => {
-  const { condition, crawling, carrying, planned } = state.team[state.selected]!
+  const { condition, crawling, carrying, planned, mine } = state.team[state.selected]!
   if (state.confirming) {
     return (
       <div className="actions confirm">
@@ -15,7 +15,7 @@ export const ActionBar = ({ play, state }: { play: Play; state: PlayState }) => 
       </div>
     )
   }
-  const unable = condition !== 'up'
+  const unable = condition !== 'up' || !mine
   if (carrying) {
     return (
       <div className="actions">

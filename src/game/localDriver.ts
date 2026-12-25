@@ -23,6 +23,10 @@ export class LocalDriver implements Driver {
     return readSave(this.mission.id, 'quick') !== null
   }
 
+  owns(): boolean {
+    return true
+  }
+
   advance(seconds: number): number {
     this.owed += seconds
     while (this.owed >= TICK_SECONDS) {

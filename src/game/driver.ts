@@ -24,6 +24,8 @@ export interface Driver {
   readonly canLoad: boolean
   // Whether time belongs to several players, and so never stops.
   readonly shared: boolean
+  // Whether this player gives orders to a specialist.
+  owns: (kind: SpecialistKind) => boolean
   // Lets time pass and returns how far it is between the last two steps, from 0 to 1.
   advance: (seconds: number) => number
   // Returns whether it can be done, as far as this machine knows.

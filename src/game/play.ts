@@ -25,7 +25,7 @@ const AIM_PACE = 0.3
 // Shown only when there is someone or something to use them on.
 const OCCASIONAL: Ability[] = ['take', 'heal', 'revive']
 
-export type Notice = 'unreachable' | 'noTarget' | 'missed' | 'gone' | 'saved' | 'notSaved' | 'loaded'
+export type Notice = 'unreachable' | 'noTarget' | 'missed' | 'gone' | 'notYours' | 'saved' | 'notSaved' | 'loaded'
 
 export interface PlayState {
   team: {
@@ -39,6 +39,7 @@ export interface PlayState {
     uniform: Uniform | null
     exposure: number
     planned: Command['do'] | null
+    mine: boolean
   }[]
   selected: number
   abilities: { ability: Ability; able: boolean; left: number | null }[]
@@ -90,7 +91,7 @@ export class Play {
   private armed: Ability | null = null
   private pending: Use | null = null
   private planning = false
-  private paused = true
+  private paused: boolean
   private started: boolean
   private notice: { text: Notice; until: number } | null = null
   private clock = 0
@@ -103,7 +104,12 @@ export class Play {
   ) {
     this.mission = compile(json)
     this.driver = driver ?? new LocalDriver(this.mission, saved)
-    this.started = this.world.time > 0
+    this.paused = !this.driver.shared
+    this.started = this.driver.shared || this.world.time > 0
+    this.selected = Math.max(
+      0,
+      this.world.specialists.findIndex(({ kind }) => this.driver.owns(kind)),
+    )
     this.follow()
     this.state = this.describe()
   }
@@ -222,7 +228,7 @@ export class Play {
 
   load(): void {
     this.disarm()
-    if (this.driver.request({ do: 'load' })) this.say('loaded')
+    if (this.driver.request({ do: 'load' }) && !this.driver.shared) this.say('loaded')
     this.follow()
     this.refresh()
   }
@@ -243,7 +249,7 @@ export class Play {
   }
 
   use(ability: Ability): void {
-    if (this.paused || !this.world.can(this.current.kind, ability)) return
+    if (this.paused || !this.driver.owns(this.current.kind) || !this.world.can(this.current.kind, ability)) return
     if (this.armed === ability) {
       this.disarm()
       return this.refresh()
@@ -325,6 +331,10 @@ export class Play {
     if (mate && !double) return this.select(mate.id)
     const spot = this.stage.spotAt(at, this.viewed)
     if (!spot || this.current.condition !== 'up') return
+    if (!this.driver.owns(this.current.kind)) {
+      this.say('notYours')
+      return this.refresh()
+    }
     if (this.perform({ do: 'walk', to: this.throughLink(spot), running: double })) this.notice = null
     else this.say('unreachable')
     this.refresh()
@@ -449,13 +459,14 @@ export class Play {
         uniform,
         exposure: Math.round(exposure * 10) / 10,
         planned: world.prepared[kind]?.do ?? null,
+        mine: this.driver.owns(kind),
       })),
       selected: this.selected,
       abilities: abilitiesOf(own)
         .filter((ability) => !OCCASIONAL.includes(ability) || world.targetsFor(own, ability).length)
         .map((ability) => {
           const { supply } = ABILITIES[ability]
-          return { ability, able: world.can(own, ability), left: supply ? supplies[supply] : null }
+          return { ability, able: this.driver.owns(own) && world.can(own, ability), left: supply ? supplies[supply] : null }
         }),
       armed: this.armed,
       confirming: this.pending !== null,

@@ -118,7 +118,8 @@ export class World {
   noises!: Noise[]
   blasts!: Blast[]
   prepared!: WorldState['prepared']
-  readonly sightings: Map<number, Sighting>
+  readonly sightings = new Map<number, Sighting>()
+  private readonly original: Mission
   time!: number
   alerts!: number
   alarms!: number
@@ -137,10 +138,8 @@ export class World {
     seed = 1,
     saved?: WorldState,
   ) {
-    const { sightings, ...state } = saved ?? newState(mission, seed)
-    Object.assign(this, state)
-    this.sightings = new Map(sightings)
-    this.mission = this.cuts.reduce(withCut, mission)
+    this.original = mission
+    this.adopt(saved ?? newState(mission, seed))
     if (saved) return
     this.nextGuard = this.guards.length
     this.look()
@@ -151,8 +150,17 @@ export class World {
     return new World(mission, 0, structuredClone(saved))
   }
 
+  // Becomes the world a state was taken from. The state is not to be used by anyone else afterwards.
+  adopt({ sightings, ...state }: WorldState): void {
+    const cuts = this.cuts?.length ?? 0
+    Object.assign(this, state)
+    this.sightings.clear()
+    for (const [id, sighting] of sightings) this.sightings.set(id, sighting)
+    if (this.cuts.length !== cuts) this.mission = this.cuts.reduce(withCut, this.original)
+  }
+
   save(): WorldState {
-    const { mission: _, sightings, ...state } = this
+    const { mission: _, original: __, sightings, ...state } = this
     return structuredClone({ ...state, sightings: [...sightings] }) as unknown as WorldState
   }
 
