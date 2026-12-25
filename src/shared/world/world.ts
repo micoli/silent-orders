@@ -298,6 +298,7 @@ export class World {
   }
 
   private settle(): void {
+    if (!this.specialists.length) return
     if (this.specialists.some(({ condition }) => condition === 'dead') || this.specialists.every(({ condition }) => condition !== 'up')) {
       this.outcome = 'lost'
       return

@@ -10,16 +10,20 @@
       "DOM.Iterable"
     ],
     "types": [
-      "vite/client"
+      "vite/client",
+      "node"
     ],
     "strict": true,
     "noUncheckedIndexedAccess": true,
     "noUnusedLocals": true,
     "noEmit": true,
+    "allowImportingTsExtensions": true,
     "skipLibCheck": true,
     "resolveJsonModule": true
   },
   "include": [
-    "src"
+    "src",
+    "tools/dev",
+    "vite.config.ts"
   ]
 }
