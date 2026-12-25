@@ -39,6 +39,8 @@ export const REVIVED_HEALTH = 50
 export const STUN_SECONDS = 90
 // How close hands must be: to take down, carry or revive.
 export const ARM_REACH = 0.95
+// How close someone crawling gets before standing up to act; from further when the guard walks away, faster than they crawl.
+export const LUNGE = { still: 1.6, walking: 3.5 }
 // An item can lie on the far side of a table, but not behind a wall.
 export const TAKE_REACH = 1.4
 

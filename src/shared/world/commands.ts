@@ -32,6 +32,8 @@ export interface AbilityRule {
   reach: number
   // Done from afar, as long as nothing stands in between.
   far?: boolean
+  // Cannot be done lying down.
+  upright?: boolean
   // How long it takes once close enough.
   seconds: number
   supply?: keyof typeof SUPPLIES
@@ -40,11 +42,11 @@ export interface AbilityRule {
 }
 
 export const ABILITIES: Record<Ability, AbilityRule> = {
-  knife: { only: 'infiltrator', on: 'guard', reach: ARM_REACH, seconds: 0, confirm: true },
-  stun: { only: 'infiltrator', on: 'guard', reach: ARM_REACH, seconds: 0 },
-  carry: { only: 'infiltrator', on: 'guard', reach: ARM_REACH, seconds: 0 },
+  knife: { only: 'infiltrator', on: 'guard', reach: ARM_REACH, upright: true, seconds: 0, confirm: true },
+  stun: { only: 'infiltrator', on: 'guard', reach: ARM_REACH, upright: true, seconds: 0 },
+  carry: { only: 'infiltrator', on: 'guard', reach: ARM_REACH, upright: true, seconds: 0 },
   uniform: { only: 'spy', on: 'guard', reach: ARM_REACH, seconds: 2 },
-  talk: { only: 'spy', on: 'guard', reach: 1.6, seconds: Number.POSITIVE_INFINITY },
+  talk: { only: 'spy', on: 'guard', reach: 1.6, upright: true, seconds: Number.POSITIVE_INFINITY },
   stone: { only: 'spy', on: 'ground', reach: 10, far: true, seconds: 0 },
   cut: { only: 'sapper', on: 'fence', reach: ARM_REACH, seconds: 3 },
   trap: { only: 'sapper', on: 'ground', reach: ARM_REACH, seconds: 2, supply: 'traps' },

@@ -24,7 +24,7 @@ import {
   TRAP_REACH,
   WALK_SPEED,
 } from './rules'
-import { chestOf, eyeOf, newSpecialist, type Specialist } from './specialist'
+import { chestOf, eyeOf, lieBack, newSpecialist, type Specialist } from './specialist'
 
 export type Outcome = 'playing' | 'won' | 'lost'
 
@@ -203,6 +203,7 @@ export class World {
         return true
       default:
         if (!isPossible(this, who, command)) return false
+        lieBack(who)
         Object.assign(who, { order: command, worked: 0, repath: 0, running: false, waiting: false })
         halt(who)
         return true
@@ -242,6 +243,7 @@ export class World {
     const who = this.ready(kind)
     const goal = nearestFree(this.mission, spot)
     if (!who || !goal || !this.send(who, goal)) return null
+    lieBack(who)
     Object.assign(who, { order: null, worked: 0, running: running && who.carrying === null, waiting: false })
     if (who.running) who.crawling = false
     return goal
@@ -255,6 +257,7 @@ export class World {
     const who = this.ready(kind)
     if (!who || who.carrying !== null) return false
     who.crawling = !who.crawling
+    who.rose = false
     who.running = false
     who.waiting = false
     return true

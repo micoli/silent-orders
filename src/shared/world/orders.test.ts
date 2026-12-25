@@ -254,3 +254,38 @@ describe('a save', () => {
     expect(copy.mission.levels[0]!.free).toEqual(world.mission.levels[0]!.free)
   })
 })
+
+describe('someone crawling', () => {
+  const crawlTo = (ability: 'knife' | 'stun', guard: object) => {
+    const world = worldOf({ team: team(['infiltrator', 5, 10], farSpy), guards: [guard] })
+    world.order('infiltrator', { do: 'crawl' })
+    expect(world.order('infiltrator', { do: ability, target: { guard: 0 } })).toBe(true)
+    return world
+  }
+
+  it('stands up at the last moment to kill, then lies down again', () => {
+    const world = crawlTo('knife', sentry(10, 10, 0))
+    const [who] = world.specialists
+    run(world, 10, () => !who!.crawling)
+    expect(10 - who!.x).toBeLessThanOrEqual(1.6)
+    expect(10 - who!.x).toBeGreaterThan(1.4)
+    run(world, 2)
+    expect(world.guards[0]!.condition).toBe('dead')
+    expect(who!.crawling).toBe(true)
+  })
+
+  it('catches a guard who walks away, faster than one crawls', () => {
+    const patrol = { kind: 'patroller', patrol: [at(8, 10, { wait: 0 }), at(28, 10, { wait: 0 })] }
+    const world = crawlTo('stun', patrol)
+    run(world, 12, () => world.guards[0]!.condition !== 'up')
+    expect(world.guards[0]!.condition).toBe('stunned')
+  })
+
+  it('lies down again when sent elsewhere instead', () => {
+    const world = crawlTo('knife', sentry(10, 10, 0))
+    const [who] = world.specialists
+    run(world, 10, () => !who!.crawling)
+    world.walkTo('infiltrator', at(5, 10))
+    expect(who!.crawling).toBe(true)
+  })
+})

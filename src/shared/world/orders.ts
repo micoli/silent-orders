@@ -9,8 +9,8 @@ import { halt, heightOf, spotOf } from './body'
 import { ABILITIES, type Ability, type Target, type Use } from './commands'
 import type { Guard } from './guard'
 import { glance, raise } from './guardMind'
-import { CHARGE, CHEST, GRENADE, HEAL, HEALTH, NOISE, PISTOL, REVIVED_HEALTH, STONE, TALK_SECONDS } from './rules'
-import { chestAt, eyeOf, type Specialist } from './specialist'
+import { CHARGE, CHEST, EYES, GRENADE, HEAL, HEALTH, LUNGE, NOISE, PISTOL, REVIVED_HEALTH, STONE, TALK_SECONDS } from './rules'
+import { chestAt, eyeOf, lieBack, type Specialist } from './specialist'
 import type { World } from './world'
 
 export interface Candidate extends Spot {
@@ -178,6 +178,7 @@ export const hurtGuard = (world: World, guard: Guard, damage: number, from: Spot
 export const dropOrder = (who: Specialist): void => {
   who.order = null
   who.worked = 0
+  lieBack(who)
   halt(who)
 }
 
@@ -195,9 +196,21 @@ const work = (world: World, who: Specialist, use: Use, aim: Candidate, seconds: 
   dropOrder(who)
 }
 
+// Whether someone lying down has to stand now: the last moment that still lets them act.
+const mustRise = (world: World, who: Specialist, use: Use, aim: Candidate): boolean => {
+  if (!who.crawling || who.climbed) return false
+  const { upright, far } = ABILITIES[use.do]
+  if (far) return !isInReach(world, who, use.do, aim) && isInReach(world, { ...who, crawling: false }, use.do, aim)
+  if (!upright || who.level !== aim.level) return false
+  const walksAway = 'guard' in aim.target && guardOf(world, aim).moving
+  const eyes = { x: who.x, y: who.y, z: who.z + EYES.standing }
+  return distance(who, aim) <= (walksAway ? LUNGE.walking : LUNGE.still) && canSee(world.mission, eyes, chestAt(aim))
+}
+
 export const pursue = (world: World, who: Specialist, use: Use, seconds: number): void => {
   const aim = aimOf(world, who, use)
   if (!aim) return dropOrder(who)
+  if (mustRise(world, who, use, aim)) Object.assign(who, { crawling: false, rose: true })
   if (isInReach(world, who, use.do, aim)) {
     halt(who)
     return work(world, who, use, aim, seconds)

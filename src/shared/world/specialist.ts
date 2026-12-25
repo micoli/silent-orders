@@ -15,6 +15,8 @@ export interface Specialist extends Body {
   // Seconds left to be revived.
   downLeft: number
   crawling: boolean
+  // Stood up only for the order under way, and lies down again after it.
+  rose: boolean
   running: boolean
   carrying: number | null
   // What they are about to do, once close enough.
@@ -39,6 +41,7 @@ export const newSpecialist = (kind: SpecialistKind, start: Spot, supplies: Suppl
   health: HEALTH,
   downLeft: 0,
   crawling: false,
+  rose: false,
   running: false,
   carrying: null,
   order: null,
@@ -49,6 +52,11 @@ export const newSpecialist = (kind: SpecialistKind, start: Spot, supplies: Suppl
   exposure: 0,
   armedFor: 0,
 })
+
+export const lieBack = (who: Specialist): void => {
+  if (who.rose && who.condition === 'up' && who.carrying === null) who.crawling = true
+  who.rose = false
+}
 
 export const eyeOf = ({ x, y, z, crawling }: Specialist): Eye => ({ x, y, z: z + (crawling ? EYES.crawling : EYES.standing) })
 
