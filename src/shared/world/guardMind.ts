@@ -105,7 +105,7 @@ const isFooled = (world: World, guard: Guard, who: Specialist, seconds: number):
 const closestSeen = (world: World, guard: Guard, seconds: number) => {
   let seen: { target: Specialist; zone: 'near' | 'far'; gap: number } | null = null
   for (const target of world.specialists) {
-    if (target.condition !== 'up') continue
+    if (target.condition !== 'up' || target.waiting) continue
     const zone = zoneOf(world.mission, guard, target, target.crawling)
     if (!zone || (zone === 'far' && target.crawling) || isFooled(world, guard, target, seconds)) continue
     const gap = distance(guard, target)

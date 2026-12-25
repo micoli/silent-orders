@@ -89,6 +89,8 @@ const newState = (mission: Mission, seed: number) => ({
   prepared: {} as Partial<Record<SpecialistKind, Command>>,
   sightings: [] as [number, Sighting][],
   time: 0,
+  // Seconds spent looking at the map before the first order, which count for nothing.
+  studied: 0,
   alerts: 0,
   alarms: 0,
   // Seconds during which the last alarm still rings.
@@ -121,6 +123,7 @@ export class World {
   readonly sightings = new Map<number, Sighting>()
   private readonly original: Mission
   time!: number
+  studied!: number
   alerts!: number
   alarms!: number
   alarmLeft!: number
@@ -172,6 +175,11 @@ export class World {
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296
   }
 
+  // Since the first order.
+  get played(): number {
+    return this.time - this.studied
+  }
+
   // The extraction stays closed while a guard is after someone.
   get sealed(): boolean {
     return this.guards.some(({ condition, state }) => condition === 'up' && (state === 'alert' || state === 'search'))
@@ -195,7 +203,7 @@ export class World {
         return true
       default:
         if (!isPossible(this, who, command)) return false
-        Object.assign(who, { order: command, worked: 0, repath: 0, running: false })
+        Object.assign(who, { order: command, worked: 0, repath: 0, running: false, waiting: false })
         halt(who)
         return true
     }
@@ -234,7 +242,7 @@ export class World {
     const who = this.ready(kind)
     const goal = nearestFree(this.mission, spot)
     if (!who || !goal || !this.send(who, goal)) return null
-    Object.assign(who, { order: null, worked: 0, running: running && who.carrying === null })
+    Object.assign(who, { order: null, worked: 0, running: running && who.carrying === null, waiting: false })
     if (who.running) who.crawling = false
     return goal
   }
@@ -248,12 +256,14 @@ export class World {
     if (!who || who.carrying !== null) return false
     who.crawling = !who.crawling
     who.running = false
+    who.waiting = false
     return true
   }
 
   step(seconds: number): void {
     if (this.outcome !== 'playing') return
     this.time += seconds
+    if (this.specialists.every(({ waiting }) => waiting)) this.studied += seconds
     this.alarmLeft = Math.max(0, this.alarmLeft - seconds)
     this.shots = aged(this.shots, seconds, SHOT_SECONDS)
     this.noises = aged(this.noises, seconds, NOISE_SECONDS)

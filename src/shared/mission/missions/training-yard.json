@@ -74,10 +74,7 @@
   "guards": [
     {
       "kind": "patroller",
-      "patrol": [
-        { "level": 0, "x": 11.5, "y": 11, "wait": 4, "facing": 180 },
-        { "level": 0, "x": 11.5, "y": 21, "wait": 4, "facing": 180 }
-      ],
+      "patrol": [{ "level": 0, "x": 11.5, "y": 11, "wait": 4, "facing": 180 }, { "level": 0, "x": 11.5, "y": 21, "wait": 4, "facing": 0 }],
       "followers": 0
     },
     {

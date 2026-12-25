@@ -147,6 +147,10 @@ _Avoid_: Costume, outfit
 The place where the team last saw a guard now out of sight.
 _Avoid_: Ghost, marker
 
+**Waiting**:
+Said of a specialist who has not been given an order yet. No guard notices them, and the time of the mission starts with the first order of the team.
+_Avoid_: Hidden, idle, safe
+
 **Down**:
 Said of a specialist out of health, whom a teammate can still revive for a short time. Past it the specialist dies and the mission fails.
 _Avoid_: Dead, knocked out

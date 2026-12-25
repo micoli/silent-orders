@@ -40,6 +40,7 @@ export interface PlayState {
     carrying: boolean
     uniform: Uniform | null
     exposure: number
+    waiting: boolean
     planned: Command['do'] | null
     mine: boolean
   }[]
@@ -447,10 +448,10 @@ export class Play {
 
   private describe(): PlayState {
     const { world } = this
-    const { specialists, outcome, time, alerts, alarms, alarmLeft, sealed, killed, stunned, saves } = world
+    const { specialists, outcome, played, alerts, alarms, alarmLeft, sealed, killed, stunned, saves } = world
     const { kind: own, supplies } = this.current
     return {
-      team: specialists.map(({ kind, level, condition, health, downLeft, crawling, carrying, uniform, exposure }) => ({
+      team: specialists.map(({ kind, level, condition, health, downLeft, crawling, carrying, uniform, exposure, waiting }) => ({
         kind,
         level,
         condition,
@@ -459,6 +460,7 @@ export class Play {
         crawling,
         carrying: carrying !== null,
         uniform,
+        waiting,
         exposure: Math.round(exposure * 10) / 10,
         planned: world.prepared[kind]?.do ?? null,
         mine: this.driver.owns(kind),
@@ -489,7 +491,7 @@ export class Play {
       summary:
         outcome === 'playing'
           ? null
-          : { seconds: Math.round(time), alerts, alarms, killed, stunned, saves, medals: medalsOf(world, this.json.par) },
+          : { seconds: Math.round(played), alerts, alarms, killed, stunned, saves, medals: medalsOf(world, this.json.par) },
     }
   }
 

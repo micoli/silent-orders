@@ -28,6 +28,19 @@ describe('detection', () => {
     expect(seconds(4, true)).toBeCloseTo(0.5, 1)
   })
 
+  it('spares who has not been given an order yet, and only them', () => {
+    const world = worldOf({ team: team(at(9, 5), at(9, 6)), guards: [sentry(5, 5, 0)] })
+    for (const who of world.specialists) who.waiting = true
+    run(world, 5)
+    expect(world.guards[0]!.detection).toBe(0)
+    expect(world.played).toBeCloseTo(0)
+    world.order('spy', { do: 'crawl' })
+    run(world, 1)
+    expect(world.alerts).toBe(1)
+    expect(world.specialists[0]!.waiting).toBe(true)
+    expect(world.played).toBeCloseTo(1)
+  })
+
   it('ignores who stands behind', () => {
     const world = worldOf({ team: team(at(3, 5)), guards: [sentry(5, 5, 0)] })
     run(world, 5)

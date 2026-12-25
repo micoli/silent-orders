@@ -9,6 +9,8 @@ export type Uniform = 'guard' | 'officer'
 export interface Specialist extends Body {
   kind: SpecialistKind
   condition: 'up' | 'down' | 'dead'
+  // Not yet given an order: no guard notices them, so that the map can be studied first.
+  waiting: boolean
   health: number
   // Seconds left to be revived.
   downLeft: number
@@ -33,6 +35,7 @@ export const newSpecialist = (kind: SpecialistKind, start: Spot, supplies: Suppl
   ...bodyAt(start),
   kind,
   condition: 'up',
+  waiting: true,
   health: HEALTH,
   downLeft: 0,
   crawling: false,

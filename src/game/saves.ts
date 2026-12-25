@@ -32,4 +32,4 @@ export const dropSave = (mission: string, slot: Slot): void => {
 }
 
 // To raise whenever the state of a world changes shape.
-const SAVE_VERSION = 1
+const SAVE_VERSION = 2
