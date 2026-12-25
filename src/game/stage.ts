@@ -4,7 +4,7 @@ import type { Mission } from '../shared/mission/compile'
 import type { Spot } from '../shared/mission/schema'
 import { heightOf, near } from '../shared/world/body'
 import type { Guard } from '../shared/world/guard'
-import { ARM_REACH } from '../shared/world/rules'
+import { ARM_REACH, MEMORY_SECONDS } from '../shared/world/rules'
 import type { Specialist } from '../shared/world/specialist'
 import type { World } from '../shared/world/world'
 import { Cones } from './cones'
@@ -20,6 +20,8 @@ import { createWatchtowers } from './watchtower'
 
 const ELEVATION = (52 * Math.PI) / 180
 const DISTANCE = 70
+// How opaque a guard just out of sight is.
+const REMEMBERED = 0.55
 const SPAN = { min: 7, start: 14, max: 34 }
 
 // Drawn at one cell and scaled to the reach of the noise, hence so thin.
@@ -241,7 +243,7 @@ export class Stage {
     }
   }
 
-  private drawGuards({ world: { sightings }, guards, time }: Scene): void {
+  private drawGuards({ world: { sightings, time: now }, guards, time }: Scene): void {
     for (const [id, { figure, mark }] of this.guards) {
       if (guards.some((guard) => guard.id === id)) continue
       this.scene.remove(figure.group, mark.sprite)
@@ -255,7 +257,9 @@ export class Stage {
       figure.group.visible = !!known
       mark.sprite.visible = false
       if (!known) continue
-      figure.remember(!known.visible)
+      const isMemory = !known.visible && guard.condition === 'up'
+      const left = isMemory ? 1 - (now - known.since) / MEMORY_SECONDS : 1
+      figure.fade(known.visible ? 1 : REMEMBERED * left, isMemory)
       const running = guard.state === 'alert'
       figure.pose(known.visible ? guard : { ...guard, ...known, moving: false }, guardStanceOf(guard), running, time)
       if (known.visible) mark.update(guard)

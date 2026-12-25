@@ -13,6 +13,8 @@ export const CHEST = { standing: 1.2, crawling: 0.25 }
 
 // How far the team notices guards.
 export const TEAM_SIGHT = 16
+// How long the team remembers where a guard was, once out of sight.
+export const MEMORY_SECONDS = 4
 
 export const CONE = { near: 6, far: 12, degrees: 70 }
 // All around a guard, someone walking is noticed as if in front of them.

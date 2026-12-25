@@ -17,6 +17,7 @@ import {
   DOWN_SECONDS,
   FORGET_SECONDS,
   GRENADE,
+  MEMORY_SECONDS,
   NOISE,
   RUN_SPEED,
   STUN_SECONDS,
@@ -62,6 +63,8 @@ export interface Charge extends Spot {
 export interface Sighting extends High {
   facing: number
   visible: boolean
+  // When the guard was last seen there.
+  since: number
 }
 
 const SHOT_SECONDS = 0.15
@@ -158,7 +161,8 @@ export class World {
     const cuts = this.cuts?.length ?? 0
     Object.assign(this, state)
     this.sightings.clear()
-    for (const [id, sighting] of sightings) this.sightings.set(id, sighting)
+    // Older saves do not tell when guards were seen.
+    for (const [id, sighting] of sightings) this.sightings.set(id, { ...sighting, since: sighting.since ?? state.time })
     if (this.cuts.length !== cuts) this.mission = this.cuts.reduce(withCut, this.original)
   }
 
@@ -419,8 +423,10 @@ export class World {
       const chest = chestOf(guard, guard.condition !== 'up')
       const visible = guard.carried || eyes.some((eye) => canSee(this.mission, eye, chest, TEAM_SIGHT))
       const known = this.sightings.get(guard.id)
-      if (visible) this.sightings.set(guard.id, { ...spotOf(guard), z: guard.z, facing: guard.facing, visible })
+      if (visible) this.sightings.set(guard.id, { ...spotOf(guard), z: guard.z, facing: guard.facing, visible, since: this.time })
       else if (known) known.visible = false
+      // A body stays where it was seen, a guard does not.
+      if (!visible && known && guard.condition === 'up' && this.time - known.since >= MEMORY_SECONDS) this.sightings.delete(guard.id)
     }
     for (const id of this.sightings.keys()) if (!this.guards.some((guard) => guard.id === id)) this.sightings.delete(id)
   }

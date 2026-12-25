@@ -249,6 +249,16 @@ describe('what the team knows', () => {
     Object.assign(world.guards[0]!, { x: 9, y: 18 })
     world.step(TICK_SECONDS)
     expect(world.sightings.get(0)).toMatchObject({ visible: false, x: 9, y: 5 })
+    run(world, 5)
+    expect(world.sightings.has(0)).toBe(false)
+  })
+
+  it('never forgets where a body lies', () => {
+    const wall = { from: [0, 12], to: [30, 12] }
+    const world = worldOf({ levels: [{ walls: [wall] }], team: team(at(3, 8), at(4, 8)), guards: [sentry(9, 5, 0)] })
+    Object.assign(world.guards[0]!, { condition: 'dead', x: 9, y: 18 })
+    run(world, 5)
+    expect(world.sightings.get(0)).toMatchObject({ visible: false, x: 9, y: 5 })
   })
 
   it('seals the extraction while a guard searches', () => {

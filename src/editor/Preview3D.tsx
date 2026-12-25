@@ -12,7 +12,7 @@ export const Preview3D = ({ mission, viewed }: { mission: Mission; viewed: numbe
   useEffect(() => {
     const stage = new Stage(canvas.current!, mission)
     const world = new World(mission)
-    for (const guard of world.guards) world.sightings.set(guard.id, { ...guard, visible: true })
+    for (const guard of world.guards) world.sightings.set(guard.id, { ...guard, visible: true, since: world.time })
     stage.centreOn({ x: mission.width / 2, y: mission.height / 2 })
     stage.zoom(3)
     const release = listenGestures(canvas.current!, {
