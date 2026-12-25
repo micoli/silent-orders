@@ -1,0 +1,23 @@
+[
+  { "tick": 11, "who": "infiltrator", "command": { "do": "walk", "to": { "level": 0, "x": 24.04, "y": 19 }, "running": false } },
+  { "tick": 210, "who": "infiltrator", "command": { "do": "walk", "to": { "level": 0, "x": 25.05, "y": 18.96 }, "running": false } },
+  { "tick": 232, "who": "infiltrator", "command": { "do": "walk", "to": { "level": 0, "x": 26, "y": 19 }, "running": false } },
+  { "tick": 251, "who": "infiltrator", "command": { "do": "crawl" } },
+  { "tick": 261, "who": "infiltrator", "command": { "do": "walk", "to": { "level": 0, "x": 27.65, "y": 17.92 }, "running": false } },
+  { "tick": 305, "who": "infiltrator", "command": { "do": "crawl" } },
+  { "tick": 314, "who": "infiltrator", "command": { "do": "walk", "to": { "level": 0, "x": 27.37, "y": 13.01 }, "running": false } },
+  { "tick": 366, "who": "infiltrator", "command": { "do": "take", "target": { "objective": 0 } } },
+  { "tick": 385, "who": "infiltrator", "command": { "do": "walk", "to": { "level": 0, "x": 28, "y": 13 }, "running": false } },
+  { "tick": 406, "who": "infiltrator", "command": { "do": "walk", "to": { "level": 0, "x": 27.36, "y": 13.6 }, "running": false } },
+  { "tick": 425, "who": "infiltrator", "command": { "do": "walk", "to": { "level": 0, "x": 28, "y": 13 }, "running": false } },
+  { "tick": 444, "who": "infiltrator", "command": { "do": "crawl" } },
+  { "tick": 451, "who": "infiltrator", "command": { "do": "walk", "to": { "level": 0, "x": 27.64, "y": 13.94 }, "running": false } },
+  { "tick": 480, "who": "infiltrator", "command": { "do": "crawl" } },
+  { "tick": 491, "who": "infiltrator", "command": { "do": "walk", "to": { "level": 0, "x": 25.48, "y": 15.5 }, "running": false } },
+  { "tick": 546, "who": "infiltrator", "command": { "do": "walk", "to": { "level": 0, "x": 5.05, "y": 6.48 }, "running": false } },
+  { "tick": 753, "who": "spy", "command": { "do": "walk", "to": { "level": 0, "x": 3.37, "y": 16.14 }, "running": false } },
+  { "tick": 765, "who": "infiltrator", "command": { "do": "crawl" } },
+  { "tick": 842, "who": "spy", "command": { "do": "walk", "to": { "level": 0, "x": 0.36, "y": 12.5 }, "running": false } },
+  { "tick": 899, "who": "spy", "command": { "do": "walk", "to": { "level": 0, "x": 0.57, "y": 11.98 }, "running": false } },
+  { "tick": 940, "who": "spy", "command": { "do": "walk", "to": { "level": 0, "x": 1.94, "y": 6.47 }, "running": false } }
+]

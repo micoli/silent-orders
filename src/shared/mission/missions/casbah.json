@@ -1,0 +1,173 @@
+{
+  "format": 1,
+  "id": "casbah",
+  "name": { "fr": "La casbah", "en": "The casbah" },
+  "era": "1943",
+  "ground": "dirt",
+  "light": "dusk",
+  "width": 42,
+  "height": 34,
+  "rank": 23,
+  "briefing": {
+    "fr": "Tunis, 1943. Un imprimeur de la résistance a caché ses listes dans sa maison, désormais occupée. Les ruelles sont étroites, les terrasses se touchent.",
+    "en": "Tunis, 1943. A printer of the resistance hid his lists in his house, now occupied. The alleys are narrow and the terraces touch."
+  },
+  "par": 300,
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 31 } },
+    { "specialist": "spy", "start": { "level": 0, "x": 3.5, "y": 31.5 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "name": "dyer", "shape": { "x": 5, "y": 4, "width": 8, "height": 7 }, "floor": "wood" },
+        { "name": "spices", "shape": { "x": 16, "y": 3, "width": 7, "height": 6 }, "floor": "tile" },
+        { "name": "printer", "shape": { "x": 27, "y": 5, "width": 9, "height": 8 }, "floor": "wood" },
+        { "name": "cellar", "shape": { "x": 5, "y": 15, "width": 7, "height": 8 }, "floor": "concrete" },
+        { "name": "café", "shape": { "x": 16, "y": 14, "width": 8, "height": 7 }, "floor": "wood" },
+        { "name": "weaver", "shape": { "x": 29, "y": 18, "width": 8, "height": 7 }, "floor": "wood" },
+        { "name": "copper", "shape": { "x": 16, "y": 25, "width": 8, "height": 6 }, "floor": "tile" }
+      ],
+      "doors": [
+        { "from": [8, 11], "to": [9.5, 11] },
+        { "from": [19, 9], "to": [20.5, 9] },
+        { "from": [27, 8], "to": [27, 9.5] },
+        { "from": [36, 10], "to": [36, 11.5] },
+        { "from": [12, 18], "to": [12, 19.5] },
+        { "from": [19, 14], "to": [20.5, 14] },
+        { "from": [24, 17], "to": [24, 18.5] },
+        { "from": [29, 21], "to": [29, 22.5] },
+        { "from": [19, 25], "to": [20.5, 25] }
+      ],
+      "furniture": [
+        { "model": "market", "x": 13.5, "y": 13, "turn": 1 },
+        { "model": "market", "x": 26, "y": 15.5, "turn": 0 },
+        { "model": "well", "x": 26, "y": 25, "turn": 0 },
+        { "model": "jars", "x": 14.5, "y": 6, "turn": 1 },
+        { "model": "jars", "x": 38.5, "y": 15, "turn": 0 },
+        { "model": "carpets", "x": 21, "y": 11, "turn": 0 },
+        { "model": "carpets", "x": 27, "y": 28, "turn": 0 },
+        { "model": "rickshaw", "x": 38, "y": 28, "turn": 0 },
+        { "model": "dromedary", "x": 10, "y": 27, "turn": 0 },
+        { "model": "adobe-house", "x": 34, "y": 30, "turn": 0 },
+        { "model": "sacks", "x": 25.5, "y": 21, "turn": 1 },
+        { "model": "crate-stack", "x": 14, "y": 23.5, "turn": 1 },
+        { "model": "hay", "x": 3, "y": 25, "turn": 0 },
+        { "model": "market", "x": 32, "y": 15.5, "turn": 2 },
+        { "model": "kitchen", "x": 7.95, "y": 4.5, "turn": 0 },
+        { "model": "plant", "x": 9.85, "y": 4.4, "turn": 0 },
+        { "model": "sofa", "x": 11.15, "y": 4.55, "turn": 0 },
+        { "model": "sofa", "x": 12.45, "y": 8.25, "turn": 1 },
+        { "model": "shelf", "x": 5.35, "y": 6.2, "turn": 3 },
+        { "model": "plant", "x": 5.4, "y": 9.65, "turn": 3 },
+        { "model": "big-table", "x": 8.5, "y": 8.5, "turn": 1 },
+        { "model": "display-case", "x": 20.5, "y": 3.55, "turn": 0 },
+        { "model": "plant", "x": 21.7, "y": 3.4, "turn": 0 },
+        { "model": "plant", "x": 22.6, "y": 5.75, "turn": 1 },
+        { "model": "plant", "x": 22.6, "y": 7.25, "turn": 1 },
+        { "model": "plant", "x": 16.65, "y": 8.6, "turn": 2 },
+        { "model": "counter", "x": 16.55, "y": 5.15, "turn": 3 },
+        { "model": "display-case", "x": 19, "y": 7.5, "turn": 0 },
+        { "model": "kitchen", "x": 28.9, "y": 5.5, "turn": 0 },
+        { "model": "plant", "x": 32.5, "y": 5.4, "turn": 0 },
+        { "model": "shelf", "x": 33.85, "y": 5.35, "turn": 0 },
+        { "model": "plant", "x": 35.6, "y": 6.9, "turn": 1 },
+        { "model": "big-table", "x": 31, "y": 10, "turn": 3 },
+        { "model": "pallet", "x": 6.25, "y": 15.65, "turn": 0 },
+        { "model": "crate-stack", "x": 7.85, "y": 15.65, "turn": 0 },
+        { "model": "pallet", "x": 11.35, "y": 21.6, "turn": 1 },
+        { "model": "crate", "x": 5.85, "y": 22.35, "turn": 2 },
+        { "model": "pallet", "x": 6.95, "y": 22.35, "turn": 2 },
+        { "model": "shelf", "x": 20.15, "y": 20.65, "turn": 2 },
+        { "model": "counter", "x": 16.55, "y": 17.6, "turn": 3 },
+        { "model": "big-table", "x": 19.5, "y": 18, "turn": 2 },
+        { "model": "plant", "x": 29.65, "y": 18.4, "turn": 0 },
+        { "model": "sofa", "x": 31.85, "y": 18.55, "turn": 0 },
+        { "model": "shelf", "x": 33.85, "y": 18.35, "turn": 0 },
+        { "model": "plant", "x": 36.6, "y": 24.35, "turn": 1 },
+        { "model": "bed", "x": 30.3, "y": 24.4, "turn": 2 },
+        { "model": "plant", "x": 32.5, "y": 24.6, "turn": 2 },
+        { "model": "big-table", "x": 31, "y": 21, "turn": 1 },
+        { "model": "big-table", "x": 35, "y": 22, "turn": 1 },
+        { "model": "display-case", "x": 22.35, "y": 25.55, "turn": 0 },
+        { "model": "shelf", "x": 23.65, "y": 27.75, "turn": 1 },
+        { "model": "plant", "x": 16.4, "y": 25.55, "turn": 3 },
+        { "model": "plant", "x": 16.4, "y": 26.15, "turn": 3 },
+        { "model": "shelf", "x": 16.35, "y": 28.35, "turn": 3 },
+        { "model": "display-case", "x": 21.5, "y": 28, "turn": 1 },
+        { "model": "display-case", "x": 19, "y": 29, "turn": 3 },
+        { "model": "palm", "x": 1, "y": 24, "turn": 1 },
+        { "model": "palm", "x": 20, "y": 33, "turn": 3 },
+        { "model": "palm", "x": 34.5, "y": 2, "turn": 0 },
+        { "model": "palm", "x": 3, "y": 9.5, "turn": 3 },
+        { "model": "crate", "x": 23, "y": 23.5, "turn": 3 },
+        { "model": "crate", "x": 9.5, "y": 32, "turn": 1 },
+        { "model": "crate", "x": 38.5, "y": 32.5, "turn": 3 },
+        { "model": "crate", "x": 37.5, "y": 8.5, "turn": 1 },
+        { "model": "crate", "x": 2, "y": 28, "turn": 2 },
+        { "model": "jars", "x": 2, "y": 15, "turn": 0 },
+        { "model": "jars", "x": 9, "y": 1.5, "turn": 0 },
+        { "model": "jars", "x": 10.5, "y": 12.5, "turn": 0 },
+        { "model": "jars", "x": 41, "y": 27, "turn": 3 },
+        { "model": "barrel", "x": 13, "y": 31.5, "turn": 2 },
+        { "model": "barrel", "x": 21, "y": 23.5, "turn": 2 },
+        { "model": "barrel", "x": 1, "y": 19.5, "turn": 1 },
+        { "model": "barrel", "x": 9, "y": 29.5, "turn": 2 },
+        { "model": "bush", "x": 40.5, "y": 7.5, "turn": 3 },
+        { "model": "bush", "x": 40, "y": 24.5, "turn": 0 }
+      ]
+    },
+    {
+      "floors": [{ "x": 16, "y": 3, "width": 7, "height": 6 }, { "x": 27, "y": 5, "width": 9, "height": 8 }],
+      "furniture": [
+        { "model": "jars", "x": 18, "y": 4, "turn": 0 },
+        { "model": "jars", "x": 34, "y": 6, "turn": 0 },
+        { "model": "crate", "x": 30, "y": 11, "turn": 0 }
+      ]
+    }
+  ],
+  "links": [
+    { "kind": "ladder", "from": { "level": 0, "x": 24, "y": 4.5 }, "to": { "level": 1, "x": 22, "y": 4.5 } },
+    { "kind": "climb", "from": { "level": 0, "x": 26, "y": 11.5 }, "to": { "level": 1, "x": 28, "y": 11.5 } }
+  ],
+  "guards": [
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 14.5, "y": 2, "wait": 2 }, { "level": 0, "x": 14.5, "y": 20, "wait": 2 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 25.5, "y": 3.5, "wait": 2 }, { "level": 0, "x": 25.5, "y": 23, "wait": 2 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 14, "y": 11.5, "wait": 1 }, { "level": 0, "x": 38.5, "y": 14, "wait": 2 }],
+      "followers": 0
+    },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 33, "y": 8, "wait": 4, "facing": 180 }, { "level": 0, "x": 33, "y": 14.2, "wait": 4, "facing": 90 }],
+      "followers": 0
+    },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 38, "y": 20, "wait": 0, "facing": 270 }], "followers": 0 },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 13, "y": 30, "wait": 2 }, { "level": 0, "x": 27, "y": 30.5, "wait": 2 }],
+      "followers": 0
+    }
+  ],
+  "alarms": [{ "level": 0, "x": 26, "y": 13.8 }],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Récupérer les listes", "en": "Recover the lists" },
+      "optional": false,
+      "item": "documents",
+      "at": { "level": 0, "x": 34.5, "y": 11 }
+    },
+    { "kind": "quiet", "name": { "fr": "Aucune alarme", "en": "No alarm" }, "optional": true }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 37.5, "y": 1, "width": 3.5, "height": 3.5 } }
+}

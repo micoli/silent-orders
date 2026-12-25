@@ -1,0 +1,96 @@
+{
+  "format": 1,
+  "id": "oasis",
+  "name": { "fr": "L’oasis", "en": "The oasis" },
+  "era": "1943",
+  "ground": "sand",
+  "light": "day",
+  "width": 36,
+  "height": 28,
+  "rank": 21,
+  "briefing": {
+    "fr": "Désert de Libye, 1943. Un officier de liaison a laissé son carnet de codes sous la tente, le temps d’une sieste. Trois hommes gardent le puits.",
+    "en": "Libyan desert, 1943. A liaison officer left his codebook in the tent for the length of a nap. Three men guard the well."
+  },
+  "par": 300,
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 3, "y": 24 } },
+    { "specialist": "spy", "start": { "level": 0, "x": 4.5, "y": 25 } }
+  ],
+  "levels": [
+    {
+      "surfaces": [
+        { "kind": "grass", "shape": { "x": 13, "y": 9, "width": 11, "height": 10 } },
+        { "kind": "water", "shape": { "x": 16, "y": 11, "width": 5, "height": 4 } }
+      ],
+      "furniture": [
+        { "model": "tent", "x": 27, "y": 9, "turn": 0 },
+        { "model": "big-table", "x": 27, "y": 12, "turn": 0 },
+        { "model": "well", "x": 11, "y": 14, "turn": 0 },
+        { "model": "jeep", "x": 30.5, "y": 15, "turn": 0 },
+        { "model": "dromedary", "x": 9, "y": 18, "turn": 1 },
+        { "model": "dromedary", "x": 11.5, "y": 19.5, "turn": 1 },
+        { "model": "jars", "x": 24.5, "y": 17, "turn": 0 },
+        { "model": "crate-stack", "x": 24, "y": 7, "turn": 1 },
+        { "model": "carpets", "x": 27, "y": 14, "turn": 0 },
+        { "model": "half-track", "x": 32, "y": 21, "turn": 0 },
+        { "model": "adobe-house", "x": 19, "y": 22.5, "turn": 0 },
+        { "model": "palm", "x": 26, "y": 4, "turn": 2 },
+        { "model": "palm", "x": 18.5, "y": 9, "turn": 1 },
+        { "model": "palm", "x": 20.5, "y": 18.5, "turn": 2 },
+        { "model": "palm", "x": 3, "y": 15, "turn": 3 },
+        { "model": "palm", "x": 29.5, "y": 26.5, "turn": 3 },
+        { "model": "palm", "x": 2, "y": 10.5, "turn": 2 },
+        { "model": "palm", "x": 18, "y": 5.5, "turn": 1 },
+        { "model": "palm", "x": 7.5, "y": 7, "turn": 2 },
+        { "model": "palm", "x": 30, "y": 2.5, "turn": 0 },
+        { "model": "palm", "x": 21.5, "y": 12.5, "turn": 1 },
+        { "model": "palm", "x": 5.5, "y": 15.5, "turn": 3 },
+        { "model": "palm", "x": 27, "y": 6, "turn": 2 },
+        { "model": "palm", "x": 6, "y": 26, "turn": 3 },
+        { "model": "palm", "x": 17, "y": 17.5, "turn": 0 },
+        { "model": "rock", "x": 13.5, "y": 11, "turn": 0 },
+        { "model": "rock", "x": 9.5, "y": 5.5, "turn": 0 },
+        { "model": "rock", "x": 15, "y": 26, "turn": 2 },
+        { "model": "rock", "x": 3, "y": 17.5, "turn": 0 },
+        { "model": "rock", "x": 31, "y": 9, "turn": 1 },
+        { "model": "rock", "x": 13.5, "y": 23.5, "turn": 1 },
+        { "model": "rock", "x": 19.5, "y": 16.5, "turn": 3 },
+        { "model": "bush", "x": 28.5, "y": 21.5, "turn": 0 },
+        { "model": "bush", "x": 35, "y": 13.5, "turn": 1 },
+        { "model": "bush", "x": 15.5, "y": 3, "turn": 3 },
+        { "model": "bush", "x": 13, "y": 21.5, "turn": 0 },
+        { "model": "bush", "x": 22, "y": 26.5, "turn": 0 },
+        { "model": "cactus", "x": 23.5, "y": 4.5, "turn": 3 },
+        { "model": "cactus", "x": 29, "y": 24.5, "turn": 2 },
+        { "model": "cactus", "x": 21, "y": 5, "turn": 0 },
+        { "model": "cactus", "x": 28.5, "y": 18.5, "turn": 0 }
+      ]
+    }
+  ],
+  "guards": [
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 12, "y": 7, "wait": 2 }, { "level": 0, "x": 25, "y": 6, "wait": 2 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 23, "y": 20, "wait": 3 }, { "level": 0, "x": 23, "y": 10, "wait": 3 }],
+      "followers": 0
+    },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 31, "y": 18, "wait": 0, "facing": 90 }], "followers": 0 }
+  ],
+  "alarms": [{ "level": 0, "x": 29.5, "y": 8.5 }],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Voler le carnet de codes", "en": "Steal the codebook" },
+      "optional": false,
+      "item": "codebook",
+      "at": { "level": 0, "x": 27, "y": 12 }
+    },
+    { "kind": "quiet", "name": { "fr": "Aucune alarme", "en": "No alarm" }, "optional": true }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 1.5, "y": 3, "width": 4, "height": 4 } }
+}
