@@ -11,6 +11,10 @@ import { rushThrough } from './rush'
 const MOST_CLICKS_A_MINUTE = 30
 const LEAST_GAP = 0.25
 
+it('ranks the missions one after the other', () => {
+  expect(MISSIONS.map(({ rank }) => rank)).toEqual(MISSIONS.map((_, i) => i))
+})
+
 describe.each(MISSIONS.map((mission) => [mission.id, mission] as const))('%s', (id, json) => {
   it('can be played', () => {
     expect(missionProblems(json)).toEqual([])

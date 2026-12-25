@@ -128,6 +128,6 @@
   "ground": "grass",
   "light": "day",
   "rank": 1,
-  "par": 240,
+  "par": 120,
   "extraction": { "level": 0, "shape": { "x": 29.5, "y": 7, "width": 4, "height": 4 } }
 }

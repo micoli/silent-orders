@@ -264,8 +264,8 @@
   "era": "cold-war",
   "ground": "grass",
   "light": "day",
-  "rank": 16,
-  "par": 660,
+  "rank": 10,
+  "par": 360,
   "reinforcements": { "entry": { "level": 0, "x": 68.5, "y": 21.5 }, "count": 5 },
   "extraction": { "level": 0, "shape": { "x": 61, "y": 1, "width": 6, "height": 3.8 } }
 }
