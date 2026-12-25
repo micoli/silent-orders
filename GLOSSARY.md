@@ -1,0 +1,152 @@
+# Silent Orders
+
+A real-time infiltration game in which one to six players lead a team of specialists through hand-made missions, set in one of several eras.
+
+## Language
+
+### People
+
+**Player**:
+A human taking part in a mission, who controls one or more specialists.
+_Avoid_: User, commando
+
+**Host**:
+The player whose machine runs the game that all others join.
+_Avoid_: Server
+
+**Specialist**:
+One of the six members of the team, each with abilities no other has. A specialist is never a bot.
+_Avoid_: Commando, class, hero, unit
+
+**Team**:
+The two to six specialists a mission calls for, shared among its players.
+_Avoid_: Squad, party
+
+**Guard**:
+An enemy driven by the game.
+_Avoid_: Enemy, soldier, bot
+
+**Sentry**:
+A guard who holds one post.
+_Avoid_: Static guard
+
+**Patroller**:
+A guard who follows a patrol, alone or in a group.
+_Avoid_: Walker
+
+**Officer**:
+A guard who sees through a disguise at short range.
+_Avoid_: Captain, commander
+
+### Specialists
+
+**Infiltrator**:
+The specialist who takes guards down silently and carries bodies.
+_Avoid_: Green beret, assassin
+
+**Marksman**:
+The specialist who shoots from afar with scarce ammunition.
+_Avoid_: Sniper
+
+**Sapper**:
+The specialist who lays traps and explosives and cuts fences.
+_Avoid_: Bomber, engineer
+
+**Diver**:
+The specialist who crosses water and handles boats.
+_Avoid_: Marine, swimmer
+
+**Spy**:
+The specialist who wears disguises and distracts guards.
+_Avoid_: Infiltrator
+
+**Technician**:
+The specialist who handles vehicles, locks and alarms.
+_Avoid_: Driver, hacker, mechanic
+
+### Setting
+
+**Mission**:
+A hand-made scenario on one map, with its era, its guards and its objectives.
+_Avoid_: Level, round, operation
+
+**Era**:
+The period a mission is set in, which gives the specialists their equipment and adds a few threats of its own. The rules are otherwise the same in all eras.
+_Avoid_: Theme, universe
+
+**Level**:
+One of the two or three discrete heights of a map, linked to the others by ladders and stairs.
+_Avoid_: Floor, storey, layer
+
+**Objective**:
+A goal the team must reach to win a mission: take an item, destroy a target, reach a zone or extract the team. A secondary objective is optional.
+_Avoid_: Task, quest
+
+**Extraction**:
+The team leaving the map through its exit zone, which ends a mission.
+_Avoid_: Escape, exfiltration
+
+**Restricted zone**:
+An area where only certain uniforms are allowed.
+_Avoid_: Forbidden area
+
+**Debrief**:
+The summary shown at the end of a mission, with its medals.
+_Avoid_: Score, stats
+
+**Medal**:
+A distinction earned in a mission: fast, ghost or no death. It unlocks nothing.
+_Avoid_: Achievement, star
+
+### Infiltration
+
+**Vision cone**:
+What a guard can see, split into a near zone, where anyone is noticed, and a far zone, where only a standing specialist is.
+_Avoid_: Field of view, line of sight
+
+**Detection**:
+How close a guard is to recognising a specialist in its vision cone, filling faster at short distance.
+_Avoid_: Visibility, stealth meter
+
+**Calm**:
+The state of a guard following its patrol.
+
+**Suspicion**:
+The state of a guard checking something odd, such as a noise.
+_Avoid_: Curious, investigating
+
+**Alert**:
+The state of a guard who has recognised a specialist or found a body, and fights or runs to an alarm.
+_Avoid_: Combat, alarm
+
+**Search**:
+The state of a guard who lost sight of a specialist and looks around the last known position before going back to calm.
+_Avoid_: Hunt
+
+**Alarm**:
+A device of the map that calls reinforcements once a guard reaches it.
+_Avoid_: Alert
+
+**Patrol**:
+The route a calm guard follows, with its stops.
+_Avoid_: Routine, path
+
+**Body**:
+A guard killed or stunned, who alerts any guard that sees them and can be carried and hidden. A stunned one wakes up after a while.
+_Avoid_: Corpse
+
+**Uniform**:
+What the spy takes from a body and wears as a disguise, giving access to the restricted zones of its rank.
+_Avoid_: Costume, outfit
+
+**Last known position**:
+The place where the team last saw a guard now out of sight.
+_Avoid_: Ghost, marker
+
+**Down**:
+Said of a specialist out of health, whom a teammate can still revive for a short time. Past it the specialist dies and the mission fails.
+_Avoid_: Dead, knocked out
+
+**Plan**:
+A set of prepared actions, one per specialist at most, all launched at the same moment.
+_Avoid_: Queue, macro, shadow mode
