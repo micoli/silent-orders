@@ -16,6 +16,7 @@ import { guardStanceOf, stanceOf } from './stances'
 import { createSurroundings } from './surroundings'
 import { Things } from './things'
 import { VisibleArea } from './visibleArea'
+import { createWatchtowers } from './watchtower'
 
 const ELEVATION = (52 * Math.PI) / 180
 const DISTANCE = 70
@@ -112,7 +113,11 @@ export class Stage {
     const { background, sky, ground, ambient } = LIGHTING[mission.light]
     this.scene.background = new THREE.Color(background)
     this.scene.add(new THREE.HemisphereLight(sky, ground, ambient), ...this.sun())
-    this.layers = [...mission.levels.map((level) => createLevelMesh(level, mission)), ...createCeilings(mission)]
+    this.layers = [
+      ...mission.levels.map((level) => createLevelMesh(level, mission)),
+      ...createCeilings(mission),
+      ...createWatchtowers(mission),
+    ]
     this.figures = mission.team.map(({ specialist }) => new Figure(specialist, mission.era))
     this.cones = new Cones(mission)
     this.sight = new VisibleArea(mission)

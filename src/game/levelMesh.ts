@@ -5,6 +5,7 @@ import { LEVEL_HEIGHT, type Level, type Link, type Mission, pointsOf, WALL_HALF 
 import type { SurfaceKind } from '../shared/mission/schema'
 import { createProps, type Placed } from './props'
 import { surfaceMaterial } from './surfaces'
+import { isWatchtower } from './watchtower'
 
 const COLOURS = {
   ceiling: 0x6e675c,
@@ -26,7 +27,7 @@ const material = (color: number) => new THREE.MeshLambertMaterial({ color })
 // Drawn upside down, so that lying flat turns its face up.
 const shapeOf = (points: Point[]) => new THREE.Shape(points.map(({ x, y }) => new THREE.Vector2(x, -y)))
 
-const slab = (points: Point[], look: number | SurfaceKind, lift: number, depth = 0) => {
+export const slab = (points: Point[], look: number | SurfaceKind, lift: number, depth = 0) => {
   const geometry = depth
     ? new THREE.ExtrudeGeometry(shapeOf(points), { depth, bevelEnabled: false })
     : new THREE.ShapeGeometry(shapeOf(points))
@@ -138,7 +139,7 @@ export interface LevelMesh {
   refence?: (level: Level) => void
 }
 
-const fade = (group: THREE.Group, opacity: number) =>
+export const fade = (group: THREE.Group, opacity: number) =>
   group.traverse((object) => {
     if (!(object instanceof THREE.Mesh)) return
     const own = object.material as THREE.Material
@@ -152,7 +153,9 @@ export const createLevelMesh = (level: Level, mission: Mission): LevelMesh => {
   const group = new THREE.Group()
   group.position.y = level.base
   const outdoors = level.index === 0
-  for (const points of level.floors) group.add(slab(points, outdoors ? mission.ground : 'concrete', 0, outdoors ? 0 : SLAB))
+  for (const points of level.floors) {
+    if (!isWatchtower(mission, level, points)) group.add(slab(points, outdoors ? mission.ground : 'concrete', 0, outdoors ? 0 : SLAB))
+  }
   level.surfaces.forEach(({ kind, points }, i) => group.add(slab(points, kind, 0.005 + (0.02 * i) / level.surfaces.length)))
   for (const { points, floor } of level.rooms) group.add(slab(points, floor, 0.03))
   if (mission.extraction.level === level.index) group.add(slab(mission.extraction.points, COLOURS.extraction, 0.035))
