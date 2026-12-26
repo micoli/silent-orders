@@ -5,6 +5,7 @@ import type { Spot } from '../shared/mission/schema'
 import { VEHICLES } from '../shared/mission/vehicles'
 import { heightOf, near } from '../shared/world/body'
 import type { Guard } from '../shared/world/guard'
+import { doubtOf } from '../shared/world/guardMind'
 import { ARM_REACH, FOLLOW_SECONDS, MEMORY_SECONDS } from '../shared/world/rules'
 import { isLow, isUnderWater, type Specialist } from '../shared/world/specialist'
 import type { Vehicle } from '../shared/world/vehicle'
@@ -117,6 +118,8 @@ export class Stage {
   private span = SPAN.start
   private yaw = Math.PI / 4
   private shownYaw = Math.PI / 4
+  // Whether `look` chose the angle of this frame, which then must not drift back to the player's.
+  private isLed = false
   private shownViewed = -1
   private shownMission: Mission
 
@@ -191,6 +194,7 @@ export class Stage {
     this.centreOn({ x, y })
     this.span = THREE.MathUtils.clamp(span, SPAN.min, SPAN.widest)
     this.shownYaw = this.yaw + yaw
+    this.isLed = true
   }
 
   // Keeps what is shown at a point of the screen where it is; without one, the centre of the view.
@@ -300,7 +304,8 @@ export class Stage {
     }
   }
 
-  private drawGuards({ world: { sightings, time: now }, guards, vehicles, time }: Scene): void {
+  private drawGuards({ world, guards, vehicles, time }: Scene): void {
+    const { sightings, time: now } = world
     for (const [id, { figure, mark }] of this.guards) {
       if (guards.some((guard) => guard.id === id)) continue
       this.scene.remove(figure.group, mark.sprite)
@@ -326,7 +331,7 @@ export class Stage {
         figure.pose({ ...shown, z: shown.z + (seat?.height ?? 0) }, guardStanceOf(guard), guard.state === 'alert', time)
         figure.tie(!!guard.tied)
       }
-      if (known.visible) mark.update(guard)
+      if (known.visible) mark.update(guard, doubtOf(world, guard))
     }
   }
 
@@ -381,7 +386,8 @@ export class Stage {
   }
 
   private placeCamera(seconds: number): void {
-    this.shownYaw += (this.yaw - this.shownYaw) * Math.min(1, seconds * 9)
+    if (!this.isLed) this.shownYaw += (this.yaw - this.shownYaw) * Math.min(1, seconds * 9)
+    this.isLed = false
     const half = this.unitsPerPixel / 2
     const { clientWidth, clientHeight } = this.canvas
     Object.assign(this.camera, {

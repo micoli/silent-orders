@@ -19,6 +19,7 @@ import { SoundControls } from './SoundControls'
 import { StageCanvas } from './StageCanvas'
 import { Status } from './Status'
 import { TeamBar } from './TeamBar'
+import { TextSizeButtons } from './TextSizeButtons'
 import { useShortcuts } from './useShortcuts'
 import { useWakeLock } from './useWakeLock'
 import { ViewButtons } from './ViewButtons'
@@ -101,6 +102,7 @@ export const MissionScreen = ({ play, onReplay, onQuit, onShow, players, extra, 
             { label: state.started ? texts.leave : texts.back, onUse: onQuit },
           ]}
         >
+          {!state.started && json.briefing && <TextSizeButtons />}
           {!state.started && json.briefing && <p className="briefing">{json.briefing[language]}</p>}
           {!state.started && <p className="hint">{texts.study}</p>}
           <SoundControls />

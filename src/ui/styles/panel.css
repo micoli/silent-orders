@@ -91,7 +91,9 @@
     gap: 8px;
     padding-top: 14px;
   }
-  .panel .briefing,
+  .panel .briefing {
+    font-size: calc(15px * var(--text-size));
+  }
   .report {
     font-size: 15px;
   }

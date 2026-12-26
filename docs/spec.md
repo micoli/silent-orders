@@ -33,7 +33,7 @@ A specialist out of health is down for 60 s, during which a teammate can revive 
 
 ### Disguise
 
-A uniform opens the restricted zones of its rank. The spy is exposed by an officer at short range, or by any guard who sees them carry a body, hold a weapon or enter a zone the uniform does not allow. Once exposed, the spy loses the uniform and must find another.
+A uniform opens the restricted zones of its rank. The spy is exposed by an officer at short range, whose growing doubt shows above their head, or by any guard who sees them carry a body, hold a weapon or enter a zone the uniform does not allow. Once exposed, the spy loses the uniform and must find another.
 
 ## Guards
 

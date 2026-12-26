@@ -18,6 +18,7 @@
   --stencil: "Saira Stencil One", Impact, sans-serif;
   --plain: "Barlow Condensed", "Arial Narrow", sans-serif;
   --typed: "Special Elite", "Courier New", monospace;
+  --text-size: 1;
   --top: max(12px, env(safe-area-inset-top));
   --right: max(12px, env(safe-area-inset-right));
   --bottom: max(12px, env(safe-area-inset-bottom));
@@ -136,8 +137,19 @@ button:disabled {
   font: 14px / 1.3 var(--typed);
   color: #5d543f;
 }
+.text-size {
+  display: flex;
+  justify-content: flex-end;
+  gap: 4px;
+  margin-block: -6px;
+}
+.text-size button {
+  min-width: 44px;
+  min-height: 44px;
+  font: 700 18px / 1 var(--plain);
+}
 .briefing {
-  font: 17px / 1.45 var(--typed);
+  font: calc(17px * var(--text-size)) / 1.45 var(--typed);
   user-select: text;
 }
 .stamp {

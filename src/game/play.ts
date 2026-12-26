@@ -176,7 +176,8 @@ export class Play {
     let last = performance.now()
     let request = 0
     const draw = (now: number) => {
-      this.frame(stage, Math.min(LONGEST_FRAME, (now - last) / 1000))
+      // The first frame may be dated from before the stage was built.
+      this.frame(stage, Math.max(0, Math.min(LONGEST_FRAME, (now - last) / 1000)))
       last = now
       request = requestAnimationFrame(draw)
     }
