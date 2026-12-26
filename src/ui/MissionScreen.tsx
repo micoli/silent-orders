@@ -1,6 +1,7 @@
 import { type ReactNode, useState, useSyncExternalStore } from 'react'
 import type { Play } from '../game/play'
 import { language, texts } from '../i18n/texts'
+import { numberInEra } from '../shared/mission/missions'
 import type { SpecialistKind } from '../shared/mission/schema'
 import { ABILITIES } from '../shared/world/commands'
 import { ActionBar } from './ActionBar'
@@ -89,7 +90,7 @@ export const MissionScreen = ({ play, onReplay, onQuit, onShow, players, extra, 
       {state.paused && !state.intro && !summary && !browsing && (
         <Panel
           kind="field"
-          reference={texts.orderNumber(json.rank)}
+          reference={texts.orderNumber(numberInEra(json))}
           title={state.started ? texts.paused : json.name[language]}
           button={state.started ? texts.resume : texts.inPosition}
           onButton={() => play.resume()}
