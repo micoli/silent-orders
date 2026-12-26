@@ -29,6 +29,38 @@
 .panel.field > .paper {
   width: min(420px, 100%);
 }
+.panel > .paper > .orders:not(.history) > button:not(.main) {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+/* One line under the main button, narrow enough for a phone. */
+.panel.field > .paper > .orders {
+  justify-content: space-between;
+  gap: 8px;
+}
+.panel.field > .paper > .orders > .main {
+  flex: 1 0 100%;
+}
+.panel.field > .paper > .orders > button:not(.main) {
+  flex-direction: column;
+  gap: 2px;
+  padding: 4px 0;
+  font-size: 16px;
+}
+.panel.file > .paper {
+  width: min(820px, 100%);
+}
+.panel.file figure {
+  height: clamp(180px, min(42vh, 60vw), 460px);
+  border: 7px solid #ebe5d5;
+  background: #57544a;
+  box-shadow: 0 2px 8px #0005;
+}
+.panel.file .recon {
+  height: 100%;
+  aspect-ratio: auto;
+}
 .hint {
   line-height: 1.35;
 }
@@ -91,7 +123,9 @@
     gap: 8px;
     padding-top: 14px;
   }
-  .panel .briefing,
+  .panel .briefing {
+    font-size: calc(15px * var(--text-size));
+  }
   .report {
     font-size: 15px;
   }

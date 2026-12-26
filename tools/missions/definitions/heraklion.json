@@ -1,0 +1,145 @@
+{
+  "id": "heraklion",
+  "name": { "fr": "Les planeurs d’Héraklion", "en": "The gliders of Heraklion" },
+  "era": "1943",
+  "ground": "dirt",
+  "light": "night",
+  "width": 70,
+  "height": 44,
+  "briefing": {
+    "fr": "Crète, 1943. Trois chasseurs et un dépôt de carburant dorment entre les oliviers. Un tireur sur la colline, un sapeur dans l’herbe, un infiltré au poste : il ne doit rien décoller demain.",
+    "en": "Crete, 1943. Three fighters and a fuel dump sleep among the olive trees. A marksman on the hill, a sapper in the grass, an infiltrator at the command post: nothing must take off tomorrow."
+  },
+  "context": {
+    "fr": "Chanson de berger, notée en 1951 par une institutrice.\n\nElle raconte cinq hommes descendus de la montagne « avec des cailloux dans les poches et du feu dans les cailloux ». Le chien ne les a pas aboyés, « car ils sentaient le thym ».\n\nÀ la fin, le berger compte ses chèvres et trouve le compte juste. Il compte les avions et trouve le compte meilleur.",
+    "en": "A shepherd’s song, taken down in 1951 by a schoolteacher.\n\nIt tells of five men who came down the mountain “with stones in their pockets and fire in the stones”. The dog did not bark at them, “for they smelled of thyme”.\n\nAt the end the shepherd counts his goats and finds the number right. He counts the aeroplanes and finds the number better."
+  },
+  "team": [
+    { "specialist": "marksman", "start": { "level": 0, "x": 3, "y": 40 } },
+    { "specialist": "sapper", "start": { "level": 0, "x": 5, "y": 41 } },
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 3, "y": 42.5 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "type": "office", "name": "command post", "shape": { "x": 40, "y": 5, "width": 9, "height": 7 } },
+        { "type": "store", "name": "bomb store", "shape": { "x": 54, "y": 7, "width": 9, "height": 8 } },
+        { "type": "barracks", "name": "pilots", "shape": { "x": 28, "y": 5, "width": 9, "height": 7 } }
+      ],
+      "surfaces": [
+        { "kind": "road", "shape": { "x": 10, "y": 20, "width": 56, "height": 6 } },
+        { "kind": "concrete", "shape": { "x": 22, "y": 28, "width": 40, "height": 8 } },
+        { "kind": "grass", "shape": { "x": 0, "y": 30, "width": 14, "height": 14 } }
+      ],
+      "fences": [
+        { "from": [18, 2], "to": [66, 2] },
+        { "from": [66, 2], "to": [66, 39] },
+        { "from": [66, 39], "to": [18, 39] },
+        { "from": [18, 39], "to": [18, 2] }
+      ],
+      "doors": [
+        { "from": [44, 12], "to": [45.5, 12] },
+        { "from": [40, 8], "to": [40, 9.5] },
+        { "from": [58, 15], "to": [59.5, 15] },
+        { "from": [32, 12], "to": [33.5, 12] },
+        { "from": [18, 22], "to": [18, 24] },
+        { "from": [54, 10], "to": [54, 11.5] }
+      ],
+      "furniture": [
+        { "model": "fighter", "x": 26, "y": 32 },
+        { "model": "fighter", "x": 44, "y": 32 },
+        { "model": "sandbags", "x": 29.5, "y": 33.5, "turn": 1 },
+        { "model": "sandbags", "x": 39.5, "y": 30, "turn": 1 },
+        { "model": "crate-stack", "x": 35.5, "y": 29 },
+        { "model": "crate-stack", "x": 49, "y": 35 },
+        { "model": "crate-long", "x": 31, "y": 35.6 },
+        { "model": "crate-long", "x": 56, "y": 30.5 },
+        { "model": "crate-stack", "x": 40.5, "y": 34, "turn": 1 },
+        { "model": "fuel-drums", "x": 60, "y": 34 },
+        { "model": "crate-stack", "x": 38.6, "y": 14 },
+        { "model": "barrels", "x": 51.5, "y": 13 },
+        { "model": "crate-stack", "x": 26, "y": 15.5 },
+        { "model": "tent", "x": 21.5, "y": 14, "turn": 1 },
+        { "model": "searchlight", "x": 20, "y": 37 },
+        { "model": "big-rock", "x": 6, "y": 24 },
+        { "model": "big-rock", "x": 14, "y": 37 },
+        { "model": "crate-long", "x": 57, "y": 37.7 },
+        { "model": "crate-long", "x": 34, "y": 37.9 }
+      ],
+      "scatter": [
+        { "model": "tree", "count": 24 },
+        { "model": "rock", "count": 12 },
+        { "model": "bush", "count": 14 },
+        { "model": "crate", "count": 6 },
+        { "model": "barrels", "count": 4 }
+      ]
+    }
+  ],
+  "guards": [
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 13, "y": 31, "facing": 180 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 21, "y": 27.3, "wait": 4 }, { "level": 0, "x": 63, "y": 27.3, "wait": 4 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 63, "y": 37.6, "wait": 4 }, { "level": 0, "x": 21, "y": 37.6, "wait": 4 }] },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 42, "y": 10, "wait": 9, "facing": 180 }, { "level": 0, "x": 45, "y": 7, "wait": 4, "facing": 270 }]
+    },
+    {
+      "kind": "sentry",
+      "patrol": [{ "level": 0, "x": 45, "y": 13.6, "wait": 8, "facing": 90 }, { "level": 0, "x": 50.5, "y": 16.5, "wait": 7, "facing": 0 }]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 25, "y": 18, "wait": 4 }, { "level": 0, "x": 63, "y": 18, "wait": 4 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 15.5, "y": 4, "wait": 3 }, { "level": 0, "x": 15.5, "y": 14, "wait": 4 }] },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 51.5, "y": 4, "wait": 3 },
+        { "level": 0, "x": 64.5, "y": 4, "wait": 3 },
+        { "level": 0, "x": 64.5, "y": 16, "wait": 3 }
+      ]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 30, "y": 7, "wait": 8 }, { "level": 0, "x": 35, "y": 10.5, "wait": 7 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 68, "y": 8, "wait": 3 }, { "level": 0, "x": 68, "y": 38, "wait": 3 }] }
+  ],
+  "vehicles": [
+    {
+      "model": "motorcycle",
+      "patrol": [{ "level": 0, "x": 22, "y": 22, "wait": 5 }, { "level": 0, "x": 62, "y": 24, "wait": 7 }],
+      "crew": [{}]
+    }
+  ],
+  "alarms": [{ "level": 0, "x": 38.5, "y": 11 }, { "level": 0, "x": 56, "y": 17 }],
+  "reinforcements": { "entry": { "level": 0, "x": 64.5, "y": 23 }, "count": 4 },
+  "objectives": [
+    {
+      "kind": "destroy",
+      "name": { "fr": "Détruire le chasseur de tête", "en": "Destroy the lead fighter" },
+      "target": { "level": 0, "x": 35, "y": 33, "model": "fighter" }
+    },
+    {
+      "kind": "destroy",
+      "name": { "fr": "Faire sauter le carburant", "en": "Blow up the fuel" },
+      "target": { "level": 0, "x": 53, "y": 33, "model": "fuel-drums" }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Voler le code des escadrilles", "en": "Steal the squadron codes" },
+      "item": "codebook",
+      "at": { "level": 0, "x": 47.6, "y": 10.8 }
+    },
+    {
+      "kind": "reach",
+      "name": { "fr": "Passer voir les pilotes endormis", "en": "Look in on the sleeping pilots" },
+      "optional": true,
+      "level": 0,
+      "shape": { "x": 29.5, "y": 8, "width": 4, "height": 3.5 }
+    }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 1.5, "y": 2, "width": 6, "height": 5 } },
+  "walkthrough": [
+    { "who": "marksman", "snipe": 0 },
+    { "who": "sapper", "cut": [18, 35] },
+    { "who": "sapper", "charge": 0 },
+    { "who": "sapper", "charge": 1 },
+    { "who": "infiltrator", "take": 2 }
+  ]
+}

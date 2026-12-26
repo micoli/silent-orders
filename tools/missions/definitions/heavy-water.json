@@ -1,0 +1,144 @@
+{
+  "id": "heavy-water",
+  "name": { "fr": "L’eau lourde du plateau", "en": "Heavy water" },
+  "era": "1943",
+  "ground": "snow",
+  "light": "night",
+  "width": 66,
+  "height": 46,
+  "briefing": {
+    "fr": "Norvège, février 1943. Au bout d’une passerelle, une usine distille goutte à goutte de quoi changer la guerre. Il faut toute l’équipe : faites sauter les cuves, coupez la turbine, rapportez les carnets de l’ingénieur.",
+    "en": "Norway, February 1943. At the end of a footbridge a plant distils, drop by drop, enough to change the war. It takes the whole team: blow up the cells, stop the turbine and bring back the engineer’s notebooks."
+  },
+  "context": {
+    "fr": "Récit d’un gardien de l’usine, recueilli par sa petite-fille.\n\n« La nuit, on entendait goutter. Une goutte par minute, dix-huit cuves. Mon grand-père disait que c’était l’horloge la plus chère du monde, et que personne ne voulait nous dire l’heure. »\n\n« Un soir, un homme en blanc m’a demandé où étaient les clés. Je lui ai montré le crochet. Puis je lui ai demandé de me laisser chercher mes lunettes : on n’en trouvait plus, en ce temps-là. Il les a cherchées avec moi. »",
+    "en": "Story of a watchman at the plant, written down by his granddaughter.\n\n“At night you could hear it drip. One drop a minute, eighteen cells. My grandfather called it the dearest clock in the world, and nobody would tell us what time it was.”\n\n“One evening a man in white asked me where the keys were. I showed him the hook. Then I asked him to let me look for my glasses: you couldn’t get any in those days. He looked for them with me.”"
+  },
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 3, "y": 40 } },
+    { "specialist": "sapper", "start": { "level": 0, "x": 5, "y": 41 } },
+    { "specialist": "spy", "start": { "level": 0, "x": 3, "y": 43 } },
+    { "specialist": "marksman", "start": { "level": 0, "x": 7, "y": 43 } },
+    { "specialist": "technician", "start": { "level": 0, "x": 5, "y": 44 } },
+    { "specialist": "diver", "start": { "level": 0, "x": 9, "y": 41 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "type": "factory", "name": "electrolysis hall", "shape": { "x": 36, "y": 8, "width": 14, "height": 9 } },
+        { "type": "workshop", "name": "turbine", "shape": { "x": 50, "y": 8, "width": 8, "height": 9 } },
+        { "type": "office", "name": "engineer", "shape": { "x": 36, "y": 21, "width": 9, "height": 7 } },
+        { "type": "barracks", "name": "guardroom", "shape": { "x": 51, "y": 22, "width": 9, "height": 6 } }
+      ],
+      "surfaces": [
+        { "kind": "water", "shape": { "x": 22, "y": 0, "width": 7, "height": 20 } },
+        { "kind": "water", "shape": { "x": 22, "y": 24, "width": 7, "height": 22 } },
+        { "kind": "road", "shape": { "x": 0, "y": 20, "width": 36, "height": 4 } },
+        { "kind": "dirt", "shape": { "x": 32, "y": 18, "width": 30, "height": 3 } }
+      ],
+      "fences": [
+        { "from": [33, 4], "to": [62, 4] },
+        { "from": [62, 4], "to": [62, 31] },
+        { "from": [62, 31], "to": [33, 31] },
+        { "from": [33, 31], "to": [33, 24] },
+        { "from": [33, 20], "to": [33, 4] }
+      ],
+      "doors": [
+        { "from": [36, 11], "to": [36, 12.5] },
+        { "from": [42, 17], "to": [44, 17] },
+        { "from": [50, 12], "to": [50, 13.5] },
+        { "from": [54, 17], "to": [55.5, 17] },
+        { "from": [40, 28], "to": [41.5, 28], "locked": true },
+        { "from": [45, 24], "to": [45, 25.5] },
+        { "from": [55, 22], "to": [56.5, 22] },
+        { "from": [62, 18], "to": [62, 20.5] }
+      ],
+      "furniture": [
+        { "model": "pipes", "x": 47, "y": 18.8 },
+        { "model": "generator", "x": 60, "y": 14, "turn": 1 },
+        { "model": "crate-stack", "x": 34.5, "y": 7 },
+        { "model": "sandbags", "x": 31, "y": 19, "turn": 1 },
+        { "model": "truck", "x": 48, "y": 36, "turn": 1 },
+        { "model": "boat", "x": 25, "y": 34 },
+        { "model": "antenna", "x": 58, "y": 33 },
+        { "model": "barrels", "x": 34.5, "y": 28 }
+      ],
+      "scatter": [
+        { "model": "snowy-pine", "count": 34 },
+        { "model": "snowdrift", "count": 12 },
+        { "model": "big-rock", "count": 5 },
+        { "model": "logs", "count": 4 }
+      ]
+    }
+  ],
+  "guards": [
+    {
+      "kind": "sentry",
+      "patrol": [{ "level": 0, "x": 29.6, "y": 22, "wait": 6, "facing": 180 }, { "level": 0, "x": 29.6, "y": 25.3, "wait": 9, "facing": 0 }]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 34.5, "y": 18.5, "wait": 4 }, { "level": 0, "x": 60, "y": 18.5, "wait": 4 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 31, "y": 11, "wait": 4 }, { "level": 0, "x": 31, "y": 17.5, "wait": 4 }] },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 38, "y": 14.5, "wait": 8, "facing": 0 }, { "level": 0, "x": 47, "y": 14.5, "wait": 5, "facing": 180 }]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 48, "y": 20, "wait": 4 },
+        { "level": 0, "x": 48, "y": 30, "wait": 4 },
+        { "level": 0, "x": 38, "y": 30, "wait": 3 },
+        { "level": 0, "x": 48, "y": 30 }
+      ]
+    },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 30.5, "y": 41, "facing": 180 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 12, "y": 8, "wait": 4 }, { "level": 0, "x": 19, "y": 16, "wait": 4 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 63.8, "y": 6, "wait": 3 }, { "level": 0, "x": 63.8, "y": 34, "wait": 3 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 40, "y": 36, "wait": 3 }, { "level": 0, "x": 54, "y": 34, "wait": 3 }] }
+  ],
+  "vehicles": [
+    {
+      "model": "motorcycle",
+      "patrol": [{ "level": 0, "x": 3, "y": 22, "wait": 7 }, { "level": 0, "x": 16, "y": 22, "wait": 3 }],
+      "crew": [{}, { "facing": 180 }]
+    }
+  ],
+  "alarms": [{ "level": 0, "x": 46.2, "y": 19.5 }, { "level": 0, "x": 34.5, "y": 25 }],
+  "reinforcements": { "entry": { "level": 0, "x": 63.8, "y": 40 }, "count": 4 },
+  "objectives": [
+    {
+      "kind": "destroy",
+      "name": { "fr": "Faire sauter les cuves", "en": "Blow up the cells" },
+      "target": { "level": 0, "x": 41, "y": 11, "model": "vat" }
+    },
+    {
+      "kind": "destroy",
+      "name": { "fr": "Détruire la turbine", "en": "Wreck the turbine" },
+      "target": { "level": 0, "x": 54.5, "y": 11, "model": "turbine" }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre les carnets de l’ingénieur", "en": "Take the engineer’s notebooks" },
+      "item": "documents",
+      "at": { "level": 0, "x": 38, "y": 26 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre les clés du poste de garde", "en": "Take the guardroom keys" },
+      "optional": true,
+      "item": "key",
+      "at": { "level": 0, "x": 59, "y": 26.5 }
+    }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 56, "y": 40, "width": 8, "height": 5 } },
+  "walkthrough": [
+    { "who": "diver", "drown": 0 },
+    { "who": "marksman", "snipe": 5 },
+    { "who": "technician", "disable": { "alarm": 1 } },
+    { "who": "technician", "disable": { "lock": 0 } },
+    { "who": "spy", "take": 2 },
+    { "who": "sapper", "cut": [33, 6] },
+    { "who": "sapper", "charge": 1 },
+    { "who": "sapper", "charge": 0 }
+  ]
+}

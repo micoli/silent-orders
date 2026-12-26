@@ -1,0 +1,165 @@
+{
+  "id": "cruise-quay",
+  "name": { "fr": "Escale de nuit", "en": "Night call" },
+  "era": "2020s",
+  "ground": "concrete",
+  "light": "night",
+  "width": 66,
+  "height": 46,
+  "briefing": {
+    "fr": "Un paquebot de cinq mille passagers fait escale six heures. Dans ses bagages voyage une œuvre volée. Nagez jusqu’au quai, passez la douane à contresens et reprenez le masque, le passeport et les images de surveillance.",
+    "en": "A liner with five thousand passengers is in port for six hours. A stolen work of art is travelling in the luggage. Swim to the quay, go through customs the wrong way and take back the mask, the passport and the surveillance footage."
+  },
+  "context": {
+    "fr": "Annonces du directeur de croisière, transcrites automatiquement.\n\n« Bonsoir à tous nos amis du pont 9 ! Le cours de salsa est déplacé au pont 11 parce que le pont 9 est réservé à des messieurs qui ne souhaitent pas danser. »\n\n« Le buffet de minuit est maintenu. La personne qui a laissé une caisse marquée “très fragile, ne rien demander” devant le buffet est priée de ne pas venir la chercher en courant. »",
+    "en": "Cruise director’s announcements, automatic transcript.\n\n“Good evening to all our friends on deck 9! Salsa class has been moved to deck 11 because deck 9 is reserved for some gentlemen who do not wish to dance.”\n\n“The midnight buffet goes ahead as planned. Will the person who left a crate marked ‘very fragile, ask nothing’ in front of the buffet please not come and fetch it at a run.”"
+  },
+  "team": [
+    { "specialist": "diver", "start": { "level": 0, "x": 3, "y": 3 } },
+    { "specialist": "spy", "start": { "level": 0, "x": 3, "y": 43 } },
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 5, "y": 43 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "type": "hall", "name": "terminal", "shape": { "x": 20, "y": 22, "width": 14, "height": 9 } },
+        { "type": "store", "name": "baggage", "shape": { "x": 38, "y": 22, "width": 11, "height": 9 } },
+        { "type": "tech", "name": "security", "shape": { "x": 38, "y": 32, "width": 9, "height": 6 } },
+        { "type": "shop", "name": "duty-free", "shape": { "x": 12, "y": 32, "width": 9, "height": 6 } }
+      ],
+      "surfaces": [
+        { "kind": "water", "shape": { "x": 0, "y": 8, "width": 66, "height": 8 } },
+        { "kind": "concrete", "shape": { "x": 36, "y": 8, "width": 4, "height": 8 } },
+        { "kind": "road", "shape": { "x": 0, "y": 39, "width": 66, "height": 4 } },
+        { "kind": "concrete", "shape": { "x": 10, "y": 16, "width": 48, "height": 4 } },
+        { "kind": "road", "shape": { "x": 58, "y": 20, "width": 5, "height": 19 } }
+      ],
+      "fences": [
+        { "from": [8, 17], "to": [8, 37] },
+        { "from": [8, 37], "to": [34, 37] },
+        { "from": [54, 17], "to": [54, 37] },
+        { "from": [54, 37], "to": [47, 37] }
+      ],
+      "doors": [
+        { "from": [26, 31], "to": [29, 31] },
+        { "from": [24, 22], "to": [27, 22] },
+        { "from": [34, 25], "to": [34, 26.5] },
+        { "from": [38, 25], "to": [38, 27] },
+        { "from": [42, 22], "to": [45, 22] },
+        { "from": [42, 31], "to": [43.5, 31] },
+        { "from": [38, 34], "to": [38, 35.5] },
+        { "from": [47, 34], "to": [47, 35.5] },
+        { "from": [16, 32], "to": [17.5, 32] },
+        { "from": [21, 34], "to": [21, 35.5] },
+        { "from": [8, 26], "to": [8, 28] },
+        { "from": [54, 24], "to": [54, 27] },
+        { "from": [49, 25], "to": [49, 26.5] }
+      ],
+      "furniture": [
+        { "model": "freighter", "x": 22, "y": 11.8, "turn": 1 },
+        { "model": "freighter", "x": 52, "y": 11.8, "turn": 1 },
+        { "model": "container", "x": 14, "y": 19.4 },
+        { "model": "crate-stack", "x": 36, "y": 21, "turn": 1 },
+        { "model": "crate-stack", "x": 36, "y": 29.4, "turn": 1 },
+        { "model": "crate-stack", "x": 51.6, "y": 20, "turn": 1 },
+        { "model": "crate-stack", "x": 51.6, "y": 30, "turn": 1 },
+        { "model": "planter", "x": 23, "y": 33 },
+        { "model": "planter", "x": 30, "y": 33 },
+        { "model": "bus", "x": 30, "y": 41.2, "turn": 1 },
+        { "model": "vending-machine", "x": 35.4, "y": 33 },
+        { "model": "bench", "x": 24, "y": 35.4 },
+        { "model": "crate-long", "x": 46, "y": 19 },
+        { "model": "crate-stack", "x": 10, "y": 24, "turn": 1 },
+        { "model": "crate-stack", "x": 10, "y": 31, "turn": 1 },
+        { "model": "phone-booth", "x": 32.4, "y": 35.4 }
+      ],
+      "scatter": [
+        { "model": "crate", "count": 8 },
+        { "model": "lamppost", "count": 6 },
+        { "model": "planter", "count": 5 },
+        { "model": "bench", "count": 4 },
+        { "model": "pallet", "count": 4 },
+        { "model": "dustbin", "count": 3 }
+      ]
+    }
+  ],
+  "guards": [
+    {
+      "kind": "sentry",
+      "patrol": [{ "level": 0, "x": 36.6, "y": 9.6, "wait": 8, "facing": 90 }, { "level": 0, "x": 36.6, "y": 15, "wait": 7, "facing": 180 }]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 11, "y": 18, "wait": 4 }, { "level": 0, "x": 34, "y": 18.4, "wait": 4 }] },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 24, "y": 25, "wait": 8, "facing": 270 }, { "level": 0, "x": 31, "y": 28, "wait": 7, "facing": 0 }]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 40, "y": 20.6, "wait": 4 }, { "level": 0, "x": 52.6, "y": 20.6, "wait": 4 }] },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 45, "y": 24, "wait": 8, "facing": 0 }, { "level": 0, "x": 45, "y": 28, "wait": 7, "facing": 90 }]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 22, "y": 32, "wait": 4 }, { "level": 0, "x": 35.6, "y": 31.8, "wait": 4 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 50.6, "y": 22, "wait": 4 }, { "level": 0, "x": 50.6, "y": 36, "wait": 4 }] },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 36.8, "y": 33, "wait": 8, "facing": 180 }, { "level": 0, "x": 36.8, "y": 36, "wait": 6, "facing": 180 }]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 14, "y": 34, "wait": 8, "facing": 270 }, { "level": 0, "x": 19, "y": 36, "wait": 7, "facing": 180 }]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 9.4, "y": 20, "wait": 4 }, { "level": 0, "x": 9.4, "y": 35.6, "wait": 4 }] },
+    {
+      "kind": "sentry",
+      "patrol": [{ "level": 0, "x": 55.6, "y": 22, "wait": 8, "facing": 0 }, { "level": 0, "x": 55.6, "y": 30, "wait": 7, "facing": 0 }]
+    }
+  ],
+  "vehicles": [
+    {
+      "model": "police-car",
+      "patrol": [{ "level": 0, "x": 60.5, "y": 23, "wait": 7 }, { "level": 0, "x": 60.5, "y": 37, "wait": 7 }],
+      "crew": [{}, {}]
+    }
+  ],
+  "cameras": [
+    { "level": 0, "x": 34, "y": 23.4, "facing": 0, "sweep": 70 },
+    { "level": 0, "x": 47, "y": 33, "facing": 0, "sweep": 80 },
+    { "level": 0, "x": 20, "y": 24, "facing": 180, "sweep": 90 }
+  ],
+  "alarms": [{ "level": 0, "x": 35.4, "y": 24 }, { "level": 0, "x": 37, "y": 31.6 }, { "level": 0, "x": 22.6, "y": 31.8 }],
+  "reinforcements": { "entry": { "level": 0, "x": 60.5, "y": 21.5 }, "count": 3 },
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Reprendre le masque volé", "en": "Take back the stolen mask" },
+      "item": "mask",
+      "at": { "level": 0, "x": 39.4, "y": 29.8 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre le faux passeport", "en": "Take the false passport" },
+      "item": "key",
+      "at": { "level": 0, "x": 21.4, "y": 29.8 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre les images de surveillance", "en": "Take the surveillance footage" },
+      "item": "drive",
+      "at": { "level": 0, "x": 45.7, "y": 33.3 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Vider la caisse du duty-free", "en": "Empty the duty-free till" },
+      "optional": true,
+      "item": "gold",
+      "at": { "level": 0, "x": 13.3, "y": 33.3 }
+    }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 59, "y": 1.5, "width": 6, "height": 5 } },
+  "walkthrough": [
+    { "who": "diver", "drown": 0 },
+    { "who": "infiltrator", "take": 1 },
+    { "who": "infiltrator", "take": 0 },
+    { "who": "spy", "take": 2 }
+  ]
+}

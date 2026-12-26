@@ -122,10 +122,25 @@ const isGivenAway = (world: World, who: Specialist): boolean => {
   return world.mission.restricted.some(({ level, points }) => level === who.level && insidePolygon(points, who))
 }
 
+const isCloseOfficer = (guard: Guard, who: Specialist): boolean => guard.kind === 'officer' && distance(guard, who) <= OFFICER_EXPOSES.reach
+
+// From 0 to 1, how close a guard is to seeing through the uniform of someone in front of them.
+export const doubtOf = (world: World, guard: Guard): number => {
+  if (guard.condition !== 'up') return 0
+  const doubted = world.specialists.filter(
+    (who) =>
+      who.uniform &&
+      who.exposure > 0 &&
+      isCloseOfficer(guard, who) &&
+      zoneOf(world.mission, guard, who, isLow(who), feltFrom(guard, who)) !== null,
+  )
+  return Math.max(0, ...doubted.map(({ exposure }) => exposure))
+}
+
 // Whether a guard who sees a specialist takes them for one of their own. Up close, an officer comes to doubt it.
 const isFooled = (world: World, guard: Guard, who: Specialist, seconds: number): boolean => {
   if (!who.uniform || isGivenAway(world, who)) return false
-  if (guard.kind !== 'officer' || distance(guard, who) > OFFICER_EXPOSES.reach) return true
+  if (!isCloseOfficer(guard, who)) return true
   who.exposure += seconds * (1 / OFFICER_EXPOSES.seconds + 1 / FORGET_SECONDS)
   if (who.exposure < 1) return true
   world.expose(who)

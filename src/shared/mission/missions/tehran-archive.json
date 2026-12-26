@@ -1,0 +1,258 @@
+{
+  "format": 1,
+  "id": "tehran-archive",
+  "name": { "fr": "Les broyeuses de Téhéran", "en": "The Tehran shredders" },
+  "era": "cold-war",
+  "ground": "concrete",
+  "light": "day",
+  "width": 62,
+  "height": 46,
+  "rank": 175,
+  "briefing": {
+    "fr": "Téhéran, novembre 1979. Le consulat voisin tient encore pour une heure. Vos collègues ont laissé derrière eux un coffre de fiches et une liste de contacts : récupérez la liste, détruisez les machines à chiffrer.",
+    "en": "Tehran, November 1979. The consulate next door will hold for another hour. Your colleagues left behind a set of cipher machines and a list of contacts: recover the list, destroy the machines."
+  },
+  "context": {
+    "fr": "Instructions de destruction d’urgence, annotées par un attaché.\n\n« Étape 1 : allumer l’incinérateur. » (En panne depuis mars.)\n« Étape 2 : utiliser le broyeur. » (Coupe en bandes. Les bandes se recollent.)\n« Étape 3 : disperser. » (Il n’y a pas de vent.)\n\n« Étape 4 : espérer. » Celle-ci n’est pas dans le manuel.",
+    "en": "Emergency destruction instructions, annotated by an attaché.\n\n“Step 1: light the incinerator.” (Out of order since March.)\n“Step 2: use the shredder.” (Cuts into strips. Strips can be glued back.)\n“Step 3: scatter.” (There is no wind.)\n\n“Step 4: hope.” This one is not in the manual."
+  },
+  "par": 570,
+  "team": [
+    { "specialist": "spy", "start": { "level": 0, "x": 3, "y": 43 } },
+    { "specialist": "technician", "start": { "level": 0, "x": 5, "y": 43 } },
+    { "specialist": "sapper", "start": { "level": 0, "x": 3, "y": 41 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "name": "visa hall", "shape": { "x": 22, "y": 20, "width": 12, "height": 8 }, "floor": "tile" },
+        { "name": "consul", "shape": { "x": 34, "y": 20, "width": 9, "height": 8 }, "floor": "wood" },
+        { "name": "cipher room", "shape": { "x": 22, "y": 11, "width": 9, "height": 9 }, "floor": "metal" },
+        { "name": "files", "shape": { "x": 31, "y": 11, "width": 12, "height": 9 }, "floor": "wood" },
+        { "name": "residence", "shape": { "x": 48, "y": 30, "width": 8, "height": 7 }, "floor": "wood" }
+      ],
+      "surfaces": [
+        { "kind": "road", "shape": { "x": 0, "y": 37, "width": 62, "height": 5 } },
+        { "kind": "tile", "shape": { "x": 20, "y": 28, "width": 26, "height": 4 } },
+        { "kind": "grass", "shape": { "x": 46, "y": 8, "width": 12, "height": 20 } },
+        { "kind": "road", "shape": { "x": 0, "y": 0, "width": 6, "height": 37 } }
+      ],
+      "walls": [
+        { "from": [16, 6], "to": [58, 6] },
+        { "from": [58, 6], "to": [58, 34] },
+        { "from": [16, 6], "to": [16, 34] },
+        { "from": [16, 34], "to": [28, 34] },
+        { "from": [32, 34], "to": [46, 34] }
+      ],
+      "doors": [
+        { "from": [27, 28], "to": [29, 28] },
+        { "from": [34, 23], "to": [34, 24.5] },
+        { "from": [26, 20], "to": [27.5, 20] },
+        { "from": [31, 14], "to": [31, 15.5] },
+        { "from": [22, 14], "to": [22, 15.5], "locked": true },
+        { "from": [43, 15], "to": [43, 16.5] },
+        { "from": [38, 20], "to": [39.5, 20] },
+        { "from": [43, 24], "to": [43, 25.5] },
+        { "from": [48, 32], "to": [48, 33.5] },
+        { "from": [51, 30], "to": [52.5, 30] },
+        { "from": [16, 18], "to": [16, 20] },
+        { "from": [58, 14], "to": [58, 16] },
+        { "from": [22, 23], "to": [22, 24.5] }
+      ],
+      "furniture": [
+        { "model": "fountain", "x": 52, "y": 18, "turn": 0 },
+        { "model": "hedge", "x": 47.6, "y": 12, "turn": 1 },
+        { "model": "hedge", "x": 47.6, "y": 22, "turn": 1 },
+        { "model": "hedge", "x": 53, "y": 25, "turn": 0 },
+        { "model": "black-car", "x": 38, "y": 32.4, "turn": 1 },
+        { "model": "car", "x": 40, "y": 43.8, "turn": 1 },
+        { "model": "crate-stack", "x": 18, "y": 12, "turn": 1 },
+        { "model": "crate-stack", "x": 18, "y": 26, "turn": 1 },
+        { "model": "planter", "x": 25, "y": 29.4, "turn": 0 },
+        { "model": "planter", "x": 31.4, "y": 29.4, "turn": 0 },
+        { "model": "crate-stack", "x": 44.6, "y": 12, "turn": 1 },
+        { "model": "flag", "x": 30, "y": 32, "turn": 0 },
+        { "model": "crate-long", "x": 44.7, "y": 28.6, "turn": 1 },
+        { "model": "crate-stack", "x": 36, "y": 8, "turn": 0 },
+        { "model": "dustbin", "x": 20, "y": 9, "turn": 0 },
+        { "model": "bench", "x": 50, "y": 22, "turn": 0 },
+        { "model": "board", "x": 23.15, "y": 20.3, "turn": 0 },
+        { "model": "sofa", "x": 30.1, "y": 20.55, "turn": 0 },
+        { "model": "bench", "x": 33.6, "y": 26.45, "turn": 1 },
+        { "model": "armchair", "x": 22.95, "y": 27.45, "turn": 2 },
+        { "model": "sofa", "x": 24.45, "y": 27.45, "turn": 2 },
+        { "model": "armchair", "x": 30.65, "y": 27.45, "turn": 2 },
+        { "model": "planter", "x": 24, "y": 24.5, "turn": 1 },
+        { "model": "planter", "x": 27, "y": 22, "turn": 2 },
+        { "model": "planter", "x": 31.5, "y": 23.5, "turn": 2 },
+        { "model": "planter", "x": 27.5, "y": 26, "turn": 2 },
+        { "model": "cabinet", "x": 34.9, "y": 20.4, "turn": 0 },
+        { "model": "cabinet", "x": 35.4, "y": 27.6, "turn": 2 },
+        { "model": "plant", "x": 36.2, "y": 27.6, "turn": 2 },
+        { "model": "safe", "x": 37.95, "y": 27.45, "turn": 2 },
+        { "model": "lockers", "x": 40.15, "y": 27.6, "turn": 2 },
+        { "model": "desk", "x": 40, "y": 23.5, "turn": 3 },
+        { "model": "fuse-box", "x": 27.65, "y": 11.4, "turn": 0 },
+        { "model": "fuse-box", "x": 28.7, "y": 11.4, "turn": 0 },
+        { "model": "cabinet", "x": 29.7, "y": 11.4, "turn": 0 },
+        { "model": "shelf", "x": 32.45, "y": 11.35, "turn": 0 },
+        { "model": "metal-shelf", "x": 38.2, "y": 11.4, "turn": 0 },
+        { "model": "lockers", "x": 42.6, "y": 18.6, "turn": 1 },
+        { "model": "shelf", "x": 33, "y": 14.5, "turn": 1 },
+        { "model": "metal-shelf", "x": 36, "y": 18, "turn": 2 },
+        { "model": "armchair", "x": 48.7, "y": 30.55, "turn": 0 },
+        { "model": "plant", "x": 49.5, "y": 30.4, "turn": 0 },
+        { "model": "kitchen", "x": 55.5, "y": 33.9, "turn": 1 },
+        { "model": "bed", "x": 50.5, "y": 36.4, "turn": 2 },
+        { "model": "plant", "x": 51.8, "y": 36.6, "turn": 2 },
+        { "model": "cabinet", "x": 53.55, "y": 36.6, "turn": 2 },
+        { "model": "tree", "x": 11, "y": 8, "turn": 1 },
+        { "model": "tree", "x": 9, "y": 45, "turn": 3 },
+        { "model": "tree", "x": 44.5, "y": 21, "turn": 0 },
+        { "model": "tree", "x": 47.5, "y": 27, "turn": 1 },
+        { "model": "tree", "x": 45, "y": 4, "turn": 2 },
+        { "model": "tree", "x": 33.5, "y": 36.5, "turn": 2 },
+        { "model": "tree", "x": 44, "y": 2.5, "turn": 2 },
+        { "model": "tree", "x": 37, "y": 3.5, "turn": 1 },
+        { "model": "tree", "x": 47.5, "y": 43, "turn": 3 },
+        { "model": "tree", "x": 60, "y": 28, "turn": 3 },
+        { "model": "tree", "x": 8.5, "y": 36, "turn": 2 },
+        { "model": "tree", "x": 54.5, "y": 10.5, "turn": 0 },
+        { "model": "tree", "x": 22.5, "y": 1, "turn": 1 },
+        { "model": "tree", "x": 33.5, "y": 32, "turn": 0 },
+        { "model": "tree", "x": 11, "y": 5, "turn": 1 },
+        { "model": "tree", "x": 21, "y": 2.5, "turn": 3 },
+        { "model": "tree", "x": 53.5, "y": 12, "turn": 2 },
+        { "model": "tree", "x": 14.5, "y": 12, "turn": 2 },
+        { "model": "bush", "x": 57.5, "y": 44.5, "turn": 3 },
+        { "model": "bush", "x": 12.5, "y": 31, "turn": 0 },
+        { "model": "bush", "x": 7, "y": 14.5, "turn": 1 },
+        { "model": "bush", "x": 14, "y": 21.5, "turn": 3 },
+        { "model": "bush", "x": 26, "y": 36, "turn": 2 },
+        { "model": "bush", "x": 7.5, "y": 31, "turn": 1 },
+        { "model": "bush", "x": 34.5, "y": 2.5, "turn": 2 },
+        { "model": "bush", "x": 11, "y": 27, "turn": 0 },
+        { "model": "planter", "x": 25.5, "y": 2.5, "turn": 0 },
+        { "model": "planter", "x": 60.5, "y": 1, "turn": 0 },
+        { "model": "planter", "x": 56, "y": 24.5, "turn": 0 },
+        { "model": "planter", "x": 56.5, "y": 12, "turn": 1 },
+        { "model": "lamppost", "x": 2.5, "y": 45, "turn": 0 },
+        { "model": "lamppost", "x": 14, "y": 7, "turn": 3 },
+        { "model": "lamppost", "x": 61, "y": 14, "turn": 1 },
+        { "model": "lamppost", "x": 31, "y": 34.5, "turn": 3 },
+        { "model": "lamppost", "x": 15, "y": 10.5, "turn": 0 },
+        { "model": "dustbin", "x": 25.5, "y": 45, "turn": 1 },
+        { "model": "dustbin", "x": 13, "y": 1.5, "turn": 0 },
+        { "model": "dustbin", "x": 51, "y": 44.5, "turn": 0 },
+        { "model": "crate", "x": 56, "y": 21, "turn": 3 },
+        { "model": "crate", "x": 12, "y": 10, "turn": 1 },
+        { "model": "crate", "x": 18, "y": 14.5, "turn": 3 },
+        { "model": "crate", "x": 55.5, "y": 43.5, "turn": 2 },
+        { "model": "crate", "x": 18.5, "y": 2.5, "turn": 1 }
+      ]
+    }
+  ],
+  "guards": [
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 30, "y": 35, "wait": 0, "facing": 90 }], "followers": 0 },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 18.4, "y": 30.4, "wait": 4 }, { "level": 0, "x": 44, "y": 30, "wait": 4 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 24, "y": 22, "wait": 7 }, { "level": 0, "x": 31, "y": 26, "wait": 7 }],
+      "followers": 0
+    },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 36, "y": 22, "wait": 8, "facing": 90 }, { "level": 0, "x": 41, "y": 26, "wait": 6, "facing": 270 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 20, "y": 8, "wait": 4 }, { "level": 0, "x": 45.6, "y": 8.4, "wait": 4 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 20, "y": 10, "wait": 4 }, { "level": 0, "x": 20, "y": 30, "wait": 4 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 34, "y": 13, "wait": 8 }, { "level": 0, "x": 40, "y": 18, "wait": 7 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 45.6, "y": 10, "wait": 4 }, { "level": 0, "x": 45.6, "y": 32, "wait": 4 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 49, "y": 10, "wait": 4 },
+        { "level": 0, "x": 56, "y": 16, "wait": 4 },
+        { "level": 0, "x": 49, "y": 26, "wait": 4 }
+      ],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 28, "y": 13, "wait": 8, "facing": 0 }, { "level": 0, "x": 28, "y": 18, "wait": 6, "facing": 90 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 9, "y": 8, "wait": 4 }, { "level": 0, "x": 9, "y": 34, "wait": 4 }],
+      "followers": 0
+    },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 50, "y": 34, "wait": 8, "facing": 0 }, { "level": 0, "x": 54, "y": 33, "wait": 7, "facing": 270 }],
+      "followers": 0
+    }
+  ],
+  "cameras": [{ "level": 0, "x": 37, "y": 10.8, "facing": 270, "sweep": 80 }, { "level": 0, "x": 43.2, "y": 22, "facing": 0, "sweep": 80 }],
+  "vehicles": [
+    {
+      "model": "pickup",
+      "patrol": [{ "level": 0, "x": 14, "y": 40, "wait": 7 }, { "level": 0, "x": 57, "y": 40, "wait": 7 }],
+      "crew": [{ "kind": "patroller", "facing": 0 }, { "kind": "patroller", "facing": 0 }, { "kind": "patroller", "facing": 180 }]
+    }
+  ],
+  "alarms": [{ "level": 0, "x": 33, "y": 29.5 }, { "level": 0, "x": 44.6, "y": 18 }],
+  "objectives": [
+    {
+      "kind": "destroy",
+      "name": { "fr": "Détruire les machines à chiffrer", "en": "Destroy the cipher machines" },
+      "optional": false,
+      "target": { "level": 0, "x": 24.6, "y": 12.6, "model": "console", "turn": 0 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Récupérer la liste des contacts", "en": "Recover the list of contacts" },
+      "optional": false,
+      "item": "documents",
+      "at": { "level": 0, "x": 41.8, "y": 12.3 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre les clés du consul", "en": "Take the consul’s keys" },
+      "optional": false,
+      "item": "key",
+      "at": { "level": 0, "x": 41.8, "y": 21.2 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre les photos de la résidence", "en": "Take the photographs from the residence" },
+      "optional": true,
+      "item": "film",
+      "at": { "level": 0, "x": 55, "y": 31 }
+    },
+    { "kind": "quiet", "name": { "fr": "Aucune alarme", "en": "No alarm" }, "optional": true }
+  ],
+  "reinforcements": { "entry": { "level": 0, "x": 3, "y": 2 }, "count": 4 },
+  "extraction": { "level": 0, "shape": { "x": 50, "y": 1, "width": 7, "height": 4.5 } }
+}

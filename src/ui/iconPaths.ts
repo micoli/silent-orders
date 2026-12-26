@@ -33,6 +33,9 @@ type Tool =
   | 'sound'
   | 'muted'
   | 'rename'
+  | 'file'
+  | 'restart'
+  | 'leave'
 export type IconName = Ability | Medal | Tool
 
 // Strokes on a 24 by 24 grid.
@@ -84,6 +87,9 @@ export const ICON_PATHS: Record<IconName, string> = {
   sound: 'M4 9.500h3.500L12 5.500v13l-4.500-4H4zM15.500 9a4.500 4.500 0 0 1 0 6M18 6a8.500 8.500 0 0 1 0 12',
   muted: 'M4 9.500h3.500L12 5.500v13l-4.500-4H4zM16 9.500l5 5M21 9.500l-5 5',
   rename: 'M4 20l1-4.500L16.500 4l3.500 3.500L8.500 19zM14 6.500l3.500 3.500',
+  file: 'M3 19.500V5h6.500l2 2.500H21v12zM3 11h18',
+  restart: 'M20 4v6h-6M19.500 10a8 8 0 1 0-.5 5.500',
+  leave: 'M13.500 7.500V4H4v16h9.500v-3.500M9 12h12M17.500 8.500L21 12l-3.500 3.500',
   fast: `${circle(12, 14, 7)}M12 14V10M9.500 3h5M12 3v4M18 7l1.500-1.500`,
   ghost: 'M5 20.500V11a7 7 0 0 1 14 0v9.500l-2.300-2-2.300 2-2.400-2-2.400 2-2.300-2zM9.500 10.500v1.500M14.500 10.500v1.500',
   bloodless: 'M12 2.500l7.500 3V11c0 5-3.200 8.500-7.500 10.500C7.700 19.500 4.500 16 4.500 11V5.500zM8.500 12l2.500 2.500 4.500-5',

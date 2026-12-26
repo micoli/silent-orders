@@ -1,0 +1,193 @@
+{
+  "id": "coastwatcher",
+  "name": { "fr": "Le guetteur des Salomon", "en": "The Solomon coastwatcher" },
+  "era": "1943",
+  "ground": "grass",
+  "light": "day",
+  "width": 76,
+  "height": 50,
+  "briefing": {
+    "fr": "Îles Salomon, 1943. Un guetteur caché dans la jungle annonce chaque raid par radio, et l’ennemi vient de trouver sa montagne. Toute l’équipe débarque : piste, dépôt, goniomètre et poste de commandement.",
+    "en": "Solomon Islands, 1943. A coastwatcher hidden in the jungle calls out every raid by wireless, and the enemy has just found the mountain. The whole team lands: airstrip, dump, direction finder and command post."
+  },
+  "context": {
+    "fr": "Dernières émissions du guetteur, relevées par un opérateur de Guadalcanal.\n\n« Vingt-quatre bombardiers, cap sur vous. Quarante chasseurs, cap sur vous. Un perroquet, cap inconnu. »\n\n« Ils ont des chiens, et moi j’ai des sangsues. Match nul. Si je me tais mardi, c’est la pile. Si je me tais mercredi, ce n’est plus la pile. »",
+    "en": "The coastwatcher’s last broadcasts, taken down by an operator on Guadalcanal.\n\n“Twenty-four bombers, heading your way. Forty fighters, heading your way. One parrot, heading unknown.”\n\n“They have dogs and I have leeches. Call it a draw. If I go quiet on Tuesday, it is the battery. If I go quiet on Wednesday, it is not the battery.”"
+  },
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 3, "y": 46 } },
+    { "specialist": "spy", "start": { "level": 0, "x": 5, "y": 47 } },
+    { "specialist": "diver", "start": { "level": 0, "x": 7, "y": 47.5 } },
+    { "specialist": "marksman", "start": { "level": 0, "x": 3, "y": 48 } },
+    { "specialist": "sapper", "start": { "level": 0, "x": 9, "y": 47.5 } },
+    { "specialist": "technician", "start": { "level": 0, "x": 5, "y": 45 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "type": "office", "name": "command post", "shape": { "x": 44, "y": 8, "width": 9, "height": 7 } },
+        { "type": "radio", "name": "direction finder", "shape": { "x": 30, "y": 20, "width": 8, "height": 7 } },
+        { "type": "store", "name": "fuel store", "shape": { "x": 54, "y": 24, "width": 9, "height": 7 } },
+        { "type": "barracks", "name": "crew hut", "shape": { "x": 18, "y": 8, "width": 10, "height": 6 } },
+        { "type": "kitchen", "name": "cookhouse", "shape": { "x": 14, "y": 22, "width": 6, "height": 5 } }
+      ],
+      "surfaces": [
+        { "kind": "water", "shape": { "x": 0, "y": 34, "width": 40, "height": 7 } },
+        { "kind": "water", "shape": { "x": 40, "y": 36, "width": 6, "height": 9 } },
+        { "kind": "dirt", "shape": { "x": 26, "y": 34, "width": 4, "height": 7 } },
+        { "kind": "dirt", "shape": { "x": 14, "y": 16, "width": 52, "height": 3 } },
+        { "kind": "dirt", "shape": { "x": 46, "y": 20, "width": 6, "height": 16 } }
+      ],
+      "fences": [
+        { "from": [41, 5], "to": [66, 5] },
+        { "from": [66, 5], "to": [66, 34] },
+        { "from": [66, 34], "to": [50, 34] },
+        { "from": [50, 34], "to": [50, 18.5] },
+        { "from": [50, 15.5], "to": [50, 16] },
+        { "from": [41, 5], "to": [41, 15.5] },
+        { "from": [41, 15.5], "to": [50, 15.5] }
+      ],
+      "doors": [
+        { "from": [47, 15], "to": [48.5, 15] },
+        { "from": [44, 10], "to": [44, 11.5] },
+        { "from": [53, 9], "to": [53, 10.5], "locked": true },
+        { "from": [34, 27], "to": [35.5, 27] },
+        { "from": [30, 22], "to": [30, 23.5] },
+        { "from": [57, 24], "to": [58.5, 24] },
+        { "from": [63, 27], "to": [63, 28.5] },
+        { "from": [22, 14], "to": [23.5, 14] },
+        { "from": [16, 22], "to": [17.5, 22] },
+        { "from": [50, 28], "to": [50, 30] },
+        { "from": [46.5, 15.5], "to": [49, 15.5] },
+        { "from": [66, 14], "to": [66, 16.5] }
+      ],
+      "furniture": [
+        { "model": "fighter", "x": 60, "y": 17.5, "turn": 1 },
+        { "model": "hut", "x": 10, "y": 14 },
+        { "model": "hut", "x": 9, "y": 20 },
+        { "model": "round-hut", "x": 24, "y": 30 },
+        { "model": "antenna", "x": 39.8, "y": 24 },
+        { "model": "crate-stack", "x": 28.6, "y": 24, "turn": 1 },
+        { "model": "crate-stack", "x": 51.7, "y": 21.5, "turn": 1 },
+        { "model": "bamboo", "x": 40, "y": 30 },
+        { "model": "bamboo", "x": 12, "y": 30 },
+        { "model": "jungle-tree", "x": 33, "y": 31 },
+        { "model": "crate-long", "x": 55, "y": 12.5 },
+        { "model": "tent", "x": 57, "y": 9 },
+        { "model": "sampan", "x": 14, "y": 37.5, "turn": 1 },
+        { "model": "logs", "x": 20, "y": 32 },
+        { "model": "crate-stack", "x": 64.5, "y": 22, "turn": 1 },
+        { "model": "bamboo", "x": 70, "y": 20 },
+        { "model": "bamboo", "x": 70, "y": 30 }
+      ],
+      "scatter": [
+        { "model": "jungle-tree", "count": 34 },
+        { "model": "bamboo", "count": 16 },
+        { "model": "palm", "count": 14 },
+        { "model": "bush", "count": 18 },
+        { "model": "banana-tree", "count": 12 },
+        { "model": "rock", "count": 6 },
+        { "model": "crate", "count": 5 }
+      ]
+    }
+  ],
+  "guards": [
+    {
+      "kind": "sentry",
+      "patrol": [{ "level": 0, "x": 26.5, "y": 35, "wait": 8, "facing": 90 }, { "level": 0, "x": 26.5, "y": 40, "wait": 7, "facing": 270 }]
+    },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 6, "y": 28, "facing": 150 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 16, "y": 20.6, "wait": 4 }, { "level": 0, "x": 27, "y": 20.6, "wait": 4 }] },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 28.6, "y": 18.8, "wait": 4 },
+        { "level": 0, "x": 28.6, "y": 29.2, "wait": 4 },
+        { "level": 0, "x": 39.4, "y": 28.4, "wait": 4 }
+      ]
+    },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 50.6, "y": 13.6, "wait": 9, "facing": 180 }, { "level": 0, "x": 46, "y": 9.8, "wait": 4, "facing": 90 }]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 36.5, "y": 21.5, "wait": 8, "facing": 0 }, { "level": 0, "x": 36.5, "y": 25.5, "wait": 6, "facing": 0 }]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 53, "y": 18.5, "wait": 4 }, { "level": 0, "x": 53, "y": 32, "wait": 4 }] },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 56, "y": 23, "wait": 7, "facing": 270 }, { "level": 0, "x": 61, "y": 23, "wait": 6, "facing": 270 }]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 43, "y": 7, "wait": 4 },
+        { "level": 0, "x": 64, "y": 7, "wait": 4 },
+        { "level": 0, "x": 64, "y": 13, "wait": 4 }
+      ]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 28.8, "y": 8.6, "wait": 8, "facing": 0 }, { "level": 0, "x": 28.8, "y": 13, "wait": 7, "facing": 0 }]
+    },
+    {
+      "kind": "sentry",
+      "patrol": [{ "level": 0, "x": 48.7, "y": 29, "wait": 9, "facing": 180 }, { "level": 0, "x": 48.7, "y": 24, "wait": 6, "facing": 270 }]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 36, "y": 43, "wait": 4 }, { "level": 0, "x": 14, "y": 43, "wait": 4 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 69, "y": 10, "wait": 4 }, { "level": 0, "x": 69, "y": 36, "wait": 4 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 30, "y": 8, "wait": 4 }, { "level": 0, "x": 38.5, "y": 12, "wait": 5 }] }
+  ],
+  "vehicles": [
+    {
+      "model": "motorcycle",
+      "patrol": [{ "level": 0, "x": 6, "y": 17.5, "wait": 6 }, { "level": 0, "x": 38, "y": 17.5, "wait": 6 }],
+      "crew": [{}, { "facing": 180 }]
+    }
+  ],
+  "alarms": [{ "level": 0, "x": 42.4, "y": 14.4 }, { "level": 0, "x": 52, "y": 33 }, { "level": 0, "x": 29.4, "y": 28.4 }],
+  "reinforcements": { "entry": { "level": 0, "x": 74, "y": 17 }, "count": 5 },
+  "objectives": [
+    {
+      "kind": "destroy",
+      "name": { "fr": "Détruire le goniomètre", "en": "Destroy the direction finder" },
+      "target": { "level": 0, "x": 33, "y": 24.2, "model": "radio" }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Voler les codes d’attaque", "en": "Steal the attack codes" },
+      "item": "codebook",
+      "at": { "level": 0, "x": 51.7, "y": 8.9 }
+    },
+    {
+      "kind": "destroy",
+      "name": { "fr": "Faire sauter le carburant", "en": "Blow up the fuel" },
+      "target": { "level": 0, "x": 60.5, "y": 29, "model": "fuel-drums" }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre les cartes de l’île", "en": "Take the maps of the island" },
+      "item": "blueprints",
+      "at": { "level": 0, "x": 26.6, "y": 9.2 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre la quinine", "en": "Take the quinine" },
+      "optional": true,
+      "item": "medicine",
+      "at": { "level": 0, "x": 19, "y": 26 }
+    }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 54, "y": 41, "width": 7, "height": 6 } },
+  "walkthrough": [
+    { "who": "marksman", "snipe": 1 },
+    { "who": "diver", "drown": 0 },
+    { "who": "technician", "disable": { "alarm": 2 } },
+    { "who": "infiltrator", "take": 3 },
+    { "who": "sapper", "charge": 0 },
+    { "who": "technician", "disable": { "lock": 0 } },
+    { "who": "spy", "take": 1 },
+    { "who": "sapper", "charge": 2 }
+  ]
+}

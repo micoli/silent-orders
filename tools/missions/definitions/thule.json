@@ -1,0 +1,188 @@
+{
+  "id": "thule",
+  "name": { "fr": "La ville sous la glace", "en": "The city under the ice" },
+  "era": "cold-war",
+  "ground": "snow",
+  "light": "night",
+  "width": 76,
+  "height": 50,
+  "briefing": {
+    "fr": "Groenland, 1962. Officiellement, on y étudie la neige. Officieusement, des missiles doivent rouler sous la calotte. À six : arrêtez le réacteur, sabotez la fraiseuse et prenez les plans et les carottes de glace.",
+    "en": "Greenland, 1962. Officially they are studying snow. Unofficially, missiles are to roll beneath the ice cap. All six of you: stop the reactor, wreck the milling machine and take the plans and the ice cores."
+  },
+  "context": {
+    "fr": "Lettre d’un glaciologue à son directeur de thèse.\n\n« Cher professeur, j’ai enfin mes mille mètres de glace, soit cent mille ans de climat. Les militaires ont, eux, un cinéma, un coiffeur et un réacteur. »\n\n« La glace avance d’un mètre par mois et personne ne le leur dit franchement. Le coiffeur s’en est aperçu : son miroir se rapproche. Le plus vieux flocon de ma carotte est tombé avant que nous ayons des mots. Il ne me semble pas impressionné. »",
+    "en": "Letter from a glaciologist to a thesis supervisor.\n\n“Dear Professor, I have my thousand metres of ice at last, a hundred thousand years of climate. The military have a cinema, a barber and a reactor.”\n\n“The ice moves a metre a month and nobody tells them so plainly. The barber has noticed: his mirror is getting closer. The oldest snowflake in my core fell before we had words. It does not seem impressed.”"
+  },
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 3, "y": 46 } },
+    { "specialist": "spy", "start": { "level": 0, "x": 5, "y": 46 } },
+    { "specialist": "diver", "start": { "level": 0, "x": 3, "y": 48 } },
+    { "specialist": "marksman", "start": { "level": 0, "x": 7, "y": 46 } },
+    { "specialist": "sapper", "start": { "level": 0, "x": 5, "y": 48 } },
+    { "specialist": "technician", "start": { "level": 0, "x": 7, "y": 48 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "type": "lab", "name": "core store", "shape": { "x": 26, "y": 8, "width": 10, "height": 8 } },
+        { "type": "tech", "name": "reactor hall", "shape": { "x": 48, "y": 8, "width": 10, "height": 9 } },
+        { "type": "office", "name": "engineers", "shape": { "x": 26, "y": 28, "width": 9, "height": 7 } },
+        { "type": "workshop", "name": "milling shop", "shape": { "x": 48, "y": 28, "width": 11, "height": 8 } },
+        { "type": "barracks", "name": "barber and cinema", "shape": { "x": 64, "y": 18, "width": 8, "height": 9 } }
+      ],
+      "surfaces": [
+        { "kind": "water", "shape": { "x": 10, "y": 16, "width": 5, "height": 34 } },
+        { "kind": "water", "shape": { "x": 10, "y": 0, "width": 5, "height": 12 } },
+        { "kind": "concrete", "shape": { "x": 22, "y": 19, "width": 40, "height": 4 } },
+        { "kind": "road", "shape": { "x": 0, "y": 12, "width": 20, "height": 4 } }
+      ],
+      "walls": [
+        { "from": [22, 5], "to": [61, 5] },
+        { "from": [61, 5], "to": [61, 18] },
+        { "from": [61, 24], "to": [61, 40] },
+        { "from": [61, 40], "to": [22, 40] },
+        { "from": [22, 5], "to": [22, 18] },
+        { "from": [22, 24], "to": [22, 40] }
+      ],
+      "doors": [
+        { "from": [30, 16], "to": [32, 16] },
+        { "from": [36, 11], "to": [36, 12.5] },
+        { "from": [52, 17], "to": [54, 17] },
+        { "from": [48, 11], "to": [48, 12.5] },
+        { "from": [29, 28], "to": [30.5, 28] },
+        { "from": [35, 31], "to": [35, 32.5], "locked": true },
+        { "from": [52, 28], "to": [54, 28] },
+        { "from": [48, 31], "to": [48, 32.5] },
+        { "from": [64, 21], "to": [64, 22.5] },
+        { "from": [26, 30], "to": [26, 31.5] },
+        { "from": [40, 40], "to": [43, 40] },
+        { "from": [40, 5], "to": [43, 5] },
+        { "from": [61, 9], "to": [61, 11] }
+      ],
+      "furniture": [
+        { "model": "reactor", "x": 44, "y": 14 },
+        { "model": "pipes", "x": 44, "y": 17 },
+        { "model": "crate-stack", "x": 38.4, "y": 8, "turn": 1 },
+        { "model": "crate-stack", "x": 24, "y": 12, "turn": 1 },
+        { "model": "crate-stack", "x": 38, "y": 24.8 },
+        { "model": "crate-stack", "x": 24, "y": 34, "turn": 1 },
+        { "model": "bulldozer", "x": 41, "y": 31 },
+        { "model": "crate-stack", "x": 46.4, "y": 37, "turn": 1 },
+        { "model": "crate-stack", "x": 59.8, "y": 26, "turn": 1 },
+        { "model": "generator", "x": 24.4, "y": 24.6 },
+        { "model": "crate-long", "x": 38.6, "y": 37.6 },
+        { "model": "helipad", "x": 68, "y": 40 },
+        { "model": "helicopter", "x": 68, "y": 40 },
+        { "model": "snowdrift", "x": 17, "y": 22 },
+        { "model": "snowdrift", "x": 17, "y": 34 },
+        { "model": "antenna", "x": 68, "y": 10 }
+      ],
+      "scatter": [
+        { "model": "snowdrift", "count": 30 },
+        { "model": "rock", "count": 7 },
+        { "model": "crate", "count": 8 },
+        { "model": "fuel-drums", "count": 3 },
+        { "model": "barrels", "count": 5 },
+        { "model": "snowy-pine", "count": 4 }
+      ]
+    }
+  ],
+  "guards": [
+    {
+      "kind": "sentry",
+      "patrol": [{ "level": 0, "x": 15.6, "y": 19, "wait": 8, "facing": 180 }, { "level": 0, "x": 15.6, "y": 25, "wait": 7, "facing": 180 }]
+    },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 4, "y": 30, "facing": 200 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 24, "y": 18, "wait": 4 }, { "level": 0, "x": 59, "y": 18.4, "wait": 4 }] },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 37.4, "y": 9, "wait": 8, "facing": 0 }, { "level": 0, "x": 37.4, "y": 15, "wait": 6, "facing": 0 }]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 59.4, "y": 9, "wait": 8, "facing": 0 }, { "level": 0, "x": 59.4, "y": 15.4, "wait": 6, "facing": 0 }]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 40, "y": 7, "wait": 4 },
+        { "level": 0, "x": 40, "y": 26, "wait": 4 },
+        { "level": 0, "x": 58, "y": 26, "wait": 4 }
+      ]
+    },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 28, "y": 30, "wait": 8, "facing": 180 }, { "level": 0, "x": 28, "y": 33.6, "wait": 6, "facing": 180 }]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 59.8, "y": 29, "wait": 8, "facing": 0 }, { "level": 0, "x": 59.8, "y": 36, "wait": 7, "facing": 270 }]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 24, "y": 26, "wait": 4 }, { "level": 0, "x": 38, "y": 26.6, "wait": 4 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 26, "y": 38, "wait": 4 }, { "level": 0, "x": 58, "y": 38, "wait": 4 }] },
+    {
+      "kind": "sentry",
+      "patrol": [
+        { "level": 0, "x": 62.6, "y": 19, "wait": 8, "facing": 270 },
+        { "level": 0, "x": 62.6, "y": 23.6, "wait": 7, "facing": 90 }
+      ]
+    },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 66, "y": 20, "wait": 8, "facing": 0 }, { "level": 0, "x": 69, "y": 25, "wait": 7, "facing": 180 }]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 19, "y": 28, "wait": 4 }, { "level": 0, "x": 19, "y": 44, "wait": 4 }] }
+  ],
+  "vehicles": [
+    {
+      "model": "jeep",
+      "patrol": [{ "level": 0, "x": 25, "y": 21, "wait": 7 }, { "level": 0, "x": 57.5, "y": 21, "wait": 7 }],
+      "crew": [{}, { "facing": 80 }, { "facing": -80 }]
+    }
+  ],
+  "cameras": [{ "level": 0, "x": 31, "y": 8, "facing": 90, "sweep": 80 }, { "level": 0, "x": 61, "y": 12, "facing": 180, "sweep": 80 }],
+  "alarms": [{ "level": 0, "x": 34, "y": 17.4 }, { "level": 0, "x": 56, "y": 18.4 }, { "level": 0, "x": 37, "y": 30 }],
+  "reinforcements": { "entry": { "level": 0, "x": 74, "y": 30 }, "count": 5 },
+  "objectives": [
+    {
+      "kind": "destroy",
+      "name": { "fr": "Arrêter le réacteur", "en": "Stop the reactor" },
+      "target": { "level": 0, "x": 55.4, "y": 11, "model": "reactor" }
+    },
+    {
+      "kind": "destroy",
+      "name": { "fr": "Saboter la fraiseuse", "en": "Wreck the milling machine" },
+      "target": { "level": 0, "x": 56.6, "y": 31, "model": "machine" }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Voler les plans des tunnels", "en": "Steal the plans of the tunnels" },
+      "item": "blueprints",
+      "at": { "level": 0, "x": 33.6, "y": 33.7 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre les carottes de glace", "en": "Take the ice cores" },
+      "item": "vial",
+      "at": { "level": 0, "x": 27.2, "y": 9.4 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Voler la bobine du cinéma", "en": "Steal the cinema reel" },
+      "optional": true,
+      "item": "film",
+      "at": { "level": 0, "x": 70.8, "y": 19.4 }
+    }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 66, "y": 43, "width": 8, "height": 6 } },
+  "walkthrough": [
+    { "who": "marksman", "snipe": 1 },
+    { "who": "diver", "drown": 0 },
+    { "who": "technician", "disable": { "alarm": 0 } },
+    { "who": "infiltrator", "take": 3 },
+    { "who": "spy", "take": 2 },
+    { "who": "sapper", "charge": 0 },
+    { "who": "sapper", "charge": 1 }
+  ]
+}

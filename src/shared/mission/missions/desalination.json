@@ -1,0 +1,260 @@
+{
+  "format": 1,
+  "id": "desalination",
+  "name": { "fr": "L’eau de l’émirat", "en": "The emirate’s water" },
+  "era": "2020s",
+  "ground": "sand",
+  "light": "day",
+  "width": 68,
+  "height": 46,
+  "rank": 153,
+  "briefing": {
+    "fr": "Une usine de dessalement ferme ses vannes au village voisin pour en vendre l’eau en bouteille. Arrivez par la mer, détruisez la pompe d’embouteillage et rapportez les relevés et la vraie analyse.",
+    "en": "A desalination plant is shutting its valves to the next village to sell the water in bottles. Come in from the sea, destroy the bottling pump and bring back the meter readings and the real analysis."
+  },
+  "context": {
+    "fr": "Étiquette d’une bouteille d’eau, versions successives.\n\n« Eau de mer dessalée. » Refusé par le marketing.\n« Eau née de l’océan. » Refusé par le service juridique.\n« Eau. » Refusé : trop honnête.\n« RIEN. L’eau, réinventée. » Validé.\n\nAu village, un enfant a gardé une bouteille vide. Il la pose sous le robinet chaque matin et regarde.",
+    "en": "Label of a water bottle, successive versions.\n\n“Desalinated sea water.” Rejected by marketing.\n“Water born of the ocean.” Rejected by legal.\n“Water.” Rejected: too honest.\n“NOTHING. Water, reinvented.” Approved.\n\nIn the village a child has kept an empty bottle. Every morning they put it under the tap and watch."
+  },
+  "par": 420,
+  "team": [
+    { "specialist": "diver", "start": { "level": 0, "x": 3, "y": 3 } },
+    { "specialist": "sapper", "start": { "level": 0, "x": 3, "y": 42 } },
+    { "specialist": "marksman", "start": { "level": 0, "x": 5, "y": 43 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "name": "bottling", "shape": { "x": 26, "y": 18, "width": 13, "height": 8 }, "floor": "concrete" },
+        { "name": "laboratory", "shape": { "x": 44, "y": 18, "width": 10, "height": 7 }, "floor": "tile" },
+        { "name": "meters", "shape": { "x": 44, "y": 30, "width": 9, "height": 7 }, "floor": "carpet" },
+        { "name": "filters", "shape": { "x": 26, "y": 31, "width": 11, "height": 7 }, "floor": "concrete" }
+      ],
+      "surfaces": [
+        { "kind": "water", "shape": { "x": 6, "y": 0, "width": 62, "height": 6 } },
+        { "kind": "water", "shape": { "x": 6, "y": 6, "width": 24, "height": 6 } },
+        { "kind": "water", "shape": { "x": 34, "y": 6, "width": 34, "height": 6 } },
+        { "kind": "concrete", "shape": { "x": 30, "y": 6, "width": 4, "height": 6 } },
+        { "kind": "concrete", "shape": { "x": 22, "y": 13, "width": 36, "height": 4 } },
+        { "kind": "road", "shape": { "x": 0, "y": 41, "width": 68, "height": 4 } },
+        { "kind": "road", "shape": { "x": 61, "y": 12, "width": 4, "height": 29 } }
+      ],
+      "fences": [
+        { "from": [20, 13.5], "to": [20, 39] },
+        { "from": [20, 39], "to": [57, 39] },
+        { "from": [57, 39], "to": [57, 13.5] },
+        { "from": [20, 13.5], "to": [29.5, 13.5] },
+        { "from": [34.5, 13.5], "to": [57, 13.5] }
+      ],
+      "doors": [
+        { "from": [31, 18], "to": [33, 18] },
+        { "from": [39, 21], "to": [39, 22.5] },
+        { "from": [44, 20], "to": [44, 21.5] },
+        { "from": [48, 25], "to": [49.5, 25] },
+        { "from": [47, 30], "to": [48.5, 30] },
+        { "from": [44, 33], "to": [44, 34.5] },
+        { "from": [30, 31], "to": [32, 31] },
+        { "from": [37, 34], "to": [37, 35.5] },
+        { "from": [57, 26], "to": [57, 29] },
+        { "from": [26, 21], "to": [26, 22.5] },
+        { "from": [26, 34], "to": [26, 35.5] },
+        { "from": [38, 39], "to": [41, 39] },
+        { "from": [32, 26], "to": [34, 26] }
+      ],
+      "furniture": [
+        { "model": "pipes", "x": 24, "y": 15.6, "turn": 0 },
+        { "model": "pipes", "x": 40, "y": 15.6, "turn": 0 },
+        { "model": "tank-fuel", "x": 23, "y": 22, "turn": 0 },
+        { "model": "tank-fuel", "x": 23, "y": 28, "turn": 0 },
+        { "model": "crate-stack", "x": 41.4, "y": 19, "turn": 1 },
+        { "model": "crate-stack", "x": 41.4, "y": 29, "turn": 1 },
+        { "model": "crate-stack", "x": 55.4, "y": 22, "turn": 1 },
+        { "model": "crate-stack", "x": 55.4, "y": 34, "turn": 1 },
+        { "model": "pallet", "x": 34, "y": 28.4, "turn": 0 },
+        { "model": "crate-stack", "x": 29, "y": 28.6, "turn": 0 },
+        { "model": "crate-stack", "x": 39, "y": 37, "turn": 0 },
+        { "model": "vat", "x": 50, "y": 27.8, "turn": 0 },
+        { "model": "boat", "x": 14, "y": 8, "turn": 1 },
+        { "model": "acacia", "x": 10, "y": 24, "turn": 0 },
+        { "model": "acacia", "x": 12, "y": 34, "turn": 0 },
+        { "model": "crate-long", "x": 40, "y": 33, "turn": 1 },
+        { "model": "tanker-truck", "x": 53, "y": 28, "turn": 1 },
+        { "model": "gas-bottles", "x": 26.9, "y": 18.3, "turn": 0 },
+        { "model": "metal-shelf", "x": 37.4, "y": 18.4, "turn": 0 },
+        { "model": "fuse-box", "x": 28.05, "y": 25.6, "turn": 2 },
+        { "model": "fuse-box", "x": 37.5, "y": 25.6, "turn": 2 },
+        { "model": "pallet", "x": 33.5, "y": 22, "turn": 1 },
+        { "model": "pallet", "x": 31.5, "y": 23, "turn": 0 },
+        { "model": "console", "x": 45.8, "y": 18.6, "turn": 0 },
+        { "model": "cabinet", "x": 50.55, "y": 18.4, "turn": 0 },
+        { "model": "gas-bottles", "x": 53.7, "y": 20.85, "turn": 1 },
+        { "model": "cabinet", "x": 53.6, "y": 21.85, "turn": 1 },
+        { "model": "workbench", "x": 53.45, "y": 23.35, "turn": 1 },
+        { "model": "workbench", "x": 45.45, "y": 24.45, "turn": 2 },
+        { "model": "workbench", "x": 50.5, "y": 20.5, "turn": 0 },
+        { "model": "plant", "x": 52.6, "y": 34.7, "turn": 1 },
+        { "model": "computer-desk", "x": 45.15, "y": 36.45, "turn": 2 },
+        { "model": "computer-desk", "x": 46.95, "y": 36.45, "turn": 2 },
+        { "model": "shelf", "x": 48.9, "y": 36.65, "turn": 2 },
+        { "model": "plant", "x": 51.1, "y": 36.6, "turn": 2 },
+        { "model": "computer-desk", "x": 48, "y": 33, "turn": 3 },
+        { "model": "fuse-box", "x": 35, "y": 31.4, "turn": 0 },
+        { "model": "palm", "x": 59.5, "y": 40, "turn": 1 },
+        { "model": "palm", "x": 67, "y": 14, "turn": 3 },
+        { "model": "palm", "x": 3, "y": 24.5, "turn": 1 },
+        { "model": "palm", "x": 3, "y": 9, "turn": 1 },
+        { "model": "palm", "x": 10, "y": 28.5, "turn": 3 },
+        { "model": "palm", "x": 6.5, "y": 24, "turn": 2 },
+        { "model": "palm", "x": 4.5, "y": 14.5, "turn": 0 },
+        { "model": "palm", "x": 5, "y": 32, "turn": 3 },
+        { "model": "palm", "x": 66.5, "y": 36, "turn": 1 },
+        { "model": "palm", "x": 7, "y": 22.5, "turn": 3 },
+        { "model": "palm", "x": 65.5, "y": 29, "turn": 1 },
+        { "model": "palm", "x": 14.5, "y": 36, "turn": 3 },
+        { "model": "palm", "x": 4, "y": 11, "turn": 1 },
+        { "model": "palm", "x": 13.5, "y": 31.5, "turn": 1 },
+        { "model": "palm", "x": 17, "y": 36.5, "turn": 2 },
+        { "model": "palm", "x": 60.5, "y": 24.5, "turn": 1 },
+        { "model": "palm", "x": 32.5, "y": 13.5, "turn": 3 },
+        { "model": "palm", "x": 5, "y": 29, "turn": 0 },
+        { "model": "rock", "x": 67, "y": 31.5, "turn": 0 },
+        { "model": "rock", "x": 13.5, "y": 22.5, "turn": 3 },
+        { "model": "rock", "x": 7.5, "y": 34, "turn": 1 },
+        { "model": "rock", "x": 66.5, "y": 23, "turn": 1 },
+        { "model": "rock", "x": 12.5, "y": 18.5, "turn": 3 },
+        { "model": "rock", "x": 17, "y": 22, "turn": 0 },
+        { "model": "rock", "x": 12, "y": 14.5, "turn": 0 },
+        { "model": "rock", "x": 8, "y": 28, "turn": 3 },
+        { "model": "rock", "x": 67, "y": 38.5, "turn": 3 },
+        { "model": "rock", "x": 59, "y": 14, "turn": 0 },
+        { "model": "rock", "x": 43.5, "y": 15, "turn": 2 },
+        { "model": "rock", "x": 58.5, "y": 22, "turn": 3 },
+        { "model": "cactus", "x": 1.5, "y": 40, "turn": 0 },
+        { "model": "cactus", "x": 12.5, "y": 38, "turn": 3 },
+        { "model": "cactus", "x": 54, "y": 40.5, "turn": 2 },
+        { "model": "cactus", "x": 14, "y": 14.5, "turn": 0 },
+        { "model": "cactus", "x": 14, "y": 20.5, "turn": 3 },
+        { "model": "cactus", "x": 14.5, "y": 39, "turn": 3 },
+        { "model": "cactus", "x": 1, "y": 23.5, "turn": 0 },
+        { "model": "cactus", "x": 17, "y": 13.5, "turn": 2 },
+        { "model": "bush", "x": 59, "y": 34.5, "turn": 3 },
+        { "model": "bush", "x": 18, "y": 39, "turn": 2 },
+        { "model": "bush", "x": 66.5, "y": 19, "turn": 2 },
+        { "model": "bush", "x": 10, "y": 16.5, "turn": 2 },
+        { "model": "bush", "x": 2, "y": 7, "turn": 1 },
+        { "model": "bush", "x": 12.5, "y": 24.5, "turn": 0 },
+        { "model": "bush", "x": 5.5, "y": 6.5, "turn": 1 },
+        { "model": "bush", "x": 10.5, "y": 38.5, "turn": 3 },
+        { "model": "pallet", "x": 12.5, "y": 28, "turn": 0 },
+        { "model": "pallet", "x": 10.5, "y": 26.5, "turn": 0 },
+        { "model": "pallet", "x": 1, "y": 19.5, "turn": 3 },
+        { "model": "pallet", "x": 66.5, "y": 16.5, "turn": 2 },
+        { "model": "pallet", "x": 3, "y": 22, "turn": 3 },
+        { "model": "barrels", "x": 2.5, "y": 32, "turn": 0 },
+        { "model": "barrels", "x": 1, "y": 11, "turn": 0 },
+        { "model": "barrels", "x": 10, "y": 31.5, "turn": 3 },
+        { "model": "barrels", "x": 60, "y": 27, "turn": 2 }
+      ]
+    }
+  ],
+  "guards": [
+    {
+      "kind": "sentry",
+      "patrol": [
+        { "level": 0, "x": 30.5, "y": 8.6, "wait": 8, "facing": 180 },
+        { "level": 0, "x": 30.5, "y": 11.6, "wait": 7, "facing": 0 }
+      ],
+      "followers": 0
+    },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 11, "y": 29, "wait": 0, "facing": 120 }], "followers": 0 },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 22, "y": 17, "wait": 4 }, { "level": 0, "x": 55, "y": 17, "wait": 4 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 36.6, "y": 24.6, "wait": 7, "facing": 0 }, { "level": 0, "x": 36.6, "y": 20, "wait": 7, "facing": 0 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 42, "y": 17, "wait": 4 }, { "level": 0, "x": 42, "y": 37, "wait": 4 }],
+      "followers": 0
+    },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 46, "y": 20, "wait": 8, "facing": 0 }, { "level": 0, "x": 51.6, "y": 22.6, "wait": 6, "facing": 90 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 46, "y": 28, "wait": 4 }, { "level": 0, "x": 26, "y": 27.8, "wait": 4 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 54.2, "y": 31, "wait": 8, "facing": 0 }, { "level": 0, "x": 54.2, "y": 36, "wait": 6, "facing": 0 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 28, "y": 36, "wait": 8, "facing": 0 }, { "level": 0, "x": 34, "y": 33, "wait": 7, "facing": 0 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 55.4, "y": 16, "wait": 4 }, { "level": 0, "x": 55.4, "y": 37, "wait": 4 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 23, "y": 30.6, "wait": 4 },
+        { "level": 0, "x": 23, "y": 37.6, "wait": 3 },
+        { "level": 0, "x": 42, "y": 37.8, "wait": 4 }
+      ],
+      "followers": 0
+    },
+    {
+      "kind": "sentry",
+      "patrol": [{ "level": 0, "x": 58.6, "y": 24, "wait": 8, "facing": 0 }, { "level": 0, "x": 58.6, "y": 31, "wait": 7, "facing": 0 }],
+      "followers": 0
+    }
+  ],
+  "cameras": [{ "level": 0, "x": 39.2, "y": 24.4, "facing": 0, "sweep": 70 }, { "level": 0, "x": 53.2, "y": 33, "facing": 0, "sweep": 70 }],
+  "drones": [{ "patrol": [{ "level": 0, "x": 30, "y": 42, "wait": 5 }, { "level": 0, "x": 54, "y": 43, "wait": 5 }] }],
+  "vehicles": [
+    {
+      "model": "pickup",
+      "patrol": [{ "level": 0, "x": 63, "y": 15, "wait": 7 }, { "level": 0, "x": 63, "y": 38, "wait": 7 }],
+      "crew": [{ "kind": "patroller", "facing": 0 }, { "kind": "patroller", "facing": 0 }, { "kind": "patroller", "facing": 90 }]
+    }
+  ],
+  "alarms": [{ "level": 0, "x": 40.6, "y": 24 }, { "level": 0, "x": 43, "y": 28.6 }],
+  "objectives": [
+    {
+      "kind": "destroy",
+      "name": { "fr": "Détruire la pompe d’embouteillage", "en": "Destroy the bottling pump" },
+      "optional": false,
+      "target": { "level": 0, "x": 29, "y": 20.6, "model": "machine", "turn": 0 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre la vraie analyse", "en": "Take the real analysis" },
+      "optional": false,
+      "item": "vial",
+      "at": { "level": 0, "x": 52.7, "y": 19.3 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Voler les relevés", "en": "Steal the meter readings" },
+      "optional": false,
+      "item": "documents",
+      "at": { "level": 0, "x": 51.8, "y": 31.3 }
+    },
+    { "kind": "quiet", "name": { "fr": "Aucune alarme", "en": "No alarm" }, "optional": true }
+  ],
+  "reinforcements": { "entry": { "level": 0, "x": 63, "y": 43 }, "count": 3 },
+  "extraction": { "level": 0, "shape": { "x": 2, "y": 15, "width": 6, "height": 6 } }
+}

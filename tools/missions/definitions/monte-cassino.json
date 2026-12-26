@@ -1,0 +1,163 @@
+{
+  "id": "monte-cassino",
+  "name": { "fr": "Les caisses de l’abbaye", "en": "The crates of the abbey" },
+  "era": "1943",
+  "ground": "dirt",
+  "light": "dusk",
+  "width": 62,
+  "height": 46,
+  "briefing": {
+    "fr": "Mont Cassin, novembre 1943. Mille ans de livres et de tableaux partent en caisses, et toutes les caisses n’arrivent pas à Rome. Reprenez le Titien dans la chapelle et la liste des camions à l’étage.",
+    "en": "Monte Cassino, November 1943. A thousand years of books and paintings are leaving in crates, and not all the crates reach Rome. Take the Titian back from the chapel, and the list of lorries from upstairs."
+  },
+  "context": {
+    "fr": "Page du registre de l’abbaye, tenu par le frère bibliothécaire.\n\n« Remis aux soldats : soixante-dix mille volumes. Reçu : une signature illisible. Compté les camions au départ, puis compté ceux que l’on nous a dit avoir vus arriver. Il en manque deux. Nous avons prié pour les chauffeurs et relevé les plaques. »\n\n« Caché dans le pain du soir : le plan de la clôture. Le Seigneur n’a pas dit de ne pas aider. »",
+    "en": "Page from the abbey register, kept by the brother librarian.\n\n“Handed to the soldiers: seventy thousand volumes. Received: one illegible signature. Counted the lorries as they left, then counted those we are told arrived. Two are missing. We prayed for the drivers and wrote down the number plates.”\n\n“Hidden in the evening bread: the plan of the enclosure. The Lord never said not to help.”"
+  },
+  "team": [
+    { "specialist": "spy", "start": { "level": 0, "x": 2.5, "y": 42 } },
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 4.5, "y": 43 } },
+    { "specialist": "technician", "start": { "level": 0, "x": 2.5, "y": 44 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "type": "temple", "name": "chapel", "shape": { "x": 26, "y": 8, "width": 9, "height": 14 } },
+        { "type": "archive", "name": "library", "shape": { "x": 37, "y": 8, "width": 11, "height": 8 } },
+        { "type": "store", "name": "crate room", "shape": { "x": 37, "y": 18, "width": 11, "height": 8 } },
+        { "type": "home", "name": "cells", "shape": { "x": 14, "y": 8, "width": 9, "height": 8 } }
+      ],
+      "surfaces": [
+        { "kind": "grass", "shape": { "x": 27, "y": 26, "width": 9, "height": 8 } },
+        { "kind": "road", "shape": { "x": 0, "y": 37, "width": 62, "height": 4 } },
+        { "kind": "tile", "shape": { "x": 24, "y": 24, "width": 15, "height": 12 } }
+      ],
+      "walls": [
+        { "from": [11, 5], "to": [51, 5] },
+        { "from": [51, 5], "to": [51, 31] },
+        { "from": [51, 31], "to": [42, 31] },
+        { "from": [21, 31], "to": [11, 31] },
+        { "from": [11, 31], "to": [11, 5] }
+      ],
+      "doors": [
+        { "from": [29, 22], "to": [31.5, 22] },
+        { "from": [35, 11], "to": [35, 12.5] },
+        { "from": [26, 14], "to": [26, 15.5] },
+        { "from": [48, 20], "to": [48, 21.5], "locked": true },
+        { "from": [41, 18], "to": [42.5, 18] },
+        { "from": [41, 16], "to": [42.5, 16] },
+        { "from": [23, 11], "to": [23, 12.5] },
+        { "from": [11, 22], "to": [11, 24] },
+        { "from": [51, 10], "to": [51, 12] },
+        { "from": [40, 26], "to": [41.5, 26] }
+      ],
+      "furniture": [
+        { "model": "column", "x": 24.8, "y": 24.8 },
+        { "model": "column", "x": 38.2, "y": 24.8 },
+        { "model": "column", "x": 24.8, "y": 35 },
+        { "model": "column", "x": 38.2, "y": 35 },
+        { "model": "well", "x": 31.5, "y": 30 },
+        { "model": "truck", "x": 46, "y": 34, "turn": 1 },
+        { "model": "truck", "x": 53, "y": 34, "turn": 1 },
+        { "model": "crate-stack", "x": 49.8, "y": 28, "turn": 1 },
+        { "model": "crate-long", "x": 44, "y": 28.5 },
+        { "model": "statue", "x": 18, "y": 20 },
+        { "model": "hedge", "x": 14, "y": 20 },
+        { "model": "hedge", "x": 14, "y": 26 },
+        { "model": "crate-stack", "x": 49.6, "y": 17, "turn": 1 }
+      ],
+      "scatter": [
+        { "model": "tree", "count": 16 },
+        { "model": "bush", "count": 9 },
+        { "model": "rock", "count": 8 },
+        { "model": "hedge", "count": 5 },
+        { "model": "crate", "count": 5 }
+      ]
+    },
+    {
+      "floors": [{ "x": 35, "y": 8, "width": 2, "height": 8 }],
+      "rooms": [{ "type": "office", "name": "scriptorium", "shape": { "x": 37, "y": 8, "width": 11, "height": 8 } }],
+      "doors": [{ "from": [37, 13], "to": [37, 14.5] }],
+      "scatter": [{ "model": "crate", "count": 1 }]
+    }
+  ],
+  "links": [
+    { "kind": "stairs", "from": { "level": 0, "x": 46.5, "y": 14.5 }, "to": { "level": 1, "x": 42.5, "y": 14.5 } },
+    { "kind": "climb", "from": { "level": 0, "x": 35.6, "y": 6.8 }, "to": { "level": 1, "x": 36, "y": 8.8 } }
+  ],
+  "guards": [
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 30.3, "y": 23.5, "facing": 90 }] },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 13, "y": 18, "wait": 4 },
+        { "level": 0, "x": 24.5, "y": 18, "wait": 4 },
+        { "level": 0, "x": 24.5, "y": 29, "wait": 4 },
+        { "level": 0, "x": 13, "y": 29, "wait": 4 }
+      ]
+    },
+    {
+      "kind": "officer",
+      "patrol": [
+        { "level": 0, "x": 30.5, "y": 12, "wait": 7, "facing": 270 },
+        { "level": 0, "x": 30.5, "y": 18.5, "wait": 6, "facing": 90 }
+      ]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 40, "y": 23.5, "wait": 6 }, { "level": 0, "x": 46, "y": 20, "wait": 6 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 49.7, "y": 8, "wait": 3 }, { "level": 0, "x": 49.7, "y": 24, "wait": 4 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 13, "y": 34, "wait": 4 }, { "level": 0, "x": 44, "y": 32.3, "wait": 4 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 54, "y": 8, "wait": 3 }, { "level": 0, "x": 54, "y": 28, "wait": 3 }] },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 1, "x": 39, "y": 9.6, "wait": 9, "facing": 90 }, { "level": 1, "x": 39, "y": 14.4, "wait": 6, "facing": 270 }]
+    },
+    {
+      "kind": "sentry",
+      "patrol": [{ "level": 0, "x": 9, "y": 24, "wait": 8, "facing": 180 }, { "level": 0, "x": 9, "y": 16, "wait": 6, "facing": 270 }]
+    }
+  ],
+  "vehicles": [
+    {
+      "model": "motorcycle",
+      "patrol": [{ "level": 0, "x": 5, "y": 39, "wait": 5 }, { "level": 0, "x": 57, "y": 39, "wait": 6 }],
+      "crew": [{}, { "facing": 180 }]
+    }
+  ],
+  "alarms": [{ "level": 0, "x": 25, "y": 23 }, { "level": 0, "x": 49.6, "y": 14 }],
+  "reinforcements": { "entry": { "level": 0, "x": 60, "y": 39 }, "count": 4 },
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Reprendre le Titien", "en": "Take the Titian back" },
+      "item": "painting",
+      "at": { "level": 0, "x": 34, "y": 9.3 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Voler la liste des camions", "en": "Steal the list of lorries" },
+      "item": "documents",
+      "at": { "level": 1, "x": 46.8, "y": 9 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre les clés des caisses", "en": "Take the keys of the crates" },
+      "item": "key",
+      "at": { "level": 0, "x": 36, "y": 28.5 }
+    },
+    {
+      "kind": "reach",
+      "name": { "fr": "Rassurer les moines", "en": "Reassure the monks" },
+      "optional": true,
+      "level": 0,
+      "shape": { "x": 15, "y": 9, "width": 4, "height": 4 }
+    }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 55, "y": 1.5, "width": 6, "height": 5 } },
+  "walkthrough": [
+    { "who": "technician", "disable": { "alarm": 1 } },
+    { "who": "technician", "disable": { "lock": 0 } },
+    { "who": "spy", "take": 2 },
+    { "who": "infiltrator", "take": 1 },
+    { "who": "spy", "take": 0 }
+  ]
+}

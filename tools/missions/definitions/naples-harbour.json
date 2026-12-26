@@ -1,0 +1,135 @@
+{
+  "id": "naples-harbour",
+  "name": { "fr": "Les quatre journées", "en": "The four days" },
+  "era": "1943",
+  "ground": "concrete",
+  "light": "day",
+  "width": 66,
+  "height": 46,
+  "briefing": {
+    "fr": "Naples, septembre 1943. Avant de partir, l’occupant mine le port. La ville s’est soulevée ; vous, noyez le démineur, volez le plan des charges et faites sauter le dépôt avant le port.",
+    "en": "Naples, September 1943. Before leaving, the occupier is mining the harbour. The city has risen; you will slip in by water, steal the plan of the charges and blow up their depot before they blow up the port."
+  },
+  "context": {
+    "fr": "Souvenir d’un gamin de Naples, dit à ses propres petits-enfants.\n\n« Le premier jour, on a jeté des tuiles. Le deuxième, des pots de fleurs. Le troisième, madame Carmela a jeté sa machine à coudre, et la rue s’est tue une minute entière, par respect. »\n\n« Le quatrième jour, il n’y avait plus personne à qui jeter quoi que ce soit. On a balayé. »",
+    "en": "Memory of a boy from Naples, told to his own grandchildren.\n\n“On the first day we threw roof tiles. On the second, flowerpots. On the third, Signora Carmela threw her sewing machine, and the whole street fell silent for a minute, out of respect.”\n\n“On the fourth day there was nobody left to throw anything at. We swept up.”"
+  },
+  "team": [
+    { "specialist": "diver", "start": { "level": 0, "x": 3, "y": 4 } },
+    { "specialist": "spy", "start": { "level": 0, "x": 5, "y": 3 } },
+    { "specialist": "sapper", "start": { "level": 0, "x": 3, "y": 6 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "type": "store", "name": "charge depot", "shape": { "x": 38, "y": 10, "width": 10, "height": 9 } },
+        { "type": "office", "name": "harbour office", "shape": { "x": 24, "y": 22, "width": 10, "height": 8 } },
+        { "type": "home", "name": "villa", "shape": { "x": 48, "y": 28, "width": 9, "height": 8 } },
+        { "type": "shop", "name": "fish market", "shape": { "x": 10, "y": 30, "width": 8, "height": 7 } }
+      ],
+      "surfaces": [
+        { "kind": "water", "shape": { "x": 12, "y": 0, "width": 12, "height": 18 } },
+        { "kind": "water", "shape": { "x": 24, "y": 0, "width": 40, "height": 6 } },
+        { "kind": "concrete", "shape": { "x": 16, "y": 8, "width": 4, "height": 10 } },
+        { "kind": "road", "shape": { "x": 0, "y": 38, "width": 66, "height": 5 } },
+        { "kind": "road", "shape": { "x": 60, "y": 6, "width": 5, "height": 32 } }
+      ],
+      "doors": [
+        { "from": [41, 19], "to": [43, 19] },
+        { "from": [38, 13], "to": [38, 14.5] },
+        { "from": [28, 30], "to": [29.5, 30] },
+        { "from": [24, 25], "to": [24, 26.5] },
+        { "from": [51, 28], "to": [52.5, 28] },
+        { "from": [57, 31], "to": [57, 32.5] },
+        { "from": [13, 30], "to": [14.5, 30] },
+        { "from": [34, 23], "to": [34, 24.5], "locked": true },
+        { "from": [18, 33], "to": [18, 34.5] }
+      ],
+      "furniture": [
+        { "model": "freighter", "x": 45, "y": 2.8, "turn": 1 },
+        { "model": "crane", "x": 30, "y": 8.5 },
+        { "model": "crane", "x": 36, "y": 8 },
+        { "model": "crate-stack", "x": 27, "y": 11 },
+        { "model": "crate-stack", "x": 32, "y": 14, "turn": 1 },
+        { "model": "container", "x": 54, "y": 12 },
+        { "model": "container", "x": 54, "y": 17 },
+        { "model": "market", "x": 20, "y": 31 },
+        { "model": "market", "x": 20, "y": 34 },
+        { "model": "barrels", "x": 8, "y": 20 },
+        { "model": "crate-stack", "x": 28, "y": 18.5 },
+        { "model": "fuel-drums", "x": 51, "y": 22 },
+        { "model": "fountain", "x": 40, "y": 31 },
+        { "model": "crate-long", "x": 36, "y": 34 },
+        { "model": "crate-stack", "x": 45, "y": 24, "turn": 1 }
+      ],
+      "scatter": [
+        { "model": "crate", "count": 12 },
+        { "model": "barrels", "count": 6 },
+        { "model": "sacks", "count": 5 },
+        { "model": "market", "count": 4 },
+        { "model": "tree", "count": 6 },
+        { "model": "lamppost", "count": 5 }
+      ]
+    }
+  ],
+  "guards": [
+    {
+      "kind": "sentry",
+      "patrol": [{ "level": 0, "x": 17.8, "y": 8.5, "wait": 8, "facing": 180 }, { "level": 0, "x": 23.2, "y": 18.6, "wait": 2 }]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 25, "y": 20, "wait": 4 }, { "level": 0, "x": 48, "y": 20.7, "wait": 4 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 26, "y": 7.5, "wait": 4 }, { "level": 0, "x": 58, "y": 7.5, "wait": 4 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 43, "y": 12, "wait": 6 }, { "level": 0, "x": 43, "y": 17, "wait": 5 }] },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 26, "y": 28, "wait": 7, "facing": 0 }, { "level": 0, "x": 32, "y": 28, "wait": 7, "facing": 270 }]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 36, "y": 22, "wait": 4 }, { "level": 0, "x": 36, "y": 36, "wait": 4 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 10, "y": 21, "wait": 4 }, { "level": 0, "x": 21, "y": 28, "wait": 4 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 46, "y": 37, "wait": 4 }, { "level": 0, "x": 22, "y": 37, "wait": 4 }] },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 51, "y": 30, "wait": 8, "facing": 90 }, { "level": 0, "x": 55, "y": 34, "wait": 7, "facing": 180 }]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 58.5, "y": 10, "wait": 4 }, { "level": 0, "x": 58.5, "y": 36, "wait": 4 }] },
+    {
+      "kind": "sentry",
+      "patrol": [{ "level": 0, "x": 50.5, "y": 13, "wait": 8, "facing": 90 }, { "level": 0, "x": 50.5, "y": 17, "wait": 6, "facing": 180 }]
+    }
+  ],
+  "vehicles": [
+    {
+      "model": "half-track",
+      "patrol": [{ "level": 0, "x": 17, "y": 40.5, "wait": 7 }, { "level": 0, "x": 58, "y": 40.5, "wait": 7 }],
+      "crew": [{}, { "facing": 90 }, { "facing": -90 }]
+    }
+  ],
+  "alarms": [{ "level": 0, "x": 36.5, "y": 17 }, { "level": 0, "x": 35.5, "y": 28 }],
+  "reinforcements": { "entry": { "level": 0, "x": 62.5, "y": 8 }, "count": 4 },
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Voler le plan des mines", "en": "Steal the plan of the mines" },
+      "item": "blueprints",
+      "at": { "level": 0, "x": 32.8, "y": 23.2 }
+    },
+    {
+      "kind": "destroy",
+      "name": { "fr": "Faire sauter le dépôt de charges", "en": "Blow up the charge depot" },
+      "target": { "level": 0, "x": 46, "y": 12.5, "model": "crate-stack" }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Reprendre l’or de la villa", "en": "Take back the gold in the villa" },
+      "item": "gold",
+      "at": { "level": 0, "x": 55.8, "y": 29.2 }
+    }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 1.5, "y": 40, "width": 5, "height": 5 } },
+  "walkthrough": [
+    { "who": "diver", "drown": 0 },
+    { "who": "spy", "take": 0 },
+    { "who": "sapper", "charge": 1 },
+    { "who": "diver", "take": 2 }
+  ]
+}

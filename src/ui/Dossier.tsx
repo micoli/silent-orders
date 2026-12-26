@@ -10,6 +10,7 @@ import { Medals } from './Medals'
 import { ObjectiveList } from './ObjectiveList'
 import { ReconMap } from './ReconMap'
 import { Squad } from './Squad'
+import { TextSizeButtons } from './TextSizeButtons'
 
 interface Props {
   mission: MissionJson
@@ -32,6 +33,7 @@ export const Dossier = ({ mission, extra, onExtra, children }: Props) => {
       <figure>
         <ReconMap mission={mission} marked />
       </figure>
+      <TextSizeButtons />
       <div className="details">
         {briefing && <p className="briefing">{briefing[language]}</p>}
         <ObjectiveList goals={objectives} />

@@ -1,0 +1,272 @@
+{
+  "format": 1,
+  "id": "vertical-farm",
+  "name": { "fr": "La ferme verticale", "en": "The vertical farm" },
+  "era": "2020s",
+  "ground": "concrete",
+  "light": "dusk",
+  "width": 58,
+  "height": 44,
+  "rank": 142,
+  "briefing": {
+    "fr": "Sous des lampes roses, une entreprise fait pousser un blé qui ne se ressème pas. Grimpez à l’étage des semis, prenez la souche, la formule de l’engrais et les courriels du directeur.",
+    "en": "Under pink lamps a company is growing a wheat that cannot be sown again. Climb to the seedling floor and take the strain, the fertiliser formula and the director’s emails."
+  },
+  "context": {
+    "fr": "Journal de culture, bac 40, tenu par un algorithme.\n\n« Jour 1 : lumière optimale. Jour 2 : lumière optimale. Jour 3 : le plant 40-17 penche. Correction. Jour 4 : le plant 40-17 penche dans l’autre sens. Correction. »\n\n« Jour 9 : le plant 40-17 penche vers la fenêtre du couloir. Il n’y a pas de lumière optimale dans le couloir. Demande d’explication envoyée. Jour 10 : aucune réponse. Le plant va très bien. »",
+    "en": "Growing log, tray 40, kept by an algorithm.\n\n“Day 1: light optimal. Day 2: light optimal. Day 3: plant 40-17 is leaning. Corrected. Day 4: plant 40-17 is leaning the other way. Corrected.”\n\n“Day 9: plant 40-17 is leaning towards the corridor window. There is no optimal light in the corridor. Request for explanation sent. Day 10: no reply. The plant is doing very well.”"
+  },
+  "par": 360,
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 3, "y": 3 } },
+    { "specialist": "spy", "start": { "level": 0, "x": 5, "y": 3 } },
+    { "specialist": "technician", "start": { "level": 0, "x": 3, "y": 5.5 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "name": "growing hall", "shape": { "x": 18, "y": 8, "width": 14, "height": 10 }, "floor": "concrete" },
+        { "name": "nutrient lab", "shape": { "x": 32, "y": 8, "width": 9, "height": 10 }, "floor": "tile" },
+        { "name": "offices", "shape": { "x": 18, "y": 24, "width": 10, "height": 7 }, "floor": "carpet" },
+        { "name": "cold room", "shape": { "x": 32, "y": 24, "width": 9, "height": 7 }, "floor": "concrete" }
+      ],
+      "surfaces": [
+        { "kind": "road", "shape": { "x": 0, "y": 34, "width": 58, "height": 5 } },
+        { "kind": "road", "shape": { "x": 48, "y": 0, "width": 5, "height": 34 } },
+        { "kind": "concrete", "shape": { "x": 16, "y": 19, "width": 27, "height": 4 } },
+        { "kind": "grass", "shape": { "x": 0, "y": 0, "width": 14, "height": 33 } }
+      ],
+      "fences": [
+        { "from": [14, 5], "to": [45, 5] },
+        { "from": [45, 5], "to": [45, 33] },
+        { "from": [45, 33], "to": [14, 33] },
+        { "from": [14, 33], "to": [14, 22] },
+        { "from": [14, 19], "to": [14, 5] }
+      ],
+      "doors": [
+        { "from": [23, 18], "to": [25.5, 18] },
+        { "from": [32, 11], "to": [32, 12.5] },
+        { "from": [41, 11], "to": [41, 12.5], "locked": true },
+        { "from": [35, 18], "to": [36.5, 18] },
+        { "from": [18, 12], "to": [18, 13.5] },
+        { "from": [22, 24], "to": [23.5, 24] },
+        { "from": [28, 27], "to": [28, 28.5] },
+        { "from": [32, 27], "to": [32, 28.5] },
+        { "from": [35, 24], "to": [37, 24] },
+        { "from": [45, 20], "to": [45, 23] },
+        { "from": [30, 33], "to": [33, 33] }
+      ],
+      "furniture": [
+        { "model": "hvac", "x": 37, "y": 6.4, "turn": 0 },
+        { "model": "planter", "x": 20, "y": 20.6, "turn": 0 },
+        { "model": "planter", "x": 29, "y": 20.6, "turn": 0 },
+        { "model": "planter", "x": 38, "y": 20.6, "turn": 0 },
+        { "model": "crate-stack", "x": 16, "y": 16, "turn": 1 },
+        { "model": "crate-stack", "x": 16, "y": 28, "turn": 1 },
+        { "model": "crate-stack", "x": 43, "y": 16, "turn": 1 },
+        { "model": "crate-stack", "x": 43, "y": 29, "turn": 1 },
+        { "model": "van", "x": 50.5, "y": 14, "turn": 0 },
+        { "model": "crate-stack", "x": 30, "y": 31, "turn": 1 },
+        { "model": "forklift", "x": 43, "y": 25, "turn": 0 },
+        { "model": "pallet", "x": 30, "y": 25, "turn": 0 },
+        { "model": "crate-long", "x": 24, "y": 6.6, "turn": 0 },
+        { "model": "fuse-box", "x": 19.25, "y": 8.4, "turn": 0 },
+        { "model": "pipes", "x": 21.35, "y": 8.55, "turn": 0 },
+        { "model": "cable-reel", "x": 23.7, "y": 8.65, "turn": 0 },
+        { "model": "gas-bottles", "x": 25, "y": 8.3, "turn": 0 },
+        { "model": "fuse-box", "x": 26.85, "y": 8.4, "turn": 0 },
+        { "model": "gas-bottles", "x": 27.8, "y": 8.3, "turn": 0 },
+        { "model": "cable-reel", "x": 29.1, "y": 8.65, "turn": 0 },
+        { "model": "fuse-box", "x": 30.4, "y": 8.4, "turn": 0 },
+        { "model": "gas-bottles", "x": 31.7, "y": 16.05, "turn": 1 },
+        { "model": "cable-reel", "x": 19.3, "y": 17.35, "turn": 2 },
+        { "model": "gas-bottles", "x": 21.1, "y": 17.7, "turn": 2 },
+        { "model": "machine", "x": 21, "y": 12, "turn": 0 },
+        { "model": "pallet", "x": 28, "y": 12.5, "turn": 1 },
+        { "model": "pallet", "x": 29.5, "y": 14.5, "turn": 1 },
+        { "model": "pallet", "x": 26, "y": 13, "turn": 2 },
+        { "model": "workbench", "x": 33.65, "y": 8.55, "turn": 0 },
+        { "model": "workbench", "x": 35.7, "y": 8.55, "turn": 0 },
+        { "model": "cabinet", "x": 40.6, "y": 14.25, "turn": 1 },
+        { "model": "servers", "x": 40.4, "y": 16.05, "turn": 1 },
+        { "model": "gas-bottles", "x": 32.3, "y": 14, "turn": 3 },
+        { "model": "workbench", "x": 37, "y": 12, "turn": 0 },
+        { "model": "workbench", "x": 36, "y": 14, "turn": 2 },
+        { "model": "computer-desk", "x": 19.35, "y": 24.55, "turn": 0 },
+        { "model": "board", "x": 26.45, "y": 24.3, "turn": 0 },
+        { "model": "shelf", "x": 22.25, "y": 30.65, "turn": 2 },
+        { "model": "plant", "x": 18.4, "y": 28.6, "turn": 3 },
+        { "model": "computer-desk", "x": 23.5, "y": 26, "turn": 0 },
+        { "model": "computer-desk", "x": 21, "y": 28, "turn": 2 },
+        { "model": "barrels", "x": 32.85, "y": 24.45, "turn": 0 },
+        { "model": "sacks", "x": 39.35, "y": 24.45, "turn": 0 },
+        { "model": "sacks", "x": 40.55, "y": 28.05, "turn": 1 },
+        { "model": "metal-shelf", "x": 33.3, "y": 30.6, "turn": 2 },
+        { "model": "crate", "x": 34.85, "y": 30.35, "turn": 2 },
+        { "model": "metal-shelf", "x": 36.4, "y": 30.6, "turn": 2 },
+        { "model": "sacks", "x": 38.4, "y": 30.55, "turn": 2 },
+        { "model": "barrels", "x": 40, "y": 30.55, "turn": 2 },
+        { "model": "tree", "x": 3.5, "y": 16, "turn": 2 },
+        { "model": "tree", "x": 56, "y": 28.5, "turn": 3 },
+        { "model": "tree", "x": 20.5, "y": 42.5, "turn": 2 },
+        { "model": "tree", "x": 28, "y": 3.5, "turn": 2 },
+        { "model": "tree", "x": 1, "y": 12, "turn": 2 },
+        { "model": "tree", "x": 17, "y": 20.5, "turn": 1 },
+        { "model": "tree", "x": 15.5, "y": 2.5, "turn": 0 },
+        { "model": "tree", "x": 4.5, "y": 19, "turn": 3 },
+        { "model": "tree", "x": 53.5, "y": 16.5, "turn": 3 },
+        { "model": "tree", "x": 10, "y": 12, "turn": 3 },
+        { "model": "tree", "x": 55, "y": 5, "turn": 2 },
+        { "model": "tree", "x": 10, "y": 27, "turn": 3 },
+        { "model": "tree", "x": 9.5, "y": 28.5, "turn": 3 },
+        { "model": "tree", "x": 6.5, "y": 4.5, "turn": 0 },
+        { "model": "bush", "x": 55.5, "y": 23.5, "turn": 1 },
+        { "model": "bush", "x": 37, "y": 42.5, "turn": 1 },
+        { "model": "bush", "x": 7.5, "y": 23.5, "turn": 0 },
+        { "model": "bush", "x": 57, "y": 18, "turn": 1 },
+        { "model": "bush", "x": 30, "y": 3.5, "turn": 3 },
+        { "model": "bush", "x": 56.5, "y": 2.5, "turn": 2 },
+        { "model": "bush", "x": 7.5, "y": 20.5, "turn": 1 },
+        { "model": "bush", "x": 7.5, "y": 9, "turn": 1 },
+        { "model": "bush", "x": 18.5, "y": 3, "turn": 2 },
+        { "model": "bush", "x": 8.5, "y": 43, "turn": 1 },
+        { "model": "planter", "x": 52, "y": 41, "turn": 0 },
+        { "model": "planter", "x": 11.5, "y": 3.5, "turn": 3 },
+        { "model": "planter", "x": 9.5, "y": 16.5, "turn": 1 },
+        { "model": "planter", "x": 4, "y": 10, "turn": 3 },
+        { "model": "planter", "x": 45, "y": 41.5, "turn": 1 },
+        { "model": "planter", "x": 2.5, "y": 25.5, "turn": 0 },
+        { "model": "crate", "x": 1.5, "y": 23, "turn": 0 },
+        { "model": "crate", "x": 22, "y": 1, "turn": 2 },
+        { "model": "crate", "x": 46.5, "y": 28.5, "turn": 2 },
+        { "model": "crate", "x": 11.5, "y": 41, "turn": 3 },
+        { "model": "crate", "x": 46.5, "y": 3, "turn": 1 },
+        { "model": "lamppost", "x": 54, "y": 23, "turn": 3 },
+        { "model": "lamppost", "x": 54, "y": 28, "turn": 2 },
+        { "model": "lamppost", "x": 55, "y": 17.5, "turn": 1 },
+        { "model": "lamppost", "x": 18.5, "y": 39.5, "turn": 3 },
+        { "model": "lamppost", "x": 4.5, "y": 6.5, "turn": 2 },
+        { "model": "pallet", "x": 57, "y": 14.5, "turn": 2 },
+        { "model": "pallet", "x": 16.5, "y": 41.5, "turn": 3 },
+        { "model": "pallet", "x": 46.5, "y": 14.5, "turn": 0 },
+        { "model": "pallet", "x": 27.5, "y": 41.5, "turn": 0 }
+      ]
+    },
+    {
+      "rooms": [{ "name": "seedling floor", "shape": { "x": 18, "y": 8, "width": 14, "height": 10 }, "floor": "tile" }],
+      "furniture": [
+        { "model": "cabinet", "x": 20, "y": 8.4, "turn": 0 },
+        { "model": "gas-bottles", "x": 20.95, "y": 8.3, "turn": 0 },
+        { "model": "workbench", "x": 23.3, "y": 8.55, "turn": 0 },
+        { "model": "console", "x": 25.75, "y": 8.6, "turn": 0 },
+        { "model": "cabinet", "x": 31.6, "y": 10.95, "turn": 1 },
+        { "model": "gas-bottles", "x": 31.7, "y": 13.15, "turn": 1 },
+        { "model": "workbench", "x": 31.45, "y": 14.65, "turn": 1 },
+        { "model": "cabinet", "x": 19.05, "y": 17.6, "turn": 2 },
+        { "model": "gas-bottles", "x": 23.05, "y": 17.7, "turn": 2 },
+        { "model": "workbench", "x": 24.5, "y": 17.45, "turn": 2 },
+        { "model": "cabinet", "x": 18.4, "y": 14.1, "turn": 3 },
+        { "model": "workbench", "x": 23.5, "y": 13.5, "turn": 0 },
+        { "model": "workbench", "x": 21.5, "y": 16, "turn": 0 },
+        { "model": "workbench", "x": 20.5, "y": 12, "turn": 2 }
+      ]
+    }
+  ],
+  "links": [
+    { "kind": "climb", "from": { "level": 0, "x": 17.2, "y": 9.6 }, "to": { "level": 1, "x": 19, "y": 9.6 } },
+    { "kind": "stairs", "from": { "level": 0, "x": 30.6, "y": 16.8 }, "to": { "level": 1, "x": 26.6, "y": 16.8 } }
+  ],
+  "guards": [
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 15.4, "y": 21.6, "wait": 4 }, { "level": 0, "x": 43.6, "y": 21.6, "wait": 4 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 21, "y": 14, "wait": 8, "facing": 0 }, { "level": 0, "x": 28, "y": 11, "wait": 6, "facing": 270 }],
+      "followers": 0
+    },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 34, "y": 15, "wait": 8, "facing": 0 }, { "level": 0, "x": 38.6, "y": 16.4, "wait": 6, "facing": 180 }],
+      "followers": 0
+    },
+    {
+      "kind": "sentry",
+      "patrol": [{ "level": 0, "x": 46.4, "y": 19.4, "wait": 8, "facing": 0 }, { "level": 0, "x": 46.4, "y": 24, "wait": 7, "facing": 0 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 1, "x": 22, "y": 11, "wait": 8, "facing": 0 }, { "level": 1, "x": 29, "y": 14, "wait": 7, "facing": 270 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 16, "y": 6.4, "wait": 4 }, { "level": 0, "x": 43.4, "y": 6.4, "wait": 4 }],
+      "followers": 0
+    },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 20, "y": 26, "wait": 8, "facing": 90 }, { "level": 0, "x": 26, "y": 29, "wait": 7, "facing": 0 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 30, "y": 23.4, "wait": 4 }, { "level": 0, "x": 30, "y": 29.6, "wait": 4 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 43.4, "y": 8, "wait": 4 }, { "level": 0, "x": 43.4, "y": 18.6, "wait": 4 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 34, "y": 29, "wait": 8, "facing": 0 }, { "level": 0, "x": 38, "y": 26, "wait": 6, "facing": 0 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 11, "y": 8, "wait": 4 }, { "level": 0, "x": 11, "y": 30, "wait": 4 }],
+      "followers": 0
+    }
+  ],
+  "cameras": [{ "level": 0, "x": 41.2, "y": 9.6, "facing": 0, "sweep": 70 }, { "level": 0, "x": 28.2, "y": 30, "facing": 0, "sweep": 80 }],
+  "drones": [{ "patrol": [{ "level": 0, "x": 50, "y": 8, "wait": 4 }, { "level": 0, "x": 50, "y": 30, "wait": 4 }] }],
+  "vehicles": [
+    {
+      "model": "pickup",
+      "patrol": [{ "level": 0, "x": 6, "y": 36.5, "wait": 7 }, { "level": 0, "x": 44, "y": 36.5, "wait": 7 }],
+      "crew": [{ "kind": "patroller", "facing": 0 }, { "kind": "patroller", "facing": 0 }, { "kind": "patroller", "facing": 180 }]
+    }
+  ],
+  "alarms": [{ "level": 0, "x": 31, "y": 19.6 }, { "level": 0, "x": 29, "y": 25.6 }],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre la souche de blé", "en": "Take the strain of wheat" },
+      "optional": false,
+      "item": "vial",
+      "at": { "level": 1, "x": 30.6, "y": 9.3 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Voler la formule de l’engrais", "en": "Steal the fertiliser formula" },
+      "optional": false,
+      "item": "codebook",
+      "at": { "level": 0, "x": 39.6, "y": 9.3 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre l’ordinateur du directeur", "en": "Take the director’s laptop" },
+      "optional": false,
+      "item": "laptop",
+      "at": { "level": 0, "x": 19.3, "y": 29.8 }
+    },
+    { "kind": "quiet", "name": { "fr": "Aucune alarme", "en": "No alarm" }, "optional": true }
+  ],
+  "reinforcements": { "entry": { "level": 0, "x": 50.5, "y": 2 }, "count": 3 },
+  "extraction": { "level": 0, "shape": { "x": 2, "y": 26.5, "width": 6, "height": 6 } }
+}

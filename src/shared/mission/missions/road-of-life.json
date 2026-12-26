@@ -1,0 +1,242 @@
+{
+  "format": 1,
+  "id": "road-of-life",
+  "name": { "fr": "La route de glace", "en": "The road of ice" },
+  "era": "1943",
+  "ground": "snow",
+  "light": "dusk",
+  "width": 70,
+  "height": 42,
+  "rank": 123,
+  "briefing": {
+    "fr": "Lac Ladoga, janvier 1943. Des camions nourrissent Leningrad en roulant sur la glace, et une batterie vient de les prendre pour cible. Nagez sous la banquise, faites taire les canons, rapportez les médicaments.",
+    "en": "Lake Ladoga, January 1943. Lorries feed Leningrad by driving over the ice, and a battery has just found their range. Swim through the broken floes, silence the guns and bring back the medicine."
+  },
+  "context": {
+    "fr": "Consignes aux conducteurs, copiées sur un carton.\n\n« Rouler portière ouverte. Ne jamais s’arrêter près d’un autre camion. Si la glace chante, accélérer. Si elle se tait, sauter. »\n\nAu dos, une écriture d’enfant : « Maman, merci pour les cent vingt-cinq grammes. J’en ai gardé un peu pour que tu le voies. »",
+    "en": "Instructions to drivers, copied onto a piece of card.\n\n“Drive with the door open. Never stop beside another lorry. If the ice sings, speed up. If it goes quiet, jump.”\n\nOn the back, in a child’s hand: “Mama, thank you for the hundred and twenty-five grams. I kept a little so you could see it.”"
+  },
+  "par": 450,
+  "team": [
+    { "specialist": "marksman", "start": { "level": 0, "x": 2.5, "y": 38 } },
+    { "specialist": "diver", "start": { "level": 0, "x": 4.5, "y": 39 } },
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 2.5, "y": 40 } },
+    { "specialist": "sapper", "start": { "level": 0, "x": 6, "y": 40 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "name": "crew bunker", "shape": { "x": 44, "y": 28, "width": 10, "height": 7 }, "floor": "wood" },
+        { "name": "medical store", "shape": { "x": 28, "y": 6, "width": 9, "height": 7 }, "floor": "concrete" },
+        { "name": "fire control", "shape": { "x": 54, "y": 8, "width": 8, "height": 7 }, "floor": "wood" }
+      ],
+      "surfaces": [
+        { "kind": "water", "shape": { "x": 8, "y": 18, "width": 20, "height": 5 } },
+        { "kind": "water", "shape": { "x": 20, "y": 23, "width": 6, "height": 12 } },
+        { "kind": "water", "shape": { "x": 34, "y": 16, "width": 16, "height": 4 } },
+        { "kind": "road", "shape": { "x": 0, "y": 1, "width": 70, "height": 4 } }
+      ],
+      "fences": [
+        { "from": [25, 5], "to": [25, 15] },
+        { "from": [25, 15], "to": [39, 15] },
+        { "from": [40, 26], "to": [66, 26] },
+        { "from": [66, 26], "to": [66, 40] },
+        { "from": [66, 40], "to": [40, 40] },
+        { "from": [40, 40], "to": [40, 26] }
+      ],
+      "doors": [
+        { "from": [31, 13], "to": [32.5, 13] },
+        { "from": [48, 28], "to": [49.5, 28] },
+        { "from": [57, 15], "to": [58.5, 15] },
+        { "from": [25, 8], "to": [25, 10] },
+        { "from": [50, 26], "to": [53, 26] },
+        { "from": [40, 36], "to": [40, 38] },
+        { "from": [33, 15], "to": [35, 15] }
+      ],
+      "furniture": [
+        { "model": "field-gun", "x": 58, "y": 24, "turn": 0 },
+        { "model": "sandbags", "x": 62, "y": 30, "turn": 1 },
+        { "model": "field-gun", "x": 60, "y": 36, "turn": 0 },
+        { "model": "crate-stack", "x": 44, "y": 37.5, "turn": 0 },
+        { "model": "ammo-crate", "x": 57, "y": 33, "turn": 0 },
+        { "model": "truck", "x": 18, "y": 8, "turn": 1 },
+        { "model": "half-track", "x": 12, "y": 12, "turn": 0 },
+        { "model": "crate-stack", "x": 38, "y": 22, "turn": 0 },
+        { "model": "crate-stack", "x": 30, "y": 26, "turn": 0 },
+        { "model": "snowdrift", "x": 32, "y": 30, "turn": 0 },
+        { "model": "snowdrift", "x": 36, "y": 34, "turn": 0 },
+        { "model": "crate-stack", "x": 27, "y": 14, "turn": 0 },
+        { "model": "tent", "x": 48, "y": 10, "turn": 0 },
+        { "model": "bunk", "x": 45.25, "y": 28.6, "turn": 0 },
+        { "model": "lockers", "x": 51.7, "y": 28.4, "turn": 0 },
+        { "model": "bunk", "x": 46.5, "y": 34.4, "turn": 2 },
+        { "model": "stove", "x": 47.95, "y": 34.45, "turn": 2 },
+        { "model": "bunk", "x": 49.45, "y": 34.4, "turn": 2 },
+        { "model": "lockers", "x": 51.25, "y": 34.6, "turn": 2 },
+        { "model": "big-table", "x": 49, "y": 32.5, "turn": 2 },
+        { "model": "pallet", "x": 30.45, "y": 6.65, "turn": 0 },
+        { "model": "crate-stack", "x": 32.05, "y": 6.65, "turn": 0 },
+        { "model": "pallet", "x": 36.35, "y": 9.4, "turn": 1 },
+        { "model": "crate", "x": 36.35, "y": 10.55, "turn": 1 },
+        { "model": "barrels", "x": 34.15, "y": 12.55, "turn": 2 },
+        { "model": "crate", "x": 28.65, "y": 8.4, "turn": 3 },
+        { "model": "pallet", "x": 28.65, "y": 9.5, "turn": 3 },
+        { "model": "metal-shelf", "x": 28.4, "y": 11.05, "turn": 3 },
+        { "model": "cabinet", "x": 55.15, "y": 8.4, "turn": 0 },
+        { "model": "fuse-box", "x": 56.15, "y": 8.4, "turn": 0 },
+        { "model": "fuse-box", "x": 61.6, "y": 11.9, "turn": 1 },
+        { "model": "radio", "x": 61.5, "y": 13.15, "turn": 1 },
+        { "model": "radio", "x": 55.1, "y": 14.5, "turn": 2 },
+        { "model": "cabinet", "x": 54.4, "y": 11.2, "turn": 3 },
+        { "model": "map-table", "x": 57, "y": 11, "turn": 2 },
+        { "model": "snowdrift", "x": 33, "y": 38.5, "turn": 1 },
+        { "model": "snowdrift", "x": 16.5, "y": 26, "turn": 2 },
+        { "model": "snowdrift", "x": 6, "y": 15, "turn": 2 },
+        { "model": "snowdrift", "x": 9.5, "y": 25, "turn": 1 },
+        { "model": "snowdrift", "x": 64, "y": 11, "turn": 2 },
+        { "model": "snowdrift", "x": 4.5, "y": 21, "turn": 1 },
+        { "model": "snowdrift", "x": 8.5, "y": 13, "turn": 3 },
+        { "model": "snowdrift", "x": 9.5, "y": 40, "turn": 2 },
+        { "model": "snowdrift", "x": 59.5, "y": 29.5, "turn": 3 },
+        { "model": "snowdrift", "x": 3.5, "y": 28, "turn": 3 },
+        { "model": "snowdrift", "x": 66, "y": 6.5, "turn": 0 },
+        { "model": "snowdrift", "x": 7.5, "y": 30, "turn": 1 },
+        { "model": "snowdrift", "x": 42, "y": 8, "turn": 1 },
+        { "model": "snowdrift", "x": 28, "y": 40.5, "turn": 3 },
+        { "model": "snowdrift", "x": 20, "y": 17, "turn": 2 },
+        { "model": "snowdrift", "x": 34, "y": 25, "turn": 2 },
+        { "model": "snowdrift", "x": 5, "y": 31, "turn": 3 },
+        { "model": "snowdrift", "x": 41.5, "y": 21.5, "turn": 3 },
+        { "model": "snowdrift", "x": 16, "y": 38, "turn": 2 },
+        { "model": "snowdrift", "x": 1, "y": 18, "turn": 3 },
+        { "model": "snowdrift", "x": 36.5, "y": 29, "turn": 2 },
+        { "model": "snowdrift", "x": 54, "y": 23.5, "turn": 1 },
+        { "model": "snowdrift", "x": 68, "y": 40, "turn": 3 },
+        { "model": "snowdrift", "x": 66.5, "y": 14, "turn": 1 },
+        { "model": "snowdrift", "x": 13, "y": 26, "turn": 1 },
+        { "model": "snowdrift", "x": 4.5, "y": 34, "turn": 1 },
+        { "model": "snowy-pine", "x": 1, "y": 29.5, "turn": 2 },
+        { "model": "snowy-pine", "x": 49, "y": 24.5, "turn": 2 },
+        { "model": "snowy-pine", "x": 64, "y": 24.5, "turn": 3 },
+        { "model": "snowy-pine", "x": 10, "y": 6.5, "turn": 1 },
+        { "model": "snowy-pine", "x": 42, "y": 5.5, "turn": 0 },
+        { "model": "snowy-pine", "x": 30.5, "y": 40.5, "turn": 2 },
+        { "model": "snowy-pine", "x": 37, "y": 26.5, "turn": 3 },
+        { "model": "snowy-pine", "x": 62.5, "y": 20.5, "turn": 3 },
+        { "model": "snowy-pine", "x": 64.5, "y": 20.5, "turn": 1 },
+        { "model": "snowy-pine", "x": 39, "y": 9.5, "turn": 0 },
+        { "model": "snowy-pine", "x": 22, "y": 36, "turn": 3 },
+        { "model": "snowy-pine", "x": 14.5, "y": 29, "turn": 0 },
+        { "model": "snowy-pine", "x": 32.5, "y": 27.5, "turn": 1 },
+        { "model": "snowy-pine", "x": 16, "y": 17.5, "turn": 3 },
+        { "model": "snowy-pine", "x": 37.5, "y": 37, "turn": 0 },
+        { "model": "snowy-pine", "x": 28.5, "y": 36.5, "turn": 0 },
+        { "model": "snowy-pine", "x": 7.5, "y": 33, "turn": 3 },
+        { "model": "snowy-pine", "x": 9, "y": 16.5, "turn": 2 },
+        { "model": "crate", "x": 22, "y": 10.5, "turn": 1 },
+        { "model": "crate", "x": 51.5, "y": 23.5, "turn": 2 },
+        { "model": "crate", "x": 19.5, "y": 10.5, "turn": 2 },
+        { "model": "crate", "x": 17, "y": 35, "turn": 0 },
+        { "model": "crate", "x": 28.5, "y": 30, "turn": 3 },
+        { "model": "rock", "x": 55.5, "y": 36, "turn": 3 },
+        { "model": "rock", "x": 18, "y": 31, "turn": 1 },
+        { "model": "rock", "x": 47.5, "y": 6, "turn": 2 },
+        { "model": "rock", "x": 15.5, "y": 14, "turn": 3 },
+        { "model": "rock", "x": 18.5, "y": 41, "turn": 0 },
+        { "model": "rock", "x": 66.5, "y": 10.5, "turn": 1 },
+        { "model": "rock", "x": 42.5, "y": 35.5, "turn": 3 },
+        { "model": "hedgehog", "x": 60.5, "y": 32.5, "turn": 0 },
+        { "model": "hedgehog", "x": 14, "y": 35, "turn": 3 },
+        { "model": "hedgehog", "x": 45, "y": 21.5, "turn": 1 },
+        { "model": "hedgehog", "x": 54, "y": 18.5, "turn": 3 },
+        { "model": "hedgehog", "x": 29.5, "y": 18.5, "turn": 2 },
+        { "model": "hedgehog", "x": 1, "y": 35, "turn": 2 }
+      ]
+    }
+  ],
+  "guards": [
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 14, "y": 33, "wait": 0, "facing": 180 }], "followers": 0 },
+    {
+      "kind": "sentry",
+      "patrol": [{ "level": 0, "x": 27, "y": 24, "wait": 8, "facing": 0 }, { "level": 0, "x": 27, "y": 33, "wait": 7, "facing": 90 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 30, "y": 38, "wait": 4 }, { "level": 0, "x": 30, "y": 20, "wait": 4 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 42, "y": 24, "wait": 4 }, { "level": 0, "x": 64, "y": 18, "wait": 4 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 42, "y": 38.5, "wait": 4 }, { "level": 0, "x": 64, "y": 38.5, "wait": 4 }],
+      "followers": 0
+    },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 47, "y": 31, "wait": 8, "facing": 180 }, { "level": 0, "x": 52, "y": 31, "wait": 6, "facing": 0 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 27, "y": 16.7, "wait": 4 }, { "level": 0, "x": 48, "y": 14, "wait": 4 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 36, "y": 14, "wait": 7, "facing": 180 }, { "level": 0, "x": 27, "y": 13, "wait": 5, "facing": 0 }],
+      "followers": 0
+    },
+    {
+      "kind": "sentry",
+      "patrol": [{ "level": 0, "x": 58, "y": 16.5, "wait": 8, "facing": 90 }, { "level": 0, "x": 63.5, "y": 16, "wait": 7, "facing": 0 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 68, "y": 8, "wait": 3 }, { "level": 0, "x": 68, "y": 36, "wait": 3 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 10, "y": 8, "wait": 4 }, { "level": 0, "x": 22, "y": 14, "wait": 4 }],
+      "followers": 0
+    }
+  ],
+  "vehicles": [
+    {
+      "model": "half-track",
+      "patrol": [{ "level": 0, "x": 5, "y": 3, "wait": 6 }, { "level": 0, "x": 64, "y": 3, "wait": 8 }],
+      "crew": [{ "kind": "patroller", "facing": 0 }, { "kind": "patroller", "facing": 90 }, { "kind": "patroller", "facing": -90 }]
+    }
+  ],
+  "alarms": [{ "level": 0, "x": 42, "y": 33.5 }, { "level": 0, "x": 39, "y": 12 }],
+  "objectives": [
+    {
+      "kind": "destroy",
+      "name": { "fr": "Faire sauter le canon", "en": "Blow up the gun" },
+      "optional": false,
+      "target": { "level": 0, "x": 56, "y": 31, "model": "field-gun", "turn": 1 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Reprendre les médicaments", "en": "Take the medicine back" },
+      "optional": false,
+      "item": "medicine",
+      "at": { "level": 0, "x": 35.5, "y": 7.6 }
+    },
+    {
+      "kind": "destroy",
+      "name": { "fr": "Détruire la direction de tir", "en": "Destroy the fire control" },
+      "optional": false,
+      "target": { "level": 0, "x": 60, "y": 9.2, "model": "radio", "turn": 0 }
+    },
+    { "kind": "quiet", "name": { "fr": "Aucune alarme", "en": "No alarm" }, "optional": true }
+  ],
+  "reinforcements": { "entry": { "level": 0, "x": 68, "y": 3 }, "count": 4 },
+  "extraction": { "level": 0, "shape": { "x": 1.5, "y": 6, "width": 6, "height": 6 } }
+}

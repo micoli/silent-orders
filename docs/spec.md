@@ -11,7 +11,7 @@ Real-time infiltration in the browser, in the spirit of the Commandos series, wi
 
 ## First version
 
-A hundred and thirty-five missions and a training yard, over the three eras, with the six specialists, up to three levels, one to three players. It was first planned with the Cold War pilot mission alone.
+A hundred and ninety-five missions and a training yard, over the three eras, with the six specialists, up to three levels, one to three players. It was first planned with the Cold War pilot mission alone.
 
 Out of scope: boats, driving by the team, dogs, sweeping searchlights, microphones, escorting, progression, sharing missions between players.
 
@@ -33,7 +33,7 @@ A specialist out of health is down for 60 s, during which a teammate can revive 
 
 ### Disguise
 
-A uniform opens the restricted zones of its rank. The spy is exposed by an officer at short range, or by any guard who sees them carry a body, hold a weapon or enter a zone the uniform does not allow. Once exposed, the spy loses the uniform and must find another.
+A uniform opens the restricted zones of its rank. The spy is exposed by an officer at short range, whose growing doubt shows above their head, or by any guard who sees them carry a body, hold a weapon or enter a zone the uniform does not allow. Once exposed, the spy loses the uniform and must find another.
 
 ## Guards
 
@@ -143,7 +143,7 @@ A mission that has not been started opens with a short film, made from its file:
 
 ## Look of the interface
 
-The menus belong to the fiction: a title over a guarded camp at night, missions laid out as aerial photographs, orders and reports typed on paper and stamped. During a mission only pictures of the specialists, round action buttons and short lines are drawn, over the map itself; a pause leaves the map in sight and free to be moved. Icons are strokes of our own, never emoji. The photographs are drawn from the mission files, the faces from the models.
+The menus belong to the fiction: a title over a guarded camp at night, missions laid out as aerial photographs, orders and reports typed on paper and stamped. During a mission only pictures of the specialists, round action buttons and short lines are drawn, over the map itself; a pause leaves the map in sight and free to be moved, and a tap on it resumes. Icons are strokes of our own, never emoji. The photographs are drawn from the mission files, the faces from the models.
 
 A picture named `splash` (jpg, png, webp or avif) in `src/assets` takes the place of the scene behind the title.
 
@@ -155,7 +155,7 @@ Every mission is proved winnable by one person before it is accepted: a simulate
 
 The debrief shows time, alarms, guards taken down and named saves, with three medals: fast, ghost, no death. Nothing is unlocked.
 
-### The hundred and thirty-five missions
+### The hundred and ninety-five missions
 
 They are numbered by growing difficulty over all eras, and listed era by era. How forgiving each one was to the simulated player is in [the playtest report](playtest.md).
 
@@ -163,7 +163,7 @@ They are numbered by growing difficulty over all eras, and listed era by era. Ho
 - **Cold War**: Europe, then Cuba and South America, Africa and Asia.
 - **2020s**: cities (a bank, a museum, a metro station, a hospital) and industry (a steelworks, a gigafactory, a scrapyard, a shipyard).
 
-Five missions of each era are long: six to nine objectives on the largest maps, about four times the time of the short ones.
+Five missions of each era are long: six to nine objectives on the largest maps, about four times the time of the short ones. Twenty more of each era are of medium length: four to six objectives counting the optional ones, four of the twenty with all six specialists.
 
 ### Pilot mission: listening post, Harz, 1974
 
@@ -203,7 +203,7 @@ Each step is playable and checked on a phone.
 5. The three specialists, plans, saves.
 6. Playing together: sharing specialists, host migration.
 7. Pilot mission with editor point 5, debrief, medals.
-8. Missions of growing difficulty, each proved winnable alone: twenty at first, a hundred and thirty-five now.
+8. Missions of growing difficulty, each proved winnable alone: twenty at first, a hundred and ninety-five now.
 
 Step 1 is done: the prototype, kept on the branch `prototype/stealth-touch`, was approved on 2026-12-25, which settles the controls above. Two of its answers changed this document: cones shown for all guards, and the sealed extraction.
 

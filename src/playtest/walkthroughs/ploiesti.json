@@ -1,0 +1,9 @@
+[
+  { "who": "diver", "drown": 0 },
+  { "who": "technician", "disable": { "alarm": 1 } },
+  { "who": "technician", "take": 2 },
+  { "who": "sapper", "cut": [14, 35] },
+  { "who": "sapper", "charge": 0 },
+  { "who": "technician", "disable": { "lock": 0 } },
+  { "who": "sapper", "charge": 1 }
+]

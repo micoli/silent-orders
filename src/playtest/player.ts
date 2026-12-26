@@ -87,6 +87,7 @@ class Player {
   private step = 0
   private busy: SpecialistKind
   private readonly deadline = Date.now() + 400_000
+  private readonly shelters = [REST, REST / 4].map((seconds) => this.resting(undefined, seconds))
 
   constructor(
     private readonly mission: Mission,
@@ -434,7 +435,7 @@ class Player {
     if (who.condition !== 'up' || who.legs.length || who.order) return false
     if (this.isCalm(who, who.crawling, notice)) return false
     if (!isLow(who) && who.carrying === null && this.isCalm(who, true, REST)) return this.click(kind, { do: 'crawl' })
-    const way = [REST, REST / 4].reduce<Waypoint[] | null>((found, rest) => found ?? this.planFor(who, time + 0.4, [this.resting(undefined, rest)]), null) // biome-ignore format: a search
+    const way = this.shelters.reduce<Waypoint[] | null>((found, shelter) => found ?? this.planFor(who, time + 0.4, [shelter]), null) // biome-ignore format: a search
     if (!way) return false
     const change = way.findIndex(({ crawling }) => crawling !== who.crawling)
     if (change === 1) return this.click(kind, { do: 'crawl' })
@@ -444,7 +445,7 @@ class Player {
       return arrival === null ? [] : [{ spot, arrival }]
     })
     const goesOn = ({ spot, arrival }: (typeof reached)[number]) =>
-      this.planFor({ ...who, ...spot }, arrival + 2 * this.hand.reaction[1], [this.resting(undefined, REST / 4)], true) !== null
+      this.planFor({ ...who, ...spot }, arrival + 2 * this.hand.reaction[1], [this.shelters.at(-1)!], true) !== null
     const last = reached.findLast(goesOn) ?? reached.at(-1) ?? walked[1]
     return !!last && this.click(kind, { do: 'walk', to: last.spot, running: false })
   }

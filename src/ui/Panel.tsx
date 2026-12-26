@@ -1,16 +1,18 @@
 import type { ReactNode } from 'react'
+import { Icon } from './Icon'
+import type { IconName } from './iconPaths'
 
 interface Props {
   title: string
   // Above the title.
   reference?: string
-  // `field` leaves the map in sight, and free to be moved.
-  kind?: 'field' | 'full'
+  // `field` leaves the map in sight, and free to be moved; `file` is wide enough to read a mission file.
+  kind?: 'field' | 'file' | 'full'
   children?: ReactNode
   button: string
   // Absent when there is nothing to do but wait.
   onButton?: () => void
-  others?: { label: string; onUse: () => void }[]
+  others?: { icon: IconName; label: string; onUse: () => void }[]
 }
 
 export const Panel = ({ title, reference, kind = 'full', button, onButton, others = [], children }: Props) => (
@@ -23,8 +25,9 @@ export const Panel = ({ title, reference, kind = 'full', button, onButton, other
         <button className="main" disabled={!onButton} onClick={onButton}>
           {button}
         </button>
-        {others.map(({ label, onUse }) => (
+        {others.map(({ icon, label, onUse }) => (
           <button key={label} onClick={onUse}>
+            <Icon name={icon} />
             {label}
           </button>
         ))}

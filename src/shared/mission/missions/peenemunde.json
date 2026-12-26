@@ -1,0 +1,254 @@
+{
+  "format": 1,
+  "id": "peenemunde",
+  "name": { "fr": "Les fusées de la Baltique", "en": "The Baltic rockets" },
+  "era": "1943",
+  "ground": "sand",
+  "light": "night",
+  "width": 66,
+  "height": 46,
+  "rank": 140,
+  "briefing": {
+    "fr": "Peenemünde, été 1943. Ce qui se construit dans les dunes n’a encore de nom dans aucune langue. Volez les plans et les enregistrements du labo, et couchez la fusée d’essai avant qu’elle n’apprenne à voler.",
+    "en": "Peenemünde, summer 1943. What they are building in the dunes has no name yet in any language. Steal the plans and the laboratory recordings, and lay the test rocket down before it learns to fly."
+  },
+  "context": {
+    "fr": "Brouillon d’un ingénieur, retrouvé dans une corbeille.\n\n« Essai 17 : tourne à gauche. Essai 18 : tourne à gauche. Essai 19 : tourne à droite, applaudissements. »\n\n« On me demande la portée exacte. Je réponds toujours : la mer Baltique. Un jour la mer ne suffira plus, et je chercherai une autre réponse. J’aimerais que quelqu’un nous retarde avant. »",
+    "en": "An engineer’s draft, found in a waste-paper basket.\n\n“Test 17: veers left. Test 18: veers left. Test 19: veers right, applause.”\n\n“They ask me for the exact range. I always answer: the Baltic Sea. One day the sea will not be enough and I shall need another answer. I wish someone would delay us before that.”"
+  },
+  "par": 540,
+  "team": [
+    { "specialist": "marksman", "start": { "level": 0, "x": 2.5, "y": 3 } },
+    { "specialist": "technician", "start": { "level": 0, "x": 4.5, "y": 3 } },
+    { "specialist": "sapper", "start": { "level": 0, "x": 2.5, "y": 5.5 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "name": "laboratory", "shape": { "x": 24, "y": 6, "width": 12, "height": 8 }, "floor": "tile" },
+        { "name": "assembly hall", "shape": { "x": 44, "y": 6, "width": 14, "height": 10 }, "floor": "concrete" },
+        { "name": "drawing office", "shape": { "x": 24, "y": 28, "width": 9, "height": 8 }, "floor": "wood" },
+        { "name": "crew hut", "shape": { "x": 38, "y": 30, "width": 10, "height": 6 }, "floor": "wood" }
+      ],
+      "surfaces": [
+        { "kind": "concrete", "shape": { "x": 40, "y": 19, "width": 16, "height": 9 } },
+        { "kind": "road", "shape": { "x": 14, "y": 0, "width": 4, "height": 46 } },
+        { "kind": "road", "shape": { "x": 18, "y": 22, "width": 22, "height": 4 } },
+        { "kind": "water", "shape": { "x": 0, "y": 38, "width": 13, "height": 8 } }
+      ],
+      "fences": [
+        { "from": [21, 3], "to": [62, 3] },
+        { "from": [62, 3], "to": [62, 39] },
+        { "from": [62, 39], "to": [21, 39] },
+        { "from": [21, 39], "to": [21, 26] },
+        { "from": [21, 22], "to": [21, 3] }
+      ],
+      "doors": [
+        { "from": [24, 9], "to": [24, 10.5] },
+        { "from": [30, 14], "to": [31.5, 14], "locked": true },
+        { "from": [50, 16], "to": [53, 16] },
+        { "from": [44, 10], "to": [44, 11.5] },
+        { "from": [28, 28], "to": [29.5, 28] },
+        { "from": [24, 32], "to": [24, 33.5] },
+        { "from": [42, 30], "to": [43.5, 30] },
+        { "from": [36, 8], "to": [36, 9.5], "locked": true },
+        { "from": [62, 20], "to": [62, 23] }
+      ],
+      "furniture": [
+        { "model": "pine", "x": 10, "y": 10, "turn": 0 },
+        { "model": "pine", "x": 11, "y": 14, "turn": 0 },
+        { "model": "pine", "x": 9, "y": 20, "turn": 0 },
+        { "model": "pine", "x": 8, "y": 27, "turn": 0 },
+        { "model": "crate-stack", "x": 22.6, "y": 17, "turn": 0 },
+        { "model": "crate-stack", "x": 35, "y": 17.5, "turn": 0 },
+        { "model": "barrels", "x": 38.5, "y": 15, "turn": 0 },
+        { "model": "tanker-truck", "x": 57, "y": 34, "turn": 0 },
+        { "model": "crate-stack", "x": 40, "y": 12, "turn": 1 },
+        { "model": "generator", "x": 35.5, "y": 26.5, "turn": 0 },
+        { "model": "sandbags", "x": 23, "y": 20.5, "turn": 0 },
+        { "model": "antenna", "x": 59, "y": 8, "turn": 0 },
+        { "model": "crate-long", "x": 34.5, "y": 33, "turn": 1 },
+        { "model": "crate-stack", "x": 50, "y": 33, "turn": 0 },
+        { "model": "workbench", "x": 27.1, "y": 6.55, "turn": 0 },
+        { "model": "cabinet", "x": 29.55, "y": 6.4, "turn": 0 },
+        { "model": "workbench", "x": 32.35, "y": 6.55, "turn": 0 },
+        { "model": "gas-bottles", "x": 33.85, "y": 6.3, "turn": 0 },
+        { "model": "console", "x": 35.4, "y": 12.3, "turn": 1 },
+        { "model": "console", "x": 26.05, "y": 13.4, "turn": 2 },
+        { "model": "gas-bottles", "x": 33.15, "y": 13.7, "turn": 2 },
+        { "model": "workbench", "x": 29.5, "y": 9.5, "turn": 3 },
+        { "model": "machine", "x": 45.35, "y": 6.7, "turn": 0 },
+        { "model": "fuse-box", "x": 46.85, "y": 6.4, "turn": 0 },
+        { "model": "workbench", "x": 49.3, "y": 6.55, "turn": 0 },
+        { "model": "metal-shelf", "x": 52.5, "y": 6.4, "turn": 0 },
+        { "model": "metal-shelf", "x": 54.55, "y": 6.4, "turn": 0 },
+        { "model": "machine", "x": 57.3, "y": 10.3, "turn": 1 },
+        { "model": "machine", "x": 57.3, "y": 12.35, "turn": 1 },
+        { "model": "fuse-box", "x": 45.1, "y": 15.6, "turn": 2 },
+        { "model": "workbench", "x": 47, "y": 10.5, "turn": 3 },
+        { "model": "workbench", "x": 54.5, "y": 13, "turn": 1 },
+        { "model": "workbench", "x": 52.5, "y": 13, "turn": 3 },
+        { "model": "plant", "x": 24.95, "y": 28.4, "turn": 0 },
+        { "model": "cabinet", "x": 25.75, "y": 28.4, "turn": 0 },
+        { "model": "lockers", "x": 31.75, "y": 28.4, "turn": 0 },
+        { "model": "plant", "x": 32.6, "y": 32.05, "turn": 1 },
+        { "model": "board", "x": 25.2, "y": 35.7, "turn": 2 },
+        { "model": "plant", "x": 27.35, "y": 35.6, "turn": 2 },
+        { "model": "cabinet", "x": 24.4, "y": 30, "turn": 3 },
+        { "model": "desk", "x": 27, "y": 32, "turn": 1 },
+        { "model": "desk", "x": 30, "y": 31, "turn": 0 },
+        { "model": "desk", "x": 29, "y": 33.5, "turn": 1 },
+        { "model": "bunk", "x": 39.4, "y": 30.6, "turn": 0 },
+        { "model": "stove", "x": 44.95, "y": 30.55, "turn": 0 },
+        { "model": "bunk", "x": 47.4, "y": 31.45, "turn": 1 },
+        { "model": "lockers", "x": 47.6, "y": 33.3, "turn": 1 },
+        { "model": "lockers", "x": 41.15, "y": 35.6, "turn": 2 },
+        { "model": "bunk", "x": 42.95, "y": 35.4, "turn": 2 },
+        { "model": "bunk", "x": 45.85, "y": 35.4, "turn": 2 },
+        { "model": "bunk", "x": 38.6, "y": 33.35, "turn": 3 },
+        { "model": "big-table", "x": 42, "y": 33, "turn": 3 },
+        { "model": "pine", "x": 18.5, "y": 4, "turn": 0 },
+        { "model": "pine", "x": 36, "y": 36, "turn": 0 },
+        { "model": "pine", "x": 13, "y": 3, "turn": 0 },
+        { "model": "pine", "x": 6, "y": 6.5, "turn": 0 },
+        { "model": "pine", "x": 1.5, "y": 19.5, "turn": 3 },
+        { "model": "pine", "x": 9.5, "y": 23, "turn": 0 },
+        { "model": "pine", "x": 40.5, "y": 18, "turn": 2 },
+        { "model": "pine", "x": 33.5, "y": 44.5, "turn": 1 },
+        { "model": "pine", "x": 31.5, "y": 18, "turn": 3 },
+        { "model": "pine", "x": 3, "y": 25, "turn": 0 },
+        { "model": "pine", "x": 13.5, "y": 8.5, "turn": 3 },
+        { "model": "pine", "x": 8.5, "y": 7, "turn": 3 },
+        { "model": "pine", "x": 1.5, "y": 10.5, "turn": 3 },
+        { "model": "pine", "x": 38, "y": 11.5, "turn": 2 },
+        { "model": "pine", "x": 46, "y": 45, "turn": 3 },
+        { "model": "pine", "x": 19.5, "y": 12, "turn": 1 },
+        { "model": "pine", "x": 12, "y": 5.5, "turn": 0 },
+        { "model": "pine", "x": 27, "y": 21.5, "turn": 2 },
+        { "model": "pine", "x": 4.5, "y": 31, "turn": 2 },
+        { "model": "pine", "x": 52, "y": 19.5, "turn": 0 },
+        { "model": "pine", "x": 39.5, "y": 26.5, "turn": 3 },
+        { "model": "pine", "x": 7.5, "y": 11, "turn": 2 },
+        { "model": "pine", "x": 35.5, "y": 41.5, "turn": 0 },
+        { "model": "pine", "x": 59.5, "y": 23, "turn": 0 },
+        { "model": "pine", "x": 8, "y": 13, "turn": 2 },
+        { "model": "pine", "x": 27.5, "y": 45, "turn": 3 },
+        { "model": "bush", "x": 3.5, "y": 18.5, "turn": 3 },
+        { "model": "bush", "x": 32.5, "y": 42.5, "turn": 2 },
+        { "model": "bush", "x": 9, "y": 35, "turn": 3 },
+        { "model": "bush", "x": 6, "y": 4, "turn": 2 },
+        { "model": "bush", "x": 6, "y": 8.5, "turn": 1 },
+        { "model": "bush", "x": 52, "y": 26, "turn": 0 },
+        { "model": "bush", "x": 26, "y": 18, "turn": 3 },
+        { "model": "bush", "x": 54.5, "y": 43.5, "turn": 2 },
+        { "model": "bush", "x": 7, "y": 33.5, "turn": 0 },
+        { "model": "bush", "x": 54, "y": 35, "turn": 3 },
+        { "model": "rock", "x": 48, "y": 27, "turn": 2 },
+        { "model": "rock", "x": 60, "y": 29.5, "turn": 1 },
+        { "model": "rock", "x": 3.5, "y": 21.5, "turn": 3 },
+        { "model": "rock", "x": 20, "y": 42, "turn": 2 },
+        { "model": "rock", "x": 7, "y": 22.5, "turn": 3 },
+        { "model": "crate", "x": 19, "y": 40, "turn": 0 },
+        { "model": "crate", "x": 22, "y": 44.5, "turn": 2 },
+        { "model": "crate", "x": 52, "y": 35, "turn": 0 },
+        { "model": "crate", "x": 49.5, "y": 35.5, "turn": 1 },
+        { "model": "crate", "x": 5.5, "y": 11.5, "turn": 1 },
+        { "model": "crate", "x": 42.5, "y": 14, "turn": 0 },
+        { "model": "hedgehog", "x": 56.5, "y": 21, "turn": 3 },
+        { "model": "hedgehog", "x": 1, "y": 32, "turn": 1 },
+        { "model": "hedgehog", "x": 9, "y": 2.5, "turn": 3 },
+        { "model": "hedgehog", "x": 53.5, "y": 1, "turn": 2 }
+      ]
+    }
+  ],
+  "guards": [
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 19.5, "y": 24, "wait": 0, "facing": 180 }], "followers": 0 },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 22.5, "y": 15.5, "wait": 4 }, { "level": 0, "x": 37.5, "y": 15.5, "wait": 4 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 12, "y": 8, "wait": 3 }, { "level": 0, "x": 12, "y": 34, "wait": 4 }],
+      "followers": 0
+    },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 26, "y": 11, "wait": 9, "facing": 180 }, { "level": 0, "x": 33, "y": 12.4, "wait": 3, "facing": 90 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 42, "y": 17.6, "wait": 4 },
+        { "level": 0, "x": 58, "y": 17.6, "wait": 4 },
+        { "level": 0, "x": 58, "y": 28.5, "wait": 4 },
+        { "level": 0, "x": 42, "y": 28.5, "wait": 4 }
+      ],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 46, "y": 14, "wait": 5 }, { "level": 0, "x": 56, "y": 8, "wait": 5 }],
+      "followers": 0
+    },
+    {
+      "kind": "sentry",
+      "patrol": [{ "level": 0, "x": 26, "y": 26.8, "wait": 8, "facing": 90 }, { "level": 0, "x": 32, "y": 26.8, "wait": 7, "facing": 0 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 23, "y": 37.5, "wait": 3 }, { "level": 0, "x": 58.5, "y": 37.5, "wait": 3 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 64, "y": 6, "wait": 3 }, { "level": 0, "x": 64, "y": 38, "wait": 3 }],
+      "followers": 0
+    },
+    {
+      "kind": "sentry",
+      "patrol": [
+        { "level": 0, "x": 60.5, "y": 21.5, "wait": 8, "facing": 180 },
+        { "level": 0, "x": 60.5, "y": 16, "wait": 6, "facing": 270 }
+      ],
+      "followers": 0
+    }
+  ],
+  "vehicles": [
+    {
+      "model": "motorcycle",
+      "patrol": [{ "level": 0, "x": 16, "y": 4, "wait": 5 }, { "level": 0, "x": 16, "y": 42, "wait": 5 }],
+      "crew": [{ "kind": "patroller", "facing": 0 }, { "kind": "patroller", "facing": 180 }]
+    }
+  ],
+  "alarms": [{ "level": 0, "x": 22.5, "y": 12.5 }, { "level": 0, "x": 37, "y": 29 }],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Voler les enregistrements du laboratoire", "en": "Steal the laboratory recordings" },
+      "optional": false,
+      "item": "tapes",
+      "at": { "level": 0, "x": 34.6, "y": 7.5 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Voler les plans", "en": "Steal the plans" },
+      "optional": false,
+      "item": "blueprints",
+      "at": { "level": 0, "x": 31.5, "y": 34.5 }
+    },
+    {
+      "kind": "destroy",
+      "name": { "fr": "Détruire la fusée d’essai", "en": "Destroy the test rocket" },
+      "optional": false,
+      "target": { "level": 0, "x": 48.5, "y": 23.5, "model": "missile", "turn": 1 }
+    },
+    { "kind": "quiet", "name": { "fr": "Aucune alarme", "en": "No alarm" }, "optional": true }
+  ],
+  "restricted": [{ "level": 0, "shape": { "x": 44, "y": 6, "width": 14, "height": 10 } }],
+  "reinforcements": { "entry": { "level": 0, "x": 16, "y": 44 }, "count": 4 },
+  "extraction": { "level": 0, "shape": { "x": 58, "y": 41, "width": 7, "height": 4.5 } }
+}

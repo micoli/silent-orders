@@ -1,0 +1,284 @@
+{
+  "format": 1,
+  "id": "stadium",
+  "name": { "fr": "La finale", "en": "The final" },
+  "era": "2020s",
+  "ground": "concrete",
+  "light": "night",
+  "width": 66,
+  "height": 46,
+  "rank": 132,
+  "briefing": {
+    "fr": "Trois heures avant la finale, le résultat est déjà écrit. Le téléphone de l’arbitre, le contrat des parieurs et les images du vestiaire prouvent tout : prenez-les avant le coup d’envoi.",
+    "en": "Three hours before the final, the result has already been written. The referee’s laptop, the gamblers’ contract and the dressing-room footage prove it all: take them before kick-off."
+  },
+  "context": {
+    "fr": "Commentaire en direct, enregistré par erreur la veille du match.\n\n« Et c’est le but ! À la quatre-vingt-neuvième, comme prévu ! Quel suspense ! » Silence. « On la refait avec plus de surprise ? »\n\n« Et c’est le but ! À la quatre-vingt-neuvième ! Personne ne s’y attendait ! » Silence. « Parfait. Tu veux un sandwich ? Demain on n’aura pas le temps, il y a les prolongations. »",
+    "en": "Live commentary, recorded by mistake on the day before the match.\n\n“And it’s a goal! In the eighty-ninth minute, just as planned! What suspense!” Silence. “Shall we do it again with more surprise?”\n\n“And it’s a goal! In the eighty-ninth minute! Nobody saw it coming!” Silence. “Perfect. Want a sandwich? We won’t have time tomorrow, there’s extra time.”"
+  },
+  "par": 330,
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 3, "y": 3 } },
+    { "specialist": "marksman", "start": { "level": 0, "x": 5, "y": 3 } },
+    { "specialist": "spy", "start": { "level": 0, "x": 3, "y": 5.5 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "name": "referees", "shape": { "x": 14, "y": 8, "width": 10, "height": 7 }, "floor": "carpet" },
+        { "name": "players’ tunnel", "shape": { "x": 26, "y": 8, "width": 14, "height": 6 }, "floor": "tile" },
+        { "name": "dressing room", "shape": { "x": 42, "y": 8, "width": 10, "height": 7 }, "floor": "tile" },
+        { "name": "hospitality", "shape": { "x": 14, "y": 32, "width": 11, "height": 7 }, "floor": "carpet" },
+        { "name": "video room", "shape": { "x": 40, "y": 32, "width": 11, "height": 7 }, "floor": "metal" }
+      ],
+      "surfaces": [
+        { "kind": "grass", "shape": { "x": 18, "y": 17, "width": 30, "height": 12 } },
+        { "kind": "road", "shape": { "x": 0, "y": 41, "width": 66, "height": 4 } },
+        { "kind": "road", "shape": { "x": 58, "y": 0, "width": 5, "height": 41 } }
+      ],
+      "walls": [
+        { "from": [11, 5], "to": [55, 5] },
+        { "from": [55, 5], "to": [55, 17] },
+        { "from": [11, 5], "to": [11, 17] },
+        { "from": [11, 29], "to": [11, 40.5] },
+        { "from": [11, 40.5], "to": [24, 40.5] },
+        { "from": [30, 40.5], "to": [55, 40.5] },
+        { "from": [55, 40.5], "to": [55, 29] }
+      ],
+      "doors": [
+        { "from": [18, 15], "to": [19.5, 15] },
+        { "from": [24, 10], "to": [24, 11.5] },
+        { "from": [26, 10], "to": [26, 11.5] },
+        { "from": [32, 14], "to": [34.5, 14] },
+        { "from": [40, 10], "to": [40, 11.5] },
+        { "from": [46, 15], "to": [47.5, 15] },
+        { "from": [18, 32], "to": [20, 32] },
+        { "from": [25, 35], "to": [25, 36.5] },
+        { "from": [40, 34], "to": [40, 35.5] },
+        { "from": [45, 32], "to": [46.5, 32] },
+        { "from": [30, 5], "to": [33, 5] },
+        { "from": [42, 10], "to": [42, 11.5] },
+        { "from": [14, 35], "to": [14, 36.5] }
+      ],
+      "furniture": [
+        { "model": "bench", "x": 24, "y": 16, "turn": 0 },
+        { "model": "bench", "x": 42, "y": 16, "turn": 0 },
+        { "model": "bench", "x": 24, "y": 30.2, "turn": 0 },
+        { "model": "bench", "x": 42, "y": 30.2, "turn": 0 },
+        { "model": "film-camera", "x": 33, "y": 30.4, "turn": 0 },
+        { "model": "film-camera", "x": 16.6, "y": 23, "turn": 0 },
+        { "model": "billboard", "x": 26, "y": 17, "turn": 0 },
+        { "model": "billboard", "x": 40, "y": 17, "turn": 0 },
+        { "model": "crate-stack", "x": 12.6, "y": 20, "turn": 1 },
+        { "model": "crate-stack", "x": 12.6, "y": 27, "turn": 1 },
+        { "model": "crate-stack", "x": 53.4, "y": 20, "turn": 1 },
+        { "model": "crate-stack", "x": 53.4, "y": 27, "turn": 1 },
+        { "model": "crate-stack", "x": 29, "y": 34, "turn": 1 },
+        { "model": "crate-stack", "x": 37, "y": 36, "turn": 1 },
+        { "model": "planter", "x": 33, "y": 33, "turn": 0 },
+        { "model": "bus", "x": 24, "y": 43, "turn": 1 },
+        { "model": "van", "x": 61, "y": 12, "turn": 0 },
+        { "model": "crate-long", "x": 12.4, "y": 12, "turn": 1 },
+        { "model": "vending-machine", "x": 53.8, "y": 9, "turn": 0 },
+        { "model": "computer-desk", "x": 17.75, "y": 8.55, "turn": 0 },
+        { "model": "computer-desk", "x": 19.55, "y": 8.55, "turn": 0 },
+        { "model": "computer-desk", "x": 21.4, "y": 8.55, "turn": 0 },
+        { "model": "plant", "x": 14.85, "y": 14.6, "turn": 2 },
+        { "model": "cabinet", "x": 21, "y": 14.6, "turn": 2 },
+        { "model": "shelf", "x": 22.5, "y": 14.65, "turn": 2 },
+        { "model": "shelf", "x": 14.35, "y": 11.45, "turn": 3 },
+        { "model": "cabinet", "x": 14.4, "y": 12.95, "turn": 3 },
+        { "model": "computer-desk", "x": 18.5, "y": 12.5, "turn": 1 },
+        { "model": "armchair", "x": 27.1, "y": 8.55, "turn": 0 },
+        { "model": "sofa", "x": 29.45, "y": 8.55, "turn": 0 },
+        { "model": "board", "x": 32.35, "y": 8.3, "turn": 0 },
+        { "model": "armchair", "x": 36.3, "y": 8.55, "turn": 0 },
+        { "model": "sofa", "x": 37.75, "y": 8.55, "turn": 0 },
+        { "model": "board", "x": 27.25, "y": 13.7, "turn": 2 },
+        { "model": "sofa", "x": 29.25, "y": 13.45, "turn": 2 },
+        { "model": "armchair", "x": 37.35, "y": 13.45, "turn": 2 },
+        { "model": "planter", "x": 36.5, "y": 10.5, "turn": 0 },
+        { "model": "plant", "x": 44.35, "y": 8.4, "turn": 0 },
+        { "model": "lockers", "x": 46.3, "y": 8.4, "turn": 0 },
+        { "model": "lockers", "x": 47.95, "y": 8.4, "turn": 0 },
+        { "model": "plant", "x": 51.6, "y": 12.85, "turn": 1 },
+        { "model": "plant", "x": 42.75, "y": 14.6, "turn": 2 },
+        { "model": "cabinet", "x": 43.6, "y": 14.6, "turn": 2 },
+        { "model": "hospital-bed", "x": 49, "y": 12, "turn": 0 },
+        { "model": "hospital-bed", "x": 45.5, "y": 11.5, "turn": 2 },
+        { "model": "armchair", "x": 15, "y": 32.55, "turn": 0 },
+        { "model": "plant", "x": 23.65, "y": 32.4, "turn": 0 },
+        { "model": "plant", "x": 20.6, "y": 38.6, "turn": 2 },
+        { "model": "sofa", "x": 21.9, "y": 38.45, "turn": 2 },
+        { "model": "plant", "x": 23.25, "y": 38.6, "turn": 2 },
+        { "model": "plant", "x": 23.85, "y": 38.6, "turn": 2 },
+        { "model": "roulette-table", "x": 17, "y": 35.5, "turn": 2 },
+        { "model": "cabinet", "x": 42.4, "y": 32.4, "turn": 0 },
+        { "model": "cabinet", "x": 48.25, "y": 32.4, "turn": 0 },
+        { "model": "console", "x": 50.4, "y": 33.85, "turn": 1 },
+        { "model": "fuse-box", "x": 50.6, "y": 36.25, "turn": 1 },
+        { "model": "fuse-box", "x": 42.15, "y": 38.6, "turn": 2 },
+        { "model": "console", "x": 44.1, "y": 38.4, "turn": 2 },
+        { "model": "fuse-box", "x": 46, "y": 38.6, "turn": 2 },
+        { "model": "servers", "x": 42.5, "y": 35, "turn": 2 },
+        { "model": "lamppost", "x": 63.5, "y": 9.5, "turn": 3 },
+        { "model": "lamppost", "x": 8, "y": 40, "turn": 3 },
+        { "model": "lamppost", "x": 18.5, "y": 1, "turn": 1 },
+        { "model": "lamppost", "x": 7, "y": 31, "turn": 3 },
+        { "model": "lamppost", "x": 4, "y": 29, "turn": 3 },
+        { "model": "lamppost", "x": 48.5, "y": 2.5, "turn": 0 },
+        { "model": "crate", "x": 47.5, "y": 23.5, "turn": 2 },
+        { "model": "crate", "x": 26, "y": 27.5, "turn": 1 },
+        { "model": "crate", "x": 39.5, "y": 24.5, "turn": 3 },
+        { "model": "crate", "x": 44, "y": 2.5, "turn": 3 },
+        { "model": "crate", "x": 32.5, "y": 35.5, "turn": 3 },
+        { "model": "crate", "x": 49.5, "y": 26, "turn": 0 },
+        { "model": "planter", "x": 45, "y": 22.5, "turn": 2 },
+        { "model": "planter", "x": 18.5, "y": 19, "turn": 1 },
+        { "model": "planter", "x": 26.5, "y": 37, "turn": 1 },
+        { "model": "planter", "x": 36, "y": 38.5, "turn": 2 },
+        { "model": "planter", "x": 50, "y": 19.5, "turn": 0 },
+        { "model": "planter", "x": 18.5, "y": 29, "turn": 0 },
+        { "model": "bench", "x": 23.5, "y": 25, "turn": 2 },
+        { "model": "bench", "x": 37, "y": 23, "turn": 0 },
+        { "model": "bench", "x": 14.5, "y": 17, "turn": 0 },
+        { "model": "bench", "x": 9, "y": 14.5, "turn": 1 },
+        { "model": "tree", "x": 31.5, "y": 26.5, "turn": 3 },
+        { "model": "tree", "x": 7, "y": 23, "turn": 0 },
+        { "model": "tree", "x": 6, "y": 33.5, "turn": 1 },
+        { "model": "tree", "x": 42.5, "y": 25.5, "turn": 1 },
+        { "model": "tree", "x": 29, "y": 37.5, "turn": 3 },
+        { "model": "tree", "x": 32.5, "y": 2, "turn": 1 },
+        { "model": "tree", "x": 20, "y": 1.5, "turn": 1 },
+        { "model": "tree", "x": 39, "y": 22, "turn": 2 },
+        { "model": "dustbin", "x": 17.5, "y": 25.5, "turn": 1 },
+        { "model": "dustbin", "x": 25, "y": 1.5, "turn": 1 },
+        { "model": "dustbin", "x": 5.5, "y": 7, "turn": 1 }
+      ]
+    }
+  ],
+  "guards": [
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 16, "y": 16.2, "wait": 4 }, { "level": 0, "x": 50, "y": 16.2, "wait": 4 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 28, "y": 10, "wait": 7 }, { "level": 0, "x": 37, "y": 12, "wait": 7 }],
+      "followers": 0
+    },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 25, "y": 9, "wait": 8, "facing": 180 }, { "level": 0, "x": 25, "y": 13, "wait": 6, "facing": 90 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 53.6, "y": 10, "wait": 8, "facing": 90 },
+        { "level": 0, "x": 53.6, "y": 14.6, "wait": 6, "facing": 90 }
+      ],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 14, "y": 31, "wait": 4 }, { "level": 0, "x": 52, "y": 31, "wait": 4 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 13, "y": 18, "wait": 4 }, { "level": 0, "x": 13, "y": 38, "wait": 4 }],
+      "followers": 0
+    },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 17, "y": 33.6, "wait": 8, "facing": 0 }, { "level": 0, "x": 22.6, "y": 33.6, "wait": 6, "facing": 0 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 38.6, "y": 33, "wait": 4 }, { "level": 0, "x": 38.6, "y": 39, "wait": 4 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 52.6, "y": 18, "wait": 4 }, { "level": 0, "x": 52.6, "y": 38, "wait": 4 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 42, "y": 37, "wait": 8, "facing": 0 }, { "level": 0, "x": 48.6, "y": 34, "wait": 6, "facing": 270 }],
+      "followers": 0
+    },
+    {
+      "kind": "sentry",
+      "patrol": [
+        { "level": 0, "x": 31.5, "y": 3.6, "wait": 8, "facing": 270 },
+        { "level": 0, "x": 26, "y": 3.6, "wait": 6, "facing": 180 }
+      ],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 8, "y": 8, "wait": 4 }, { "level": 0, "x": 8, "y": 38, "wait": 4 }],
+      "followers": 0
+    }
+  ],
+  "cameras": [
+    { "level": 0, "x": 24.2, "y": 13, "facing": 0, "sweep": 60 },
+    { "level": 0, "x": 55.2, "y": 23, "facing": 0, "sweep": 90 },
+    { "level": 0, "x": 39.8, "y": 36.6, "facing": 180, "sweep": 70 }
+  ],
+  "drones": [
+    {
+      "patrol": [
+        { "level": 0, "x": 22, "y": 21, "wait": 4 },
+        { "level": 0, "x": 44, "y": 21, "wait": 4 },
+        { "level": 0, "x": 44, "y": 26, "wait": 4 },
+        { "level": 0, "x": 22, "y": 26, "wait": 4 }
+      ]
+    }
+  ],
+  "vehicles": [
+    {
+      "model": "police-car",
+      "patrol": [{ "level": 0, "x": 60.5, "y": 17, "wait": 7 }, { "level": 0, "x": 60.5, "y": 38, "wait": 7 }],
+      "crew": [{ "kind": "patroller", "facing": 0 }, { "kind": "patroller", "facing": 0 }]
+    }
+  ],
+  "alarms": [{ "level": 0, "x": 35.8, "y": 15.2 }, { "level": 0, "x": 36.6, "y": 31 }],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Voler l’ordinateur de l’arbitre", "en": "Steal the referee’s laptop" },
+      "optional": false,
+      "item": "laptop",
+      "at": { "level": 0, "x": 15.3, "y": 9.4 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre les images du vestiaire", "en": "Take the dressing-room footage" },
+      "optional": false,
+      "item": "film",
+      "at": { "level": 0, "x": 50.7, "y": 9.4 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre le contrat des parieurs", "en": "Take the gamblers’ contract" },
+      "optional": false,
+      "item": "documents",
+      "at": { "level": 0, "x": 15.3, "y": 37.6 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre les clés de la régie", "en": "Take the video room keys" },
+      "optional": true,
+      "item": "key",
+      "at": { "level": 0, "x": 49.8, "y": 37.8 }
+    },
+    { "kind": "quiet", "name": { "fr": "Aucune alarme", "en": "No alarm" }, "optional": true }
+  ],
+  "reinforcements": { "entry": { "level": 0, "x": 60.5, "y": 2 }, "count": 3 },
+  "extraction": { "level": 0, "shape": { "x": 2, "y": 36, "width": 5, "height": 4.5 } }
+}

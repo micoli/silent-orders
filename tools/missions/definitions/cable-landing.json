@@ -1,0 +1,152 @@
+{
+  "id": "cable-landing",
+  "name": { "fr": "Là où l’océan parle", "en": "Where the ocean talks" },
+  "era": "2020s",
+  "ground": "sand",
+  "light": "dusk",
+  "width": 64,
+  "height": 44,
+  "briefing": {
+    "fr": "Le câble qui relie deux continents sort de la mer sur une plage sans nom. Quelqu’un y a branché une dérivation. Remontez-le, arrachez l’appareil et trouvez qui écoute.",
+    "en": "The cable linking two continents comes out of the sea on a beach with no name. Somebody has plugged a tap into it. Follow it up, tear the device out and find out who is listening."
+  },
+  "context": {
+    "fr": "Tickets d’assistance de la station.\n\n« n° 881 : latence de 3 millisecondes. Fermé : normal. »\n« n° 882 : latence de 3 millisecondes, seulement la nuit. Fermé : normal. »\n« n° 883 : latence de 3 millisecondes, seulement sur les courriels du ministère. Fermé par : utilisateur inconnu. »\n\n« n° 884 : qui est utilisateur inconnu ? Fermé : normal. »",
+    "en": "Support tickets from the station.\n\n“No. 881: 3 milliseconds of latency. Closed: normal.”\n“No. 882: 3 milliseconds of latency, only at night. Closed: normal.”\n“No. 883: 3 milliseconds of latency, only on the ministry’s email. Closed by: unknown user.”\n\n“No. 884: who is unknown user? Closed: normal.”"
+  },
+  "team": [
+    { "specialist": "diver", "start": { "level": 0, "x": 3, "y": 41 } },
+    { "specialist": "sapper", "start": { "level": 0, "x": 3, "y": 3 } },
+    { "specialist": "technician", "start": { "level": 0, "x": 5, "y": 3 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "type": "tech", "name": "landing station", "shape": { "x": 24, "y": 10, "width": 11, "height": 8 } },
+        { "type": "modern", "name": "operator", "shape": { "x": 38, "y": 10, "width": 9, "height": 7 } },
+        { "type": "workshop", "name": "power", "shape": { "x": 38, "y": 21, "width": 10, "height": 7 } },
+        { "type": "home", "name": "keeper", "shape": { "x": 12, "y": 20, "width": 7, "height": 6 } }
+      ],
+      "surfaces": [
+        { "kind": "water", "shape": { "x": 7, "y": 30, "width": 57, "height": 14 } },
+        { "kind": "wood", "shape": { "x": 27, "y": 30, "width": 3, "height": 7 } },
+        { "kind": "road", "shape": { "x": 0, "y": 4, "width": 64, "height": 3 } },
+        { "kind": "dirt", "shape": { "x": 50, "y": 7, "width": 4, "height": 23 } }
+      ],
+      "fences": [
+        { "from": [21, 8], "to": [52, 8] },
+        { "from": [52, 8], "to": [52, 28.5] },
+        { "from": [21, 28.5], "to": [26.5, 28.5] },
+        { "from": [30.5, 28.5], "to": [52, 28.5] },
+        { "from": [21, 8], "to": [21, 28.5] }
+      ],
+      "doors": [
+        { "from": [28, 18], "to": [30, 18] },
+        { "from": [35, 13], "to": [35, 14.5] },
+        { "from": [38, 12], "to": [38, 13.5] },
+        { "from": [41, 17], "to": [42.5, 17], "locked": true },
+        { "from": [41, 21], "to": [42.5, 21] },
+        { "from": [38, 24], "to": [38, 25.5] },
+        { "from": [21, 14], "to": [21, 17] },
+        { "from": [52, 16], "to": [52, 19] },
+        { "from": [15, 26], "to": [16.5, 26] },
+        { "from": [19, 22], "to": [19, 23.5] },
+        { "from": [24, 13], "to": [24, 14.5] },
+        { "from": [33, 8], "to": [36, 8] }
+      ],
+      "furniture": [
+        { "model": "satellite-dish", "x": 31, "y": 24 },
+        { "model": "hvac", "x": 23, "y": 20, "turn": 1 },
+        { "model": "crate-stack", "x": 36.4, "y": 18.6, "turn": 1 },
+        { "model": "crate-stack", "x": 36.4, "y": 27, "turn": 1 },
+        { "model": "crate-stack", "x": 50.4, "y": 13, "turn": 1 },
+        { "model": "crate-stack", "x": 50.4, "y": 25, "turn": 1 },
+        { "model": "crate-stack", "x": 25, "y": 26.6 },
+        { "model": "cable-reel", "x": 33, "y": 21 },
+        { "model": "cable-reel", "x": 27, "y": 21.4 },
+        { "model": "boat", "x": 20, "y": 33, "turn": 1 },
+        { "model": "rock", "x": 10, "y": 28 },
+        { "model": "big-rock", "x": 8, "y": 14 },
+        { "model": "crate-long", "x": 47, "y": 18.8 },
+        { "model": "van", "x": 58, "y": 12 },
+        { "model": "generator", "x": 34, "y": 26.8 },
+        { "model": "crate-stack", "x": 22.4, "y": 11, "turn": 1 }
+      ],
+      "scatter": [
+        { "model": "palm", "count": 20 },
+        { "model": "rock", "count": 12 },
+        { "model": "bush", "count": 10 },
+        { "model": "big-rock", "count": 3 },
+        { "model": "cable-reel", "count": 3 },
+        { "model": "crate", "count": 5 }
+      ]
+    }
+  ],
+  "guards": [
+    {
+      "kind": "sentry",
+      "patrol": [{ "level": 0, "x": 29, "y": 29.4, "wait": 8, "facing": 90 }, { "level": 0, "x": 29, "y": 33.6, "wait": 7, "facing": 180 }]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 23, "y": 19.4, "wait": 4 }, { "level": 0, "x": 50.4, "y": 19.4, "wait": 4 }] },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 23.5, "y": 9, "wait": 8, "facing": 270 }, { "level": 0, "x": 26, "y": 9, "wait": 6, "facing": 270 }]
+    },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 40, "y": 15, "wait": 8, "facing": 0 }, { "level": 0, "x": 45, "y": 15, "wait": 6, "facing": 270 }]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 37, "y": 9.4, "wait": 4 }, { "level": 0, "x": 37, "y": 27, "wait": 4 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 49.6, "y": 9.6, "wait": 4 }, { "level": 0, "x": 49.6, "y": 27, "wait": 4 }] },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 40, "y": 27, "wait": 8, "facing": 180 }, { "level": 0, "x": 40, "y": 22.4, "wait": 7, "facing": 180 }]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 24, "y": 27.4, "wait": 4 }, { "level": 0, "x": 34, "y": 24, "wait": 4 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 20, "y": 28, "wait": 4 }, { "level": 0, "x": 14, "y": 28, "wait": 4 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 54.6, "y": 10, "wait": 4 }, { "level": 0, "x": 54.6, "y": 27, "wait": 4 }] },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 14, "y": 22, "wait": 8, "facing": 90 }, { "level": 0, "x": 17, "y": 24, "wait": 6, "facing": 180 }]
+    }
+  ],
+  "vehicles": [
+    {
+      "model": "pickup",
+      "patrol": [{ "level": 0, "x": 14, "y": 5.5, "wait": 7 }, { "level": 0, "x": 60, "y": 5.5, "wait": 7 }],
+      "crew": [{}, {}, { "facing": 180 }]
+    }
+  ],
+  "cameras": [{ "level": 0, "x": 35, "y": 16.4, "facing": 300, "sweep": 50 }, { "level": 0, "x": 47.2, "y": 12, "facing": 0, "sweep": 70 }],
+  "drones": [{ "patrol": [{ "level": 0, "x": 40, "y": 33, "wait": 5 }, { "level": 0, "x": 56, "y": 33, "wait": 5 }] }],
+  "alarms": [{ "level": 0, "x": 31.6, "y": 19 }, { "level": 0, "x": 48.6, "y": 20 }],
+  "reinforcements": { "entry": { "level": 0, "x": 62, "y": 5.5 }, "count": 3 },
+  "objectives": [
+    {
+      "kind": "destroy",
+      "name": { "fr": "Détruire la dérivation", "en": "Destroy the tap" },
+      "target": { "level": 0, "x": 33, "y": 11.2, "model": "servers" }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Trouver qui écoute", "en": "Find out who is listening" },
+      "item": "laptop",
+      "at": { "level": 0, "x": 45.8, "y": 11.3 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre la clé de la salle électrique", "en": "Take the key of the power room" },
+      "item": "key",
+      "at": { "level": 0, "x": 46.8, "y": 22.3 }
+    }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 2, "y": 22, "width": 6, "height": 7 } },
+  "walkthrough": [
+    { "who": "diver", "drown": 0 },
+    { "who": "technician", "disable": { "alarm": 0 } },
+    { "who": "technician", "disable": { "lock": 0 } },
+    { "who": "technician", "take": 1 },
+    { "who": "diver", "take": 2 },
+    { "who": "sapper", "charge": 0 }
+  ]
+}

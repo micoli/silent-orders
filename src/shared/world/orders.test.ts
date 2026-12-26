@@ -3,6 +3,7 @@ import { missionProblems } from '../mission/check'
 import { planOf } from '../mission/mission.fixture'
 import { findPath } from '../space/path'
 import type { Ability, Target } from './commands'
+import { doubtOf } from './guardMind'
 import { TICK_SECONDS } from './rules'
 import { World } from './world'
 import { at, run, sentry, worldOf } from './world.fixture'
@@ -74,6 +75,8 @@ describe('the spy', () => {
     const close = dressed({ guards: [sentry(11, 5, 0, 'officer')] })
     run(close, 1.8)
     expect(close.specialists[0]!.uniform).toBe('guard')
+    expect(doubtOf(close, close.guards[0]!)).toBeGreaterThan(0.8)
+    expect(doubtOf(away, away.guards[0]!)).toBe(0)
     run(close, 0.5)
     expect(close.specialists[0]!.uniform).toBeNull()
     expect(close.guards[0]!.state).toBe('alert')

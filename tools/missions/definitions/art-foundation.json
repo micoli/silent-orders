@@ -1,0 +1,183 @@
+{
+  "id": "art-foundation",
+  "name": { "fr": "La fondation de verre", "en": "The glass foundation" },
+  "era": "2020s",
+  "ground": "grass",
+  "light": "night",
+  "width": 60,
+  "height": 46,
+  "briefing": {
+    "fr": "Une milliardaire expose des tableaux pillés pendant la guerre sous l’étiquette « provenance inconnue ». Passez par le toit, reprenez la toile et l’esquisse, et trouvez la facture qui dit tout.",
+    "en": "A billionaire is showing paintings looted in the war under the label “provenance unknown”. Go in by the roof, take back the canvas and the sketch, and find the invoice that says it all."
+  },
+  "context": {
+    "fr": "Livre d’or de l’exposition.\n\n« Magnifique lumière. » — un visiteur\n« Belle scénographie, toilettes propres. » — une famille\n« Le tableau de la salle 3 était au-dessus du piano, chez nous, rue des Rosiers. Le clou est resté. » — E., 91 ans\n\nRéponse de la fondation, imprimée : « Merci de votre visite ! Notez-nous en cinq étoiles. »",
+    "en": "Exhibition guest book.\n\n“Wonderful light.” — a visitor\n“Beautifully laid out, clean toilets.” — a family\n“The painting in room 3 used to hang over our piano, in rue des Rosiers. The nail is still there.” — E., aged 91\n\nReply from the foundation, printed: “Thank you for your visit! Please give us five stars.”"
+  },
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 3, "y": 3 } },
+    { "specialist": "technician", "start": { "level": 0, "x": 5, "y": 3 } },
+    { "specialist": "marksman", "start": { "level": 0, "x": 3, "y": 5.5 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "type": "museum", "name": "room one", "shape": { "x": 20, "y": 12, "width": 13, "height": 9 } },
+        { "type": "museum", "name": "room two", "shape": { "x": 33, "y": 12, "width": 11, "height": 9 } },
+        { "type": "hall", "name": "atrium", "shape": { "x": 24, "y": 21, "width": 14, "height": 7 } },
+        { "type": "modern", "name": "curator", "shape": { "x": 38, "y": 21, "width": 10, "height": 7 } }
+      ],
+      "surfaces": [
+        { "kind": "water", "shape": { "x": 12, "y": 30, "width": 34, "height": 4 } },
+        { "kind": "concrete", "shape": { "x": 28, "y": 28, "width": 5, "height": 9 } },
+        { "kind": "road", "shape": { "x": 0, "y": 37, "width": 60, "height": 5 } },
+        { "kind": "tile", "shape": { "x": 16, "y": 9, "width": 32, "height": 3 } },
+        { "kind": "dirt", "shape": { "x": 52, "y": 0, "width": 4, "height": 37 } }
+      ],
+      "walls": [{ "from": [14, 7], "to": [50, 7] }, { "from": [14, 7], "to": [14, 28] }, { "from": [50, 7], "to": [50, 28] }],
+      "doors": [
+        { "from": [29, 28], "to": [32, 28] },
+        { "from": [33, 15], "to": [33, 16.5] },
+        { "from": [26, 21], "to": [28, 21] },
+        { "from": [38, 24], "to": [38, 25.5] },
+        { "from": [44, 15], "to": [44, 16.5], "locked": true },
+        { "from": [20, 16], "to": [20, 17.5] },
+        { "from": [40, 21], "to": [41.5, 21] },
+        { "from": [48, 23], "to": [48, 24.5] },
+        { "from": [24, 12], "to": [26, 12] },
+        { "from": [14, 14], "to": [14, 17] },
+        { "from": [50, 18], "to": [50, 20] },
+        { "from": [30, 7], "to": [33, 7] }
+      ],
+      "furniture": [
+        { "model": "statue", "x": 22, "y": 10.4 },
+        { "model": "statue", "x": 36, "y": 10.4 },
+        { "model": "hedge", "x": 16, "y": 24, "turn": 1 },
+        { "model": "hedge", "x": 16, "y": 18, "turn": 1 },
+        { "model": "crate-stack", "x": 46.4, "y": 13, "turn": 1 },
+        { "model": "crate-stack", "x": 46.4, "y": 20, "turn": 1 },
+        { "model": "crate-stack", "x": 18, "y": 13, "turn": 1 },
+        { "model": "crate-stack", "x": 20.6, "y": 26 },
+        { "model": "statue", "x": 40, "y": 31.4 },
+        { "model": "black-car", "x": 20, "y": 43.8, "turn": 1 },
+        { "model": "bench", "x": 26, "y": 36 },
+        { "model": "bench", "x": 35, "y": 36 },
+        { "model": "hedge", "x": 8, "y": 16 },
+        { "model": "hedge", "x": 8, "y": 24 },
+        { "model": "planter", "x": 34.5, "y": 29.2 },
+        { "model": "planter", "x": 26.5, "y": 29.2 },
+        { "model": "crate-long", "x": 49, "y": 26, "turn": 1 },
+        { "model": "vending-machine", "x": 21.6, "y": 22.2 }
+      ],
+      "scatter": [
+        { "model": "tree", "count": 26 },
+        { "model": "hedge", "count": 8 },
+        { "model": "bush", "count": 12 },
+        { "model": "bench", "count": 4 },
+        { "model": "statue", "count": 2 },
+        { "model": "lamppost", "count": 4 }
+      ]
+    },
+    {
+      "rooms": [
+        { "type": "museum", "name": "room three", "shape": { "x": 20, "y": 12, "width": 14, "height": 9 } },
+        { "type": "archive", "name": "archive", "shape": { "x": 34, "y": 12, "width": 10, "height": 9 } }
+      ],
+      "doors": [{ "from": [34, 15], "to": [34, 16.5] }]
+    }
+  ],
+  "links": [
+    { "kind": "climb", "from": { "level": 0, "x": 19.2, "y": 14 }, "to": { "level": 1, "x": 20.8, "y": 14 } },
+    { "kind": "stairs", "from": { "level": 0, "x": 36, "y": 19.6 }, "to": { "level": 1, "x": 32, "y": 19.6 } }
+  ],
+  "guards": [
+    {
+      "kind": "sentry",
+      "patrol": [{ "level": 0, "x": 30.5, "y": 29.4, "wait": 8, "facing": 90 }, { "level": 0, "x": 30.5, "y": 35, "wait": 7, "facing": 90 }]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 22, "y": 14, "wait": 8, "facing": 0 }, { "level": 0, "x": 30, "y": 18, "wait": 7, "facing": 180 }]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 35, "y": 14, "wait": 8, "facing": 0 }, { "level": 0, "x": 41.6, "y": 18, "wait": 6, "facing": 180 }]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 16, "y": 10.4, "wait": 4 }, { "level": 0, "x": 48, "y": 10.4, "wait": 4 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 26, "y": 24, "wait": 7 }, { "level": 0, "x": 36, "y": 26, "wait": 7 }] },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 40, "y": 23, "wait": 8, "facing": 0 }, { "level": 0, "x": 45.6, "y": 26, "wait": 6, "facing": 180 }]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 45.6, "y": 10, "wait": 4 },
+        { "level": 0, "x": 45.6, "y": 19.6, "wait": 4 },
+        { "level": 0, "x": 49, "y": 19.6, "wait": 4 }
+      ]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 1, "x": 23, "y": 18, "wait": 8, "facing": 0 }, { "level": 1, "x": 31, "y": 14.6, "wait": 7, "facing": 180 }]
+    },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 1, "x": 36, "y": 18.6, "wait": 8, "facing": 90 }, { "level": 1, "x": 41, "y": 18.6, "wait": 6, "facing": 0 }]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 17.4, "y": 12, "wait": 4 }, { "level": 0, "x": 17.4, "y": 27, "wait": 4 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 22, "y": 35, "wait": 4 }, { "level": 0, "x": 42, "y": 35, "wait": 4 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 9, "y": 8, "wait": 4 }, { "level": 0, "x": 9, "y": 28, "wait": 4 }] }
+  ],
+  "vehicles": [
+    {
+      "model": "pickup",
+      "patrol": [{ "level": 0, "x": 14, "y": 39.5, "wait": 7 }, { "level": 0, "x": 56, "y": 39.5, "wait": 7 }],
+      "crew": [{}, {}, { "facing": 180 }]
+    }
+  ],
+  "cameras": [
+    { "level": 0, "x": 38, "y": 22, "facing": 180, "sweep": 80 },
+    { "level": 0, "x": 44, "y": 13, "facing": 0, "sweep": 60 },
+    { "level": 1, "x": 33.8, "y": 12.6, "facing": 180, "sweep": 60 }
+  ],
+  "drones": [
+    {
+      "patrol": [
+        { "level": 0, "x": 20, "y": 24, "wait": 5 },
+        { "level": 0, "x": 20, "y": 32, "wait": 5 },
+        { "level": 0, "x": 44, "y": 33, "wait": 5 }
+      ]
+    }
+  ],
+  "alarms": [{ "level": 0, "x": 30, "y": 22 }, { "level": 0, "x": 49, "y": 22 }],
+  "reinforcements": { "entry": { "level": 0, "x": 54, "y": 2 }, "count": 3 },
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Reprendre la toile", "en": "Take back the canvas" },
+      "item": "painting",
+      "at": { "level": 1, "x": 27, "y": 13 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Reprendre l’esquisse", "en": "Take back the sketch" },
+      "item": "blueprints",
+      "at": { "level": 0, "x": 42.8, "y": 13.3 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre la facture", "en": "Take the invoice" },
+      "item": "documents",
+      "at": { "level": 1, "x": 42.8, "y": 13.3 }
+    }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 1.5, "y": 29, "width": 6, "height": 6 } },
+  "walkthrough": [
+    { "who": "technician", "disable": { "alarm": 1 } },
+    { "who": "technician", "disable": { "lock": 0 } },
+    { "who": "technician", "take": 1 },
+    { "who": "infiltrator", "take": 0 },
+    { "who": "infiltrator", "take": 2 }
+  ]
+}

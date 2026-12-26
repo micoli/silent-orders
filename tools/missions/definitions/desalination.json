@@ -1,0 +1,169 @@
+{
+  "id": "desalination",
+  "name": { "fr": "L’eau de l’émirat", "en": "The emirate’s water" },
+  "era": "2020s",
+  "ground": "sand",
+  "light": "day",
+  "width": 68,
+  "height": 46,
+  "briefing": {
+    "fr": "Une usine de dessalement ferme ses vannes au village voisin pour en vendre l’eau en bouteille. Arrivez par la mer, détruisez la pompe d’embouteillage et rapportez les relevés et la vraie analyse.",
+    "en": "A desalination plant is shutting its valves to the next village to sell the water in bottles. Come in from the sea, destroy the bottling pump and bring back the meter readings and the real analysis."
+  },
+  "context": {
+    "fr": "Étiquette d’une bouteille d’eau, versions successives.\n\n« Eau de mer dessalée. » Refusé par le marketing.\n« Eau née de l’océan. » Refusé par le service juridique.\n« Eau. » Refusé : trop honnête.\n« RIEN. L’eau, réinventée. » Validé.\n\nAu village, un enfant a gardé une bouteille vide. Il la pose sous le robinet chaque matin et regarde.",
+    "en": "Label of a water bottle, successive versions.\n\n“Desalinated sea water.” Rejected by marketing.\n“Water born of the ocean.” Rejected by legal.\n“Water.” Rejected: too honest.\n“NOTHING. Water, reinvented.” Approved.\n\nIn the village a child has kept an empty bottle. Every morning they put it under the tap and watch."
+  },
+  "team": [
+    { "specialist": "diver", "start": { "level": 0, "x": 3, "y": 3 } },
+    { "specialist": "sapper", "start": { "level": 0, "x": 3, "y": 42 } },
+    { "specialist": "marksman", "start": { "level": 0, "x": 5, "y": 43 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "type": "factory", "name": "bottling", "shape": { "x": 26, "y": 18, "width": 13, "height": 8 } },
+        { "type": "lab", "name": "laboratory", "shape": { "x": 44, "y": 18, "width": 10, "height": 7 } },
+        { "type": "modern", "name": "meters", "shape": { "x": 44, "y": 30, "width": 9, "height": 7 } },
+        { "type": "workshop", "name": "filters", "shape": { "x": 26, "y": 31, "width": 11, "height": 7 } }
+      ],
+      "surfaces": [
+        { "kind": "water", "shape": { "x": 6, "y": 0, "width": 62, "height": 12 } },
+        { "kind": "concrete", "shape": { "x": 30, "y": 6, "width": 4, "height": 6 } },
+        { "kind": "concrete", "shape": { "x": 22, "y": 13, "width": 36, "height": 4 } },
+        { "kind": "road", "shape": { "x": 0, "y": 41, "width": 68, "height": 4 } },
+        { "kind": "road", "shape": { "x": 61, "y": 12, "width": 4, "height": 29 } }
+      ],
+      "fences": [
+        { "from": [20, 13.5], "to": [20, 39] },
+        { "from": [20, 39], "to": [57, 39] },
+        { "from": [57, 39], "to": [57, 13.5] },
+        { "from": [20, 13.5], "to": [29.5, 13.5] },
+        { "from": [34.5, 13.5], "to": [57, 13.5] }
+      ],
+      "doors": [
+        { "from": [31, 18], "to": [33, 18] },
+        { "from": [39, 21], "to": [39, 22.5] },
+        { "from": [44, 20], "to": [44, 21.5] },
+        { "from": [48, 25], "to": [49.5, 25] },
+        { "from": [47, 30], "to": [48.5, 30] },
+        { "from": [44, 33], "to": [44, 34.5] },
+        { "from": [30, 31], "to": [32, 31] },
+        { "from": [37, 34], "to": [37, 35.5] },
+        { "from": [57, 26], "to": [57, 29] },
+        { "from": [26, 21], "to": [26, 22.5] },
+        { "from": [26, 34], "to": [26, 35.5] },
+        { "from": [38, 39], "to": [41, 39] },
+        { "from": [32, 26], "to": [34, 26] }
+      ],
+      "furniture": [
+        { "model": "pipes", "x": 24, "y": 15.6 },
+        { "model": "pipes", "x": 40, "y": 15.6 },
+        { "model": "tank-fuel", "x": 23, "y": 22 },
+        { "model": "tank-fuel", "x": 23, "y": 28 },
+        { "model": "crate-stack", "x": 41.4, "y": 19, "turn": 1 },
+        { "model": "crate-stack", "x": 41.4, "y": 29, "turn": 1 },
+        { "model": "crate-stack", "x": 55.4, "y": 22, "turn": 1 },
+        { "model": "crate-stack", "x": 55.4, "y": 34, "turn": 1 },
+        { "model": "pallet", "x": 34, "y": 28.4 },
+        { "model": "crate-stack", "x": 29, "y": 28.6 },
+        { "model": "crate-stack", "x": 39, "y": 37 },
+        { "model": "vat", "x": 50, "y": 27.8 },
+        { "model": "boat", "x": 14, "y": 8, "turn": 1 },
+        { "model": "acacia", "x": 10, "y": 24 },
+        { "model": "acacia", "x": 12, "y": 34 },
+        { "model": "crate-long", "x": 40, "y": 33, "turn": 1 },
+        { "model": "tanker-truck", "x": 53, "y": 28, "turn": 1 }
+      ],
+      "scatter": [
+        { "model": "palm", "count": 18 },
+        { "model": "rock", "count": 12 },
+        { "model": "cactus", "count": 8 },
+        { "model": "bush", "count": 8 },
+        { "model": "pallet", "count": 5 },
+        { "model": "barrels", "count": 4 }
+      ]
+    }
+  ],
+  "guards": [
+    {
+      "kind": "sentry",
+      "patrol": [
+        { "level": 0, "x": 30.5, "y": 8.6, "wait": 8, "facing": 180 },
+        { "level": 0, "x": 30.5, "y": 11.6, "wait": 7, "facing": 0 }
+      ]
+    },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 11, "y": 29, "facing": 120 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 22, "y": 17, "wait": 4 }, { "level": 0, "x": 55, "y": 17, "wait": 4 }] },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 36.6, "y": 24.6, "wait": 7, "facing": 0 }, { "level": 0, "x": 36.6, "y": 20, "wait": 7, "facing": 0 }]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 42, "y": 17, "wait": 4 }, { "level": 0, "x": 42, "y": 37, "wait": 4 }] },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 46, "y": 20, "wait": 8, "facing": 0 }, { "level": 0, "x": 51.6, "y": 22.6, "wait": 6, "facing": 90 }]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 46, "y": 28, "wait": 4 }, { "level": 0, "x": 26, "y": 27.8, "wait": 4 }] },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 54.2, "y": 31, "wait": 8, "facing": 0 }, { "level": 0, "x": 54.2, "y": 36, "wait": 6, "facing": 0 }]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 28, "y": 36, "wait": 8, "facing": 0 }, { "level": 0, "x": 34, "y": 33, "wait": 7, "facing": 0 }]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 55.4, "y": 16, "wait": 4 }, { "level": 0, "x": 55.4, "y": 37, "wait": 4 }] },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 23, "y": 30.6, "wait": 4 },
+        { "level": 0, "x": 23, "y": 37.6, "wait": 3 },
+        { "level": 0, "x": 42, "y": 37.8, "wait": 4 }
+      ]
+    },
+    {
+      "kind": "sentry",
+      "patrol": [{ "level": 0, "x": 58.6, "y": 24, "wait": 8, "facing": 0 }, { "level": 0, "x": 58.6, "y": 31, "wait": 7, "facing": 0 }]
+    }
+  ],
+  "vehicles": [
+    {
+      "model": "pickup",
+      "patrol": [{ "level": 0, "x": 63, "y": 15, "wait": 7 }, { "level": 0, "x": 63, "y": 38, "wait": 7 }],
+      "crew": [{}, {}, { "facing": 90 }]
+    }
+  ],
+  "cameras": [{ "level": 0, "x": 39, "y": 24.4, "facing": 0, "sweep": 70 }, { "level": 0, "x": 53.2, "y": 33, "facing": 0, "sweep": 70 }],
+  "drones": [{ "patrol": [{ "level": 0, "x": 30, "y": 42, "wait": 5 }, { "level": 0, "x": 54, "y": 43, "wait": 5 }] }],
+  "alarms": [{ "level": 0, "x": 40.6, "y": 24 }, { "level": 0, "x": 43, "y": 28.6 }],
+  "reinforcements": { "entry": { "level": 0, "x": 63, "y": 43 }, "count": 3 },
+  "objectives": [
+    {
+      "kind": "destroy",
+      "name": { "fr": "Détruire la pompe d’embouteillage", "en": "Destroy the bottling pump" },
+      "target": { "level": 0, "x": 29, "y": 20.6, "model": "machine" }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre la vraie analyse", "en": "Take the real analysis" },
+      "item": "vial",
+      "at": { "level": 0, "x": 52.7, "y": 19.3 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Voler les relevés", "en": "Steal the meter readings" },
+      "item": "documents",
+      "at": { "level": 0, "x": 51.8, "y": 31.3 }
+    }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 2, "y": 15, "width": 6, "height": 6 } },
+  "walkthrough": [
+    { "who": "marksman", "snipe": 1 },
+    { "who": "diver", "drown": 0 },
+    { "who": "marksman", "take": 2 },
+    { "who": "sapper", "cut": [20, 24] },
+    { "who": "sapper", "charge": 0 },
+    { "who": "diver", "take": 1 }
+  ]
+}

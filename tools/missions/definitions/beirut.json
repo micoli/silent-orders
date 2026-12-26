@@ -1,0 +1,168 @@
+{
+  "id": "beirut",
+  "name": { "fr": "Le bar du Saint-Georges", "en": "The bar of the Saint George" },
+  "era": "cold-war",
+  "ground": "concrete",
+  "light": "dusk",
+  "width": 60,
+  "height": 44,
+  "briefing": {
+    "fr": "Beyrouth, 1974. Au bar du grand hôtel, chaque tabouret appartient à un service secret. Un acheteur d’armes loge au premier : prenez son contrat, l’argent et les photos avant que la note ne soit réglée.",
+    "en": "Beirut, 1974. At the bar of the grand hotel every stool belongs to a secret service. An arms buyer is staying on the first floor: take the contract, the money and the photographs before the bill is settled."
+  },
+  "context": {
+    "fr": "Consignes du barman à son remplaçant.\n\n« Tabouret 3 : ne boit pas, demande un reçu. Tabouret 5 : boit, n’écoute plus. Tabouret 7 : fait semblant de boire, arrose la plante. Changer la plante tous les quinze jours. »\n\n« Si quelqu’un demande ce que tu as entendu, réponds : la mer. Si on insiste, fais payer la mer. »",
+    "en": "Instructions from the barman to his stand-in.\n\n“Stool 3: doesn’t drink, asks for a receipt. Stool 5: drinks, has stopped listening. Stool 7: pretends to drink, waters the plant. Change the plant every fortnight.”\n\n“If anyone asks what you heard, say: the sea. If they insist, charge them for the sea.”"
+  },
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 3, "y": 3 } },
+    { "specialist": "spy", "start": { "level": 0, "x": 5, "y": 3 } },
+    { "specialist": "marksman", "start": { "level": 0, "x": 3, "y": 5.5 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "type": "bar", "name": "bar", "shape": { "x": 18, "y": 12, "width": 11, "height": 9 } },
+        { "type": "hall", "name": "lobby", "shape": { "x": 29, "y": 12, "width": 10, "height": 9 } },
+        { "type": "kitchen", "name": "kitchen", "shape": { "x": 18, "y": 21, "width": 9, "height": 6 } },
+        { "type": "casino", "name": "gaming room", "shape": { "x": 39, "y": 12, "width": 9, "height": 9 } }
+      ],
+      "surfaces": [
+        { "kind": "water", "shape": { "x": 0, "y": 34, "width": 48, "height": 10 } },
+        { "kind": "wood", "shape": { "x": 24, "y": 34, "width": 4, "height": 7 } },
+        { "kind": "road", "shape": { "x": 0, "y": 7, "width": 60, "height": 3 } },
+        { "kind": "tile", "shape": { "x": 27, "y": 24, "width": 20, "height": 8 } },
+        { "kind": "water", "shape": { "x": 32, "y": 26, "width": 10, "height": 4 } }
+      ],
+      "walls": [{ "from": [14, 30], "to": [26, 30] }, { "from": [14, 11], "to": [14, 30] }, { "from": [50, 11], "to": [50, 31] }],
+      "doors": [
+        { "from": [32, 12], "to": [35, 12] },
+        { "from": [29, 16], "to": [29, 17.5] },
+        { "from": [39, 15], "to": [39, 16.5] },
+        { "from": [23, 21], "to": [24.5, 21] },
+        { "from": [27, 23], "to": [27, 24.5] },
+        { "from": [33, 21], "to": [35.5, 21] },
+        { "from": [48, 17], "to": [48, 18.5] },
+        { "from": [43, 21], "to": [44.5, 21] },
+        { "from": [50, 24], "to": [50, 26] },
+        { "from": [14, 24], "to": [14, 26] },
+        { "from": [18, 15], "to": [18, 16.5] },
+        { "from": [18, 23], "to": [18, 24.5] }
+      ],
+      "furniture": [
+        { "model": "black-car", "x": 27, "y": 5, "turn": 1 },
+        { "model": "taxi", "x": 38, "y": 5, "turn": 1 },
+        { "model": "planter", "x": 31, "y": 10.8 },
+        { "model": "planter", "x": 37, "y": 10.8 },
+        { "model": "cafe-table", "x": 29.6, "y": 29 },
+        { "model": "cafe-table", "x": 44.6, "y": 27.4 },
+        { "model": "palm", "x": 30, "y": 32 },
+        { "model": "palm", "x": 44, "y": 32 },
+        { "model": "crate-stack", "x": 16, "y": 20, "turn": 1 },
+        { "model": "crate-stack", "x": 16, "y": 28, "turn": 1 },
+        { "model": "crate-long", "x": 28.6, "y": 22.6 },
+        { "model": "sofa", "x": 46, "y": 23 },
+        { "model": "boat", "x": 20, "y": 37 },
+        { "model": "boat", "x": 32, "y": 37, "turn": 1 },
+        { "model": "kiosk", "x": 53, "y": 16 },
+        { "model": "crate-stack", "x": 48.8, "y": 29, "turn": 1 },
+        { "model": "planter", "x": 41, "y": 22.8 },
+        { "model": "lamppost", "x": 22, "y": 10.8 }
+      ],
+      "scatter": [
+        { "model": "palm", "count": 12 },
+        { "model": "planter", "count": 5 },
+        { "model": "lamppost", "count": 5 },
+        { "model": "bench", "count": 5 },
+        { "model": "bush", "count": 5 },
+        { "model": "dustbin", "count": 3 }
+      ]
+    },
+    {
+      "rooms": [
+        { "type": "home", "name": "suite 101", "shape": { "x": 18, "y": 12, "width": 10, "height": 9 } },
+        { "type": "home", "name": "suite 104", "shape": { "x": 34, "y": 12, "width": 12, "height": 9 } },
+        { "type": "hall", "name": "landing", "shape": { "x": 28, "y": 12, "width": 6, "height": 9 } }
+      ],
+      "doors": [{ "from": [28, 15], "to": [28, 16.5] }, { "from": [34, 17], "to": [34, 18.5] }]
+    }
+  ],
+  "links": [
+    { "kind": "stairs", "from": { "level": 0, "x": 30.6, "y": 19.6 }, "to": { "level": 1, "x": 30.6, "y": 15.6 } },
+    { "kind": "climb", "from": { "level": 0, "x": 49, "y": 14 }, "to": { "level": 1, "x": 45, "y": 14 } },
+    { "kind": "ladder", "from": { "level": 0, "x": 17.2, "y": 18 }, "to": { "level": 1, "x": 19, "y": 18 } }
+  ],
+  "guards": [
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 9, "y": 29, "facing": 120 }] },
+    {
+      "kind": "sentry",
+      "patrol": [
+        { "level": 0, "x": 33.5, "y": 10.6, "wait": 8, "facing": 270 },
+        { "level": 0, "x": 29, "y": 10.6, "wait": 6, "facing": 180 }
+      ]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 20, "y": 14, "wait": 7 }, { "level": 0, "x": 26, "y": 18.6, "wait": 7 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 36, "y": 14, "wait": 7 }, { "level": 0, "x": 36.6, "y": 19, "wait": 7 }] },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 41, "y": 14, "wait": 8, "facing": 90 }, { "level": 0, "x": 46, "y": 19, "wait": 7, "facing": 180 }]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 16, "y": 14, "wait": 4 }, { "level": 0, "x": 16, "y": 27, "wait": 4 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 29, "y": 25, "wait": 4 }, { "level": 0, "x": 47.4, "y": 25, "wait": 4 }] },
+    {
+      "kind": "officer",
+      "patrol": [
+        { "level": 1, "x": 32.4, "y": 13.4, "wait": 8, "facing": 90 },
+        { "level": 1, "x": 32.4, "y": 19.6, "wait": 7, "facing": 180 }
+      ]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 1, "x": 37, "y": 14, "wait": 8, "facing": 180 }, { "level": 1, "x": 43, "y": 19, "wait": 7, "facing": 270 }]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 1, "x": 20, "y": 19.6, "wait": 8, "facing": 270 }, { "level": 1, "x": 25.6, "y": 14, "wait": 7, "facing": 0 }]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 52, "y": 12, "wait": 4 }, { "level": 0, "x": 52, "y": 30, "wait": 4 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 28, "y": 32.6, "wait": 4 }, { "level": 0, "x": 47, "y": 32.6, "wait": 4 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 21, "y": 24, "wait": 8 }, { "level": 0, "x": 25.6, "y": 24, "wait": 6 }] }
+  ],
+  "vehicles": [
+    {
+      "model": "police-car",
+      "patrol": [{ "level": 0, "x": 12, "y": 8.5, "wait": 6 }, { "level": 0, "x": 55, "y": 8.5, "wait": 7 }],
+      "crew": [{}, {}]
+    }
+  ],
+  "cameras": [{ "level": 0, "x": 39, "y": 19.6, "facing": 180, "sweep": 70 }],
+  "alarms": [{ "level": 0, "x": 38, "y": 22.4 }, { "level": 0, "x": 28, "y": 10.8 }],
+  "reinforcements": { "entry": { "level": 0, "x": 58, "y": 8.5 }, "count": 3 },
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Voler le contrat", "en": "Steal the contract" },
+      "item": "briefcase",
+      "at": { "level": 1, "x": 44.8, "y": 20 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre l’argent au casino", "en": "Take the money from the gaming room" },
+      "item": "gold",
+      "at": { "level": 0, "x": 47, "y": 13.2 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre les photos de la suite 101", "en": "Take the photographs from suite 101" },
+      "item": "film",
+      "at": { "level": 1, "x": 19.2, "y": 13.4 }
+    }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 51, "y": 37, "width": 7, "height": 5.5 } },
+  "walkthrough": [
+    { "who": "marksman", "snipe": 0 },
+    { "who": "infiltrator", "take": 2 },
+    { "who": "infiltrator", "take": 0 },
+    { "who": "spy", "take": 1 }
+  ]
+}

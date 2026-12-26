@@ -1,0 +1,126 @@
+{
+  "id": "amsterdam-registry",
+  "name": { "fr": "Le registre d’Amsterdam", "en": "The Amsterdam registry" },
+  "era": "1943",
+  "ground": "concrete",
+  "light": "night",
+  "width": 60,
+  "height": 42,
+  "briefing": {
+    "fr": "Amsterdam, mars 1943. Un fichier contient le nom et l’adresse de toute la ville. Prenez un uniforme, ouvrez la porte de service, mettez le feu aux tiroirs et repartez avec les cartes vierges.",
+    "en": "Amsterdam, March 1943. One card index holds the name and address of the whole city. Take a uniform, open the back door, set fire to the drawers and leave with the blank cards."
+  },
+  "context": {
+    "fr": "Lettre d’un pompier à son frère, jamais postée.\n\n« Nous avons mis vingt-cinq minutes à trouver le tuyau. Il était dans le camion. Nous avons ensuite arrosé avec soin tout ce qui ne brûlait pas encore, surtout les fiches. »\n\n« Le capitaine nous a reproché d’avoir noyé les archives. Nous avons promis de faire moins bien la prochaine fois. »",
+    "en": "Letter from a fireman to his brother, never posted.\n\n“It took us twenty-five minutes to find the hose. It was on the engine. Then we carefully soaked everything that wasn’t burning yet, the index cards above all.”\n\n“The captain blamed us for drowning the archives. We promised to do worse next time.”"
+  },
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 2.5, "y": 2.5 } },
+    { "specialist": "spy", "start": { "level": 0, "x": 4.5, "y": 2.5 } },
+    { "specialist": "sapper", "start": { "level": 0, "x": 2.5, "y": 5 } },
+    { "specialist": "technician", "start": { "level": 0, "x": 2.5, "y": 7.5 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "type": "hall", "name": "counter hall", "shape": { "x": 14, "y": 9, "width": 11, "height": 9 } },
+        { "type": "archive", "name": "card index", "shape": { "x": 25, "y": 9, "width": 14, "height": 9 } },
+        { "type": "office", "name": "director", "shape": { "x": 14, "y": 18, "width": 9, "height": 8 } },
+        { "type": "store", "name": "blank cards", "shape": { "x": 28, "y": 18, "width": 11, "height": 8 } }
+      ],
+      "surfaces": [
+        { "kind": "road", "shape": { "x": 43, "y": 0, "width": 6, "height": 29 } },
+        { "kind": "water", "shape": { "x": 0, "y": 30, "width": 60, "height": 5 } },
+        { "kind": "concrete", "shape": { "x": 26, "y": 30, "width": 4, "height": 5 } },
+        { "kind": "concrete", "shape": { "x": 50, "y": 30, "width": 4, "height": 5 } }
+      ],
+      "doors": [
+        { "from": [18, 9], "to": [20, 9] },
+        { "from": [25, 12], "to": [25, 13.5] },
+        { "from": [14, 21], "to": [14, 22.5], "locked": true },
+        { "from": [23, 20], "to": [23, 21.5] },
+        { "from": [33, 18], "to": [34.5, 18] },
+        { "from": [18, 18], "to": [19.5, 18] },
+        { "from": [39, 21], "to": [39, 22.5] },
+        { "from": [32, 26], "to": [34, 26] }
+      ],
+      "furniture": [
+        { "model": "tram", "x": 55, "y": 12 },
+        { "model": "crate-stack", "x": 11, "y": 12, "turn": 1 },
+        { "model": "crate-stack", "x": 11, "y": 24, "turn": 1 },
+        { "model": "dustbin", "x": 41, "y": 15 },
+        { "model": "bench", "x": 20, "y": 28.6 },
+        { "model": "barrels", "x": 25.5, "y": 24 },
+        { "model": "planter", "x": 16, "y": 7.6 },
+        { "model": "planter", "x": 22, "y": 7.6 },
+        { "model": "boat", "x": 14, "y": 32.5, "turn": 1 },
+        { "model": "boat", "x": 40, "y": 32.5, "turn": 1 },
+        { "model": "crate", "x": 40.7, "y": 24.5 }
+      ],
+      "scatter": [
+        { "model": "tree", "count": 14 },
+        { "model": "lamppost", "count": 5 },
+        { "model": "crate", "count": 6 },
+        { "model": "dustbin", "count": 3 },
+        { "model": "bench", "count": 4 }
+      ]
+    }
+  ],
+  "guards": [
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 8, "y": 5, "wait": 3 }, { "level": 0, "x": 8, "y": 23, "wait": 5 }] },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 19, "y": 7.8, "facing": 270 }] },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 16, "y": 14, "wait": 7, "facing": 0 }, { "level": 0, "x": 22, "y": 11, "wait": 5, "facing": 180 }]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 27, "y": 16, "wait": 5 }, { "level": 0, "x": 37, "y": 10.5, "wait": 4 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 19, "y": 28.3, "wait": 4 }, { "level": 0, "x": 40, "y": 28.3, "wait": 4 }] },
+    {
+      "kind": "sentry",
+      "patrol": [{ "level": 0, "x": 41, "y": 20, "wait": 8, "facing": 0 }, { "level": 0, "x": 41, "y": 8, "wait": 6, "facing": 270 }]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 52, "y": 4, "wait": 3 }, { "level": 0, "x": 52, "y": 27, "wait": 3 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 22, "y": 37, "wait": 4 }, { "level": 0, "x": 48, "y": 37, "wait": 4 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 28, "y": 4, "wait": 4 }, { "level": 0, "x": 40, "y": 4, "wait": 4 }] }
+  ],
+  "vehicles": [
+    {
+      "model": "jeep",
+      "patrol": [{ "level": 0, "x": 46, "y": 4, "wait": 6 }, { "level": 0, "x": 46, "y": 25, "wait": 6 }],
+      "crew": [{}, { "facing": 100 }]
+    }
+  ],
+  "alarms": [{ "level": 0, "x": 12.7, "y": 17 }, { "level": 0, "x": 41.5, "y": 26.5 }],
+  "reinforcements": { "entry": { "level": 0, "x": 46, "y": 1.5 }, "count": 4 },
+  "objectives": [
+    {
+      "kind": "destroy",
+      "name": { "fr": "Brûler le fichier", "en": "Burn the card index" },
+      "target": { "level": 0, "x": 30, "y": 13.5, "model": "shelf" }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Emporter les cartes vierges", "en": "Take the blank cards" },
+      "item": "documents",
+      "at": { "level": 0, "x": 36.5, "y": 24 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre les clés du directeur", "en": "Take the director’s keys" },
+      "item": "key",
+      "at": { "level": 0, "x": 15.3, "y": 19.3 }
+    }
+  ],
+  "restricted": [{ "level": 0, "shape": { "x": 25, "y": 9, "width": 14, "height": 9 } }],
+  "extraction": { "level": 0, "shape": { "x": 54, "y": 37, "width": 5, "height": 4.5 } },
+  "walkthrough": [
+    { "who": "infiltrator", "knife": 0 },
+    { "who": "spy", "uniform": 0 },
+    { "who": "infiltrator", "hide": 0, "at": [2.5, 13] },
+    { "who": "technician", "disable": { "alarm": 0 } },
+    { "who": "technician", "disable": { "lock": 0 } },
+    { "who": "technician", "take": 2 },
+    { "who": "spy", "take": 1 },
+    { "who": "sapper", "charge": 0 }
+  ]
+}

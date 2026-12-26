@@ -1,0 +1,285 @@
+{
+  "format": 1,
+  "id": "bosphorus",
+  "name": { "fr": "Le yali du Bosphore", "en": "The yali on the Bosphorus" },
+  "era": "cold-war",
+  "ground": "grass",
+  "light": "night",
+  "width": 60,
+  "height": 46,
+  "rank": 151,
+  "briefing": {
+    "fr": "Istanbul, 1964. Dans une vieille maison de bois au bord de l’eau, un attaché naval compte les navires qui passent le détroit. Arrivez à la nage, forcez la porte du jardin et prenez ses carnets, son film et ses codes.",
+    "en": "Istanbul, 1964. In an old wooden house by the water a naval attaché counts the ships going through the strait. Swim in, force the garden door and take the notebooks, the film and the codes."
+  },
+  "context": {
+    "fr": "Carnet d’un pêcheur d’Üsküdar, dicté à sa fille.\n\n« L’étranger du yali me demande combien de bateaux gris cette nuit. Je réponds : sept. L’autre étranger, celui du café, me demande combien j’en ai annoncé au premier. Je réponds : sept aussi, mais plus cher. »\n\n« Le poisson, lui, ne demande rien. Il devient rare. »",
+    "en": "Notebook of a fisherman from Üsküdar, dictated to his daughter.\n\n“The foreigner in the yali asks me how many grey ships tonight. I say: seven. The other foreigner, the one at the café, asks me how many I told the first one. I say: seven as well, but dearer.”\n\n“The fish ask nothing. They are getting scarce.”"
+  },
+  "par": 480,
+  "team": [
+    { "specialist": "technician", "start": { "level": 0, "x": 3, "y": 4 } },
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 5, "y": 3 } },
+    { "specialist": "diver", "start": { "level": 0, "x": 3, "y": 42 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "name": "waterside parlour", "shape": { "x": 26, "y": 16, "width": 11, "height": 9 }, "floor": "carpet" },
+        { "name": "attaché", "shape": { "x": 37, "y": 16, "width": 8, "height": 9 }, "floor": "wood" },
+        { "name": "kitchen", "shape": { "x": 26, "y": 25, "width": 9, "height": 6 }, "floor": "tile" },
+        { "name": "boathouse", "shape": { "x": 12, "y": 12, "width": 7, "height": 6 }, "floor": "concrete" }
+      ],
+      "surfaces": [
+        { "kind": "water", "shape": { "x": 0, "y": 35, "width": 60, "height": 6 } },
+        { "kind": "water", "shape": { "x": 0, "y": 32, "width": 38, "height": 3 } },
+        { "kind": "water", "shape": { "x": 41, "y": 32, "width": 19, "height": 3 } },
+        { "kind": "wood", "shape": { "x": 38, "y": 29, "width": 3, "height": 6 } },
+        { "kind": "road", "shape": { "x": 0, "y": 0, "width": 60, "height": 3 } },
+        { "kind": "tile", "shape": { "x": 22, "y": 8, "width": 26, "height": 6 } },
+        { "kind": "road", "shape": { "x": 50, "y": 3, "width": 4, "height": 26 } }
+      ],
+      "walls": [{ "from": [20, 6], "to": [48, 6] }, { "from": [48, 6], "to": [48, 29] }, { "from": [20, 6], "to": [20, 29] }],
+      "doors": [
+        { "from": [30, 6], "to": [33, 6] },
+        { "from": [30, 16], "to": [32, 16] },
+        { "from": [37, 20], "to": [37, 21.5] },
+        { "from": [45, 18], "to": [45, 19.5], "locked": true },
+        { "from": [28, 25], "to": [29.5, 25] },
+        { "from": [35, 27], "to": [35, 28.5] },
+        { "from": [20, 20], "to": [20, 22] },
+        { "from": [48, 11], "to": [48, 13] },
+        { "from": [15, 18], "to": [16.5, 18] },
+        { "from": [26, 20], "to": [26, 21.5] },
+        { "from": [40, 25], "to": [41.5, 25] }
+      ],
+      "furniture": [
+        { "model": "fountain", "x": 34, "y": 10.6, "turn": 0 },
+        { "model": "hedge", "x": 25, "y": 12, "turn": 0 },
+        { "model": "hedge", "x": 29, "y": 12, "turn": 0 },
+        { "model": "hedge", "x": 39, "y": 12, "turn": 0 },
+        { "model": "hedge", "x": 43, "y": 12, "turn": 0 },
+        { "model": "black-car", "x": 41, "y": 9, "turn": 1 },
+        { "model": "crate-stack", "x": 22, "y": 18, "turn": 1 },
+        { "model": "crate-stack", "x": 22, "y": 27, "turn": 1 },
+        { "model": "boat", "x": 43.5, "y": 33.5, "turn": 1 },
+        { "model": "boat", "x": 14, "y": 34, "turn": 1 },
+        { "model": "statue", "x": 24, "y": 9, "turn": 0 },
+        { "model": "crate-stack", "x": 46.6, "y": 23, "turn": 1 },
+        { "model": "tree", "x": 10, "y": 24, "turn": 0 },
+        { "model": "crate-long", "x": 30, "y": 30.2, "turn": 0 },
+        { "model": "planter", "x": 36.5, "y": 30, "turn": 0 },
+        { "model": "crate-stack", "x": 14, "y": 21, "turn": 0 },
+        { "model": "jars", "x": 46.6, "y": 15, "turn": 1 },
+        { "model": "plant", "x": 28.35, "y": 16.4, "turn": 0 },
+        { "model": "armchair", "x": 35.1, "y": 16.55, "turn": 0 },
+        { "model": "armchair", "x": 36, "y": 16.55, "turn": 0 },
+        { "model": "shelf", "x": 36.65, "y": 23.85, "turn": 1 },
+        { "model": "plant", "x": 33.25, "y": 24.6, "turn": 2 },
+        { "model": "sofa", "x": 26.55, "y": 17.2, "turn": 3 },
+        { "model": "armchair", "x": 32, "y": 22.5, "turn": 1 },
+        { "model": "armchair", "x": 28, "y": 19.5, "turn": 2 },
+        { "model": "armchair", "x": 30.5, "y": 20.5, "turn": 2 },
+        { "model": "armchair", "x": 35, "y": 20.5, "turn": 2 },
+        { "model": "shelf", "x": 40.9, "y": 16.35, "turn": 0 },
+        { "model": "cabinet", "x": 44.6, "y": 22.2, "turn": 1 },
+        { "model": "desk", "x": 40, "y": 23, "turn": 1 },
+        { "model": "desk", "x": 42.5, "y": 19, "turn": 2 },
+        { "model": "kitchen", "x": 26.5, "y": 26.9, "turn": 3 },
+        { "model": "workbench", "x": 31.5, "y": 27.5, "turn": 0 },
+        { "model": "sacks", "x": 14.75, "y": 12.45, "turn": 0 },
+        { "model": "crate-stack", "x": 16.75, "y": 12.65, "turn": 0 },
+        { "model": "crate-stack", "x": 18.35, "y": 15.45, "turn": 1 },
+        { "model": "barrels", "x": 12.45, "y": 13.35, "turn": 3 },
+        { "model": "crate-stack", "x": 12.65, "y": 16, "turn": 3 },
+        { "model": "tree", "x": 50.5, "y": 42, "turn": 1 },
+        { "model": "tree", "x": 44.5, "y": 27.5, "turn": 1 },
+        { "model": "tree", "x": 45.5, "y": 12.5, "turn": 2 },
+        { "model": "tree", "x": 17.5, "y": 5, "turn": 1 },
+        { "model": "tree", "x": 9, "y": 17.5, "turn": 2 },
+        { "model": "tree", "x": 9, "y": 22, "turn": 1 },
+        { "model": "tree", "x": 53.5, "y": 30, "turn": 2 },
+        { "model": "tree", "x": 29.5, "y": 43, "turn": 3 },
+        { "model": "tree", "x": 6, "y": 10.5, "turn": 2 },
+        { "model": "tree", "x": 14, "y": 30, "turn": 0 },
+        { "model": "tree", "x": 14.5, "y": 27, "turn": 3 },
+        { "model": "tree", "x": 2.5, "y": 27.5, "turn": 0 },
+        { "model": "tree", "x": 55.5, "y": 7.5, "turn": 2 },
+        { "model": "tree", "x": 6.5, "y": 26.5, "turn": 2 },
+        { "model": "tree", "x": 12.5, "y": 26.5, "turn": 2 },
+        { "model": "tree", "x": 38.5, "y": 42, "turn": 2 },
+        { "model": "tree", "x": 58.5, "y": 5, "turn": 1 },
+        { "model": "tree", "x": 56.5, "y": 45, "turn": 1 },
+        { "model": "tree", "x": 7, "y": 8.5, "turn": 3 },
+        { "model": "tree", "x": 49.5, "y": 17.5, "turn": 3 },
+        { "model": "bush", "x": 18.5, "y": 25, "turn": 3 },
+        { "model": "bush", "x": 1.5, "y": 44.5, "turn": 3 },
+        { "model": "bush", "x": 55.5, "y": 13.5, "turn": 0 },
+        { "model": "bush", "x": 6, "y": 43, "turn": 0 },
+        { "model": "bush", "x": 39, "y": 34.5, "turn": 0 },
+        { "model": "bush", "x": 1, "y": 17, "turn": 1 },
+        { "model": "bush", "x": 54.5, "y": 15.5, "turn": 3 },
+        { "model": "bush", "x": 2, "y": 30.5, "turn": 2 },
+        { "model": "bush", "x": 24, "y": 29, "turn": 3 },
+        { "model": "bush", "x": 11.5, "y": 4, "turn": 3 },
+        { "model": "bush", "x": 10, "y": 44, "turn": 0 },
+        { "model": "bush", "x": 50, "y": 44.5, "turn": 0 },
+        { "model": "bush", "x": 59, "y": 26, "turn": 0 },
+        { "model": "bush", "x": 13, "y": 6.5, "turn": 3 },
+        { "model": "hedge", "x": 5.5, "y": 18, "turn": 2 },
+        { "model": "hedge", "x": 10, "y": 20.5, "turn": 2 },
+        { "model": "hedge", "x": 58, "y": 24, "turn": 0 },
+        { "model": "hedge", "x": 14.5, "y": 9, "turn": 1 },
+        { "model": "hedge", "x": 3.5, "y": 14.5, "turn": 0 },
+        { "model": "rock", "x": 57, "y": 42.5, "turn": 3 },
+        { "model": "rock", "x": 9.5, "y": 9, "turn": 0 },
+        { "model": "rock", "x": 11, "y": 29, "turn": 0 },
+        { "model": "rock", "x": 2, "y": 10, "turn": 0 },
+        { "model": "rock", "x": 6, "y": 13.5, "turn": 2 },
+        { "model": "rock", "x": 56.5, "y": 26.5, "turn": 2 },
+        { "model": "lamppost", "x": 43, "y": 3.5, "turn": 1 },
+        { "model": "lamppost", "x": 8.5, "y": 4, "turn": 0 },
+        { "model": "lamppost", "x": 6.5, "y": 45, "turn": 3 },
+        { "model": "lamppost", "x": 59, "y": 15.5, "turn": 0 },
+        { "model": "bench", "x": 17, "y": 7.5, "turn": 1 },
+        { "model": "bench", "x": 23, "y": 23, "turn": 0 },
+        { "model": "bench", "x": 57.5, "y": 21, "turn": 1 }
+      ]
+    },
+    {
+      "floors": [{ "x": 26, "y": 25, "width": 9, "height": 2 }],
+      "rooms": [
+        { "name": "observatory", "shape": { "x": 26, "y": 16, "width": 9, "height": 9 }, "floor": "wood" },
+        { "name": "bedrooms", "shape": { "x": 35, "y": 16, "width": 9, "height": 9 }, "floor": "wood" }
+      ],
+      "doors": [{ "from": [35, 19], "to": [35, 20.5] }],
+      "furniture": [
+        { "model": "board", "x": 29.2, "y": 16.3, "turn": 0 },
+        { "model": "fuse-box", "x": 31.7, "y": 16.4, "turn": 0 },
+        { "model": "cabinet", "x": 34.6, "y": 16.75, "turn": 1 },
+        { "model": "fuse-box", "x": 34.6, "y": 22.5, "turn": 1 },
+        { "model": "board", "x": 27.4, "y": 24.7, "turn": 2 },
+        { "model": "cabinet", "x": 29.8, "y": 24.6, "turn": 2 },
+        { "model": "board", "x": 31.25, "y": 24.7, "turn": 2 },
+        { "model": "cabinet", "x": 32.75, "y": 24.6, "turn": 2 },
+        { "model": "radio", "x": 34, "y": 24.5, "turn": 2 },
+        { "model": "fuse-box", "x": 26.4, "y": 19.55, "turn": 3 },
+        { "model": "radio", "x": 26.5, "y": 21.7, "turn": 3 },
+        { "model": "map-table", "x": 29.5, "y": 19, "turn": 1 },
+        { "model": "map-table", "x": 32.5, "y": 21.5, "turn": 3 },
+        { "model": "shelf", "x": 37, "y": 16.35, "turn": 0 },
+        { "model": "kitchen", "x": 43.5, "y": 20.45, "turn": 1 },
+        { "model": "armchair", "x": 43.45, "y": 24.05, "turn": 1 },
+        { "model": "plant", "x": 40.35, "y": 24.6, "turn": 2 },
+        { "model": "plant", "x": 40.95, "y": 24.6, "turn": 2 },
+        { "model": "big-table", "x": 39, "y": 22.5, "turn": 1 }
+      ]
+    }
+  ],
+  "links": [
+    { "kind": "stairs", "from": { "level": 0, "x": 43.4, "y": 17.4 }, "to": { "level": 1, "x": 39.6, "y": 17.4 } },
+    { "kind": "climb", "from": { "level": 0, "x": 27.5, "y": 31.5 }, "to": { "level": 1, "x": 28, "y": 26 } }
+  ],
+  "guards": [
+    {
+      "kind": "sentry",
+      "patrol": [
+        { "level": 0, "x": 37.2, "y": 31.5, "wait": 9, "facing": 90 },
+        { "level": 0, "x": 34.8, "y": 31.5, "wait": 5, "facing": 180 }
+      ],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 22, "y": 14.6, "wait": 4 }, { "level": 0, "x": 46, "y": 14, "wait": 4 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 29, "y": 18, "wait": 7 }, { "level": 0, "x": 35, "y": 23, "wait": 7 }],
+      "followers": 0
+    },
+    {
+      "kind": "officer",
+      "patrol": [
+        { "level": 0, "x": 38.6, "y": 27.4, "wait": 8, "facing": 270 },
+        { "level": 0, "x": 43, "y": 27.4, "wait": 6, "facing": 270 }
+      ],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 31, "y": 7.4, "wait": 4 },
+        { "level": 0, "x": 46.6, "y": 7.4, "wait": 3 },
+        { "level": 0, "x": 46.6, "y": 27, "wait": 4 }
+      ],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 21.4, "y": 8, "wait": 4 }, { "level": 0, "x": 21.4, "y": 30.6, "wait": 4 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 28, "y": 28, "wait": 7 }, { "level": 0, "x": 33, "y": 29.4, "wait": 6 }],
+      "followers": 0
+    },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 1, "x": 29, "y": 23, "wait": 8, "facing": 180 }, { "level": 1, "x": 33, "y": 18, "wait": 7, "facing": 90 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 1, "x": 37, "y": 18.6, "wait": 8 }, { "level": 1, "x": 42, "y": 23.4, "wait": 7 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 8, "y": 8, "wait": 4 }, { "level": 0, "x": 8, "y": 28, "wait": 4 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 23, "y": 4.4, "wait": 4 }, { "level": 0, "x": 46, "y": 4.4, "wait": 4 }],
+      "followers": 0
+    }
+  ],
+  "cameras": [{ "level": 0, "x": 33, "y": 15.8, "facing": 270, "sweep": 80 }],
+  "vehicles": [
+    {
+      "model": "police-car",
+      "patrol": [{ "level": 0, "x": 52, "y": 7, "wait": 6 }, { "level": 0, "x": 52, "y": 26, "wait": 6 }],
+      "crew": [{ "kind": "patroller", "facing": 0 }, { "kind": "patroller", "facing": 0 }]
+    }
+  ],
+  "alarms": [{ "level": 0, "x": 34, "y": 15 }, { "level": 0, "x": 46, "y": 27.6 }],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Voler les codes de l’attaché", "en": "Steal the attaché’s codes" },
+      "optional": false,
+      "item": "codebook",
+      "at": { "level": 0, "x": 38.4, "y": 23.9 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre les films du détroit", "en": "Take the films of the strait" },
+      "optional": false,
+      "item": "film",
+      "at": { "level": 1, "x": 27.2, "y": 17.4 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Voler les carnets de comptage", "en": "Steal the counting notebooks" },
+      "optional": false,
+      "item": "documents",
+      "at": { "level": 1, "x": 42.8, "y": 17.4 }
+    },
+    { "kind": "quiet", "name": { "fr": "Aucune alarme", "en": "No alarm" }, "optional": true }
+  ],
+  "reinforcements": { "entry": { "level": 0, "x": 58, "y": 1.5 }, "count": 3 },
+  "extraction": { "level": 0, "shape": { "x": 1.5, "y": 20, "width": 6, "height": 6 } }
+}

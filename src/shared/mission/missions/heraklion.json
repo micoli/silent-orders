@@ -1,0 +1,245 @@
+{
+  "format": 1,
+  "id": "heraklion",
+  "name": { "fr": "Les planeurs d’Héraklion", "en": "The gliders of Heraklion" },
+  "era": "1943",
+  "ground": "dirt",
+  "light": "night",
+  "width": 70,
+  "height": 44,
+  "rank": 107,
+  "briefing": {
+    "fr": "Crète, 1943. Trois chasseurs et un dépôt de carburant dorment entre les oliviers. Un tireur sur la colline, un sapeur dans l’herbe, un infiltré au poste : il ne doit rien décoller demain.",
+    "en": "Crete, 1943. Three fighters and a fuel dump sleep among the olive trees. A marksman on the hill, a sapper in the grass, an infiltrator at the command post: nothing must take off tomorrow."
+  },
+  "context": {
+    "fr": "Chanson de berger, notée en 1951 par une institutrice.\n\nElle raconte cinq hommes descendus de la montagne « avec des cailloux dans les poches et du feu dans les cailloux ». Le chien ne les a pas aboyés, « car ils sentaient le thym ».\n\nÀ la fin, le berger compte ses chèvres et trouve le compte juste. Il compte les avions et trouve le compte meilleur.",
+    "en": "A shepherd’s song, taken down in 1951 by a schoolteacher.\n\nIt tells of five men who came down the mountain “with stones in their pockets and fire in the stones”. The dog did not bark at them, “for they smelled of thyme”.\n\nAt the end the shepherd counts his goats and finds the number right. He counts the aeroplanes and finds the number better."
+  },
+  "par": 360,
+  "team": [
+    { "specialist": "marksman", "start": { "level": 0, "x": 3, "y": 40 } },
+    { "specialist": "sapper", "start": { "level": 0, "x": 5, "y": 41 } },
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 3, "y": 42.5 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "name": "command post", "shape": { "x": 40, "y": 5, "width": 9, "height": 7 }, "floor": "wood" },
+        { "name": "bomb store", "shape": { "x": 54, "y": 7, "width": 9, "height": 8 }, "floor": "concrete" },
+        { "name": "pilots", "shape": { "x": 28, "y": 5, "width": 9, "height": 7 }, "floor": "wood" }
+      ],
+      "surfaces": [
+        { "kind": "road", "shape": { "x": 10, "y": 20, "width": 56, "height": 6 } },
+        { "kind": "concrete", "shape": { "x": 22, "y": 28, "width": 40, "height": 8 } },
+        { "kind": "grass", "shape": { "x": 0, "y": 30, "width": 14, "height": 14 } }
+      ],
+      "fences": [
+        { "from": [18, 2], "to": [66, 2] },
+        { "from": [66, 2], "to": [66, 39] },
+        { "from": [66, 39], "to": [18, 39] },
+        { "from": [18, 39], "to": [18, 2] }
+      ],
+      "doors": [
+        { "from": [44, 12], "to": [45.5, 12] },
+        { "from": [40, 8], "to": [40, 9.5] },
+        { "from": [58, 15], "to": [59.5, 15] },
+        { "from": [32, 12], "to": [33.5, 12] },
+        { "from": [18, 22], "to": [18, 24] },
+        { "from": [54, 10], "to": [54, 11.5] }
+      ],
+      "furniture": [
+        { "model": "fighter", "x": 26, "y": 32, "turn": 0 },
+        { "model": "fighter", "x": 44, "y": 32, "turn": 0 },
+        { "model": "sandbags", "x": 29.5, "y": 33.5, "turn": 1 },
+        { "model": "sandbags", "x": 39.5, "y": 30, "turn": 1 },
+        { "model": "crate-stack", "x": 35.5, "y": 29, "turn": 0 },
+        { "model": "crate-stack", "x": 49, "y": 35, "turn": 0 },
+        { "model": "crate-long", "x": 31, "y": 35.6, "turn": 0 },
+        { "model": "crate-long", "x": 56, "y": 30.5, "turn": 0 },
+        { "model": "crate-stack", "x": 40.5, "y": 34, "turn": 1 },
+        { "model": "fuel-drums", "x": 60, "y": 34, "turn": 0 },
+        { "model": "crate-stack", "x": 38.6, "y": 14, "turn": 0 },
+        { "model": "barrels", "x": 51.5, "y": 13, "turn": 0 },
+        { "model": "crate-stack", "x": 26, "y": 15.5, "turn": 0 },
+        { "model": "tent", "x": 21.5, "y": 14, "turn": 1 },
+        { "model": "searchlight", "x": 20, "y": 37, "turn": 0 },
+        { "model": "big-rock", "x": 6, "y": 24, "turn": 0 },
+        { "model": "big-rock", "x": 14, "y": 37, "turn": 0 },
+        { "model": "crate-long", "x": 57, "y": 37.7, "turn": 0 },
+        { "model": "crate-long", "x": 34, "y": 37.9, "turn": 0 },
+        { "model": "lockers", "x": 41.45, "y": 5.4, "turn": 0 },
+        { "model": "safe", "x": 42.8, "y": 5.55, "turn": 0 },
+        { "model": "shelf", "x": 45.2, "y": 5.35, "turn": 0 },
+        { "model": "lockers", "x": 47.05, "y": 5.4, "turn": 0 },
+        { "model": "safe", "x": 48.35, "y": 5.55, "turn": 0 },
+        { "model": "safe", "x": 48.45, "y": 7.55, "turn": 1 },
+        { "model": "desk", "x": 44.5, "y": 10, "turn": 3 },
+        { "model": "sacks", "x": 57.95, "y": 7.45, "turn": 0 },
+        { "model": "barrels", "x": 62.1, "y": 7.45, "turn": 0 },
+        { "model": "crate-stack", "x": 62.35, "y": 9.7, "turn": 1 },
+        { "model": "sacks", "x": 55.15, "y": 14.55, "turn": 2 },
+        { "model": "crate-long", "x": 58, "y": 12.5, "turn": 1 },
+        { "model": "stove", "x": 29.85, "y": 5.55, "turn": 0 },
+        { "model": "bunk", "x": 32.25, "y": 5.6, "turn": 0 },
+        { "model": "stove", "x": 36.35, "y": 5.55, "turn": 0 },
+        { "model": "stove", "x": 36.45, "y": 9.5, "turn": 1 },
+        { "model": "lockers", "x": 35.85, "y": 11.6, "turn": 2 },
+        { "model": "lockers", "x": 28.4, "y": 7, "turn": 3 },
+        { "model": "stove", "x": 28.55, "y": 8.3, "turn": 3 },
+        { "model": "lockers", "x": 28.4, "y": 10.45, "turn": 3 },
+        { "model": "tree", "x": 23, "y": 31, "turn": 0 },
+        { "model": "tree", "x": 50.5, "y": 3.5, "turn": 2 },
+        { "model": "tree", "x": 2, "y": 13.5, "turn": 3 },
+        { "model": "tree", "x": 2, "y": 27.5, "turn": 2 },
+        { "model": "tree", "x": 23, "y": 7.5, "turn": 1 },
+        { "model": "tree", "x": 41, "y": 15, "turn": 3 },
+        { "model": "tree", "x": 46, "y": 34, "turn": 2 },
+        { "model": "tree", "x": 30.5, "y": 14, "turn": 1 },
+        { "model": "tree", "x": 50, "y": 30.5, "turn": 1 },
+        { "model": "tree", "x": 32.5, "y": 42.5, "turn": 1 },
+        { "model": "tree", "x": 9, "y": 18.5, "turn": 0 },
+        { "model": "tree", "x": 6, "y": 15, "turn": 1 },
+        { "model": "tree", "x": 21.5, "y": 35.5, "turn": 2 },
+        { "model": "tree", "x": 1, "y": 33.5, "turn": 0 },
+        { "model": "tree", "x": 37.5, "y": 43, "turn": 0 },
+        { "model": "tree", "x": 6.5, "y": 38.5, "turn": 0 },
+        { "model": "tree", "x": 9.5, "y": 3.5, "turn": 0 },
+        { "model": "tree", "x": 1.5, "y": 19.5, "turn": 0 },
+        { "model": "tree", "x": 21, "y": 5, "turn": 2 },
+        { "model": "tree", "x": 32, "y": 32, "turn": 0 },
+        { "model": "tree", "x": 23.5, "y": 19.5, "turn": 2 },
+        { "model": "tree", "x": 24, "y": 34, "turn": 1 },
+        { "model": "tree", "x": 19.5, "y": 10, "turn": 3 },
+        { "model": "tree", "x": 51, "y": 9, "turn": 3 },
+        { "model": "rock", "x": 23.5, "y": 10, "turn": 0 },
+        { "model": "rock", "x": 63.5, "y": 42.5, "turn": 1 },
+        { "model": "rock", "x": 4, "y": 30, "turn": 1 },
+        { "model": "rock", "x": 69, "y": 5.5, "turn": 2 },
+        { "model": "rock", "x": 15.5, "y": 28, "turn": 3 },
+        { "model": "rock", "x": 57.5, "y": 42.5, "turn": 3 },
+        { "model": "rock", "x": 21, "y": 41.5, "turn": 0 },
+        { "model": "rock", "x": 14, "y": 1.5, "turn": 3 },
+        { "model": "rock", "x": 56, "y": 35, "turn": 0 },
+        { "model": "rock", "x": 3, "y": 23.5, "turn": 0 },
+        { "model": "rock", "x": 12.5, "y": 41.5, "turn": 0 },
+        { "model": "rock", "x": 13.5, "y": 6, "turn": 2 },
+        { "model": "bush", "x": 19.5, "y": 32, "turn": 1 },
+        { "model": "bush", "x": 11.5, "y": 32, "turn": 3 },
+        { "model": "bush", "x": 65.5, "y": 41.5, "turn": 0 },
+        { "model": "bush", "x": 16.5, "y": 2.5, "turn": 0 },
+        { "model": "bush", "x": 4, "y": 18.5, "turn": 1 },
+        { "model": "bush", "x": 35, "y": 41.5, "turn": 1 },
+        { "model": "bush", "x": 67.5, "y": 42, "turn": 1 },
+        { "model": "bush", "x": 8, "y": 15, "turn": 0 },
+        { "model": "bush", "x": 1.5, "y": 25.5, "turn": 0 },
+        { "model": "bush", "x": 30.5, "y": 16, "turn": 0 },
+        { "model": "bush", "x": 22, "y": 17.5, "turn": 0 },
+        { "model": "bush", "x": 64, "y": 35.5, "turn": 1 },
+        { "model": "bush", "x": 53, "y": 16.5, "turn": 0 },
+        { "model": "bush", "x": 25.5, "y": 5.5, "turn": 2 },
+        { "model": "crate", "x": 60.5, "y": 42, "turn": 0 },
+        { "model": "crate", "x": 30, "y": 41.5, "turn": 0 },
+        { "model": "crate", "x": 4.5, "y": 36, "turn": 3 },
+        { "model": "crate", "x": 38, "y": 35.5, "turn": 3 },
+        { "model": "crate", "x": 10.5, "y": 36.5, "turn": 1 },
+        { "model": "crate", "x": 62.5, "y": 30.5, "turn": 0 },
+        { "model": "barrels", "x": 8.5, "y": 1, "turn": 1 },
+        { "model": "barrels", "x": 45.5, "y": 41.5, "turn": 1 },
+        { "model": "barrels", "x": 4.5, "y": 34, "turn": 0 },
+        { "model": "barrels", "x": 24, "y": 41.5, "turn": 2 }
+      ]
+    }
+  ],
+  "guards": [
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 13, "y": 31, "wait": 0, "facing": 180 }], "followers": 0 },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 21, "y": 27.3, "wait": 4 }, { "level": 0, "x": 63, "y": 27.3, "wait": 4 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 63, "y": 37.6, "wait": 4 }, { "level": 0, "x": 21, "y": 37.6, "wait": 4 }],
+      "followers": 0
+    },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 42, "y": 10, "wait": 9, "facing": 180 }, { "level": 0, "x": 45, "y": 7, "wait": 4, "facing": 270 }],
+      "followers": 0
+    },
+    {
+      "kind": "sentry",
+      "patrol": [{ "level": 0, "x": 45, "y": 13.6, "wait": 8, "facing": 90 }, { "level": 0, "x": 50.5, "y": 16.5, "wait": 7, "facing": 0 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 25, "y": 18, "wait": 4 }, { "level": 0, "x": 63, "y": 18, "wait": 4 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 15.5, "y": 4, "wait": 3 }, { "level": 0, "x": 15.5, "y": 14, "wait": 4 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 51.5, "y": 4, "wait": 3 },
+        { "level": 0, "x": 64.5, "y": 4, "wait": 3 },
+        { "level": 0, "x": 64.5, "y": 16, "wait": 3 }
+      ],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 30, "y": 7, "wait": 8 }, { "level": 0, "x": 35, "y": 10.5, "wait": 7 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 68, "y": 8, "wait": 3 }, { "level": 0, "x": 68, "y": 38, "wait": 3 }],
+      "followers": 0
+    }
+  ],
+  "vehicles": [
+    {
+      "model": "motorcycle",
+      "patrol": [{ "level": 0, "x": 22, "y": 22, "wait": 5 }, { "level": 0, "x": 62, "y": 24, "wait": 7 }],
+      "crew": [{ "kind": "patroller", "facing": 0 }]
+    }
+  ],
+  "alarms": [{ "level": 0, "x": 38.5, "y": 11 }, { "level": 0, "x": 56, "y": 17 }],
+  "objectives": [
+    {
+      "kind": "destroy",
+      "name": { "fr": "Détruire le chasseur de tête", "en": "Destroy the lead fighter" },
+      "optional": false,
+      "target": { "level": 0, "x": 35, "y": 33, "model": "fighter", "turn": 0 }
+    },
+    {
+      "kind": "destroy",
+      "name": { "fr": "Faire sauter le carburant", "en": "Blow up the fuel" },
+      "optional": false,
+      "target": { "level": 0, "x": 53, "y": 33, "model": "fuel-drums", "turn": 0 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Voler le code des escadrilles", "en": "Steal the squadron codes" },
+      "optional": false,
+      "item": "codebook",
+      "at": { "level": 0, "x": 47.6, "y": 10.8 }
+    },
+    {
+      "kind": "reach",
+      "name": { "fr": "Passer voir les pilotes endormis", "en": "Look in on the sleeping pilots" },
+      "optional": true,
+      "level": 0,
+      "shape": { "x": 29.5, "y": 8, "width": 4, "height": 3.5 }
+    },
+    { "kind": "quiet", "name": { "fr": "Aucune alarme", "en": "No alarm" }, "optional": true }
+  ],
+  "reinforcements": { "entry": { "level": 0, "x": 64.5, "y": 23 }, "count": 4 },
+  "extraction": { "level": 0, "shape": { "x": 1.5, "y": 2, "width": 6, "height": 5 } }
+}

@@ -1,0 +1,167 @@
+{
+  "id": "bastia",
+  "name": { "fr": "Le maquis de Bastia", "en": "The Bastia maquis" },
+  "era": "1943",
+  "ground": "grass",
+  "light": "dusk",
+  "width": 74,
+  "height": 48,
+  "briefing": {
+    "fr": "Corse, septembre 1943. Le port, la citadelle, la gare : trois serrures sur la même porte. Toute l’équipe débarque. Sabotez la locomotive et la batterie, prenez les codes et les cartes, et repartez par la plage.",
+    "en": "Corsica, September 1943. The harbour, the citadel, the station: three locks on the same door. The whole team is landing. Wreck the locomotive and the battery, take the codes and the charts, and leave by the beach."
+  },
+  "context": {
+    "fr": "Mot d’une épicière au chef du maquis, plié dans un fromage.\n\n« Le lieutenant m’achète des figues chaque matin et me dit où il va, pour faire la conversation. Aujourd’hui il va s’ennuyer à la gare. Demain il va s’ennuyer à la citadelle. »\n\n« Je lui ai vendu le fromage d’à côté. Mangez celui-ci avant de le lire, il est meilleur. »",
+    "en": "Note from a grocer to the head of the maquis, folded inside a cheese.\n\n“The lieutenant buys figs from me every morning and tells me where he is going, to make conversation. Today he will be bored at the station. Tomorrow he will be bored at the citadel.”\n\n“I sold him the cheese next to this one. Eat this one before you read it, it is better.”"
+  },
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 3, "y": 44 } },
+    { "specialist": "spy", "start": { "level": 0, "x": 5, "y": 45 } },
+    { "specialist": "diver", "start": { "level": 0, "x": 7, "y": 45.5 } },
+    { "specialist": "marksman", "start": { "level": 0, "x": 3, "y": 46 } },
+    { "specialist": "sapper", "start": { "level": 0, "x": 9, "y": 46 } },
+    { "specialist": "technician", "start": { "level": 0, "x": 5, "y": 43 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "type": "office", "name": "citadel", "shape": { "x": 34, "y": 8, "width": 9, "height": 8 } },
+        { "type": "radio", "name": "signals", "shape": { "x": 43, "y": 8, "width": 8, "height": 8 } },
+        { "type": "workshop", "name": "engine shed", "shape": { "x": 14, "y": 8, "width": 11, "height": 8 } },
+        { "type": "shop", "name": "grocer", "shape": { "x": 24, "y": 30, "width": 9, "height": 7 } },
+        { "type": "store", "name": "customs", "shape": { "x": 56, "y": 24, "width": 9, "height": 8 } }
+      ],
+      "surfaces": [
+        { "kind": "water", "shape": { "x": 40, "y": 32, "width": 34, "height": 16 } },
+        { "kind": "water", "shape": { "x": 34, "y": 40, "width": 6, "height": 8 } },
+        { "kind": "concrete", "shape": { "x": 52, "y": 32, "width": 4, "height": 9 } },
+        { "kind": "road", "shape": { "x": 0, "y": 20, "width": 74, "height": 4 } },
+        { "kind": "dirt", "shape": { "x": 10, "y": 4, "width": 18, "height": 14 } }
+      ],
+      "walls": [
+        { "from": [31, 5], "to": [54, 5] },
+        { "from": [54, 5], "to": [54, 18] },
+        { "from": [54, 18], "to": [31, 18] },
+        { "from": [31, 18], "to": [31, 5] }
+      ],
+      "doors": [
+        { "from": [40, 18], "to": [43, 18] },
+        { "from": [54, 8], "to": [54, 10] },
+        { "from": [37, 16], "to": [38.5, 16] },
+        { "from": [43, 11], "to": [43, 12.5] },
+        { "from": [46, 16], "to": [47.5, 16] },
+        { "from": [25, 11], "to": [25, 12.5] },
+        { "from": [17, 16], "to": [20, 16] },
+        { "from": [51, 12], "to": [51, 13.5], "locked": true },
+        { "from": [27, 30], "to": [28.5, 30] },
+        { "from": [33, 33], "to": [33, 34.5] },
+        { "from": [59, 24], "to": [60.5, 24] },
+        { "from": [56, 28], "to": [56, 29.5] }
+      ],
+      "furniture": [
+        { "model": "rails", "x": 12, "y": 18 },
+        { "model": "rails", "x": 16, "y": 18 },
+        { "model": "rails", "x": 20, "y": 18 },
+        { "model": "wagon", "x": 10, "y": 25.5 },
+        { "model": "market", "x": 21, "y": 28 },
+        { "model": "market", "x": 35, "y": 28.5 },
+        { "model": "boat", "x": 46, "y": 36, "turn": 1 },
+        { "model": "boat", "x": 60, "y": 37 },
+        { "model": "crate-stack", "x": 53, "y": 24, "turn": 1 },
+        { "model": "crate-stack", "x": 68, "y": 29 },
+        { "model": "sandbags", "x": 29, "y": 16, "turn": 1 },
+        { "model": "crate-long", "x": 33, "y": 16.8 },
+        { "model": "crate-stack", "x": 52.5, "y": 16.5 },
+        { "model": "barrels", "x": 38, "y": 30 },
+        { "model": "big-rock", "x": 12, "y": 34 },
+        { "model": "big-rock", "x": 16, "y": 40 },
+        { "model": "tree", "x": 30, "y": 40 },
+        { "model": "crate-stack", "x": 27, "y": 14, "turn": 1 },
+        { "model": "crate-stack", "x": 45, "y": 29.5 }
+      ],
+      "scatter": [
+        { "model": "tree", "count": 24 },
+        { "model": "bush", "count": 16 },
+        { "model": "rock", "count": 9 },
+        { "model": "big-rock", "count": 3 },
+        { "model": "barrels", "count": 4 },
+        { "model": "crate", "count": 5 }
+      ]
+    }
+  ],
+  "guards": [
+    {
+      "kind": "sentry",
+      "patrol": [{ "level": 0, "x": 53, "y": 39.8, "wait": 9, "facing": 90 }, { "level": 0, "x": 52.6, "y": 33, "wait": 6, "facing": 270 }]
+    },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 13, "y": 30, "facing": 225 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 12, "y": 17.2, "wait": 4 }, { "level": 0, "x": 29, "y": 18.6, "wait": 4 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 17, "y": 13, "wait": 6 }, { "level": 0, "x": 23, "y": 10, "wait": 5 }] },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 36, "y": 14, "wait": 7, "facing": 0 }, { "level": 0, "x": 41, "y": 10, "wait": 6, "facing": 270 }]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 33, "y": 6.6, "wait": 4 }, { "level": 0, "x": 52, "y": 6.6, "wait": 4 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 45, "y": 14, "wait": 6 }, { "level": 0, "x": 49, "y": 10, "wait": 6 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 32, "y": 26.5, "wait": 4 }, { "level": 0, "x": 54, "y": 26.5, "wait": 4 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 20, "y": 38, "wait": 3 }, { "level": 0, "x": 32, "y": 38.5, "wait": 4 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 57, "y": 30.5, "wait": 5 }, { "level": 0, "x": 63, "y": 26, "wait": 6 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 70, "y": 8, "wait": 3 }, { "level": 0, "x": 70, "y": 29, "wait": 4 }] },
+    {
+      "kind": "sentry",
+      "patrol": [{ "level": 0, "x": 41.5, "y": 19.2, "wait": 8, "facing": 90 }, { "level": 0, "x": 46, "y": 19.2, "wait": 6, "facing": 0 }]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 6, "y": 8, "wait": 3 }, { "level": 0, "x": 6, "y": 28, "wait": 4 }] }
+  ],
+  "vehicles": [
+    {
+      "model": "jeep",
+      "patrol": [{ "level": 0, "x": 5, "y": 22, "wait": 7 }, { "level": 0, "x": 68, "y": 22, "wait": 7 }],
+      "crew": [{}, { "facing": 60 }, { "facing": 180 }]
+    }
+  ],
+  "alarms": [{ "level": 0, "x": 32.5, "y": 14 }, { "level": 0, "x": 55, "y": 27 }, { "level": 0, "x": 26.3, "y": 8 }],
+  "reinforcements": { "entry": { "level": 0, "x": 72, "y": 22 }, "count": 4 },
+  "objectives": [
+    {
+      "kind": "destroy",
+      "name": { "fr": "Saboter la locomotive", "en": "Wreck the locomotive" },
+      "target": { "level": 0, "x": 19, "y": 10.5, "model": "locomotive" }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Voler les codes", "en": "Steal the codes" },
+      "item": "codebook",
+      "at": { "level": 0, "x": 49.6, "y": 9.4 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre les cartes marines à la douane", "en": "Take the sea charts from the customs house" },
+      "item": "blueprints",
+      "at": { "level": 0, "x": 63.8, "y": 30.8 }
+    },
+    {
+      "kind": "destroy",
+      "name": { "fr": "Détruire la batterie", "en": "Destroy the battery" },
+      "target": { "level": 0, "x": 61, "y": 13, "model": "field-gun" }
+    },
+    {
+      "kind": "reach",
+      "name": { "fr": "Saluer l’épicière", "en": "Say hello to the grocer" },
+      "optional": true,
+      "level": 0,
+      "shape": { "x": 25, "y": 31, "width": 4, "height": 4 }
+    }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 60, "y": 1.5, "width": 8, "height": 5 } },
+  "walkthrough": [
+    { "who": "marksman", "snipe": 1 },
+    { "who": "diver", "drown": 0 },
+    { "who": "diver", "take": 2 },
+    { "who": "technician", "disable": { "alarm": 2 } },
+    { "who": "sapper", "charge": 0 },
+    { "who": "technician", "disable": { "lock": 0 } },
+    { "who": "spy", "take": 1 },
+    { "who": "sapper", "charge": 3 }
+  ]
+}

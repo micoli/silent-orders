@@ -1,0 +1,265 @@
+{
+  "format": 1,
+  "id": "neretva",
+  "name": { "fr": "L’hôpital de la Neretva", "en": "The Neretva hospital" },
+  "era": "1943",
+  "ground": "snow",
+  "light": "dusk",
+  "width": 72,
+  "height": 44,
+  "rank": 159,
+  "briefing": {
+    "fr": "Bosnie, mars 1943. Quatre mille blessés attendent de l’autre côté de la rivière. Volez les médicaments et les cartes de l’avant-poste, faites sauter son char, et passez le pont avant qu’il ne tombe.",
+    "en": "Bosnia, March 1943. Four thousand wounded are waiting on the far side of the river. Steal the outpost’s medicine and maps, blow up its tank, and cross the bridge before it falls."
+  },
+  "context": {
+    "fr": "Notes d’une infirmière des partisans, sur des feuilles d’ordonnance.\n\n« Reste : neuf ampoules, un litre d’eau-de-vie, deux scies. L’eau-de-vie sert à tout. »\n\n« Un blessé m’a offert sa cuillère. Un autre, sa place près du feu. Le commandant dit que nous détruirons le pont pour pouvoir le traverser. J’ai relu l’ordre trois fois. C’est la fatigue ou c’est du génie. »",
+    "en": "Notes of a partisan nurse, on prescription forms.\n\n“Left: nine ampoules, one litre of plum brandy, two saws. The brandy does for everything.”\n\n“One of the wounded gave me his spoon. Another, his place by the fire. The commander says we shall destroy the bridge in order to cross it. I read the order three times. It is either exhaustion or genius.”"
+  },
+  "par": 540,
+  "team": [
+    { "specialist": "sapper", "start": { "level": 0, "x": 3, "y": 3 } },
+    { "specialist": "marksman", "start": { "level": 0, "x": 5, "y": 2.5 } },
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 3, "y": 5.5 } },
+    { "specialist": "spy", "start": { "level": 0, "x": 5.5, "y": 5 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "name": "field hospital", "shape": { "x": 20, "y": 8, "width": 11, "height": 7 }, "floor": "tile" },
+        { "name": "map room", "shape": { "x": 34, "y": 8, "width": 8, "height": 7 }, "floor": "wood" },
+        { "name": "stores", "shape": { "x": 20, "y": 26, "width": 9, "height": 7 }, "floor": "concrete" },
+        { "name": "billets", "shape": { "x": 32, "y": 28, "width": 10, "height": 6 }, "floor": "wood" }
+      ],
+      "surfaces": [
+        { "kind": "water", "shape": { "x": 48, "y": 0, "width": 8, "height": 18 } },
+        { "kind": "water", "shape": { "x": 48, "y": 23, "width": 8, "height": 21 } },
+        { "kind": "road", "shape": { "x": 0, "y": 18, "width": 72, "height": 5 } }
+      ],
+      "fences": [
+        { "from": [17, 5], "to": [45, 5] },
+        { "from": [45, 5], "to": [45, 17] },
+        { "from": [45, 17], "to": [17, 17] },
+        { "from": [17, 17], "to": [17, 5] }
+      ],
+      "doors": [
+        { "from": [30, 17], "to": [33, 17] },
+        { "from": [24, 15], "to": [25.5, 15] },
+        { "from": [31, 10], "to": [31, 11.5] },
+        { "from": [37, 15], "to": [38.5, 15] },
+        { "from": [20, 28], "to": [20, 29.5] },
+        { "from": [24, 26], "to": [25.5, 26] },
+        { "from": [36, 28], "to": [37.5, 28] },
+        { "from": [42, 30], "to": [42, 31.5] },
+        { "from": [45, 9], "to": [45, 11] }
+      ],
+      "furniture": [
+        { "model": "ambulance", "x": 27, "y": 24.4, "turn": 1 },
+        { "model": "truck", "x": 14, "y": 25, "turn": 0 },
+        { "model": "crate-stack", "x": 43.5, "y": 14.5, "turn": 1 },
+        { "model": "crate-stack", "x": 18.4, "y": 14.5, "turn": 1 },
+        { "model": "barrels", "x": 33, "y": 6.4, "turn": 0 },
+        { "model": "sandbags", "x": 46.5, "y": 16, "turn": 0 },
+        { "model": "sandbags", "x": 46.5, "y": 25, "turn": 0 },
+        { "model": "crate-long", "x": 30.5, "y": 31, "turn": 1 },
+        { "model": "logs", "x": 14, "y": 11, "turn": 0 },
+        { "model": "logs", "x": 10, "y": 14, "turn": 0 },
+        { "model": "hay", "x": 44, "y": 35, "turn": 0 },
+        { "model": "crate-stack", "x": 31, "y": 25.5, "turn": 0 },
+        { "model": "rock", "x": 60, "y": 12, "turn": 0 },
+        { "model": "big-rock", "x": 62, "y": 30, "turn": 0 },
+        { "model": "hospital-bed", "x": 22.75, "y": 8.6, "turn": 0 },
+        { "model": "plant", "x": 25.05, "y": 8.4, "turn": 0 },
+        { "model": "lockers", "x": 26.2, "y": 8.4, "turn": 0 },
+        { "model": "plant", "x": 27.3, "y": 8.4, "turn": 0 },
+        { "model": "cabinet", "x": 20.75, "y": 14.6, "turn": 2 },
+        { "model": "cabinet", "x": 22.25, "y": 14.6, "turn": 2 },
+        { "model": "plant", "x": 20.4, "y": 9.8, "turn": 3 },
+        { "model": "hospital-bed", "x": 20.6, "y": 12.3, "turn": 3 },
+        { "model": "hospital-bed", "x": 26, "y": 13, "turn": 0 },
+        { "model": "board", "x": 35.25, "y": 8.3, "turn": 0 },
+        { "model": "lockers", "x": 37, "y": 8.4, "turn": 0 },
+        { "model": "plant", "x": 39, "y": 8.4, "turn": 0 },
+        { "model": "safe", "x": 41.45, "y": 11, "turn": 1 },
+        { "model": "safe", "x": 40.5, "y": 14.45, "turn": 2 },
+        { "model": "safe", "x": 34.55, "y": 12.8, "turn": 3 },
+        { "model": "desk", "x": 38, "y": 12.5, "turn": 2 },
+        { "model": "crate", "x": 21.4, "y": 26.65, "turn": 0 },
+        { "model": "crate", "x": 28.35, "y": 27.2, "turn": 1 },
+        { "model": "crate", "x": 28.35, "y": 28.3, "turn": 1 },
+        { "model": "sacks", "x": 28.55, "y": 30.75, "turn": 1 },
+        { "model": "crate", "x": 28.35, "y": 32.25, "turn": 1 },
+        { "model": "sacks", "x": 23.85, "y": 32.55, "turn": 2 },
+        { "model": "metal-shelf", "x": 25.85, "y": 32.6, "turn": 2 },
+        { "model": "lockers", "x": 39.35, "y": 28.4, "turn": 0 },
+        { "model": "bunk", "x": 36.4, "y": 33.4, "turn": 2 },
+        { "model": "bunk", "x": 39.3, "y": 33.4, "turn": 2 },
+        { "model": "stove", "x": 40.75, "y": 33.45, "turn": 2 },
+        { "model": "bunk", "x": 32.6, "y": 29.65, "turn": 3 },
+        { "model": "stove", "x": 32.55, "y": 32.05, "turn": 3 },
+        { "model": "snowy-pine", "x": 70.5, "y": 11, "turn": 1 },
+        { "model": "snowy-pine", "x": 5.5, "y": 32, "turn": 3 },
+        { "model": "snowy-pine", "x": 29, "y": 41.5, "turn": 2 },
+        { "model": "snowy-pine", "x": 65, "y": 6.5, "turn": 0 },
+        { "model": "snowy-pine", "x": 9.5, "y": 3, "turn": 3 },
+        { "model": "snowy-pine", "x": 6, "y": 25.5, "turn": 3 },
+        { "model": "snowy-pine", "x": 67.5, "y": 25.5, "turn": 1 },
+        { "model": "snowy-pine", "x": 34, "y": 41.5, "turn": 0 },
+        { "model": "snowy-pine", "x": 31, "y": 2, "turn": 1 },
+        { "model": "snowy-pine", "x": 68.5, "y": 12.5, "turn": 3 },
+        { "model": "snowy-pine", "x": 26, "y": 39, "turn": 3 },
+        { "model": "snowy-pine", "x": 64, "y": 27.5, "turn": 2 },
+        { "model": "snowy-pine", "x": 24.5, "y": 1, "turn": 0 },
+        { "model": "snowy-pine", "x": 12.5, "y": 3.5, "turn": 2 },
+        { "model": "snowy-pine", "x": 9.5, "y": 35, "turn": 2 },
+        { "model": "snowy-pine", "x": 60, "y": 3, "turn": 0 },
+        { "model": "snowy-pine", "x": 10, "y": 25, "turn": 0 },
+        { "model": "snowy-pine", "x": 38.5, "y": 1, "turn": 2 },
+        { "model": "snowy-pine", "x": 56.5, "y": 17, "turn": 0 },
+        { "model": "snowy-pine", "x": 10.5, "y": 32, "turn": 1 },
+        { "model": "snowy-pine", "x": 2.5, "y": 33, "turn": 1 },
+        { "model": "snowy-pine", "x": 46, "y": 35, "turn": 2 },
+        { "model": "snowy-pine", "x": 41.5, "y": 38.5, "turn": 1 },
+        { "model": "snowy-pine", "x": 59, "y": 29.5, "turn": 0 },
+        { "model": "snowy-pine", "x": 42.5, "y": 2, "turn": 3 },
+        { "model": "snowy-pine", "x": 57.5, "y": 43, "turn": 0 },
+        { "model": "snowy-pine", "x": 37, "y": 40, "turn": 0 },
+        { "model": "snowy-pine", "x": 4.5, "y": 40, "turn": 2 },
+        { "model": "snowy-pine", "x": 6.5, "y": 35, "turn": 2 },
+        { "model": "snowy-pine", "x": 62.5, "y": 34.5, "turn": 1 },
+        { "model": "snowy-pine", "x": 8.5, "y": 6.5, "turn": 0 },
+        { "model": "snowy-pine", "x": 46.5, "y": 27.5, "turn": 0 },
+        { "model": "snowy-pine", "x": 18, "y": 3, "turn": 1 },
+        { "model": "snowy-pine", "x": 69.5, "y": 7, "turn": 3 },
+        { "model": "snowdrift", "x": 58, "y": 5, "turn": 1 },
+        { "model": "snowdrift", "x": 65.5, "y": 29.5, "turn": 2 },
+        { "model": "snowdrift", "x": 68, "y": 15, "turn": 1 },
+        { "model": "snowdrift", "x": 62.5, "y": 8, "turn": 2 },
+        { "model": "snowdrift", "x": 16.5, "y": 38.5, "turn": 1 },
+        { "model": "snowdrift", "x": 11, "y": 28, "turn": 2 },
+        { "model": "snowdrift", "x": 4.5, "y": 37.5, "turn": 1 },
+        { "model": "snowdrift", "x": 3, "y": 7.5, "turn": 0 },
+        { "model": "snowdrift", "x": 46, "y": 1, "turn": 2 },
+        { "model": "snowdrift", "x": 46.5, "y": 32.5, "turn": 1 },
+        { "model": "snowdrift", "x": 58, "y": 35.5, "turn": 3 },
+        { "model": "snowdrift", "x": 17.5, "y": 29.5, "turn": 0 },
+        { "model": "snowdrift", "x": 31.5, "y": 41, "turn": 1 },
+        { "model": "snowdrift", "x": 14, "y": 34.5, "turn": 2 },
+        { "model": "rock", "x": 17.5, "y": 26, "turn": 2 },
+        { "model": "rock", "x": 61, "y": 26.5, "turn": 3 },
+        { "model": "rock", "x": 62, "y": 38.5, "turn": 3 },
+        { "model": "rock", "x": 45.5, "y": 38, "turn": 0 },
+        { "model": "rock", "x": 58.5, "y": 27.5, "turn": 0 },
+        { "model": "rock", "x": 63, "y": 41.5, "turn": 3 },
+        { "model": "rock", "x": 70, "y": 28.5, "turn": 1 },
+        { "model": "rock", "x": 59.5, "y": 1, "turn": 3 },
+        { "model": "logs", "x": 13.5, "y": 37, "turn": 2 },
+        { "model": "logs", "x": 20, "y": 42, "turn": 0 },
+        { "model": "logs", "x": 7.5, "y": 42, "turn": 3 },
+        { "model": "logs", "x": 59.5, "y": 39.5, "turn": 1 },
+        { "model": "logs", "x": 65, "y": 35, "turn": 0 },
+        { "model": "big-rock", "x": 3, "y": 14, "turn": 2 },
+        { "model": "big-rock", "x": 10, "y": 10.5, "turn": 2 },
+        { "model": "big-rock", "x": 67, "y": 4, "turn": 0 }
+      ]
+    }
+  ],
+  "guards": [
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 5, "y": 30, "wait": 0, "facing": 270 }], "followers": 0 },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 12.5, "y": 24.5, "wait": 4 }, { "level": 0, "x": 44, "y": 24.8, "wait": 4 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 18.6, "y": 16, "wait": 4 }, { "level": 0, "x": 43.7, "y": 16, "wait": 4 }],
+      "followers": 0
+    },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 36, "y": 10.5, "wait": 9, "facing": 180 }, { "level": 0, "x": 36, "y": 13.6, "wait": 6, "facing": 90 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 22, "y": 13, "wait": 6 }, { "level": 0, "x": 29, "y": 10, "wait": 6 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 30, "y": 3.4, "wait": 4 }, { "level": 0, "x": 44, "y": 3.4, "wait": 4 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 22, "y": 30, "wait": 6 }, { "level": 0, "x": 27, "y": 28, "wait": 6 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 46.6, "y": 6, "wait": 4 }, { "level": 0, "x": 46.6, "y": 14, "wait": 4 }],
+      "followers": 0
+    },
+    {
+      "kind": "sentry",
+      "patrol": [{ "level": 0, "x": 58, "y": 13, "wait": 8, "facing": 180 }, { "level": 0, "x": 58, "y": 16, "wait": 7, "facing": 270 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 60, "y": 6, "wait": 4 }, { "level": 0, "x": 60, "y": 15, "wait": 4 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 18, "y": 36, "wait": 4 }, { "level": 0, "x": 44, "y": 36.6, "wait": 4 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 34, "y": 30, "wait": 7 }, { "level": 0, "x": 40, "y": 32, "wait": 7 }],
+      "followers": 0
+    }
+  ],
+  "vehicles": [
+    {
+      "model": "half-track",
+      "patrol": [{ "level": 0, "x": 5, "y": 20.5, "wait": 7 }, { "level": 0, "x": 36, "y": 20.5, "wait": 8 }],
+      "crew": [{ "kind": "patroller", "facing": 0 }, { "kind": "patroller", "facing": 60 }, { "kind": "patroller", "facing": -60 }]
+    }
+  ],
+  "alarms": [{ "level": 0, "x": 32, "y": 15.9 }, { "level": 0, "x": 43.5, "y": 26.5 }],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre les médicaments", "en": "Take the medicine" },
+      "optional": false,
+      "item": "medicine",
+      "at": { "level": 0, "x": 29.6, "y": 13.7 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Voler les cartes", "en": "Steal the maps" },
+      "optional": false,
+      "item": "blueprints",
+      "at": { "level": 0, "x": 40.6, "y": 9.3 }
+    },
+    {
+      "kind": "destroy",
+      "name": { "fr": "Détruire le char", "en": "Destroy the tank" },
+      "optional": false,
+      "target": { "level": 0, "x": 38, "y": 25.2, "model": "tank", "turn": 1 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre la solde du bataillon", "en": "Take the battalion’s pay" },
+      "optional": true,
+      "item": "gold",
+      "at": { "level": 0, "x": 21.3, "y": 31.7 }
+    },
+    { "kind": "quiet", "name": { "fr": "Aucune alarme", "en": "No alarm" }, "optional": true }
+  ],
+  "reinforcements": { "entry": { "level": 0, "x": 70, "y": 20.5 }, "count": 4 },
+  "extraction": { "level": 0, "shape": { "x": 64, "y": 38, "width": 6, "height": 5 } }
+}

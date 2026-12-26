@@ -1,0 +1,166 @@
+{
+  "id": "bosphorus",
+  "name": { "fr": "Le yali du Bosphore", "en": "The yali on the Bosphorus" },
+  "era": "cold-war",
+  "ground": "grass",
+  "light": "night",
+  "width": 60,
+  "height": 46,
+  "briefing": {
+    "fr": "Istanbul, 1964. Dans une vieille maison de bois au bord de l’eau, un attaché naval compte les navires qui passent le détroit. Arrivez à la nage, forcez la porte du jardin et prenez ses carnets, son film et ses codes.",
+    "en": "Istanbul, 1964. In an old wooden house by the water a naval attaché counts the ships going through the strait. Swim in, force the garden door and take the notebooks, the film and the codes."
+  },
+  "context": {
+    "fr": "Carnet d’un pêcheur d’Üsküdar, dicté à sa fille.\n\n« L’étranger du yali me demande combien de bateaux gris cette nuit. Je réponds : sept. L’autre étranger, celui du café, me demande combien j’en ai annoncé au premier. Je réponds : sept aussi, mais plus cher. »\n\n« Le poisson, lui, ne demande rien. Il devient rare. »",
+    "en": "Notebook of a fisherman from Üsküdar, dictated to his daughter.\n\n“The foreigner in the yali asks me how many grey ships tonight. I say: seven. The other foreigner, the one at the café, asks me how many I told the first one. I say: seven as well, but dearer.”\n\n“The fish ask nothing. They are getting scarce.”"
+  },
+  "team": [
+    { "specialist": "technician", "start": { "level": 0, "x": 3, "y": 4 } },
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 5, "y": 3 } },
+    { "specialist": "diver", "start": { "level": 0, "x": 3, "y": 42 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "type": "salon", "name": "waterside parlour", "shape": { "x": 26, "y": 16, "width": 11, "height": 9 } },
+        { "type": "office", "name": "attaché", "shape": { "x": 37, "y": 16, "width": 8, "height": 9 } },
+        { "type": "kitchen", "name": "kitchen", "shape": { "x": 26, "y": 25, "width": 9, "height": 6 } },
+        { "type": "store", "name": "boathouse", "shape": { "x": 12, "y": 12, "width": 7, "height": 6 } }
+      ],
+      "surfaces": [
+        { "kind": "water", "shape": { "x": 0, "y": 32, "width": 60, "height": 9 } },
+        { "kind": "wood", "shape": { "x": 38, "y": 29, "width": 3, "height": 6 } },
+        { "kind": "road", "shape": { "x": 0, "y": 0, "width": 60, "height": 3 } },
+        { "kind": "tile", "shape": { "x": 22, "y": 8, "width": 26, "height": 6 } },
+        { "kind": "road", "shape": { "x": 50, "y": 3, "width": 4, "height": 26 } }
+      ],
+      "walls": [{ "from": [20, 6], "to": [48, 6] }, { "from": [48, 6], "to": [48, 29] }, { "from": [20, 6], "to": [20, 29] }],
+      "doors": [
+        { "from": [30, 6], "to": [33, 6] },
+        { "from": [30, 16], "to": [32, 16] },
+        { "from": [37, 20], "to": [37, 21.5] },
+        { "from": [45, 18], "to": [45, 19.5], "locked": true },
+        { "from": [28, 25], "to": [29.5, 25] },
+        { "from": [35, 27], "to": [35, 28.5] },
+        { "from": [20, 20], "to": [20, 22] },
+        { "from": [48, 11], "to": [48, 13] },
+        { "from": [15, 18], "to": [16.5, 18] },
+        { "from": [26, 20], "to": [26, 21.5] },
+        { "from": [40, 25], "to": [41.5, 25] }
+      ],
+      "furniture": [
+        { "model": "fountain", "x": 34, "y": 10.6 },
+        { "model": "hedge", "x": 25, "y": 12 },
+        { "model": "hedge", "x": 29, "y": 12 },
+        { "model": "hedge", "x": 39, "y": 12 },
+        { "model": "hedge", "x": 43, "y": 12 },
+        { "model": "black-car", "x": 41, "y": 9, "turn": 1 },
+        { "model": "crate-stack", "x": 22, "y": 18, "turn": 1 },
+        { "model": "crate-stack", "x": 22, "y": 27, "turn": 1 },
+        { "model": "boat", "x": 43.5, "y": 33.5, "turn": 1 },
+        { "model": "boat", "x": 14, "y": 34, "turn": 1 },
+        { "model": "statue", "x": 24, "y": 9 },
+        { "model": "crate-stack", "x": 46.6, "y": 23, "turn": 1 },
+        { "model": "tree", "x": 10, "y": 24 },
+        { "model": "crate-long", "x": 30, "y": 30.2 },
+        { "model": "planter", "x": 36.5, "y": 30 },
+        { "model": "crate-stack", "x": 14, "y": 21 },
+        { "model": "jars", "x": 46.6, "y": 15, "turn": 1 }
+      ],
+      "scatter": [
+        { "model": "tree", "count": 20 },
+        { "model": "bush", "count": 14 },
+        { "model": "hedge", "count": 5 },
+        { "model": "rock", "count": 6 },
+        { "model": "lamppost", "count": 4 },
+        { "model": "bench", "count": 3 }
+      ]
+    },
+    {
+      "floors": [{ "x": 26, "y": 25, "width": 9, "height": 2 }],
+      "rooms": [
+        { "type": "radio", "name": "observatory", "shape": { "x": 26, "y": 16, "width": 9, "height": 9 } },
+        { "type": "home", "name": "bedrooms", "shape": { "x": 35, "y": 16, "width": 9, "height": 9 } }
+      ],
+      "doors": [{ "from": [35, 19], "to": [35, 20.5] }]
+    }
+  ],
+  "links": [
+    { "kind": "stairs", "from": { "level": 0, "x": 43.4, "y": 17.4 }, "to": { "level": 1, "x": 39.6, "y": 17.4 } },
+    { "kind": "climb", "from": { "level": 0, "x": 27.5, "y": 31.2 }, "to": { "level": 1, "x": 28, "y": 26 } }
+  ],
+  "guards": [
+    {
+      "kind": "sentry",
+      "patrol": [
+        { "level": 0, "x": 37.2, "y": 31.5, "wait": 9, "facing": 90 },
+        { "level": 0, "x": 34.8, "y": 31.5, "wait": 5, "facing": 180 }
+      ]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 22, "y": 14.6, "wait": 4 }, { "level": 0, "x": 46.4, "y": 14.6, "wait": 4 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 29, "y": 18, "wait": 7 }, { "level": 0, "x": 35, "y": 23, "wait": 7 }] },
+    {
+      "kind": "officer",
+      "patrol": [
+        { "level": 0, "x": 38.6, "y": 27.4, "wait": 8, "facing": 270 },
+        { "level": 0, "x": 43, "y": 27.4, "wait": 6, "facing": 270 }
+      ]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 31, "y": 7.4, "wait": 4 },
+        { "level": 0, "x": 46.6, "y": 7.4, "wait": 3 },
+        { "level": 0, "x": 46.6, "y": 27, "wait": 4 }
+      ]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 21.4, "y": 8, "wait": 4 }, { "level": 0, "x": 21.4, "y": 30.6, "wait": 4 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 28, "y": 28, "wait": 7 }, { "level": 0, "x": 33, "y": 29.4, "wait": 6 }] },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 1, "x": 29, "y": 23, "wait": 8, "facing": 180 }, { "level": 1, "x": 33, "y": 18, "wait": 7, "facing": 90 }]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 1, "x": 37, "y": 18.6, "wait": 8 }, { "level": 1, "x": 42, "y": 23.4, "wait": 7 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 8, "y": 8, "wait": 4 }, { "level": 0, "x": 8, "y": 28, "wait": 4 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 23, "y": 4.4, "wait": 4 }, { "level": 0, "x": 46, "y": 4.4, "wait": 4 }] }
+  ],
+  "vehicles": [
+    {
+      "model": "police-car",
+      "patrol": [{ "level": 0, "x": 52, "y": 7, "wait": 6 }, { "level": 0, "x": 52, "y": 26, "wait": 6 }],
+      "crew": [{}, {}]
+    }
+  ],
+  "cameras": [{ "level": 0, "x": 33, "y": 16, "facing": 270, "sweep": 80 }],
+  "alarms": [{ "level": 0, "x": 34, "y": 15 }, { "level": 0, "x": 46, "y": 27.6 }],
+  "reinforcements": { "entry": { "level": 0, "x": 58, "y": 1.5 }, "count": 3 },
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Voler les codes de l’attaché", "en": "Steal the attaché’s codes" },
+      "item": "codebook",
+      "at": { "level": 0, "x": 38.4, "y": 23.9 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre les films du détroit", "en": "Take the films of the strait" },
+      "item": "film",
+      "at": { "level": 1, "x": 27.2, "y": 17.4 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Voler les carnets de comptage", "en": "Steal the counting notebooks" },
+      "item": "documents",
+      "at": { "level": 1, "x": 42.8, "y": 17.4 }
+    }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 1.5, "y": 20, "width": 6, "height": 6 } },
+  "walkthrough": [
+    { "who": "diver", "drown": 0 },
+    { "who": "technician", "disable": { "alarm": 1 } },
+    { "who": "technician", "disable": { "lock": 0 } },
+    { "who": "technician", "take": 0 },
+    { "who": "infiltrator", "take": 1 },
+    { "who": "infiltrator", "take": 2 }
+  ]
+}

@@ -1,0 +1,182 @@
+{
+  "id": "woodpecker",
+  "name": { "fr": "Le pic-vert", "en": "The Woodpecker" },
+  "era": "cold-war",
+  "ground": "grass",
+  "light": "dusk",
+  "width": 78,
+  "height": 52,
+  "briefing": {
+    "fr": "Ukraine, 1981. Une antenne haute comme une cathédrale tape dans toutes les radios du monde. Il faut les six : éteignez l’émetteur, brûlez la salle de calcul et rapportez le programme et les clés de fréquence.",
+    "en": "Ukraine, 1981. An aerial as tall as a cathedral is tapping in every radio in the world. It takes all six: shut the transmitter down, burn the computer room and bring back the program and the frequency keys."
+  },
+  "context": {
+    "fr": "Bulletin d’un club de radioamateurs.\n\n« Le Pic a encore couvert les vœux de Nouvel An de Reykjavik. Dix coups par seconde, toute la nuit. Notre membre du Yukon jure qu’il s’arrête quand on lui répond avec le même rythme. Notre membre d’Oslo a essayé : le Pic a changé de fréquence, vexé. »\n\n« Prochaine réunion jeudi. Apporter du café et un autre bruit. »",
+    "en": "Newsletter of an amateur radio club.\n\n“The Woodpecker drowned out Reykjavik’s New Year greetings again. Ten taps a second, all night long. Our member in the Yukon swears it stops if you answer with the same rhythm. Our member in Oslo tried: the Woodpecker changed frequency, offended.”\n\n“Next meeting on Thursday. Bring coffee and a different noise.”"
+  },
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 3, "y": 3 } },
+    { "specialist": "spy", "start": { "level": 0, "x": 5, "y": 3 } },
+    { "specialist": "diver", "start": { "level": 0, "x": 3, "y": 5 } },
+    { "specialist": "marksman", "start": { "level": 0, "x": 7, "y": 3 } },
+    { "specialist": "sapper", "start": { "level": 0, "x": 5, "y": 5 } },
+    { "specialist": "technician", "start": { "level": 0, "x": 7, "y": 5 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "type": "tech", "name": "computer hall", "shape": { "x": 30, "y": 12, "width": 12, "height": 9 } },
+        { "type": "lab", "name": "receivers", "shape": { "x": 42, "y": 12, "width": 9, "height": 9 } },
+        { "type": "office", "name": "command", "shape": { "x": 58, "y": 12, "width": 9, "height": 7 } },
+        { "type": "workshop", "name": "transmitter", "shape": { "x": 32, "y": 32, "width": 11, "height": 8 } },
+        { "type": "barracks", "name": "barracks", "shape": { "x": 54, "y": 32, "width": 10, "height": 7 } }
+      ],
+      "surfaces": [
+        { "kind": "water", "shape": { "x": 14, "y": 0, "width": 5, "height": 22 } },
+        { "kind": "water", "shape": { "x": 14, "y": 26, "width": 5, "height": 26 } },
+        { "kind": "dirt", "shape": { "x": 0, "y": 22, "width": 78, "height": 4 } },
+        { "kind": "concrete", "shape": { "x": 26, "y": 27, "width": 46, "height": 3 } },
+        { "kind": "road", "shape": { "x": 70, "y": 0, "width": 4, "height": 52 } }
+      ],
+      "fences": [
+        { "from": [24, 8], "to": [68, 8] },
+        { "from": [68, 8], "to": [68, 43] },
+        { "from": [68, 43], "to": [24, 43] },
+        { "from": [24, 43], "to": [24, 26] },
+        { "from": [24, 22], "to": [24, 8] }
+      ],
+      "doors": [
+        { "from": [35, 21], "to": [37, 21] },
+        { "from": [30, 15], "to": [30, 16.5] },
+        { "from": [42, 15], "to": [42, 16.5] },
+        { "from": [45, 21], "to": [46.5, 21] },
+        { "from": [58, 14], "to": [58, 15.5] },
+        { "from": [61, 19], "to": [62.5, 19], "locked": true },
+        { "from": [36, 32], "to": [38, 32] },
+        { "from": [43, 35], "to": [43, 36.5] },
+        { "from": [57, 32], "to": [58.5, 32] },
+        { "from": [54, 35], "to": [54, 36.5] },
+        { "from": [68, 22], "to": [68, 26] },
+        { "from": [44, 43], "to": [47, 43] }
+      ],
+      "furniture": [
+        { "model": "antenna", "x": 28, "y": 39 },
+        { "model": "antenna", "x": 28, "y": 35 },
+        { "model": "antenna", "x": 47, "y": 39 },
+        { "model": "antenna", "x": 47, "y": 34 },
+        { "model": "pipes", "x": 30, "y": 29.4 },
+        { "model": "generator", "x": 45, "y": 29.8 },
+        { "model": "crate-stack", "x": 26, "y": 18, "turn": 1 },
+        { "model": "crate-stack", "x": 28.4, "y": 24.6 },
+        { "model": "crate-stack", "x": 53, "y": 17, "turn": 1 },
+        { "model": "crate-stack", "x": 53, "y": 24.6 },
+        { "model": "transformer", "x": 50, "y": 30.4 },
+        { "model": "crate-stack", "x": 44.8, "y": 41 },
+        { "model": "big-rock", "x": 10, "y": 16 },
+        { "model": "big-rock", "x": 10, "y": 32 },
+        { "model": "crate-stack", "x": 66, "y": 30, "turn": 1 },
+        { "model": "crate-stack", "x": 56, "y": 10 },
+        { "model": "crate-long", "x": 35, "y": 41.6 },
+        { "model": "satellite-dish", "x": 55, "y": 20.6 },
+        { "model": "truck", "x": 62, "y": 24.2, "turn": 1 }
+      ],
+      "scatter": [
+        { "model": "pine", "count": 34 },
+        { "model": "bush", "count": 16 },
+        { "model": "rock", "count": 9 },
+        { "model": "crate", "count": 7 },
+        { "model": "cable-reel", "count": 4 },
+        { "model": "barrels", "count": 3 }
+      ]
+    }
+  ],
+  "guards": [
+    {
+      "kind": "sentry",
+      "patrol": [
+        { "level": 0, "x": 19.5, "y": 20.6, "wait": 8, "facing": 180 },
+        { "level": 0, "x": 19.5, "y": 26.6, "wait": 7, "facing": 180 }
+      ]
+    },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 5, "y": 36, "facing": 200 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 26, "y": 23.4, "wait": 4 }, { "level": 0, "x": 58, "y": 23, "wait": 4 }] },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 32, "y": 14, "wait": 8, "facing": 180 }, { "level": 0, "x": 32, "y": 19, "wait": 7, "facing": 90 }]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 44, "y": 21.9, "wait": 8, "facing": 90 }, { "level": 0, "x": 49, "y": 21.9, "wait": 6, "facing": 90 }]
+    },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 60, "y": 10.4, "wait": 8, "facing": 90 }, { "level": 0, "x": 65, "y": 10.4, "wait": 6, "facing": 90 }]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 26, "y": 10, "wait": 4 }, { "level": 0, "x": 52, "y": 10, "wait": 4 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 54.6, "y": 10, "wait": 4 }, { "level": 0, "x": 54.6, "y": 28.4, "wait": 4 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 27, "y": 31, "wait": 4 }, { "level": 0, "x": 50, "y": 31.6, "wait": 4 }] },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 40.6, "y": 34, "wait": 8, "facing": 90 }, { "level": 0, "x": 40.6, "y": 38, "wait": 6, "facing": 180 }]
+    },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 56, "y": 34, "wait": 8, "facing": 0 }, { "level": 0, "x": 61, "y": 37, "wait": 7, "facing": 270 }]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 26, "y": 41, "wait": 4 }, { "level": 0, "x": 52, "y": 41, "wait": 4 }] },
+    {
+      "kind": "sentry",
+      "patrol": [{ "level": 0, "x": 66.6, "y": 20.6, "wait": 8, "facing": 0 }, { "level": 0, "x": 66.6, "y": 27.4, "wait": 7, "facing": 0 }]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 21.6, "y": 30, "wait": 4 }, { "level": 0, "x": 21.6, "y": 46, "wait": 4 }] }
+  ],
+  "vehicles": [
+    {
+      "model": "jeep",
+      "patrol": [{ "level": 0, "x": 72, "y": 5, "wait": 7 }, { "level": 0, "x": 72, "y": 46, "wait": 7 }],
+      "crew": [{}, { "facing": 80 }, { "facing": 180 }]
+    }
+  ],
+  "cameras": [
+    { "level": 0, "x": 36, "y": 12, "facing": 270, "sweep": 70 },
+    { "level": 0, "x": 42, "y": 19, "facing": 180, "sweep": 50 },
+    { "level": 0, "x": 32, "y": 36, "facing": 180, "sweep": 80 }
+  ],
+  "alarms": [{ "level": 0, "x": 34, "y": 22.4 }, { "level": 0, "x": 57, "y": 20.4 }, { "level": 0, "x": 45, "y": 31.4 }],
+  "reinforcements": { "entry": { "level": 0, "x": 72, "y": 2 }, "count": 5 },
+  "objectives": [
+    {
+      "kind": "destroy",
+      "name": { "fr": "Brûler la salle de calcul", "en": "Burn the computer room" },
+      "target": { "level": 0, "x": 40, "y": 14, "model": "servers" }
+    },
+    {
+      "kind": "destroy",
+      "name": { "fr": "Éteindre l’émetteur", "en": "Shut the transmitter down" },
+      "target": { "level": 0, "x": 34.6, "y": 36.8, "model": "transformer" }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Voler le programme", "en": "Steal the program" },
+      "item": "tapes",
+      "at": { "level": 0, "x": 49.8, "y": 13.4 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Voler les clés de fréquence", "en": "Steal the frequency keys" },
+      "item": "codebook",
+      "at": { "level": 0, "x": 65.6, "y": 13.2 }
+    }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 2, "y": 43, "width": 8, "height": 6 } },
+  "walkthrough": [
+    { "who": "marksman", "snipe": 1 },
+    { "who": "diver", "drown": 0 },
+    { "who": "technician", "disable": { "alarm": 0 } },
+    { "who": "infiltrator", "take": 2 },
+    { "who": "technician", "disable": { "lock": 0 } },
+    { "who": "spy", "take": 3 },
+    { "who": "sapper", "charge": 1 },
+    { "who": "sapper", "charge": 0 }
+  ]
+}

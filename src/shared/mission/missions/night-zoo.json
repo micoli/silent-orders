@@ -1,0 +1,285 @@
+{
+  "format": 1,
+  "id": "night-zoo",
+  "name": { "fr": "La nuit au zoo", "en": "A night at the zoo" },
+  "era": "2020s",
+  "ground": "grass",
+  "light": "night",
+  "width": 62,
+  "height": 46,
+  "rank": 127,
+  "briefing": {
+    "fr": "Un zoo réputé revend ses naissances à des collectionneurs. Le tireur éteint les drones, la technicité ouvre la nurserie, le charme fait le reste. Prenez le registre, les puces et le téléphone du directeur.",
+    "en": "A respected zoo is selling its newborns to private collectors. The marksman puts out the drones, technique opens the nursery, charm does the rest. Take the register, the tracking chips and the director’s laptop."
+  },
+  "context": {
+    "fr": "Cahier du soigneur de nuit.\n\n« 23 h. L’éléphante a rendu les clés. Je ne savais pas que je les avais perdues. »\n« 1 h. Le perroquet récite des plaques d’immatriculation. Toujours les mêmes, toujours le jeudi. J’ai commencé à les noter. »\n\n« 3 h. Le lama a craché sur le directeur. Le lama est un excellent juge. Double ration. »",
+    "en": "Night keeper’s notebook.\n\n“23:00. The elephant gave back the keys. I did not know I had lost them.”\n“01:00. The parrot is reciting number plates. Always the same ones, always on a Thursday. I have started writing them down.”\n\n“03:00. The llama spat on the director. The llama is an excellent judge of character. Double rations.”"
+  },
+  "par": 330,
+  "team": [
+    { "specialist": "marksman", "start": { "level": 0, "x": 3, "y": 42 } },
+    { "specialist": "spy", "start": { "level": 0, "x": 5, "y": 43 } },
+    { "specialist": "technician", "start": { "level": 0, "x": 3, "y": 44 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "name": "nursery", "shape": { "x": 26, "y": 10, "width": 10, "height": 7 }, "floor": "tile" },
+        { "name": "director", "shape": { "x": 42, "y": 10, "width": 9, "height": 7 }, "floor": "carpet" },
+        { "name": "feed store", "shape": { "x": 26, "y": 28, "width": 9, "height": 7 }, "floor": "concrete" },
+        { "name": "reptile house", "shape": { "x": 42, "y": 28, "width": 10, "height": 7 }, "floor": "tile" }
+      ],
+      "surfaces": [
+        { "kind": "water", "shape": { "x": 12, "y": 16, "width": 9, "height": 10 } },
+        { "kind": "dirt", "shape": { "x": 22, "y": 0, "width": 3, "height": 46 } },
+        { "kind": "dirt", "shape": { "x": 0, "y": 20, "width": 12, "height": 3 } },
+        { "kind": "dirt", "shape": { "x": 22, "y": 20, "width": 40, "height": 4 } },
+        { "kind": "dirt", "shape": { "x": 37.5, "y": 4, "width": 3, "height": 36 } },
+        { "kind": "road", "shape": { "x": 0, "y": 40, "width": 62, "height": 4 } }
+      ],
+      "fences": [
+        { "from": [11, 15], "to": [22, 15] },
+        { "from": [22, 15], "to": [22, 27] },
+        { "from": [22, 27], "to": [11, 27] },
+        { "from": [11, 27], "to": [11, 15] },
+        { "from": [53, 8], "to": [53, 36] }
+      ],
+      "doors": [
+        { "from": [29, 17], "to": [31, 17] },
+        { "from": [36, 12], "to": [36, 13.5], "locked": true },
+        { "from": [42, 12], "to": [42, 13.5] },
+        { "from": [45, 17], "to": [46.5, 17] },
+        { "from": [29, 28], "to": [30.5, 28] },
+        { "from": [35, 31], "to": [35, 32.5] },
+        { "from": [45, 28], "to": [47, 28] },
+        { "from": [52, 30], "to": [52, 31.5] },
+        { "from": [26, 12.5], "to": [26, 14] },
+        { "from": [53, 20], "to": [53, 23] },
+        { "from": [42, 31], "to": [42, 32.5] }
+      ],
+      "furniture": [
+        { "model": "rock", "x": 14, "y": 17, "turn": 0 },
+        { "model": "llama", "x": 30, "y": 22, "turn": 0 },
+        { "model": "llama", "x": 33, "y": 20.6, "turn": 0 },
+        { "model": "dromedary", "x": 46, "y": 20.6, "turn": 0 },
+        { "model": "round-hut", "x": 9, "y": 10, "turn": 0 },
+        { "model": "round-hut", "x": 56, "y": 12, "turn": 0 },
+        { "model": "hut", "x": 56, "y": 30, "turn": 0 },
+        { "model": "crate-stack", "x": 24.6, "y": 7, "turn": 0 },
+        { "model": "crate-stack", "x": 40, "y": 8.4, "turn": 0 },
+        { "model": "crate-stack", "x": 33, "y": 25.6, "turn": 0 },
+        { "model": "crate-stack", "x": 48, "y": 25.6, "turn": 0 },
+        { "model": "bench", "x": 26.4, "y": 19, "turn": 0 },
+        { "model": "bench", "x": 44, "y": 19.2, "turn": 0 },
+        { "model": "kiosk", "x": 16, "y": 36, "turn": 0 },
+        { "model": "statue", "x": 8, "y": 32, "turn": 0 },
+        { "model": "bamboo", "x": 28, "y": 37, "turn": 0 },
+        { "model": "bamboo", "x": 46, "y": 37.4, "turn": 0 },
+        { "model": "hay", "x": 24.6, "y": 31, "turn": 1 },
+        { "model": "hay", "x": 40.8, "y": 26.4, "turn": 0 },
+        { "model": "signpost", "x": 21.4, "y": 30, "turn": 0 },
+        { "model": "crate-long", "x": 51.6, "y": 18.6, "turn": 0 },
+        { "model": "plant", "x": 29.55, "y": 10.4, "turn": 0 },
+        { "model": "plant", "x": 30.15, "y": 10.4, "turn": 0 },
+        { "model": "lockers", "x": 32.15, "y": 10.4, "turn": 0 },
+        { "model": "plant", "x": 35.6, "y": 15.85, "turn": 1 },
+        { "model": "plant", "x": 32.6, "y": 16.6, "turn": 2 },
+        { "model": "hospital-bed", "x": 31, "y": 13, "turn": 3 },
+        { "model": "hospital-bed", "x": 33.5, "y": 13.5, "turn": 3 },
+        { "model": "board", "x": 43.6, "y": 10.3, "turn": 0 },
+        { "model": "computer-desk", "x": 46.7, "y": 10.55, "turn": 0 },
+        { "model": "shelf", "x": 50.65, "y": 14, "turn": 1 },
+        { "model": "plant", "x": 50.6, "y": 16.25, "turn": 1 },
+        { "model": "cabinet", "x": 48.1, "y": 16.6, "turn": 2 },
+        { "model": "plant", "x": 42.4, "y": 16.5, "turn": 3 },
+        { "model": "computer-desk", "x": 46.5, "y": 14.5, "turn": 2 },
+        { "model": "metal-shelf", "x": 27.45, "y": 34.6, "turn": 2 },
+        { "model": "sacks", "x": 30.25, "y": 34.55, "turn": 2 },
+        { "model": "crate", "x": 32.65, "y": 34.35, "turn": 2 },
+        { "model": "crate", "x": 26.65, "y": 28.8, "turn": 3 },
+        { "model": "barrels", "x": 26.45, "y": 30, "turn": 3 },
+        { "model": "crate-stack", "x": 29.5, "y": 31, "turn": 2 },
+        { "model": "plant", "x": 51.6, "y": 33.2, "turn": 1 },
+        { "model": "plant", "x": 44.65, "y": 34.6, "turn": 2 },
+        { "model": "planter", "x": 49, "y": 30.5, "turn": 0 },
+        { "model": "planter", "x": 45.5, "y": 31.5, "turn": 0 },
+        { "model": "tree", "x": 9.5, "y": 14, "turn": 2 },
+        { "model": "tree", "x": 38, "y": 3.5, "turn": 3 },
+        { "model": "tree", "x": 18.5, "y": 9.5, "turn": 0 },
+        { "model": "tree", "x": 19, "y": 35, "turn": 1 },
+        { "model": "tree", "x": 12, "y": 37, "turn": 0 },
+        { "model": "tree", "x": 2, "y": 13, "turn": 3 },
+        { "model": "tree", "x": 60.5, "y": 2, "turn": 2 },
+        { "model": "tree", "x": 3, "y": 31, "turn": 3 },
+        { "model": "tree", "x": 2.5, "y": 26.5, "turn": 2 },
+        { "model": "tree", "x": 27.5, "y": 6.5, "turn": 0 },
+        { "model": "tree", "x": 5.5, "y": 18.5, "turn": 1 },
+        { "model": "tree", "x": 31, "y": 45, "turn": 1 },
+        { "model": "tree", "x": 58, "y": 27, "turn": 2 },
+        { "model": "tree", "x": 18.5, "y": 5.5, "turn": 0 },
+        { "model": "tree", "x": 14, "y": 5.5, "turn": 1 },
+        { "model": "tree", "x": 43, "y": 6.5, "turn": 3 },
+        { "model": "tree", "x": 47.5, "y": 6, "turn": 0 },
+        { "model": "tree", "x": 11, "y": 7, "turn": 0 },
+        { "model": "tree", "x": 60.5, "y": 27.5, "turn": 2 },
+        { "model": "tree", "x": 33.5, "y": 37, "turn": 1 },
+        { "model": "tree", "x": 9.5, "y": 7, "turn": 2 },
+        { "model": "tree", "x": 1.5, "y": 35, "turn": 3 },
+        { "model": "tree", "x": 22, "y": 13.5, "turn": 3 },
+        { "model": "tree", "x": 1, "y": 9, "turn": 2 },
+        { "model": "bamboo", "x": 36.5, "y": 6.5, "turn": 2 },
+        { "model": "bamboo", "x": 14, "y": 28.5, "turn": 2 },
+        { "model": "bamboo", "x": 13, "y": 34, "turn": 3 },
+        { "model": "bamboo", "x": 60, "y": 17, "turn": 0 },
+        { "model": "bamboo", "x": 1.5, "y": 38.5, "turn": 1 },
+        { "model": "bamboo", "x": 56.5, "y": 24, "turn": 3 },
+        { "model": "bamboo", "x": 31.5, "y": 1, "turn": 2 },
+        { "model": "bamboo", "x": 1.5, "y": 23, "turn": 2 },
+        { "model": "bamboo", "x": 28, "y": 4.5, "turn": 1 },
+        { "model": "bamboo", "x": 57, "y": 3, "turn": 2 },
+        { "model": "bush", "x": 60.5, "y": 36, "turn": 0 },
+        { "model": "bush", "x": 42, "y": 36.5, "turn": 0 },
+        { "model": "bush", "x": 57, "y": 21.5, "turn": 1 },
+        { "model": "bush", "x": 15, "y": 2, "turn": 1 },
+        { "model": "bush", "x": 37, "y": 19.5, "turn": 0 },
+        { "model": "bush", "x": 36, "y": 24.5, "turn": 0 },
+        { "model": "bush", "x": 8, "y": 16, "turn": 0 },
+        { "model": "bush", "x": 8, "y": 26, "turn": 3 },
+        { "model": "bush", "x": 22, "y": 34, "turn": 2 },
+        { "model": "bush", "x": 26, "y": 1, "turn": 2 },
+        { "model": "bush", "x": 61, "y": 21, "turn": 1 },
+        { "model": "bush", "x": 10, "y": 4.5, "turn": 3 },
+        { "model": "bush", "x": 59.5, "y": 6.5, "turn": 1 },
+        { "model": "bush", "x": 12, "y": 1, "turn": 0 },
+        { "model": "rock", "x": 47.5, "y": 1, "turn": 1 },
+        { "model": "rock", "x": 54.5, "y": 3, "turn": 1 },
+        { "model": "rock", "x": 27, "y": 24, "turn": 3 },
+        { "model": "rock", "x": 12.5, "y": 31, "turn": 1 },
+        { "model": "rock", "x": 14.5, "y": 11, "turn": 2 },
+        { "model": "rock", "x": 40.5, "y": 1.5, "turn": 0 },
+        { "model": "rock", "x": 59, "y": 22.5, "turn": 1 },
+        { "model": "bench", "x": 26, "y": 39.5, "turn": 0 },
+        { "model": "bench", "x": 6, "y": 21.5, "turn": 3 },
+        { "model": "bench", "x": 17.5, "y": 1.5, "turn": 0 },
+        { "model": "bench", "x": 5, "y": 11.5, "turn": 0 },
+        { "model": "palm", "x": 6.5, "y": 28.5, "turn": 2 },
+        { "model": "palm", "x": 22.5, "y": 4, "turn": 1 },
+        { "model": "palm", "x": 4.5, "y": 35.5, "turn": 3 },
+        { "model": "palm", "x": 55.5, "y": 44.5, "turn": 0 }
+      ]
+    }
+  ],
+  "guards": [
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 23.4, "y": 8, "wait": 4 }, { "level": 0, "x": 23.4, "y": 36, "wait": 4 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 28, "y": 12, "wait": 8, "facing": 90 }, { "level": 0, "x": 28, "y": 15.4, "wait": 6, "facing": 180 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 26, "y": 21.6, "wait": 4 }, { "level": 0, "x": 51, "y": 21.6, "wait": 4 }],
+      "followers": 0
+    },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 44, "y": 15.6, "wait": 8, "facing": 0 }, { "level": 0, "x": 49, "y": 15.6, "wait": 6, "facing": 0 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 39, "y": 6, "wait": 4 }, { "level": 0, "x": 39, "y": 37, "wait": 4 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 28, "y": 8, "wait": 4 }, { "level": 0, "x": 50, "y": 8, "wait": 4 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 28, "y": 33, "wait": 8, "facing": 90 }, { "level": 0, "x": 33, "y": 33, "wait": 6, "facing": 0 }],
+      "followers": 0
+    },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 44, "y": 33.4, "wait": 8, "facing": 0 }, { "level": 0, "x": 49, "y": 33.4, "wait": 6, "facing": 270 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 26, "y": 26.6, "wait": 4 }, { "level": 0, "x": 50, "y": 26.6, "wait": 4 }],
+      "followers": 0
+    },
+    {
+      "kind": "sentry",
+      "patrol": [{ "level": 0, "x": 54.4, "y": 17, "wait": 8, "facing": 0 }, { "level": 0, "x": 54.4, "y": 26, "wait": 7, "facing": 0 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 28, "y": 38.6, "wait": 4 }, { "level": 0, "x": 50, "y": 38.6, "wait": 4 }],
+      "followers": 0
+    }
+  ],
+  "cameras": [
+    { "level": 0, "x": 36.2, "y": 15.4, "facing": 0, "sweep": 60 },
+    { "level": 0, "x": 41.8, "y": 14.8, "facing": 180, "sweep": 60 },
+    { "level": 0, "x": 35.2, "y": 30, "facing": 0, "sweep": 70 }
+  ],
+  "drones": [
+    {
+      "patrol": [
+        { "level": 0, "x": 16, "y": 31, "wait": 5 },
+        { "level": 0, "x": 30, "y": 24.4, "wait": 4 },
+        { "level": 0, "x": 16, "y": 34, "wait": 4 }
+      ]
+    }
+  ],
+  "vehicles": [
+    {
+      "model": "jeep",
+      "patrol": [{ "level": 0, "x": 24, "y": 42, "wait": 7 }, { "level": 0, "x": 57, "y": 42, "wait": 7 }],
+      "crew": [{ "kind": "patroller", "facing": 0 }, { "kind": "patroller", "facing": 80 }, { "kind": "patroller", "facing": 180 }]
+    }
+  ],
+  "alarms": [{ "level": 0, "x": 37, "y": 16.6 }, { "level": 0, "x": 41, "y": 30 }],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre les puces de la nurserie", "en": "Take the chips from the nursery" },
+      "optional": false,
+      "item": "medicine",
+      "at": { "level": 0, "x": 34.8, "y": 11.3 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre l’ordinateur du directeur", "en": "Take the director’s laptop" },
+      "optional": false,
+      "item": "laptop",
+      "at": { "level": 0, "x": 49.8, "y": 11.3 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Voler le registre des naissances", "en": "Steal the register of births" },
+      "optional": false,
+      "item": "documents",
+      "at": { "level": 0, "x": 33.8, "y": 29.3 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre les clés du vivarium", "en": "Take the keys of the reptile house" },
+      "optional": true,
+      "item": "key",
+      "at": { "level": 0, "x": 50.8, "y": 29.3 }
+    },
+    { "kind": "quiet", "name": { "fr": "Aucune alarme", "en": "No alarm" }, "optional": true }
+  ],
+  "reinforcements": { "entry": { "level": 0, "x": 58, "y": 38 }, "count": 3 },
+  "extraction": { "level": 0, "shape": { "x": 2, "y": 2, "width": 6, "height": 6 } }
+}

@@ -23,7 +23,10 @@ export const Debrief = ({ mission, summary, won, onReplay, onBrowse, onQuit, chi
     reference={texts.debrief}
     button={onReplay ? texts.replay : texts.waitingHost}
     onButton={onReplay}
-    others={[...(onBrowse ? [{ label: texts.saves, onUse: onBrowse }] : []), { label: texts.back, onUse: onQuit }]}
+    others={[
+      ...(onBrowse ? [{ icon: 'load' as const, label: texts.saves, onUse: onBrowse }] : []),
+      { icon: 'back', label: texts.back, onUse: onQuit },
+    ]}
   >
     <p className={`stamp big ${won ? 'won' : ''}`}>{won ? texts.won : texts.lost}</p>
     <ul className="report">
