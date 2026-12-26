@@ -1,33 +1,113 @@
 {
   "id": "hong-kong-peak",
-  "fr": "Le pic de Hong Kong",
-  "en": "The peak of Hong Kong",
+  "name": { "fr": "Le pic de Hong Kong", "en": "The peak of Hong Kong" },
   "era": "1943",
-  "g": "grass",
-  "l": "night",
-  "w": 46,
-  "h": 36,
-  "brief": [
-    "Hong Kong, 1943. L’observatoire guide les bombardiers. Fais taire l’antenne et rapporte les relevés.",
-    "Hong Kong, 1943. The observatory guides the bombers. Silence the antenna and bring the records back."
+  "ground": "grass",
+  "light": "night",
+  "width": 46,
+  "height": 36,
+  "briefing": {
+    "fr": "Hong Kong, 1943. L’observatoire guide les bombardiers. Fais taire l’antenne et rapporte les relevés.",
+    "en": "Hong Kong, 1943. The observatory guides the bombers. Silence the antenna and bring the records back."
+  },
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 33.5 } },
+    { "specialist": "sapper", "start": { "level": 0, "x": 2, "y": 35 } }
   ],
-  "surf": "road 0 30 30 3; road 27 18 3 15; concrete 14 6 18 14",
-  "walls": "14 6 32 6; 32 6 32 20; 14 6 14 20; 14 20 26 20; 30 20 32 20",
-  "rooms": "archive observatory | 16 8 8 7; barracks lodge | 34 10 7 6",
-  "doors": "24 11 24 12.5; 34 12 34 13.5; 19 15 20.5 15; 14 16 14 17.5",
-  "up": [
+  "levels": [
     {
-      "floors": "16 8 8 7",
-      "f": "satellite-dish 19 10; crate 22 9.5; searchlight 22.5 13.5"
+      "rooms": [
+        { "type": "archive", "name": "observatory", "shape": { "x": 16, "y": 8, "width": 8, "height": 7 } },
+        { "type": "barracks", "name": "lodge", "shape": { "x": 34, "y": 10, "width": 7, "height": 6 } }
+      ],
+      "surfaces": [
+        { "kind": "road", "shape": { "x": 0, "y": 30, "width": 30, "height": 3 } },
+        { "kind": "road", "shape": { "x": 27, "y": 18, "width": 3, "height": 15 } },
+        { "kind": "concrete", "shape": { "x": 14, "y": 6, "width": 18, "height": 14 } }
+      ],
+      "walls": [
+        { "from": [14, 6], "to": [32, 6] },
+        { "from": [32, 6], "to": [32, 20] },
+        { "from": [14, 6], "to": [14, 20] },
+        { "from": [14, 20], "to": [26, 20] },
+        { "from": [30, 20], "to": [32, 20] }
+      ],
+      "doors": [
+        { "from": [24, 11], "to": [24, 12.5] },
+        { "from": [34, 12], "to": [34, 13.5] },
+        { "from": [19, 15], "to": [20.5, 15] },
+        { "from": [14, 16], "to": [14, 17.5] }
+      ],
+      "furniture": [
+        { "model": "searchlight", "x": 30.5, "y": 7.5 },
+        { "model": "big-rock", "x": 8, "y": 8 },
+        { "model": "big-rock", "x": 38, "y": 24 },
+        { "model": "big-rock", "x": 10, "y": 23 },
+        { "model": "stone-lantern", "x": 25, "y": 22 },
+        { "model": "stone-lantern", "x": 31.5, "y": 22 },
+        { "model": "black-car", "x": 26, "y": 17 },
+        { "model": "pagoda", "x": 38, "y": 31 },
+        { "model": "sandbags", "x": 28, "y": 21.7 },
+        { "model": "bamboo", "x": 35, "y": 7 },
+        { "model": "crate-stack", "x": 17, "y": 18, "turn": 1 }
+      ],
+      "scatter": [
+        { "model": "pine", "count": 10 },
+        { "model": "bush", "count": 12 },
+        { "model": "rock", "count": 8 },
+        { "model": "bamboo", "count": 5 },
+        { "model": "big-rock", "count": 3 },
+        { "model": "stone-lantern", "count": 2 }
+      ]
+    },
+    {
+      "floors": [{ "x": 16, "y": 8, "width": 8, "height": 7 }],
+      "furniture": [
+        { "model": "satellite-dish", "x": 19, "y": 10 },
+        { "model": "crate", "x": 22, "y": 9.5 },
+        { "model": "searchlight", "x": 22.5, "y": 13.5 }
+      ]
     }
   ],
-  "links": "ladder 0 25 9 23 9",
-  "f": "searchlight 30.5 7.5; big-rock 8 8/38 24/10 23; stone-lantern 25 22/31.5 22; black-car 26 17; pagoda 38 31; sandbags 28 21.7; bamboo 35 7; crate-stack 17 18 1",
-  "wild": "pine*10 bush*12 rock*8 bamboo*5 big-rock*3 stone-lantern*2",
-  "guards": "s 28,22.5,0,90; p 11,4,2 11,26,2 24,26,2; p 31,18.5,3 16,17,3; o 36,13,4,90 33,17,4,90; p 34,5,2 43,8,2 43,20,2",
-  "alarms": "27 8",
-  "team": "inf 2 33.5; sap 2 35",
-  "obj": "destroy antenna 29 11 | Faire taire l’antenne | Silence the antenna; take documents 17.3 13.5 | Rapporter les relevés | Bring the records back",
-  "ex": "41 1 4.5 4.5",
-  "walk": "inf take 1; sap charge 0"
+  "links": [{ "kind": "ladder", "from": { "level": 0, "x": 25, "y": 9 }, "to": { "level": 1, "x": 23, "y": 9 } }],
+  "guards": [
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 28, "y": 22.5, "wait": 0, "facing": 90 }] },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 11, "y": 4, "wait": 2 },
+        { "level": 0, "x": 11, "y": 26, "wait": 2 },
+        { "level": 0, "x": 24, "y": 26, "wait": 2 }
+      ]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 31, "y": 18.5, "wait": 3 }, { "level": 0, "x": 16, "y": 17, "wait": 3 }] },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 36, "y": 13, "wait": 4, "facing": 90 }, { "level": 0, "x": 33, "y": 17, "wait": 4, "facing": 90 }]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 34, "y": 5, "wait": 2 },
+        { "level": 0, "x": 43, "y": 8, "wait": 2 },
+        { "level": 0, "x": 43, "y": 20, "wait": 2 }
+      ]
+    }
+  ],
+  "alarms": [{ "level": 0, "x": 27, "y": 8 }],
+  "objectives": [
+    {
+      "kind": "destroy",
+      "name": { "fr": "Faire taire l’antenne", "en": "Silence the antenna" },
+      "target": { "level": 0, "x": 29, "y": 11, "model": "antenna" }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Rapporter les relevés", "en": "Bring the records back" },
+      "item": "documents",
+      "at": { "level": 0, "x": 17.3, "y": 13.5 }
+    }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 41, "y": 1, "width": 4.5, "height": 4.5 } },
+  "walkthrough": [{ "who": "infiltrator", "take": 1 }, { "who": "sapper", "charge": 0 }]
 }

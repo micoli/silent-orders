@@ -1,26 +1,101 @@
 {
   "id": "metro-station",
-  "fr": "La station de métro",
-  "en": "The metro station",
+  "name": { "fr": "La station de métro", "en": "The metro station" },
   "era": "2020s",
-  "g": "tile",
-  "l": "night",
-  "w": 52,
-  "h": 30,
-  "brief": [
-    "Dernière rame. Un informaticien a laissé son portable à la consigne, et trois équipes le cherchent. Le quai n’offre que ses piliers.",
-    "Last train. A programmer left his laptop in the locker room, and three teams want it. The platform offers only its pillars."
+  "ground": "tile",
+  "light": "night",
+  "width": 52,
+  "height": 30,
+  "briefing": {
+    "fr": "Dernière rame. Un informaticien a laissé son portable à la consigne, et trois équipes le cherchent. Le quai n’offre que ses piliers.",
+    "en": "Last train. A programmer left his laptop in the locker room, and three teams want it. The platform offers only its pillars."
+  },
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 27 } },
+    { "specialist": "spy", "start": { "level": 0, "x": 3.5, "y": 28 } }
   ],
-  "surf": "road 0 11 52 5",
-  "rooms": "office stationmaster | 30 19 7 6; store locker room | 40 2 8 6; shop kiosk | 8 19 7 5",
-  "doors": "33 19 34.5 19; 43 8 44.5 8; 11 19 12.5 19; 37 21 37 22.5",
-  "walls": "0 11 14 11; 26 11 28 11; 40 11 52 11; 0 16 6 16; 18 16 24 16; 36 16 46 16",
-  "f": "tram 21 13.5 1; tram 34 13.5 1; column 6 6/12 6/18 6/24 6/30 6/36 6/18 22/24 22/42 22/47 22; turnstile 20 3/22 3/24 3; vending-machine 15 9.6/48 20/27 9.6; bench 9 9.8/33 9.8/21 17.4/44 17.4; cash-machine 28 26; planter 18 27/24 27; billboard 6 1.2/32 1.2",
-  "wild": "planter*5 bench*4 dustbin*4 vending-machine*3 crate*4 display-case*2",
-  "guards": "p 3,8.5,2 38,8.5,2; p 49,18.3,2 3,18,2; s 41,9.5,0,180; p 21,24.5,2 39,25,2; p 15,3.5,3 15,8.5,3; s 27,3,0,90; o 32,22,5,0 33.8,17.8,5,180",
-  "alarms": "39 9.8",
-  "team": "inf 2 27; spy 3.5 28",
-  "obj": "take laptop 46.5 3.3 | Reprendre le portable | Recover the laptop",
-  "ex": "1 1 4 4",
-  "walk": "inf take 0"
+  "levels": [
+    {
+      "rooms": [
+        { "type": "office", "name": "stationmaster", "shape": { "x": 30, "y": 19, "width": 7, "height": 6 } },
+        { "type": "store", "name": "locker room", "shape": { "x": 40, "y": 2, "width": 8, "height": 6 } },
+        { "type": "shop", "name": "kiosk", "shape": { "x": 8, "y": 19, "width": 7, "height": 5 } }
+      ],
+      "surfaces": [{ "kind": "road", "shape": { "x": 0, "y": 11, "width": 52, "height": 5 } }],
+      "walls": [
+        { "from": [0, 11], "to": [14, 11] },
+        { "from": [26, 11], "to": [28, 11] },
+        { "from": [40, 11], "to": [52, 11] },
+        { "from": [0, 16], "to": [6, 16] },
+        { "from": [18, 16], "to": [24, 16] },
+        { "from": [36, 16], "to": [46, 16] }
+      ],
+      "doors": [
+        { "from": [33, 19], "to": [34.5, 19] },
+        { "from": [43, 8], "to": [44.5, 8] },
+        { "from": [11, 19], "to": [12.5, 19] },
+        { "from": [37, 21], "to": [37, 22.5] }
+      ],
+      "furniture": [
+        { "model": "tram", "x": 21, "y": 13.5, "turn": 1 },
+        { "model": "tram", "x": 34, "y": 13.5, "turn": 1 },
+        { "model": "column", "x": 6, "y": 6 },
+        { "model": "column", "x": 12, "y": 6 },
+        { "model": "column", "x": 18, "y": 6 },
+        { "model": "column", "x": 24, "y": 6 },
+        { "model": "column", "x": 30, "y": 6 },
+        { "model": "column", "x": 36, "y": 6 },
+        { "model": "column", "x": 18, "y": 22 },
+        { "model": "column", "x": 24, "y": 22 },
+        { "model": "column", "x": 42, "y": 22 },
+        { "model": "column", "x": 47, "y": 22 },
+        { "model": "turnstile", "x": 20, "y": 3 },
+        { "model": "turnstile", "x": 22, "y": 3 },
+        { "model": "turnstile", "x": 24, "y": 3 },
+        { "model": "vending-machine", "x": 15, "y": 9.6 },
+        { "model": "vending-machine", "x": 48, "y": 20 },
+        { "model": "vending-machine", "x": 27, "y": 9.6 },
+        { "model": "bench", "x": 9, "y": 9.8 },
+        { "model": "bench", "x": 33, "y": 9.8 },
+        { "model": "bench", "x": 21, "y": 17.4 },
+        { "model": "bench", "x": 44, "y": 17.4 },
+        { "model": "cash-machine", "x": 28, "y": 26 },
+        { "model": "planter", "x": 18, "y": 27 },
+        { "model": "planter", "x": 24, "y": 27 },
+        { "model": "billboard", "x": 6, "y": 1.2 },
+        { "model": "billboard", "x": 32, "y": 1.2 }
+      ],
+      "scatter": [
+        { "model": "planter", "count": 5 },
+        { "model": "bench", "count": 4 },
+        { "model": "dustbin", "count": 4 },
+        { "model": "vending-machine", "count": 3 },
+        { "model": "crate", "count": 4 },
+        { "model": "display-case", "count": 2 }
+      ]
+    }
+  ],
+  "guards": [
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 3, "y": 8.5, "wait": 2 }, { "level": 0, "x": 38, "y": 8.5, "wait": 2 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 49, "y": 18.3, "wait": 2 }, { "level": 0, "x": 3, "y": 18, "wait": 2 }] },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 41, "y": 9.5, "wait": 0, "facing": 180 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 21, "y": 24.5, "wait": 2 }, { "level": 0, "x": 39, "y": 25, "wait": 2 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 15, "y": 3.5, "wait": 3 }, { "level": 0, "x": 15, "y": 8.5, "wait": 3 }] },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 27, "y": 3, "wait": 0, "facing": 90 }] },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 32, "y": 22, "wait": 5, "facing": 0 }, { "level": 0, "x": 33.8, "y": 17.8, "wait": 5, "facing": 180 }]
+    }
+  ],
+  "alarms": [{ "level": 0, "x": 39, "y": 9.8 }],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Reprendre le portable", "en": "Recover the laptop" },
+      "item": "laptop",
+      "at": { "level": 0, "x": 46.5, "y": 3.3 }
+    }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 1, "y": 1, "width": 4, "height": 4 } },
+  "walkthrough": [{ "who": "infiltrator", "take": 0 }]
 }

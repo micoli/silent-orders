@@ -1,25 +1,85 @@
 {
   "id": "shanghai-lane",
-  "fr": "La ruelle de Shanghai",
-  "en": "The Shanghai lane",
+  "name": { "fr": "La ruelle de Shanghai", "en": "The Shanghai lane" },
   "era": "1943",
-  "g": "concrete",
-  "l": "night",
-  "w": 44,
-  "h": 32,
-  "brief": [
-    "Shanghai, 1943. L’imprimerie clandestine est encerclée et la presse sert maintenant l’ennemi. Récupère les plaques avant l’aube.",
-    "Shanghai, 1943. The secret print shop is surrounded and its press now serves the enemy. Recover the plates before dawn."
+  "ground": "concrete",
+  "light": "night",
+  "width": 44,
+  "height": 32,
+  "briefing": {
+    "fr": "Shanghai, 1943. L’imprimerie clandestine est encerclée et la presse sert maintenant l’ennemi. Récupère les plaques avant l’aube.",
+    "en": "Shanghai, 1943. The secret print shop is surrounded and its press now serves the enemy. Recover the plates before dawn."
+  },
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 1.5, "y": 29 } },
+    { "specialist": "spy", "start": { "level": 0, "x": 2.5, "y": 30 } }
   ],
-  "surf": "road 0 14 44 4",
-  "rooms": "shop tailor | 4 5 7 7; home flat | 13 5 7 7; shop tea house | 24 5 8 7; factory print shop | 13 20 9 7; bar mah-jong room | 25 20 8 7; store coal | 35 20 6 7",
-  "doors": "7 12 8.5 12; 16 12 17.5 12; 27 12 28.5 12; 22 23 22 24.5; 28 20 29.5 20; 35 23 35 24.5; 16 27 17.5 27",
-  "f": "rickshaw 11.5 13/33 13/23 28.5 1; tram 20 16 1; lamppost 12 18.7/34 13.2; market 37 9/40 9; stone-lantern 23 19; crate-stack 11 23 1; dustbin 34 29; black-car 38 16 1; planter 5 19; bamboo 36 5",
-  "wild": "crate*5 dustbin*4 barrels*4 crate-stack*3 sacks*3 jars*3",
-  "guards": "p 4,18.8,2 42,18.8,2; p 42,13,2 12,13,2; s 23.5,25,0,270; p 12,29.5,2 34,29,2; o 27,22,4,90 23.5,21,4,270; p 22,4,2 22,11,2",
-  "alarms": "24.3 18.8",
-  "team": "inf 1.5 29; spy 2.5 30",
-  "obj": "take blueprints 14.8 21.5 | Reprendre les plaques | Recover the plates",
-  "ex": "40 1 3.5 4",
-  "walk": "inf take 0"
+  "levels": [
+    {
+      "rooms": [
+        { "type": "shop", "name": "tailor", "shape": { "x": 4, "y": 5, "width": 7, "height": 7 } },
+        { "type": "home", "name": "flat", "shape": { "x": 13, "y": 5, "width": 7, "height": 7 } },
+        { "type": "shop", "name": "tea house", "shape": { "x": 24, "y": 5, "width": 8, "height": 7 } },
+        { "type": "factory", "name": "print shop", "shape": { "x": 13, "y": 20, "width": 9, "height": 7 } },
+        { "type": "bar", "name": "mah-jong room", "shape": { "x": 25, "y": 20, "width": 8, "height": 7 } },
+        { "type": "store", "name": "coal", "shape": { "x": 35, "y": 20, "width": 6, "height": 7 } }
+      ],
+      "surfaces": [{ "kind": "road", "shape": { "x": 0, "y": 14, "width": 44, "height": 4 } }],
+      "doors": [
+        { "from": [7, 12], "to": [8.5, 12] },
+        { "from": [16, 12], "to": [17.5, 12] },
+        { "from": [27, 12], "to": [28.5, 12] },
+        { "from": [22, 23], "to": [22, 24.5] },
+        { "from": [28, 20], "to": [29.5, 20] },
+        { "from": [35, 23], "to": [35, 24.5] },
+        { "from": [16, 27], "to": [17.5, 27] }
+      ],
+      "furniture": [
+        { "model": "rickshaw", "x": 11.5, "y": 13 },
+        { "model": "rickshaw", "x": 33, "y": 13 },
+        { "model": "rickshaw", "x": 23, "y": 28.5, "turn": 1 },
+        { "model": "tram", "x": 20, "y": 16, "turn": 1 },
+        { "model": "lamppost", "x": 12, "y": 18.7 },
+        { "model": "lamppost", "x": 34, "y": 13.2 },
+        { "model": "market", "x": 37, "y": 9 },
+        { "model": "market", "x": 40, "y": 9 },
+        { "model": "stone-lantern", "x": 23, "y": 19 },
+        { "model": "crate-stack", "x": 11, "y": 23, "turn": 1 },
+        { "model": "dustbin", "x": 34, "y": 29 },
+        { "model": "black-car", "x": 38, "y": 16, "turn": 1 },
+        { "model": "planter", "x": 5, "y": 19 },
+        { "model": "bamboo", "x": 36, "y": 5 }
+      ],
+      "scatter": [
+        { "model": "crate", "count": 5 },
+        { "model": "dustbin", "count": 4 },
+        { "model": "barrels", "count": 4 },
+        { "model": "crate-stack", "count": 3 },
+        { "model": "sacks", "count": 3 },
+        { "model": "jars", "count": 3 }
+      ]
+    }
+  ],
+  "guards": [
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 4, "y": 18.8, "wait": 2 }, { "level": 0, "x": 42, "y": 18.8, "wait": 2 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 42, "y": 13, "wait": 2 }, { "level": 0, "x": 12, "y": 13, "wait": 2 }] },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 23.5, "y": 25, "wait": 0, "facing": 270 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 12, "y": 29.5, "wait": 2 }, { "level": 0, "x": 34, "y": 29, "wait": 2 }] },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 27, "y": 22, "wait": 4, "facing": 90 }, { "level": 0, "x": 23.5, "y": 21, "wait": 4, "facing": 270 }]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 22, "y": 4, "wait": 2 }, { "level": 0, "x": 22, "y": 11, "wait": 2 }] }
+  ],
+  "alarms": [{ "level": 0, "x": 24.3, "y": 18.8 }],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Reprendre les plaques", "en": "Recover the plates" },
+      "item": "blueprints",
+      "at": { "level": 0, "x": 14.8, "y": 21.5 }
+    }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 40, "y": 1, "width": 3.5, "height": 4 } },
+  "walkthrough": [{ "who": "infiltrator", "take": 0 }]
 }

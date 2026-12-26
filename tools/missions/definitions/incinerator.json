@@ -1,25 +1,91 @@
 {
   "id": "incinerator",
-  "fr": "L’incinérateur",
-  "en": "The incinerator",
+  "name": { "fr": "L’incinérateur", "en": "The incinerator" },
   "era": "2020s",
-  "g": "concrete",
-  "l": "dusk",
-  "w": 50,
-  "h": 34,
-  "brief": [
-    "Les archives d’un procès entrent au four à l’aube. Il y a deux palettes de cartons et une seule bonne.",
-    "The archives of a trial go into the oven at dawn. There are two pallets of boxes, and only one is right."
+  "ground": "concrete",
+  "light": "dusk",
+  "width": 50,
+  "height": 34,
+  "briefing": {
+    "fr": "Les archives d’un procès entrent au four à l’aube. Il y a deux palettes de cartons et une seule bonne.",
+    "en": "The archives of a trial go into the oven at dawn. There are two pallets of boxes, and only one is right."
+  },
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 32 } },
+    { "specialist": "sapper", "start": { "level": 0, "x": 3.5, "y": 32.5 } }
   ],
-  "rooms": "empty furnace hall | 26 7 12 10; store waiting room | 14 8 12 8 > concrete",
-  "doors": "18 16 20.5 16; 26 11 26 13; 31 17 33 17; 38 10 38 11.5; 14 11 14 12.5; 29 7 30.5 7",
-  "surf": "road 0 26 50 4",
-  "f": "furnace 35.6 9.4; conveyor 30.5 10.8; furnace 35.6 14.3; chimney 41 8; chimney 41 13; dump-truck 18 21 1; dump-truck 27 21 1; builders-skip 33 21/9 13 1; scrap-heap 10 20; fire-truck 40 21; bulldozer 10 24; pallet 28 15; dustbin 12.7 8.3 1; camera 25 17.2; tree 5 21/45 23; silo 46 10",
-  "wild": "dustbin*6 crate*6 pallet*5 barrels*4 builders-skip*2 tree*3 tyres*3",
-  "guards": "p 11.5,18.3,2 40,18.3,2; p 28,13,2 32.5,8.8,2; s 25,14.5,0,180; p 11.8,6,2 43.5,5.8,2; p 4,25,2 46,24.7,2; o 32,15.3,5,180 32,18.7,5,90; p 7,22,2 7,4,2",
-  "alarms": "24 17.2",
-  "team": "inf 2 32; sap 3.5 32.5",
-  "obj": "take documents 24.7 9.3 | Sauver les archives | Save the archives; destroy machine 28.3 9.3 1 | Arrêter la chaîne | Stop the line",
-  "ex": "1 1 4.5 4.5",
-  "walk": "inf take 0; sap charge 1"
+  "levels": [
+    {
+      "rooms": [
+        { "type": "empty", "name": "furnace hall", "shape": { "x": 26, "y": 7, "width": 12, "height": 10 } },
+        { "type": "store", "name": "waiting room", "shape": { "x": 14, "y": 8, "width": 12, "height": 8 }, "floor": "concrete" }
+      ],
+      "surfaces": [{ "kind": "road", "shape": { "x": 0, "y": 26, "width": 50, "height": 4 } }],
+      "doors": [
+        { "from": [18, 16], "to": [20.5, 16] },
+        { "from": [26, 11], "to": [26, 13] },
+        { "from": [31, 17], "to": [33, 17] },
+        { "from": [38, 10], "to": [38, 11.5] },
+        { "from": [14, 11], "to": [14, 12.5] },
+        { "from": [29, 7], "to": [30.5, 7] }
+      ],
+      "furniture": [
+        { "model": "furnace", "x": 35.6, "y": 9.4 },
+        { "model": "conveyor", "x": 30.5, "y": 10.8 },
+        { "model": "furnace", "x": 35.6, "y": 14.3 },
+        { "model": "chimney", "x": 41, "y": 8 },
+        { "model": "chimney", "x": 41, "y": 13 },
+        { "model": "dump-truck", "x": 18, "y": 21, "turn": 1 },
+        { "model": "dump-truck", "x": 27, "y": 21, "turn": 1 },
+        { "model": "builders-skip", "x": 33, "y": 21 },
+        { "model": "builders-skip", "x": 9, "y": 13, "turn": 1 },
+        { "model": "scrap-heap", "x": 10, "y": 20 },
+        { "model": "fire-truck", "x": 40, "y": 21 },
+        { "model": "bulldozer", "x": 10, "y": 24 },
+        { "model": "pallet", "x": 28, "y": 15 },
+        { "model": "dustbin", "x": 12.7, "y": 8.3, "turn": 1 },
+        { "model": "camera", "x": 25, "y": 17.2 },
+        { "model": "tree", "x": 5, "y": 21 },
+        { "model": "tree", "x": 45, "y": 23 },
+        { "model": "silo", "x": 46, "y": 10 }
+      ],
+      "scatter": [
+        { "model": "dustbin", "count": 6 },
+        { "model": "crate", "count": 6 },
+        { "model": "pallet", "count": 5 },
+        { "model": "barrels", "count": 4 },
+        { "model": "builders-skip", "count": 2 },
+        { "model": "tree", "count": 3 },
+        { "model": "tyres", "count": 3 }
+      ]
+    }
+  ],
+  "guards": [
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 11.5, "y": 18.3, "wait": 2 }, { "level": 0, "x": 40, "y": 18.3, "wait": 2 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 28, "y": 13, "wait": 2 }, { "level": 0, "x": 32.5, "y": 8.8, "wait": 2 }] },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 25, "y": 14.5, "wait": 0, "facing": 180 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 11.8, "y": 6, "wait": 2 }, { "level": 0, "x": 43.5, "y": 5.8, "wait": 2 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 4, "y": 25, "wait": 2 }, { "level": 0, "x": 46, "y": 24.7, "wait": 2 }] },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 32, "y": 15.3, "wait": 5, "facing": 180 }, { "level": 0, "x": 32, "y": 18.7, "wait": 5, "facing": 90 }]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 7, "y": 22, "wait": 2 }, { "level": 0, "x": 7, "y": 4, "wait": 2 }] }
+  ],
+  "alarms": [{ "level": 0, "x": 24, "y": 17.2 }],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Sauver les archives", "en": "Save the archives" },
+      "item": "documents",
+      "at": { "level": 0, "x": 24.7, "y": 9.3 }
+    },
+    {
+      "kind": "destroy",
+      "name": { "fr": "Arrêter la chaîne", "en": "Stop the line" },
+      "target": { "level": 0, "x": 28.3, "y": 9.3, "model": "machine", "turn": 1 }
+    }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 1, "y": 1, "width": 4.5, "height": 4.5 } },
+  "walkthrough": [{ "who": "infiltrator", "take": 0 }, { "who": "sapper", "charge": 1 }]
 }

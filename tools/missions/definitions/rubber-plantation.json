@@ -1,25 +1,93 @@
 {
   "id": "rubber-plantation",
-  "fr": "La plantation d’hévéas",
-  "en": "The rubber plantation",
+  "name": { "fr": "La plantation d’hévéas", "en": "The rubber plantation" },
   "era": "1943",
-  "g": "grass",
-  "l": "day",
-  "w": 46,
-  "h": 34,
-  "brief": [
-    "Malaisie, 1943. Les arbres sont alignés comme à la parade, et les gardes regardent entre les rangs. Le contremaître tient un registre.",
-    "Malaya, 1943. The trees stand in line as on parade, and the guards look between the rows. The foreman keeps a ledger."
+  "ground": "grass",
+  "light": "day",
+  "width": 46,
+  "height": 34,
+  "briefing": {
+    "fr": "Malaisie, 1943. Les arbres sont alignés comme à la parade, et les gardes regardent entre les rangs. Le contremaître tient un registre.",
+    "en": "Malaya, 1943. The trees stand in line as on parade, and the guards look between the rows. The foreman keeps a ledger."
+  },
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 1.5, "y": 32 } },
+    { "specialist": "spy", "start": { "level": 0, "x": 2.5, "y": 32.5 } }
   ],
-  "surf": "dirt 24 10 18 14",
-  "rooms": "office foreman’s house | 33 12 8 6; factory latex works | 25 26 9 6",
-  "doors": "33 14 33 15.5; 28 26 30 26; 36 18 37.5 18",
-  "f": "jungle-tree 5 4; jungle-tree 5 9; jungle-tree 5 14; jungle-tree 5 19; jungle-tree 5 24; jungle-tree 5 29; jungle-tree 10 4; jungle-tree 10 9; jungle-tree 10 14; jungle-tree 10 19; jungle-tree 10 24; jungle-tree 10 29; jungle-tree 15 4; jungle-tree 15 9; jungle-tree 15 14; jungle-tree 15 19; jungle-tree 15 24; jungle-tree 15 29; jungle-tree 20 4; jungle-tree 20 9; jungle-tree 20 14; jungle-tree 20 19; jungle-tree 20 24; jungle-tree 20 29; vat 29 13; barrels 26 17; truck 38 22 1; crate-stack 30 22; well 27 21; tractor 24.5 11; hay 42 28",
-  "wild": "bush*14 banana-tree*6 logs*3 barrel*4 crate*3 rock*4",
-  "guards": "p 7.5,3,2 7.5,30,2; p 17.5,31,2 17.5,2.5,2; p 23,8,2 43.5,8,2 43.5,20,2; s 31.5,17,0,180; p 24,24.5,3 38,24.5,3",
-  "alarms": "32 11",
-  "team": "inf 1.5 32; spy 2.5 32.5",
-  "obj": "take documents 39 13.5 | Voler le registre | Steal the ledger",
-  "ex": "41 1 4.5 4.5",
-  "walk": "inf take 0"
+  "levels": [
+    {
+      "rooms": [
+        { "type": "office", "name": "foreman’s house", "shape": { "x": 33, "y": 12, "width": 8, "height": 6 } },
+        { "type": "factory", "name": "latex works", "shape": { "x": 25, "y": 26, "width": 9, "height": 6 } }
+      ],
+      "surfaces": [{ "kind": "dirt", "shape": { "x": 24, "y": 10, "width": 18, "height": 14 } }],
+      "doors": [{ "from": [33, 14], "to": [33, 15.5] }, { "from": [28, 26], "to": [30, 26] }, { "from": [36, 18], "to": [37.5, 18] }],
+      "furniture": [
+        { "model": "jungle-tree", "x": 5, "y": 4 },
+        { "model": "jungle-tree", "x": 5, "y": 9 },
+        { "model": "jungle-tree", "x": 5, "y": 14 },
+        { "model": "jungle-tree", "x": 5, "y": 19 },
+        { "model": "jungle-tree", "x": 5, "y": 24 },
+        { "model": "jungle-tree", "x": 5, "y": 29 },
+        { "model": "jungle-tree", "x": 10, "y": 4 },
+        { "model": "jungle-tree", "x": 10, "y": 9 },
+        { "model": "jungle-tree", "x": 10, "y": 14 },
+        { "model": "jungle-tree", "x": 10, "y": 19 },
+        { "model": "jungle-tree", "x": 10, "y": 24 },
+        { "model": "jungle-tree", "x": 10, "y": 29 },
+        { "model": "jungle-tree", "x": 15, "y": 4 },
+        { "model": "jungle-tree", "x": 15, "y": 9 },
+        { "model": "jungle-tree", "x": 15, "y": 14 },
+        { "model": "jungle-tree", "x": 15, "y": 19 },
+        { "model": "jungle-tree", "x": 15, "y": 24 },
+        { "model": "jungle-tree", "x": 15, "y": 29 },
+        { "model": "jungle-tree", "x": 20, "y": 4 },
+        { "model": "jungle-tree", "x": 20, "y": 9 },
+        { "model": "jungle-tree", "x": 20, "y": 14 },
+        { "model": "jungle-tree", "x": 20, "y": 19 },
+        { "model": "jungle-tree", "x": 20, "y": 24 },
+        { "model": "jungle-tree", "x": 20, "y": 29 },
+        { "model": "vat", "x": 29, "y": 13 },
+        { "model": "barrels", "x": 26, "y": 17 },
+        { "model": "truck", "x": 38, "y": 22, "turn": 1 },
+        { "model": "crate-stack", "x": 30, "y": 22 },
+        { "model": "well", "x": 27, "y": 21 },
+        { "model": "tractor", "x": 24.5, "y": 11 },
+        { "model": "hay", "x": 42, "y": 28 }
+      ],
+      "scatter": [
+        { "model": "bush", "count": 14 },
+        { "model": "banana-tree", "count": 6 },
+        { "model": "logs", "count": 3 },
+        { "model": "barrel", "count": 4 },
+        { "model": "crate", "count": 3 },
+        { "model": "rock", "count": 4 }
+      ]
+    }
+  ],
+  "guards": [
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 7.5, "y": 3, "wait": 2 }, { "level": 0, "x": 7.5, "y": 30, "wait": 2 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 17.5, "y": 31, "wait": 2 }, { "level": 0, "x": 17.5, "y": 2.5, "wait": 2 }] },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 23, "y": 8, "wait": 2 },
+        { "level": 0, "x": 43.5, "y": 8, "wait": 2 },
+        { "level": 0, "x": 43.5, "y": 20, "wait": 2 }
+      ]
+    },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 31.5, "y": 17, "wait": 0, "facing": 180 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 24, "y": 24.5, "wait": 3 }, { "level": 0, "x": 38, "y": 24.5, "wait": 3 }] }
+  ],
+  "alarms": [{ "level": 0, "x": 32, "y": 11 }],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Voler le registre", "en": "Steal the ledger" },
+      "item": "documents",
+      "at": { "level": 0, "x": 39, "y": 13.5 }
+    }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 41, "y": 1, "width": 4.5, "height": 4.5 } },
+  "walkthrough": [{ "who": "infiltrator", "take": 0 }]
 }

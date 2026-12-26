@@ -1,27 +1,214 @@
 {
   "id": "jade-island",
-  "fr": "L’île de jade",
-  "en": "The jade island",
+  "name": { "fr": "L’île de jade", "en": "The jade island" },
   "era": "1943",
-  "g": "sand",
-  "l": "night",
-  "w": 80,
-  "h": 56,
-  "brief": [
-    "Mer de Java, 1943. Une île entière sert de base secrète : avions au nord, temple au centre, sous-marin au sud. Tu as jusqu’au lever du jour pour la rendre à ses pêcheurs.",
-    "Java Sea, 1943. A whole island serves as a secret base: planes in the north, temple in the centre, submarine in the south. You have until sunrise to give it back to its fishermen."
+  "ground": "sand",
+  "light": "night",
+  "width": 80,
+  "height": 56,
+  "briefing": {
+    "fr": "Mer de Java, 1943. Une île entière sert de base secrète : avions au nord, temple au centre, sous-marin au sud. Tu as jusqu’au lever du jour pour la rendre à ses pêcheurs.",
+    "en": "Java Sea, 1943. A whole island serves as a secret base: planes in the north, temple in the centre, submarine in the south. You have until sunrise to give it back to its fishermen."
+  },
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 1.5, "y": 22 } },
+    { "specialist": "spy", "start": { "level": 0, "x": 2, "y": 24 } },
+    { "specialist": "sapper", "start": { "level": 0, "x": 3, "y": 26 } }
   ],
-  "surf": "water 0 0 80 4; water 0 52 48 4; water 48 46 32 10; grass 14 16 50 22; dirt 28 19 22 16",
-  "walls": "ring 28 19 22 16",
-  "rooms": "temple shrine | 34 22 9 7 > tile; radio watch post | 6 8 7 6; barracks crews | 20 7 9 6; workshop hangar | 58 7 11 7; office commander | 66 22 8 7; store torpedoes | 54 38 9 6; home fishermen | 8 40 8 6; tech decoding room | 66 33 7 6",
-  "doors": "37 35 40 35; 28 25 28 26.5; 50 28 50 30; 37 29 39 29; 9 14 10.5 14; 23 13 24.5 13; 62 14 64.5 14; 58 9 58 10.5; 69 29 70.5 29; 66 25 66 26.5; 57 38 59 38; 63 40 63 41.5; 11 40 12.5 40; 66 35 66 36.5; 69 39 70.5 39",
-  "f": "fighter 36 9/44 9; submarine 68 49 1; pagoda 32 32; buddha 46 23; stone-lantern 36 36.5/41 36.5/36 31/41 31; column 31 22/47 32; stilt-house 6 48/16 47.5/24 47; sampan 20 53.5 1/34 53.5 1; crane 56 44; crate-stack 52 9 1/50 42/30 44; fuel-drums 32 6/70 43; idol 20 26; ruin 16 20/22 32/56 18/60 32; tent 52 5; searchlight 76 44/4 6; sandbags 30 15/46 15; bamboo 26 24/52 24/56 28; field-gun 74 17 1",
-  "wild": "palm*30 jungle-tree*14 bamboo*12 bush*18 rock*16 crate*9 barrels*7 banana-tree*8 ruin*3",
-  "guards": "p 4,16.5,2 30,16.8,2; p 16,5,2 48,5,2; p 32,14,2 56,15,2; o 63,10,5,180 60,16.5,5,90; p 72,6,2 72,18.5,2 55,20,2; p 30,30.5,2 30,21,2 48,21,2; s 38.5,37,0,90; p 44.5,31,3 34,33,3; p 18,37,2 52,37,2; o 70,25.5,5,180 63.5,27,5,180; p 63.5,20.5,2 63.5,35.5,2; p 76.5,20,2 76.5,42,2; p 48,44.8,2 65,45,2; s 61,37,0,180; p 4,37,2 4,50,2 28,50,2; p 46,49.5,2 20,43.5,2; p 25.8,20,2 25.8,34,2; s 69.5,40.5,0,90",
-  "alarms": "51.5 31; 57 16",
-  "reinf": "78 21 x4",
-  "team": "inf 1.5 22; spy 2 24; sap 3 26",
-  "obj": "take codebook 11.8 9.4 | Prendre les signaux du guet | Take the lookout’s signals; destroy machine 66 9.5 | Saboter le hangar | Sabotage the hangar; take blueprints 72.6 23.4 | Voler les plans de la base | Steal the plans of the base; take tapes 71.6 37.4 | Prendre les messages déchiffrés | Take the decoded messages; take mask 41.6 23.4 | Rendre l’idole de jade | Give back the jade idol; destroy generator 53 45 | Couper le courant du port | Cut the power of the harbour; take film 21.4 8.4 | Prendre les photos des équipages | Take the crews’ photographs; take medicine 14.6 41.4 | Trouver la quinine des pêcheurs | Find the fishermen’s quinine",
-  "ex": "3 31 5 5",
-  "walk": "inf take 0; inf take 6; sap charge 1; inf take 2; inf take 3; sap charge 5; inf take 4; inf take 7"
+  "levels": [
+    {
+      "rooms": [
+        { "type": "temple", "name": "shrine", "shape": { "x": 34, "y": 22, "width": 9, "height": 7 }, "floor": "tile" },
+        { "type": "radio", "name": "watch post", "shape": { "x": 6, "y": 8, "width": 7, "height": 6 } },
+        { "type": "barracks", "name": "crews", "shape": { "x": 20, "y": 7, "width": 9, "height": 6 } },
+        { "type": "workshop", "name": "hangar", "shape": { "x": 58, "y": 7, "width": 11, "height": 7 } },
+        { "type": "office", "name": "commander", "shape": { "x": 66, "y": 22, "width": 8, "height": 7 } },
+        { "type": "store", "name": "torpedoes", "shape": { "x": 54, "y": 38, "width": 9, "height": 6 } },
+        { "type": "home", "name": "fishermen", "shape": { "x": 8, "y": 40, "width": 8, "height": 6 } },
+        { "type": "tech", "name": "decoding room", "shape": { "x": 66, "y": 33, "width": 7, "height": 6 } }
+      ],
+      "surfaces": [
+        { "kind": "water", "shape": { "x": 0, "y": 0, "width": 80, "height": 4 } },
+        { "kind": "water", "shape": { "x": 0, "y": 52, "width": 48, "height": 4 } },
+        { "kind": "water", "shape": { "x": 48, "y": 46, "width": 32, "height": 10 } },
+        { "kind": "grass", "shape": { "x": 14, "y": 16, "width": 50, "height": 22 } },
+        { "kind": "dirt", "shape": { "x": 28, "y": 19, "width": 22, "height": 16 } }
+      ],
+      "walls": [{ "ring": { "x": 28, "y": 19, "width": 22, "height": 16 } }],
+      "doors": [
+        { "from": [37, 35], "to": [40, 35] },
+        { "from": [28, 25], "to": [28, 26.5] },
+        { "from": [50, 28], "to": [50, 30] },
+        { "from": [37, 29], "to": [39, 29] },
+        { "from": [9, 14], "to": [10.5, 14] },
+        { "from": [23, 13], "to": [24.5, 13] },
+        { "from": [62, 14], "to": [64.5, 14] },
+        { "from": [58, 9], "to": [58, 10.5] },
+        { "from": [69, 29], "to": [70.5, 29] },
+        { "from": [66, 25], "to": [66, 26.5] },
+        { "from": [57, 38], "to": [59, 38] },
+        { "from": [63, 40], "to": [63, 41.5] },
+        { "from": [11, 40], "to": [12.5, 40] },
+        { "from": [66, 35], "to": [66, 36.5] },
+        { "from": [69, 39], "to": [70.5, 39] }
+      ],
+      "furniture": [
+        { "model": "fighter", "x": 36, "y": 9 },
+        { "model": "fighter", "x": 44, "y": 9 },
+        { "model": "submarine", "x": 68, "y": 49, "turn": 1 },
+        { "model": "pagoda", "x": 32, "y": 32 },
+        { "model": "buddha", "x": 46, "y": 23 },
+        { "model": "stone-lantern", "x": 36, "y": 36.5 },
+        { "model": "stone-lantern", "x": 41, "y": 36.5 },
+        { "model": "stone-lantern", "x": 36, "y": 31 },
+        { "model": "stone-lantern", "x": 41, "y": 31 },
+        { "model": "column", "x": 31, "y": 22 },
+        { "model": "column", "x": 47, "y": 32 },
+        { "model": "stilt-house", "x": 6, "y": 48 },
+        { "model": "stilt-house", "x": 16, "y": 47.5 },
+        { "model": "stilt-house", "x": 24, "y": 47 },
+        { "model": "sampan", "x": 20, "y": 53.5, "turn": 1 },
+        { "model": "sampan", "x": 34, "y": 53.5, "turn": 1 },
+        { "model": "crane", "x": 56, "y": 44 },
+        { "model": "crate-stack", "x": 52, "y": 9, "turn": 1 },
+        { "model": "crate-stack", "x": 50, "y": 42 },
+        { "model": "crate-stack", "x": 30, "y": 44 },
+        { "model": "fuel-drums", "x": 32, "y": 6 },
+        { "model": "fuel-drums", "x": 70, "y": 43 },
+        { "model": "idol", "x": 20, "y": 26 },
+        { "model": "ruin", "x": 16, "y": 20 },
+        { "model": "ruin", "x": 22, "y": 32 },
+        { "model": "ruin", "x": 56, "y": 18 },
+        { "model": "ruin", "x": 60, "y": 32 },
+        { "model": "tent", "x": 52, "y": 5 },
+        { "model": "searchlight", "x": 76, "y": 44 },
+        { "model": "searchlight", "x": 4, "y": 6 },
+        { "model": "sandbags", "x": 30, "y": 15 },
+        { "model": "sandbags", "x": 46, "y": 15 },
+        { "model": "bamboo", "x": 26, "y": 24 },
+        { "model": "bamboo", "x": 52, "y": 24 },
+        { "model": "bamboo", "x": 56, "y": 28 },
+        { "model": "field-gun", "x": 74, "y": 17, "turn": 1 }
+      ],
+      "scatter": [
+        { "model": "palm", "count": 30 },
+        { "model": "jungle-tree", "count": 14 },
+        { "model": "bamboo", "count": 12 },
+        { "model": "bush", "count": 18 },
+        { "model": "rock", "count": 16 },
+        { "model": "crate", "count": 9 },
+        { "model": "barrels", "count": 7 },
+        { "model": "banana-tree", "count": 8 },
+        { "model": "ruin", "count": 3 }
+      ]
+    }
+  ],
+  "guards": [
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 4, "y": 16.5, "wait": 2 }, { "level": 0, "x": 30, "y": 16.8, "wait": 2 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 16, "y": 5, "wait": 2 }, { "level": 0, "x": 48, "y": 5, "wait": 2 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 32, "y": 14, "wait": 2 }, { "level": 0, "x": 56, "y": 15, "wait": 2 }] },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 63, "y": 10, "wait": 5, "facing": 180 }, { "level": 0, "x": 60, "y": 16.5, "wait": 5, "facing": 90 }]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 72, "y": 6, "wait": 2 },
+        { "level": 0, "x": 72, "y": 18.5, "wait": 2 },
+        { "level": 0, "x": 55, "y": 20, "wait": 2 }
+      ]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 30, "y": 30.5, "wait": 2 },
+        { "level": 0, "x": 30, "y": 21, "wait": 2 },
+        { "level": 0, "x": 48, "y": 21, "wait": 2 }
+      ]
+    },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 38.5, "y": 37, "wait": 0, "facing": 90 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 44.5, "y": 31, "wait": 3 }, { "level": 0, "x": 34, "y": 33, "wait": 3 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 18, "y": 37, "wait": 2 }, { "level": 0, "x": 52, "y": 37, "wait": 2 }] },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 70, "y": 25.5, "wait": 5, "facing": 180 }, { "level": 0, "x": 63.5, "y": 27, "wait": 5, "facing": 180 }]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 63.5, "y": 20.5, "wait": 2 }, { "level": 0, "x": 63.5, "y": 35.5, "wait": 2 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 76.5, "y": 20, "wait": 2 }, { "level": 0, "x": 76.5, "y": 42, "wait": 2 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 48, "y": 44.8, "wait": 2 }, { "level": 0, "x": 65, "y": 45, "wait": 2 }] },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 61, "y": 37, "wait": 0, "facing": 180 }] },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 4, "y": 37, "wait": 2 },
+        { "level": 0, "x": 4, "y": 50, "wait": 2 },
+        { "level": 0, "x": 28, "y": 50, "wait": 2 }
+      ]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 46, "y": 49.5, "wait": 2 }, { "level": 0, "x": 20, "y": 43.5, "wait": 2 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 25.8, "y": 20, "wait": 2 }, { "level": 0, "x": 25.8, "y": 34, "wait": 2 }] },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 69.5, "y": 40.5, "wait": 0, "facing": 90 }] }
+  ],
+  "alarms": [{ "level": 0, "x": 51.5, "y": 31 }, { "level": 0, "x": 57, "y": 16 }],
+  "reinforcements": { "entry": { "level": 0, "x": 78, "y": 21 }, "count": 4 },
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre les signaux du guet", "en": "Take the lookout’s signals" },
+      "item": "codebook",
+      "at": { "level": 0, "x": 11.8, "y": 9.4 }
+    },
+    {
+      "kind": "destroy",
+      "name": { "fr": "Saboter le hangar", "en": "Sabotage the hangar" },
+      "target": { "level": 0, "x": 66, "y": 9.5, "model": "machine" }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Voler les plans de la base", "en": "Steal the plans of the base" },
+      "item": "blueprints",
+      "at": { "level": 0, "x": 72.6, "y": 23.4 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre les messages déchiffrés", "en": "Take the decoded messages" },
+      "item": "tapes",
+      "at": { "level": 0, "x": 71.6, "y": 37.4 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Rendre l’idole de jade", "en": "Give back the jade idol" },
+      "item": "mask",
+      "at": { "level": 0, "x": 41.6, "y": 23.4 }
+    },
+    {
+      "kind": "destroy",
+      "name": { "fr": "Couper le courant du port", "en": "Cut the power of the harbour" },
+      "target": { "level": 0, "x": 53, "y": 45, "model": "generator" }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre les photos des équipages", "en": "Take the crews’ photographs" },
+      "item": "film",
+      "at": { "level": 0, "x": 21.4, "y": 8.4 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Trouver la quinine des pêcheurs", "en": "Find the fishermen’s quinine" },
+      "item": "medicine",
+      "at": { "level": 0, "x": 14.6, "y": 41.4 }
+    }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 3, "y": 31, "width": 5, "height": 5 } },
+  "walkthrough": [
+    { "who": "infiltrator", "take": 0 },
+    { "who": "infiltrator", "take": 6 },
+    { "who": "sapper", "charge": 1 },
+    { "who": "infiltrator", "take": 2 },
+    { "who": "infiltrator", "take": 3 },
+    { "who": "sapper", "charge": 5 },
+    { "who": "infiltrator", "take": 4 },
+    { "who": "infiltrator", "take": 7 }
+  ]
 }

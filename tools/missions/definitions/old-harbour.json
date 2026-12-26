@@ -1,35 +1,244 @@
 {
   "id": "old-harbour",
-  "fr": "Le vieux port",
-  "en": "The old harbour",
+  "name": { "fr": "Le vieux port", "en": "The old harbour" },
   "era": "2020s",
-  "g": "concrete",
-  "l": "night",
-  "w": 80,
-  "h": 56,
-  "brief": [
-    "Une ville portuaire achetée en une nuit : la banque, le journal, la police, l’hôtel. Remonte le fil de l’argent, d’immeuble en immeuble, jusqu’au yacht.",
-    "A harbour city bought in one night: the bank, the newspaper, the police, the hotel. Follow the money from building to building, up to the yacht."
+  "ground": "concrete",
+  "light": "night",
+  "width": 80,
+  "height": 56,
+  "briefing": {
+    "fr": "Une ville portuaire achetée en une nuit : la banque, le journal, la police, l’hôtel. Remonte le fil de l’argent, d’immeuble en immeuble, jusqu’au yacht.",
+    "en": "A harbour city bought in one night: the bank, the newspaper, the police, the hotel. Follow the money from building to building, up to the yacht."
+  },
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 54 } },
+    { "specialist": "spy", "start": { "level": 0, "x": 3.5, "y": 54.5 } }
   ],
-  "surf": "water 0 0 80 7; road 0 20 80 4; road 0 40 80 4; road 38 7 4 49; wood 58 4 4 3; tile 6 28 8 8",
-  "rooms": "office newspaper | 6 10 10 7; bar harbour bar | 21 10 9 7; shop gallery | 46 10 9 7; hall yacht club | 60 10 12 7; modern police station | 18 28 11 8; tech evidence room | 29 28 7 8; hall bank | 46 28 10 8; store vault | 56 28 6 8 > metal; modern law firm | 67 28 9 8; home flat | 8 47 8 6; store warehouse | 22 46 12 7; hall hotel | 48 46 12 7",
-  "doors": "10 17 11.5 17; 24 17 25.5 17; 30 12 30 13.5; 49 17 50.5 17; 65 17 67 17; 60 13 60 14.5; 22 36 23.5 36; 29 31 29 32.5; 32 28 33.5 28; 50 36 52 36; 56 31 56 32.5; 70 36 71.5 36; 67 31 67 32.5; 11 47 12.5 47; 26 46 28.5 46; 34 49 34 50.5; 52 46 54.5 46; 49 28 50.5 28",
-  "up": [
+  "levels": [
     {
-      "floors": "46 28 16 8",
-      "rooms": "modern director | 56 28 6 8; home hotel suite | 48 46 12 7",
-      "doors": "56 31 56 32.5; 53 46 54.5 46",
-      "wild": "hvac*2 crate*3 planter*2"
+      "rooms": [
+        { "type": "office", "name": "newspaper", "shape": { "x": 6, "y": 10, "width": 10, "height": 7 } },
+        { "type": "bar", "name": "harbour bar", "shape": { "x": 21, "y": 10, "width": 9, "height": 7 } },
+        { "type": "shop", "name": "gallery", "shape": { "x": 46, "y": 10, "width": 9, "height": 7 } },
+        { "type": "hall", "name": "yacht club", "shape": { "x": 60, "y": 10, "width": 12, "height": 7 } },
+        { "type": "modern", "name": "police station", "shape": { "x": 18, "y": 28, "width": 11, "height": 8 } },
+        { "type": "tech", "name": "evidence room", "shape": { "x": 29, "y": 28, "width": 7, "height": 8 } },
+        { "type": "hall", "name": "bank", "shape": { "x": 46, "y": 28, "width": 10, "height": 8 } },
+        { "type": "store", "name": "vault", "shape": { "x": 56, "y": 28, "width": 6, "height": 8 }, "floor": "metal" },
+        { "type": "modern", "name": "law firm", "shape": { "x": 67, "y": 28, "width": 9, "height": 8 } },
+        { "type": "home", "name": "flat", "shape": { "x": 8, "y": 47, "width": 8, "height": 6 } },
+        { "type": "store", "name": "warehouse", "shape": { "x": 22, "y": 46, "width": 12, "height": 7 } },
+        { "type": "hall", "name": "hotel", "shape": { "x": 48, "y": 46, "width": 12, "height": 7 } }
+      ],
+      "surfaces": [
+        { "kind": "water", "shape": { "x": 0, "y": 0, "width": 80, "height": 7 } },
+        { "kind": "road", "shape": { "x": 0, "y": 20, "width": 80, "height": 4 } },
+        { "kind": "road", "shape": { "x": 0, "y": 40, "width": 80, "height": 4 } },
+        { "kind": "road", "shape": { "x": 38, "y": 7, "width": 4, "height": 49 } },
+        { "kind": "wood", "shape": { "x": 58, "y": 4, "width": 4, "height": 3 } },
+        { "kind": "tile", "shape": { "x": 6, "y": 28, "width": 8, "height": 8 } }
+      ],
+      "doors": [
+        { "from": [10, 17], "to": [11.5, 17] },
+        { "from": [24, 17], "to": [25.5, 17] },
+        { "from": [30, 12], "to": [30, 13.5] },
+        { "from": [49, 17], "to": [50.5, 17] },
+        { "from": [65, 17], "to": [67, 17] },
+        { "from": [60, 13], "to": [60, 14.5] },
+        { "from": [22, 36], "to": [23.5, 36] },
+        { "from": [29, 31], "to": [29, 32.5] },
+        { "from": [32, 28], "to": [33.5, 28] },
+        { "from": [50, 36], "to": [52, 36] },
+        { "from": [56, 31], "to": [56, 32.5] },
+        { "from": [70, 36], "to": [71.5, 36] },
+        { "from": [67, 31], "to": [67, 32.5] },
+        { "from": [11, 47], "to": [12.5, 47] },
+        { "from": [26, 46], "to": [28.5, 46] },
+        { "from": [34, 49], "to": [34, 50.5] },
+        { "from": [52, 46], "to": [54.5, 46] },
+        { "from": [49, 28], "to": [50.5, 28] }
+      ],
+      "furniture": [
+        { "model": "boat", "x": 12, "y": 4, "turn": 1 },
+        { "model": "boat", "x": 24, "y": 4, "turn": 1 },
+        { "model": "boat", "x": 36, "y": 4, "turn": 1 },
+        { "model": "boat", "x": 48, "y": 4, "turn": 1 },
+        { "model": "freighter", "x": 70, "y": 3.4, "turn": 1 },
+        { "model": "crate-stack", "x": 34, "y": 9 },
+        { "model": "crate-stack", "x": 44, "y": 8.5 },
+        { "model": "fountain", "x": 10, "y": 32 },
+        { "model": "police-car", "x": 22, "y": 38, "turn": 1 },
+        { "model": "police-car", "x": 16, "y": 21.3, "turn": 1 },
+        { "model": "taxi", "x": 30, "y": 22.7, "turn": 1 },
+        { "model": "taxi", "x": 52, "y": 41.3, "turn": 1 },
+        { "model": "tram", "x": 60, "y": 22, "turn": 1 },
+        { "model": "bus", "x": 14, "y": 42, "turn": 1 },
+        { "model": "car", "x": 70, "y": 41.3, "turn": 1 },
+        { "model": "car", "x": 48, "y": 21.3, "turn": 1 },
+        { "model": "crosswalk", "x": 40, "y": 26, "turn": 1 },
+        { "model": "crosswalk", "x": 40, "y": 38, "turn": 1 },
+        { "model": "traffic-light", "x": 37.3, "y": 26 },
+        { "model": "traffic-light", "x": 42.7, "y": 38 },
+        { "model": "cash-machine", "x": 47, "y": 36.6, "turn": 2 },
+        { "model": "cafe-table", "x": 22, "y": 18.6 },
+        { "model": "cafe-table", "x": 27, "y": 18.6 },
+        { "model": "cafe-table", "x": 62, "y": 18.6 },
+        { "model": "kiosk", "x": 34, "y": 38 },
+        { "model": "planter", "x": 48, "y": 38 },
+        { "model": "planter", "x": 54, "y": 38 },
+        { "model": "tree", "x": 4, "y": 26 },
+        { "model": "tree", "x": 16, "y": 26 },
+        { "model": "tree", "x": 44, "y": 26 },
+        { "model": "tree", "x": 64, "y": 26 },
+        { "model": "tree", "x": 78, "y": 26 },
+        { "model": "tree", "x": 6, "y": 38 },
+        { "model": "dustbin", "x": 36, "y": 34, "turn": 1 },
+        { "model": "dustbin", "x": 64, "y": 48, "turn": 1 },
+        { "model": "phone-booth", "x": 44, "y": 45 },
+        { "model": "scooter", "x": 18, "y": 45 },
+        { "model": "scooter", "x": 33, "y": 18.5 },
+        { "model": "billboard", "x": 72, "y": 45 },
+        { "model": "black-car", "x": 58, "y": 41.3, "turn": 1 },
+        { "model": "vending-machine", "x": 36.5, "y": 11, "turn": 1 },
+        { "model": "lamppost", "x": 20, "y": 25 },
+        { "model": "lamppost", "x": 60, "y": 25 },
+        { "model": "lamppost", "x": 20, "y": 39.3 },
+        { "model": "lamppost", "x": 60, "y": 39.3 },
+        { "model": "fire-truck", "x": 72, "y": 50, "turn": 1 }
+      ],
+      "scatter": [
+        { "model": "planter", "count": 14 },
+        { "model": "tree", "count": 18 },
+        { "model": "dustbin", "count": 6 },
+        { "model": "scooter", "count": 8 },
+        { "model": "crate", "count": 10 },
+        { "model": "bench", "count": 8 },
+        { "model": "traffic-cone", "count": 6 },
+        { "model": "hedge", "count": 6 },
+        { "model": "crate-stack", "count": 3 },
+        { "model": "pallet", "count": 4 }
+      ]
+    },
+    {
+      "floors": [{ "x": 46, "y": 28, "width": 16, "height": 8 }],
+      "rooms": [
+        { "type": "modern", "name": "director", "shape": { "x": 56, "y": 28, "width": 6, "height": 8 } },
+        { "type": "home", "name": "hotel suite", "shape": { "x": 48, "y": 46, "width": 12, "height": 7 } }
+      ],
+      "doors": [{ "from": [56, 31], "to": [56, 32.5] }, { "from": [53, 46], "to": [54.5, 46] }],
+      "scatter": [{ "model": "hvac", "count": 2 }, { "model": "crate", "count": 3 }, { "model": "planter", "count": 2 }]
     }
   ],
-  "links": "ladder 0 44.8 31.5 47.3 31.5; stairs 0 58.8 51.8 54.8 51.8",
-  "f": "boat 12 4 1/24 4 1/36 4 1/48 4 1; freighter 70 3.4 1; crate-stack 34 9/44 8.5; fountain 10 32; police-car 22 38 1/16 21.3 1; taxi 30 22.7 1/52 41.3 1; tram 60 22 1; bus 14 42 1; car 70 41.3 1/48 21.3 1; crosswalk 40 26 1/40 38 1; traffic-light 37.3 26/42.7 38; cash-machine 47 36.6 2; cafe-table 22 18.6/27 18.6/62 18.6; kiosk 34 38; planter 48 38/54 38; tree 4 26/16 26/44 26/64 26/78 26/6 38; dustbin 36 34 1/64 48 1; phone-booth 44 45; scooter 18 45/33 18.5; billboard 72 45; black-car 58 41.3 1; vending-machine 36.5 11 1; lamppost 20 25/60 25/20 39.3/60 39.3; fire-truck 72 50 1",
-  "wild": "planter*14 tree*18 dustbin*6 scooter*8 crate*10 bench*8 traffic-cone*6 hedge*6 crate-stack*3 pallet*4",
-  "guards": "p 4,8.3,2 34,8.3,2; p 18.5,9,2 18.5,18.5,2; p 6,18.8,2 36,19,2; p 44,18.7,2 76,18.8,2; p 57.5,9,2 57.5,17,2; o 66,13,5,90 62,17.8,5,180; p 36.8,25.5,2 5,25.5,2; s 23,37.5,0,90; o 25,32,5,180 31,37.5,5,180; p 16.5,27,2 16.5,38,2; s 51,37.5,0,90; p 44,25.5,2 77.5,25.5,2; p 64.5,27,2 64.5,38,2; p 77,38.7,2 44,38.7,2; p 51,31,3@1 59.5,33,3@1; p 5,45.3,2 36,44.8,2; p 44.5,44.8,2 76,44.8,2; p 62,46,2 62,54,2 46,54.3,2; s 28,49,0,90; o 57,49,5,180@1 51,50.5,5,180@1",
-  "alarms": "37 18; 65.5 37.5",
-  "reinf": "79 42 x3",
-  "team": "inf 2 54; spy 3.5 54.5",
-  "obj": "take key 9.4 52.6 | Prendre la clé du comptable | Take the accountant’s key; take documents 7.4 11.4 | Prendre l’article censuré | Take the censored article; take drive 34.6 34.6 | Sortir les preuves de la police | Bring the evidence out of the police station; take painting 53.6 11.4 | Reprendre le tableau | Take the painting back; take laptop 74.6 29.4 | Prendre le portable de l’avocat | Take the lawyer’s laptop; take briefcase 60.6 29.4@1 | Prendre le contrat du directeur | Take the director’s contract; take diamonds 49.4 51.6@1 | Prendre les diamants de la suite | Take the diamonds from the suite; take tapes 71.4 11.4 | Prendre les bandes du yacht-club | Take the yacht club tapes; take codebook 22.4 11.4 | Prendre le carnet du barman | Take the barman’s notebook",
-  "ex": "1 11 3.5 5",
-  "walk": "inf take 0; inf take 2; inf take 5; inf take 6; inf take 4; inf take 7; inf take 3; inf take 8; inf take 1"
+  "links": [
+    { "kind": "ladder", "from": { "level": 0, "x": 44.8, "y": 31.5 }, "to": { "level": 1, "x": 47.3, "y": 31.5 } },
+    { "kind": "stairs", "from": { "level": 0, "x": 58.8, "y": 51.8 }, "to": { "level": 1, "x": 54.8, "y": 51.8 } }
+  ],
+  "guards": [
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 4, "y": 8.3, "wait": 2 }, { "level": 0, "x": 34, "y": 8.3, "wait": 2 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 18.5, "y": 9, "wait": 2 }, { "level": 0, "x": 18.5, "y": 18.5, "wait": 2 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 6, "y": 18.8, "wait": 2 }, { "level": 0, "x": 36, "y": 19, "wait": 2 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 44, "y": 18.7, "wait": 2 }, { "level": 0, "x": 76, "y": 18.8, "wait": 2 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 57.5, "y": 9, "wait": 2 }, { "level": 0, "x": 57.5, "y": 17, "wait": 2 }] },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 66, "y": 13, "wait": 5, "facing": 90 }, { "level": 0, "x": 62, "y": 17.8, "wait": 5, "facing": 180 }]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 36.8, "y": 25.5, "wait": 2 }, { "level": 0, "x": 5, "y": 25.5, "wait": 2 }] },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 23, "y": 37.5, "wait": 0, "facing": 90 }] },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 25, "y": 32, "wait": 5, "facing": 180 }, { "level": 0, "x": 31, "y": 37.5, "wait": 5, "facing": 180 }]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 16.5, "y": 27, "wait": 2 }, { "level": 0, "x": 16.5, "y": 38, "wait": 2 }] },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 51, "y": 37.5, "wait": 0, "facing": 90 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 44, "y": 25.5, "wait": 2 }, { "level": 0, "x": 77.5, "y": 25.5, "wait": 2 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 64.5, "y": 27, "wait": 2 }, { "level": 0, "x": 64.5, "y": 38, "wait": 2 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 77, "y": 38.7, "wait": 2 }, { "level": 0, "x": 44, "y": 38.7, "wait": 2 }] },
+    { "kind": "patroller", "patrol": [{ "level": 1, "x": 51, "y": 31, "wait": 3 }, { "level": 1, "x": 59.5, "y": 33, "wait": 3 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 5, "y": 45.3, "wait": 2 }, { "level": 0, "x": 36, "y": 44.8, "wait": 2 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 44.5, "y": 44.8, "wait": 2 }, { "level": 0, "x": 76, "y": 44.8, "wait": 2 }] },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 62, "y": 46, "wait": 2 },
+        { "level": 0, "x": 62, "y": 54, "wait": 2 },
+        { "level": 0, "x": 46, "y": 54.3, "wait": 2 }
+      ]
+    },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 28, "y": 49, "wait": 0, "facing": 90 }] },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 1, "x": 57, "y": 49, "wait": 5, "facing": 180 }, { "level": 1, "x": 51, "y": 50.5, "wait": 5, "facing": 180 }]
+    }
+  ],
+  "alarms": [{ "level": 0, "x": 37, "y": 18 }, { "level": 0, "x": 65.5, "y": 37.5 }],
+  "reinforcements": { "entry": { "level": 0, "x": 79, "y": 42 }, "count": 3 },
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre la clé du comptable", "en": "Take the accountant’s key" },
+      "item": "key",
+      "at": { "level": 0, "x": 9.4, "y": 52.6 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre l’article censuré", "en": "Take the censored article" },
+      "item": "documents",
+      "at": { "level": 0, "x": 7.4, "y": 11.4 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Sortir les preuves de la police", "en": "Bring the evidence out of the police station" },
+      "item": "drive",
+      "at": { "level": 0, "x": 34.6, "y": 34.6 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Reprendre le tableau", "en": "Take the painting back" },
+      "item": "painting",
+      "at": { "level": 0, "x": 53.6, "y": 11.4 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre le portable de l’avocat", "en": "Take the lawyer’s laptop" },
+      "item": "laptop",
+      "at": { "level": 0, "x": 74.6, "y": 29.4 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre le contrat du directeur", "en": "Take the director’s contract" },
+      "item": "briefcase",
+      "at": { "level": 1, "x": 60.6, "y": 29.4 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre les diamants de la suite", "en": "Take the diamonds from the suite" },
+      "item": "diamonds",
+      "at": { "level": 1, "x": 49.4, "y": 51.6 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre les bandes du yacht-club", "en": "Take the yacht club tapes" },
+      "item": "tapes",
+      "at": { "level": 0, "x": 71.4, "y": 11.4 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre le carnet du barman", "en": "Take the barman’s notebook" },
+      "item": "codebook",
+      "at": { "level": 0, "x": 22.4, "y": 11.4 }
+    }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 1, "y": 11, "width": 3.5, "height": 5 } },
+  "walkthrough": [
+    { "who": "infiltrator", "take": 0 },
+    { "who": "infiltrator", "take": 2 },
+    { "who": "infiltrator", "take": 5 },
+    { "who": "infiltrator", "take": 6 },
+    { "who": "infiltrator", "take": 4 },
+    { "who": "infiltrator", "take": 7 },
+    { "who": "infiltrator", "take": 3 },
+    { "who": "infiltrator", "take": 8 },
+    { "who": "infiltrator", "take": 1 }
+  ]
 }

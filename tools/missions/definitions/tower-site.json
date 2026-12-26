@@ -1,35 +1,108 @@
 {
   "id": "tower-site",
-  "fr": "Le chantier de la tour",
-  "en": "The tower building site",
+  "name": { "fr": "Le chantier de la tour", "en": "The tower building site" },
   "era": "2020s",
-  "g": "dirt",
-  "l": "day",
-  "w": 50,
-  "h": 36,
-  "brief": [
-    "Le béton de cette tour ne tiendra pas dix ans, et le promoteur le sait. Prends le rapport caché dans l’algeco.",
-    "The concrete of this tower will not last ten years, and the developer knows. Take the report hidden in the site office."
+  "ground": "dirt",
+  "light": "day",
+  "width": 50,
+  "height": 36,
+  "briefing": {
+    "fr": "Le béton de cette tour ne tiendra pas dix ans, et le promoteur le sait. Prends le rapport caché dans l’algeco.",
+    "en": "The concrete of this tower will not last ten years, and the developer knows. Take the report hidden in the site office."
+  },
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 33 } },
+    { "specialist": "sapper", "start": { "level": 0, "x": 3, "y": 28.8 } }
   ],
-  "fences": "ring 8 4 34 24",
-  "surf": "concrete 18 8 14 11; road 0 30 50 4",
-  "doors": "22 28 26 28; 34 10 34 11.5; 21 19 23 19",
-  "rooms": "modern site office | 34 9 6 6; empty tower core | 18 8 14 11",
-  "up": [
+  "levels": [
     {
-      "floors": "18 8 14 11",
-      "rooms": "empty shaft | 27 8 5 5 > concrete",
-      "doors": "27 10 27 11.5",
-      "wild": "scaffold*1 crate*3 pallet*3 sacks*2"
+      "rooms": [
+        { "type": "modern", "name": "site office", "shape": { "x": 34, "y": 9, "width": 6, "height": 6 } },
+        { "type": "empty", "name": "tower core", "shape": { "x": 18, "y": 8, "width": 14, "height": 11 } }
+      ],
+      "surfaces": [
+        { "kind": "concrete", "shape": { "x": 18, "y": 8, "width": 14, "height": 11 } },
+        { "kind": "road", "shape": { "x": 0, "y": 30, "width": 50, "height": 4 } }
+      ],
+      "fences": [{ "ring": { "x": 8, "y": 4, "width": 34, "height": 24 } }],
+      "doors": [{ "from": [22, 28], "to": [26, 28] }, { "from": [34, 10], "to": [34, 11.5] }, { "from": [21, 19], "to": [23, 19] }],
+      "furniture": [
+        { "model": "scaffold", "x": 25, "y": 20.5 },
+        { "model": "scaffold", "x": 29, "y": 20.5 },
+        { "model": "scaffold", "x": 20, "y": 6.8 },
+        { "model": "scaffold", "x": 25, "y": 6.8 },
+        { "model": "crane", "x": 13, "y": 22, "turn": 2 },
+        { "model": "excavator", "x": 12, "y": 9 },
+        { "model": "cement-mixer", "x": 34, "y": 21, "turn": 1 },
+        { "model": "dump-truck", "x": 14, "y": 26, "turn": 1 },
+        { "model": "bulldozer", "x": 38, "y": 25, "turn": 1 },
+        { "model": "sacks", "x": 20, "y": 13 },
+        { "model": "sacks", "x": 24, "y": 16 },
+        { "model": "column", "x": 22, "y": 12 },
+        { "model": "column", "x": 26, "y": 15 },
+        { "model": "column", "x": 28, "y": 11 },
+        { "model": "column", "x": 22, "y": 17 },
+        { "model": "builders-skip", "x": 30, "y": 25 },
+        { "model": "pipes", "x": 20, "y": 24 },
+        { "model": "barrier", "x": 21, "y": 29 },
+        { "model": "barrier", "x": 27, "y": 29 },
+        { "model": "traffic-cone", "x": 19, "y": 29.3 },
+        { "model": "traffic-cone", "x": 29, "y": 29.3 },
+        { "model": "cable-reel", "x": 34, "y": 17.5 }
+      ],
+      "scatter": [
+        { "model": "traffic-cone", "count": 6 },
+        { "model": "pallet", "count": 5 },
+        { "model": "pipes", "count": 3 },
+        { "model": "crate", "count": 5 },
+        { "model": "sacks", "count": 4 },
+        { "model": "tree", "count": 3 },
+        { "model": "barrels", "count": 2 }
+      ]
+    },
+    {
+      "floors": [{ "x": 18, "y": 8, "width": 14, "height": 11 }],
+      "rooms": [{ "type": "empty", "name": "shaft", "shape": { "x": 27, "y": 8, "width": 5, "height": 5 }, "floor": "concrete" }],
+      "doors": [{ "from": [27, 10], "to": [27, 11.5] }],
+      "scatter": [
+        { "model": "scaffold", "count": 1 },
+        { "model": "crate", "count": 3 },
+        { "model": "pallet", "count": 3 },
+        { "model": "sacks", "count": 2 }
+      ]
     }
   ],
-  "links": "ladder 0 30.5 17 28 16.5; climb 0 16.8 11 19 11",
-  "f": "scaffold 25 20.5/29 20.5/20 6.8/25 6.8; crane 13 22 2; excavator 12 9; cement-mixer 34 21 1; dump-truck 14 26 1; bulldozer 38 25 1; sacks 20 13/24 16; column 22 12/26 15/28 11/22 17; builders-skip 30 25; pipes 20 24; barrier 21 29/27 29; traffic-cone 19 29.3/29 29.3; cable-reel 34 17.5",
-  "wild": "traffic-cone*6 pallet*5 pipes*3 crate*5 sacks*4 tree*3 barrels*2",
-  "guards": "s 24,29.3,0,90; p 10,18,2 10,6,2; p 16,21.5,2 39.5,18.8,2; p 33,5.5,2 14,5.8,2; p 26,13,3@1 21,16.5,3@1; o 36,13,5,180 32.8,16.3,5,90; p 45,28,2 45,3,2",
-  "alarms": "32.9 13",
-  "team": "inf 2 33; sap 3 28.8",
-  "obj": "take documents 38.8 10.3 | Prendre le vrai rapport | Take the true report; ?destroy cement-mixer 24 23.3 1 | Arrêter la coulée | Stop the pour",
-  "ex": "1 1 4.5 4.5",
-  "walk": "sap cut 9,28; inf take 0"
+  "links": [
+    { "kind": "ladder", "from": { "level": 0, "x": 30.5, "y": 17 }, "to": { "level": 1, "x": 28, "y": 16.5 } },
+    { "kind": "climb", "from": { "level": 0, "x": 16.8, "y": 11 }, "to": { "level": 1, "x": 19, "y": 11 } }
+  ],
+  "guards": [
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 24, "y": 29.3, "wait": 0, "facing": 90 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 10, "y": 18, "wait": 2 }, { "level": 0, "x": 10, "y": 6, "wait": 2 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 16, "y": 21.5, "wait": 2 }, { "level": 0, "x": 39.5, "y": 18.8, "wait": 2 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 33, "y": 5.5, "wait": 2 }, { "level": 0, "x": 14, "y": 5.8, "wait": 2 }] },
+    { "kind": "patroller", "patrol": [{ "level": 1, "x": 26, "y": 13, "wait": 3 }, { "level": 1, "x": 21, "y": 16.5, "wait": 3 }] },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 36, "y": 13, "wait": 5, "facing": 180 }, { "level": 0, "x": 32.8, "y": 16.3, "wait": 5, "facing": 90 }]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 45, "y": 28, "wait": 2 }, { "level": 0, "x": 45, "y": 3, "wait": 2 }] }
+  ],
+  "alarms": [{ "level": 0, "x": 32.9, "y": 13 }],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre le vrai rapport", "en": "Take the true report" },
+      "item": "documents",
+      "at": { "level": 0, "x": 38.8, "y": 10.3 }
+    },
+    {
+      "kind": "destroy",
+      "name": { "fr": "Arrêter la coulée", "en": "Stop the pour" },
+      "optional": true,
+      "target": { "level": 0, "x": 24, "y": 23.3, "model": "cement-mixer", "turn": 1 }
+    }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 1, "y": 1, "width": 4.5, "height": 4.5 } },
+  "walkthrough": [{ "who": "sapper", "cut": [9, 28] }, { "who": "infiltrator", "take": 0 }]
 }

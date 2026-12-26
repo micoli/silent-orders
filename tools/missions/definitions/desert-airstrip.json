@@ -1,26 +1,78 @@
 {
   "id": "desert-airstrip",
-  "fr": "La piste d’El Agheila",
-  "en": "The El Agheila strip",
+  "name": { "fr": "La piste d’El Agheila", "en": "The El Agheila strip" },
   "era": "1943",
-  "g": "sand",
-  "l": "day",
-  "w": 56,
-  "h": 34,
-  "brief": [
-    "El Agheila, 1943. Deux chasseurs protègent les convois qui remontent la côte. Cloue-les au sol.",
-    "El Agheila, 1943. Two fighters protect the convoys along the coast. Ground them."
+  "ground": "sand",
+  "light": "day",
+  "width": 56,
+  "height": 34,
+  "briefing": {
+    "fr": "El Agheila, 1943. Deux chasseurs protègent les convois qui remontent la côte. Cloue-les au sol.",
+    "en": "El Agheila, 1943. Two fighters protect the convoys along the coast. Ground them."
+  },
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 3, "y": 31 } },
+    { "specialist": "sapper", "start": { "level": 0, "x": 4.5, "y": 32 } }
   ],
-  "surf": "road 4 13 48 5",
-  "rooms": "radio control | 40 21 7 6; barracks pilots | 28 22 8 6",
-  "doors": "43 21 44.5 21; 32 22 33.5 22",
-  "f": "fighter 14 7.5; tent 46 8 1; fuel-drums 30 5/18 21; truck 23 22.5 1; sandbags 10 11/20 11/37 11; antenna 50 23; crate-stack 25 8/33 8 1; jeep 38.5 29 1; ammo-crate 23 5; tanker-truck 41 7 1; searchlight 52 11; flag 38.5 20; field-gun 6 22",
-  "wild": "rock*9 cactus*7 bush*7 crate*4 barrels*4 palm*4",
-  "guards": "p 9,11.8,2 34,11.8,2; p 36,4,3 11,3,3; s 38,9,0,180; p 26,20,2 48,19.5,2; p 50,28,2 50,14,2; s 21.5,20,0,270",
-  "alarms": "39 20",
-  "reinf": "55 15 x3",
-  "team": "inf 3 31; sap 4.5 32",
-  "obj": "destroy fighter 21 7.5 | Détruire le premier chasseur | Destroy the first fighter; destroy fighter 29.5 9.5 | Détruire le second chasseur | Destroy the second fighter",
-  "ex": "1 1.5 4 4",
-  "walk": "sap charge 0; sap charge 1"
+  "levels": [
+    {
+      "rooms": [
+        { "type": "radio", "name": "control", "shape": { "x": 40, "y": 21, "width": 7, "height": 6 } },
+        { "type": "barracks", "name": "pilots", "shape": { "x": 28, "y": 22, "width": 8, "height": 6 } }
+      ],
+      "surfaces": [{ "kind": "road", "shape": { "x": 4, "y": 13, "width": 48, "height": 5 } }],
+      "doors": [{ "from": [43, 21], "to": [44.5, 21] }, { "from": [32, 22], "to": [33.5, 22] }],
+      "furniture": [
+        { "model": "fighter", "x": 14, "y": 7.5 },
+        { "model": "tent", "x": 46, "y": 8, "turn": 1 },
+        { "model": "fuel-drums", "x": 30, "y": 5 },
+        { "model": "fuel-drums", "x": 18, "y": 21 },
+        { "model": "truck", "x": 23, "y": 22.5, "turn": 1 },
+        { "model": "sandbags", "x": 10, "y": 11 },
+        { "model": "sandbags", "x": 20, "y": 11 },
+        { "model": "sandbags", "x": 37, "y": 11 },
+        { "model": "antenna", "x": 50, "y": 23 },
+        { "model": "crate-stack", "x": 25, "y": 8 },
+        { "model": "crate-stack", "x": 33, "y": 8, "turn": 1 },
+        { "model": "jeep", "x": 38.5, "y": 29, "turn": 1 },
+        { "model": "ammo-crate", "x": 23, "y": 5 },
+        { "model": "tanker-truck", "x": 41, "y": 7, "turn": 1 },
+        { "model": "searchlight", "x": 52, "y": 11 },
+        { "model": "flag", "x": 38.5, "y": 20 },
+        { "model": "field-gun", "x": 6, "y": 22 }
+      ],
+      "scatter": [
+        { "model": "rock", "count": 9 },
+        { "model": "cactus", "count": 7 },
+        { "model": "bush", "count": 7 },
+        { "model": "crate", "count": 4 },
+        { "model": "barrels", "count": 4 },
+        { "model": "palm", "count": 4 }
+      ]
+    }
+  ],
+  "guards": [
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 9, "y": 11.8, "wait": 2 }, { "level": 0, "x": 34, "y": 11.8, "wait": 2 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 36, "y": 4, "wait": 3 }, { "level": 0, "x": 11, "y": 3, "wait": 3 }] },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 38, "y": 9, "wait": 0, "facing": 180 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 26, "y": 20, "wait": 2 }, { "level": 0, "x": 48, "y": 19.5, "wait": 2 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 50, "y": 28, "wait": 2 }, { "level": 0, "x": 50, "y": 14, "wait": 2 }] },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 21.5, "y": 20, "wait": 0, "facing": 270 }] }
+  ],
+  "alarms": [{ "level": 0, "x": 39, "y": 20 }],
+  "reinforcements": { "entry": { "level": 0, "x": 55, "y": 15 }, "count": 3 },
+  "objectives": [
+    {
+      "kind": "destroy",
+      "name": { "fr": "Détruire le premier chasseur", "en": "Destroy the first fighter" },
+      "target": { "level": 0, "x": 21, "y": 7.5, "model": "fighter" }
+    },
+    {
+      "kind": "destroy",
+      "name": { "fr": "Détruire le second chasseur", "en": "Destroy the second fighter" },
+      "target": { "level": 0, "x": 29.5, "y": 9.5, "model": "fighter" }
+    }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 1, "y": 1.5, "width": 4, "height": 4 } },
+  "walkthrough": [{ "who": "sapper", "charge": 0 }, { "who": "sapper", "charge": 1 }]
 }

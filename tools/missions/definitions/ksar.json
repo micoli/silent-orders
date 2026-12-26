@@ -1,34 +1,107 @@
 {
   "id": "ksar",
-  "fr": "Le ksar",
-  "en": "The ksar",
+  "name": { "fr": "Le ksar", "en": "The ksar" },
   "era": "1943",
-  "g": "sand",
-  "l": "dusk",
-  "w": 44,
-  "h": 34,
-  "brief": [
-    "Sud marocain, 1943. Une radio émet depuis la tour du ksar. Seul un grimpeur peut atteindre les terrasses sans traverser la cour.",
-    "Southern Morocco, 1943. A radio transmits from the tower of the ksar. Only a climber reaches the terraces without crossing the courtyard."
+  "ground": "sand",
+  "light": "dusk",
+  "width": 44,
+  "height": 34,
+  "briefing": {
+    "fr": "Sud marocain, 1943. Une radio émet depuis la tour du ksar. Seul un grimpeur peut atteindre les terrasses sans traverser la cour.",
+    "en": "Southern Morocco, 1943. A radio transmits from the tower of the ksar. Only a climber reaches the terraces without crossing the courtyard."
+  },
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 31 } },
+    { "specialist": "sapper", "start": { "level": 0, "x": 3.5, "y": 31.5 } }
   ],
-  "rooms": "store granary | 12 8 8 6; barracks guardroom | 26 8 8 6; home kitchen | 12 20 8 6; temple hall | 26 20 8 6",
-  "walls": "20 8 26 8; 12 14 12 20; 34 14 34 20; 20 26 22 26; 24 26 26 26",
-  "doors": "16 14 17.5 14; 29 14 30.5 14; 16 20 17.5 20; 29 20 30.5 20; 12 16.5 12 18",
-  "up": [
+  "levels": [
     {
-      "floors": "12 8 22 6; 26 14 8 12",
-      "rooms": "radio radio room | 26 8 8 6",
-      "doors": "26 10.5 26 12; 29 14 30.5 14",
-      "wild": "jars*3 crate*3"
+      "rooms": [
+        { "type": "store", "name": "granary", "shape": { "x": 12, "y": 8, "width": 8, "height": 6 } },
+        { "type": "barracks", "name": "guardroom", "shape": { "x": 26, "y": 8, "width": 8, "height": 6 } },
+        { "type": "home", "name": "kitchen", "shape": { "x": 12, "y": 20, "width": 8, "height": 6 } },
+        { "type": "temple", "name": "hall", "shape": { "x": 26, "y": 20, "width": 8, "height": 6 } }
+      ],
+      "walls": [
+        { "from": [20, 8], "to": [26, 8] },
+        { "from": [12, 14], "to": [12, 20] },
+        { "from": [34, 14], "to": [34, 20] },
+        { "from": [20, 26], "to": [22, 26] },
+        { "from": [24, 26], "to": [26, 26] }
+      ],
+      "doors": [
+        { "from": [16, 14], "to": [17.5, 14] },
+        { "from": [29, 14], "to": [30.5, 14] },
+        { "from": [16, 20], "to": [17.5, 20] },
+        { "from": [29, 20], "to": [30.5, 20] },
+        { "from": [12, 16.5], "to": [12, 18] }
+      ],
+      "furniture": [
+        { "model": "well", "x": 23, "y": 17 },
+        { "model": "palm", "x": 21, "y": 10 },
+        { "model": "palm", "x": 25, "y": 24.5 },
+        { "model": "dromedary", "x": 21, "y": 21, "turn": 1 },
+        { "model": "adobe-house", "x": 5, "y": 8 },
+        { "model": "adobe-house", "x": 39, "y": 24 },
+        { "model": "market", "x": 36.5, "y": 30 },
+        { "model": "crate-stack", "x": 14.5, "y": 17, "turn": 1 },
+        { "model": "truck", "x": 38, "y": 12 },
+        { "model": "jars", "x": 31.5, "y": 17.5 }
+      ],
+      "scatter": [
+        { "model": "palm", "count": 8 },
+        { "model": "rock", "count": 8 },
+        { "model": "cactus", "count": 5 },
+        { "model": "jars", "count": 3 },
+        { "model": "crate", "count": 3 },
+        { "model": "bush", "count": 3 }
+      ]
+    },
+    {
+      "floors": [{ "x": 12, "y": 8, "width": 22, "height": 6 }, { "x": 26, "y": 14, "width": 8, "height": 12 }],
+      "rooms": [{ "type": "radio", "name": "radio room", "shape": { "x": 26, "y": 8, "width": 8, "height": 6 } }],
+      "doors": [{ "from": [26, 10.5], "to": [26, 12] }, { "from": [29, 14], "to": [30.5, 14] }],
+      "scatter": [{ "model": "jars", "count": 3 }, { "model": "crate", "count": 3 }]
     }
   ],
-  "links": "climb 0 11 11 13 11; ladder 0 25 21 27 21",
-  "f": "well 23 17; palm 21 10/25 24.5; dromedary 21 21 1; adobe-house 5 8/39 24; market 36.5 30; crate-stack 14.5 17 1; truck 38 12; jars 31.5 17.5",
-  "wild": "palm*8 rock*8 cactus*5 jars*3 crate*3 bush*3",
-  "guards": "s 23,28,0,90; p 9.5,5,2 9.5,29,2 23,30.5,2; p 14,18.5,2 32,18.5,2; p 22,12,3,180@1 24.5,9.5,3,90@1; s 30,17,0,90@1; p 36,28,2 36,5,2 23,5,2",
-  "alarms": "21.5 15",
-  "team": "inf 2 31; sap 3.5 31.5",
-  "obj": "take codebook 32 10@1 | Voler les chiffres de la radio | Steal the ciphers of the radio",
-  "ex": "38.5 1.5 4 4",
-  "walk": "inf take 0"
+  "links": [
+    { "kind": "climb", "from": { "level": 0, "x": 11, "y": 11 }, "to": { "level": 1, "x": 13, "y": 11 } },
+    { "kind": "ladder", "from": { "level": 0, "x": 25, "y": 21 }, "to": { "level": 1, "x": 27, "y": 21 } }
+  ],
+  "guards": [
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 23, "y": 28, "wait": 0, "facing": 90 }] },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 9.5, "y": 5, "wait": 2 },
+        { "level": 0, "x": 9.5, "y": 29, "wait": 2 },
+        { "level": 0, "x": 23, "y": 30.5, "wait": 2 }
+      ]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 14, "y": 18.5, "wait": 2 }, { "level": 0, "x": 32, "y": 18.5, "wait": 2 }] },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 1, "x": 22, "y": 12, "wait": 3, "facing": 180 }, { "level": 1, "x": 24.5, "y": 9.5, "wait": 3, "facing": 90 }]
+    },
+    { "kind": "sentry", "patrol": [{ "level": 1, "x": 30, "y": 17, "wait": 0, "facing": 90 }] },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 36, "y": 28, "wait": 2 },
+        { "level": 0, "x": 36, "y": 5, "wait": 2 },
+        { "level": 0, "x": 23, "y": 5, "wait": 2 }
+      ]
+    }
+  ],
+  "alarms": [{ "level": 0, "x": 21.5, "y": 15 }],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Voler les chiffres de la radio", "en": "Steal the ciphers of the radio" },
+      "item": "codebook",
+      "at": { "level": 1, "x": 32, "y": 10 }
+    }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 38.5, "y": 1.5, "width": 4, "height": 4 } },
+  "walkthrough": [{ "who": "infiltrator", "take": 0 }]
 }

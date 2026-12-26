@@ -1,27 +1,114 @@
 {
   "id": "angkor",
-  "fr": "Le temple dans la jungle",
-  "en": "The temple in the jungle",
+  "name": { "fr": "Le temple dans la jungle", "en": "The temple in the jungle" },
   "era": "1943",
-  "g": "grass",
-  "l": "day",
-  "w": 52,
-  "h": 40,
-  "brief": [
-    "Cambodge, 1943. Une station radio s’abrite au cœur des ruines. Les racines ont ouvert des brèches que les gardes ignorent.",
-    "Cambodia, 1943. A radio station shelters in the heart of the ruins. The roots opened gaps the guards ignore."
+  "ground": "grass",
+  "light": "day",
+  "width": 52,
+  "height": 40,
+  "briefing": {
+    "fr": "Cambodge, 1943. Une station radio s’abrite au cœur des ruines. Les racines ont ouvert des brèches que les gardes ignorent.",
+    "en": "Cambodia, 1943. A radio station shelters in the heart of the ruins. The roots opened gaps the guards ignore."
+  },
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 37 } },
+    { "specialist": "sapper", "start": { "level": 0, "x": 3.5, "y": 37.5 } }
   ],
-  "surf": "water 6 5 40 3; water 6 32 18 3; water 28 32 18 3; dirt 12 12 28 16",
-  "walls": "ring 10 10 32 20; ring 17 14 18 12",
-  "doors": "24 30 28 30; 10 14 10 15.5; 42 24 42 25.5; 25 26 27 26; 17 16 17 17.5; 35 21 35 22.5; 25 22 26.5 22",
-  "rooms": "temple sanctuary | 22 16 8 6 > tile",
-  "f": "ruin 13 13/13 22 1/38 13/38 27/20 28/33 28/22 12; idol 20 24/32 24/14 19/38 18 1; column 19 19/19 22/33 16/33 19; pagoda 5 17/47 13; generator 31.5 21.5 1; buddha 26 38; bamboo 45 21/6 24; crate-stack 37 22 1",
-  "wild": "jungle-tree*14 bamboo*6 bush*10 rock*6 banana-tree*8 ruin*3 stone-lantern*4",
-  "guards": "s 26,31,0,90; p 13,16,2 13,28,2 26,28.5,2 38.5,28.5,2; p 40,20,2 40,12,2 24,11.8,2; p 19,15,2 33.5,15,2; p 8,30.5,3 8,9.5,3; o 28,20,5,180 20,20.5,5,180",
-  "alarms": "30.8 24.5",
-  "doorsX": "",
-  "team": "inf 2 37; sap 3.5 37.5",
-  "obj": "destroy radio 24.5 18.5 | Détruire la radio | Destroy the radio; ?take mask 33.8 24.8 | Emporter la statuette menacée | Save the threatened figurine",
-  "ex": "46.5 35.5 4.5 4",
-  "walk": "sap charge 0"
+  "levels": [
+    {
+      "rooms": [{ "type": "temple", "name": "sanctuary", "shape": { "x": 22, "y": 16, "width": 8, "height": 6 }, "floor": "tile" }],
+      "surfaces": [
+        { "kind": "water", "shape": { "x": 6, "y": 5, "width": 40, "height": 3 } },
+        { "kind": "water", "shape": { "x": 6, "y": 32, "width": 18, "height": 3 } },
+        { "kind": "water", "shape": { "x": 28, "y": 32, "width": 18, "height": 3 } },
+        { "kind": "dirt", "shape": { "x": 12, "y": 12, "width": 28, "height": 16 } }
+      ],
+      "walls": [{ "ring": { "x": 10, "y": 10, "width": 32, "height": 20 } }, { "ring": { "x": 17, "y": 14, "width": 18, "height": 12 } }],
+      "doors": [
+        { "from": [24, 30], "to": [28, 30] },
+        { "from": [10, 14], "to": [10, 15.5] },
+        { "from": [42, 24], "to": [42, 25.5] },
+        { "from": [25, 26], "to": [27, 26] },
+        { "from": [17, 16], "to": [17, 17.5] },
+        { "from": [35, 21], "to": [35, 22.5] },
+        { "from": [25, 22], "to": [26.5, 22] }
+      ],
+      "furniture": [
+        { "model": "ruin", "x": 13, "y": 13 },
+        { "model": "ruin", "x": 13, "y": 22, "turn": 1 },
+        { "model": "ruin", "x": 38, "y": 13 },
+        { "model": "ruin", "x": 38, "y": 27 },
+        { "model": "ruin", "x": 20, "y": 28 },
+        { "model": "ruin", "x": 33, "y": 28 },
+        { "model": "ruin", "x": 22, "y": 12 },
+        { "model": "idol", "x": 20, "y": 24 },
+        { "model": "idol", "x": 32, "y": 24 },
+        { "model": "idol", "x": 14, "y": 19 },
+        { "model": "idol", "x": 38, "y": 18, "turn": 1 },
+        { "model": "column", "x": 19, "y": 19 },
+        { "model": "column", "x": 19, "y": 22 },
+        { "model": "column", "x": 33, "y": 16 },
+        { "model": "column", "x": 33, "y": 19 },
+        { "model": "pagoda", "x": 5, "y": 17 },
+        { "model": "pagoda", "x": 47, "y": 13 },
+        { "model": "generator", "x": 31.5, "y": 21.5, "turn": 1 },
+        { "model": "buddha", "x": 26, "y": 38 },
+        { "model": "bamboo", "x": 45, "y": 21 },
+        { "model": "bamboo", "x": 6, "y": 24 },
+        { "model": "crate-stack", "x": 37, "y": 22, "turn": 1 }
+      ],
+      "scatter": [
+        { "model": "jungle-tree", "count": 14 },
+        { "model": "bamboo", "count": 6 },
+        { "model": "bush", "count": 10 },
+        { "model": "rock", "count": 6 },
+        { "model": "banana-tree", "count": 8 },
+        { "model": "ruin", "count": 3 },
+        { "model": "stone-lantern", "count": 4 }
+      ]
+    }
+  ],
+  "guards": [
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 26, "y": 31, "wait": 0, "facing": 90 }] },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 13, "y": 16, "wait": 2 },
+        { "level": 0, "x": 13, "y": 28, "wait": 2 },
+        { "level": 0, "x": 26, "y": 28.5, "wait": 2 },
+        { "level": 0, "x": 38.5, "y": 28.5, "wait": 2 }
+      ]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 40, "y": 20, "wait": 2 },
+        { "level": 0, "x": 40, "y": 12, "wait": 2 },
+        { "level": 0, "x": 24, "y": 11.8, "wait": 2 }
+      ]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 19, "y": 15, "wait": 2 }, { "level": 0, "x": 33.5, "y": 15, "wait": 2 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 8, "y": 30.5, "wait": 3 }, { "level": 0, "x": 8, "y": 9.5, "wait": 3 }] },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 28, "y": 20, "wait": 5, "facing": 180 }, { "level": 0, "x": 20, "y": 20.5, "wait": 5, "facing": 180 }]
+    }
+  ],
+  "alarms": [{ "level": 0, "x": 30.8, "y": 24.5 }],
+  "objectives": [
+    {
+      "kind": "destroy",
+      "name": { "fr": "Détruire la radio", "en": "Destroy the radio" },
+      "target": { "level": 0, "x": 24.5, "y": 18.5, "model": "radio" }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Emporter la statuette menacée", "en": "Save the threatened figurine" },
+      "optional": true,
+      "item": "mask",
+      "at": { "level": 0, "x": 33.8, "y": 24.8 }
+    }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 46.5, "y": 35.5, "width": 4.5, "height": 4 } },
+  "walkthrough": [{ "who": "sapper", "charge": 0 }]
 }

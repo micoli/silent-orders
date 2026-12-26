@@ -1,25 +1,88 @@
 {
   "id": "rangoon-mill",
-  "fr": "La rizerie de Rangoun",
-  "en": "The Rangoon rice mill",
+  "name": { "fr": "La rizerie de Rangoun", "en": "The Rangoon rice mill" },
   "era": "1943",
-  "g": "dirt",
-  "l": "dusk",
-  "w": 44,
-  "h": 30,
-  "brief": [
-    "Rangoun, 1943. Le riz de toute une province part nourrir l’occupant. Arrête la machine, sans toucher aux sacs.",
-    "Rangoon, 1943. The rice of a whole province leaves to feed the occupier. Stop the machine and spare the sacks."
+  "ground": "dirt",
+  "light": "dusk",
+  "width": 44,
+  "height": 30,
+  "briefing": {
+    "fr": "Rangoun, 1943. Le riz de toute une province part nourrir l’occupant. Arrête la machine, sans toucher aux sacs.",
+    "en": "Rangoon, 1943. The rice of a whole province leaves to feed the occupier. Stop the machine and spare the sacks."
+  },
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 21 } },
+    { "specialist": "sapper", "start": { "level": 0, "x": 3, "y": 22 } }
   ],
-  "surf": "water 0 24 44 6; wood 24 23 6 4",
-  "rooms": "factory mill | 14 7 12 8; store loft | 30 8 8 7; office counting house | 5 13 6 6",
-  "doors": "19 15 21 15; 26 10 26 11.5; 30 11 30 12.5; 33 15 34.5 15; 11 15 11 16.5",
-  "f": "silo 17 4/21 4; sacks 23 17.5/25.5 17.5/36 17; sampan 27 28 1/8 26 1/36 26 1; rickshaw 13 18; truck 38 20 1; paddy 6 4/6 8; chimney 28 5; tractor 40 12",
-  "wild": "palm*6 sacks*6 bush*6 banana-tree*6 crate*4 bamboo*4",
-  "guards": "p 13,16.8,2 40,17.5,2; s 27,21.5,0,90; p 12,3,2 12,20.5,2; p 28,7,3 28,16,3; o 16,12,4,0 24,13.5,4,180",
-  "alarms": "27.5 15.8",
-  "team": "inf 2 21; sap 3 22",
-  "obj": "destroy machine 21 10.5 | Détruire la décortiqueuse | Destroy the husking machine; ?take gold 6.5 15 | Vider le coffre du comptoir | Empty the safe of the counting house",
-  "ex": "39 2 4 4",
-  "walk": "sap charge 0"
+  "levels": [
+    {
+      "rooms": [
+        { "type": "factory", "name": "mill", "shape": { "x": 14, "y": 7, "width": 12, "height": 8 } },
+        { "type": "store", "name": "loft", "shape": { "x": 30, "y": 8, "width": 8, "height": 7 } },
+        { "type": "office", "name": "counting house", "shape": { "x": 5, "y": 13, "width": 6, "height": 6 } }
+      ],
+      "surfaces": [
+        { "kind": "water", "shape": { "x": 0, "y": 24, "width": 44, "height": 6 } },
+        { "kind": "wood", "shape": { "x": 24, "y": 23, "width": 6, "height": 4 } }
+      ],
+      "doors": [
+        { "from": [19, 15], "to": [21, 15] },
+        { "from": [26, 10], "to": [26, 11.5] },
+        { "from": [30, 11], "to": [30, 12.5] },
+        { "from": [33, 15], "to": [34.5, 15] },
+        { "from": [11, 15], "to": [11, 16.5] }
+      ],
+      "furniture": [
+        { "model": "silo", "x": 17, "y": 4 },
+        { "model": "silo", "x": 21, "y": 4 },
+        { "model": "sacks", "x": 23, "y": 17.5 },
+        { "model": "sacks", "x": 25.5, "y": 17.5 },
+        { "model": "sacks", "x": 36, "y": 17 },
+        { "model": "sampan", "x": 27, "y": 28, "turn": 1 },
+        { "model": "sampan", "x": 8, "y": 26, "turn": 1 },
+        { "model": "sampan", "x": 36, "y": 26, "turn": 1 },
+        { "model": "rickshaw", "x": 13, "y": 18 },
+        { "model": "truck", "x": 38, "y": 20, "turn": 1 },
+        { "model": "paddy", "x": 6, "y": 4 },
+        { "model": "paddy", "x": 6, "y": 8 },
+        { "model": "chimney", "x": 28, "y": 5 },
+        { "model": "tractor", "x": 40, "y": 12 }
+      ],
+      "scatter": [
+        { "model": "palm", "count": 6 },
+        { "model": "sacks", "count": 6 },
+        { "model": "bush", "count": 6 },
+        { "model": "banana-tree", "count": 6 },
+        { "model": "crate", "count": 4 },
+        { "model": "bamboo", "count": 4 }
+      ]
+    }
+  ],
+  "guards": [
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 13, "y": 16.8, "wait": 2 }, { "level": 0, "x": 40, "y": 17.5, "wait": 2 }] },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 27, "y": 21.5, "wait": 0, "facing": 90 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 12, "y": 3, "wait": 2 }, { "level": 0, "x": 12, "y": 20.5, "wait": 2 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 28, "y": 7, "wait": 3 }, { "level": 0, "x": 28, "y": 16, "wait": 3 }] },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 16, "y": 12, "wait": 4, "facing": 0 }, { "level": 0, "x": 24, "y": 13.5, "wait": 4, "facing": 180 }]
+    }
+  ],
+  "alarms": [{ "level": 0, "x": 27.5, "y": 15.8 }],
+  "objectives": [
+    {
+      "kind": "destroy",
+      "name": { "fr": "Détruire la décortiqueuse", "en": "Destroy the husking machine" },
+      "target": { "level": 0, "x": 21, "y": 10.5, "model": "machine" }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Vider le coffre du comptoir", "en": "Empty the safe of the counting house" },
+      "optional": true,
+      "item": "gold",
+      "at": { "level": 0, "x": 6.5, "y": 15 }
+    }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 39, "y": 2, "width": 4, "height": 4 } },
+  "walkthrough": [{ "who": "sapper", "charge": 0 }]
 }

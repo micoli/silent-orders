@@ -1,25 +1,93 @@
 {
   "id": "night-market",
-  "fr": "Le marché de nuit",
-  "en": "The night market",
+  "name": { "fr": "Le marché de nuit", "en": "The night market" },
   "era": "2020s",
-  "g": "concrete",
-  "l": "night",
-  "w": 44,
-  "h": 34,
-  "brief": [
-    "Des allées, des lampions, mille odeurs. Un faussaire travaille derrière l’étal de nouilles, sous la protection d’un clan.",
-    "Aisles, lanterns, a thousand smells. A forger works behind the noodle stall, protected by a clan."
+  "ground": "concrete",
+  "light": "night",
+  "width": 44,
+  "height": 34,
+  "briefing": {
+    "fr": "Des allées, des lampions, mille odeurs. Un faussaire travaille derrière l’étal de nouilles, sous la protection d’un clan.",
+    "en": "Aisles, lanterns, a thousand smells. A forger works behind the noodle stall, protected by a clan."
+  },
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 31 } },
+    { "specialist": "spy", "start": { "level": 0, "x": 2.5, "y": 32.5 } }
   ],
-  "surf": "road 0 0 44 4",
-  "rooms": "workshop forger’s den | 31 12 7 7; bar tea room | 6 8 7 6",
-  "doors": "31 15 31 16.5; 34 19 35.5 19; 9 14 10.5 14",
-  "f": "market 16 11.5 0; market 19 11.5 0; market 22 11.5 0; market 25.5 11.5 0; market 16 15.5 2; market 19 15.5 2; market 22 15.5 2; market 25.5 15.5 2; market 16 19.5 0; market 19 19.5 0; market 22 19.5 0; market 25.5 19.5 0; market 16 23.5 2; market 19 23.5 2; market 22 23.5 2; market 25.5 23.5 2; stone-lantern 14 9/28 9/14 25/28 25; pagoda 8 21; scooter 30 21.5/31.5 21.5/33 21.5; vending-machine 14 15.2 3; kiosk 38 24; taxi 10 2 1; car 30 1.2 1; bamboo 40 9; cafe-table 22 28/26 28; crate-stack 39.5 13 1",
-  "wild": "crate*6 stone-lantern*4 bamboo*4 jars*4 dustbin*3 planter*4 sacks*4",
-  "guards": "p 14.5,13.3,2 28,13.3,2; p 28.5,21,2 14.5,21,2; p 29,6,2 29,28,2; s 30,18,0,180; p 4,6,2 26,6.5,2; o 34,16,5,180 29.7,14.3,5,180; p 8,30.5,2 36,30.5,2",
-  "alarms": "30 11.3",
-  "team": "inf 2 31; spy 2.5 32.5",
-  "obj": "take key 36.7 13.3 | Prendre le sceau du faussaire | Take the forger’s seal",
-  "ex": "39 5 4 4",
-  "walk": "inf take 0"
+  "levels": [
+    {
+      "rooms": [
+        { "type": "workshop", "name": "forger’s den", "shape": { "x": 31, "y": 12, "width": 7, "height": 7 } },
+        { "type": "bar", "name": "tea room", "shape": { "x": 6, "y": 8, "width": 7, "height": 6 } }
+      ],
+      "surfaces": [{ "kind": "road", "shape": { "x": 0, "y": 0, "width": 44, "height": 4 } }],
+      "doors": [{ "from": [31, 15], "to": [31, 16.5] }, { "from": [34, 19], "to": [35.5, 19] }, { "from": [9, 14], "to": [10.5, 14] }],
+      "furniture": [
+        { "model": "market", "x": 16, "y": 11.5 },
+        { "model": "market", "x": 19, "y": 11.5 },
+        { "model": "market", "x": 22, "y": 11.5 },
+        { "model": "market", "x": 25.5, "y": 11.5 },
+        { "model": "market", "x": 16, "y": 15.5, "turn": 2 },
+        { "model": "market", "x": 19, "y": 15.5, "turn": 2 },
+        { "model": "market", "x": 22, "y": 15.5, "turn": 2 },
+        { "model": "market", "x": 25.5, "y": 15.5, "turn": 2 },
+        { "model": "market", "x": 16, "y": 19.5 },
+        { "model": "market", "x": 19, "y": 19.5 },
+        { "model": "market", "x": 22, "y": 19.5 },
+        { "model": "market", "x": 25.5, "y": 19.5 },
+        { "model": "market", "x": 16, "y": 23.5, "turn": 2 },
+        { "model": "market", "x": 19, "y": 23.5, "turn": 2 },
+        { "model": "market", "x": 22, "y": 23.5, "turn": 2 },
+        { "model": "market", "x": 25.5, "y": 23.5, "turn": 2 },
+        { "model": "stone-lantern", "x": 14, "y": 9 },
+        { "model": "stone-lantern", "x": 28, "y": 9 },
+        { "model": "stone-lantern", "x": 14, "y": 25 },
+        { "model": "stone-lantern", "x": 28, "y": 25 },
+        { "model": "pagoda", "x": 8, "y": 21 },
+        { "model": "scooter", "x": 30, "y": 21.5 },
+        { "model": "scooter", "x": 31.5, "y": 21.5 },
+        { "model": "scooter", "x": 33, "y": 21.5 },
+        { "model": "vending-machine", "x": 14, "y": 15.2, "turn": 3 },
+        { "model": "kiosk", "x": 38, "y": 24 },
+        { "model": "taxi", "x": 10, "y": 2, "turn": 1 },
+        { "model": "car", "x": 30, "y": 1.2, "turn": 1 },
+        { "model": "bamboo", "x": 40, "y": 9 },
+        { "model": "cafe-table", "x": 22, "y": 28 },
+        { "model": "cafe-table", "x": 26, "y": 28 },
+        { "model": "crate-stack", "x": 39.5, "y": 13, "turn": 1 }
+      ],
+      "scatter": [
+        { "model": "crate", "count": 6 },
+        { "model": "stone-lantern", "count": 4 },
+        { "model": "bamboo", "count": 4 },
+        { "model": "jars", "count": 4 },
+        { "model": "dustbin", "count": 3 },
+        { "model": "planter", "count": 4 },
+        { "model": "sacks", "count": 4 }
+      ]
+    }
+  ],
+  "guards": [
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 14.5, "y": 13.3, "wait": 2 }, { "level": 0, "x": 28, "y": 13.3, "wait": 2 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 28.5, "y": 21, "wait": 2 }, { "level": 0, "x": 14.5, "y": 21, "wait": 2 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 29, "y": 6, "wait": 2 }, { "level": 0, "x": 29, "y": 28, "wait": 2 }] },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 30, "y": 18, "wait": 0, "facing": 180 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 4, "y": 6, "wait": 2 }, { "level": 0, "x": 26, "y": 6.5, "wait": 2 }] },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 34, "y": 16, "wait": 5, "facing": 180 }, { "level": 0, "x": 29.7, "y": 14.3, "wait": 5, "facing": 180 }]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 8, "y": 30.5, "wait": 2 }, { "level": 0, "x": 36, "y": 30.5, "wait": 2 }] }
+  ],
+  "alarms": [{ "level": 0, "x": 30, "y": 11.3 }],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre le sceau du faussaire", "en": "Take the forger’s seal" },
+      "item": "key",
+      "at": { "level": 0, "x": 36.7, "y": 13.3 }
+    }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 39, "y": 5, "width": 4, "height": 4 } },
+  "walkthrough": [{ "who": "infiltrator", "take": 0 }]
 }

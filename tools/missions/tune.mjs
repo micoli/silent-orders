@@ -1,8 +1,9 @@
 // Looks for the smallest change that lets the simulated player win a definition twice, and writes it there.
 //   npm run missions:tune -- bank museum
 import { writeFileSync } from 'node:fs'
-import { parts, tweaked } from './author.mjs'
-import { DEFINITIONS, fileOf, readJson } from './game.mjs'
+import { formatMission } from '../../src/shared/mission/format.ts'
+import { tweaked } from './author.mjs'
+import { DEFINITIONS, fileOf, readJson, tidy } from './game.mjs'
 import { openPool } from './pool.mjs'
 
 const SECONDS = Number(process.env.SECONDS ?? 200)
@@ -31,29 +32,29 @@ const attempt = async (id, tweak) => {
   return { tweak, score, near, ok: score === 100 * SEEDS.length }
 }
 
-const exitsOf = ({ w, h, team }) => {
-  const starts = parts(team).map((each) => each.split(/\s+/).slice(1, 3).map(Number))
-  const corners = [[1, 1], [w - 5.5, 1], [1, h - 5.5], [w - 5.5, h - 5.5]] // biome-ignore format: a table
+const exitsOf = ({ width, height, team }) => {
+  const corners = [[1, 1], [width - 5.5, 1], [1, height - 5.5], [width - 5.5, height - 5.5]] // biome-ignore format: a table
   return corners
-    .filter(([x, y]) => starts.every(([a, b]) => Math.hypot(a - x - 2, b - y - 2) > 9))
-    .map(([x, y]) => `${x} ${y} ${EXIT} ${EXIT}`)
+    .filter(([x, y]) => team.every(({ start }) => Math.hypot(start.x - x - 2, start.y - y - 2) > 9))
+    .map(([x, y]) => ({ level: 0, shape: { x, y, width: EXIT, height: EXIT } }))
 }
 
 const tune = async (id) => {
   const definition = readJson(fileOf(DEFINITIONS, id))
-  const guards = parts(definition.guards).map((_, i) => i)
+  const guards = definition.guards.map((_, i) => i)
   let best = await attempt(id, {})
   for (let round = 0; round < ROUNDS && !best.ok; round++) {
     const gone = best.tweak.drop ?? []
     const left = guards.filter((i) => !gone.includes(i))
     const fewer = best.near.slice(0, 3).map((i) => ({ ...best.tweak, drop: [...gone, left[i]] }))
-    const elsewhere = round ? [] : exitsOf(definition).map((ex) => ({ ex }))
+    const elsewhere = round ? [] : exitsOf(definition).map((extraction) => ({ extraction }))
     const tries = await Promise.all([...elsewhere, ...fewer].map((tweak) => attempt(id, tweak)))
     if (!tries.length) break
     best = tries.sort((a, b) => b.score - a.score)[0]
   }
   if (!best.ok) return console.log(`✗ ${id}: nothing found, closest ${JSON.stringify(best.tweak)}`)
-  writeFileSync(fileOf(DEFINITIONS, id), `${JSON.stringify(tweaked(definition, best.tweak), null, 2)}\n`)
+  writeFileSync(fileOf(DEFINITIONS, id), formatMission(tweaked(definition, best.tweak)))
+  tidy([fileOf(DEFINITIONS, id)])
   console.log(`✓ ${id}: ${JSON.stringify(best.tweak)}, to build and play again`)
 }
 

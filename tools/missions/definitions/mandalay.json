@@ -1,25 +1,96 @@
 {
   "id": "mandalay",
-  "fr": "Le monastère de Mandalay",
-  "en": "The Mandalay monastery",
+  "name": { "fr": "Le monastère de Mandalay", "en": "The Mandalay monastery" },
   "era": "1943",
-  "g": "dirt",
-  "l": "dusk",
-  "w": 48,
-  "h": 36,
-  "brief": [
-    "Mandalay, 1943. Un pilote abattu se cache derrière les pagodes. Rejoins-le, puis volez les cartes de l’officier qui le cherche.",
-    "Mandalay, 1943. A downed pilot hides behind the pagodas. Reach him, then steal the maps of the officer hunting him."
+  "ground": "dirt",
+  "light": "dusk",
+  "width": 48,
+  "height": 36,
+  "briefing": {
+    "fr": "Mandalay, 1943. Un pilote abattu se cache derrière les pagodes. Rejoins-le, puis volez les cartes de l’officier qui le cherche.",
+    "en": "Mandalay, 1943. A downed pilot hides behind the pagodas. Reach him, then steal the maps of the officer hunting him."
+  },
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 3 } },
+    { "specialist": "spy", "start": { "level": 0, "x": 2, "y": 5 } }
   ],
-  "walls": "ring 8 6 32 22",
-  "doors": "22 28 26 28; 8 10 8 11.5; 40 20 40 21.5; 28 13 28 14.5; 17 22 18.5 22",
-  "rooms": "temple hall of monks | 20 10 8 7; office officer’s room | 13 16 7 6",
-  "f": "pagoda 13 10.5/34 10/35 23.5/28 23; buddha 24 20; stone-lantern 21 24/27 25.7/20 19/31 14; column 31 19/31 22; bamboo 10 26/38 14; jeep 24 31.5 1; tent 6 32; jars 29.5 9",
-  "wild": "palm*6 tree*6 bush*8 stone-lantern*4 bamboo*5 jars*4 rock*3",
-  "guards": "s 24,29.5,0,90; p 11,24,2 11,14,2; p 30,26,2 30,11.5,2; p 38,8,2 30.5,7.5,2 16.5,7.5,2; o 16,20,5,90 21,22,5,0; p 42.5,32,2 42.5,5,2; p 14,31.5,2 36,31.5,2",
-  "alarms": "22 23",
-  "team": "inf 2 3; spy 2 5",
-  "obj": "reach 36.5 16 2.5 3 | Retrouver le pilote | Find the pilot; take blueprints 14.4 17.6 | Voler les cartes | Steal the maps",
-  "ex": "1.5 18 4.5 4.5",
-  "walk": "inf go 37.5,17.5; inf take 1"
+  "levels": [
+    {
+      "rooms": [
+        { "type": "temple", "name": "hall of monks", "shape": { "x": 20, "y": 10, "width": 8, "height": 7 } },
+        { "type": "office", "name": "officer’s room", "shape": { "x": 13, "y": 16, "width": 7, "height": 6 } }
+      ],
+      "walls": [{ "ring": { "x": 8, "y": 6, "width": 32, "height": 22 } }],
+      "doors": [
+        { "from": [22, 28], "to": [26, 28] },
+        { "from": [8, 10], "to": [8, 11.5] },
+        { "from": [40, 20], "to": [40, 21.5] },
+        { "from": [28, 13], "to": [28, 14.5] },
+        { "from": [17, 22], "to": [18.5, 22] }
+      ],
+      "furniture": [
+        { "model": "pagoda", "x": 13, "y": 10.5 },
+        { "model": "pagoda", "x": 34, "y": 10 },
+        { "model": "pagoda", "x": 35, "y": 23.5 },
+        { "model": "pagoda", "x": 28, "y": 23 },
+        { "model": "buddha", "x": 24, "y": 20 },
+        { "model": "stone-lantern", "x": 21, "y": 24 },
+        { "model": "stone-lantern", "x": 27, "y": 25.7 },
+        { "model": "stone-lantern", "x": 20, "y": 19 },
+        { "model": "stone-lantern", "x": 31, "y": 14 },
+        { "model": "column", "x": 31, "y": 19 },
+        { "model": "column", "x": 31, "y": 22 },
+        { "model": "bamboo", "x": 10, "y": 26 },
+        { "model": "bamboo", "x": 38, "y": 14 },
+        { "model": "jeep", "x": 24, "y": 31.5, "turn": 1 },
+        { "model": "tent", "x": 6, "y": 32 },
+        { "model": "jars", "x": 29.5, "y": 9 }
+      ],
+      "scatter": [
+        { "model": "palm", "count": 6 },
+        { "model": "tree", "count": 6 },
+        { "model": "bush", "count": 8 },
+        { "model": "stone-lantern", "count": 4 },
+        { "model": "bamboo", "count": 5 },
+        { "model": "jars", "count": 4 },
+        { "model": "rock", "count": 3 }
+      ]
+    }
+  ],
+  "guards": [
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 24, "y": 29.5, "wait": 0, "facing": 90 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 11, "y": 24, "wait": 2 }, { "level": 0, "x": 11, "y": 14, "wait": 2 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 30, "y": 26, "wait": 2 }, { "level": 0, "x": 30, "y": 11.5, "wait": 2 }] },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 38, "y": 8, "wait": 2 },
+        { "level": 0, "x": 30.5, "y": 7.5, "wait": 2 },
+        { "level": 0, "x": 16.5, "y": 7.5, "wait": 2 }
+      ]
+    },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 16, "y": 20, "wait": 5, "facing": 90 }, { "level": 0, "x": 21, "y": 22, "wait": 5, "facing": 0 }]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 42.5, "y": 32, "wait": 2 }, { "level": 0, "x": 42.5, "y": 5, "wait": 2 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 14, "y": 31.5, "wait": 2 }, { "level": 0, "x": 36, "y": 31.5, "wait": 2 }] }
+  ],
+  "alarms": [{ "level": 0, "x": 22, "y": 23 }],
+  "objectives": [
+    {
+      "kind": "reach",
+      "name": { "fr": "Retrouver le pilote", "en": "Find the pilot" },
+      "level": 0,
+      "shape": { "x": 36.5, "y": 16, "width": 2.5, "height": 3 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Voler les cartes", "en": "Steal the maps" },
+      "item": "blueprints",
+      "at": { "level": 0, "x": 14.4, "y": 17.6 }
+    }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 1.5, "y": 18, "width": 4.5, "height": 4.5 } },
+  "walkthrough": [{ "who": "infiltrator", "go": [37.5, 17.5] }, { "who": "infiltrator", "take": 1 }]
 }

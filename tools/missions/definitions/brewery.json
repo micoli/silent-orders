@@ -1,35 +1,109 @@
 {
   "id": "brewery",
-  "fr": "La brasserie",
-  "en": "The brewery",
+  "name": { "fr": "La brasserie", "en": "The brewery" },
   "era": "2020s",
-  "g": "concrete",
-  "l": "dusk",
-  "w": 46,
-  "h": 32,
-  "brief": [
-    "Une microbrasserie très macro : sa comptabilité passe par onze pays. Le grand livre est au-dessus des cuves.",
-    "A microbrewery with macro habits: its accounts go through eleven countries. The ledger is above the vats."
+  "ground": "concrete",
+  "light": "dusk",
+  "width": 46,
+  "height": 32,
+  "briefing": {
+    "fr": "Une microbrasserie très macro : sa comptabilité passe par onze pays. Le grand livre est au-dessus des cuves.",
+    "en": "A microbrewery with macro habits: its accounts go through eleven countries. The ledger is above the vats."
+  },
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 30 } },
+    { "specialist": "spy", "start": { "level": 0, "x": 3.5, "y": 30.5 } }
   ],
-  "surf": "road 0 24 46 4",
-  "rooms": "empty brewhouse | 12 7 14 10 > tile; bar taproom | 26 7 8 10",
-  "doors": "17 17 19.5 17; 26 10 26 11.5; 29 17 31 17; 34 10 34 11.5; 12 10 12 11.5",
-  "up": [
+  "levels": [
     {
-      "floors": "12 13 14 4",
-      "rooms": "modern accounts | 12 7 14 6; store malt loft | 26 7 8 10",
-      "doors": "18 13 19.5 13; 26 14 26 15.5",
-      "f": "sacks 14 16"
+      "rooms": [
+        { "type": "empty", "name": "brewhouse", "shape": { "x": 12, "y": 7, "width": 14, "height": 10 }, "floor": "tile" },
+        { "type": "bar", "name": "taproom", "shape": { "x": 26, "y": 7, "width": 8, "height": 10 } }
+      ],
+      "surfaces": [{ "kind": "road", "shape": { "x": 0, "y": 24, "width": 46, "height": 4 } }],
+      "doors": [
+        { "from": [17, 17], "to": [19.5, 17] },
+        { "from": [26, 10], "to": [26, 11.5] },
+        { "from": [29, 17], "to": [31, 17] },
+        { "from": [34, 10], "to": [34, 11.5] },
+        { "from": [12, 10], "to": [12, 11.5] }
+      ],
+      "furniture": [
+        { "model": "vat", "x": 14.5, "y": 9.2 },
+        { "model": "vat", "x": 18.5, "y": 9.2 },
+        { "model": "vat", "x": 22.5, "y": 9.2 },
+        { "model": "pipes", "x": 18, "y": 12 },
+        { "model": "barrels", "x": 21, "y": 13.5 },
+        { "model": "silo", "x": 37.5, "y": 8 },
+        { "model": "silo", "x": 37.5, "y": 12 },
+        { "model": "truck", "x": 22, "y": 21, "turn": 1 },
+        { "model": "forklift", "x": 28, "y": 21 },
+        { "model": "cafe-table", "x": 32, "y": 19.8 },
+        { "model": "cafe-table", "x": 35.5, "y": 19.8 },
+        { "model": "planter", "x": 26, "y": 19 },
+        { "model": "barrels", "x": 14, "y": 19 },
+        { "model": "barrels", "x": 16, "y": 19 },
+        { "model": "scooter", "x": 38, "y": 21 },
+        { "model": "tree", "x": 9, "y": 20 },
+        { "model": "tree", "x": 40, "y": 19 },
+        { "model": "car", "x": 12, "y": 25.3, "turn": 1 },
+        { "model": "bus-shelter", "x": 6, "y": 22.7 },
+        { "model": "billboard", "x": 38, "y": 23 }
+      ],
+      "scatter": [
+        { "model": "barrels", "count": 6 },
+        { "model": "crate", "count": 5 },
+        { "model": "planter", "count": 4 },
+        { "model": "tree", "count": 5 },
+        { "model": "pallet", "count": 4 },
+        { "model": "dustbin", "count": 2 }
+      ]
+    },
+    {
+      "floors": [{ "x": 12, "y": 13, "width": 14, "height": 4 }],
+      "rooms": [
+        { "type": "modern", "name": "accounts", "shape": { "x": 12, "y": 7, "width": 14, "height": 6 } },
+        { "type": "store", "name": "malt loft", "shape": { "x": 26, "y": 7, "width": 8, "height": 10 } }
+      ],
+      "doors": [{ "from": [18, 13], "to": [19.5, 13] }, { "from": [26, 14], "to": [26, 15.5] }],
+      "furniture": [{ "model": "sacks", "x": 14, "y": 16 }]
     }
   ],
-  "links": "stairs 0 24.8 15.8 20.8 15.8; ladder 0 11 14.8 13.3 14.8",
-  "f": "vat 14.5 9.2/18.5 9.2/22.5 9.2; pipes 18 12; barrels 21 13.5; silo 37.5 8/37.5 12; truck 22 21 1; forklift 28 21; cafe-table 32 19.8/35.5 19.8; planter 26 19; barrels 14 19/16 19; scooter 38 21; tree 9 20/40 19; car 12 25.3 1; bus-shelter 6 22.7; billboard 38 23",
-  "wild": "barrels*6 crate*5 planter*4 tree*5 pallet*4 dustbin*2",
-  "guards": "p 9.5,18.5,2 38.5,18,2; p 16,14.3,3 23.5,12,3; p 9.5,16,2 9.5,4.5,2 35.5,4.5,2; o 23.5,10.5,5,180@1 20,14.6,5,90@1; s 28,15.5,0,0; p 4,23,2 42,23,2",
-  "alarms": "24.5 18",
-  "team": "inf 2 30; spy 3.5 30.5",
-  "obj": "take codebook 13.3 8.3@1 | Prendre le grand livre | Take the ledger",
-  "ex": "41 1 4.5 4.5",
-  "walk": "inf take 0",
+  "links": [
+    { "kind": "stairs", "from": { "level": 0, "x": 24.8, "y": 15.8 }, "to": { "level": 1, "x": 20.8, "y": 15.8 } },
+    { "kind": "ladder", "from": { "level": 0, "x": 11, "y": 14.8 }, "to": { "level": 1, "x": 13.3, "y": 14.8 } }
+  ],
+  "guards": [
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 9.5, "y": 18.5, "wait": 2 }, { "level": 0, "x": 38.5, "y": 18, "wait": 2 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 16, "y": 14.3, "wait": 3 }, { "level": 0, "x": 23.5, "y": 12, "wait": 3 }] },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 9.5, "y": 16, "wait": 2 },
+        { "level": 0, "x": 9.5, "y": 4.5, "wait": 2 },
+        { "level": 0, "x": 35.5, "y": 4.5, "wait": 2 }
+      ]
+    },
+    {
+      "kind": "officer",
+      "patrol": [
+        { "level": 1, "x": 23.5, "y": 10.5, "wait": 5, "facing": 180 },
+        { "level": 1, "x": 20, "y": 14.6, "wait": 5, "facing": 90 }
+      ]
+    },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 28, "y": 15.5, "wait": 0, "facing": 0 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 4, "y": 23, "wait": 2 }, { "level": 0, "x": 42, "y": 23, "wait": 2 }] }
+  ],
+  "alarms": [{ "level": 0, "x": 24.5, "y": 18 }],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre le grand livre", "en": "Take the ledger" },
+      "item": "codebook",
+      "at": { "level": 1, "x": 13.3, "y": 8.3 }
+    }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 41, "y": 1, "width": 4.5, "height": 4.5 } },
+  "walkthrough": [{ "who": "infiltrator", "take": 0 }],
   "salt": 40
 }

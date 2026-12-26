@@ -1,31 +1,94 @@
 {
   "id": "casbah",
-  "fr": "La casbah",
-  "en": "The casbah",
+  "name": { "fr": "La casbah", "en": "The casbah" },
   "era": "1943",
-  "g": "dirt",
-  "l": "dusk",
-  "w": 42,
-  "h": 34,
-  "brief": [
-    "Tunis, 1943. Un imprimeur de la résistance a caché ses listes dans sa maison, désormais occupée. Les ruelles sont étroites, les terrasses se touchent.",
-    "Tunis, 1943. A printer of the resistance hid his lists in his house, now occupied. The alleys are narrow and the terraces touch."
+  "ground": "dirt",
+  "light": "dusk",
+  "width": 42,
+  "height": 34,
+  "briefing": {
+    "fr": "Tunis, 1943. Un imprimeur de la résistance a caché ses listes dans sa maison, désormais occupée. Les ruelles sont étroites, les terrasses se touchent.",
+    "en": "Tunis, 1943. A printer of the resistance hid his lists in his house, now occupied. The alleys are narrow and the terraces touch."
+  },
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 31 } },
+    { "specialist": "spy", "start": { "level": 0, "x": 3.5, "y": 31.5 } }
   ],
-  "rooms": "home dyer | 5 4 8 7; shop spices | 16 3 7 6; home printer | 27 5 9 8; store cellar | 5 15 7 8; bar café | 16 14 8 7; home weaver | 29 18 8 7; shop copper | 16 25 8 6",
-  "doors": "8 11 9.5 11; 19 9 20.5 9; 27 8 27 9.5; 36 10 36 11.5; 12 18 12 19.5; 19 14 20.5 14; 24 17 24 18.5; 29 21 29 22.5; 19 25 20.5 25",
-  "up": [
+  "levels": [
     {
-      "floors": "16 3 7 6; 27 5 9 8",
-      "f": "jars 18 4/34 6; crate 30 11"
+      "rooms": [
+        { "type": "home", "name": "dyer", "shape": { "x": 5, "y": 4, "width": 8, "height": 7 } },
+        { "type": "shop", "name": "spices", "shape": { "x": 16, "y": 3, "width": 7, "height": 6 } },
+        { "type": "home", "name": "printer", "shape": { "x": 27, "y": 5, "width": 9, "height": 8 } },
+        { "type": "store", "name": "cellar", "shape": { "x": 5, "y": 15, "width": 7, "height": 8 } },
+        { "type": "bar", "name": "café", "shape": { "x": 16, "y": 14, "width": 8, "height": 7 } },
+        { "type": "home", "name": "weaver", "shape": { "x": 29, "y": 18, "width": 8, "height": 7 } },
+        { "type": "shop", "name": "copper", "shape": { "x": 16, "y": 25, "width": 8, "height": 6 } }
+      ],
+      "doors": [
+        { "from": [8, 11], "to": [9.5, 11] },
+        { "from": [19, 9], "to": [20.5, 9] },
+        { "from": [27, 8], "to": [27, 9.5] },
+        { "from": [36, 10], "to": [36, 11.5] },
+        { "from": [12, 18], "to": [12, 19.5] },
+        { "from": [19, 14], "to": [20.5, 14] },
+        { "from": [24, 17], "to": [24, 18.5] },
+        { "from": [29, 21], "to": [29, 22.5] },
+        { "from": [19, 25], "to": [20.5, 25] }
+      ],
+      "furniture": [
+        { "model": "market", "x": 13.5, "y": 13, "turn": 1 },
+        { "model": "market", "x": 26, "y": 15.5 },
+        { "model": "well", "x": 26, "y": 25 },
+        { "model": "jars", "x": 14.5, "y": 6, "turn": 1 },
+        { "model": "jars", "x": 38.5, "y": 15 },
+        { "model": "carpets", "x": 21, "y": 11 },
+        { "model": "carpets", "x": 27, "y": 28 },
+        { "model": "rickshaw", "x": 38, "y": 28 },
+        { "model": "dromedary", "x": 10, "y": 27 },
+        { "model": "adobe-house", "x": 34, "y": 30 },
+        { "model": "sacks", "x": 25.5, "y": 21, "turn": 1 },
+        { "model": "crate-stack", "x": 14, "y": 23.5, "turn": 1 },
+        { "model": "hay", "x": 3, "y": 25 },
+        { "model": "market", "x": 32, "y": 15.5, "turn": 2 }
+      ],
+      "scatter": [
+        { "model": "palm", "count": 4 },
+        { "model": "crate", "count": 5 },
+        { "model": "jars", "count": 4 },
+        { "model": "barrel", "count": 4 },
+        { "model": "bush", "count": 2 }
+      ]
+    },
+    {
+      "floors": [{ "x": 16, "y": 3, "width": 7, "height": 6 }, { "x": 27, "y": 5, "width": 9, "height": 8 }],
+      "furniture": [{ "model": "jars", "x": 18, "y": 4 }, { "model": "jars", "x": 34, "y": 6 }, { "model": "crate", "x": 30, "y": 11 }]
     }
   ],
-  "links": "ladder 0 24 4.5 22 4.5; climb 0 26 11.5 28 11.5",
-  "f": "market 13.5 13 1/26 15.5; well 26 25; jars 14.5 6 1/38.5 15; carpets 21 11/27 28; rickshaw 38 28; dromedary 10 27; adobe-house 34 30; sacks 25.5 21 1; crate-stack 14 23.5 1; hay 3 25; market 32 15.5 2",
-  "wild": "palm*4 crate*5 jars*4 barrel*4 bush*2",
-  "guards": "p 14.5,2,2 14.5,20,2; p 25.5,3.5,2 25.5,23,2; p 14,12,1 38.5,14,2; o 33,8,4,180 33,14.2,4,90; s 38,20,0,270; p 13,30,2 27,30.5,2",
-  "alarms": "26 13.8",
-  "team": "inf 2 31; spy 3.5 31.5",
-  "obj": "take documents 34.5 11 | Récupérer les listes | Recover the lists",
-  "ex": "37.5 1 3.5 3.5",
-  "walk": "inf take 0"
+  "links": [
+    { "kind": "ladder", "from": { "level": 0, "x": 24, "y": 4.5 }, "to": { "level": 1, "x": 22, "y": 4.5 } },
+    { "kind": "climb", "from": { "level": 0, "x": 26, "y": 11.5 }, "to": { "level": 1, "x": 28, "y": 11.5 } }
+  ],
+  "guards": [
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 14.5, "y": 2, "wait": 2 }, { "level": 0, "x": 14.5, "y": 20, "wait": 2 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 25.5, "y": 3.5, "wait": 2 }, { "level": 0, "x": 25.5, "y": 23, "wait": 2 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 14, "y": 12, "wait": 1 }, { "level": 0, "x": 38.5, "y": 14, "wait": 2 }] },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 33, "y": 8, "wait": 4, "facing": 180 }, { "level": 0, "x": 33, "y": 14.2, "wait": 4, "facing": 90 }]
+    },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 38, "y": 20, "wait": 0, "facing": 270 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 13, "y": 30, "wait": 2 }, { "level": 0, "x": 27, "y": 30.5, "wait": 2 }] }
+  ],
+  "alarms": [{ "level": 0, "x": 26, "y": 13.8 }],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Récupérer les listes", "en": "Recover the lists" },
+      "item": "documents",
+      "at": { "level": 0, "x": 34.5, "y": 11 }
+    }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 37.5, "y": 1, "width": 3.5, "height": 3.5 } },
+  "walkthrough": [{ "who": "infiltrator", "take": 0 }]
 }

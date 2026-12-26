@@ -1,22 +1,85 @@
 {
   "id": "fuel-cache",
-  "fr": "Le bivouac de la colonne",
-  "en": "The column’s bivouac",
+  "name": { "fr": "Le bivouac de la colonne", "en": "The column’s bivouac" },
   "era": "1943",
-  "g": "sand",
-  "l": "night",
-  "w": 44,
-  "h": 30,
-  "brief": [
-    "Fezzan, 1943. Une colonne dort autour de ses citernes, à cent kilomètres de tout. Laisse-la à pied.",
-    "Fezzan, 1943. A column sleeps around its tankers, a hundred kilometres from anywhere. Leave it on foot."
+  "ground": "sand",
+  "light": "night",
+  "width": 44,
+  "height": 30,
+  "briefing": {
+    "fr": "Fezzan, 1943. Une colonne dort autour de ses citernes, à cent kilomètres de tout. Laisse-la à pied.",
+    "en": "Fezzan, 1943. A column sleeps around its tankers, a hundred kilometres from anywhere. Leave it on foot."
+  },
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 27 } },
+    { "specialist": "sapper", "start": { "level": 0, "x": 3.5, "y": 27.5 } }
   ],
-  "f": "half-track 14 8/18 7 1/31 22; tent 24 6/30 8 1/16 21 1; stove 23 15; crate 24.5 13/21 16; motorcycle 20 11/21.5 11; jeep 32 14 1; fuel-drums 28 18; radio 27 11; big-rock 7 13/37 8/36 26; sandbags 12 14 1/34 18 1",
-  "wild": "rock*12 cactus*8 bush*4 big-rock*2 dead-tree*4 crate*3",
-  "guards": "p 10,5,2 10,24,2 22,25.5,2; p 36,22,2 35,5,2 22,3,2; s 25,17,0,180; p 16,14.5,3 30,15.5,3",
-  "alarms": "26 13.5",
-  "team": "inf 2 27; sap 3.5 27.5",
-  "obj": "destroy tanker-truck 22.5 20.5 1 | Faire sauter la première citerne | Blow up the first tanker; destroy tanker-truck 18 11 | Faire sauter la seconde citerne | Blow up the second tanker",
-  "ex": "39 1.5 4 4",
-  "walk": "sap charge 0; sap charge 1"
+  "levels": [
+    {
+      "furniture": [
+        { "model": "half-track", "x": 14, "y": 8 },
+        { "model": "half-track", "x": 18, "y": 7, "turn": 1 },
+        { "model": "half-track", "x": 31, "y": 22 },
+        { "model": "tent", "x": 24, "y": 6 },
+        { "model": "tent", "x": 30, "y": 8, "turn": 1 },
+        { "model": "tent", "x": 16, "y": 21, "turn": 1 },
+        { "model": "stove", "x": 23, "y": 15 },
+        { "model": "crate", "x": 24.5, "y": 13 },
+        { "model": "crate", "x": 21, "y": 16 },
+        { "model": "motorcycle", "x": 20, "y": 11 },
+        { "model": "motorcycle", "x": 21.5, "y": 11 },
+        { "model": "jeep", "x": 32, "y": 14, "turn": 1 },
+        { "model": "fuel-drums", "x": 28, "y": 18 },
+        { "model": "radio", "x": 27, "y": 11 },
+        { "model": "big-rock", "x": 7, "y": 13 },
+        { "model": "big-rock", "x": 37, "y": 8 },
+        { "model": "big-rock", "x": 36, "y": 26 },
+        { "model": "sandbags", "x": 12, "y": 14, "turn": 1 },
+        { "model": "sandbags", "x": 34, "y": 18, "turn": 1 }
+      ],
+      "scatter": [
+        { "model": "rock", "count": 12 },
+        { "model": "cactus", "count": 8 },
+        { "model": "bush", "count": 4 },
+        { "model": "big-rock", "count": 2 },
+        { "model": "dead-tree", "count": 4 },
+        { "model": "crate", "count": 3 }
+      ]
+    }
+  ],
+  "guards": [
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 10, "y": 5, "wait": 2 },
+        { "level": 0, "x": 10, "y": 24, "wait": 2 },
+        { "level": 0, "x": 22, "y": 25.5, "wait": 2 }
+      ]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 36, "y": 22, "wait": 2 },
+        { "level": 0, "x": 35, "y": 5, "wait": 2 },
+        { "level": 0, "x": 22, "y": 3, "wait": 2 }
+      ]
+    },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 25, "y": 17, "wait": 0, "facing": 180 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 16, "y": 14.5, "wait": 3 }, { "level": 0, "x": 30, "y": 15.5, "wait": 3 }] }
+  ],
+  "alarms": [{ "level": 0, "x": 26, "y": 13.5 }],
+  "objectives": [
+    {
+      "kind": "destroy",
+      "name": { "fr": "Faire sauter la première citerne", "en": "Blow up the first tanker" },
+      "target": { "level": 0, "x": 22.5, "y": 20.5, "model": "tanker-truck", "turn": 1 }
+    },
+    {
+      "kind": "destroy",
+      "name": { "fr": "Faire sauter la seconde citerne", "en": "Blow up the second tanker" },
+      "target": { "level": 0, "x": 18, "y": 11, "model": "tanker-truck" }
+    }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 39, "y": 1.5, "width": 4, "height": 4 } },
+  "walkthrough": [{ "who": "sapper", "charge": 0 }, { "who": "sapper", "charge": 1 }]
 }

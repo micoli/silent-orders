@@ -1,26 +1,105 @@
 {
   "id": "dakar-fort",
-  "fr": "Le fort de Dakar",
-  "en": "The fort of Dakar",
+  "name": { "fr": "Le fort de Dakar", "en": "The fort of Dakar" },
   "era": "1943",
-  "g": "grass",
-  "l": "dusk",
-  "w": 46,
-  "h": 36,
-  "brief": [
-    "Dakar, 1943. L’or d’une banque européenne dort au fond du vieux fort. La grande porte est surveillée ; le mur nord, beaucoup moins.",
-    "Dakar, 1943. The gold of a European bank sleeps deep in the old fort. The main gate is watched; the north wall, much less."
+  "ground": "grass",
+  "light": "dusk",
+  "width": 46,
+  "height": 36,
+  "briefing": {
+    "fr": "Dakar, 1943. L’or d’une banque européenne dort au fond du vieux fort. La grande porte est surveillée ; le mur nord, beaucoup moins.",
+    "en": "Dakar, 1943. The gold of a European bank sleeps deep in the old fort. The main gate is watched; the north wall, much less."
+  },
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 13 } },
+    { "specialist": "sapper", "start": { "level": 0, "x": 2, "y": 15 } }
   ],
-  "surf": "sand 0 28 46 8; water 0 33 46 3; dirt 12 8 22 18",
-  "walls": "12 8 34 8; 34 8 37 17; 37 17 34 26; 34 26 12 26; 12 26 9 17; 9 17 12 8",
-  "rooms": "store vault | 19 10 7 6 > tile; barracks quarters | 26 18 7 6; office post | 13 18 7 6",
-  "doors": "22 26 24 26; 26 12 26 13.5; 28 18 29.5 18; 20 20 20 21.5; 14 8 15.5 8",
-  "f": "field-gun 30.5 11/14.5 14 2; well 23 20; flag 23 17.5; crate-stack 30 15 1; barrels 16 11; boat 8 30 1; baobab 5 5/40 7; round-hut 41 28; palm 6 26/40 23; sandbags 20 27.5/26 27.5",
-  "wild": "palm*10 bush*10 baobab*2 rock*5 crate*3",
-  "guards": "s 23,28,0,90; p 7,28.5,2 38,28.5,2; p 11.5,17,2 23,17,2 33,16,2; s 28,13,0,0; p 40,20,2 38,8,2 24,5.5,2; o 17,21,5,0 22,23,4,270",
-  "alarms": "18 17.2",
-  "team": "inf 2 13; sap 2 15",
-  "obj": "take gold 20.5 12.5 | Reprendre l’or | Take the gold back",
-  "ex": "40 30 5 2.5",
-  "walk": "inf take 0"
+  "levels": [
+    {
+      "rooms": [
+        { "type": "store", "name": "vault", "shape": { "x": 19, "y": 10, "width": 7, "height": 6 }, "floor": "tile" },
+        { "type": "barracks", "name": "quarters", "shape": { "x": 26, "y": 18, "width": 7, "height": 6 } },
+        { "type": "office", "name": "post", "shape": { "x": 13, "y": 18, "width": 7, "height": 6 } }
+      ],
+      "surfaces": [
+        { "kind": "sand", "shape": { "x": 0, "y": 28, "width": 46, "height": 8 } },
+        { "kind": "water", "shape": { "x": 0, "y": 33, "width": 46, "height": 3 } },
+        { "kind": "dirt", "shape": { "x": 12, "y": 8, "width": 22, "height": 18 } }
+      ],
+      "walls": [
+        { "from": [12, 8], "to": [34, 8] },
+        { "from": [34, 8], "to": [37, 17] },
+        { "from": [37, 17], "to": [34, 26] },
+        { "from": [34, 26], "to": [12, 26] },
+        { "from": [12, 26], "to": [9, 17] },
+        { "from": [9, 17], "to": [12, 8] }
+      ],
+      "doors": [
+        { "from": [22, 26], "to": [24, 26] },
+        { "from": [26, 12], "to": [26, 13.5] },
+        { "from": [28, 18], "to": [29.5, 18] },
+        { "from": [20, 20], "to": [20, 21.5] },
+        { "from": [14, 8], "to": [15.5, 8] }
+      ],
+      "furniture": [
+        { "model": "field-gun", "x": 30.5, "y": 11 },
+        { "model": "field-gun", "x": 14.5, "y": 14, "turn": 2 },
+        { "model": "well", "x": 23, "y": 20 },
+        { "model": "flag", "x": 23, "y": 17.5 },
+        { "model": "crate-stack", "x": 30, "y": 15, "turn": 1 },
+        { "model": "barrels", "x": 16, "y": 11 },
+        { "model": "boat", "x": 8, "y": 30, "turn": 1 },
+        { "model": "baobab", "x": 5, "y": 5 },
+        { "model": "baobab", "x": 40, "y": 7 },
+        { "model": "round-hut", "x": 41, "y": 28 },
+        { "model": "palm", "x": 6, "y": 26 },
+        { "model": "palm", "x": 40, "y": 23 },
+        { "model": "sandbags", "x": 20, "y": 27.5 },
+        { "model": "sandbags", "x": 26, "y": 27.5 }
+      ],
+      "scatter": [
+        { "model": "palm", "count": 10 },
+        { "model": "bush", "count": 10 },
+        { "model": "baobab", "count": 2 },
+        { "model": "rock", "count": 5 },
+        { "model": "crate", "count": 3 }
+      ]
+    }
+  ],
+  "guards": [
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 23, "y": 28, "wait": 0, "facing": 90 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 7, "y": 28.5, "wait": 2 }, { "level": 0, "x": 38, "y": 28.5, "wait": 2 }] },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 11.5, "y": 17, "wait": 2 },
+        { "level": 0, "x": 23, "y": 17, "wait": 2 },
+        { "level": 0, "x": 33, "y": 16, "wait": 2 }
+      ]
+    },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 28, "y": 13, "wait": 0, "facing": 0 }] },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 40, "y": 20, "wait": 2 },
+        { "level": 0, "x": 38, "y": 8, "wait": 2 },
+        { "level": 0, "x": 24, "y": 5.5, "wait": 2 }
+      ]
+    },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 17, "y": 21, "wait": 5, "facing": 0 }, { "level": 0, "x": 22, "y": 23, "wait": 4, "facing": 270 }]
+    }
+  ],
+  "alarms": [{ "level": 0, "x": 18, "y": 17.2 }],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Reprendre l’or", "en": "Take the gold back" },
+      "item": "gold",
+      "at": { "level": 0, "x": 20.5, "y": 12.5 }
+    }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 40, "y": 30, "width": 5, "height": 2.5 } },
+  "walkthrough": [{ "who": "infiltrator", "take": 0 }]
 }

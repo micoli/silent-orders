@@ -1,25 +1,108 @@
 {
   "id": "sugar-mill",
-  "fr": "La sucrerie",
-  "en": "The sugar mill",
+  "name": { "fr": "La sucrerie", "en": "The sugar mill" },
   "era": "cold-war",
-  "g": "grass",
-  "l": "dusk",
-  "w": 50,
-  "h": 34,
-  "brief": [
-    "Matanzas, 1960. Un saboteur a caché son émetteur parmi les cannes. Trouve la cache avant que les coupeurs ne reviennent.",
-    "Matanzas, 1960. A saboteur hid his transmitter among the canes. Find the cache before the cutters return."
+  "ground": "grass",
+  "light": "dusk",
+  "width": 50,
+  "height": 34,
+  "briefing": {
+    "fr": "Matanzas, 1960. Un saboteur a caché son émetteur parmi les cannes. Trouve la cache avant que les coupeurs ne reviennent.",
+    "en": "Matanzas, 1960. A saboteur hid his transmitter among the canes. Find the cache before the cutters return."
+  },
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 1.5, "y": 32 } },
+    { "specialist": "sapper", "start": { "level": 0, "x": 3, "y": 32.5 } }
   ],
-  "surf": "road 0 17 50 3; dirt 24 4 22 12",
-  "rooms": "factory mill | 27 5 12 8; office weigh house | 41 22 6 6",
-  "doors": "31 13 33 13; 39 8 39 9.5; 41 24 41 25.5",
-  "f": "sugar-cane 3 3; sugar-cane 3 6; sugar-cane 3 9; sugar-cane 3 12; sugar-cane 11 23; sugar-cane 11 26; sugar-cane 11 29; sugar-cane 7 3; sugar-cane 7 6; sugar-cane 7 9; sugar-cane 7 12; sugar-cane 15 23; sugar-cane 15 26; sugar-cane 15 29; sugar-cane 11 3; sugar-cane 11 6; sugar-cane 11 9; sugar-cane 11 12; sugar-cane 19 23; sugar-cane 19 26; sugar-cane 19 29; sugar-cane 15 3; sugar-cane 15 6; sugar-cane 15 9; sugar-cane 15 12; sugar-cane 23 23; sugar-cane 23 26; sugar-cane 23 29; sugar-cane 19 3; sugar-cane 19 6; sugar-cane 19 9; sugar-cane 19 12; sugar-cane 27 23; sugar-cane 27 26; sugar-cane 27 29; silo 43 6.5; chimney 24.5 7; tractor 20 21 1; truck 34 18.5 1; wagon 33 23; vat 36 10.5; sacks 26 15; barrels 40 15",
-  "wild": "palm*8 bush*6 crate*4 sacks*4 hay*3 rock*3",
-  "guards": "p 5,16,2 45,16,2; p 22.5,3,2 22.5,15,2; p 45,20.8,2 8,20.8,2; s 30,15,0,180; p 29,31,3 9,31,3; p 41.5,12,3 41.5,4,3",
-  "alarms": "34.5 14.3",
-  "team": "inf 1.5 32; sap 3 32.5",
-  "obj": "destroy radio 29.5 11 | Détruire l’émetteur | Destroy the transmitter; ?take documents 45.8 23 | Prendre le registre des pesées | Take the weighing ledger",
-  "ex": "45.5 29.5 4 4",
-  "walk": "sap charge 0"
+  "levels": [
+    {
+      "rooms": [
+        { "type": "factory", "name": "mill", "shape": { "x": 27, "y": 5, "width": 12, "height": 8 } },
+        { "type": "office", "name": "weigh house", "shape": { "x": 41, "y": 22, "width": 6, "height": 6 } }
+      ],
+      "surfaces": [
+        { "kind": "road", "shape": { "x": 0, "y": 17, "width": 50, "height": 3 } },
+        { "kind": "dirt", "shape": { "x": 24, "y": 4, "width": 22, "height": 12 } }
+      ],
+      "doors": [{ "from": [31, 13], "to": [33, 13] }, { "from": [39, 8], "to": [39, 9.5] }, { "from": [41, 24], "to": [41, 25.5] }],
+      "furniture": [
+        { "model": "sugar-cane", "x": 3, "y": 3 },
+        { "model": "sugar-cane", "x": 3, "y": 6 },
+        { "model": "sugar-cane", "x": 3, "y": 9 },
+        { "model": "sugar-cane", "x": 3, "y": 12 },
+        { "model": "sugar-cane", "x": 11, "y": 23 },
+        { "model": "sugar-cane", "x": 11, "y": 26 },
+        { "model": "sugar-cane", "x": 11, "y": 29 },
+        { "model": "sugar-cane", "x": 7, "y": 3 },
+        { "model": "sugar-cane", "x": 7, "y": 6 },
+        { "model": "sugar-cane", "x": 7, "y": 9 },
+        { "model": "sugar-cane", "x": 7, "y": 12 },
+        { "model": "sugar-cane", "x": 15, "y": 23 },
+        { "model": "sugar-cane", "x": 15, "y": 26 },
+        { "model": "sugar-cane", "x": 15, "y": 29 },
+        { "model": "sugar-cane", "x": 11, "y": 3 },
+        { "model": "sugar-cane", "x": 11, "y": 6 },
+        { "model": "sugar-cane", "x": 11, "y": 9 },
+        { "model": "sugar-cane", "x": 11, "y": 12 },
+        { "model": "sugar-cane", "x": 19, "y": 23 },
+        { "model": "sugar-cane", "x": 19, "y": 26 },
+        { "model": "sugar-cane", "x": 19, "y": 29 },
+        { "model": "sugar-cane", "x": 15, "y": 3 },
+        { "model": "sugar-cane", "x": 15, "y": 6 },
+        { "model": "sugar-cane", "x": 15, "y": 9 },
+        { "model": "sugar-cane", "x": 15, "y": 12 },
+        { "model": "sugar-cane", "x": 23, "y": 23 },
+        { "model": "sugar-cane", "x": 23, "y": 26 },
+        { "model": "sugar-cane", "x": 23, "y": 29 },
+        { "model": "sugar-cane", "x": 19, "y": 3 },
+        { "model": "sugar-cane", "x": 19, "y": 6 },
+        { "model": "sugar-cane", "x": 19, "y": 9 },
+        { "model": "sugar-cane", "x": 19, "y": 12 },
+        { "model": "sugar-cane", "x": 27, "y": 23 },
+        { "model": "sugar-cane", "x": 27, "y": 26 },
+        { "model": "sugar-cane", "x": 27, "y": 29 },
+        { "model": "silo", "x": 43, "y": 6.5 },
+        { "model": "chimney", "x": 24.5, "y": 7 },
+        { "model": "tractor", "x": 20, "y": 21, "turn": 1 },
+        { "model": "truck", "x": 34, "y": 18.5, "turn": 1 },
+        { "model": "wagon", "x": 33, "y": 23 },
+        { "model": "vat", "x": 36, "y": 10.5 },
+        { "model": "sacks", "x": 26, "y": 15 },
+        { "model": "barrels", "x": 40, "y": 15 }
+      ],
+      "scatter": [
+        { "model": "palm", "count": 8 },
+        { "model": "bush", "count": 6 },
+        { "model": "crate", "count": 4 },
+        { "model": "sacks", "count": 4 },
+        { "model": "hay", "count": 3 },
+        { "model": "rock", "count": 3 }
+      ]
+    }
+  ],
+  "guards": [
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 5, "y": 16, "wait": 2 }, { "level": 0, "x": 45, "y": 16, "wait": 2 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 22.5, "y": 3, "wait": 2 }, { "level": 0, "x": 22.5, "y": 15, "wait": 2 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 45, "y": 20.8, "wait": 2 }, { "level": 0, "x": 8, "y": 20.8, "wait": 2 }] },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 30, "y": 15, "wait": 0, "facing": 180 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 29, "y": 31, "wait": 3 }, { "level": 0, "x": 9, "y": 31, "wait": 3 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 41.5, "y": 12, "wait": 3 }, { "level": 0, "x": 41.5, "y": 4, "wait": 3 }] }
+  ],
+  "alarms": [{ "level": 0, "x": 34.5, "y": 14.3 }],
+  "objectives": [
+    {
+      "kind": "destroy",
+      "name": { "fr": "Détruire l’émetteur", "en": "Destroy the transmitter" },
+      "target": { "level": 0, "x": 29.5, "y": 11, "model": "radio" }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre le registre des pesées", "en": "Take the weighing ledger" },
+      "optional": true,
+      "item": "documents",
+      "at": { "level": 0, "x": 45.8, "y": 23 }
+    }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 45.5, "y": 29.5, "width": 4, "height": 4 } },
+  "walkthrough": [{ "who": "sapper", "charge": 0 }]
 }

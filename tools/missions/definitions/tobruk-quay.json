@@ -1,26 +1,95 @@
 {
   "id": "tobruk-quay",
-  "fr": "Le quai de Tobrouk",
-  "en": "The Tobruk quay",
+  "name": { "fr": "Le quai de Tobrouk", "en": "The Tobruk quay" },
   "era": "1943",
-  "g": "concrete",
-  "l": "night",
-  "w": 48,
-  "h": 30,
-  "brief": [
-    "Tobrouk, 1943. Un cargo ravitaille l’Afrikakorps cette nuit. Sans la citerne du quai, ses chars resteront à sec.",
-    "Tobruk, 1943. A freighter supplies the Afrika Korps tonight. Without the tank on the quay, their armour runs dry."
+  "ground": "concrete",
+  "light": "night",
+  "width": 48,
+  "height": 30,
+  "briefing": {
+    "fr": "Tobrouk, 1943. Un cargo ravitaille l’Afrikakorps cette nuit. Sans la citerne du quai, ses chars resteront à sec.",
+    "en": "Tobruk, 1943. A freighter supplies the Afrika Korps tonight. Without the tank on the quay, their armour runs dry."
+  },
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 3, "y": 28 } },
+    { "specialist": "sapper", "start": { "level": 0, "x": 4.5, "y": 28.5 } }
   ],
-  "surf": "water 0 0 48 9; road 0 20 48 4",
-  "rooms": "store warehouse | 8 11 10 7; office harbour master | 35 12 7 6",
-  "doors": "12 18 13.5 18; 18 13 18 14.5; 35 14 35 15.5; 38 18 39.5 18",
-  "f": "freighter 24 5.5 1; crane 30 11.5 2; crate-stack 21 11/23 15 1; fuel-drums 32 16/21.5 17.5; truck 27 22 1; tanker-truck 8 22 1; searchlight 44 11; sandbags 31 19; lamppost 20 19.3/33 24.7; boat 41 6 1; crate-long 5 17/45 17; motorcycle 43 19.5",
-  "wild": "crate*5 barrels*4 pallet*4 crate-stack*3 rock*3",
-  "guards": "p 5,19,2 20,19,2 33,19,2; p 19.5,12.5,3 33.5,12.5,3; s 44,13.5,0,180; p 30,27,2 12,27,2; o 38,14,5,90 41,20,4,180",
-  "alarms": "34 12",
-  "reinf": "47 22 x3",
-  "team": "inf 3 28; sap 4.5 28.5",
-  "obj": "destroy tank-fuel 27.5 16 | Faire sauter la citerne du quai | Blow up the tank on the quay; ?take documents 40 13.5 | Prendre le manifeste du port | Take the harbour manifest",
-  "ex": "43 26 4.5 3.5",
-  "walk": "inf take 1; sap charge 0"
+  "levels": [
+    {
+      "rooms": [
+        { "type": "store", "name": "warehouse", "shape": { "x": 8, "y": 11, "width": 10, "height": 7 } },
+        { "type": "office", "name": "harbour master", "shape": { "x": 35, "y": 12, "width": 7, "height": 6 } }
+      ],
+      "surfaces": [
+        { "kind": "water", "shape": { "x": 0, "y": 0, "width": 48, "height": 9 } },
+        { "kind": "road", "shape": { "x": 0, "y": 20, "width": 48, "height": 4 } }
+      ],
+      "doors": [
+        { "from": [12, 18], "to": [13.5, 18] },
+        { "from": [18, 13], "to": [18, 14.5] },
+        { "from": [35, 14], "to": [35, 15.5] },
+        { "from": [38, 18], "to": [39.5, 18] }
+      ],
+      "furniture": [
+        { "model": "freighter", "x": 24, "y": 5.5, "turn": 1 },
+        { "model": "crane", "x": 30, "y": 11.5, "turn": 2 },
+        { "model": "crate-stack", "x": 21, "y": 11 },
+        { "model": "crate-stack", "x": 23, "y": 15, "turn": 1 },
+        { "model": "fuel-drums", "x": 32, "y": 16 },
+        { "model": "fuel-drums", "x": 21.5, "y": 17.5 },
+        { "model": "truck", "x": 27, "y": 22, "turn": 1 },
+        { "model": "tanker-truck", "x": 8, "y": 22, "turn": 1 },
+        { "model": "searchlight", "x": 44, "y": 11 },
+        { "model": "sandbags", "x": 31, "y": 19 },
+        { "model": "lamppost", "x": 20, "y": 19.3 },
+        { "model": "lamppost", "x": 33, "y": 24.7 },
+        { "model": "boat", "x": 41, "y": 6, "turn": 1 },
+        { "model": "crate-long", "x": 5, "y": 17 },
+        { "model": "crate-long", "x": 45, "y": 17 },
+        { "model": "motorcycle", "x": 43, "y": 19.5 }
+      ],
+      "scatter": [
+        { "model": "crate", "count": 5 },
+        { "model": "barrels", "count": 4 },
+        { "model": "pallet", "count": 4 },
+        { "model": "crate-stack", "count": 3 },
+        { "model": "rock", "count": 3 }
+      ]
+    }
+  ],
+  "guards": [
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 5, "y": 19, "wait": 2 },
+        { "level": 0, "x": 20, "y": 19, "wait": 2 },
+        { "level": 0, "x": 33, "y": 19, "wait": 2 }
+      ]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 19.5, "y": 12.5, "wait": 3 }, { "level": 0, "x": 33.5, "y": 12.5, "wait": 3 }] },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 44, "y": 13.5, "wait": 0, "facing": 180 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 30, "y": 27, "wait": 2 }, { "level": 0, "x": 12, "y": 27, "wait": 2 }] },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 38, "y": 14, "wait": 5, "facing": 90 }, { "level": 0, "x": 41, "y": 20, "wait": 4, "facing": 180 }]
+    }
+  ],
+  "alarms": [{ "level": 0, "x": 34, "y": 12 }],
+  "reinforcements": { "entry": { "level": 0, "x": 47, "y": 22 }, "count": 3 },
+  "objectives": [
+    {
+      "kind": "destroy",
+      "name": { "fr": "Faire sauter la citerne du quai", "en": "Blow up the tank on the quay" },
+      "target": { "level": 0, "x": 27.5, "y": 16, "model": "tank-fuel" }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre le manifeste du port", "en": "Take the harbour manifest" },
+      "optional": true,
+      "item": "documents",
+      "at": { "level": 0, "x": 40, "y": 13.5 }
+    }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 43, "y": 26, "width": 4.5, "height": 3.5 } },
+  "walkthrough": [{ "who": "infiltrator", "take": 1 }, { "who": "sapper", "charge": 0 }]
 }

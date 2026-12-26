@@ -1,26 +1,107 @@
 {
   "id": "mall",
-  "fr": "Le centre commercial",
-  "en": "The shopping mall",
+  "name": { "fr": "Le centre commercial", "en": "The shopping mall" },
   "era": "2020s",
-  "g": "concrete",
-  "l": "night",
-  "w": 52,
-  "h": 36,
-  "brief": [
-    "Le centre ferme, les vigiles restent. Une boutique de téléphones vend bien autre chose sous le comptoir.",
-    "The mall closes, the watchmen stay. A phone shop sells something else under the counter."
+  "ground": "concrete",
+  "light": "night",
+  "width": 52,
+  "height": 36,
+  "briefing": {
+    "fr": "Le centre ferme, les vigiles restent. Une boutique de téléphones vend bien autre chose sous le comptoir.",
+    "en": "The mall closes, the watchmen stay. A phone shop sells something else under the counter."
+  },
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 33.5 } },
+    { "specialist": "spy", "start": { "level": 0, "x": 3.5, "y": 34 } }
   ],
-  "surf": "tile 14 14 24 6",
-  "walls": "14 14 14 15; 14 18 14 20; 38 14 38 15; 38 18 38 20",
-  "rooms": "shop shoes | 14 7 8 7; shop toys | 22 7 8 7; shop phones | 30 7 8 7; bar food court | 14 20 10 7; shop books | 24 20 7 7; store stockroom | 31 20 7 7",
-  "doors": "17 14 18.5 14; 25 14 26.5 14; 33 14 34.5 14; 18 20 20 20; 27 20 28.5 20; 34 20 35.5 20; 18 27 19.5 27; 34 27 35.5 27; 33 7 34.5 7",
-  "f": "fountain 26 17; planter 18 17/34 17; vending-machine 14.7 19.2 3; parking-bay 6 7 1/6 9.6 1/6 12.2 1/6 14.8 1; car 6 9.6 1; taxi 6 14.8 1; van 46 12; truck 44.5 25; forklift 41 22; billboard 20 30.5; tree 12 30/28 30; dustbin 40 9 1; scooter 10.5 27/10.5 28.5; pallet 40.5 26",
-  "wild": "planter*5 tree*7 dustbin*2 crate*5 bench*3 hedge*4",
-  "guards": "p 16,16,2 36.5,16,2; p 11.5,4.5,2 11.5,29,2; p 40,18,2 40,4.5,2 24,4.5,2; s 22,17.5,0,0; o 27,23,5,270 30,18.8,5,0; p 13,29,2 42,29,2; s 39.5,16.5,0,0",
-  "alarms": "20 18.8",
-  "team": "inf 2 33.5; spy 3.5 34",
-  "obj": "take drive 36.8 8.2 | Prendre la carte mémoire | Take the memory card",
-  "ex": "46.5 1 5 4",
-  "walk": "inf take 0"
+  "levels": [
+    {
+      "rooms": [
+        { "type": "shop", "name": "shoes", "shape": { "x": 14, "y": 7, "width": 8, "height": 7 } },
+        { "type": "shop", "name": "toys", "shape": { "x": 22, "y": 7, "width": 8, "height": 7 } },
+        { "type": "shop", "name": "phones", "shape": { "x": 30, "y": 7, "width": 8, "height": 7 } },
+        { "type": "bar", "name": "food court", "shape": { "x": 14, "y": 20, "width": 10, "height": 7 } },
+        { "type": "shop", "name": "books", "shape": { "x": 24, "y": 20, "width": 7, "height": 7 } },
+        { "type": "store", "name": "stockroom", "shape": { "x": 31, "y": 20, "width": 7, "height": 7 } }
+      ],
+      "surfaces": [{ "kind": "tile", "shape": { "x": 14, "y": 14, "width": 24, "height": 6 } }],
+      "walls": [
+        { "from": [14, 14], "to": [14, 15] },
+        { "from": [14, 18], "to": [14, 20] },
+        { "from": [38, 14], "to": [38, 15] },
+        { "from": [38, 18], "to": [38, 20] }
+      ],
+      "doors": [
+        { "from": [17, 14], "to": [18.5, 14] },
+        { "from": [25, 14], "to": [26.5, 14] },
+        { "from": [33, 14], "to": [34.5, 14] },
+        { "from": [18, 20], "to": [20, 20] },
+        { "from": [27, 20], "to": [28.5, 20] },
+        { "from": [34, 20], "to": [35.5, 20] },
+        { "from": [18, 27], "to": [19.5, 27] },
+        { "from": [34, 27], "to": [35.5, 27] },
+        { "from": [33, 7], "to": [34.5, 7] }
+      ],
+      "furniture": [
+        { "model": "fountain", "x": 26, "y": 17 },
+        { "model": "planter", "x": 18, "y": 17 },
+        { "model": "planter", "x": 34, "y": 17 },
+        { "model": "vending-machine", "x": 14.7, "y": 19.2, "turn": 3 },
+        { "model": "parking-bay", "x": 6, "y": 7, "turn": 1 },
+        { "model": "parking-bay", "x": 6, "y": 9.6, "turn": 1 },
+        { "model": "parking-bay", "x": 6, "y": 12.2, "turn": 1 },
+        { "model": "parking-bay", "x": 6, "y": 14.8, "turn": 1 },
+        { "model": "car", "x": 6, "y": 9.6, "turn": 1 },
+        { "model": "taxi", "x": 6, "y": 14.8, "turn": 1 },
+        { "model": "van", "x": 46, "y": 12 },
+        { "model": "truck", "x": 44.5, "y": 25 },
+        { "model": "forklift", "x": 41, "y": 22 },
+        { "model": "billboard", "x": 20, "y": 30.5 },
+        { "model": "tree", "x": 12, "y": 30 },
+        { "model": "tree", "x": 28, "y": 30 },
+        { "model": "dustbin", "x": 40, "y": 9, "turn": 1 },
+        { "model": "scooter", "x": 10.5, "y": 27 },
+        { "model": "scooter", "x": 10.5, "y": 28.5 },
+        { "model": "pallet", "x": 40.5, "y": 26 }
+      ],
+      "scatter": [
+        { "model": "planter", "count": 5 },
+        { "model": "tree", "count": 7 },
+        { "model": "dustbin", "count": 2 },
+        { "model": "crate", "count": 5 },
+        { "model": "bench", "count": 3 },
+        { "model": "hedge", "count": 4 }
+      ]
+    }
+  ],
+  "guards": [
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 16, "y": 16, "wait": 2 }, { "level": 0, "x": 36.5, "y": 16, "wait": 2 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 11.5, "y": 4.5, "wait": 2 }, { "level": 0, "x": 11.5, "y": 29, "wait": 2 }] },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 40, "y": 18, "wait": 2 },
+        { "level": 0, "x": 40, "y": 4.5, "wait": 2 },
+        { "level": 0, "x": 24, "y": 4.5, "wait": 2 }
+      ]
+    },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 22, "y": 17.5, "wait": 0, "facing": 0 }] },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 27, "y": 23, "wait": 5, "facing": 270 }, { "level": 0, "x": 30, "y": 18.8, "wait": 5, "facing": 0 }]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 13, "y": 29, "wait": 2 }, { "level": 0, "x": 42, "y": 29, "wait": 2 }] },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 39.5, "y": 16.5, "wait": 0, "facing": 0 }] }
+  ],
+  "alarms": [{ "level": 0, "x": 20, "y": 18.8 }],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre la carte mémoire", "en": "Take the memory card" },
+      "item": "drive",
+      "at": { "level": 0, "x": 36.8, "y": 8.2 }
+    }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 46.5, "y": 1, "width": 5, "height": 4 } },
+  "walkthrough": [{ "who": "infiltrator", "take": 0 }]
 }

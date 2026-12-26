@@ -1,25 +1,95 @@
 {
   "id": "macau",
-  "fr": "La nuit de Macao",
-  "en": "The Macau night",
+  "name": { "fr": "La nuit de Macao", "en": "The Macau night" },
   "era": "cold-war",
-  "g": "concrete",
-  "l": "night",
-  "w": 46,
-  "h": 34,
-  "brief": [
-    "Macao, 1966. L’or arrive par jonque et repart en lingots neufs. Le changeur garde ses comptes près de la table de jeu.",
-    "Macau, 1966. Gold comes by junk and leaves as new ingots. The money changer keeps his accounts near the gaming table."
+  "ground": "concrete",
+  "light": "night",
+  "width": 46,
+  "height": 34,
+  "briefing": {
+    "fr": "Macao, 1966. L’or arrive par jonque et repart en lingots neufs. Le changeur garde ses comptes près de la table de jeu.",
+    "en": "Macau, 1966. Gold comes by junk and leaves as new ingots. The money changer keeps his accounts near the gaming table."
+  },
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 32 } },
+    { "specialist": "spy", "start": { "level": 0, "x": 3.5, "y": 32.5 } }
   ],
-  "surf": "water 0 0 46 6; wood 31 5 3 3; road 0 25 46 4",
-  "rooms": "casino gaming house | 13 11 11 9; shop money changer | 24 11 8 9; bar tavern | 36 14 7 7",
-  "doors": "17 20 19 20; 24 14 24 15.5; 27 11 28.5 11; 32 16 32 17.5; 36 17 36 18.5; 13 13 13 14.5",
-  "f": "sampan 27 3 1/36 2.5 1/10 3 1; rickshaw 12 23/21 23.3; taxi 28 26 1; pagoda 6 17; stone-lantern 15.5 21.8/20.5 21.8; market 29 22.5/33.5 22.8; lamppost 24 24.3/9 24.3; crate-stack 34 9; roulette-table 17 16; jars 25.5 9; bamboo 41 10",
-  "wild": "crate*5 stone-lantern*3 jars*3 dustbin*3 palm*4 bamboo*3",
-  "guards": "p 4,23.5,2 42,23.9,2; p 6,8,2 42,8,2; p 34,21,3 34,11,3; o 16,13,5,90 26.5,16,5,0; p 11,21,2 11,9.5,2; p 40,31.5,2 8,31.5,2",
-  "alarms": "22.5 21.5",
-  "team": "inf 2 32; spy 3.5 32.5",
-  "obj": "take gold 30.7 12.5 | Prendre les lingots | Take the ingots; ?take codebook 30.5 18.7 | Copier les comptes | Copy the accounts",
-  "ex": "1 9.5 3.5 4",
-  "walk": "inf take 0"
+  "levels": [
+    {
+      "rooms": [
+        { "type": "casino", "name": "gaming house", "shape": { "x": 13, "y": 11, "width": 11, "height": 9 } },
+        { "type": "shop", "name": "money changer", "shape": { "x": 24, "y": 11, "width": 8, "height": 9 } },
+        { "type": "bar", "name": "tavern", "shape": { "x": 36, "y": 14, "width": 7, "height": 7 } }
+      ],
+      "surfaces": [
+        { "kind": "water", "shape": { "x": 0, "y": 0, "width": 46, "height": 6 } },
+        { "kind": "wood", "shape": { "x": 31, "y": 5, "width": 3, "height": 3 } },
+        { "kind": "road", "shape": { "x": 0, "y": 25, "width": 46, "height": 4 } }
+      ],
+      "doors": [
+        { "from": [17, 20], "to": [19, 20] },
+        { "from": [24, 14], "to": [24, 15.5] },
+        { "from": [27, 11], "to": [28.5, 11] },
+        { "from": [32, 16], "to": [32, 17.5] },
+        { "from": [36, 17], "to": [36, 18.5] },
+        { "from": [13, 13], "to": [13, 14.5] }
+      ],
+      "furniture": [
+        { "model": "sampan", "x": 27, "y": 3, "turn": 1 },
+        { "model": "sampan", "x": 36, "y": 2.5, "turn": 1 },
+        { "model": "sampan", "x": 10, "y": 3, "turn": 1 },
+        { "model": "rickshaw", "x": 12, "y": 23 },
+        { "model": "rickshaw", "x": 21, "y": 23.3 },
+        { "model": "taxi", "x": 28, "y": 26, "turn": 1 },
+        { "model": "pagoda", "x": 6, "y": 17 },
+        { "model": "stone-lantern", "x": 15.5, "y": 21.8 },
+        { "model": "stone-lantern", "x": 20.5, "y": 21.8 },
+        { "model": "market", "x": 29, "y": 22.5 },
+        { "model": "market", "x": 33.5, "y": 22.8 },
+        { "model": "lamppost", "x": 24, "y": 24.3 },
+        { "model": "lamppost", "x": 9, "y": 24.3 },
+        { "model": "crate-stack", "x": 34, "y": 9 },
+        { "model": "roulette-table", "x": 17, "y": 16 },
+        { "model": "jars", "x": 25.5, "y": 9 },
+        { "model": "bamboo", "x": 41, "y": 10 }
+      ],
+      "scatter": [
+        { "model": "crate", "count": 5 },
+        { "model": "stone-lantern", "count": 3 },
+        { "model": "jars", "count": 3 },
+        { "model": "dustbin", "count": 3 },
+        { "model": "palm", "count": 4 },
+        { "model": "bamboo", "count": 3 }
+      ]
+    }
+  ],
+  "guards": [
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 4, "y": 23.5, "wait": 2 }, { "level": 0, "x": 42, "y": 23.9, "wait": 2 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 6, "y": 8, "wait": 2 }, { "level": 0, "x": 42, "y": 8, "wait": 2 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 34, "y": 21, "wait": 3 }, { "level": 0, "x": 34, "y": 11, "wait": 3 }] },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 16, "y": 13, "wait": 5, "facing": 90 }, { "level": 0, "x": 26.5, "y": 16, "wait": 5, "facing": 0 }]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 11, "y": 21, "wait": 2 }, { "level": 0, "x": 11, "y": 9.5, "wait": 2 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 40, "y": 31.5, "wait": 2 }, { "level": 0, "x": 8, "y": 31.5, "wait": 2 }] }
+  ],
+  "alarms": [{ "level": 0, "x": 22.5, "y": 21.5 }],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre les lingots", "en": "Take the ingots" },
+      "item": "gold",
+      "at": { "level": 0, "x": 30.7, "y": 12.5 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Copier les comptes", "en": "Copy the accounts" },
+      "optional": true,
+      "item": "codebook",
+      "at": { "level": 0, "x": 30.5, "y": 18.7 }
+    }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 1, "y": 9.5, "width": 3.5, "height": 4 } },
+  "walkthrough": [{ "who": "infiltrator", "take": 0 }]
 }

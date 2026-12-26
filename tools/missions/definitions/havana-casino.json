@@ -1,33 +1,105 @@
 {
   "id": "havana-casino",
-  "fr": "Le casino de La Havane",
-  "en": "The Havana casino",
+  "name": { "fr": "Le casino de La Havane", "en": "The Havana casino" },
   "era": "cold-war",
-  "g": "concrete",
-  "l": "night",
-  "w": 48,
-  "h": 32,
-  "brief": [
-    "La Havane, 1958. La recette de la nuit monte au bureau du directeur. L’orchestre couvre les pas, pas les cris.",
-    "Havana, 1958. The night’s takings go up to the manager’s office. The band covers footsteps, not shouts."
+  "ground": "concrete",
+  "light": "night",
+  "width": 48,
+  "height": 32,
+  "briefing": {
+    "fr": "La Havane, 1958. La recette de la nuit monte au bureau du directeur. L’orchestre couvre les pas, pas les cris.",
+    "en": "Havana, 1958. The night’s takings go up to the manager’s office. The band covers footsteps, not shouts."
+  },
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 30 } },
+    { "specialist": "spy", "start": { "level": 0, "x": 3.5, "y": 30 } }
   ],
-  "surf": "road 0 24 48 4; tile 14 19 14 5",
-  "rooms": "casino gaming room | 12 7 14 12; bar bar | 26 7 8 7; kitchen kitchen | 26 14 8 5",
-  "doors": "18 19 21 19; 26 9 26 10.5; 26 15.5 26 17; 34 15.5 34 17; 34 9 34 10.5; 12 11 12 12.5",
-  "up": [
+  "levels": [
     {
-      "rooms": "hall landing | 12 7 8 12 > carpet; office manager | 20 7 14 6; salon suite | 20 13 14 6",
-      "doors": "20 9 20 10.5; 20 15 20 16.5; 27 13 28.5 13"
+      "rooms": [
+        { "type": "casino", "name": "gaming room", "shape": { "x": 12, "y": 7, "width": 14, "height": 12 } },
+        { "type": "bar", "name": "bar", "shape": { "x": 26, "y": 7, "width": 8, "height": 7 } },
+        { "type": "kitchen", "name": "kitchen", "shape": { "x": 26, "y": 14, "width": 8, "height": 5 } }
+      ],
+      "surfaces": [
+        { "kind": "road", "shape": { "x": 0, "y": 24, "width": 48, "height": 4 } },
+        { "kind": "tile", "shape": { "x": 14, "y": 19, "width": 14, "height": 5 } }
+      ],
+      "doors": [
+        { "from": [18, 19], "to": [21, 19] },
+        { "from": [26, 9], "to": [26, 10.5] },
+        { "from": [26, 15.5], "to": [26, 17] },
+        { "from": [34, 15.5], "to": [34, 17] },
+        { "from": [34, 9], "to": [34, 10.5] },
+        { "from": [12, 11], "to": [12, 12.5] }
+      ],
+      "furniture": [
+        { "model": "black-car", "x": 16, "y": 25, "turn": 1 },
+        { "model": "black-car", "x": 24, "y": 27, "turn": 1 },
+        { "model": "car", "x": 36, "y": 25, "turn": 1 },
+        { "model": "taxi", "x": 6, "y": 26, "turn": 1 },
+        { "model": "fountain", "x": 8, "y": 20 },
+        { "model": "palm", "x": 13, "y": 21 },
+        { "model": "palm", "x": 29, "y": 21 },
+        { "model": "piano", "x": 24.5, "y": 17.5, "turn": 2 },
+        { "model": "roulette-table", "x": 17, "y": 11 },
+        { "model": "roulette-table", "x": 22, "y": 11 },
+        { "model": "cafe-table", "x": 38, "y": 10 },
+        { "model": "cafe-table", "x": 38, "y": 14 },
+        { "model": "hedge", "x": 37, "y": 19 },
+        { "model": "lamppost", "x": 12, "y": 23 },
+        { "model": "lamppost", "x": 31, "y": 23 }
+      ],
+      "scatter": [
+        { "model": "palm", "count": 8 },
+        { "model": "planter", "count": 4 },
+        { "model": "dustbin", "count": 2 },
+        { "model": "crate", "count": 3 },
+        { "model": "bush", "count": 5 }
+      ]
+    },
+    {
+      "rooms": [
+        { "type": "hall", "name": "landing", "shape": { "x": 12, "y": 7, "width": 8, "height": 12 }, "floor": "carpet" },
+        { "type": "office", "name": "manager", "shape": { "x": 20, "y": 7, "width": 14, "height": 6 } },
+        { "type": "salon", "name": "suite", "shape": { "x": 20, "y": 13, "width": 14, "height": 6 } }
+      ],
+      "doors": [{ "from": [20, 9], "to": [20, 10.5] }, { "from": [20, 15], "to": [20, 16.5] }, { "from": [27, 13], "to": [28.5, 13] }]
     }
   ],
-  "links": "stairs 0 14 17.5 14 13.5; ladder 0 35.5 12 32.8 12",
-  "f": "black-car 16 25 1/24 27 1; car 36 25 1; taxi 6 26 1; fountain 8 20; palm 13 21/29 21; piano 24.5 17.5 2; roulette-table 17 11/22 11; cafe-table 38 10/38 14; hedge 37 19; lamppost 12 23/31 23",
-  "wild": "palm*8 planter*4 dustbin*2 crate*3 bush*5",
-  "guards": "s 19.5,20.5,0,90; p 4,22.5,2 44,22.5,2; p 9.5,18,2 9.5,4,2 30,4,2; s 15.5,9,0,45; o 24,9,5,180@1 17,11,5,180@1; p 40,20,2 40,5,2; p 23,15,3@1 31,16.5,3@1",
-  "alarms": "11 13.5",
-  "restr": "20 7 14 6@1",
-  "team": "inf 2 30; spy 3.5 30",
-  "obj": "take gold 31.5 8.5@1 | Emporter la recette | Take the night’s takings",
-  "ex": "43 1 4 4",
-  "walk": "inf take 0"
+  "links": [
+    { "kind": "stairs", "from": { "level": 0, "x": 14, "y": 17.5 }, "to": { "level": 1, "x": 14, "y": 13.5 } },
+    { "kind": "ladder", "from": { "level": 0, "x": 35.5, "y": 12 }, "to": { "level": 1, "x": 32.8, "y": 12 } }
+  ],
+  "guards": [
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 19.5, "y": 20.5, "wait": 0, "facing": 90 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 4, "y": 22.5, "wait": 2 }, { "level": 0, "x": 44, "y": 22.5, "wait": 2 }] },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 9.5, "y": 18, "wait": 2 },
+        { "level": 0, "x": 9.5, "y": 4, "wait": 2 },
+        { "level": 0, "x": 30, "y": 4, "wait": 2 }
+      ]
+    },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 15.5, "y": 9, "wait": 0, "facing": 45 }] },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 1, "x": 24, "y": 9, "wait": 5, "facing": 180 }, { "level": 1, "x": 17, "y": 11, "wait": 5, "facing": 180 }]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 40, "y": 20, "wait": 2 }, { "level": 0, "x": 40, "y": 5, "wait": 2 }] },
+    { "kind": "patroller", "patrol": [{ "level": 1, "x": 23, "y": 15, "wait": 3 }, { "level": 1, "x": 31, "y": 16.5, "wait": 3 }] }
+  ],
+  "alarms": [{ "level": 0, "x": 11, "y": 13.5 }],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Emporter la recette", "en": "Take the night’s takings" },
+      "item": "gold",
+      "at": { "level": 1, "x": 31.5, "y": 8.5 }
+    }
+  ],
+  "restricted": [{ "level": 1, "shape": { "x": 20, "y": 7, "width": 14, "height": 6 } }],
+  "extraction": { "level": 0, "shape": { "x": 43, "y": 1, "width": 4, "height": 4 } },
+  "walkthrough": [{ "who": "infiltrator", "take": 0 }]
 }

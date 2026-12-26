@@ -1,25 +1,108 @@
 {
   "id": "car-factory",
-  "fr": "Les robots de la chaîne B",
-  "en": "The robots of line B",
+  "name": { "fr": "Les robots de la chaîne B", "en": "The robots of line B" },
   "era": "2020s",
-  "g": "concrete",
-  "l": "day",
-  "w": 56,
-  "h": 34,
-  "brief": [
-    "Une chaîne automobile monte des drones, la nuit seulement. Prends le programme des robots dans la salle de contrôle.",
-    "A car assembly line builds drones, at night only. Take the program of the robots from the control room."
+  "ground": "concrete",
+  "light": "day",
+  "width": 56,
+  "height": 34,
+  "briefing": {
+    "fr": "Une chaîne automobile monte des drones, la nuit seulement. Prends le programme des robots dans la salle de contrôle.",
+    "en": "A car assembly line builds drones, at night only. Take the program of the robots from the control room."
+  },
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 32 } },
+    { "specialist": "spy", "start": { "level": 0, "x": 3.5, "y": 32.5 } }
   ],
-  "rooms": "empty assembly hall | 11 7 26 15; tech control room | 37 7 8 7; modern offices | 37 14 8 8",
-  "doors": "11 13 11 16; 37 10 37 11.5; 37 17 37 18.5; 40 22 41.5 22; 22 22 25 22; 30 7 32 7; 45 9 45 10.5",
-  "surf": "road 0 27 56 4; metal 13 9 22 3.5; metal 13 16 22 3.5",
-  "f": "conveyor 16 10.7/22 10.7/28 10.7/16 17.8/22 17.8/28 17.8; robot-arm 19 8.8/25 8.8/31 8.8/19 19.6 2/25 19.6 2/31 19.8 2; car 33.5 11/33.5 17; crate-stack 13 13.5 1; forklift 26 14; pallet 15 13/20 14.5/30 14.5; truck 20 25 1; container 47 20 1; car 8 29.8 1/16 30 1; vending-machine 36.4 14.8 1; parking-bay 50 8/50 14; car 50 14",
-  "wild": "pallet*6 crate*6 tree*4 planter*3 traffic-cone*4 cable-reel*2",
-  "guards": "p 12.3,14.5,2 35.5,14.5,2; p 22,13,3 32,13,3; s 23.5,23.7,0,90; p 8.5,24,2 8.5,4.5,2 34,4.5,2; o 42,17,5,180 40,20,5,90; p 47.5,25,2 47.5,5,2; s 43,12,0,180; p 52,25.7,2 5,25.7,2",
-  "alarms": "26.5 23",
-  "team": "inf 2 32; spy 3.5 32.5",
-  "obj": "take drive 43.7 8.2 | Prendre le programme | Take the program",
-  "ex": "1 1 4.5 4.5",
-  "walk": "inf take 0"
+  "levels": [
+    {
+      "rooms": [
+        { "type": "empty", "name": "assembly hall", "shape": { "x": 11, "y": 7, "width": 26, "height": 15 } },
+        { "type": "tech", "name": "control room", "shape": { "x": 37, "y": 7, "width": 8, "height": 7 } },
+        { "type": "modern", "name": "offices", "shape": { "x": 37, "y": 14, "width": 8, "height": 8 } }
+      ],
+      "surfaces": [
+        { "kind": "road", "shape": { "x": 0, "y": 27, "width": 56, "height": 4 } },
+        { "kind": "metal", "shape": { "x": 13, "y": 9, "width": 22, "height": 3.5 } },
+        { "kind": "metal", "shape": { "x": 13, "y": 16, "width": 22, "height": 3.5 } }
+      ],
+      "doors": [
+        { "from": [11, 13], "to": [11, 16] },
+        { "from": [37, 10], "to": [37, 11.5] },
+        { "from": [37, 17], "to": [37, 18.5] },
+        { "from": [40, 22], "to": [41.5, 22] },
+        { "from": [22, 22], "to": [25, 22] },
+        { "from": [30, 7], "to": [32, 7] },
+        { "from": [45, 9], "to": [45, 10.5] }
+      ],
+      "furniture": [
+        { "model": "conveyor", "x": 16, "y": 10.7 },
+        { "model": "conveyor", "x": 22, "y": 10.7 },
+        { "model": "conveyor", "x": 28, "y": 10.7 },
+        { "model": "conveyor", "x": 16, "y": 17.8 },
+        { "model": "conveyor", "x": 22, "y": 17.8 },
+        { "model": "conveyor", "x": 28, "y": 17.8 },
+        { "model": "robot-arm", "x": 19, "y": 8.8 },
+        { "model": "robot-arm", "x": 25, "y": 8.8 },
+        { "model": "robot-arm", "x": 31, "y": 8.8 },
+        { "model": "robot-arm", "x": 19, "y": 19.6, "turn": 2 },
+        { "model": "robot-arm", "x": 25, "y": 19.6, "turn": 2 },
+        { "model": "robot-arm", "x": 31, "y": 19.8, "turn": 2 },
+        { "model": "car", "x": 33.5, "y": 11 },
+        { "model": "car", "x": 33.5, "y": 17 },
+        { "model": "crate-stack", "x": 13, "y": 13.5, "turn": 1 },
+        { "model": "forklift", "x": 26, "y": 14 },
+        { "model": "pallet", "x": 15, "y": 13 },
+        { "model": "pallet", "x": 20, "y": 14.5 },
+        { "model": "pallet", "x": 30, "y": 14.5 },
+        { "model": "truck", "x": 20, "y": 25, "turn": 1 },
+        { "model": "container", "x": 47, "y": 20, "turn": 1 },
+        { "model": "car", "x": 8, "y": 29.8, "turn": 1 },
+        { "model": "car", "x": 16, "y": 30, "turn": 1 },
+        { "model": "vending-machine", "x": 36.4, "y": 14.8, "turn": 1 },
+        { "model": "parking-bay", "x": 50, "y": 8 },
+        { "model": "parking-bay", "x": 50, "y": 14 },
+        { "model": "car", "x": 50, "y": 14 }
+      ],
+      "scatter": [
+        { "model": "pallet", "count": 6 },
+        { "model": "crate", "count": 6 },
+        { "model": "tree", "count": 4 },
+        { "model": "planter", "count": 3 },
+        { "model": "traffic-cone", "count": 4 },
+        { "model": "cable-reel", "count": 2 }
+      ]
+    }
+  ],
+  "guards": [
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 12.3, "y": 14.5, "wait": 2 }, { "level": 0, "x": 35.5, "y": 14.5, "wait": 2 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 22, "y": 13, "wait": 3 }, { "level": 0, "x": 32, "y": 13, "wait": 3 }] },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 23.5, "y": 23.7, "wait": 0, "facing": 90 }] },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 8.5, "y": 24, "wait": 2 },
+        { "level": 0, "x": 8.5, "y": 4.5, "wait": 2 },
+        { "level": 0, "x": 34, "y": 4.5, "wait": 2 }
+      ]
+    },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 42, "y": 17, "wait": 5, "facing": 180 }, { "level": 0, "x": 40, "y": 20, "wait": 5, "facing": 90 }]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 47.5, "y": 25, "wait": 2 }, { "level": 0, "x": 47.5, "y": 5, "wait": 2 }] },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 43, "y": 12, "wait": 0, "facing": 180 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 52, "y": 25.7, "wait": 2 }, { "level": 0, "x": 5, "y": 25.7, "wait": 2 }] }
+  ],
+  "alarms": [{ "level": 0, "x": 26.5, "y": 23 }],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre le programme", "en": "Take the program" },
+      "item": "drive",
+      "at": { "level": 0, "x": 43.7, "y": 8.2 }
+    }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 1, "y": 1, "width": 4.5, "height": 4.5 } },
+  "walkthrough": [{ "who": "infiltrator", "take": 0 }]
 }

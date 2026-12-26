@@ -1,27 +1,93 @@
 {
   "id": "mareth",
-  "fr": "La ligne Mareth",
-  "en": "The Mareth line",
+  "name": { "fr": "La ligne Mareth", "en": "The Mareth line" },
   "era": "1943",
-  "g": "dirt",
-  "l": "dusk",
-  "w": 54,
-  "h": 34,
-  "brief": [
-    "Mareth, 1943. Le champ de mines a un plan, et le plan a un tiroir. Franchis les barbelés, trouve le bunker de commandement.",
-    "Mareth, 1943. The minefield has a map, and the map has a drawer. Cross the wire and find the command bunker."
+  "ground": "dirt",
+  "light": "dusk",
+  "width": 54,
+  "height": 34,
+  "briefing": {
+    "fr": "Mareth, 1943. Le champ de mines a un plan, et le plan a un tiroir. Franchis les barbelés, trouve le bunker de commandement.",
+    "en": "Mareth, 1943. The minefield has a map, and the map has a drawer. Cross the wire and find the command bunker."
+  },
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 31 } },
+    { "specialist": "sapper", "start": { "level": 0, "x": 3.5, "y": 31.5 } }
   ],
-  "fences": "16 0 16 34; 20 0 20 34",
-  "doors": "16 15 16 18; 20 15 20 18; 34 16 34 17.5; 28 9 29.5 9; 28 25 29.5 25; 43 15 43 16.5",
-  "rooms": "radio command bunker | 34 13 9 7 > concrete; store munitions | 25 4 7 5; barracks shelter | 25 25 8 6",
-  "doors2": "",
-  "f": "hedgehog 18 4/18 9/18 22/18 28; sandbags 23 13 1/23 20 1/33 11; field-gun 27 16 3; mortar 24 10/24 23; tank 45 25; big-rock 8 8/10 26; half-track 47 10 1; generator 45 16 1; antenna 37 10; ammo-crate 29 13",
-  "wild": "rock*12 bush*8 dead-tree*8 big-rock*4 crate*4 cactus*4",
-  "guards": "s 22,16.5,0,180; p 22,3,2 22,30,2; p 13,28,3 13,5,3; p 30,11,2 30,23,2; o 36,16,5,0 31.5,17,5,180; p 47,20,2 47,6,2 34,8,2; s 44,22,0,90",
-  "alarms": "33 20.5",
-  "reinf": "53 17 x4",
-  "team": "inf 2 31; sap 3.5 31.5",
-  "obj": "take blueprints 41.5 14.3 | Voler le plan du champ de mines | Steal the map of the minefield",
-  "ex": "48.5 29 5 4.5",
-  "walk": "sap cut 16,24; sap cut 20,24; inf take 0"
+  "levels": [
+    {
+      "rooms": [
+        { "type": "radio", "name": "command bunker", "shape": { "x": 34, "y": 13, "width": 9, "height": 7 }, "floor": "concrete" },
+        { "type": "store", "name": "munitions", "shape": { "x": 25, "y": 4, "width": 7, "height": 5 } },
+        { "type": "barracks", "name": "shelter", "shape": { "x": 25, "y": 25, "width": 8, "height": 6 } }
+      ],
+      "fences": [{ "from": [16, 0], "to": [16, 34] }, { "from": [20, 0], "to": [20, 34] }],
+      "doors": [
+        { "from": [16, 15], "to": [16, 18] },
+        { "from": [20, 15], "to": [20, 18] },
+        { "from": [34, 16], "to": [34, 17.5] },
+        { "from": [28, 9], "to": [29.5, 9] },
+        { "from": [28, 25], "to": [29.5, 25] },
+        { "from": [43, 15], "to": [43, 16.5] }
+      ],
+      "furniture": [
+        { "model": "hedgehog", "x": 18, "y": 4 },
+        { "model": "hedgehog", "x": 18, "y": 9 },
+        { "model": "hedgehog", "x": 18, "y": 22 },
+        { "model": "hedgehog", "x": 18, "y": 28 },
+        { "model": "sandbags", "x": 23, "y": 13, "turn": 1 },
+        { "model": "sandbags", "x": 23, "y": 20, "turn": 1 },
+        { "model": "sandbags", "x": 33, "y": 11 },
+        { "model": "field-gun", "x": 27, "y": 16, "turn": 3 },
+        { "model": "mortar", "x": 24, "y": 10 },
+        { "model": "mortar", "x": 24, "y": 23 },
+        { "model": "tank", "x": 45, "y": 25 },
+        { "model": "big-rock", "x": 8, "y": 8 },
+        { "model": "big-rock", "x": 10, "y": 26 },
+        { "model": "half-track", "x": 47, "y": 10, "turn": 1 },
+        { "model": "generator", "x": 45, "y": 16, "turn": 1 },
+        { "model": "antenna", "x": 37, "y": 10 },
+        { "model": "ammo-crate", "x": 29, "y": 13 }
+      ],
+      "scatter": [
+        { "model": "rock", "count": 12 },
+        { "model": "bush", "count": 8 },
+        { "model": "dead-tree", "count": 8 },
+        { "model": "big-rock", "count": 4 },
+        { "model": "crate", "count": 4 },
+        { "model": "cactus", "count": 4 }
+      ]
+    }
+  ],
+  "guards": [
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 22, "y": 16.5, "wait": 0, "facing": 180 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 22, "y": 3, "wait": 2 }, { "level": 0, "x": 22, "y": 30, "wait": 2 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 13, "y": 28, "wait": 3 }, { "level": 0, "x": 13, "y": 5, "wait": 3 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 30, "y": 11, "wait": 2 }, { "level": 0, "x": 30, "y": 23, "wait": 2 }] },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 36, "y": 16, "wait": 5, "facing": 0 }, { "level": 0, "x": 31.5, "y": 17, "wait": 5, "facing": 180 }]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 47, "y": 20, "wait": 2 },
+        { "level": 0, "x": 47, "y": 6, "wait": 2 },
+        { "level": 0, "x": 34, "y": 8, "wait": 2 }
+      ]
+    },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 44, "y": 22, "wait": 0, "facing": 90 }] }
+  ],
+  "alarms": [{ "level": 0, "x": 33, "y": 20.5 }],
+  "reinforcements": { "entry": { "level": 0, "x": 53, "y": 17 }, "count": 4 },
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Voler le plan du champ de mines", "en": "Steal the map of the minefield" },
+      "item": "blueprints",
+      "at": { "level": 0, "x": 41.5, "y": 14.3 }
+    }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 48.5, "y": 29, "width": 5, "height": 4.5 } },
+  "walkthrough": [{ "who": "sapper", "cut": [16, 24] }, { "who": "sapper", "cut": [20, 24] }, { "who": "infiltrator", "take": 0 }]
 }

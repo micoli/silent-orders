@@ -1,26 +1,99 @@
 {
   "id": "steelworks",
-  "fr": "L’aciérie",
-  "en": "The steelworks",
+  "name": { "fr": "L’aciérie", "en": "The steelworks" },
   "era": "2020s",
-  "g": "concrete",
-  "l": "dusk",
-  "w": 52,
-  "h": 34,
-  "brief": [
-    "On fond ici des armes déclarées détruites, pour en refaire d’autres. Le four ne doit plus chauffer.",
-    "Weapons declared destroyed are melted here to make new ones. The furnace must go cold."
+  "ground": "concrete",
+  "light": "dusk",
+  "width": 52,
+  "height": 34,
+  "briefing": {
+    "fr": "On fond ici des armes déclarées détruites, pour en refaire d’autres. Le four ne doit plus chauffer.",
+    "en": "Weapons declared destroyed are melted here to make new ones. The furnace must go cold."
+  },
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 31.5 } },
+    { "specialist": "sapper", "start": { "level": 0, "x": 3.5, "y": 32 } }
   ],
-  "rooms": "empty casting hall | 14 7 18 12; modern control | 32 9 7 6",
-  "doors": "20 19 24 19; 32 11 32 12.5; 35 15 36.5 15; 14 11 14 14; 27 7 29 7",
-  "surf": "road 0 26 52 4; metal 16 9 14 8",
-  "f": "furnace 28.8 10; press 17.5 16.5; conveyor 23.5 16.8; pallet 17 9/30 17; pipes 22 8; chimney 42 9/42 13; silo 10 8; scrap-heap 12 22/17 23; dump-truck 26 23 1; truck 34 27.3 1; forklift 36 20; crate-stack 40 19 1; cable-reel 31 21; tank-fuel 46 18",
-  "wild": "barrels*6 pallet*6 crate*5 cable-reel*3 pipes*3 gas-bottles*4",
-  "guards": "s 22,20.8,0,90; p 15.7,12.5,2 30.5,14.5,2; p 6,24.8,2 46,24.8,2; p 12,17.8,2 12,4.5,2 40,4.7,2; o 35,12,5,180 34,17,5,180; p 43.5,22,2 43.5,15.5,2",
-  "alarms": "25.5 20.2",
-  "reinf": "51 28 x3",
-  "team": "inf 2 31.5; sap 3.5 32",
-  "obj": "destroy furnace 23 12.3 | Détruire le four | Destroy the furnace; ?take documents 37.8 10.3 | Prendre les bons de livraison | Take the delivery notes",
-  "ex": "1 1 4.5 4.5",
-  "walk": "sap charge 0"
+  "levels": [
+    {
+      "rooms": [
+        { "type": "empty", "name": "casting hall", "shape": { "x": 14, "y": 7, "width": 18, "height": 12 } },
+        { "type": "modern", "name": "control", "shape": { "x": 32, "y": 9, "width": 7, "height": 6 } }
+      ],
+      "surfaces": [
+        { "kind": "road", "shape": { "x": 0, "y": 26, "width": 52, "height": 4 } },
+        { "kind": "metal", "shape": { "x": 16, "y": 9, "width": 14, "height": 8 } }
+      ],
+      "doors": [
+        { "from": [20, 19], "to": [24, 19] },
+        { "from": [32, 11], "to": [32, 12.5] },
+        { "from": [35, 15], "to": [36.5, 15] },
+        { "from": [14, 11], "to": [14, 14] },
+        { "from": [27, 7], "to": [29, 7] }
+      ],
+      "furniture": [
+        { "model": "furnace", "x": 28.8, "y": 10 },
+        { "model": "press", "x": 17.5, "y": 16.5 },
+        { "model": "conveyor", "x": 23.5, "y": 16.8 },
+        { "model": "pallet", "x": 17, "y": 9 },
+        { "model": "pallet", "x": 30, "y": 17 },
+        { "model": "pipes", "x": 22, "y": 8 },
+        { "model": "chimney", "x": 42, "y": 9 },
+        { "model": "chimney", "x": 42, "y": 13 },
+        { "model": "silo", "x": 10, "y": 8 },
+        { "model": "scrap-heap", "x": 12, "y": 22 },
+        { "model": "scrap-heap", "x": 17, "y": 23 },
+        { "model": "dump-truck", "x": 26, "y": 23, "turn": 1 },
+        { "model": "truck", "x": 34, "y": 27.3, "turn": 1 },
+        { "model": "forklift", "x": 36, "y": 20 },
+        { "model": "crate-stack", "x": 40, "y": 19, "turn": 1 },
+        { "model": "cable-reel", "x": 31, "y": 21 },
+        { "model": "tank-fuel", "x": 46, "y": 18 }
+      ],
+      "scatter": [
+        { "model": "barrels", "count": 6 },
+        { "model": "pallet", "count": 6 },
+        { "model": "crate", "count": 5 },
+        { "model": "cable-reel", "count": 3 },
+        { "model": "pipes", "count": 3 },
+        { "model": "gas-bottles", "count": 4 }
+      ]
+    }
+  ],
+  "guards": [
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 22, "y": 20.8, "wait": 0, "facing": 90 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 15.7, "y": 12.5, "wait": 2 }, { "level": 0, "x": 30.5, "y": 14.5, "wait": 2 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 6, "y": 24.8, "wait": 2 }, { "level": 0, "x": 46, "y": 24.8, "wait": 2 }] },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 12, "y": 17.8, "wait": 2 },
+        { "level": 0, "x": 12, "y": 4.5, "wait": 2 },
+        { "level": 0, "x": 40, "y": 4.7, "wait": 2 }
+      ]
+    },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 35, "y": 12, "wait": 5, "facing": 180 }, { "level": 0, "x": 34, "y": 17, "wait": 5, "facing": 180 }]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 43.5, "y": 22, "wait": 2 }, { "level": 0, "x": 43.5, "y": 15.5, "wait": 2 }] }
+  ],
+  "alarms": [{ "level": 0, "x": 25.5, "y": 20.2 }],
+  "reinforcements": { "entry": { "level": 0, "x": 51, "y": 28 }, "count": 3 },
+  "objectives": [
+    {
+      "kind": "destroy",
+      "name": { "fr": "Détruire le four", "en": "Destroy the furnace" },
+      "target": { "level": 0, "x": 23, "y": 12.3, "model": "furnace" }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre les bons de livraison", "en": "Take the delivery notes" },
+      "optional": true,
+      "item": "documents",
+      "at": { "level": 0, "x": 37.8, "y": 10.3 }
+    }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 1, "y": 1, "width": 4.5, "height": 4.5 } },
+  "walkthrough": [{ "who": "sapper", "charge": 0 }]
 }

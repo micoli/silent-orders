@@ -1,25 +1,88 @@
 {
   "id": "saigon-warehouse",
-  "fr": "L’entrepôt de Cholon",
-  "en": "The Cholon warehouse",
+  "name": { "fr": "L’entrepôt de Cholon", "en": "The Cholon warehouse" },
   "era": "1943",
-  "g": "dirt",
-  "l": "night",
-  "w": 44,
-  "h": 32,
-  "brief": [
-    "Cholon, 1943. Un trafiquant vend aux deux camps. Brûle son stock, et prends la liste de ses clients si tu en trouves le temps.",
-    "Cholon, 1943. A dealer sells to both sides. Blow up his stock, and take the list of his clients if you find the time."
+  "ground": "dirt",
+  "light": "night",
+  "width": 44,
+  "height": 32,
+  "briefing": {
+    "fr": "Cholon, 1943. Un trafiquant vend aux deux camps. Brûle son stock, et prends la liste de ses clients si tu en trouves le temps.",
+    "en": "Cholon, 1943. A dealer sells to both sides. Blow up his stock, and take the list of his clients if you find the time."
+  },
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 29.5 } },
+    { "specialist": "sapper", "start": { "level": 0, "x": 3.5, "y": 30 } }
   ],
-  "surf": "water 0 0 44 5; wood 30 4 3 4; road 0 23 44 4",
-  "rooms": "store warehouse | 14 9 13 10; office counter | 30 12 7 6; bar den | 4 11 7 7",
-  "doors": "19 19 21 19; 27 12 27 13.5; 30 14 30 15.5; 11 14 11 15.5; 14 11 14 12.5",
-  "f": "sampan 20 3 1/36 3 1/10 3 1; rickshaw 23 21.3 1; truck 34 25 1; market 38 10/8 21.3; lamppost 13 22.4/29 22.4; jars 28.5 10; sacks 12.5 18 1; stone-lantern 39 20",
-  "wild": "crate*6 sacks*5 barrels*4 palm*5 banana-tree*4 jars*3",
-  "guards": "p 4,21,2 40,21.8,2; p 5,7.3,2 40,7.3,2; s 28.5,18,0,90; p 16,14,3 25,16.5,3; o 34,14,4,180 39,14.5,4,0; p 12.5,9,2 12.5,20,2",
-  "alarms": "28 20",
-  "team": "inf 2 29.5; sap 3.5 30",
-  "obj": "destroy crate-stack 23.5 12 | Brûler le stock | Burn the stock; ?take documents 35.6 13.3 | Prendre la liste des clients | Take the list of clients",
-  "ex": "39 28 4.5 3.5",
-  "walk": "sap charge 0"
+  "levels": [
+    {
+      "rooms": [
+        { "type": "store", "name": "warehouse", "shape": { "x": 14, "y": 9, "width": 13, "height": 10 } },
+        { "type": "office", "name": "counter", "shape": { "x": 30, "y": 12, "width": 7, "height": 6 } },
+        { "type": "bar", "name": "den", "shape": { "x": 4, "y": 11, "width": 7, "height": 7 } }
+      ],
+      "surfaces": [
+        { "kind": "water", "shape": { "x": 0, "y": 0, "width": 44, "height": 5 } },
+        { "kind": "wood", "shape": { "x": 30, "y": 4, "width": 3, "height": 4 } },
+        { "kind": "road", "shape": { "x": 0, "y": 23, "width": 44, "height": 4 } }
+      ],
+      "doors": [
+        { "from": [19, 19], "to": [21, 19] },
+        { "from": [27, 12], "to": [27, 13.5] },
+        { "from": [30, 14], "to": [30, 15.5] },
+        { "from": [11, 14], "to": [11, 15.5] },
+        { "from": [14, 11], "to": [14, 12.5] }
+      ],
+      "furniture": [
+        { "model": "sampan", "x": 20, "y": 3, "turn": 1 },
+        { "model": "sampan", "x": 36, "y": 3, "turn": 1 },
+        { "model": "sampan", "x": 10, "y": 3, "turn": 1 },
+        { "model": "rickshaw", "x": 23, "y": 21.3, "turn": 1 },
+        { "model": "truck", "x": 34, "y": 25, "turn": 1 },
+        { "model": "market", "x": 38, "y": 10 },
+        { "model": "market", "x": 8, "y": 21.3 },
+        { "model": "lamppost", "x": 13, "y": 22.4 },
+        { "model": "lamppost", "x": 29, "y": 22.4 },
+        { "model": "jars", "x": 28.5, "y": 10 },
+        { "model": "sacks", "x": 12.5, "y": 18, "turn": 1 },
+        { "model": "stone-lantern", "x": 39, "y": 20 }
+      ],
+      "scatter": [
+        { "model": "crate", "count": 6 },
+        { "model": "sacks", "count": 5 },
+        { "model": "barrels", "count": 4 },
+        { "model": "palm", "count": 5 },
+        { "model": "banana-tree", "count": 4 },
+        { "model": "jars", "count": 3 }
+      ]
+    }
+  ],
+  "guards": [
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 4, "y": 21, "wait": 2 }, { "level": 0, "x": 40, "y": 21.8, "wait": 2 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 5, "y": 7.3, "wait": 2 }, { "level": 0, "x": 40, "y": 7.3, "wait": 2 }] },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 28.5, "y": 18, "wait": 0, "facing": 90 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 16, "y": 14, "wait": 3 }, { "level": 0, "x": 25, "y": 16.5, "wait": 3 }] },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 34, "y": 14, "wait": 4, "facing": 180 }, { "level": 0, "x": 39, "y": 14.5, "wait": 4, "facing": 0 }]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 12.5, "y": 9, "wait": 2 }, { "level": 0, "x": 12.5, "y": 20, "wait": 2 }] }
+  ],
+  "alarms": [{ "level": 0, "x": 28, "y": 20 }],
+  "objectives": [
+    {
+      "kind": "destroy",
+      "name": { "fr": "Brûler le stock", "en": "Burn the stock" },
+      "target": { "level": 0, "x": 23.5, "y": 12, "model": "crate-stack" }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre la liste des clients", "en": "Take the list of clients" },
+      "optional": true,
+      "item": "documents",
+      "at": { "level": 0, "x": 35.6, "y": 13.3 }
+    }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 39, "y": 28, "width": 4.5, "height": 3.5 } },
+  "walkthrough": [{ "who": "sapper", "charge": 0 }]
 }

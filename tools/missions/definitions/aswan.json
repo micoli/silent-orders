@@ -1,26 +1,94 @@
 {
   "id": "aswan",
-  "fr": "Le chantier d’Assouan",
-  "en": "The Aswan building site",
+  "name": { "fr": "Le chantier d’Assouan", "en": "The Aswan building site" },
   "era": "cold-war",
-  "g": "sand",
-  "l": "day",
-  "w": 56,
-  "h": 36,
-  "brief": [
-    "Assouan, 1962. Deux puissances se disputent un barrage. Des calculs falsifiés circulent dans les bureaux : trouve les vrais.",
-    "Aswan, 1962. Two powers fight over a dam. False figures go round the offices: find the true ones."
+  "ground": "sand",
+  "light": "day",
+  "width": 56,
+  "height": 36,
+  "briefing": {
+    "fr": "Assouan, 1962. Deux puissances se disputent un barrage. Des calculs falsifiés circulent dans les bureaux : trouve les vrais.",
+    "en": "Aswan, 1962. Two powers fight over a dam. False figures go round the offices: find the true ones."
+  },
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 34 } },
+    { "specialist": "sapper", "start": { "level": 0, "x": 3.5, "y": 34.5 } }
   ],
-  "surf": "water 0 0 56 6; concrete 6 6 44 6; road 0 25 56 4",
-  "rooms": "office drawing office | 34 16 9 7; store cement shed | 13 16 9 6",
-  "doors": "37 23 38.5 23; 34 18 34 19.5; 16 16 18 16; 22 18.5 22 20",
-  "f": "crane 12 9/28 9/44 9; dump-truck 22 26 1/42 27.5 1; cement-mixer 31 26 1; bulldozer 27 19; excavator 48 16 1; scaffold 20 11/36 11; pipes 24 14/29 22; sacks 11 14; turbine 38 9; crate-stack 31 15; tent 8 30/14 31; dromedary 40 32",
-  "wild": "rock*10 pipes*4 crate*6 cable-reel*4 sacks*4 palm*5 traffic-cone*0",
-  "guards": "p 5,13.3,2 50,13.3,2; p 50,24,2 6,23.8,2; s 33,20.5,0,180; p 25,16.5,3 25,23,3; o 38,20,5,270 36,24,5,90; p 46,21,3 46,14,3; p 9,33,3 38,33.5,3",
-  "alarms": "32.5 23.5",
-  "reinf": "55 27 x3",
-  "team": "inf 2 34; sap 3.5 34.5",
-  "obj": "take blueprints 41.5 17.6 | Prendre les vrais calculs | Take the true figures; ?destroy generator 30.5 18.5 1 | Couper le chantier | Cut the power",
-  "ex": "51 30.5 4.5 4.5",
-  "walk": "inf take 0"
+  "levels": [
+    {
+      "rooms": [
+        { "type": "office", "name": "drawing office", "shape": { "x": 34, "y": 16, "width": 9, "height": 7 } },
+        { "type": "store", "name": "cement shed", "shape": { "x": 13, "y": 16, "width": 9, "height": 6 } }
+      ],
+      "surfaces": [
+        { "kind": "water", "shape": { "x": 0, "y": 0, "width": 56, "height": 6 } },
+        { "kind": "concrete", "shape": { "x": 6, "y": 6, "width": 44, "height": 6 } },
+        { "kind": "road", "shape": { "x": 0, "y": 25, "width": 56, "height": 4 } }
+      ],
+      "doors": [
+        { "from": [37, 23], "to": [38.5, 23] },
+        { "from": [34, 18], "to": [34, 19.5] },
+        { "from": [16, 16], "to": [18, 16] },
+        { "from": [22, 18.5], "to": [22, 20] }
+      ],
+      "furniture": [
+        { "model": "crane", "x": 12, "y": 9 },
+        { "model": "crane", "x": 28, "y": 9 },
+        { "model": "crane", "x": 44, "y": 9 },
+        { "model": "dump-truck", "x": 22, "y": 26, "turn": 1 },
+        { "model": "dump-truck", "x": 42, "y": 27.5, "turn": 1 },
+        { "model": "cement-mixer", "x": 31, "y": 26, "turn": 1 },
+        { "model": "bulldozer", "x": 27, "y": 19 },
+        { "model": "excavator", "x": 48, "y": 16, "turn": 1 },
+        { "model": "scaffold", "x": 20, "y": 11 },
+        { "model": "scaffold", "x": 36, "y": 11 },
+        { "model": "pipes", "x": 24, "y": 14 },
+        { "model": "pipes", "x": 29, "y": 22 },
+        { "model": "sacks", "x": 11, "y": 14 },
+        { "model": "turbine", "x": 38, "y": 9 },
+        { "model": "crate-stack", "x": 31, "y": 15 },
+        { "model": "tent", "x": 8, "y": 30 },
+        { "model": "tent", "x": 14, "y": 31 },
+        { "model": "dromedary", "x": 40, "y": 32 }
+      ],
+      "scatter": [
+        { "model": "rock", "count": 10 },
+        { "model": "pipes", "count": 4 },
+        { "model": "crate", "count": 6 },
+        { "model": "cable-reel", "count": 4 },
+        { "model": "sacks", "count": 4 },
+        { "model": "palm", "count": 5 }
+      ]
+    }
+  ],
+  "guards": [
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 5, "y": 13.3, "wait": 2 }, { "level": 0, "x": 50, "y": 13.3, "wait": 2 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 50, "y": 24, "wait": 2 }, { "level": 0, "x": 6, "y": 23.8, "wait": 2 }] },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 33, "y": 20.5, "wait": 0, "facing": 180 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 25, "y": 16.5, "wait": 3 }, { "level": 0, "x": 25, "y": 23, "wait": 3 }] },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 38, "y": 20, "wait": 5, "facing": 270 }, { "level": 0, "x": 36, "y": 24, "wait": 5, "facing": 90 }]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 46, "y": 21, "wait": 3 }, { "level": 0, "x": 46, "y": 14, "wait": 3 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 9, "y": 33, "wait": 3 }, { "level": 0, "x": 38, "y": 33.5, "wait": 3 }] }
+  ],
+  "alarms": [{ "level": 0, "x": 32.5, "y": 23.5 }],
+  "reinforcements": { "entry": { "level": 0, "x": 55, "y": 27 }, "count": 3 },
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre les vrais calculs", "en": "Take the true figures" },
+      "item": "blueprints",
+      "at": { "level": 0, "x": 41.5, "y": 17.6 }
+    },
+    {
+      "kind": "destroy",
+      "name": { "fr": "Couper le chantier", "en": "Cut the power" },
+      "optional": true,
+      "target": { "level": 0, "x": 30.5, "y": 18.5, "model": "generator", "turn": 1 }
+    }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 51, "y": 30.5, "width": 4.5, "height": 4.5 } },
+  "walkthrough": [{ "who": "infiltrator", "take": 0 }]
 }

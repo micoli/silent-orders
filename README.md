@@ -19,7 +19,7 @@ npm install
 | `npm run models` | Regenerates the 3D models of `public/models` from `tools/props` |
 | `npm run sounds` | Regenerates the sounds of `public/sounds` from `tools/sounds` and `src/sound/lines.json`, with Docker; `-- voices/spy` for some only |
 | `npm run playtest` | Plays every mission like one person would and keeps a won game of each; `-- mill embassy` for some only, which is much faster |
-| `npm run missions:build` | Writes missions from their shorthand, see [tools/missions](tools/missions/README.md); `missions:tune` eases one that cannot be won, `missions:rank` orders them all by difficulty |
+| `npm run missions:build` | Writes missions from their definitions, see [tools/missions](tools/missions/README.md); `missions:tune` eases one that cannot be won, `missions:rank` orders them all by difficulty |
 | `npm test` | Rules, without a browser |
 | `npm run lint`, `npm run build` | Checks before finishing a change |
 

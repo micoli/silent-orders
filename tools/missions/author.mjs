@@ -1,4 +1,7 @@
-// Turns a definition, a mission in shorthand, into the JSON of the game with its furniture and scenery. The shorthand is in README.md.
+// Turns a definition into the mission of the game, with its furniture and scenery. The format is in definition.ts.
+import { definitionSchema } from './definition.ts'
+import { ROOMS } from './rooms.ts'
+
 const rng = (seed) => () => {
   seed = (seed + 0x6d2b79f5) | 0
   let t = Math.imul(seed ^ (seed >>> 15), 1 | seed)
@@ -6,100 +9,24 @@ const rng = (seed) => () => {
   return ((t ^ (t >>> 14)) >>> 0) / 4294967296
 }
 const hash = (s) => [...s].reduce((h, c) => (Math.imul(h, 31) + c.charCodeAt(0)) | 0, 7)
-const split = (s, d = ';') =>
-  (s ?? '')
-    .split(d)
-    .map((x) => x.trim())
-    .filter(Boolean)
-const nums = (s) =>
-  s
-    .trim()
-    .split(/[\s,]+/)
-    .map(Number)
-const rect = (a) => ({ x: a[0], y: a[1], width: a[2], height: a[3] })
-const place = (s) => {
-  const [p, l] = s.split('@')
-  const [x, y] = nums(p)
-  return { level: Number(l ?? 0), x, y }
+const segmentsOf = (line) => {
+  if (!line.ring) return [line]
+  const { x, y, width, height } = line.ring
+  const corners = [
+    [x, y],
+    [x + width, y],
+    [x + width, y + height],
+    [x, y + height],
+  ]
+  return corners.map((from, i) => ({ from, to: corners[(i + 1) % 4] }))
 }
-const WHO = { inf: 'infiltrator', spy: 'spy', sap: 'sapper' }
-const KINDS = { p: 'patroller', s: 'sentry', o: 'officer' }
-// type: [walls, middle, floor]
-const ROOMS = {
-  office: [['shelf', 'cabinet', 'plant', 'board', 'safe', 'lockers'], ['desk'], 'wood'],
-  modern: [['computer-desk', 'cabinet', 'plant', 'board', 'shelf'], ['computer-desk'], 'carpet'],
-  archive: [['shelf', 'metal-shelf', 'cabinet', 'shelf', 'lockers'], ['metal-shelf', 'shelf'], 'wood'],
-  barracks: [['bunk', 'lockers', 'bunk', 'stove'], ['big-table'], 'wood'],
-  store: [['crate-stack', 'metal-shelf', 'sacks', 'barrels', 'pallet', 'crate'], ['crate-stack', 'crate-long'], 'concrete'],
-  workshop: [['workbench', 'machine', 'metal-shelf', 'gas-bottles', 'fuse-box'], ['machine', 'workbench'], 'concrete'],
-  home: [['bed', 'kitchen', 'cabinet', 'shelf', 'plant', 'armchair', 'sofa'], ['big-table'], 'wood'],
-  bar: [['counter', 'shelf', 'barrels', 'plant', 'sofa'], ['big-table', 'big-table'], 'wood'],
-  lab: [['console', 'workbench', 'cabinet', 'servers', 'gas-bottles'], ['workbench'], 'tile'],
-  tech: [['servers', 'console', 'fuse-box', 'servers', 'cabinet'], ['servers'], 'metal'],
-  ward: [['hospital-bed', 'cabinet', 'plant', 'lockers'], ['hospital-bed'], 'tile'],
-  shop: [['display-case', 'shelf', 'counter', 'plant'], ['display-case'], 'tile'],
-  temple: [['jars', 'column', 'stone-lantern', 'jars'], ['column'], 'tile'],
-  hall: [['plant', 'sofa', 'bench', 'board', 'armchair'], ['planter'], 'tile'],
-  salon: [['sofa', 'armchair', 'plant', 'cabinet', 'shelf'], ['armchair'], 'carpet'],
-  casino: [['armchair', 'plant', 'sofa', 'counter'], ['roulette-table', 'roulette-table'], 'carpet'],
-  factory: [['fuse-box', 'pipes', 'workbench', 'gas-bottles', 'cable-reel', 'metal-shelf'], ['machine', 'pallet'], 'concrete'],
-  radio: [['radio', 'cabinet', 'fuse-box', 'board'], ['map-table'], 'wood'],
-  museum: [['display-case', 'plant', 'bench', 'display-case'], ['display-case', 'statue'], 'wood'],
-  kitchen: [['kitchen', 'metal-shelf', 'cabinet', 'barrels'], ['workbench'], 'tile'],
-  empty: [[], [], 'concrete'],
-}
-const levelOf = (d) => {
-  const rooms = split(d.rooms).map((r) => {
-    const [head, geo] = r.split('|')
-    const [type, ...name] = head.trim().split(' ')
-    const [g, floor] = geo.split('>')
-    return { type, name: name.join(' ') || type, shape: rect(nums(g)), floor: floor?.trim() || ROOMS[type][2] }
-  })
-  const seg = (s) => {
-    const a = nums(s)
-    return { from: [a[0], a[1]], to: [a[2], a[3]] }
-  }
-  const line = (s) =>
-    split(s).flatMap((x) => {
-      if (x.startsWith('ring')) {
-        const [X, Y, W, H] = nums(x.slice(4))
-        return [
-          [X, Y, X + W, Y],
-          [X + W, Y, X + W, Y + H],
-          [X + W, Y + H, X, Y + H],
-          [X, Y + H, X, Y],
-        ].map((a) => seg(a.join(' ')))
-      }
-      return [seg(x)]
-    })
-  return {
-    floors: split(d.floors).map((f) => rect(nums(f))),
-    rooms,
-    surfaces: bridged(
-      split(d.surf).map((s) => {
-        const [k, ...r] = s.split(' ')
-        const a = nums(r.join(' '))
-        return {
-          kind: k,
-          shape: a.length === 4 ? rect(a) : { points: Array.from({ length: a.length / 2 }, (_, i) => [a[2 * i], a[2 * i + 1]]) },
-        }
-      }),
-    ),
-    walls: line(d.walls),
-    fences: line(d.fences),
-    doors: split(d.doors).map(seg),
-    furniture: split(d.f).flatMap((s) => {
-      const [model, ...r] = s.split(' ')
-      return r
-        .join(' ')
-        .split('/')
-        .map((q) => {
-          const [x, y, t = 0] = nums(q)
-          return { model, x, y, turn: t }
-        })
-    }),
-  }
-}
+const levelOf = ({ scatter, ...level }) => ({
+  ...level,
+  rooms: level.rooms.map((room) => ({ ...room, floor: room.floor ?? ROOMS[room.type][2] })),
+  surfaces: bridged(level.surfaces),
+  walls: level.walls.flatMap(segmentsOf),
+  fences: level.fences.flatMap(segmentsOf),
+})
 // What is laid over water after it (a pier, a bridge) opens it.
 const bridged = (surfaces) =>
   surfaces.flatMap((s, i) => {
@@ -124,89 +51,14 @@ const bridged = (surfaces) =>
     }
     return parts.map((shape) => ({ kind: 'water', shape }))
   })
-const parseText = (s) => {
-  const [fr, en] = s.split('|').map((x) => x.trim())
-  return { fr, en }
-}
-const parseWalk = (w) =>
-  split(w).map((s) => {
-    const [who, verb, ...r] = s.split(' ')
-    const a = r.join(' ')
-    const step = { who: WHO[who] }
-    if (!step.who) throw new Error('who? ' + s)
-    if (verb === 'go' || verb === 'cut') {
-      const p = place(a)
-      step[verb] = p.level ? [p.x, p.y, p.level] : [p.x, p.y]
-    } else if (verb === 'hide') {
-      const [id, at] = a.split(' ')
-      const p = place(at)
-      step.hide = Number(id)
-      step.at = p.level ? [p.x, p.y, p.level] : [p.x, p.y]
-    } else step[verb] = Number(a)
-    return step
-  })
-const build = (m, d, salt = 0, thin = 1) => {
+const QUIET = { kind: 'quiet', name: { fr: 'Aucune alarme', en: 'No alarm' }, optional: true }
+const build = (m, definition, salt = 0, thin = 1) => {
   const { CATALOG } = m
+  const { levels: plans, walkthrough: walk, salt: _, quiet, ...d } = structuredClone(definition)
   const random = rng(hash(d.id) + salt * 977)
-  const levels = [levelOf(d), ...(d.up ?? []).map(levelOf)]
-  const guards = split(d.guards).map((s) => {
-    const [k, ...r] = s.split(/\s+/)
-    let followers = 0
-    const patrol = []
-    for (const each of r) {
-      if (each[0] === '+') {
-        followers = Number(each.slice(1))
-        continue
-      }
-      const [p, l] = each.split('@')
-      const [x, y, wait, facing] = p.split(',').map((v) => (v === '' ? undefined : Number(v)))
-      patrol.push({ level: Number(l ?? 0), x, y, wait: wait ?? (k === 's' ? 0 : 2), ...(facing === undefined ? {} : { facing }) })
-    }
-    return { kind: KINDS[k], patrol, followers }
-  })
-  const objectives = split(d.obj).map((s) => {
-    const optional = s[0] === '?'
-    const [head, ...t] = s.replace(/^\?/, '').split('|')
-    const [kind, ...r] = head.trim().split(' ')
-    const name = parseText(t.join('|'))
-    if (kind === 'take') {
-      return { kind, name, optional, item: r[0], at: place(r.slice(1).join(' ')) }
-    }
-    if (kind === 'destroy') {
-      const [q, l] = r.slice(1).join(' ').split('@')
-      const [x, y, turn = 0] = nums(q)
-      return { kind, name, optional, target: { level: Number(l ?? 0), x, y, model: r[0], turn } }
-    }
-    const [q, l] = r.join(' ').split('@')
-    return { kind: 'reach', name, optional, level: Number(l ?? 0), shape: rect(nums(q)) }
-  })
-  if (d.quiet !== false) objectives.push({ kind: 'quiet', name: { fr: 'Aucune alarme', en: 'No alarm' }, optional: true })
-  const links = split(d.links).map((s) => {
-    const [kind, ...r] = s.split(' ')
-    const [l, x, y, X, Y] = nums(r.join(' '))
-    return { kind, from: { level: l, x, y }, to: { level: l + 1, x: X, y: Y } }
-  })
-  const team = split(d.team).map((s) => {
-    const [k, ...r] = s.split(' ')
-    const extra = {}
-    const rest = r.filter((x) => {
-      const q = /^(bullets|medkits|traps|grenades)=(\d+)$/.exec(x)
-      if (q) extra[q[1]] = Number(q[2])
-      return !q
-    })
-    return { specialist: WHO[k], start: place(rest.join(' ')), ...(Object.keys(extra).length ? { supplies: extra } : {}) }
-  })
-  const alarms = split(d.alarms).map(place)
-  const walk = parseWalk(d.walk)
-  const ex = (() => {
-    const [q, l] = d.ex.split('@')
-    return { level: Number(l ?? 0), shape: rect(nums(q)) }
-  })()
-  let reinforcements
-  if (d.reinf) {
-    const [p, c] = d.reinf.split('x')
-    reinforcements = { entry: place(p), count: Number(c) }
-  }
+  const levels = plans.map(levelOf)
+  const { guards, links, team, alarms, reinforcements, extraction: ex } = d
+  const objectives = quiet ? [...d.objectives, QUIET] : d.objectives
   // --- stops, starts and link ends move to the closest free place
   {
     const c = m.compile(
@@ -215,8 +67,8 @@ const build = (m, d, salt = 0, thin = 1) => {
         name: { fr: 'x', en: 'x' },
         id: d.id,
         era: d.era,
-        width: d.w,
-        height: d.h,
+        width: d.width,
+        height: d.height,
         levels: levels.map((l) => ({ ...l, rooms: l.rooms.map(({ type, ...r }) => r) })),
         links: [],
         guards: [],
@@ -359,7 +211,6 @@ const build = (m, d, salt = 0, thin = 1) => {
             level.furniture.push(Object.defineProperty(f, 'mid', { value: true, enumerable: false }))
         }
     }
-    const wild = L === 0 ? d.wild : d.up[L - 1].wild
     const lines = [...level.walls, ...level.fences]
     const dry = level.surfaces
       .filter((s) => s.kind === 'water' || s.kind === 'road')
@@ -371,14 +222,13 @@ const build = (m, d, salt = 0, thin = 1) => {
         }
         return [s.shape.x, s.shape.y, s.shape.x + s.shape.width, s.shape.y + s.shape.height]
       })
-    for (const w of (wild ?? '').split(/\s+/).filter(Boolean)) {
-      const [model, n] = w.split('*')
-      let left = Math.round(Number(n ?? 1) * thin)
+    for (const { model, count } of plans[L].scatter) {
+      let left = Math.round(count * thin)
       for (let i = 0; i < 400 && left > 0; i++) {
         const f = {
           model,
-          x: Math.round((0.8 + random() * (d.w - 1.6)) * 2) / 2,
-          y: Math.round((0.8 + random() * (d.h - 1.6)) * 2) / 2,
+          x: Math.round((0.8 + random() * (d.width - 1.6)) * 2) / 2,
+          y: Math.round((0.8 + random() * (d.height - 1.6)) * 2) / 2,
           turn: Math.floor(random() * 4),
         }
         const b = box(f)
@@ -387,7 +237,7 @@ const build = (m, d, salt = 0, thin = 1) => {
           if (!F.some((q) => b[0] >= q.x + 0.2 && b[1] >= q.y + 0.2 && b[2] <= q.x + q.width - 0.2 && b[3] <= q.y + q.height - 0.2))
             continue
         }
-        if (b[0] < 0.2 || b[1] < 0.2 || b[2] > d.w - 0.2 || b[3] > d.h - 0.2) continue
+        if (b[0] < 0.2 || b[1] < 0.2 || b[2] > d.width - 0.2 || b[3] > d.height - 0.2) continue
         if (dry.some((q) => gap(b, q) < 0.05)) continue
         if (level.rooms.some((r) => gap(b, [r.shape.x, r.shape.y, r.shape.x + r.shape.width, r.shape.y + r.shape.height]) < 1)) continue
         if (lines.some((q) => segBox(b, ...q.from, ...q.to) < 0.85)) continue
@@ -398,48 +248,21 @@ const build = (m, d, salt = 0, thin = 1) => {
     }
     for (const r of level.rooms) delete r.type
   })
-  const json = {
-    format: 1,
-    name: { fr: d.fr, en: d.en },
-    width: d.w,
-    height: d.h,
-    briefing: { fr: d.brief[0], en: d.brief[1] },
-    levels,
-    links,
-    guards,
-    alarms,
-    objectives,
-    restricted: split(d.restr).map((s) => {
-      const [q, l] = s.split('@')
-      return { level: Number(l ?? 0), shape: rect(nums(q)) }
-    }),
-    team,
-    id: d.id,
-    era: d.era,
-    ground: d.g,
-    light: d.l,
-    rank: d.rank ?? 0,
-    par: d.par ?? 600,
-    ...(reinforcements ? { reinforcements } : {}),
-    extraction: ex,
-  }
+  const json = { ...d, format: 1, levels, objectives }
   return { json: m.missionSchema.parse(json), walk }
 }
-export const parts = (text) => split(text)
 // A change of the tuner: guards left out, by their place in the list, or another way out.
-export const tweaked = (definition, { drop = [], ex } = {}) => ({
+export const tweaked = (definition, { drop = [], extraction } = {}) => ({
   ...definition,
-  guards: split(definition.guards)
-    .filter((_, i) => !drop.includes(i))
-    .join('; '),
-  ex: ex ?? definition.ex,
+  guards: definition.guards.filter((_, i) => !drop.includes(i)),
+  extraction: extraction ?? definition.extraction,
 })
 // Tries several decorations until the mission passes the check of the game.
 export const buildMission = (m, given, tweak) => {
   let last
-  const d = tweaked(given, tweak)
+  const definition = tweaked(definitionSchema.parse(given), tweak)
   for (let salt = 0; salt < 8; salt++) {
-    const r = build(m, d, salt + (d.salt ?? 0), salt > 4 ? 0.6 : 1)
+    const r = build(m, definition, salt + definition.salt, salt > 4 ? 0.6 : 1)
     const problems = m.missionProblems(r.json)
     if (!problems.length) return { ...r, problems }
     last = { ...r, problems }

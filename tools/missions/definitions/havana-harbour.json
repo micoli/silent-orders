@@ -1,26 +1,94 @@
 {
   "id": "havana-harbour",
-  "fr": "Le cargo de La Havane",
-  "en": "The Havana freighter",
+  "name": { "fr": "Le cargo de La Havane", "en": "The Havana freighter" },
   "era": "cold-war",
-  "g": "concrete",
-  "l": "dusk",
-  "w": 54,
-  "h": 36,
-  "brief": [
-    "La Havane, 1962. Le manifeste dit « machines agricoles ». Le capitaine en garde un autre dans son coffre.",
-    "Havana, 1962. The manifest says “farm machinery”. The captain keeps another one in his safe."
+  "ground": "concrete",
+  "light": "dusk",
+  "width": 54,
+  "height": 36,
+  "briefing": {
+    "fr": "La Havane, 1962. Le manifeste dit « machines agricoles ». Le capitaine en garde un autre dans son coffre.",
+    "en": "Havana, 1962. The manifest says “farm machinery”. The captain keeps another one in his safe."
+  },
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 34 } },
+    { "specialist": "spy", "start": { "level": 0, "x": 3.5, "y": 34.5 } }
   ],
-  "surf": "water 0 0 54 12; road 0 27 54 4",
-  "rooms": "store customs shed | 8 16 11 8; office shipping office | 36 17 9 6",
-  "doors": "12 24 14 24; 19 18 19 19.5; 39 23 40.5 23; 36 19 36 20.5; 11 16 12.5 16",
-  "f": "freighter 27 9 1; crane 14 14/42 14; container 26 19/26 22.5/31 16; missile 23 15.5 1; truck 30 28.5 1; forklift 21 23; crate-stack 33 21 1/21 16; barrels 46 14; boat 45 7 1; black-car 47 25 1; lamppost 24 26.3/36 26.3; tyres 6 14",
-  "wild": "crate*7 barrels*4 pallet*5 crate-stack*3 palm*4 sacks*3",
-  "guards": "p 5,12.8,2 50,12.8,2; p 5,25.5,2 34,25.3,2; s 34.5,16.5,0,90; p 22,17.5,3 22,25,3; o 38,19,5,0 41,25,5,90; p 48,16,2 48,22.5,2; p 50,32.5,2 20,32.5,2",
-  "alarms": "35 23.8",
-  "reinf": "53 29 x3",
-  "team": "inf 2 34; spy 3.5 34.5",
-  "obj": "take documents 43.5 18.5 | Voler le vrai manifeste | Steal the real manifest; ?take gold 9.3 22.5 | Vider la caisse des douanes | Empty the customs cash box",
-  "ex": "1 13.5 3.5 4",
-  "walk": "inf take 0"
+  "levels": [
+    {
+      "rooms": [
+        { "type": "store", "name": "customs shed", "shape": { "x": 8, "y": 16, "width": 11, "height": 8 } },
+        { "type": "office", "name": "shipping office", "shape": { "x": 36, "y": 17, "width": 9, "height": 6 } }
+      ],
+      "surfaces": [
+        { "kind": "water", "shape": { "x": 0, "y": 0, "width": 54, "height": 12 } },
+        { "kind": "road", "shape": { "x": 0, "y": 27, "width": 54, "height": 4 } }
+      ],
+      "doors": [
+        { "from": [12, 24], "to": [14, 24] },
+        { "from": [19, 18], "to": [19, 19.5] },
+        { "from": [39, 23], "to": [40.5, 23] },
+        { "from": [36, 19], "to": [36, 20.5] },
+        { "from": [11, 16], "to": [12.5, 16] }
+      ],
+      "furniture": [
+        { "model": "freighter", "x": 27, "y": 9, "turn": 1 },
+        { "model": "crane", "x": 14, "y": 14 },
+        { "model": "crane", "x": 42, "y": 14 },
+        { "model": "container", "x": 26, "y": 19 },
+        { "model": "container", "x": 26, "y": 22.5 },
+        { "model": "container", "x": 31, "y": 16 },
+        { "model": "missile", "x": 23, "y": 15.5, "turn": 1 },
+        { "model": "truck", "x": 30, "y": 28.5, "turn": 1 },
+        { "model": "forklift", "x": 21, "y": 23 },
+        { "model": "crate-stack", "x": 33, "y": 21, "turn": 1 },
+        { "model": "crate-stack", "x": 21, "y": 16 },
+        { "model": "barrels", "x": 46, "y": 14 },
+        { "model": "boat", "x": 45, "y": 7, "turn": 1 },
+        { "model": "black-car", "x": 47, "y": 25, "turn": 1 },
+        { "model": "lamppost", "x": 24, "y": 26.3 },
+        { "model": "lamppost", "x": 36, "y": 26.3 },
+        { "model": "tyres", "x": 6, "y": 14 }
+      ],
+      "scatter": [
+        { "model": "crate", "count": 7 },
+        { "model": "barrels", "count": 4 },
+        { "model": "pallet", "count": 5 },
+        { "model": "crate-stack", "count": 3 },
+        { "model": "palm", "count": 4 },
+        { "model": "sacks", "count": 3 }
+      ]
+    }
+  ],
+  "guards": [
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 5, "y": 12.8, "wait": 2 }, { "level": 0, "x": 50, "y": 12.8, "wait": 2 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 5, "y": 25.5, "wait": 2 }, { "level": 0, "x": 34, "y": 25.3, "wait": 2 }] },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 34.5, "y": 16.5, "wait": 0, "facing": 90 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 22, "y": 17.5, "wait": 3 }, { "level": 0, "x": 22, "y": 25, "wait": 3 }] },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 38, "y": 19, "wait": 5, "facing": 0 }, { "level": 0, "x": 41, "y": 25, "wait": 5, "facing": 90 }]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 48, "y": 16, "wait": 2 }, { "level": 0, "x": 48, "y": 22.5, "wait": 2 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 50, "y": 32.5, "wait": 2 }, { "level": 0, "x": 20, "y": 32.5, "wait": 2 }] }
+  ],
+  "alarms": [{ "level": 0, "x": 35, "y": 23.8 }],
+  "reinforcements": { "entry": { "level": 0, "x": 53, "y": 29 }, "count": 3 },
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Voler le vrai manifeste", "en": "Steal the real manifest" },
+      "item": "documents",
+      "at": { "level": 0, "x": 43.5, "y": 18.5 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Vider la caisse des douanes", "en": "Empty the customs cash box" },
+      "optional": true,
+      "item": "gold",
+      "at": { "level": 0, "x": 9.3, "y": 22.5 }
+    }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 1, "y": 13.5, "width": 3.5, "height": 4 } },
+  "walkthrough": [{ "who": "infiltrator", "take": 0 }]
 }
