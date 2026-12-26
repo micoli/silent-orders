@@ -122,7 +122,7 @@ export class Cues {
         return step(who, before.specialists.get(who.kind), now.specialists.get(who.kind)!, who.crawling, stride)
       }),
       ...world.guards.flatMap((guard) => {
-        if (guard.condition !== 'up' || !isHeard(world, guard)) return []
+        if (guard.condition !== 'up' || guard.machine || guard.ride?.aboard || !isHeard(world, guard)) return []
         const stride = guard.state === 'alert' ? STRIDE.run : STRIDE.walk
         return step(guard, before.guards.get(guard.id), now.guards.get(guard.id)!, false, stride)
       }),
@@ -141,10 +141,16 @@ const blowOn = (world: World, before: Snapshot, guard: Guard): EffectName | null
 
 const isAwake = ({ condition }: { condition: Heard['condition'] }) => condition === 'up' || condition === 'crying'
 
+const machineCues = (machine: Guard, was: HeardGuard): Cue[] => {
+  if (was.condition === 'up' && machine.condition !== 'up') return [sound('stone', machine)]
+  return machine.state === 'alert' && was.state !== 'alert' ? [sound('beep', machine)] : []
+}
+
 const guardCues = (world: World, before: Snapshot): Cue[] =>
   world.guards.flatMap((guard): Cue[] => {
     const was = before.guards.get(guard.id)
     if (!was) return []
+    if (guard.machine) return machineCues(guard, was)
     const cues: Cue[] = []
     if (isAwake(was) && !isAwake(guard)) {
       const blow = blowOn(world, before, guard)

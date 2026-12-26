@@ -26,13 +26,14 @@ import {
   WEARY_SECONDS,
 } from './rules'
 import { chestOf, type Specialist } from './specialist'
+import { doorOf, stepOff } from './vehicle'
 import type { World } from './world'
 
 const TURN = { calm: 4, suspicion: 5, alert: 8, search: 7 }
 const REPATH_SECONDS = 0.5
 const FOLLOW_GAP = 1.2
 
-const turnTo = (guard: Guard, angle: number, seconds: number) => {
+export const turnTo = (guard: Guard, angle: number, seconds: number) => {
   const gap = angleGap(angle, guard.facing)
   guard.facing += Math.sign(gap) * Math.min(Math.abs(gap), TURN[guard.state] * seconds)
   return Math.abs(gap)
@@ -45,6 +46,7 @@ const go = (guard: Guard, seconds: number): boolean => {
 }
 
 export const startSearch = (world: World, guard: Guard, focus: Spot): void => {
+  stepOff(world, guard)
   guard.state = 'search'
   guard.errand = null
   guard.timer = SEARCH_SECONDS
@@ -62,11 +64,12 @@ export const raise = (world: World, guard: Guard, focus: Spot): void => {
   guard.repath = 0
   guard.errand = null
   halt(guard)
+  stepOff(world, guard)
 }
 
 // A stone draws the eyes of a guard, not their steps.
 export const glance = (guard: Guard, at: Spot): void => {
-  if (guard.condition !== 'up' || guard.state !== 'calm' || guard.weary > 0) return
+  if (guard.condition !== 'up' || guard.state !== 'calm' || guard.weary > 0 || guard.machine || guard.ride?.aboard) return
   guard.glance = { at: spotOf(at), left: STONE.seconds }
 }
 
@@ -74,17 +77,20 @@ const resume = (world: World, guard: Guard): void => {
   guard.state = 'calm'
   guard.wait = 0
   guard.repath = 0
+  if (guard.ride) return halt(guard)
   if (!sendTo(world.mission, guard, guard.patrol[guard.stop]!)) halt(guard)
 }
 
 // A noise draws whoever hears it, except a guard who already has someone in front of them.
 export const hear = (world: World, guard: Guard, at: Spot): void => {
-  if (guard.condition !== 'up' || guard.state === 'alert') return
+  if (guard.condition !== 'up' || guard.state === 'alert' || guard.machine) return
   const known = guard.state !== 'calm' && guard.legs.length > 0 && near(guard.focus, at, 1.5)
   guard.timer = Math.max(guard.timer, LOOK_SECONDS)
   if (known) return
   guard.focus = spotOf(at)
   if (guard.state === 'calm') guard.state = 'suspicion'
+  // From a vehicle, they stop and look.
+  if (guard.ride?.aboard) return
   if (!sendTo(world.mission, guard, nearestFree(world.mission, at) ?? at)) halt(guard)
 }
 
@@ -95,6 +101,8 @@ export const hearSteps = (world: World, who: Specialist): void => {
     (guard) =>
       guard.condition === 'up' &&
       guard.state !== 'alert' &&
+      !guard.machine &&
+      !guard.ride?.aboard &&
       guard.level === who.level &&
       distance(guard, who) <= NOISE.walk &&
       canSee(world.mission, guardEye(guard), chestOf(who, false)),
@@ -126,7 +134,7 @@ const isFooled = (world: World, guard: Guard, who: Specialist, seconds: number):
 const feltFrom = (guard: Guard, who: Specialist): number =>
   who.moving && !who.crawling && !who.rose && Math.abs(guard.z - who.z) < 1 ? CLOSE : TOUCHING
 
-const closestSeen = (world: World, guard: Guard, seconds: number) => {
+export const closestSeen = (world: World, guard: Guard, seconds: number) => {
   let seen: { target: Specialist; zone: 'near' | 'far'; gap: number } | null = null
   for (const target of world.specialists) {
     if (target.condition !== 'up' || target.waiting) continue
@@ -140,7 +148,7 @@ const closestSeen = (world: World, guard: Guard, seconds: number) => {
 
 const noticeBodies = (world: World, guard: Guard): void => {
   for (const body of world.guards) {
-    if (body === guard || body.condition === 'up' || body.found || body.carried) continue
+    if (body === guard || body.machine || body.condition === 'up' || body.found || body.carried) continue
     if (!zoneOf(world.mission, guard, body, true)) continue
     body.found = true
     const busy = guard.state === 'alert'
@@ -274,7 +282,21 @@ const follow = (world: World, guard: Guard, seconds: number): boolean => {
   return true
 }
 
+// Back to their seat, once nothing worries them any more.
+const board = (world: World, guard: Guard, seconds: number): void => {
+  const ride = guard.ride!
+  const door = doorOf(world.mission, world.vehicles[ride.vehicle]!, ride.seat)
+  if (near(guard, door, 0.3)) {
+    ride.aboard = true
+    halt(guard)
+    return
+  }
+  if (!guard.legs.length && !sendTo(world.mission, guard, door)) return
+  go(guard, seconds)
+}
+
 const patrol = (world: World, guard: Guard, seconds: number): void => {
+  if (guard.ride) return board(world, guard, seconds)
   if (guard.leader !== null && follow(world, guard, seconds)) return
   const here = guard.patrol[guard.stop]!
   if (guard.legs.length) {
@@ -293,6 +315,19 @@ const patrol = (world: World, guard: Guard, seconds: number): void => {
 
 const speakerTo = (world: World, { id }: Guard) =>
   world.specialists.find(({ order, worked }) => worked > 0 && order?.do === 'talk' && 'guard' in order.target && order.target.guard === id)
+
+// Sitting in a vehicle, all they do is look at what caught their attention.
+const lookFromSeat = (guard: Guard, seen: boolean, seconds: number): void => {
+  if (guard.state === 'calm') return
+  turnTo(guard, angleTo(guard, guard.focus), seconds)
+  if (!seen) guard.timer -= seconds
+  if (guard.timer <= 0) guard.state = 'calm'
+}
+
+export const detect = (guard: Guard, zone: 'near' | 'far' | null, seconds: number): void => {
+  const change = zone ? seconds / DETECTION_SECONDS[zone] : -seconds / FORGET_SECONDS
+  guard.detection = Math.max(0, Math.min(1, guard.detection + change))
+}
 
 const isDistracted = (world: World, guard: Guard, seconds: number): boolean => {
   const speaker = speakerTo(world, guard)
@@ -322,8 +357,7 @@ export const stepGuard = (world: World, guard: Guard, seconds: number): void => 
   if (guard.condition === 'crying') return cry(world, guard, seconds)
   guard.weary = Math.max(0, guard.weary - seconds)
   const seen = closestSeen(world, guard, seconds)
-  const change = seen ? seconds / DETECTION_SECONDS[seen.zone] : -seconds / FORGET_SECONDS
-  guard.detection = Math.max(0, Math.min(1, guard.detection + change))
+  detect(guard, seen?.zone ?? null, seconds)
   if (seen) {
     guard.focus = spotOf(seen.target)
     if (guard.detection >= 1) {
@@ -336,6 +370,7 @@ export const stepGuard = (world: World, guard: Guard, seconds: number): void => 
     }
   }
   noticeBodies(world, guard)
+  if (guard.ride?.aboard) return lookFromSeat(guard, !!seen, seconds)
 
   if (guard.state === 'alert') {
     // Someone already after a target recognises the next one faster, but never at first glance.

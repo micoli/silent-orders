@@ -12,6 +12,9 @@ export type Stance =
   | 'throw'
   | 'crawl'
   | 'climb'
+  // In a vehicle, at the wheel or not.
+  | 'drive'
+  | 'sit'
   | 'carry'
   | 'carried'
   | 'down'
@@ -336,6 +339,13 @@ const climb = (draft: Draft, { phase }: Motion): Draft => {
   return draft.turn('torso', 0.08).turn('head', -0.35).settle()
 }
 
+// The hips rest on the seat, from which the height is given.
+const sit = (draft: Draft, { time }: Motion): Draft => {
+  draft.leg('left', 1.45, 1.3, { apart: 0.1 }).leg('right', 1.45, 1.3, { apart: 0.1 })
+  draft.height = 0.1
+  return draft.turn('torso', 0.02 + sin(time * 1.7) * 0.01)
+}
+
 // On their back, wrists and ankles together, `effort` being how much they fight the ropes.
 const bound = (draft: Draft, time: number, effort: number): Draft => {
   const heave = max(0, sin(time * 5)) * effort
@@ -406,6 +416,8 @@ const POSES: Record<Stance, (draft: Draft, motion: Motion) => Draft> = {
       .hand('left', 0.2, 0.45, 0.42),
   crawl,
   climb,
+  drive: (draft, motion) => sit(draft, motion).hand('left', 0.18, 0.26, 0.42).hand('right', -0.18, 0.26, 0.42),
+  sit: (draft, motion) => sit(draft, motion).hold([-0.13, 0.2, 0.22], [0.7, 0.5, 0.22]),
   carry: (draft, motion) => {
     step(draft, motion).turn('torso', 0.2, 0, 0.08)
     draft.hand('right', -0.2, 0.52, 0.27, 0.9)

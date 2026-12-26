@@ -2,10 +2,12 @@ import * as THREE from 'three'
 import { insideAny, type Point } from '../shared/geometry/polygon'
 import type { Mission } from '../shared/mission/compile'
 import type { Spot } from '../shared/mission/schema'
+import { VEHICLES } from '../shared/mission/vehicles'
 import { heightOf, near } from '../shared/world/body'
 import type { Guard } from '../shared/world/guard'
 import { ARM_REACH, FOLLOW_SECONDS, MEMORY_SECONDS } from '../shared/world/rules'
 import type { Specialist } from '../shared/world/specialist'
+import type { Vehicle } from '../shared/world/vehicle'
 import type { World } from '../shared/world/world'
 import type { Ear } from '../sound/speaker'
 import { Cones } from './cones'
@@ -13,9 +15,11 @@ import { Figure } from './figure'
 import { GuardMark } from './guardMark'
 import { createCeilings, createLevelMesh, type LevelMesh } from './levelMesh'
 import { LIGHTING } from './lighting'
+import { Machine } from './machine'
 import { guardStanceOf, stanceOf } from './stances'
 import { createSurroundings } from './surroundings'
 import { Things } from './things'
+import { Vehicles } from './vehicles'
 import { VisibleArea } from './visibleArea'
 import { createWatchtowers } from './watchtower'
 
@@ -57,6 +61,7 @@ export interface Scene {
   // As shown now, between two steps of the world.
   specialists: Specialist[]
   guards: Guard[]
+  vehicles: Vehicle[]
   // The guards whose cone is shown.
   coned: Guard[]
   // Who an ability can be used on.
@@ -71,6 +76,8 @@ export interface Scene {
   time: number
 }
 
+const MACHINE_MODELS = { camera: 'camera', drone: 'quadcopter' }
+
 // What someone in uniform looks like.
 const LOOKS: Record<string, 'patroller' | 'officer'> = { guard: 'patroller', officer: 'officer' }
 
@@ -82,7 +89,8 @@ export class Stage {
   private readonly raycaster = new THREE.Raycaster()
   private readonly layers: LevelMesh[]
   private readonly figures: Figure[]
-  private readonly guards = new Map<number, { figure: Figure; mark: GuardMark }>()
+  private readonly guards = new Map<number, { figure: Figure | Machine; mark: GuardMark }>()
+  private readonly vehicles = new Vehicles()
   private readonly awake = new Set<number>()
   private readonly cones: Cones
   private readonly targetRings = Array.from({ length: 12 }, () => ring(0.55, 0xd9a441))
@@ -129,7 +137,7 @@ export class Stage {
     this.scene.add(createSurroundings(mission))
     this.scene.add(...this.layers.map(({ group }) => group), ...this.figures.map(({ group }) => group))
     this.scene.add(this.selection, this.goal, this.sight.mesh, ...this.cones.meshes)
-    this.scene.add(this.things.group, this.rangeRing, ...this.planRings, ...this.blasts)
+    this.scene.add(this.things.group, this.vehicles.group, this.rangeRing, ...this.planRings, ...this.blasts)
     this.scene.add(...this.targetRings, ...this.noiseRings, ...this.tracers)
     for (const tracer of this.tracers) tracer.frustumCulled = false
     this.resizing = new ResizeObserver(() => this.resize())
@@ -245,6 +253,7 @@ export class Stage {
     this.sight.mesh.visible = sightShown
     if (sightShown) this.sight.update(who, viewed)
     this.drawBlows(scene)
+    this.vehicles.update(world, scene.vehicles)
     this.drawGuards(scene)
     this.cones.update(scene.coned, viewed, who.crawling, seconds)
     this.drawEvents(scene)
@@ -272,7 +281,7 @@ export class Stage {
     }
   }
 
-  private drawGuards({ world: { sightings, time: now }, guards, time }: Scene): void {
+  private drawGuards({ world: { sightings, time: now }, guards, vehicles, time }: Scene): void {
     for (const [id, { figure, mark }] of this.guards) {
       if (guards.some((guard) => guard.id === id)) continue
       this.scene.remove(figure.group, mark.sprite)
@@ -287,17 +296,25 @@ export class Stage {
       mark.sprite.visible = false
       if (!known) continue
       const isMemory = !known.visible && guard.condition === 'up'
-      const left = isMemory ? 1 - Math.max(0, now - known.since - FOLLOW_SECONDS) / MEMORY_SECONDS : 1
+      const left = isMemory && guard.kind !== 'camera' ? 1 - Math.max(0, now - known.since - FOLLOW_SECONDS) / MEMORY_SECONDS : 1
       figure.fade(known.visible ? 1 : REMEMBERED * left, isMemory)
-      const running = guard.state === 'alert'
-      figure.pose(known.visible ? guard : { ...guard, ...known, moving: false }, guardStanceOf(guard), running, time)
-      figure.tie(!!guard.tied)
+      const shown = known.visible ? guard : { ...guard, ...known, moving: false }
+      if (figure instanceof Machine) figure.pose(shown, time)
+      else {
+        const { ride } = guard
+        const seat = ride?.aboard ? VEHICLES[vehicles[ride.vehicle]!.model]!.seats[ride.seat]! : null
+        if (seat?.height === null) figure.group.visible = false
+        figure.pose({ ...shown, z: shown.z + (seat?.height ?? 0) }, guardStanceOf(guard), guard.state === 'alert', time)
+        figure.tie(!!guard.tied)
+      }
       if (known.visible) mark.update(guard)
     }
   }
 
   private addGuard({ id, kind }: Guard) {
-    const shown = { figure: new Figure(kind, this.mission.era), mark: new GuardMark() }
+    const isMachine = kind === 'camera' || kind === 'drone'
+    const figure = isMachine ? new Machine(MACHINE_MODELS[kind]) : new Figure(kind, this.mission.era)
+    const shown = { figure, mark: new GuardMark() }
     this.guards.set(id, shown)
     this.scene.add(shown.figure.group, shown.mark.sprite)
     return shown
@@ -368,6 +385,7 @@ export class Stage {
   dispose(): void {
     this.resizing.disconnect()
     for (const { mark } of this.guards.values()) mark.dispose()
+    this.vehicles.dispose()
     this.scene.traverse((object) => {
       if (!(object instanceof THREE.Mesh)) return
       object.geometry.dispose()

@@ -19,6 +19,10 @@ export const FOLLOW_SECONDS = 20
 export const MEMORY_SECONDS = 4
 
 export const CONE = { near: 6, far: 12, degrees: 70 }
+// A driver looks at the road; machines see less far than people, and a drone sees widely.
+export const DRIVER_CONE = { near: 6, far: 13, degrees: 45 }
+export const CAMERA_CONE = { near: 5, far: 10, degrees: 50 }
+export const DRONE_CONE = { near: 5, far: 9, degrees: 100 }
 // All around a guard, someone walking is noticed as if in front of them.
 export const CLOSE = 1
 export const DETECTION_SECONDS = { near: 0.5, far: 2 }
@@ -33,6 +37,16 @@ export const LOST_SECONDS = 1.5
 export const GUARD_SPEED = { calm: 1.5, suspicion: 1.9, alert: 3.2, search: 2.1 }
 
 // Steps are only heard with nothing in between.
+// How fast a vehicle turns, in radians per second, and how close it gets to someone in its way.
+export const VEHICLE = { turn: 1.8, gap: 1.2 }
+// How long a camera takes to sweep there and back. One that does not sweep still follows a little who it sees.
+export const CAMERA = { sweepSeconds: 12, least: 20 }
+// How far a drone stays from whom it follows.
+export const DRONE = { speed: { calm: 2, alert: 3 }, keeps: 3 }
+// How often a machine calls the guards, and how far from what it saw.
+export const CALL = { seconds: 6, reach: 20 }
+export const MACHINE_HEALTH = 50
+
 export const NOISE = { walk: 2, run: 5, shot: 15, blast: 20, cry: 10 }
 
 export const GUARD_FIRE = { seconds: 0.7, damage: 34, range: 7 }

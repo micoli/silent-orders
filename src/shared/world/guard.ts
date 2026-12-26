@@ -1,17 +1,25 @@
 import { angleGap, angleTo, radians } from '../geometry/angle'
 import { distance } from '../geometry/polygon'
 import type { Mission } from '../mission/compile'
-import type { GuardKind, MissionJson, Spot, Stop } from '../mission/schema'
+import type { GuardKind, Spot, Stop } from '../mission/schema'
 import { canSee, type Eye } from '../space/sight'
-import { type Body, bodyAt } from './body'
-import { CONE, EYES, HEALTH } from './rules'
+import { type Body, bodyAt, heightOf } from './body'
+import { CAMERA_CONE, CONE, DRIVER_CONE, DRONE_CONE, EYES, HEALTH, MACHINE_HEALTH } from './rules'
 import { chestOf } from './specialist'
 
 export type GuardState = 'calm' | 'suspicion' | 'alert' | 'search'
 
+export type Machine = 'camera' | 'drone'
+
+// Whoever watches: a person, on foot or in a vehicle, or a machine.
 export interface Guard extends Body {
   id: number
-  kind: GuardKind
+  kind: GuardKind | Machine
+  machine: boolean
+  // How many degrees a camera turns.
+  sweep: number
+  // The seat they have in a vehicle, and where they look from it, in radians from its front.
+  ride: { vehicle: number; seat: number; facing: number; aboard: boolean } | null
   // Crying is said of a tied guard who is awake.
   condition: 'up' | 'stunned' | 'crying' | 'dead'
   state: GuardState
@@ -52,13 +60,16 @@ export interface Guard extends Body {
   reinforcement: boolean
 }
 
-export const newGuard = (id: number, kind: GuardKind, patrol: Stop[], leader: number | null = null): Guard => {
+export const newGuard = (id: number, kind: Guard['kind'], patrol: Stop[], leader: number | null = null): Guard => {
   const first = patrol[0]!
   const facing = first.facing !== undefined ? radians(first.facing) : patrol[1] ? angleTo(first, patrol[1]) : 0
   return {
     ...bodyAt(first, facing),
     id,
     kind,
+    machine: false,
+    sweep: 0,
+    ride: null,
     condition: 'up',
     state: 'calm',
     detection: 0,
@@ -86,27 +97,54 @@ export const newGuard = (id: number, kind: GuardKind, patrol: Stop[], leader: nu
   }
 }
 
-export const guardsOf = (guards: MissionJson['guards']): Guard[] => {
+// How much higher than a pair of eyes a machine looks from.
+const RAISED = { camera: 0.95, drone: 2.2 }
+
+const newMachine = (id: number, kind: Machine, patrol: Stop[], sweep = 0): Guard => {
+  const machine = newGuard(id, kind, patrol)
+  return { ...machine, machine: true, sweep, health: MACHINE_HEALTH, z: heightOf(machine.level) + RAISED[kind] }
+}
+
+type Watch = Pick<Mission, 'guards' | 'vehicles' | 'cameras' | 'drones'>
+
+// In the order of `watchersOf`, which names them.
+export const guardsOf = ({ guards, vehicles, cameras, drones }: Watch): Guard[] => {
   const all: Guard[] = []
   for (const { kind, patrol, followers } of guards) {
     const leader = all.length
     all.push(newGuard(leader, kind, patrol))
     for (let i = 0; i < followers; i++) all.push(newGuard(all.length, 'patroller', patrol, leader + i))
   }
+  vehicles.forEach(({ patrol, crew }, vehicle) => {
+    const { level, x, y } = patrol[0]!
+    crew.forEach(({ kind, facing }, seat) => {
+      const guard = newGuard(all.length, kind, [{ level, x, y, wait: 0 }])
+      all.push({ ...guard, ride: { vehicle, seat, facing: radians(facing), aboard: true } })
+    })
+  })
+  for (const { sweep, ...at } of cameras) all.push(newMachine(all.length, 'camera', [{ ...at, wait: 0 }], sweep))
+  for (const { patrol } of drones) all.push(newMachine(all.length, 'drone', patrol))
   return all
 }
 
 export const guardEye = ({ x, y, z }: Body): Eye => ({ x, y, z: z + EYES.standing })
 
-const HALF_CONE = radians(CONE.degrees) / 2
+export const coneOf = ({ kind, ride }: Pick<Guard, 'kind' | 'ride'>) => {
+  if (kind === 'camera') return CAMERA_CONE
+  if (kind === 'drone') return DRONE_CONE
+  return ride?.aboard && ride.seat === 0 ? DRIVER_CONE : CONE
+}
+
 // So close that nobody needs to be looked at to be felt.
 export const TOUCHING = 0.6
 
 // The zone of the vision cone a body is in, null when the guard cannot see it. Closer than `around`, it counts as in the cone.
 export const zoneOf = (mission: Mission, guard: Guard, body: Body, low: boolean, around = TOUCHING): 'near' | 'far' | null => {
+  const { near, far, degrees } = coneOf(guard)
   const gap = distance(guard, body)
-  if (gap > CONE.far) return null
-  if (gap > around && Math.abs(angleGap(angleTo(guard, body), guard.facing)) > HALF_CONE) return null
+  if (gap > far) return null
+  const isFelt = !guard.machine && gap <= around
+  if (!isFelt && Math.abs(angleGap(angleTo(guard, body), guard.facing)) > radians(degrees) / 2) return null
   if (!canSee(mission, guardEye(guard), chestOf(body, low))) return null
-  return gap <= CONE.near ? 'near' : 'far'
+  return gap <= near ? 'near' : 'far'
 }

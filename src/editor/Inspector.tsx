@@ -1,6 +1,8 @@
 import { CATALOG } from '../shared/mission/catalog'
 import { GUARDS, LINKS, SPECIALISTS, SURFACES } from '../shared/mission/schema'
+import { VEHICLES } from '../shared/mission/vehicles'
 import { Choice } from './Choice'
+import { CrewFields } from './CrewFields'
 import type { Element, Selection } from './elements'
 import { NumberField } from './NumberField'
 import { ObjectiveFields } from './ObjectiveFields'
@@ -42,7 +44,7 @@ export const Inspector = ({ selection: { list, index }, element, onChange, onRem
       {list === 'team' && <SuppliesFields supplies={element.supplies} onChange={(supplies) => set({ supplies })} />}
       {list === 'objectives' && <ObjectiveFields objective={element} onChange={onChange} />}
       {list === 'reinforcements' && <NumberField label="Count" step={1} value={element.count} onChange={(count = 1) => set({ count })} />}
-      {['furniture', 'alarms', 'team', 'reinforcements'].includes(list) && (
+      {['furniture', 'alarms', 'cameras', 'team', 'reinforcements'].includes(list) && (
         <>
           <NumberField label="X" value={place.x} onChange={(x = 0) => setPlace({ x })} />
           <NumberField label="Y" value={place.y} onChange={(y = 0) => setPlace({ y })} />
@@ -59,6 +61,19 @@ export const Inspector = ({ selection: { list, index }, element, onChange, onRem
           <PatrolFields patrol={element.patrol} onChange={(patrol) => set({ patrol })} />
         </>
       )}
+      {list === 'cameras' && (
+        <>
+          <NumberField label="Facing (°)" step={15} value={element.facing} onChange={(facing = 0) => set({ facing })} />
+          <NumberField label="Sweep (°)" step={15} value={element.sweep} onChange={(sweep = 0) => set({ sweep })} />
+        </>
+      )}
+      {list === 'vehicles' && (
+        <>
+          <Choice label="Model" value={element.model} values={Object.keys(VEHICLES)} onChange={(model) => set({ model })} />
+          <CrewFields model={element.model} crew={element.crew} onChange={(crew) => set({ crew })} />
+        </>
+      )}
+      {(list === 'vehicles' || list === 'drones') && <PatrolFields patrol={element.patrol} onChange={(patrol) => set({ patrol })} />}
       {list !== 'extraction' && <button onClick={onRemove}>Delete</button>}
     </section>
   )

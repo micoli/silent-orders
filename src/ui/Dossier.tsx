@@ -10,9 +10,9 @@ import { ReconMap } from './ReconMap'
 import { Squad } from './Squad'
 
 export const Dossier = ({ mission, children }: { mission: MissionJson; children: ReactNode }) => {
-  const { rank, name, era, light, briefing, team, guards, par, objectives } = mission
+  const { rank, name, era, light, briefing, team, guards, vehicles, par, objectives } = mission
   const won = medalsWon(mission.id)
-  const watch = guards.reduce((sum, { followers }) => sum + 1 + followers, 0)
+  const watch = guards.reduce((sum, { followers }) => sum + 1 + followers, 0) + vehicles.reduce((sum, { crew }) => sum + crew.length, 0)
   return (
     <article className="dossier paper">
       <span className="stamp">{texts.secret}</span>

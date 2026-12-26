@@ -41,7 +41,14 @@ export const Editor = () => {
   const [missions, setMissions] = useState<string[]>([])
   const [level, setLevel] = useState(0)
   const [tool, setTool] = useState<Tool>('select')
-  const [options, setOptions] = useState<Options>({ model: 'crate', turn: 0, surface: 'road', guard: 'patroller', item: 'documents' })
+  const [options, setOptions] = useState<Options>({
+    model: 'crate',
+    turn: 0,
+    surface: 'road',
+    guard: 'patroller',
+    vehicle: 'jeep',
+    item: 'documents',
+  })
   const [selections, setSelections] = useState<Selection[]>([])
   const [copied, setCopied] = useState<Copied[]>([])
   const [step, setStep] = useState(0.5)

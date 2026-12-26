@@ -1,0 +1,43 @@
+import { expect, it } from 'vitest'
+// @ts-expect-error a script without types
+import { blamedOf, gentleTweaks, originalNames } from './tweaks.mjs'
+
+const sentry = (x: number, y: number) => ({ kind: 'sentry', patrol: [{ level: 0, x, y, wait: 0, facing: 180 }] })
+const definition = {
+  width: 30,
+  height: 20,
+  levels: [{ rooms: [{ shape: { x: 8, y: 4, width: 6, height: 6 } }] }],
+  guards: [sentry(25, 15), sentry(13, 7)],
+}
+const spot = { level: 0, x: 9, y: 7 }
+const diagnosis = { at: { level: 0, x: 24, y: 15 }, goal: spot, watchers: [{ watch: 'guard 1', share: 1 }], barrages: [] }
+
+it('blames the guards who watch before those who are close', () => {
+  expect(blamedOf(definition, diagnosis)).toEqual(['guard 1', 'guard 0'])
+})
+
+it('never moves a guard out of their room, and names them as before any was left out', () => {
+  const moves = gentleTweaks(definition, {}, diagnosis, originalNames(['guard 1', 'guard 2'])).flatMap(
+    (tweak: { moves: { watch: string; change: { x?: number } }[] }) => tweak.moves,
+  )
+  const ofGuard = moves.filter(({ watch }: { watch: string }) => watch === 'guard 3')
+  expect(ofGuard.length).toBeGreaterThan(0)
+  expect(ofGuard.every(({ change }: { change: { x?: number } }) => change.x === undefined || change.x <= 14)).toBe(true)
+})
+
+it('turns cameras, and makes vehicles wait without changing their way', () => {
+  const patrol = [
+    { level: 0, x: 4, y: 7 },
+    { level: 0, x: 20, y: 7 },
+  ]
+  const watch = { guards: [], cameras: [{ level: 0, x: 9, y: 5, facing: 90 }], vehicles: [{ model: 'jeep', patrol, crew: [{}] }] }
+  const seen = { ...diagnosis, watchers: ['camera 0', 'vehicle 0'].map((name) => ({ watch: name, share: 1 })) }
+  const tweaks = gentleTweaks({ ...definition, ...watch }, {}, seen, originalNames())
+  const changes = (name: string) =>
+    tweaks
+      .flatMap(({ moves }: { moves: { watch: string; change: object }[] }) => moves)
+      .filter((move: { watch: string }) => move.watch === name)
+      .map(({ change }: { change: object }) => change)
+  expect(changes('camera 0')).toEqual([{ facing: 45 }, { facing: 135 }, { sweep: 40 }])
+  expect(changes('vehicle 0')).toEqual([{ wait: 4 }, { wait: 8 }])
+})

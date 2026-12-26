@@ -107,3 +107,17 @@ describe('events', () => {
     expect(heard.save()).toEqual(unheard.save())
   })
 })
+
+it('has no steps from who rides or flies, and a beep from a machine that recognises someone', () => {
+  const stops = (y: number) => [at(6, y), at(20, y)]
+  const riding = worldOf({
+    team: team(['infiltrator', 1, 1], ['spy', 1, 23]),
+    era: '2020s',
+    drones: [{ patrol: stops(8) }],
+    vehicles: [{ model: 'jeep', patrol: stops(12), crew: [{}, {}] }],
+  })
+  for (const who of riding.specialists) who.waiting = true
+  expect(listen(riding, 3)).toEqual([])
+  const watched = worldOf({ team: PAIR, cameras: [{ ...at(8, 5), facing: 180, sweep: 0 }] })
+  expect(listen(watched, 2)).toContain('beep')
+})

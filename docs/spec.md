@@ -11,9 +11,9 @@ Real-time infiltration in the browser, in the spirit of the Commandos series, wi
 
 ## First version
 
-A hundred and twenty-five missions and a training yard, over the three eras, with three specialists (infiltrator, spy, sapper), up to three levels, one to three players. It was first planned with the Cold War pilot mission alone.
+A hundred and twenty-six missions and a training yard, over the three eras, with three specialists (infiltrator, spy, sapper), up to three levels, one to three players. It was first planned with the Cold War pilot mission alone.
 
-Out of scope: the marksman, the diver, the technician, swimming, driving, dogs, sweeping searchlights, microphones, threats of their own for each era, escorting, progression, sharing missions between players.
+Out of scope: the marksman, the diver and the technician (specified in [specialists.md](specialists.md)), swimming, driving by the team, dogs, sweeping searchlights, microphones, escorting, progression, sharing missions between players.
 
 ## Specialists
 
@@ -49,6 +49,16 @@ The extraction is sealed while a guard is in alert or search. A tied guard never
 
 A specialist who waits for their first order kneels and is noticed by nobody, so that the map and its patrols can be studied for as long as needed. The clock of the debrief starts with the first order.
 
+## Vehicles, cameras and drones
+
+| | Eras | Watches | Once someone is recognised |
+|---|---|---|---|
+| Vehicle | All, each model in its own | A driver, who looks ahead in a narrow cone, and up to four passengers, who each look their own way | It stops, and its crew get out and act as guards on foot. Once calm, they get back in and drive on |
+| Camera | Cold War, 2020s | From high up, turning from side to side, only in its cone | Follows them as far as it turns, rings the alarm and sends the guards within 20 cells |
+| Drone | 2020s | From above walls and fences, wide but not far; a roof hides from it | The same, and flies after them |
+
+A machine rings the alarm by itself, without an alarm box. It hears nothing, feels nobody beside it, and takes a uniform for what it shows, except where the uniform is not allowed. It never seals the extraction. A shot, a grenade or a charge breaks it, which counts as nobody killed. Nobody in a vehicle can be knifed, stunned or talked to, but they can be shot. A vehicle stops for good without its driver, and waits rather than run anyone over. The team remembers where it saw a camera.
+
 ## Starting values
 
 Kept in a single rules file and tuned by playing.
@@ -56,6 +66,8 @@ Kept in a single rules file and tuned by playing.
 | Value | Setting |
 |---|---|
 | Vision cone | 6 cells near, 12 far, 70° |
+| Vision cone of a driver / camera / drone | 6, 13, 45° / 5, 10, 50° / 5, 9, 100° |
+| Speed of a drone, calm / alert | 2 / 3 cells a second |
 | Full detection | 0.5 s near, 2 s far |
 | Search | 30 s |
 | Noise, walk / run / cry of a tied guard / pistol | 2 (nothing in between) / 5 / 10 / 15 cells |
@@ -132,7 +144,7 @@ Every mission is proved winnable by one person before it is accepted: a simulate
 
 The debrief shows time, alarms, guards taken down and named saves, with three medals: fast, ghost, no death. Nothing is unlocked.
 
-### The hundred and twenty-five missions
+### The hundred and twenty-six missions
 
 They are numbered by growing difficulty over all eras, and listed era by era. How forgiving each one was to the simulated player is in [the playtest report](playtest.md).
 
@@ -180,7 +192,7 @@ Each step is playable and checked on a phone.
 5. The three specialists, plans, saves.
 6. Playing together: sharing specialists, host migration.
 7. Pilot mission with editor point 5, debrief, medals.
-8. Missions of growing difficulty, each proved winnable alone: twenty at first, a hundred and twenty-five now.
+8. Missions of growing difficulty, each proved winnable alone: twenty at first, a hundred and twenty-six now.
 
 Step 1 is done: the prototype, kept on the branch `prototype/stealth-touch`, was approved on 2026-12-25, which settles the controls above. Two of its answers changed this document: cones shown for all guards, and the sealed extraction.
 

@@ -2,6 +2,7 @@ import type { Point } from '../shared/geometry/polygon'
 import type { ItemName } from '../shared/mission/catalog'
 import type { GuardKind, MissionJson, SpecialistKind, SurfaceKind } from '../shared/mission/schema'
 import { SPECIALISTS } from '../shared/mission/schema'
+import { VEHICLES } from '../shared/mission/vehicles'
 import { add, replace } from './edits'
 import { elementAt, type Selection } from './elements'
 
@@ -17,6 +18,9 @@ export const TOOLS = {
   ladder: { label: 'Ladder', key: 'l', icon: '🪜' },
   stairs: { label: 'Stairs', key: 's', icon: '📶' },
   guard: { label: 'Guard', key: 'g', icon: '💂' },
+  camera: { label: 'Camera', key: 'o', icon: '📹' },
+  vehicle: { label: 'Vehicle', key: 'j', icon: '🚙' },
+  drone: { label: 'Drone', key: 'y', icon: '🛸' },
   alarm: { label: 'Alarm', key: 'a', icon: '🚨' },
   reinforcements: { label: 'Reinforcements', key: 'n', icon: '🚚' },
   start: { label: 'Specialist', key: 't', icon: '🥷' },
@@ -35,6 +39,7 @@ export interface Options {
   turn: number
   surface: SurfaceKind
   guard: GuardKind
+  vehicle: string
   item: ItemName
 }
 
@@ -105,11 +110,17 @@ export const placed = (
   }
   if (tool === 'alarm') return add(json, level, 'alarms', spot)
   if (tool === 'reinforcements') return add(json, level, 'reinforcements', { count: 3, ...json.reinforcements, entry: spot })
-  if (tool === 'guard') {
-    // With a guard already selected, each click adds a stop to their patrol.
-    const guard = selection?.list === 'guards' ? elementAt(json, level, selection) : null
-    if (!guard) return add(json, level, 'guards', { kind: options.guard, patrol: [{ ...spot, wait: 0 }], followers: 0 })
-    return { json: replace(json, level, selection!, { ...guard, patrol: [...guard.patrol, { ...spot, wait: 0 }] }), selection }
+  if (tool === 'camera') return add(json, level, 'cameras', { ...spot, facing: 90, sweep: 90 })
+  if (tool === 'guard' || tool === 'vehicle' || tool === 'drone') {
+    // With one already selected, each click adds a stop to its patrol.
+    const list = `${tool}s` as const
+    const known = selection?.list === list ? elementAt(json, level, selection) : null
+    if (known) return { json: replace(json, level, selection!, { ...known, patrol: [...known.patrol, { ...spot, wait: 0 }] }), selection }
+    const patrol = [{ ...spot, wait: 0 }]
+    if (tool === 'guard') return add(json, level, list, { kind: options.guard, patrol, followers: 0 })
+    if (tool === 'drone') return add(json, level, list, { patrol })
+    const crew = [0, 90].map((facing) => ({ kind: 'patroller', facing })).slice(0, VEHICLES[options.vehicle]!.seats.length)
+    return add(json, level, list, { model: options.vehicle, patrol, crew })
   }
   if (tool === 'start') {
     const missing = SPECIALISTS.find((kind: SpecialistKind) => !json.team.some(({ specialist }) => specialist === kind))

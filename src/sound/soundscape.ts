@@ -37,6 +37,9 @@ const HUMS: Partial<Record<string, { name: EffectName; seconds: number; reach: n
   radio: { name: 'radio', seconds: 3.2, reach: 9 },
 }
 const MOST_HUMS = 2
+// How loud the closest engine or rotor is, and how far it carries.
+const ENGINE = { level: 0.14, reach: 18 }
+const ROTOR = { level: 0.05, reach: 14 }
 
 // How soon a guard the spy talks to answers.
 const ANSWER_SECONDS = 2
@@ -88,6 +91,7 @@ export class Soundscape {
     this.calls.advance(seconds, centre)
     this.ring(world.alarmLeft)
     this.hum(seconds, centre)
+    this.run(world, centre)
     this.chat(world, seconds)
   }
 
@@ -162,7 +166,9 @@ export class Soundscape {
   }
 
   private chat(world: World, seconds: number): void {
-    const talkers = world.guards.filter((guard) => guard.condition === 'up' && guard.state === 'calm' && isHeard(world, guard))
+    const talkers = world.guards.filter(
+      (guard) => guard.condition === 'up' && !guard.machine && guard.state === 'calm' && isHeard(world, guard),
+    )
     const entertained = talkers.find((guard) => isListening(world, guard))
     this.untilChatter -= seconds
     if (entertained) this.untilChatter = Math.min(this.untilChatter, ANSWER_SECONDS)
@@ -175,6 +181,13 @@ export class Soundscape {
   private ring(left: number): void {
     const level = left > ALARM_SECONDS - SIREN.loudSeconds ? SIREN.loud : left > 0 ? SIREN.quiet : 0
     this.out.setDrone('siren', level)
+  }
+
+  private run({ vehicles, guards }: World, centre: Place): void {
+    const loudness = (places: Place[], { level, reach }: typeof ENGINE) =>
+      level * Math.max(0, ...places.map((place) => 1 - distance(place, centre) / reach))
+    this.out.setDrone('engine', loudness(vehicles.filter(({ moving }) => moving), ENGINE)) // biome-ignore format: a call
+    this.out.setDrone('rotor', loudness(guards.filter(({ kind, condition }) => kind === 'drone' && condition === 'up'), ROTOR)) // biome-ignore format: a call
   }
 
   private hum(seconds: number, centre: Place): void {

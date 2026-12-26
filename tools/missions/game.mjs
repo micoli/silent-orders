@@ -8,11 +8,15 @@ export const MISSIONS = join(REPO, 'src/shared/mission/missions')
 export const WALKTHROUGHS = join(REPO, 'src/playtest/walkthroughs')
 export const SOLUTIONS = join(REPO, 'src/playtest/solutions')
 export const DEFINITIONS = join(import.meta.dirname, 'definitions')
+// What the last games of each mission taught, for whoever writes it. Not committed.
+export const REPORTS = join(REPO, '.playtest')
 export const STATS = join(import.meta.dirname, 'stats.json')
 
 const MODULES = ['mission/compile', 'mission/check', 'mission/schema', 'mission/format', 'mission/catalog'].map(
   (name) => `/src/shared/${name}.ts`,
 )
+
+const PLAYTEST = ['player', 'rush', 'routes', 'forecast', 'diagnosis', 'review'].map((name) => `/src/playtest/${name}.ts`)
 
 export const readJson = (path) => JSON.parse(readFileSync(path, 'utf8'))
 export const fileOf = (folder, id) => join(folder, `${id}.json`)
@@ -31,8 +35,6 @@ export const loadGame = async () => {
     optimizeDeps: { noDiscovery: true },
     logLevel: 'error',
   })
-  const modules = await Promise.all(
-    [...MODULES, '/src/playtest/player.ts', '/src/playtest/rush.ts'].map((path) => server.ssrLoadModule(path)),
-  )
+  const modules = await Promise.all([...MODULES, ...PLAYTEST].map((path) => server.ssrLoadModule(path)))
   return { game: Object.assign({}, ...modules), close: () => server.close() }
 }

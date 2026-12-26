@@ -1,16 +1,16 @@
 import * as THREE from 'three'
 import { radians } from '../shared/geometry/angle'
 import type { Mission } from '../shared/mission/compile'
+import { MAX_GUARDS, MAX_MACHINES } from '../shared/mission/schema'
 import { visibleStretches } from '../shared/space/stretches'
-import { type Guard, guardEye, TOUCHING } from '../shared/world/guard'
-import { CHEST, CLOSE, CONE } from '../shared/world/rules'
+import { coneOf, type Guard, guardEye, TOUCHING } from '../shared/world/guard'
+import { CHEST, CLOSE } from '../shared/world/rules'
 
 const RAYS = 28
-const WEDGE = radians(CONE.degrees) / RAYS
-// The rest of the turn, where a guard only notices who is right beside them.
-const SIDE_RAYS = Math.ceil((Math.PI * 2) / WEDGE) - RAYS
+// For the rest of the turn, where a guard only notices who is right beside them.
+const SIDE_RAYS = 116
 const FLOATS_PER_PIECE = 18
-const CAPACITY = 25 * (RAYS * 6 + SIDE_RAYS * 2) * FLOATS_PER_PIECE
+const CAPACITY = (MAX_GUARDS + MAX_MACHINES) * (RAYS * 6 + SIDE_RAYS * 2) * FLOATS_PER_PIECE
 const LIFT = 0.05
 // With more cones than this, they are redrawn ten times a second instead of at every frame.
 const MANY = 6
@@ -47,21 +47,22 @@ export class Cones {
     this.drawn = key
     this.near.used = 0
     this.far.used = 0
-    const range = crawling ? CONE.near : CONE.far
     const chest = crawling ? CHEST.crawling : CHEST.standing
     for (const guard of guards) {
       const eye = guardEye(guard)
+      const { near, far, degrees } = coneOf(guard)
+      const wedge = radians(degrees) / RAYS
       for (let i = 0; i < RAYS; i++) {
-        const angle = guard.facing + (i + 0.5 - RAYS / 2) * WEDGE
+        const angle = guard.facing + (i + 0.5 - RAYS / 2) * wedge
         for (let level = 0; level <= viewed; level++) {
-          for (const [from, to] of visibleStretches(this.mission, eye, angle, level, chest, range)) {
+          for (const [from, to] of visibleStretches(this.mission, eye, angle, level, chest, crawling ? near : far)) {
             const height = this.mission.levels[level]!.base + LIFT
-            this.piece(this.near, guard, angle, height, from, Math.min(to, CONE.near))
-            this.piece(this.far, guard, angle, height, Math.max(from, CONE.near), to)
+            this.piece(this.near, guard, angle, wedge, height, from, Math.min(to, near))
+            this.piece(this.far, guard, angle, wedge, height, Math.max(from, near), to)
           }
         }
       }
-      if (guard.level <= viewed) this.drawAround(guard, chest, crawling ? TOUCHING : CLOSE)
+      if (guard.level <= viewed && !guard.machine) this.drawAround(guard, chest, crawling ? TOUCHING : CLOSE)
     }
     for (const { mesh, used } of [this.near, this.far]) {
       mesh.geometry.setDrawRange(0, used / 3)
@@ -71,20 +72,30 @@ export class Cones {
 
   private drawAround(guard: Guard, chest: number, range: number): void {
     const height = this.mission.levels[guard.level]!.base + LIFT
+    const cone = radians(coneOf(guard).degrees)
+    const wedge = (Math.PI * 2 - cone) / SIDE_RAYS
     for (let i = 0; i < SIDE_RAYS; i++) {
-      const angle = guard.facing + (i + 0.5 + RAYS / 2) * WEDGE
+      const angle = guard.facing + cone / 2 + (i + 0.5) * wedge
       for (const [from, to] of visibleStretches(this.mission, guardEye(guard), angle, guard.level, chest, range)) {
-        this.piece(this.near, guard, angle, height, from, Math.min(to, TOUCHING))
-        this.piece(this.far, guard, angle, height, Math.max(from, TOUCHING), to)
+        this.piece(this.near, guard, angle, wedge, height, from, Math.min(to, TOUCHING))
+        this.piece(this.far, guard, angle, wedge, height, Math.max(from, TOUCHING), to)
       }
     }
   }
 
-  private piece(zone: { mesh: THREE.Mesh; used: number }, { x, y }: Guard, angle: number, z: number, from: number, to: number): void {
+  private piece(
+    zone: { mesh: THREE.Mesh; used: number },
+    { x, y }: Guard,
+    angle: number,
+    wedge: number,
+    z: number,
+    from: number,
+    to: number,
+  ): void {
     if (to <= from || zone.used + FLOATS_PER_PIECE > CAPACITY) return
     const positions = (zone.mesh.geometry.getAttribute('position') as THREE.BufferAttribute).array as Float32Array
     const corner = (side: number, reach: number) => {
-      const at = angle + (side * WEDGE) / 2
+      const at = angle + (side * wedge) / 2
       positions.set([x + Math.cos(at) * reach, z, y + Math.sin(at) * reach], zone.used)
       zone.used += 3
     }

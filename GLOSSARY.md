@@ -38,6 +38,25 @@ _Avoid_: Walker
 A guard who sees through a disguise at short range.
 _Avoid_: Captain, commander
 
+**Vehicle**:
+What a crew patrols in: a driver and any passengers, each a guard who looks their own way.
+_Avoid_: Car, truck
+
+**Crew**:
+The guards of a vehicle, the driver first.
+
+**Machine**:
+A camera or a drone: it watches and calls the guards, but does not fight.
+_Avoid_: Robot, sensor
+
+**Camera**:
+A machine fixed high up, which turns from side to side.
+_Avoid_: CCTV
+
+**Drone**:
+A machine which flies along a patrol, over walls and fences.
+_Avoid_: UAV
+
 ### Specialists
 
 **Infiltrator**:
@@ -131,7 +150,7 @@ _Avoid_: Request, poll
 ### Infiltration
 
 **Vision cone**:
-What a guard can see, split into a near zone, where anyone is noticed, and a far zone, where only a standing specialist is.
+What a guard or a machine can see, split into a near zone, where anyone is noticed, and a far zone, where only a standing specialist is.
 _Avoid_: Field of view, line of sight
 
 **Detection**:
@@ -154,7 +173,7 @@ The state of a guard who lost sight of a specialist and looks around the last kn
 _Avoid_: Hunt
 
 **Alarm**:
-A device of the map that calls reinforcements once a guard reaches it.
+A device of the map that calls reinforcements once a guard reaches it. A machine rings it from afar.
 _Avoid_: Alert
 
 **Patrol**:

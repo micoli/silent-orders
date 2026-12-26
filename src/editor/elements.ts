@@ -11,7 +11,7 @@ const LINES = ['walls', 'fences', 'doors'] as const
 const ON_LEVEL = ['floors', 'surfaces', 'rooms', 'walls', 'fences', 'doors', 'furniture'] as const
 const SINGLES = ['extraction', 'reinforcements'] as const
 // From the last drawn, and first picked, to the first drawn.
-export const LISTS = ['guards', 'team', 'objectives', 'alarms', 'reinforcements', 'links', 'furniture', 'doors', 'walls', 'fences', 'rooms', 'surfaces', 'extraction', 'restricted', 'floors'] as const // biome-ignore format: a list
+export const LISTS = ['guards', 'cameras', 'drones', 'vehicles', 'team', 'objectives', 'alarms', 'reinforcements', 'links', 'furniture', 'doors', 'walls', 'fences', 'rooms', 'surfaces', 'extraction', 'restricted', 'floors'] as const // biome-ignore format: a list
 
 export type ListName = (typeof LISTS)[number]
 
@@ -26,6 +26,7 @@ export type Element = any
 
 const isOneOf = <T extends string>(names: readonly T[], name: string): name is T => (names as readonly string[]).includes(name)
 export const isOnLevel = (list: ListName) => isOneOf(ON_LEVEL, list)
+export const hasPatrol = (list: ListName) => list === 'guards' || list === 'vehicles' || list === 'drones'
 const isSingle = (list: ListName) => isOneOf(SINGLES, list)
 
 export const same = (a: Selection, b: Selection) => a.list === b.list && a.index === b.index
@@ -34,7 +35,7 @@ export const elementsOf = (json: MissionJson, level: number, list: ListName): El
   if (isOneOf(ON_LEVEL, list)) return json.levels[level]?.[list] ?? []
   if (list === 'extraction') return [json.extraction]
   if (list === 'reinforcements') return json.reinforcements ? [json.reinforcements] : []
-  return json[list as 'guards' | 'team' | 'alarms' | 'links' | 'objectives' | 'restricted']
+  return json[list as 'guards' | 'cameras' | 'drones' | 'vehicles' | 'team' | 'alarms' | 'links' | 'objectives' | 'restricted']
 }
 
 export const elementAt = (json: MissionJson, level: number, { list, index }: Selection): Element | undefined =>
@@ -55,7 +56,7 @@ const placeOf = (objective: ObjectiveJson): { level: number } | null => {
 // Whether an element shows on a level.
 export const isShown = (list: ListName, element: Element, level: number): boolean => {
   if (isOnLevel(list)) return true
-  if (list === 'guards') return element.patrol.some((stop: Stop) => stop.level === level)
+  if (hasPatrol(list)) return element.patrol.some((stop: Stop) => stop.level === level)
   if (list === 'team') return element.start.level === level
   if (list === 'links') return element.from.level === level || element.to.level === level
   if (list === 'reinforcements') return element.entry.level === level
@@ -99,7 +100,7 @@ export const mapPoints = (list: ListName, element: Element, map: (point: Pair, p
   if (list === 'objectives') return mapObjective(element, map)
   if (isOneOf(SHAPES, list)) return { ...element, ...shapeWith(list, mapShape(shapeOf(list, element), map)) }
   if (isOneOf(LINES, list)) return { ...element, from: map(element.from, 0), to: map(element.to, 1) }
-  if (list === 'guards') return { ...element, patrol: element.patrol.map((stop: Stop, i: number) => mapSpot(stop, map, i)) }
+  if (hasPatrol(list)) return { ...element, patrol: element.patrol.map((stop: Stop, i: number) => mapSpot(stop, map, i)) }
   if (list === 'team') return { ...element, start: mapSpot(element.start, map, 0) }
   if (list === 'reinforcements') return { ...element, entry: mapSpot(element.entry, map, 0) }
   if (list === 'links') return { ...element, from: mapSpot(element.from, map, 0), to: mapSpot(element.to, map, 1) }

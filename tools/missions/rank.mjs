@@ -2,7 +2,9 @@
 //   npm run missions:rank
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { watchersOf } from '../../src/shared/mission/watch.ts'
 import { MISSIONS, REPO, readJson, STATS } from './game.mjs'
+import { scoreOf } from './score.mjs'
 
 const REPORT = join(REPO, 'docs/playtest.md')
 const stats = readJson(STATS)
@@ -13,9 +15,8 @@ const missions = readdirSync(MISSIONS).map((name) => {
   const json = JSON.parse(text)
   const played = stats[json.id]
   if (!played) throw new Error(`${json.id} was never played: npm run playtest -- ${json.id}`)
-  const guards = json.guards.reduce((sum, { followers = 0 }) => sum + 1 + followers, 0)
-  const misses = (6 - (played.sloppy ?? 2)) * 0.5 + (1 - played.steady / played.games) * 2
-  return { file, text, json, played, guards, score: guards * 0.35 + (played.time / 60) * 0.9 + misses }
+  const guards = watchersOf(json).length
+  return { file, text, json, played, guards, score: scoreOf(json, played) }
 })
 
 // The first missions keep their order among themselves, and the training yard comes before all.

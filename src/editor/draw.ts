@@ -2,12 +2,12 @@ import { radians } from '../shared/geometry/angle'
 import type { Point } from '../shared/geometry/polygon'
 import { CATALOG } from '../shared/mission/catalog'
 import { footprintOf, type Mission } from '../shared/mission/compile'
-import type { FurnitureJson, MissionJson, Stop } from '../shared/mission/schema'
+import type { CameraJson, FurnitureJson, MissionJson, Stop } from '../shared/mission/schema'
 import { visibleStretches } from '../shared/space/stretches'
-import { type Guard, guardEye } from '../shared/world/guard'
+import { coneOf, type Guard, guardEye } from '../shared/world/guard'
 import { HEAT_CELL } from '../shared/world/patrols'
-import { CHEST, CONE } from '../shared/world/rules'
-import { type Element, elementsOf, isShown, type ListName, pointsIn, type Selection, same } from './elements'
+import { CHEST } from '../shared/world/rules'
+import { type Element, elementsOf, hasPatrol, isShown, type ListName, pointsIn, type Selection, same } from './elements'
 import type { View } from './view'
 
 export const SURFACE_COLORS: Record<string, string> = {
@@ -105,17 +105,25 @@ const drawFurniture = (pen: Pen, piece: FurnitureJson) => {
   if (Math.max(model.width, model.depth) >= 1.5) label(pen, piece.model, piece, 0.3, '#ffffff')
 }
 
-const drawPatrol = (pen: Pen, guard: MissionJson['guards'][number], level: number, selected: boolean) => {
-  const color = guard.kind === 'officer' ? '#d23c2a' : guard.kind === 'sentry' ? '#7a4fc0' : '#2d58c4'
-  const stops = guard.patrol
+const GUARD_COLORS = { officer: '#d23c2a', sentry: '#7a4fc0', patroller: '#2d58c4' }
+const VEHICLE_COLOR = '#1f7a6b'
+const MACHINE_COLOR = '#b0489a'
+
+const drawPatrol = (pen: Pen, stops: Stop[], color: string, name: string, level: number, selected: boolean) => {
   if (stops.length > 1) line(pen, [...stops, stops[0]!], `${color}${selected ? 'ff' : '90'}`, selected ? 0.12 : 0.07, [0.3, 0.2])
   stops.forEach((stop: Stop, i) => {
     if (stop.level !== level) return
     dot(pen, stop, i ? 0.22 : 0.36, color, selected ? '#ffffff' : '#1c1f1a')
     if (stop.facing !== undefined) arrow(pen, stop, radians(stop.facing), 0.9, color)
-    if (!i && guard.followers) label(pen, `+${guard.followers}`, stop, 0.4, '#ffffff')
+    if (!i && name) label(pen, name, stop, 0.4, '#ffffff')
     if (i && selected) label(pen, `${i + 1}`, stop, 0.32, '#ffffff')
   })
+}
+
+const drawCamera = (pen: Pen, camera: CameraJson) => {
+  const { facing, sweep } = camera
+  dot(pen, camera, 0.3, MACHINE_COLOR)
+  for (const side of sweep ? [-0.5, 0.5] : [0]) arrow(pen, camera, radians(facing + side * sweep), 1.2, MACHINE_COLOR)
 }
 
 const PAINT: Record<ListName, (pen: Pen, element: Element, points: Point[], level: number, selected: boolean) => void> = {
@@ -160,9 +168,13 @@ const PAINT: Record<ListName, (pen: Pen, element: Element, points: Point[], leve
     dot(pen, at!, 0.38, SPECIALIST_COLORS[specialist]!, '#ffffff')
     label(pen, specialist[0].toUpperCase(), at!, 0.45, '#ffffff')
   },
-  guards: (pen, guard, _, level, selected) => drawPatrol(pen, guard, level, selected),
+  guards: (pen, { patrol, kind, followers }, _, level, selected) =>
+    drawPatrol(pen, patrol, GUARD_COLORS[kind as keyof typeof GUARD_COLORS], followers ? `+${followers}` : '', level, selected),
+  vehicles: (pen, { patrol, crew }, _, level, selected) => drawPatrol(pen, patrol, VEHICLE_COLOR, `${crew.length}`, level, selected),
+  drones: (pen, { patrol }, _, level, selected) => drawPatrol(pen, patrol, MACHINE_COLOR, 'D', level, selected),
+  cameras: (pen, camera) => drawCamera(pen, camera),
 }
-const ORDER: ListName[] = ['floors', 'surfaces', 'rooms', 'extraction', 'restricted', 'links', 'furniture', 'fences', 'walls', 'doors', 'reinforcements', 'alarms', 'objectives', 'guards', 'team'] // biome-ignore format: a list
+const ORDER: ListName[] = ['floors', 'surfaces', 'rooms', 'extraction', 'restricted', 'links', 'furniture', 'fences', 'walls', 'doors', 'reinforcements', 'alarms', 'objectives', 'vehicles', 'drones', 'cameras', 'guards', 'team'] // biome-ignore format: a list
 
 const drawGrid = (pen: Pen, { json: { width, height }, view }: Picture) => {
   pen.lineWidth = 1 / view.zoom
@@ -182,13 +194,14 @@ const drawHeat = (pen: Pen, heat: Float32Array, width: number) => {
 const CONE_RAYS = 24
 
 const drawWatch = (pen: Pen, mission: Mission, guard: Guard, level: number) => {
-  const wedge = radians(CONE.degrees) / CONE_RAYS
+  const { near, far, degrees } = coneOf(guard)
+  const wedge = radians(degrees) / CONE_RAYS
   for (let i = 0; i < CONE_RAYS; i++) {
     const angle = guard.facing + (i + 0.5 - CONE_RAYS / 2) * wedge
-    for (const [from, to] of visibleStretches(mission, guardEye(guard), angle, level, CHEST.standing, CONE.far)) {
+    for (const [from, to] of visibleStretches(mission, guardEye(guard), angle, level, CHEST.standing, far)) {
       for (const [start, end, color] of [
-        [from, Math.min(to, CONE.near), '#ff503c70'],
-        [Math.max(from, CONE.near), to, '#f0c04a60'],
+        [from, Math.min(to, near), '#ff503c70'],
+        [Math.max(from, near), to, '#f0c04a60'],
       ] as const) {
         // biome-ignore format: zones
         if (end <= start) continue
@@ -202,7 +215,7 @@ const drawWatch = (pen: Pen, mission: Mission, guard: Guard, level: number) => {
     }
   }
   if (guard.level !== level) return
-  dot(pen, guard, 0.32, guard.kind === 'officer' ? '#d23c2a' : '#1d2f6b', '#ffffff')
+  dot(pen, guard, 0.32, guard.machine ? MACHINE_COLOR : guard.kind === 'officer' ? '#d23c2a' : '#1d2f6b', '#ffffff')
   arrow(pen, guard, guard.facing, 0.6, '#ffffff')
 }
 
@@ -240,7 +253,7 @@ export const draw = (canvas: HTMLCanvasElement, picture: Picture): void => {
     const element = elementsOf(json, level, list)[index]
     if (!element) continue
     const points = list === 'furniture' && CATALOG.has(element.model) ? footprintOf(element) : pointsIn(list, element)
-    if (points.length > 1 && list !== 'guards')
+    if (points.length > 1 && !hasPatrol(list))
       line(pen, points.length > 2 ? [...points, points[0]!] : points, '#ffffff', 0.12, [0.25, 0.15])
     for (const { x, y } of pointsIn(list, element)) {
       pen.fillStyle = '#ffffff'

@@ -20,7 +20,7 @@ interface Playing extends Voice {
 const FURTHEST = 45
 // Full volume up to this distance, which is about that of the closest view.
 const CLOSE = 5
-const DRONE_CHANNEL = { wind: 'ambience', siren: 'effects' } as const
+const DRONE_CHANNEL = { wind: 'ambience', siren: 'effects', engine: 'effects', rotor: 'effects' } as const
 
 const isPhone = () => matchMedia('(pointer: coarse)').matches
 
