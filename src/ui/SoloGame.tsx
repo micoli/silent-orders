@@ -9,13 +9,15 @@ interface Props {
   json: MissionJson
   // Whether to start with the lesson.
   shown?: boolean
+  // Whether to open with the introduction.
+  introduced?: boolean
   onQuit: () => void
 }
 
-export const SoloGame = ({ json, shown = false, onQuit }: Props) => {
+export const SoloGame = ({ json, shown = false, introduced = true, onQuit }: Props) => {
   const [showing, setShowing] = useState(shown)
   const [round, setRound] = useState(0)
-  const play = useMemo(() => new Play(json), [json, round])
+  const play = useMemo(() => new Play(json, undefined, introduced && !shown && round === 0), [json, round])
   if (import.meta.env.DEV) Object.assign(window, { play })
   if (showing) return <LessonScreen json={json} onPlay={() => setShowing(false)} onQuit={onQuit} />
   return (

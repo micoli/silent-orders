@@ -23,7 +23,7 @@ const ELEVATION = (52 * Math.PI) / 180
 const DISTANCE = 70
 // How opaque a guard just out of sight is.
 const REMEMBERED = 0.55
-const SPAN = { min: 7, start: 14, max: 34 }
+const SPAN = { min: 7, start: 14, max: 34, widest: 42 }
 // How high the ear is, for each cell in view.
 const EAR_HEIGHT = 0.4
 
@@ -171,6 +171,13 @@ export class Stage {
   centreOn({ x, y }: Point): void {
     this.centre.x = THREE.MathUtils.clamp(x, 0, this.mission.width)
     this.centre.y = THREE.MathUtils.clamp(y, 0, this.mission.height)
+  }
+
+  // Places the camera at once, `yaw` radians away from where the player turned it.
+  look({ x, y, span, yaw }: Point & { span: number; yaw: number }): void {
+    this.centreOn({ x, y })
+    this.span = THREE.MathUtils.clamp(span, SPAN.min, SPAN.widest)
+    this.shownYaw = this.yaw + yaw
   }
 
   // Keeps what is shown at a point of the screen where it is; without one, the centre of the view.

@@ -1,3 +1,4 @@
+import { language } from '../i18n/texts'
 import { countStarted, countWon } from '../monitoring/missionMetrics'
 import { angleGap } from '../shared/geometry/angle'
 import { distance, type Point } from '../shared/geometry/polygon'
@@ -14,6 +15,7 @@ import type { Situation } from '../sound/catalog'
 import { Soundscape } from '../sound/soundscape'
 import type { Driver } from './driver'
 import { listenGestures } from './gestures'
+import { Intro, placeOf, type ShotSubject, shotsOf } from './intro'
 import { LessonDriver, type LessonStep } from './lesson'
 import { LocalDriver } from './localDriver'
 import { keepMedals } from './medalBox'
@@ -66,6 +68,8 @@ export interface PlayState {
   sightShown: boolean
   paused: boolean
   started: boolean
+  // What the introduction is showing.
+  intro: ShotSubject | null
   notice: Notice | null
   alarm: boolean
   sealed: boolean
@@ -93,6 +97,7 @@ export class Play {
   private readonly driver: Driver
   // Set when the game is a lesson to be watched.
   private readonly guide: LessonDriver | null
+  private intro: Intro | null = null
   private readonly listeners = new Set<() => void>()
   private stage: Stage | null = null
   private soundscape: Soundscape | null = null
@@ -117,6 +122,7 @@ export class Play {
   constructor(
     readonly json: MissionJson,
     driver?: Driver,
+    introduced = false,
   ) {
     this.mission = compile(json)
     this.driver = driver ?? new LocalDriver(this.mission)
@@ -128,6 +134,10 @@ export class Play {
       this.world.specialists.findIndex(({ kind }) => this.driver.owns(kind)),
     )
     this.follow()
+    const untouched = this.world.specialists.every(({ waiting }) => waiting)
+    if (introduced && untouched && (this.driver.shared || !this.started)) {
+      this.intro = new Intro(shotsOf(json, json.briefing?.[language].length ?? 0))
+    }
     this.state = this.describe()
   }
 
@@ -147,6 +157,7 @@ export class Play {
     this.stage = stage
     this.soundscape = new Soundscape(this.mission)
     stage.centreOn(this.current)
+    if (this.intro) this.intro.still = matchMedia('(prefers-reduced-motion: reduce)').matches
     const release = listenGestures(canvas, {
       tap: (at, touch, double) => this.tap(at, touch ? 'touch' : 'mouse', double),
       hold: (at) => this.watch(at),
@@ -189,6 +200,14 @@ export class Play {
   abandon(): void {
     this.started = false
     this.driver.abandon?.()
+  }
+
+  nextShot(): void {
+    this.intro?.next()
+  }
+
+  skipIntro(): void {
+    this.intro?.skip()
   }
 
   resume(): void {
@@ -452,6 +471,7 @@ export class Play {
     const t = this.driver.advance(this.paused ? 0 : seconds * (slowed ? AIM_PACE : 1))
     if (this.guide && !this.paused) this.present(this.guide, stage, seconds)
     if (this.current.level !== this.followed) this.follow()
+    if (this.intro) this.introduce(this.intro, stage, seconds)
     if (this.armed !== null && !this.world.can(this.current.kind, this.armed)) this.disarm()
     if (!this.world.guards.some(({ id, condition }) => id === this.watched && condition === 'up')) this.watched = null
     this.refresh()
@@ -480,10 +500,20 @@ export class Play {
       ear: stage.ear,
       centre: { ...stage.centre, z: heightOf(this.viewed) },
       seconds,
-      paused: this.paused,
+      // The introduction already lets the surroundings be heard.
+      paused: this.paused && !this.intro,
       hurried: !!this.guide?.hurried,
       owns: (kind) => this.driver.owns(kind),
     })
+  }
+
+  private introduce(intro: Intro, stage: Stage, seconds: number): void {
+    intro.advance(seconds)
+    stage.look(intro.view)
+    this.viewed = intro.view.level
+    if (!intro.over) return
+    this.intro = null
+    this.follow()
   }
 
   // Shows an order as if the player were about to give it, and keeps who gets it in view.
@@ -510,6 +540,11 @@ export class Play {
   }
 
   private targets(): (Point & { z: number })[] {
+    const subject = this.intro?.shot.subject
+    if (subject?.kind === 'objective') {
+      const place = placeOf(this.json.objectives[subject.index]!)
+      return place ? [this.highOf(place)] : []
+    }
     const shown = this.guide?.reading ? this.guide.steps[this.guide.index]!.command : null
     if (shown?.do === 'walk') return [this.highOf(shown.to)]
     if (this.pending && 'at' in this.pending.target) return [this.highOf(this.pending.target.at)]
@@ -577,6 +612,7 @@ export class Play {
       sightShown: this.sightShown,
       paused: this.paused,
       started: this.started,
+      intro: this.intro?.shot.subject ?? null,
       notice: this.notice && this.clock < this.notice.until ? this.notice.text : null,
       alarm: alarmLeft > 0,
       sealed,

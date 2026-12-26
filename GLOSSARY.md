@@ -90,6 +90,10 @@ _Avoid_: Escape, exfiltration
 An area where only certain uniforms are allowed.
 _Avoid_: Forbidden area
 
+**Introduction**:
+The short film that opens a mission: the map and its briefing, the objectives, the extraction zone, the team.
+_Avoid_: Cutscene, trailer
+
 **Debrief**:
 The summary shown at the end of a mission, with its medals.
 _Avoid_: Score, stats

@@ -53,7 +53,7 @@ export const App = () => {
     setMission(missionById(id) ?? null)
   }
 
-  if (mission) return <SoloGame json={mission} shown={shown} onQuit={() => setMission(null)} />
+  if (mission) return <SoloGame json={mission} shown={shown} introduced={!isTrying} onQuit={() => setMission(null)} />
   return (
     <Home
       onAlone={(id) => open(id, false)}

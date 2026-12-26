@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useSyncExternalStore } from 'react'
+import { useEffect, useMemo, useState, useSyncExternalStore } from 'react'
 import { Play } from '../game/play'
 import { SharedDriver } from '../game/sharedDriver'
 import type { GameSession } from '../net/gameSession'
@@ -17,10 +17,11 @@ interface Props {
 }
 
 export const SharedMission = ({ session, snapshot, onLeave }: Props) => {
+  const [firstRound] = useState(snapshot.round)
   const { driver, play } = useMemo(() => {
     const json = missionById(snapshot.mission)!
     const driver = new SharedDriver(compile(json), session, snapshot)
-    return { driver, play: new Play(json, driver) }
+    return { driver, play: new Play(json, driver, snapshot.round === firstRound) }
   }, [session, snapshot.round])
   useEffect(() => driver.connect(), [driver])
   const state = useSyncExternalStore(play.subscribe, play.getState)
