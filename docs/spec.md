@@ -1,4 +1,4 @@
-# Silent Orders: specification
+# United Freedom Shadows: specification
 
 Real-time infiltration in the browser, in the spirit of the Commandos series, with an original name, characters and missions. One to six players lead a team of specialists. No game server: the host's browser runs the game. Terms are in [GLOSSARY.md](../GLOSSARY.md), structural decisions in [adr](adr).
 

@@ -30,7 +30,7 @@
   padding: clamp(28px, 9vh, 90px) clamp(24px, 7vw, 110px);
 }
 .title h1 {
-  font-size: clamp(58px, 11vw, 148px);
+  font-size: clamp(44px, min(11vw, 13vh), 148px);
   line-height: 0.86;
   letter-spacing: -0.01em;
   text-shadow: 0 4px 40px #000c;
@@ -38,7 +38,7 @@
 .title h1 span {
   display: block;
 }
-.title h1 span + span {
+.title h1 span:last-child {
   color: var(--red);
 }
 .main-menu {
@@ -516,7 +516,7 @@ input {
     background: linear-gradient(180deg, #060c0f99 0%, transparent 34% 55%, #060c0fd0 100%);
   }
   .title h1 {
-    font-size: clamp(58px, 21vw, 150px);
+    font-size: clamp(44px, min(17vw, 13vh), 150px);
   }
 }
 @media (max-height: 480px) {
@@ -526,7 +526,7 @@ input {
     padding-block: 16px;
   }
   .title h1 {
-    font-size: 84px;
+    font-size: 64px;
   }
 }
 .title-sound {

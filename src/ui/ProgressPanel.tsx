@@ -5,7 +5,7 @@ import { downloadText } from './downloadText'
 import { Panel } from './Panel'
 import { RestorePanel } from './RestorePanel'
 
-const fileName = () => `silent-orders-${new Date().toISOString().slice(0, 10)}.json`
+const fileName = () => `united-freedom-shadows-${new Date().toISOString().slice(0, 10)}.json`
 
 export const ProgressPanel = ({ onClose }: { onClose: () => void }) => {
   const picker = useRef<HTMLInputElement>(null)

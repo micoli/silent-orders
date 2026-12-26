@@ -1,5 +1,5 @@
 {
-  "name": "silent-orders",
+  "name": "united-freedom-shadows",
   "private": true,
   "type": "module",
   "license": "MIT",
@@ -11,7 +11,7 @@
     "format": "biome check --write .",
     "test": "vitest run",
     "models": "node tools/props/main.ts",
-    "sounds": "docker build -t silent-orders-sounds tools/sounds && docker run --rm --network none -v \"$PWD/src/sound/lines.json:/lines.json:ro\" -v \"$PWD/public/sounds:/out\" silent-orders-sounds",
+    "sounds": "docker build -t united-freedom-shadows-sounds tools/sounds && docker run --rm --network none -v \"$PWD/src/sound/lines.json:/lines.json:ro\" -v \"$PWD/public/sounds:/out\" united-freedom-shadows-sounds",
     "playtest": "node tools/missions/play.mjs",
     "missions:make": "node tools/missions/make.mjs",
     "missions:build": "node tools/missions/build.mjs",

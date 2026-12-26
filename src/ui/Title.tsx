@@ -26,8 +26,9 @@ export const Title = ({ onPlay, onOperations, onTogether, onNews, onProgress, on
         <MuteButton />
       </div>
       <h1>
-        <span>Silent</span>
-        <span>Orders</span>
+        <span>United</span>
+        <span>Freedom</span>
+        <span>Shadows</span>
       </h1>
       <MainMenu
         entries={[

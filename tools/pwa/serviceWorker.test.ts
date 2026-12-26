@@ -7,7 +7,7 @@ import { filesToKeep, workerFor } from './serviceWorker.ts'
 let dir: string
 
 beforeEach(() => {
-  dir = mkdtempSync(join(tmpdir(), 'silent-orders-'))
+  dir = mkdtempSync(join(tmpdir(), 'united-freedom-shadows-'))
   mkdirSync(join(dir, 'models'))
   for (const file of ['index.html', 'models/van.glb', 'version.json', 'sw.js']) writeFileSync(join(dir, file), file)
 })

@@ -1,6 +1,6 @@
 # A new repository on the shared network package
 
-Silent Orders starts from an empty repository that depends on `@micoli/p2p-game` for the network, and copies only the parts it needs of the engine and building editor of Heist City, itself derived from Masquerader. Heist City is the closer source: it already has patrols, routines, roles and per-player visibility.
+United Freedom Shadows starts from an empty repository that depends on `@micoli/p2p-game` for the network, and copies only the parts it needs of the engine and building editor of Heist City, itself derived from Masquerader. Heist City is the closer source: it already has patrols, routines, roles and per-player visibility.
 
 ## Considered Options
 

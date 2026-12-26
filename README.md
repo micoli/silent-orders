@@ -1,4 +1,4 @@
-# Silent Orders
+# United Freedom Shadows
 
 Real-time infiltration in the browser: one to six players lead a team of specialists through hand-made missions. Work in progress; see the [specification](docs/spec.md), the [playtest report](docs/playtest.md), the [glossary](GLOSSARY.md) and the [decisions](docs/adr).
 
