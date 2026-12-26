@@ -1,0 +1,102 @@
+{
+  "format": 1,
+  "id": "lake-villa",
+  "name": { "fr": "La villa du lac", "en": "The villa on the lake" },
+  "era": "cold-war",
+  "ground": "grass",
+  "light": "dusk",
+  "width": 46,
+  "height": 30,
+  "rank": 4,
+  "briefing": {
+    "fr": "Lac de Côme, 1961. Le banquier de l’Organisation ne quitte plus son île. On y vient en vedette, sur invitation. Ou à la nage.",
+    "en": "Lake Como, 1961. The banker of the Organisation never leaves his island. Guests come by motorboat, when invited. Others can swim."
+  },
+  "par": 120,
+  "team": [
+    { "specialist": "diver", "start": { "level": 0, "x": 3, "y": 25 } },
+    { "specialist": "spy", "start": { "level": 0, "x": 3, "y": 27.5 } }
+  ],
+  "levels": [
+    {
+      "rooms": [{ "name": "villa", "shape": { "x": 20, "y": 11, "width": 8, "height": 6 }, "floor": "wood" }],
+      "surfaces": [
+        { "kind": "water", "shape": { "x": 8, "y": 3, "width": 29, "height": 5 } },
+        { "kind": "water", "shape": { "x": 8, "y": 20, "width": 29, "height": 6 } },
+        { "kind": "water", "shape": { "x": 8, "y": 8, "width": 9, "height": 12 } },
+        { "kind": "water", "shape": { "x": 31, "y": 8, "width": 6, "height": 12 } },
+        { "kind": "grass", "shape": { "x": 17, "y": 8, "width": 14, "height": 12 } }
+      ],
+      "doors": [{ "from": [23, 17], "to": [24.5, 17] }, { "from": [28, 13], "to": [28, 14.5] }],
+      "furniture": [
+        { "model": "statue", "x": 19, "y": 18.3, "turn": 0 },
+        { "model": "bench", "x": 26.5, "y": 18, "turn": 0 },
+        { "model": "hedge", "x": 19, "y": 9.5, "turn": 0 },
+        { "model": "hedge", "x": 23, "y": 9.5, "turn": 0 },
+        { "model": "boat", "x": 33, "y": 14, "turn": 0 },
+        { "model": "cottage", "x": 41, "y": 8, "turn": 0 },
+        { "model": "fountain", "x": 42, "y": 20, "turn": 0 },
+        { "model": "armchair", "x": 24.35, "y": 11.55, "turn": 0 },
+        { "model": "cabinet", "x": 25.3, "y": 11.4, "turn": 0 },
+        { "model": "plant", "x": 26.2, "y": 16.6, "turn": 2 },
+        { "model": "sofa", "x": 20.55, "y": 14.95, "turn": 3 },
+        { "model": "big-table", "x": 24, "y": 14.5, "turn": 2 },
+        { "model": "tree", "x": 43.5, "y": 27, "turn": 0 },
+        { "model": "tree", "x": 6.5, "y": 11, "turn": 0 },
+        { "model": "tree", "x": 8, "y": 2.5, "turn": 2 },
+        { "model": "tree", "x": 44, "y": 2.5, "turn": 3 },
+        { "model": "tree", "x": 30, "y": 27, "turn": 1 },
+        { "model": "tree", "x": 6.5, "y": 16.5, "turn": 2 },
+        { "model": "tree", "x": 18, "y": 27, "turn": 2 },
+        { "model": "tree", "x": 10.5, "y": 28.5, "turn": 3 },
+        { "model": "tree", "x": 2, "y": 16.5, "turn": 0 },
+        { "model": "tree", "x": 2.5, "y": 11, "turn": 2 },
+        { "model": "bush", "x": 37.5, "y": 9, "turn": 1 },
+        { "model": "bush", "x": 41.5, "y": 25, "turn": 0 },
+        { "model": "bush", "x": 45, "y": 19.5, "turn": 0 },
+        { "model": "bush", "x": 3, "y": 14.5, "turn": 2 },
+        { "model": "bush", "x": 21, "y": 29, "turn": 3 },
+        { "model": "bush", "x": 4.5, "y": 25.5, "turn": 1 },
+        { "model": "bush", "x": 5.5, "y": 21.5, "turn": 0 },
+        { "model": "bush", "x": 42.5, "y": 15, "turn": 3 },
+        { "model": "rock", "x": 3, "y": 18.5, "turn": 3 },
+        { "model": "rock", "x": 15.5, "y": 28, "turn": 3 },
+        { "model": "rock", "x": 41.5, "y": 1, "turn": 2 },
+        { "model": "rock", "x": 19, "y": 29, "turn": 2 },
+        { "model": "hedge", "x": 43, "y": 11, "turn": 2 },
+        { "model": "hedge", "x": 1.5, "y": 9, "turn": 0 },
+        { "model": "hedge", "x": 6.5, "y": 1.5, "turn": 3 }
+      ]
+    }
+  ],
+  "guards": [
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 18.5, "y": 19.3, "wait": 7 }, { "level": 0, "x": 29.5, "y": 19.3, "wait": 7 }],
+      "followers": 0
+    },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 30, "y": 12, "wait": 0, "facing": 0 }], "followers": 0 },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 39, "y": 4, "wait": 2 }, { "level": 0, "x": 39, "y": 25, "wait": 2 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 10, "y": 1.5, "wait": 3 }, { "level": 0, "x": 35, "y": 1.5, "wait": 3 }],
+      "followers": 0
+    }
+  ],
+  "alarms": [{ "level": 0, "x": 29.5, "y": 10 }],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre les comptes", "en": "Take the ledgers" },
+      "optional": false,
+      "item": "documents",
+      "at": { "level": 0, "x": 21.5, "y": 12.5 }
+    },
+    { "kind": "quiet", "name": { "fr": "Aucune alarme", "en": "No alarm" }, "optional": true }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 1.5, "y": 2, "width": 4, "height": 4 } }
+}

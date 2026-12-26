@@ -1,0 +1,241 @@
+{
+  "id": "lake-villa",
+  "name": {
+    "fr": "La villa du lac",
+    "en": "The villa on the lake"
+  },
+  "era": "cold-war",
+  "ground": "grass",
+  "light": "dusk",
+  "width": 46,
+  "height": 30,
+  "briefing": {
+    "fr": "Lac de Côme, 1961. Le banquier de l’Organisation ne quitte plus son île. On y vient en vedette, sur invitation. Ou à la nage.",
+    "en": "Lake Como, 1961. The banker of the Organisation never leaves his island. Guests come by motorboat, when invited. Others can swim."
+  },
+  "team": [
+    {
+      "specialist": "diver",
+      "start": {
+        "level": 0,
+        "x": 3,
+        "y": 25
+      }
+    },
+    {
+      "specialist": "spy",
+      "start": {
+        "level": 0,
+        "x": 3,
+        "y": 27.5
+      }
+    }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        {
+          "type": "home",
+          "name": "villa",
+          "shape": {
+            "x": 20,
+            "y": 11,
+            "width": 8,
+            "height": 6
+          }
+        }
+      ],
+      "surfaces": [
+        {
+          "kind": "water",
+          "shape": {
+            "x": 8,
+            "y": 3,
+            "width": 29,
+            "height": 23
+          }
+        },
+        {
+          "kind": "grass",
+          "shape": {
+            "x": 17,
+            "y": 8,
+            "width": 14,
+            "height": 12
+          }
+        }
+      ],
+      "doors": [
+        {
+          "from": [23, 17],
+          "to": [24.5, 17]
+        },
+        {
+          "from": [28, 13],
+          "to": [28, 14.5]
+        }
+      ],
+      "furniture": [
+        {
+          "model": "statue",
+          "x": 19,
+          "y": 18.3
+        },
+        {
+          "model": "bench",
+          "x": 26.5,
+          "y": 18
+        },
+        {
+          "model": "hedge",
+          "x": 19,
+          "y": 9.5
+        },
+        {
+          "model": "hedge",
+          "x": 23,
+          "y": 9.5
+        },
+        {
+          "model": "boat",
+          "x": 33,
+          "y": 14
+        },
+        {
+          "model": "cottage",
+          "x": 41,
+          "y": 8
+        },
+        {
+          "model": "fountain",
+          "x": 42,
+          "y": 20
+        }
+      ],
+      "scatter": [
+        {
+          "model": "tree",
+          "count": 10
+        },
+        {
+          "model": "bush",
+          "count": 8
+        },
+        {
+          "model": "rock",
+          "count": 4
+        },
+        {
+          "model": "hedge",
+          "count": 3
+        }
+      ]
+    }
+  ],
+  "guards": [
+    {
+      "kind": "patroller",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 18.5,
+          "y": 19.3,
+          "wait": 7
+        },
+        {
+          "level": 0,
+          "x": 29.5,
+          "y": 19.3,
+          "wait": 7
+        }
+      ]
+    },
+    {
+      "kind": "sentry",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 30,
+          "y": 12,
+          "wait": 0,
+          "facing": 0
+        }
+      ]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 39,
+          "y": 4,
+          "wait": 2
+        },
+        {
+          "level": 0,
+          "x": 39,
+          "y": 25,
+          "wait": 2
+        }
+      ]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 10,
+          "y": 1.5,
+          "wait": 3
+        },
+        {
+          "level": 0,
+          "x": 35,
+          "y": 1.5,
+          "wait": 3
+        }
+      ]
+    }
+  ],
+  "alarms": [
+    {
+      "level": 0,
+      "x": 29.5,
+      "y": 10
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": {
+        "fr": "Prendre les comptes",
+        "en": "Take the ledgers"
+      },
+      "item": "documents",
+      "at": {
+        "level": 0,
+        "x": 21.5,
+        "y": 12.5
+      }
+    }
+  ],
+  "extraction": {
+    "level": 0,
+    "shape": {
+      "x": 1.5,
+      "y": 2,
+      "width": 4,
+      "height": 4
+    }
+  },
+  "walkthrough": [
+    {
+      "who": "diver",
+      "drown": 0
+    },
+    {
+      "who": "diver",
+      "take": 0
+    }
+  ]
+}

@@ -44,6 +44,39 @@
         "down": [["Boss... I'm *down*...", "fading"]],
         "done": [["*Ha!* All done!", "eager"]]
       }
+    },
+    "marksman": {
+      "voice": "bm_george",
+      "lines": {
+        "select": [["*Steady*.", "firm"], ["I have a clear *view*.", "ready"], ["*Go* on.", "ready"]],
+        "accept": [["In my *sights*.", "firm"], ["*Understood*.", "firm"], ["One *breath*.", "firm"], ["*Very* well.", "firm"]],
+        "refuse": [["No *shot*.", "flat"], ["Not from *here*.", "doubtful"], ["*Negative*.", "flat"]],
+        "hurt": [["*Ah!* They found me!", "hurt"], ["I'm *hit!*", "hurt"]],
+        "down": [["I can't... hold the *rifle*...", "fading"]],
+        "done": [["*Secured*.", "firm"]]
+      }
+    },
+    "diver": {
+      "voice": "am_michael",
+      "lines": {
+        "select": [["Water's *fine*.", "playful"], ["*Ready* to dive.", "ready"], ["*Yeah*?", "ready"]],
+        "accept": [["Going *under*.", "firm"], ["*Aye*.", "firm"], ["*Deep* breath.", "eager"], ["*Smooth* sailing.", "playful"]],
+        "refuse": [["Too *shallow*.", "doubtful"], ["*No* good.", "flat"], ["*Can't*.", "flat"]],
+        "hurt": [["*Ah!* That stings!", "hurt"], ["I'm *hit!* Need cover!", "hurt"]],
+        "down": [["I'm *sinking*... help...", "fading"]],
+        "done": [["*Hauled* it in.", "eager"]]
+      }
+    },
+    "technician": {
+      "voice": "bm_fable",
+      "lines": {
+        "select": [["*Tools* are ready.", "ready"], ["What needs *fixing*?", "playful"], ["*Listening*.", "ready"]],
+        "accept": [["*Child's* play.", "playful"], ["Give me a *second*.", "firm"], ["*Right* away.", "eager"], ["I *see* it.", "firm"]],
+        "refuse": [["That won't *work*.", "doubtful"], ["*No* power there.", "flat"], ["*Nope*.", "flat"]],
+        "hurt": [["*Ow!* I'm hit!", "hurt"], ["*Ah!* Get them off me!", "hurt"]],
+        "down": [["System... *down*...", "fading"]],
+        "done": [["*Got* it. All mine.", "eager"]]
+      }
     }
   },
   "guards": {

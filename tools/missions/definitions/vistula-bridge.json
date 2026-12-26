@@ -1,0 +1,246 @@
+{
+  "id": "vistula-bridge",
+  "name": {
+    "fr": "Le pont de la Vistule",
+    "en": "The Vistula bridge"
+  },
+  "era": "1943",
+  "ground": "grass",
+  "light": "dusk",
+  "width": 48,
+  "height": 30,
+  "briefing": {
+    "fr": "Pologne, 1943. Le carnet du chiffre dort au poste, de l’autre côté du seul pont. Une sentinelle le tient sous son regard. D’ici, un bon fusil la touche.",
+    "en": "Poland, 1943. The codebook sleeps in the guard post, across the only bridge. One sentry never takes his eyes off it. From here, a good rifle can reach him."
+  },
+  "team": [
+    {
+      "specialist": "marksman",
+      "start": {
+        "level": 0,
+        "x": 3,
+        "y": 20
+      }
+    },
+    {
+      "specialist": "infiltrator",
+      "start": {
+        "level": 0,
+        "x": 3,
+        "y": 23
+      }
+    }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        {
+          "type": "office",
+          "name": "guard post",
+          "shape": {
+            "x": 32,
+            "y": 17,
+            "width": 8,
+            "height": 6
+          }
+        }
+      ],
+      "surfaces": [
+        {
+          "kind": "water",
+          "shape": {
+            "x": 20,
+            "y": 0,
+            "width": 5,
+            "height": 30
+          }
+        },
+        {
+          "kind": "road",
+          "shape": {
+            "x": 0,
+            "y": 14,
+            "width": 48,
+            "height": 3
+          }
+        }
+      ],
+      "doors": [
+        {
+          "from": [35, 17],
+          "to": [36.5, 17]
+        }
+      ],
+      "furniture": [
+        {
+          "model": "truck",
+          "x": 30.5,
+          "y": 10.5,
+          "turn": 1
+        },
+        {
+          "model": "crate-stack",
+          "x": 26.5,
+          "y": 12
+        },
+        {
+          "model": "sandbags",
+          "x": 27,
+          "y": 18
+        },
+        {
+          "model": "logs",
+          "x": 10,
+          "y": 12
+        },
+        {
+          "model": "big-rock",
+          "x": 13,
+          "y": 20
+        },
+        {
+          "model": "cottage",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "model": "signpost",
+          "x": 18.5,
+          "y": 13
+        },
+        {
+          "model": "well",
+          "x": 42,
+          "y": 12
+        }
+      ],
+      "scatter": [
+        {
+          "model": "tree",
+          "count": 12
+        },
+        {
+          "model": "bush",
+          "count": 8
+        },
+        {
+          "model": "rock",
+          "count": 5
+        },
+        {
+          "model": "logs",
+          "count": 2
+        }
+      ]
+    }
+  ],
+  "guards": [
+    {
+      "kind": "sentry",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 28,
+          "y": 15.5,
+          "wait": 0,
+          "facing": 180
+        }
+      ]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 34,
+          "y": 7,
+          "wait": 2
+        },
+        {
+          "level": 0,
+          "x": 45,
+          "y": 7,
+          "wait": 2
+        }
+      ]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 31,
+          "y": 26,
+          "wait": 3
+        },
+        {
+          "level": 0,
+          "x": 44,
+          "y": 26,
+          "wait": 3
+        }
+      ]
+    },
+    {
+      "kind": "sentry",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 43,
+          "y": 20,
+          "wait": 0,
+          "facing": 0
+        }
+      ]
+    }
+  ],
+  "reinforcements": {
+    "entry": {
+      "level": 0,
+      "x": 47,
+      "y": 15.5
+    },
+    "count": 3
+  },
+  "alarms": [
+    {
+      "level": 0,
+      "x": 41,
+      "y": 15
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": {
+        "fr": "Voler le carnet du chiffre",
+        "en": "Steal the codebook"
+      },
+      "item": "codebook",
+      "at": {
+        "level": 0,
+        "x": 38,
+        "y": 21
+      }
+    }
+  ],
+  "extraction": {
+    "level": 0,
+    "shape": {
+      "x": 1.5,
+      "y": 2,
+      "width": 4,
+      "height": 4
+    }
+  },
+  "walkthrough": [
+    {
+      "who": "marksman",
+      "snipe": 0
+    },
+    {
+      "who": "infiltrator",
+      "take": 0
+    }
+  ]
+}

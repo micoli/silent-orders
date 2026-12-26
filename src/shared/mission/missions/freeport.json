@@ -1,0 +1,111 @@
+{
+  "format": 1,
+  "id": "freeport",
+  "name": { "fr": "Le port franc", "en": "The freeport" },
+  "era": "2020s",
+  "ground": "concrete",
+  "light": "night",
+  "width": 50,
+  "height": 32,
+  "rank": 25,
+  "briefing": {
+    "fr": "Genève, aujourd’hui. Un tableau volé attend son acheteur dans un entrepôt du port franc. La caméra de la porte ne cligne jamais des yeux. Son câble, lui, passe à portée de main.",
+    "en": "Geneva, today. A stolen painting waits for its buyer in a freeport warehouse. The camera at the door never blinks. Its cable, though, runs within arm’s reach."
+  },
+  "par": 120,
+  "team": [
+    { "specialist": "technician", "start": { "level": 0, "x": 3, "y": 28 } },
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 5, "y": 29.5 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "name": "storage", "shape": { "x": 22, "y": 7, "width": 12, "height": 8 }, "floor": "wood" },
+        { "name": "customs", "shape": { "x": 6, "y": 6, "width": 7, "height": 6 }, "floor": "wood" }
+      ],
+      "surfaces": [{ "kind": "road", "shape": { "x": 0, "y": 22, "width": 50, "height": 4 } }],
+      "doors": [
+        { "from": [27.5, 15], "to": [29, 15] },
+        { "from": [22, 10], "to": [22, 11.5], "locked": true },
+        { "from": [13, 8], "to": [13, 9.5] }
+      ],
+      "furniture": [
+        { "model": "container", "x": 40, "y": 8, "turn": 1 },
+        { "model": "container", "x": 43.5, "y": 8, "turn": 1 },
+        { "model": "container", "x": 40, "y": 16, "turn": 0 },
+        { "model": "forklift", "x": 37, "y": 18, "turn": 0 },
+        { "model": "container", "x": 12, "y": 17, "turn": 0 },
+        { "model": "van", "x": 18, "y": 20, "turn": 0 },
+        { "model": "hvac", "x": 20, "y": 6, "turn": 0 },
+        { "model": "planter", "x": 32, "y": 17, "turn": 0 },
+        { "model": "display-case", "x": 23.4, "y": 7.55, "turn": 0 },
+        { "model": "display-case", "x": 26.05, "y": 7.55, "turn": 0 },
+        { "model": "plant", "x": 27.2, "y": 7.4, "turn": 0 },
+        { "model": "bench", "x": 33.6, "y": 9.05, "turn": 1 },
+        { "model": "plant", "x": 33.6, "y": 11.75, "turn": 1 },
+        { "model": "display-case", "x": 33.45, "y": 13.8, "turn": 1 },
+        { "model": "bench", "x": 23.25, "y": 14.6, "turn": 2 },
+        { "model": "plant", "x": 25.9, "y": 14.6, "turn": 2 },
+        { "model": "plant", "x": 30.9, "y": 14.6, "turn": 2 },
+        { "model": "display-case", "x": 24.5, "y": 12, "turn": 3 },
+        { "model": "display-case", "x": 30, "y": 10.5, "turn": 1 },
+        { "model": "display-case", "x": 27.5, "y": 10.5, "turn": 1 },
+        { "model": "lockers", "x": 7.4, "y": 6.4, "turn": 0 },
+        { "model": "shelf", "x": 11.85, "y": 6.35, "turn": 0 },
+        { "model": "plant", "x": 6.65, "y": 11.6, "turn": 2 },
+        { "model": "board", "x": 11.85, "y": 11.7, "turn": 2 },
+        { "model": "board", "x": 6.3, "y": 8.45, "turn": 3 },
+        { "model": "desk", "x": 9.5, "y": 9.5, "turn": 0 },
+        { "model": "crate", "x": 1.5, "y": 16.5, "turn": 0 },
+        { "model": "crate", "x": 29, "y": 27.5, "turn": 1 },
+        { "model": "crate", "x": 33.5, "y": 20.5, "turn": 1 },
+        { "model": "crate", "x": 15, "y": 27.5, "turn": 0 },
+        { "model": "crate", "x": 2, "y": 31, "turn": 0 },
+        { "model": "lamppost", "x": 3.5, "y": 12.5, "turn": 1 },
+        { "model": "lamppost", "x": 40.5, "y": 29.5, "turn": 0 },
+        { "model": "lamppost", "x": 13, "y": 27.5, "turn": 3 },
+        { "model": "lamppost", "x": 24.5, "y": 21.5, "turn": 3 },
+        { "model": "pallet", "x": 20.5, "y": 27, "turn": 3 },
+        { "model": "pallet", "x": 32.5, "y": 5.5, "turn": 0 },
+        { "model": "pallet", "x": 29, "y": 5.5, "turn": 0 },
+        { "model": "pallet", "x": 20, "y": 12.5, "turn": 2 },
+        { "model": "traffic-cone", "x": 22.5, "y": 18, "turn": 2 },
+        { "model": "traffic-cone", "x": 31, "y": 2.5, "turn": 2 },
+        { "model": "traffic-cone", "x": 20.5, "y": 10, "turn": 2 },
+        { "model": "traffic-cone", "x": 36.5, "y": 29, "turn": 2 }
+      ]
+    }
+  ],
+  "guards": [
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 16, "y": 19, "wait": 2 }, { "level": 0, "x": 36, "y": 19, "wait": 2 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 36.5, "y": 5, "wait": 2 }, { "level": 0, "x": 36, "y": 17, "wait": 2 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 17, "y": 4, "wait": 3 }, { "level": 0, "x": 33, "y": 4, "wait": 3 }],
+      "followers": 0
+    },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 45, "y": 20, "wait": 0, "facing": 180 }], "followers": 0 }
+  ],
+  "cameras": [{ "level": 0, "x": 25, "y": 15.3, "facing": 50, "sweep": 0 }],
+  "alarms": [{ "level": 0, "x": 35, "y": 15.8 }],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Reprendre le tableau", "en": "Take the painting back" },
+      "optional": false,
+      "item": "painting",
+      "at": { "level": 0, "x": 32, "y": 9 }
+    },
+    { "kind": "quiet", "name": { "fr": "Aucune alarme", "en": "No alarm" }, "optional": true }
+  ],
+  "reinforcements": { "entry": { "level": 0, "x": 49, "y": 24 }, "count": 4 },
+  "extraction": { "level": 0, "shape": { "x": 43, "y": 27, "width": 5, "height": 4 } }
+}

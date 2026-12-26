@@ -11,9 +11,9 @@ Real-time infiltration in the browser, in the spirit of the Commandos series, wi
 
 ## First version
 
-A hundred and twenty-six missions and a training yard, over the three eras, with three specialists (infiltrator, spy, sapper), up to three levels, one to three players. It was first planned with the Cold War pilot mission alone.
+A hundred and thirty-five missions and a training yard, over the three eras, with the six specialists, up to three levels, one to three players. It was first planned with the Cold War pilot mission alone.
 
-Out of scope: the marksman, the diver and the technician (specified in [specialists.md](specialists.md)), swimming, driving by the team, dogs, sweeping searchlights, microphones, escorting, progression, sharing missions between players.
+Out of scope: boats, driving by the team, dogs, sweeping searchlights, microphones, escorting, progression, sharing missions between players.
 
 ## Specialists
 
@@ -23,6 +23,11 @@ Out of scope: the marksman, the diver and the technician (specified in [speciali
 | Infiltrator | Knife (silent, lethal), stun (90 s), tie up a stunned guard (3 s), carry and hide a body, climb marked walls |
 | Spy | Take the uniform of a body, hold a guard's attention by talking, make a guard look elsewhere |
 | Sapper | Cut a fence, set a trap that silently takes down the guard who steps on it, set a timed charge, throw a grenade |
+| Marksman | Shoot one guard dead from up to 24 cells, in sight and without moving, with 4 cartridges; discovers guards from 28 cells |
+| Technician | Disable an alarm, a camera or the lock of a door, in 3 s and without a noise |
+| Diver | Swim, dive for 15 s without being seen, drown a guard on the bank without leaving a body |
+
+The last three are detailed in [specialists.md](specialists.md).
 
 A specialist out of health is down for 60 s, during which a teammate can revive them. Past that they die and the mission fails.
 
@@ -70,7 +75,7 @@ Kept in a single rules file and tuned by playing.
 | Speed of a drone, calm / alert | 2 / 3 cells a second |
 | Full detection | 0.5 s near, 2 s far |
 | Search | 30 s |
-| Noise, walk / run / cry of a tied guard / pistol | 2 (nothing in between) / 5 / 10 / 15 cells |
+| Noise, walk / run / cry of a tied guard / rifle of the marksman / pistol | 2 (nothing in between) / 5 / 10 / 10 / 15 cells |
 | Officer exposing the spy | 4 cells, 2 s |
 
 ## Playing together
@@ -144,7 +149,7 @@ Every mission is proved winnable by one person before it is accepted: a simulate
 
 The debrief shows time, alarms, guards taken down and named saves, with three medals: fast, ghost, no death. Nothing is unlocked.
 
-### The hundred and twenty-six missions
+### The hundred and thirty-five missions
 
 They are numbered by growing difficulty over all eras, and listed era by era. How forgiving each one was to the simulated player is in [the playtest report](playtest.md).
 
@@ -192,7 +197,7 @@ Each step is playable and checked on a phone.
 5. The three specialists, plans, saves.
 6. Playing together: sharing specialists, host migration.
 7. Pilot mission with editor point 5, debrief, medals.
-8. Missions of growing difficulty, each proved winnable alone: twenty at first, a hundred and twenty-six now.
+8. Missions of growing difficulty, each proved winnable alone: twenty at first, a hundred and thirty-five now.
 
 Step 1 is done: the prototype, kept on the branch `prototype/stealth-touch`, was approved on 2026-12-25, which settles the controls above. Two of its answers changed this document: cones shown for all guards, and the sealed extraction.
 

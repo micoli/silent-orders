@@ -11,7 +11,7 @@ const ROUGH_ROUNDS = 5
 const MILDER = [0, 0.3, 0.6]
 const SEEDS = [1, 2]
 const EXIT = 4.5
-const GUARD_STEPS = ['stun', 'knife', 'uniform', 'hide']
+const GUARD_STEPS = ['stun', 'knife', 'uniform', 'hide', 'snipe', 'drown']
 
 const attempt = async (pool, id, tweak) => {
   let score = 0

@@ -1,11 +1,14 @@
 import { distance, insidePolygon } from '../shared/geometry/polygon'
 import { lerp } from '../shared/geometry/segment'
 import { spotsAround } from '../shared/mission/check'
-import { cutAt, type Mission, NODE_STEP, withCut } from '../shared/mission/compile'
+import { cutAt, type Mission, NODE_STEP, withCut, withUnlocked } from '../shared/mission/compile'
 import type { SpecialistKind, Spot } from '../shared/mission/schema'
-import { findPath } from '../shared/space/path'
+import { findPath, type Ways, watersAround } from '../shared/space/path'
+import { canSee } from '../shared/space/sight'
 import { guardsOf } from '../shared/world/guard'
-import { ARM_REACH } from '../shared/world/rules'
+import { ARM_REACH, DROWN_REACH, RIFLE } from '../shared/world/rules'
+import { chestAt, waysOf } from '../shared/world/specialist'
+import { placeOf } from './devices'
 import type { Step, Walkthrough } from './walkthrough'
 
 export interface Route {
@@ -14,7 +17,7 @@ export interface Route {
   who: SpecialistKind
   // Every half cell, empty when there is no way.
   spots: Spot[]
-  // The map at that moment, with its fences cut.
+  // The map at that moment, with its fences cut and its doors unlocked.
   mission: Mission
 }
 
@@ -24,6 +27,8 @@ const nodesWhere = ({ levels, columns }: Mission, level: number, isFine: (spot: 
   Array.from(levels[level]!.free, (free, i) => ({ free, level, x: (i % columns) * NODE_STEP, y: Math.floor(i / columns) * NODE_STEP }))
     .filter(({ free, ...spot }) => free && isFine(spot))
     .map(({ level, x, y }) => ({ level, x, y }))
+
+const patrolOf = (mission: Mission, guard: number): Spot[] => guardsOf(mission)[guard]?.patrol ?? []
 
 // Where a step can be done, or where the mission can be left without a step.
 export const goalsOf = (mission: Mission, step: Step | undefined): Spot[] => {
@@ -37,15 +42,24 @@ export const goalsOf = (mission: Mission, step: Step | undefined): Spot[] => {
     const spot = spotAt('go' in step ? step.go : 'hide' in step ? step.at : step.cut)
     return nodesWhere(mission, spot.level, (each) => distance(each, spot) <= ('cut' in step ? ARM_REACH : NODE_STEP))
   }
+  if ('disable' in step) {
+    const spot = placeOf(mission, step.disable)
+    return nodesWhere(mission, spot.level, (each) => distance(each, spot) <= ARM_REACH)
+  }
+  if ('drown' in step) return patrolOf(mission, step.drown).flatMap((stop) => watersAround(mission, stop, DROWN_REACH))
+  if ('snipe' in step) {
+    return patrolOf(mission, step.snipe).flatMap((stop) =>
+      nodesWhere(mission, stop.level, (each) => distance(each, stop) <= RIFLE.reach && canSee(mission, chestAt(each), chestAt(stop))),
+    )
+  }
   const id = 'stun' in step ? step.stun : 'knife' in step ? step.knife : 'uniform' in step ? step.uniform : 0
-  const patrol = guardsOf(mission)[id]?.patrol ?? []
-  return patrol.flatMap(({ level, x, y }) => nodesWhere(mission, level, (each) => distance(each, { x, y }) <= 1))
+  return patrolOf(mission, id).flatMap(({ level, x, y }) => nodesWhere(mission, level, (each) => distance(each, { x, y }) <= 1))
 }
 
-export const wayBetween = (mission: Mission, from: Spot, to: Spot, climbs: boolean): Spot[] => {
+export const wayBetween = (mission: Mission, from: Spot, to: Spot, ways: Ways): Spot[] => {
   const spots: Spot[] = []
   let last = from
-  for (const leg of findPath(mission, from, to, climbs)) {
+  for (const leg of findPath(mission, from, to, ways)) {
     const { level } = leg.to
     const parts = leg.link ? 1 : Math.max(1, Math.ceil(distance(last, leg.to) / NODE_STEP))
     for (let i = 1; i <= parts; i++) spots.push({ level, ...lerp(last, leg.to, i / parts) })
@@ -57,13 +71,14 @@ export const wayBetween = (mission: Mission, from: Spot, to: Spot, climbs: boole
 const closestTo = (from: Spot, spots: Spot[]): Spot | undefined =>
   spots.toSorted((a, b) => distance(a, from) - distance(b, from) || a.x - b.x)[0]
 
-const afterCut = (mission: Mission, step: Step): Mission => {
+const afterStep = (mission: Mission, step: Step): Mission => {
+  if ('disable' in step && 'lock' in step.disable) return withUnlocked(mission, step.disable.lock)
   const cut = 'cut' in step && cutAt(mission, spotAt(step.cut))
   return cut ? withCut(mission, cut) : mission
 }
 
-// The map once these steps are done, with their fences cut.
-export const missionAfter = (mission: Mission, steps: Walkthrough): Mission => steps.reduce(afterCut, mission)
+// The map once these steps are done, with their fences cut and their doors unlocked.
+export const missionAfter = (mission: Mission, steps: Walkthrough): Mission => steps.reduce(afterStep, mission)
 
 // The most direct ways through a walkthrough, whatever the guards do.
 export const routesOf = (start: Mission, steps: Walkthrough): Route[] => {
@@ -72,14 +87,14 @@ export const routesOf = (start: Mission, steps: Walkthrough): Route[] => {
   const walk = (who: SpecialistKind, step: number): Route => {
     const from = places.get(who)!
     const goal = closestTo(from, goalsOf(mission, steps[step]))
-    const spots = goal ? wayBetween(mission, from, goal, who === 'infiltrator') : []
+    const spots = goal ? wayBetween(mission, from, goal, waysOf({ kind: who, carrying: null })) : []
     places.set(who, spots.at(-1) ?? from)
     return { step, who, spots, mission }
   }
   const routes = steps.flatMap((step, i) => {
     if (!places.has(step.who)) return []
     const route = walk(step.who, i)
-    mission = afterCut(mission, step)
+    mission = afterStep(mission, step)
     return [route]
   })
   return [...routes, ...start.team.map(({ specialist }) => walk(specialist, steps.length))]

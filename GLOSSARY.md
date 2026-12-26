@@ -72,7 +72,7 @@ The specialist who lays traps and explosives and cuts fences.
 _Avoid_: Bomber, engineer
 
 **Diver**:
-The specialist who crosses water and handles boats.
+The specialist who swims, dives and drowns guards from the water.
 _Avoid_: Marine, swimmer
 
 **Spy**:
@@ -80,7 +80,7 @@ The specialist who wears disguises and distracts guards.
 _Avoid_: Infiltrator
 
 **Technician**:
-The specialist who handles vehicles, locks and alarms.
+The specialist who disables alarms, cameras and locks.
 _Avoid_: Driver, hacker, mechanic
 
 ### Setting
@@ -179,6 +179,18 @@ _Avoid_: Alert
 **Patrol**:
 The route a calm guard follows, with its stops.
 _Avoid_: Routine, path
+
+**Lock**:
+What keeps a door shut for everyone, guards included, until a technician disables it.
+_Avoid_: Key, code
+
+**Disabled**:
+Said of an alarm, a camera or a lock put out of use for good by a technician. Guards only find out about an alarm by reaching it.
+_Avoid_: Hacked, broken
+
+**Under water**:
+Said of a diver who dived: nobody notices them until they are out of air.
+_Avoid_: Hidden, submerged
 
 **Reinforcements**:
 The guards an alarm calls, who search where the threat was seen, then leave the map.

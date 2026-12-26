@@ -1,6 +1,7 @@
 import { CATALOG } from '../shared/mission/catalog'
 import { GUARDS, LINKS, SPECIALISTS, SURFACES } from '../shared/mission/schema'
 import { VEHICLES } from '../shared/mission/vehicles'
+import { CheckBox } from './CheckBox'
 import { Choice } from './Choice'
 import { CrewFields } from './CrewFields'
 import type { Element, Selection } from './elements'
@@ -36,6 +37,9 @@ export const Inspector = ({ selection: { list, index }, element, onChange, onRem
       )}
       {list === 'furniture' && (
         <NumberField label="Quarter turns" step={1} value={element.turn} onChange={(turn = 0) => set({ turn: (turn + 4) % 4 })} />
+      )}
+      {list === 'doors' && (
+        <CheckBox label="Locked" checked={!!element.locked} onChange={(locked) => set({ locked: locked || undefined })} />
       )}
       {list === 'links' && <Choice label="Kind" value={element.kind} values={LINKS} onChange={(kind) => set({ kind })} />}
       {list === 'team' && (

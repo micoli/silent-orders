@@ -1,0 +1,14 @@
+[
+  { "tick": 10, "who": "diver", "command": { "do": "walk", "to": { "level": 0, "x": 27.64, "y": 22.64 }, "running": false } },
+  { "tick": 263, "who": "diver", "command": { "do": "walk", "to": { "level": 0, "x": 29.53, "y": 20.57 }, "running": false } },
+  { "tick": 315, "who": "diver", "command": { "do": "drown", "target": { "guard": 0 } } },
+  { "tick": 336, "who": "diver", "command": { "do": "walk", "to": { "level": 0, "x": 22, "y": 13.39 }, "running": false } },
+  { "tick": 444, "who": "diver", "command": { "do": "take", "target": { "objective": 0 } } },
+  { "tick": 463, "who": "diver", "command": { "do": "walk", "to": { "level": 0, "x": 8.97, "y": 10.08 }, "running": false } },
+  { "tick": 716, "who": "diver", "command": { "do": "walk", "to": { "level": 0, "x": 7.48, "y": 8.53 }, "running": false } },
+  { "tick": 757, "who": "diver", "command": { "do": "walk", "to": { "level": 0, "x": 6.55, "y": 7.51 }, "running": false } },
+  { "tick": 783, "who": "diver", "command": { "do": "walk", "to": { "level": 0, "x": 4.91, "y": 6.07 }, "running": false } },
+  { "tick": 812, "who": "diver", "command": { "do": "crawl" } },
+  { "tick": 823, "who": "diver", "command": { "do": "walk", "to": { "level": 0, "x": 4.65, "y": 5.42 }, "running": false } },
+  { "tick": 849, "who": "spy", "command": { "do": "walk", "to": { "level": 0, "x": 3.9, "y": 5.45 }, "running": false } }
+]

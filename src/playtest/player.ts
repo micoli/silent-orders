@@ -1,16 +1,18 @@
 import { distance, insidePolygon } from '../shared/geometry/polygon'
 import { closestOn, edgesOf } from '../shared/geometry/segment'
-import { cutAt, footprintOf, type Mission, withCut } from '../shared/mission/compile'
+import { cutAt, footprintOf, type Mission, withCut, withUnlocked } from '../shared/mission/compile'
 import type { SpecialistKind, Spot } from '../shared/mission/schema'
+import { isInWater } from '../shared/space/path'
 import { canSee } from '../shared/space/sight'
-import { advance, sendTo } from '../shared/world/body'
+import { advance, heightOf, sendTo } from '../shared/world/body'
 import type { Ability, Command, Target } from '../shared/world/commands'
-import { ARM_REACH, CARRY_SPEED, CHARGE, CRAWL_SPEED, TAKE_REACH, TICK_SECONDS, WALK_SPEED } from '../shared/world/rules'
-import { chestAt, type Specialist } from '../shared/world/specialist'
+import { ARM_REACH, CHARGE, CHEST, DROWN_REACH, EYES, NOISE, RIFLE, TAKE_REACH, TICK_SECONDS } from '../shared/world/rules'
+import { chestAt, isLow, paceOf, type Specialist, waysOf } from '../shared/world/specialist'
 import { World } from '../shared/world/world'
-import { Forecast, FRAME } from './forecast'
+import { placeOf, targetOf } from './devices'
+import { Forecast, FRAME, type Look } from './forecast'
 import { type Phase, planWalk, type Waypoint } from './planner'
-import type { Step, Walkthrough } from './walkthrough'
+import type { Device, Step, Walkthrough } from './walkthrough'
 
 export interface Hand {
   // Seconds between deciding and clicking, at least and at most.
@@ -52,6 +54,10 @@ const LIMIT = 2400
 const SLACK = 0.25
 export const REST = 45
 const BLAST_SPARE = 1.5
+// How long they keep a guard in their sights, and what they leave between a shot and who could hear it.
+const AIMING = { seconds: 2.5, spare: 1 }
+
+const lookOf = (who: Specialist): Look => ({ crawling: isLow(who), uniform: who.carrying === null ? who.uniform : null })
 
 class GivenUp extends Error {
   constructor(
@@ -164,8 +170,10 @@ class Player {
       return
     }
     if ('uniform' in step) return this.reachBody(who, 'uniform', step.uniform)
+    if ('disable' in step) return this.disable(who, step.disable)
+    if ('snipe' in step) return this.act(who, 'snipe', { guard: step.snipe }, [this.sniping(step.snipe)], () => this.isDown(step.snipe))
+    if ('drown' in step) return this.drown(who, step.drown)
     const [ability, id] = 'stun' in step ? (['stun', step.stun] as const) : (['knife', step.knife] as const)
-    const isDown = () => this.guard(id).condition !== 'up'
     const behind: Phase = {
       towards: undefined,
       finish: (spot, from, to) => {
@@ -177,18 +185,77 @@ class Player {
         return null
       },
     }
-    return this.act(who, ability, { guard: id }, [behind], isDown)
+    return this.act(who, ability, { guard: id }, [behind], () => this.isDown(id))
+  }
+
+  // A drowned guard is gone.
+  private isDown(id: number): boolean {
+    return this.guard(id)?.condition !== 'up'
+  }
+
+  // From where the guard stays in sight for the time of a shot, out of earshot of the others.
+  private sniping(id: number): Phase {
+    const steps = Math.ceil(AIMING.seconds / FRAME)
+    const isHeard = (spot: Spot, time: number) =>
+      this.world.guards.some(({ id: other, machine }) => {
+        const guard = other === id || machine ? undefined : this.forecast.guardAt(other, time)
+        if (guard?.condition !== 'up') return false
+        return Math.hypot(distance(guard, spot), guard.z - heightOf(spot.level)) <= NOISE.rifle + AIMING.spare
+      })
+    const isSeen = (spot: Spot, time: number) => {
+      const guard = this.forecast.guardAt(id, time)
+      if (!guard || distance(guard, spot) > RIFLE.reach - SLACK) return false
+      const eye = { ...spot, z: heightOf(spot.level) + EYES.standing }
+      return canSee(this.world.mission, eye, { x: guard.x, y: guard.y, z: guard.z + CHEST.standing })
+    }
+    return {
+      finish: (spot, from, to) => {
+        let seen = 0
+        for (let time = from; time <= Math.min(to, from + 60); time += FRAME) {
+          seen = isSeen(spot, time) ? seen + 1 : 0
+          if (seen > steps && !isHeard(spot, time)) return time - steps * FRAME
+        }
+        return null
+      },
+    }
+  }
+
+  private drown(who: SpecialistKind, id: number): void {
+    const pulling: Phase = {
+      finish: (spot, from, to) => {
+        if (!isInWater(this.mission, spot)) return null
+        for (let time = from; time <= Math.min(to, from + 60); time += FRAME) {
+          const guard = this.forecast.guardAt(id, time)
+          if (guard?.level === spot.level && distance(guard, spot) <= DROWN_REACH - SLACK) return time
+        }
+        return null
+      },
+    }
+    this.act(who, 'drown', { guard: id }, [pulling], () => this.isDown(id))
+  }
+
+  private disable(who: SpecialistKind, device: Device): void {
+    const { mission } = this.world
+    const target = targetOf(mission, device)
+    const camera = 'guard' in target ? this.guard(target.guard) : undefined
+    const at = placeOf(mission, device)
+    const isClose = (spot: Spot) =>
+      spot.level === at.level && distance(spot, at) <= ARM_REACH - SLACK && (!camera || canSee(mission, chestAt(spot), camera))
+    const phase = this.acting(3.5, at, isClose)
+    const isDone = () => !this.world.targetsFor(who, 'disable').some((each) => JSON.stringify(each.target) === JSON.stringify(target))
+    const doing = 'lock' in device ? { ...phase, opens: withUnlocked(mission, device.lock) } : phase
+    this.act(who, 'disable', target, [doing, this.resting()], isDone)
   }
 
   private reachBody(who: SpecialistKind, ability: 'carry' | 'uniform', id: number): void {
-    const body = { ...this.guard(id) }
+    const body = { ...this.guard(id)! }
     const phase = this.acting(1.5, body, (spot) => spot.level === body.level && distance(spot, body) <= ARM_REACH - SLACK)
-    const isDone = () => (ability === 'carry' ? this.guard(id).carried : this.guard(id).stripped)
+    const isDone = () => (ability === 'carry' ? this.guard(id)!.carried : this.guard(id)!.stripped)
     this.act(who, ability, { guard: id }, ability === 'carry' ? [phase] : [phase, this.resting()], isDone)
   }
 
   private guard(id: number) {
-    return this.world.guards.find((guard) => guard.id === id)!
+    return this.world.guards.find((guard) => guard.id === id)
   }
 
   private specialist(kind: SpecialistKind): Specialist {
@@ -267,14 +334,7 @@ class Player {
   private planFor(who: Specialist, time: number, phases: Phase[], ahead = false): Waypoint[] | null {
     if (!this.forecast.holds(this.world)) this.forecast = new Forecast(this.mission, this.world, this.hand.caution)
     const walker = { ...who, carrying: who.carrying !== null, uniform: who.carrying === null ? who.uniform : null }
-    return planWalk(
-      this.world.mission,
-      this.forecast,
-      { ...walker, climbs: who.kind === 'infiltrator' && !walker.carrying },
-      time,
-      phases,
-      ahead,
-    )
+    return planWalk(this.world.mission, this.forecast, { ...walker, ways: waysOf(who) }, time, phases, ahead)
   }
 
   // The next click along a way: as far as one order goes without being noticed. Returns whether there was something to do or to wait for.
@@ -335,24 +395,27 @@ class Player {
 
   private isCalm(who: Specialist, crawling: boolean, seconds: number): boolean {
     const { time } = this.world
-    return this.forecast.safeAt(who, { ...who, crawling }).some(({ from, to }) => time >= from && time + seconds <= to)
+    return this.forecast
+      .safeAt(who, { ...lookOf(who), crawling: crawling || who.wet })
+      .some(({ from, to }) => time >= from && time + seconds <= to)
   }
 
   // When an order given now gets there, null when someone would notice on the way or before the moment planned there.
   private stroll(who: Specialist, goal: Spot, now: number, until: number): number | null {
     const body = structuredClone(who)
-    if (!sendTo(this.world.mission, body, goal, who.kind === 'infiltrator' && who.carrying === null)) return null
-    const speed = who.carrying !== null ? CARRY_SPEED : who.crawling ? CRAWL_SPEED : WALK_SPEED
-    const look = { crawling: who.crawling, uniform: who.carrying === null ? who.uniform : null }
+    if (!sendTo(this.world.mission, body, goal, waysOf(who))) return null
+    const { swims } = waysOf(who)
+    const look = lookOf(who)
     // Late already: they leave with no margin, unless a guard sees them anyway.
     const late = !this.forecast.isSafe(who, look, now)
     const seen = late && !this.forecast.isSafe(who, look, now, true)
     let arrival = now
     for (let time = now + FRAME; body.legs.length || time < Math.max(until, arrival + this.hand.reaction[1]); time += FRAME) {
       if (body.legs.length) arrival = time
-      advance(body, speed, FRAME)
+      advance(body, paceOf({ ...body, running: false }), FRAME)
+      if (swims) body.wet = isInWater(this.world.mission, body)
       const isLeaving = late && time < now + 1.5
-      if (!(seen && isLeaving) && !this.forecast.isSafe(body, look, time, isLeaving)) return null
+      if (!(seen && isLeaving) && !this.forecast.isSafe(body, lookOf(body), time, isLeaving)) return null
       if (time > now + 90) return null
     }
     return Math.max(arrival, until)
@@ -370,7 +433,7 @@ class Player {
     const { time } = this.world
     if (who.condition !== 'up' || who.legs.length || who.order) return false
     if (this.isCalm(who, who.crawling, notice)) return false
-    if (!who.crawling && who.carrying === null && this.isCalm(who, true, REST)) return this.click(kind, { do: 'crawl' })
+    if (!isLow(who) && who.carrying === null && this.isCalm(who, true, REST)) return this.click(kind, { do: 'crawl' })
     const way = [REST, REST / 4].reduce<Waypoint[] | null>((found, rest) => found ?? this.planFor(who, time + 0.4, [this.resting(undefined, rest)]), null) // biome-ignore format: a search
     if (!way) return false
     const change = way.findIndex(({ crawling }) => crawling !== who.crawling)

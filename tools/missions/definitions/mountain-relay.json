@@ -1,0 +1,271 @@
+{
+  "id": "mountain-relay",
+  "name": {
+    "fr": "Le relais d’altitude",
+    "en": "The mountain relay"
+  },
+  "era": "2020s",
+  "ground": "grass",
+  "light": "day",
+  "width": 48,
+  "height": 32,
+  "briefing": {
+    "fr": "Alpes, aujourd’hui. Un relais privé écoute les téléphones de la vallée. Un drone tourne au-dessus de la porte. Il ne se répare pas en vol.",
+    "en": "The Alps, today. A private relay listens to the phones of the valley. A drone circles over its door. It cannot be mended in flight."
+  },
+  "team": [
+    {
+      "specialist": "marksman",
+      "start": {
+        "level": 0,
+        "x": 3,
+        "y": 17
+      }
+    },
+    {
+      "specialist": "infiltrator",
+      "start": {
+        "level": 0,
+        "x": 3,
+        "y": 20
+      }
+    }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        {
+          "type": "tech",
+          "name": "relay",
+          "shape": {
+            "x": 26,
+            "y": 12,
+            "width": 9,
+            "height": 7
+          }
+        }
+      ],
+      "surfaces": [
+        {
+          "kind": "dirt",
+          "shape": {
+            "x": 36,
+            "y": 0,
+            "width": 4,
+            "height": 32
+          }
+        }
+      ],
+      "doors": [
+        {
+          "from": [26, 15],
+          "to": [26, 16.5]
+        }
+      ],
+      "furniture": [
+        {
+          "model": "antenna",
+          "x": 31,
+          "y": 8.5
+        },
+        {
+          "model": "satellite-dish",
+          "x": 37,
+          "y": 20
+        },
+        {
+          "model": "satellite-dish",
+          "x": 33,
+          "y": 21.5
+        },
+        {
+          "model": "big-rock",
+          "x": 12,
+          "y": 12
+        },
+        {
+          "model": "big-rock",
+          "x": 15,
+          "y": 22
+        },
+        {
+          "model": "hvac",
+          "x": 28,
+          "y": 20.2
+        },
+        {
+          "model": "rock",
+          "x": 20,
+          "y": 18
+        },
+        {
+          "model": "jeep",
+          "x": 41,
+          "y": 12
+        }
+      ],
+      "scatter": [
+        {
+          "model": "pine",
+          "count": 16
+        },
+        {
+          "model": "rock",
+          "count": 9
+        },
+        {
+          "model": "bush",
+          "count": 6
+        },
+        {
+          "model": "big-rock",
+          "count": 2
+        }
+      ]
+    }
+  ],
+  "guards": [
+    {
+      "kind": "patroller",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 38,
+          "y": 6,
+          "wait": 2
+        },
+        {
+          "level": 0,
+          "x": 38,
+          "y": 25,
+          "wait": 2
+        }
+      ]
+    },
+    {
+      "kind": "sentry",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 31,
+          "y": 24,
+          "wait": 0,
+          "facing": 90
+        }
+      ]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 22,
+          "y": 4,
+          "wait": 3
+        },
+        {
+          "level": 0,
+          "x": 36,
+          "y": 4,
+          "wait": 3
+        }
+      ]
+    },
+    {
+      "kind": "sentry",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 41,
+          "y": 20,
+          "wait": 0,
+          "facing": 0
+        }
+      ]
+    },
+    {
+      "kind": "officer",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 28,
+          "y": 13.7,
+          "wait": 5
+        },
+        {
+          "level": 0,
+          "x": 33.5,
+          "y": 17.7,
+          "wait": 5
+        }
+      ]
+    }
+  ],
+  "drones": [
+    {
+      "patrol": [
+        {
+          "level": 0,
+          "x": 22,
+          "y": 11,
+          "wait": 3
+        },
+        {
+          "level": 0,
+          "x": 22,
+          "y": 21,
+          "wait": 3
+        }
+      ]
+    }
+  ],
+  "reinforcements": {
+    "entry": {
+      "level": 0,
+      "x": 38,
+      "y": 31
+    },
+    "count": 3
+  },
+  "alarms": [
+    {
+      "level": 0,
+      "x": 24.5,
+      "y": 19
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": {
+        "fr": "Récupérer le disque des écoutes",
+        "en": "Recover the drive of recordings"
+      },
+      "item": "drive",
+      "at": {
+        "level": 0,
+        "x": 33,
+        "y": 14
+      }
+    }
+  ],
+  "extraction": {
+    "level": 0,
+    "shape": {
+      "x": 1.5,
+      "y": 26,
+      "width": 4,
+      "height": 4
+    }
+  },
+  "walkthrough": [
+    {
+      "who": "marksman",
+      "snipe": 5
+    },
+    {
+      "who": "infiltrator",
+      "take": 0
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "format": 1,
+  "id": "vistula-bridge",
+  "name": { "fr": "Le pont de la Vistule", "en": "The Vistula bridge" },
+  "era": "1943",
+  "ground": "grass",
+  "light": "dusk",
+  "width": 48,
+  "height": 30,
+  "rank": 2,
+  "briefing": {
+    "fr": "Pologne, 1943. Le carnet du chiffre dort au poste, de l’autre côté du seul pont. Une sentinelle le tient sous son regard. D’ici, un bon fusil la touche.",
+    "en": "Poland, 1943. The codebook sleeps in the guard post, across the only bridge. One sentry never takes his eyes off it. From here, a good rifle can reach him."
+  },
+  "par": 120,
+  "team": [
+    { "specialist": "marksman", "start": { "level": 0, "x": 3, "y": 20 } },
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 3, "y": 23 } }
+  ],
+  "levels": [
+    {
+      "rooms": [{ "name": "guard post", "shape": { "x": 32, "y": 17, "width": 8, "height": 6 }, "floor": "wood" }],
+      "surfaces": [
+        { "kind": "water", "shape": { "x": 20, "y": 0, "width": 5, "height": 14 } },
+        { "kind": "water", "shape": { "x": 20, "y": 17, "width": 5, "height": 13 } },
+        { "kind": "road", "shape": { "x": 0, "y": 14, "width": 48, "height": 3 } }
+      ],
+      "doors": [{ "from": [35, 17], "to": [36.5, 17] }],
+      "furniture": [
+        { "model": "truck", "x": 30.5, "y": 10.5, "turn": 1 },
+        { "model": "crate-stack", "x": 26.5, "y": 12, "turn": 0 },
+        { "model": "sandbags", "x": 27, "y": 18, "turn": 0 },
+        { "model": "logs", "x": 10, "y": 12, "turn": 0 },
+        { "model": "big-rock", "x": 13, "y": 20, "turn": 0 },
+        { "model": "cottage", "x": 6, "y": 7, "turn": 0 },
+        { "model": "signpost", "x": 18.5, "y": 13, "turn": 0 },
+        { "model": "well", "x": 42, "y": 12, "turn": 0 },
+        { "model": "safe", "x": 39.45, "y": 18.15, "turn": 1 },
+        { "model": "safe", "x": 39.45, "y": 19.15, "turn": 1 },
+        { "model": "board", "x": 39.7, "y": 21.55, "turn": 1 },
+        { "model": "safe", "x": 33, "y": 22.45, "turn": 2 },
+        { "model": "board", "x": 35.35, "y": 22.7, "turn": 2 },
+        { "model": "board", "x": 32.3, "y": 18.2, "turn": 3 },
+        { "model": "board", "x": 32.3, "y": 20.15, "turn": 3 },
+        { "model": "desk", "x": 35, "y": 19, "turn": 2 },
+        { "model": "tree", "x": 37.5, "y": 10, "turn": 0 },
+        { "model": "tree", "x": 32, "y": 2, "turn": 0 },
+        { "model": "tree", "x": 16.5, "y": 27.5, "turn": 2 },
+        { "model": "tree", "x": 26, "y": 21.5, "turn": 0 },
+        { "model": "tree", "x": 43.5, "y": 28.5, "turn": 3 },
+        { "model": "tree", "x": 32, "y": 8, "turn": 1 },
+        { "model": "tree", "x": 32.5, "y": 28, "turn": 3 },
+        { "model": "tree", "x": 31.5, "y": 6, "turn": 2 },
+        { "model": "tree", "x": 28, "y": 27.5, "turn": 2 },
+        { "model": "tree", "x": 28, "y": 26, "turn": 3 },
+        { "model": "tree", "x": 29, "y": 13, "turn": 1 },
+        { "model": "tree", "x": 19, "y": 1, "turn": 2 },
+        { "model": "bush", "x": 16, "y": 19, "turn": 3 },
+        { "model": "bush", "x": 6, "y": 24, "turn": 2 },
+        { "model": "bush", "x": 39, "y": 28, "turn": 0 },
+        { "model": "bush", "x": 10, "y": 6, "turn": 0 },
+        { "model": "bush", "x": 43, "y": 3, "turn": 0 },
+        { "model": "bush", "x": 17.5, "y": 5.5, "turn": 2 },
+        { "model": "bush", "x": 43, "y": 1, "turn": 1 },
+        { "model": "bush", "x": 16, "y": 3, "turn": 2 },
+        { "model": "rock", "x": 1, "y": 28, "turn": 3 },
+        { "model": "rock", "x": 47, "y": 22.5, "turn": 2 },
+        { "model": "rock", "x": 6.5, "y": 12, "turn": 3 },
+        { "model": "rock", "x": 16.5, "y": 25, "turn": 3 },
+        { "model": "rock", "x": 7.5, "y": 3.5, "turn": 3 },
+        { "model": "logs", "x": 9, "y": 21.5, "turn": 3 },
+        { "model": "logs", "x": 7.5, "y": 18, "turn": 3 }
+      ]
+    }
+  ],
+  "guards": [
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 28, "y": 15.5, "wait": 0, "facing": 180 }], "followers": 0 },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 34, "y": 7, "wait": 2 }, { "level": 0, "x": 45, "y": 7, "wait": 2 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 31, "y": 26, "wait": 3 }, { "level": 0, "x": 44, "y": 26, "wait": 3 }],
+      "followers": 0
+    },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 43, "y": 20, "wait": 0, "facing": 0 }], "followers": 0 }
+  ],
+  "alarms": [{ "level": 0, "x": 41, "y": 15 }],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Voler le carnet du chiffre", "en": "Steal the codebook" },
+      "optional": false,
+      "item": "codebook",
+      "at": { "level": 0, "x": 38, "y": 21 }
+    },
+    { "kind": "quiet", "name": { "fr": "Aucune alarme", "en": "No alarm" }, "optional": true }
+  ],
+  "reinforcements": { "entry": { "level": 0, "x": 47, "y": 15.5 }, "count": 3 },
+  "extraction": { "level": 0, "shape": { "x": 1.5, "y": 2, "width": 4, "height": 4 } }
+}

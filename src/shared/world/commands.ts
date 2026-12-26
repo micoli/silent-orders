@@ -1,16 +1,18 @@
 import { z } from 'zod'
 import { SPECIALISTS, type SpecialistKind } from '../mission/schema'
-import { ARM_REACH, type SUPPLIES, TAKE_REACH } from './rules'
+import { ARM_REACH, DROWN_REACH, RIFLE, type SUPPLIES, TAKE_REACH } from './rules'
 
 const spot = z.strictObject({ level: z.number().int().min(0).max(2), x: z.number().min(0).max(80), y: z.number().min(0).max(80) })
 
-export const ABILITY_NAMES = ['knife', 'stun', 'tie', 'carry', 'shoot', 'take', 'heal', 'revive', 'uniform', 'talk', 'stone', 'cut', 'trap', 'charge', 'grenade'] as const // biome-ignore format: a list
+export const ABILITY_NAMES = ['knife', 'stun', 'tie', 'carry', 'shoot', 'take', 'heal', 'revive', 'uniform', 'talk', 'stone', 'cut', 'trap', 'charge', 'grenade', 'snipe', 'disable', 'drown'] as const // biome-ignore format: a list
 export type Ability = (typeof ABILITY_NAMES)[number]
 
 const targetSchema = z.union([
   z.strictObject({ guard: z.number().int() }),
   z.strictObject({ teammate: z.enum(SPECIALISTS) }),
   z.strictObject({ objective: z.number().int().min(0) }),
+  z.strictObject({ alarm: z.number().int().min(0) }),
+  z.strictObject({ lock: z.number().int().min(0) }),
   z.strictObject({ at: spot }),
 ])
 export type Target = z.infer<typeof targetSchema>
@@ -28,7 +30,7 @@ export type Use = Extract<Command, { target: Target }>
 export interface AbilityRule {
   // The only specialist who has it, absent when all do.
   only?: SpecialistKind
-  on: 'guard' | 'teammate' | 'objective' | 'fence' | 'ground'
+  on: 'guard' | 'teammate' | 'objective' | 'device' | 'fence' | 'ground'
   reach: number
   // Done from afar, as long as nothing stands in between.
   far?: boolean
@@ -53,6 +55,9 @@ export const ABILITIES: Record<Ability, AbilityRule> = {
   trap: { only: 'sapper', on: 'ground', reach: ARM_REACH, seconds: 2, supply: 'traps' },
   charge: { only: 'sapper', on: 'objective', reach: ARM_REACH, seconds: 3, confirm: true },
   grenade: { only: 'sapper', on: 'ground', reach: 8, far: true, seconds: 0.3, supply: 'grenades', confirm: true },
+  snipe: { only: 'marksman', on: 'guard', reach: RIFLE.reach, far: true, seconds: 1.5, supply: 'cartridges', confirm: true },
+  disable: { only: 'technician', on: 'device', reach: ARM_REACH, seconds: 3 },
+  drown: { only: 'diver', on: 'guard', reach: DROWN_REACH, seconds: 0.5, confirm: true },
   shoot: { on: 'guard', reach: 8, far: true, seconds: 0.4, supply: 'bullets', confirm: true },
   take: { on: 'objective', reach: TAKE_REACH, seconds: 0.5 },
   heal: { on: 'teammate', reach: ARM_REACH, seconds: 2, supply: 'medkits' },

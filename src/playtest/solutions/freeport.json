@@ -1,0 +1,20 @@
+[
+  { "tick": 11, "who": "infiltrator", "command": { "do": "walk", "to": { "level": 0, "x": 25.86, "y": 21.99 }, "running": false } },
+  { "tick": 208, "who": "infiltrator", "command": { "do": "crawl" } },
+  { "tick": 219, "who": "infiltrator", "command": { "do": "walk", "to": { "level": 0, "x": 29.08, "y": 19.48 }, "running": false } },
+  { "tick": 298, "who": "infiltrator", "command": { "do": "walk", "to": { "level": 0, "x": 29, "y": 23 }, "running": false } },
+  { "tick": 367, "who": "infiltrator", "command": { "do": "walk", "to": { "level": 0, "x": 30.08, "y": 23.4 }, "running": false } },
+  { "tick": 404, "who": "infiltrator", "command": { "do": "walk", "to": { "level": 0, "x": 30.02, "y": 20.12 }, "running": false } },
+  { "tick": 476, "who": "infiltrator", "command": { "do": "walk", "to": { "level": 0, "x": 30.54, "y": 17.63 }, "running": false } },
+  { "tick": 530, "who": "infiltrator", "command": { "do": "walk", "to": { "level": 0, "x": 30.03, "y": 16.89 }, "running": false } },
+  { "tick": 560, "who": "infiltrator", "command": { "do": "crawl" } },
+  { "tick": 570, "who": "infiltrator", "command": { "do": "walk", "to": { "level": 0, "x": 31.43, "y": 10.11 }, "running": false } },
+  { "tick": 657, "who": "infiltrator", "command": { "do": "take", "target": { "objective": 0 } } },
+  { "tick": 676, "who": "technician", "command": { "do": "walk", "to": { "level": 0, "x": 7.89, "y": 28.89 }, "running": false } },
+  { "tick": 730, "who": "technician", "command": { "do": "walk", "to": { "level": 0, "x": 37.62, "y": 31.62 }, "running": false } },
+  { "tick": 988, "who": "technician", "command": { "do": "walk", "to": { "level": 0, "x": 43.45, "y": 30.43 }, "running": false } },
+  { "tick": 1051, "who": "infiltrator", "command": { "do": "walk", "to": { "level": 0, "x": 28.58, "y": 14.96 }, "running": false } },
+  { "tick": 1112, "who": "infiltrator", "command": { "do": "walk", "to": { "level": 0, "x": 45.91, "y": 17.55 }, "running": false } },
+  { "tick": 1217, "who": "infiltrator", "command": { "do": "walk", "to": { "level": 0, "x": 47.57, "y": 18.97 }, "running": false } },
+  { "tick": 1304, "who": "infiltrator", "command": { "do": "walk", "to": { "level": 0, "x": 46.92, "y": 27.53 }, "running": false } }
+]

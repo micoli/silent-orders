@@ -6,7 +6,7 @@ import { VEHICLES } from '../shared/mission/vehicles'
 import { heightOf, near } from '../shared/world/body'
 import type { Guard } from '../shared/world/guard'
 import { ARM_REACH, FOLLOW_SECONDS, MEMORY_SECONDS } from '../shared/world/rules'
-import type { Specialist } from '../shared/world/specialist'
+import { isLow, isUnderWater, type Specialist } from '../shared/world/specialist'
 import type { Vehicle } from '../shared/world/vehicle'
 import type { World } from '../shared/world/world'
 import type { Ear } from '../sound/speaker'
@@ -28,6 +28,9 @@ const DISTANCE = 70
 // How opaque a guard just out of sight is.
 const REMEMBERED = 0.55
 const SPAN = { min: 7, start: 14, max: 34, widest: 42 }
+// How deep someone swims, for only their back to show.
+const DRAUGHT = 0.12
+const DIVED = 0.6
 // How high the ear is, for each cell in view.
 const EAR_HEIGHT = 0.4
 
@@ -100,6 +103,7 @@ export class Stage {
     () => new THREE.Line(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ color: 0xffe9a0 })),
   )
   private readonly selection = ring(0.5, 0x8fe08a, true)
+  private readonly ripples: THREE.Mesh<THREE.RingGeometry, THREE.MeshBasicMaterial>[]
   private readonly goal = ring(0.28, 0xf2eee2)
   private readonly things = new Things()
   private readonly rangeRing = new THREE.Mesh(
@@ -132,12 +136,13 @@ export class Stage {
       ...createWatchtowers(mission),
     ]
     this.figures = mission.team.map(({ specialist }) => new Figure(specialist, mission.era))
+    this.ripples = this.figures.map(() => ring(0.6, 0xdff3ff, true))
     this.cones = new Cones(mission)
     this.sight = new VisibleArea(mission)
     this.scene.add(createSurroundings(mission))
     this.scene.add(...this.layers.map(({ group }) => group), ...this.figures.map(({ group }) => group))
     this.scene.add(this.selection, this.goal, this.sight.mesh, ...this.cones.meshes)
-    this.scene.add(this.things.group, this.vehicles.group, this.rangeRing, ...this.planRings, ...this.blasts)
+    this.scene.add(this.things.group, this.vehicles.group, this.rangeRing, ...this.planRings, ...this.blasts, ...this.ripples)
     this.scene.add(...this.targetRings, ...this.noiseRings, ...this.tracers)
     for (const tracer of this.tracers) tracer.frustumCulled = false
     this.resizing = new ResizeObserver(() => this.resize())
@@ -242,7 +247,9 @@ export class Stage {
     const who = specialists[selected]!
     specialists.forEach((each, i) => {
       this.figures[i]!.wear(LOOKS[each.uniform ?? 'none'] ?? each.kind)
-      this.figures[i]!.pose(each, stanceOf(each), each.running, time)
+      this.figures[i]!.pose(each.wet ? { ...each, z: each.z - DRAUGHT } : each, stanceOf(each), each.running, time)
+      this.figures[i]!.fade(isUnderWater(each) ? DIVED : 1, isUnderWater(each))
+      this.drawRipple(this.ripples[i]!, each, time)
     })
     this.selection.visible = true
     this.selection.position.set(who.x, who.z + 0.05, who.y)
@@ -255,15 +262,27 @@ export class Stage {
     this.drawBlows(scene)
     this.vehicles.update(world, scene.vehicles)
     this.drawGuards(scene)
-    this.cones.update(scene.coned, viewed, who.crawling, seconds)
+    this.cones.update(scene.coned, viewed, isLow(who), seconds)
     this.drawEvents(scene)
     this.shownViewed = viewed
     this.renderer.render(this.scene, this.camera)
   }
 
+  // Around a swimmer at the surface, wider and fainter as it goes.
+  private drawRipple(mesh: THREE.Mesh<THREE.RingGeometry, THREE.MeshBasicMaterial>, who: Specialist, time: number): void {
+    mesh.visible = who.wet && !who.crawling
+    if (!mesh.visible) return
+    const age = (time * (who.moving ? 1.2 : 0.5)) % 1
+    mesh.position.set(who.x, who.z + 0.04, who.y)
+    mesh.scale.setScalar(0.6 + age)
+    mesh.material.opacity = 0.7 * (1 - age)
+  }
+
   private showCuts(mission: Mission): void {
     if (mission === this.shownMission) return
     this.shownMission = mission
+    this.cones.mission = mission
+    this.sight.mission = mission
     mission.levels.forEach((level, i) => this.layers[i]!.refence?.(level))
     this.shownViewed = -1
   }

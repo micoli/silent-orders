@@ -135,7 +135,7 @@ const PAINT: Record<ListName, (pen: Pen, element: Element, points: Point[], leve
   },
   walls: (pen, _, points) => line(pen, points, '#3a3b36', 0.22),
   fences: (pen, _, points) => line(pen, points, '#3a3b36', 0.1, [0.35, 0.15]),
-  doors: (pen, _, points) => line(pen, points, '#f0c04a', 0.26),
+  doors: (pen, { locked }, points) => line(pen, points, locked ? '#c8402e' : '#f0c04a', 0.26),
   furniture: (pen, element) => drawFurniture(pen, element),
   extraction: (pen, _, points) => {
     area(pen, points, '#5fb3d980', '#2c7ea3')

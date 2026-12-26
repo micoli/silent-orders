@@ -188,7 +188,7 @@
   "era": "1943",
   "ground": "sand",
   "light": "day",
-  "rank": 84,
+  "rank": 93,
   "par": 300,
   "reinforcements": { "entry": { "level": 0, "x": 1.5, "y": 17.5 }, "count": 3 },
   "extraction": { "level": 0, "shape": { "x": 47, "y": 1.5, "width": 4, "height": 3.5 } }

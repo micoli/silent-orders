@@ -6,6 +6,9 @@ export const CRAWL_SPEED = 1.2
 export const WALK_SPEED = 2.4
 export const RUN_SPEED = 4.5
 export const CARRY_SPEED = 1.6
+export const SWIM_SPEED = { surface: 1.6, under: 1.2 }
+// How long the diver stays under water, how fast their breath comes back, and the least they need to dive.
+export const AIR = { seconds: 15, back: 3, least: 3 }
 
 // Heights above the level a body stands on.
 export const EYES = { standing: 1.5, crawling: 0.3 }
@@ -47,7 +50,7 @@ export const DRONE = { speed: { calm: 2, alert: 3 }, keeps: 3 }
 export const CALL = { seconds: 6, reach: 20 }
 export const MACHINE_HEALTH = 50
 
-export const NOISE = { walk: 2, run: 5, shot: 15, blast: 20, cry: 10 }
+export const NOISE = { walk: 2, run: 5, shot: 15, rifle: 10, blast: 20, cry: 10 }
 
 export const GUARD_FIRE = { seconds: 0.7, damage: 34, range: 7 }
 export const ALARM_SECONDS = 45
@@ -70,8 +73,11 @@ export const LUNGE = { still: 1.6, walking: 3.5 }
 export const TAKE_REACH = 1.4
 
 export const PISTOL = { damage: 50, drawnSeconds: 3 }
+// The marksman discovers guards from further than the others.
+export const RIFLE = { damage: 100, drawnSeconds: 3, reach: 24, sight: 28 }
+export const DROWN_REACH = 1.5
 export const HEAL = 50
-export const SUPPLIES = { bullets: 8, medkits: 1, traps: 2, grenades: 2 }
+export const SUPPLIES = { bullets: 8, medkits: 1, traps: 2, grenades: 2, cartridges: 4 }
 export const TRAP_REACH = 0.5
 export const GRENADE = { flight: 1, radius: 2.5, damage: 100 }
 export const CHARGE = { fuse: 20, radius: 3, damage: 100 }

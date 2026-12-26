@@ -1,5 +1,15 @@
-import { insideAny, type Point } from '../geometry/polygon'
-import { areFurther, closestOn, distanceToSegment, edgesOf, lerp, outlineOf, type Segment, withoutOpenings } from '../geometry/segment'
+import { distance, insideAny, type Point } from '../geometry/polygon'
+import {
+  areFurther,
+  closestOn,
+  distanceToSegment,
+  edgesOf,
+  lerp,
+  outlineOf,
+  runsAlong,
+  type Segment,
+  withoutOpenings,
+} from '../geometry/segment'
 import { CATALOG } from './catalog'
 import type { FurnitureJson, LevelJson, LinkKind, MissionJson, ObjectiveJson, ShapeJson, Spot, SurfaceKind } from './schema'
 
@@ -15,12 +25,20 @@ const LINK_SECONDS = { ladder: 2.4, stairs: 1.8, climb: 3 }
 // How far from a fence one can aim to cut it.
 const CUT_REACH = 1.2
 
-export type BarrierKind = 'wall' | 'fence' | 'furniture' | 'water' | 'edge' | 'stairs'
+export type BarrierKind = 'wall' | 'fence' | 'door' | 'furniture' | 'water' | 'edge' | 'stairs'
 
 // Stops people within `half` of its line, and sight up to `top` above the level; `top` is 0 when it can be seen through.
 export interface Barrier extends Segment {
   kind: BarrierKind
   half: number
+  top: number
+}
+
+// A locked door, whose barrier goes once it is unlocked.
+export interface Lock {
+  level: number
+  door: Segment
+  // How high it hides, 0 for a gate in a fence.
   top: number
 }
 
@@ -34,8 +52,12 @@ export interface Level {
   furniture: FurnitureJson[]
   // Ground taken by furniture and water.
   taken: Point[][]
+  water: Point[][]
   // One flag per node of the walking grid: whether a body fits there.
   free: Uint8Array
+  // The same for someone who swims, and which of these nodes are in the water.
+  swim: Uint8Array
+  wet: Uint8Array
 }
 
 export interface Link {
@@ -68,6 +90,7 @@ export interface Mission {
   levels: Level[]
   slabs: Slab[]
   links: Link[]
+  locks: Lock[]
   team: MissionJson['team']
   guards: MissionJson['guards']
   cameras: MissionJson['cameras']
@@ -109,6 +132,15 @@ export const segmentOf = ({ from, to }: { from: [number, number]; to: [number, n
   b: { x: to[0], y: to[1] },
 })
 
+// How high what a door runs along hides.
+const topAlong = ({ rooms, walls }: LevelJson, door: Segment): number => {
+  if (runsAlong(rooms.flatMap(({ shape }) => edgesOf(pointsOf(shape))), door)) return LEVEL_HEIGHT // biome-ignore format: a condition
+  return runsAlong(walls.map(segmentOf), door) ? LONE_WALL_HEIGHT : 0
+}
+
+const locksOf = (json: LevelJson, level: number): Lock[] =>
+  json.doors.filter(({ locked }) => locked).map((door) => ({ level, door: segmentOf(door), top: topAlong(json, segmentOf(door)) }))
+
 const barriersOf = (json: LevelJson, solids: FurnitureJson[], floors: Point[][], stairs: Barrier[]): Barrier[] => {
   const doors = json.doors.map(segmentOf)
   const built = (segments: Segment[], kind: BarrierKind, half: number, top: number): Barrier[] =>
@@ -122,6 +154,7 @@ const barriersOf = (json: LevelJson, solids: FurnitureJson[], floors: Point[][],
     ),
     ...built(json.walls.map(segmentOf), 'wall', WALL_HALF, LONE_WALL_HEIGHT),
     ...built(json.fences.map(segmentOf), 'fence', WALL_HALF, 0),
+    ...locksOf(json, 0).map(({ door, top }) => ({ ...door, kind: 'door' as const, half: WALL_HALF, top })),
     ...solids.flatMap((piece) =>
       edgesOf(footprintOf(piece)).map((edge) => ({ ...edge, kind: 'furniture' as const, half: 0, top: CATALOG.get(piece.model)!.cover })),
     ),
@@ -144,10 +177,14 @@ const stairsAt = (links: MissionJson['links'], index: number): Barrier[] =>
       return { a: lerp(here, there, clear), b: { x: there.x, y: there.y }, kind: 'stairs', half: STAIRS_HALF, top: 0 }
     })
 
-export const fits = ({ floors, barriers, taken }: Pick<Level, 'floors' | 'barriers' | 'taken'>, point: Point): boolean =>
+type Ground = Pick<Level, 'floors' | 'barriers' | 'taken' | 'water'>
+
+// Whether someone fits at a point; someone who swims also does in the water.
+export const fits = ({ floors, barriers, taken, water }: Ground, point: Point, swims = false): boolean =>
   insideAny(floors, point) &&
-  !insideAny(taken, point) &&
+  !insideAny(swims ? taken.filter((points) => !water.includes(points)) : taken, point) &&
   barriers.every((barrier) => {
+    if (swims && barrier.kind === 'water') return true
     const gap = barrier.half + BODY_RADIUS
     return areFurther(barrier, point, point, gap) || distanceToSegment(barrier, point) >= gap - 1e-6
   })
@@ -159,6 +196,7 @@ const levelOf = (json: LevelJson, index: number, mission: MissionJson, columns: 
   const floors = index === 0 ? [outdoors] : [...json.floors.map(pointsOf), ...rooms.map(({ points }) => points)]
   const targets = mission.objectives.flatMap((each) => (each.kind === 'destroy' && each.target.level === index ? [each.target] : []))
   const solids = [...json.furniture, ...targets].filter(isSolid)
+  const water = surfaces.filter(({ kind }) => kind === 'water').map(({ points }) => points)
   const level = {
     index,
     base: index * LEVEL_HEIGHT,
@@ -167,13 +205,20 @@ const levelOf = (json: LevelJson, index: number, mission: MissionJson, columns: 
     barriers: barriersOf(json, solids, floors, stairsAt(mission.links, index)),
     surfaces,
     furniture: json.furniture,
-    taken: [...surfaces.filter(({ kind }) => kind === 'water').map(({ points }) => points), ...solids.map(footprintOf)],
+    taken: [...water, ...solids.map(footprintOf)],
+    water,
   }
-  const free = Uint8Array.from({ length: columns * rows }, (_, i) =>
-    fits(level, { x: (i % columns) * NODE_STEP, y: Math.floor(i / columns) * NODE_STEP }) ? 1 : 0,
-  )
-  return { ...level, free }
+  const gridOf = (isIn: (point: Point) => boolean) =>
+    Uint8Array.from({ length: columns * rows }, (_, i) => (isIn(nodeAt(i, columns)) ? 1 : 0))
+  const free = gridOf((point) => fits(level, point))
+  if (!water.length) return { ...level, free, swim: free, wet: new Uint8Array(free.length) }
+  return { ...level, free, swim: gridOf((point) => fits(level, point, true)), wet: gridOf((point) => insideAny(water, point)) }
 }
+
+const nodeAt = (index: number, columns: number): Point => ({
+  x: (index % columns) * NODE_STEP,
+  y: Math.floor(index / columns) * NODE_STEP,
+})
 
 const CUT_HALF = 0.7
 
@@ -201,20 +246,33 @@ export const cutAt = ({ levels }: Mission, { level, x, y }: Spot): Cut | null =>
 }
 
 export const withCut = (mission: Mission, { level, opening }: Cut): Mission => {
-  const { columns, rows } = mission
+  const barriers = mission.levels[level]!.barriers.flatMap((barrier) =>
+    barrier.kind === 'fence' ? withoutOpenings(barrier, [opening]).map((segment) => ({ ...barrier, ...segment })) : [barrier],
+  )
+  return withOpening(mission, level, barriers, opening)
+}
+
+export const withUnlocked = (mission: Mission, lock: number): Mission => {
+  const { level, door } = mission.locks[lock]!
+  const isLock = ({ kind, a, b }: Barrier) => kind === 'door' && distance(a, door.a) < 1e-6 && distance(b, door.b) < 1e-6
+  const barriers = mission.levels[level]!.barriers.filter((barrier) => !isLock(barrier))
+  return withOpening(mission, level, barriers, door)
+}
+
+// The map with fewer barriers on a level, all of them along an opening.
+const withOpening = (mission: Mission, level: number, barriers: Barrier[], opening: Segment): Mission => {
   const levels = mission.levels.map((each) => {
     if (each.index !== level) return each
-    const barriers = each.barriers.flatMap((barrier) =>
-      barrier.kind === 'fence' ? withoutOpenings(barrier, [opening]).map((segment) => ({ ...barrier, ...segment })) : [barrier],
-    )
     const opened = { ...each, barriers }
-    const free = each.free.map((was, i) => {
-      const point = { x: (i % columns) * NODE_STEP, y: Math.floor(i / columns) * NODE_STEP }
-      return !was && distanceToSegment(opening, point) < 1 && fits(opened, point) ? 1 : was
-    })
-    return { ...opened, free }
+    const opens = (grid: Uint8Array, swims: boolean) =>
+      grid.map((was, i) => {
+        const point = nodeAt(i, mission.columns)
+        return !was && distanceToSegment(opening, point) < 1 && fits(opened, point, swims) ? 1 : was
+      })
+    const free = opens(each.free, false)
+    return { ...opened, free, swim: each.water.length ? opens(each.swim, true) : free }
   })
-  return { ...mission, columns, rows, levels }
+  return { ...mission, levels }
 }
 
 export const compile = (json: MissionJson): Mission => {
@@ -238,6 +296,7 @@ export const compile = (json: MissionJson): Mission => {
     levels,
     slabs: [...floors, ...ceilings],
     links: json.links.map((link) => ({ ...link, seconds: LINK_SECONDS[link.kind] })),
+    locks: json.levels.flatMap(locksOf),
     team: json.team,
     guards: json.guards,
     cameras: json.cameras,

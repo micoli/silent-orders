@@ -121,3 +121,28 @@ it('has no steps from who rides or flies, and a beep from a machine that recogni
   const watched = worldOf({ team: PAIR, cameras: [{ ...at(8, 5), facing: 180, sweep: 0 }] })
   expect(listen(watched, 2)).toContain('beep')
 })
+
+describe('what is heard of the marksman, the technician and the diver', () => {
+  it('has a rifle shot', () => {
+    const world = worldOf({ team: team(['marksman', 5, 5], ['spy', 5, 20]), guards: [sentry(20, 5, 0)] })
+    world.order('marksman', { do: 'snipe', target: { guard: 0 } })
+    const heard = listen(world, 2)
+    expect(heard).toContain('rifle')
+    expect(heard).not.toContain('pistol')
+  })
+
+  it('has a tool, then a click, for an alarm that is disabled', () => {
+    const world = worldOf({ team: team(['technician', 5, 5], ['spy', 5, 20]), alarms: [at(6, 5)] })
+    world.order('technician', { do: 'disable', target: { alarm: 0 } })
+    const heard = listen(world, 4)
+    expect(heard).toContain('cut')
+    expect(heard.filter((name) => name === 'unlock')).toHaveLength(1)
+  })
+
+  it('has strokes in the water, and a splash for a guard who is drowned', () => {
+    const levels = [{ surfaces: [{ kind: 'water', shape: { x: 6, y: 0, width: 8, height: 24 } }] }]
+    const world = worldOf({ team: team(['diver', 8, 5], ['spy', 2, 20]), guards: [sentry(14.8, 5, 0)], levels })
+    world.order('diver', { do: 'drown', target: { guard: 0 } })
+    expect(listen(world, 5)).toEqual(expect.arrayContaining(['swim', 'splash']))
+  })
+})

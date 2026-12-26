@@ -1,0 +1,65 @@
+{
+  "id": "opera-square",
+  "name": { "fr": "La place de l’opéra", "en": "Opera square" },
+  "era": "cold-war",
+  "ground": "concrete",
+  "light": "night",
+  "width": 46,
+  "height": 32,
+  "briefing": {
+    "fr": "Prague, 1968. Les fichiers de la police sont à l’abri dans les archives de l’opéra. La place est vide, et celui qui garde la porte y voit tout venir.",
+    "en": "Prague, 1968. The police files are safe in the archives of the opera. The square is empty, and whoever guards the door sees everything coming."
+  },
+  "team": [
+    { "specialist": "marksman", "start": { "level": 0, "x": 4, "y": 28 } },
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 6.5, "y": 29 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "type": "archive", "name": "opera archives", "shape": { "x": 17, "y": 3, "width": 12, "height": 7 } },
+        { "type": "bar", "name": "café", "shape": { "x": 3, "y": 12, "width": 7, "height": 6 } }
+      ],
+      "surfaces": [{ "kind": "road", "shape": { "x": 0, "y": 22, "width": 46, "height": 4 } }],
+      "doors": [{ "from": [22, 10], "to": [24, 10] }, { "from": [10, 14], "to": [10, 15.5] }],
+      "furniture": [
+        { "model": "statue", "x": 23, "y": 18 },
+        { "model": "fountain", "x": 33, "y": 16 },
+        { "model": "bench", "x": 18, "y": 17 },
+        { "model": "bench", "x": 28, "y": 20.5 },
+        { "model": "cafe-table", "x": 12.5, "y": 13 },
+        { "model": "cafe-table", "x": 12.5, "y": 17 },
+        { "model": "phone-booth", "x": 15.5, "y": 20.5 },
+        { "model": "car", "x": 8, "y": 20 },
+        { "model": "planter", "x": 19, "y": 11.3 },
+        { "model": "planter", "x": 27, "y": 11.3 },
+        { "model": "lamppost", "x": 20, "y": 20.5 },
+        { "model": "kiosk", "x": 38, "y": 20 }
+      ],
+      "scatter": [
+        { "model": "tree", "count": 5 },
+        { "model": "lamppost", "count": 3 },
+        { "model": "planter", "count": 4 },
+        { "model": "bench", "count": 3 }
+      ]
+    }
+  ],
+  "guards": [
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 23, "y": 11.5, "wait": 0, "facing": 90 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 36, "y": 5, "wait": 2 }, { "level": 0, "x": 36, "y": 19, "wait": 2 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 33, "y": 3, "wait": 3 }, { "level": 0, "x": 42, "y": 3, "wait": 3 }] },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 41, "y": 14, "wait": 0, "facing": 180 }] }
+  ],
+  "reinforcements": { "entry": { "level": 0, "x": 45, "y": 24 }, "count": 3 },
+  "alarms": [{ "level": 0, "x": 31, "y": 9 }],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre les fichiers", "en": "Take the files" },
+      "item": "documents",
+      "at": { "level": 0, "x": 26.5, "y": 5 }
+    }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 39, "y": 27, "width": 5, "height": 4 } },
+  "walkthrough": [{ "who": "marksman", "snipe": 0 }, { "who": "infiltrator", "take": 0 }]
+}
