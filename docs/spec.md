@@ -13,7 +13,7 @@ Real-time infiltration in the browser, in the spirit of the Commandos series, wi
 
 A hundred and twenty-five missions and a training yard, over the three eras, with three specialists (infiltrator, spy, sapper), up to three levels, one to three players. It was first planned with the Cold War pilot mission alone.
 
-Out of scope: the marksman, the diver, the technician, swimming, driving by the team, dogs, sweeping searchlights, microphones, escorting, progression, sharing missions between players.
+Out of scope: the marksman, the diver and the technician (specified in [specialists.md](specialists.md)), swimming, driving by the team, dogs, sweeping searchlights, microphones, escorting, progression, sharing missions between players.
 
 ## Specialists
 
