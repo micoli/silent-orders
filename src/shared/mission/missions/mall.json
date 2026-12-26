@@ -12,6 +12,10 @@
     "fr": "Le centre ferme, les vigiles restent. Une boutique de téléphones vend bien autre chose sous le comptoir.",
     "en": "The mall closes, the watchmen stay. A phone shop sells something else under the counter."
   },
+  "context": {
+    "fr": "Annonce de fermeture, puis talkie-walkie du poste de sécurité.\n\n« Mesdames et messieurs, votre centre va fermer ses portes. Nous vous remercions de votre visite et vous souhaitons une agréable soirée. »\n\n« — Tout le monde est sorti ?\n— Tout le monde, sauf la boutique de téléphones. Ils font l’inventaire.\n— Encore ? Ils ont douze coques et un chargeur.\n— Ils font l’inventaire tous les soirs, avec des gens qui arrivent par le quai de livraison. Je dis ça, je ne dis rien. Tu veux un café ? »",
+    "en": "Closing announcement, then the security desk’s walkie-talkie.\n\n“Ladies and gentlemen, the centre is about to close. Thank you for your visit, and have a pleasant evening.”\n\n“— Everybody out?\n— Everybody but the phone shop. They’re stocktaking.\n— Again? They’ve got twelve cases and a charger.\n— They stocktake every night, with people who come in through the loading bay. Not that I’m saying anything. Want a coffee?”"
+  },
   "par": 180,
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 33.5 } },

@@ -10,6 +10,10 @@
     "fr": "La Havane, 1958. La recette de la nuit monte au bureau du directeur. L’orchestre couvre les pas, pas les cris.",
     "en": "Havana, 1958. The night’s takings go up to the manager’s office. The band covers footsteps, not shouts."
   },
+  "context": {
+    "fr": "Souvenir d’un trompettiste, La Havane, décembre 1958.\n\n« On jouait plus fort chaque semaine. Le directeur appelait ça de l’ambiance. En vérité, il y avait des coups de feu dans les faubourgs et il ne voulait pas que les clients changent de rythme. »\n\n« À trois heures, un homme montait avec la recette dans une boîte à chapeau. Toujours la même boîte. On faisait un solo pour couvrir l’escalier qui grince. Cet argent partait pour Miami le lendemain. Cuba, elle, restait là, à faire la vaisselle. »",
+    "en": "A trumpet player remembers, Havana, December 1958.\n\n“We played louder every week. The manager called it atmosphere. The truth is there was shooting in the suburbs, and he didn’t want the customers losing the beat.”\n\n“At three in the morning a man took the takings upstairs in a hat box. Always the same box. We’d put in a solo to cover the creak of the stairs. That money left for Miami the next day. Cuba stayed behind and did the washing-up.”"
+  },
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 30 } },
     { "specialist": "spy", "start": { "level": 0, "x": 3.5, "y": 30 } }

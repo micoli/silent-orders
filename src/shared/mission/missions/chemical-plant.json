@@ -12,6 +12,10 @@
     "fr": "Un sous-produit « agricole » intéresse trop de militaires. Prends un flacon, ferme la vanne à ta manière.",
     "en": "An “agricultural” by-product interests too many soldiers. Take a vial, then close the valve your own way."
   },
+  "context": {
+    "fr": "Fiche de sécurité du produit, ligne par ligne.\n\n« Usage : agricole. Cultures concernées : non renseigné. En cas de contact avec la peau : non renseigné. En cas d’inhalation : prévenir la famille. »\n\nL’ouvrier qui nous l’a transmise a souligné la dernière ligne. Il précise que les acheteurs viennent en civil, mais qu’ils marchent au pas dans l’escalier. Il demande qu’on fasse attention à la cuve, et qu’on pense à l’ouvrir par le bon côté du vent.",
+    "en": "Product safety sheet, line by line.\n\n“Use: agricultural. Crops concerned: not specified. In case of skin contact: not specified. In case of inhalation: inform the family.”\n\nThe worker who sent it to us underlined the last line. He adds that the buyers come in plain clothes, but march in step on the stairs. He asks us to be careful with the tank, and to keep in mind which way the wind is blowing."
+  },
   "par": 270,
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 34 } },

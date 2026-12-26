@@ -12,6 +12,10 @@
     "fr": "Mandalay, 1943. Un pilote abattu se cache derrière les pagodes. Rejoins-le, puis volez les cartes de l’officier qui le cherche.",
     "en": "Mandalay, 1943. A downed pilot hides behind the pagodas. Reach him, then steal the maps of the officer hunting him."
   },
+  "context": {
+    "fr": "Note du supérieur du monastère, traduite du pali.\n\n« Un homme est tombé du ciel dans notre jardin. Il a cassé un manguier et sa jambe. Nous avons soigné les deux. La règle nous interdit le mensonge ; quand l’officier a demandé si nous cachions un soldat, j’ai répondu que je ne voyais ici que des hommes fatigués. »\n\n« L’officier reviendra. Il étale ses cartes sur l’autel et les raie au crayon, case après case. Il reste très peu de cases. Le pilote a appris à balayer la cour, mais il siffle en travaillant, et ce n’est pas un air de chez nous. »",
+    "en": "Note from the abbot of the monastery, translated from Pali.\n\n“A man fell from the sky into our garden. He broke a mango tree and his leg. We have tended both. Our rule forbids lying; when the officer asked whether we were hiding a soldier, I said that I saw none here but tired men.”\n\n“The officer will be back. He spreads his maps on the altar and crosses off the squares in pencil, one by one. There are very few squares left. The airman has learnt to sweep the courtyard, but he whistles as he works, and it is not one of our tunes.”"
+  },
   "par": 210,
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 3 } },

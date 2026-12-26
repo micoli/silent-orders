@@ -12,6 +12,10 @@
     "fr": "Libye, 1943. Un état-major entier campe entre l’oasis et le vieux fort. Suis la chaîne : la clé chez l’intendant, le chiffre à la radio, les ordres au fort, puis prive la colonne de carburant et d’avions. La nuit sera longue.",
     "en": "Libya, 1943. A whole staff camps between the oasis and the old fort. Follow the chain: the key at the quartermaster’s, the cipher in the radio hut, the orders in the fort, then deprive the column of fuel and planes. The night will be long."
   },
+  "context": {
+    "fr": "Notes d’un officier de liaison, retrouvées dans une boîte à biscuits.\n\n« Tout le monde ici dépend de quelqu’un. Le fort attend les ordres, les ordres attendent le chiffre, le chiffre attend la radio, et la radio attend que l’intendant retrouve sa clé. Il la porte autour du cou depuis qu’on s’est moqué de lui. »\n\n« Les ouvriers n’ont pas été payés depuis deux mois. La solde est arrivée, pourtant ; je l’ai vue passer, elle allait dans la mauvaise direction. »\n\n« Ce soir, le vent tombe. L’oasis est pleine de lampes, on dirait une petite ville. Je me demande souvent ce qu’il en resterait si l’on tirait sur le bon fil. »",
+    "en": "A liaison officer’s notes, found in a biscuit tin.\n\n“Everyone here depends on somebody. The fort waits for orders, the orders wait for the cipher, the cipher waits for the radio, and the radio waits for the quartermaster to find his key. He has worn it round his neck ever since we laughed at him.”\n\n“The labourers haven’t been paid in two months. Their wages did arrive, though; I saw them go by, headed the wrong way.”\n\n“The wind is dropping tonight. The oasis is full of lamps, like a small town. I often wonder what would be left of it if somebody pulled the right thread.”"
+  },
   "par": 570,
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 53 } },

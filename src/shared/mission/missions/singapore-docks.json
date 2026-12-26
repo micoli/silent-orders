@@ -12,6 +12,10 @@
     "fr": "Singapour, 1943. Des médicaments saisis dorment dans le hangar 3. À l’hôpital du camp, chaque caisse compte.",
     "en": "Singapore, 1943. Seized medicine lies in shed 3. At the camp hospital, every box counts."
   },
+  "context": {
+    "fr": "Lettre d’une infirmière du camp, cousue dans un ourlet.\n\n« Nous lavons les bandages jusqu’à ce qu’ils deviennent de la dentelle. Pour la fièvre, nous avons des histoires. Miss Tan en raconte une par nuit ; elle fait durer celle du tigre pour un garçon qui veut connaître la fin. »\n\n« Un docker nous a dit que nos caisses sont au hangar 3, avec la croix rouge encore dessus. À huit cents mètres d’ici. Nous n’avons pas besoin de tout. Une caisse, et Miss Tan pourra finir son histoire tranquillement. »",
+    "en": "Letter from a camp nurse, sewn into a hem.\n\n“We wash the bandages until they turn to lace. For fever, we have stories. Miss Tan tells one every night; she’s spinning out the one about the tiger for a boy who wants to know how it ends.”\n\n“A docker told us our crates are in shed 3, with the red cross still on them. Half a mile from here. We don’t need everything. One crate, and Miss Tan can finish her story in her own time.”"
+  },
   "par": 240,
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 1.5 } },

@@ -10,6 +10,10 @@
     "fr": "Rio de Janeiro, 1968. La radio étudiante émet depuis les hauteurs. La police monte ; arrive avant elle et sors le matériel.",
     "en": "Rio de Janeiro, 1968. The student radio transmits from the heights. The police are climbing; get there first and bring the tapes out."
   },
+  "context": {
+    "fr": "Dernière émission de la radio étudiante, Rio, 1968.\n\n« Bonsoir, la ville. Ici la colline. Si vous nous entendez mal, c’est normal : l’antenne est un parapluie. Ce soir, pas de musique. Nous allons lire des prénoms, et vous direz si vous les connaissez. »\n\n« On nous signale des camions en bas de la rue. Teresa range les bandes. Il y a dessus toutes les voix de l’année, celles qui ont osé. Si l’émission s’arrête, ne cherchez pas la panne. Cherchez les bandes. »",
+    "en": "Last broadcast of the student radio, Rio, 1968.\n\n“Good evening, city. This is the hill. If you can’t hear us well, that’s normal: the aerial is an umbrella. No music tonight. We’re going to read out some first names, and you’ll tell us whether you know them.”\n\n“We’re told there are trucks at the bottom of the street. Teresa is packing up the tapes. They hold every voice of the year, all the ones who dared. If the programme stops, don’t look for the fault. Look for the tapes.”"
+  },
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 33.5 } },
     { "specialist": "spy", "start": { "level": 0, "x": 3, "y": 34.5 } }

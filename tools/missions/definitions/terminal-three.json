@@ -10,6 +10,10 @@
     "fr": "Un aéroport de nuit : des kilomètres de verre et un seul vol privé qui compte. Douanes, bagages, tour de contrôle, hangar : ne laisse décoller personne.",
     "en": "An airport at night: miles of glass and only one private flight that matters. Customs, luggage, control tower, hangar: let nobody take off."
   },
+  "context": {
+    "fr": "Voix du terminal 3, entre minuit et quatre heures.\n\n« “Le vol privé pour une destination non communiquée est annoncé à l’heure. Les passagers sont priés de ne pas se présenter les uns aux autres.” C’était pour rire. L’hôtesse a coupé le micro, mais trop tard. »\n\nAux bagages, une valise tourne depuis trois jours sur le tapis 6. On l’a retirée deux fois, elle est revenue deux fois. À l’infirmerie, un passager très pâle a laissé un prélèvement et un faux nom.\n\nDans la tour, le contrôleur a reçu l’ordre d’oublier un écho sur son radar. Il a vingt-six ans de métier. Il dit qu’on peut lui demander de se taire, mais pas de ne pas voir.",
+    "en": "Voices from terminal three, between midnight and four.\n\n“The private flight to an undisclosed destination is on time. Passengers are kindly requested not to introduce themselves to one another.” It was a joke. The attendant switched off the microphone, but too late.\n\nIn baggage reclaim, a suitcase has been going round on belt 6 for three days. It has been taken off twice, and twice it has come back. At the infirmary, a very pale passenger left a sample and a false name.\n\nIn the tower, the controller was ordered to forget an echo on his radar. He has been doing this for twenty-six years. He says they can ask him to keep quiet, but not to stop seeing."
+  },
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 56 } },
     { "specialist": "spy", "start": { "level": 0, "x": 3.5, "y": 56.5 } },

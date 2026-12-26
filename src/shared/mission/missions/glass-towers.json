@@ -12,6 +12,10 @@
     "fr": "Le quartier d’affaires ne dort jamais, il se surveille. Trois tours, trois étages, un consortium : le code dans l’une, les clés dans l’autre, la vérité dans la dernière.",
     "en": "The business district never sleeps, it watches itself. Three towers, three floors, one consortium: the code in one, the keys in another, the truth in the last."
   },
+  "context": {
+    "fr": "Trois ascenseurs, un même soir, dans le quartier d’affaires.\n\nTour ouest, une avocate : « Le contrat fait neuf cents pages pour que personne ne lise la 612. Je l’ai écrite. Je prends l’escalier depuis, je n’aime plus les miroirs. »\n\nTour centrale, deux traders : « Au club, si tu n’as pas la carte, tu n’existes pas. Si tu l’as, tu n’as jamais été là. — Et le président ? — Il a la carte, le code et une mallette. Il ne pose jamais la mallette, même pour applaudir. »\n\nTour est, l’agent de nettoyage : « J’ai les clés des trois tours et personne ne sait mon nom. Je vide les corbeilles du quarantième. Vous seriez surpris de ce que les gens importants ne prennent pas la peine de déchirer. »",
+    "en": "Three lifts, one evening, in the business district.\n\nWest tower, a lawyer: “The contract is nine hundred pages long so that nobody will read page 612. I wrote it. I’ve been taking the stairs ever since, I’ve gone off mirrors.”\n\nCentral tower, two traders: “At the club, if you haven’t got the card, you don’t exist. If you have, you were never there. — What about the chairman? — He’s got the card, the code and a briefcase. He never puts the briefcase down, not even to clap.”\n\nEast tower, the cleaner: “I have the keys to all three towers and nobody knows my name. I empty the bins on the fortieth. You’d be surprised what important people don’t bother to tear up.”"
+  },
   "par": 600,
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 53 } },

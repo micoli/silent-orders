@@ -10,6 +10,10 @@
     "fr": "Tonkin, 1943. Peu d’abris dans les rizières : quelques digues, des bambous et la patience. Le percepteur compte ses pièces au village.",
     "en": "Tonkin, 1943. Little cover in the rice fields: a few dykes, bamboo and patience. The tax collector counts his coins in the village."
   },
+  "context": {
+    "fr": "Plainte adressée au percepteur, restée sans réponse.\n\n« Honorable monsieur, la crue a pris la récolte, vos hommes ont pris le buffle, et vous demandez maintenant l’impôt sur le buffle. Nous vous prions de bien vouloir le réclamer à la crue. »\n\nAu dos, d’une autre main : « Il compte les pièces chaque après-midi, à voix haute, pour que le village entende. Il en est à la douzième jarre. Les buveurs de thé ne disent rien. Les bambous non plus, mais ils bougent quand il n’y a pas de vent. »",
+    "en": "Complaint to the tax collector, never answered.\n\n“Honourable sir, the flood took the harvest, your men took the buffalo, and now you ask for the tax on the buffalo. We humbly beg you to claim it from the flood.”\n\nOn the back, in another hand: “He counts the coins every afternoon, out loud, so the village can hear. He is on his twelfth jar. The tea drinkers say nothing. Nor does the bamboo, but it moves when there is no wind.”"
+  },
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 29.5 } },
     { "specialist": "spy", "start": { "level": 0, "x": 3.5, "y": 30 } }

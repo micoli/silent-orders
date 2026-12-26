@@ -10,6 +10,10 @@
     "fr": "Sud marocain, 1943. Une radio émet depuis la tour du ksar. Seul un grimpeur peut atteindre les terrasses sans traverser la cour.",
     "en": "Southern Morocco, 1943. A radio transmits from the tower of the ksar. Only a climber reaches the terraces without crossing the courtyard."
   },
+  "context": {
+    "fr": "Récit d’un marchand de sel, dans le Drâa.\n\n« La tour du ksar a toujours parlé. Autrefois, on y allumait un feu quand venaient les pillards. Aujourd’hui elle parle la nuit, sans feu, et ce sont les pillards qui écoutent. »\n\n« Ils ont fermé la cour et compté les portes. Ils n’ont pas compté les murs : pour eux, un mur n’est pas un chemin. Chez nous, un garçon qui ne sait pas monter chez sa cousine par la terrasse ne se marie jamais. »",
+    "en": "Told by a salt merchant in the Draa.\n\n“The tower of the ksar has always spoken. In the old days they lit a fire there when raiders came. Now it speaks at night, without a fire, and it’s the raiders who listen.”\n\n“They have closed the courtyard and counted the doors. They didn’t count the walls: to them a wall is not a road. Around here, a boy who can’t reach his cousin’s terrace by the wall never gets married.”"
+  },
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 31 } },
     { "specialist": "sapper", "start": { "level": 0, "x": 3.5, "y": 31.5 } }

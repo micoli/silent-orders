@@ -10,6 +10,10 @@
     "fr": "Cuba, octobre 1962. Les photographies aériennes ne suffisent pas : il faut les plans. Un convoi attend sous les palmiers.",
     "en": "Cuba, October 1962. Aerial photographs are not enough: we need the plans. A convoy waits under the palms."
   },
+  "context": {
+    "fr": "Lettre d’une collégienne de Cienfuegos, octobre 1962.\n\n« Papa dit que ce sont des troncs de palmiers sous les bâches. Mais on ne met pas quatre soldats autour d’un tronc de palmier, et on ne coupe pas les poteaux de la rue pour le laisser tourner au coin. »\n\n« Les soldats sont très blonds et très rouges. Il y en a un qui m’a échangé un insigne contre une mangue. Il ne savait pas comment ça s’épluche. Il avait l’air d’avoir aussi peur que nous. À l’école, la maîtresse nous a fait mettre sous les tables, pour essayer. »",
+    "en": "Letter from a schoolgirl in Cienfuegos, October 1962.\n\n“Papa says those are palm trunks under the tarpaulins. But nobody puts four soldiers round a palm trunk, or cuts down the posts in the street so it can turn the corner.”\n\n“The soldiers are very blond and very red. One of them swapped me a badge for a mango. He didn’t know how to peel it. He looked just as scared as we are. At school the teacher made us get under the desks, to try it out.”"
+  },
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 33 } },
     { "specialist": "sapper", "start": { "level": 0, "x": 3.5, "y": 33.5 } }

@@ -10,6 +10,10 @@
     "fr": "Congo, 1943. Quelqu’un détourne un minerai dont personne ne doit connaître le nom. Prends un échantillon et détruis la machine.",
     "en": "Congo, 1943. Someone diverts an ore whose name nobody may know. Take a sample and destroy the machine."
   },
+  "context": {
+    "fr": "Télégramme chiffré, puis note manuscrite de l’officier du chiffre.\n\n« MINERAI DISPARU SUR LE TRAJET STOP QUANTITÉ FAIBLE STOP IMPORTANCE EXTRÊME STOP NE PAS DEMANDER POURQUOI STOP »\n\n« J’ai demandé pourquoi. On m’a fait asseoir, on a fermé la porte, et on m’a dit que c’était une pierre comme les autres. Trois hommes en civil m’ont ensuite fait répéter que c’était une pierre comme les autres. Je n’ai jamais eu aussi peur d’un caillou. »",
+    "en": "Coded telegram, followed by a handwritten note from the cipher officer.\n\n“ORE MISSING IN TRANSIT STOP QUANTITY SMALL STOP IMPORTANCE EXTREME STOP DO NOT ASK WHY STOP”\n\n“I asked why. They sat me down, shut the door, and told me it was a stone like any other. Then three men in plain clothes had me repeat that it was a stone like any other. I have never been so frightened of a pebble.”"
+  },
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 32 } },
     { "specialist": "sapper", "start": { "level": 0, "x": 3.5, "y": 32.5 } }

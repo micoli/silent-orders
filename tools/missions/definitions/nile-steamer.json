@@ -10,6 +10,10 @@
     "fr": "Louxor, 1943. Un archéologue trop bien renseigné voyage sur ce vapeur. Son microfilm est dans la cabine, au bout du pont.",
     "en": "Luxor, 1943. An archaeologist who knows too much travels on this steamer. His microfilm is in the cabin at the end of the deck."
   },
+  "context": {
+    "fr": "Carte postale de Louxor, jamais affranchie.\n\n« Cher ami, le vapeur est charmant et la compagnie instruite. Le professeur B. sait tout des tombeaux, et davantage encore des aérodromes. Il a photographié onze temples cette semaine. Trois d’entre eux avaient des hangars. »\n\n« Il dîne à la table du capitaine et se couche tôt, au bout du pont, porte verrouillée. Il prétend que l’humidité abîme ses pellicules. J’espère qu’il ne craint pas aussi les courants d’air. »",
+    "en": "Postcard from Luxor, never stamped.\n\n“Dear friend, the steamer is delightful and the company learned. Professor B. knows everything about tombs, and rather more about aerodromes. He has photographed eleven temples this week. Three of them had hangars.”\n\n“He dines at the captain’s table and retires early, at the far end of the deck, door locked. He claims the damp is bad for his film. I do hope he has nothing against draughts.”"
+  },
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 28 } },
     { "specialist": "spy", "start": { "level": 0, "x": 3.5, "y": 28.5 } }

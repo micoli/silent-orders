@@ -10,6 +10,10 @@
     "fr": "Tout disparaît dans cette casse, même les gens. Le patron garde un souvenir de chacun dans sa caravane.",
     "en": "Everything vanishes in this scrapyard, people included. The boss keeps a souvenir of each in his cabin."
   },
+  "context": {
+    "fr": "Propos d’un ancien ferrailleur, tenus à visage couvert.\n\n« Une voiture, ça met quarante secondes à devenir un cube. Le patron reste toujours jusqu’au bout. Il enlève sa casquette. Au début je trouvais ça respectueux. Après, j’ai compris que ce n’était pas pour la voiture. »\n\n« Dans sa caravane, il a une boîte à biscuits. Des montres, un porte-clés, une paire de lunettes d’enfant. Il les essuie le dimanche. Des familles cherchent ces objets depuis des années sans savoir qu’elles les cherchent. »",
+    "en": "A former scrap man, speaking with his face covered.\n\n“It takes forty seconds for a car to become a cube. The boss always stays to the end. He takes off his cap. At first I thought that was respectful. Then I understood it wasn’t for the car.”\n\n“In his caravan he has a biscuit tin. Watches, a key ring, a child’s pair of glasses. He wipes them on Sundays. There are families who’ve been looking for those things for years without knowing it.”"
+  },
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 1.5, "y": 29 } },
     { "specialist": "sapper", "start": { "level": 0, "x": 3.5, "y": 31.8 } }

@@ -10,6 +10,10 @@
     "fr": "Sous sa bâche, ce yacht a des tubes lance-torpilles. Il ne prendra pas la mer.",
     "en": "Under its cover this yacht has torpedo tubes. It will not go to sea."
   },
+  "context": {
+    "fr": "Brochure du yacht, avec les remarques d’une soudeuse.\n\n« Soixante-dix mètres d’élégance. Deux piscines, un héliport, et un espace plongée modulable à l’avant. »\n\n« L’espace plongée, c’est moi qui l’ai soudé. Il fait 533 millimètres de diamètre, il y en a quatre, et je ne connais aucun plongeur qui se fasse lancer à l’air comprimé. Le client veut une bâche, jour et nuit. On nous a dit que c’était pour la peinture. La peinture n’a pas besoin de gardes. »",
+    "en": "The yacht’s brochure, with a welder’s remarks.\n\n“Seventy metres of elegance. Two swimming pools, a helipad, and a versatile diving area in the bow.”\n\n“I’m the one who welded the diving area. It’s 533 millimetres across, there are four of them, and I don’t know any diver who gets launched by compressed air. The client wants a tarpaulin on day and night. They told us it was for the paintwork. Paintwork doesn’t need guards.”"
+  },
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 33.5 } },
     { "specialist": "sapper", "start": { "level": 0, "x": 3.5, "y": 34 } }

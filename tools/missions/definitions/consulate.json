@@ -10,6 +10,10 @@
     "fr": "Un valet du consulat a glissé une clé dans le bureau du premier étage. Il ne pourra pas la reprendre lui-même.",
     "en": "A servant of the consulate slipped a key into the office on the first floor. He cannot take it back himself."
   },
+  "context": {
+    "fr": "Lettre du valet, écrite sur le papier à en-tête du consulat.\n\n« J’ai servi quatre consuls. Trois lisaient leur courrier. Celui-ci lit celui des autres. J’ai pris l’habitude d’écouter en versant le thé, on ne se méfie jamais d’une théière. »\n\n« J’ai copié ce que j’ai pu sur une clé et je l’ai mise dans le bureau du premier, là où il range les choses qu’il ne regarde plus. Hier il m’a demandé si j’étais heureux ici. Il ne l’avait jamais fait. J’ai préparé ma valise. Je crois que je ne passerai pas la grille avec la clé sur moi. »",
+    "en": "The valet’s letter, on consulate headed paper.\n\n“I have served four consuls. Three of them read their mail. This one reads other people’s. I got into the habit of listening while pouring the tea: nobody ever suspects a teapot.”\n\n“I copied what I could onto a memory stick and put it in the first-floor office, where he keeps the things he no longer looks at. Yesterday he asked me whether I was happy here. He had never asked before. I have packed my suitcase. I don’t think I would get through the gate with the stick on me.”"
+  },
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 2 } },
     { "specialist": "spy", "start": { "level": 0, "x": 3.5, "y": 1.5 } }

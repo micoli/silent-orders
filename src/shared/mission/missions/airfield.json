@@ -7,6 +7,10 @@
     "fr": "Hongrie, 1968. Trois hélicoptères en alerte, une tour de contrôle bavarde. Clouez les appareils au sol, en plein jour.",
     "en": "Hungary, 1968. Three helicopters on alert, one talkative control tower. Nail them to the ground, in broad daylight."
   },
+  "context": {
+    "fr": "Bavardage de la tour de contrôle, Hongrie, 1968.\n\n« — Tour à hélicoptère du milieu, vous dormez ?\n— Négatif, on est en alerte.\n— Je vois vos pieds qui dépassent de la porte.\n— Alerte allongée, tour. C’est réglementaire. »\n\n« Les trois équipages peuvent décoller en quatre minutes. En août, ils ont volé vers le nord, et l’on n’a plus beaucoup plaisanté à la radio pendant un mois. Hier, l’ordre est revenu de faire les pleins. La tour s’ennuie, elle raconte tout. Le registre aussi. »",
+    "en": "Control tower chatter, Hungary, 1968.\n\n“— Tower to middle helicopter, are you asleep?\n— Negative, we’re on alert.\n— I can see your feet sticking out of the door.\n— Horizontal alert, tower. It’s in the manual.”\n\n“The three crews can be airborne in four minutes. In August they flew north, and for a month nobody joked much on the radio. Yesterday the order came to fill the tanks again. The tower is bored and tells everything. So does the log.”"
+  },
   "levels": [
     {
       "floors": [],

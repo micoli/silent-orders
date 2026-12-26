@@ -267,6 +267,23 @@
   height: 8px;
   border: 2px solid var(--red);
 }
+.context-document {
+  display: grid;
+  gap: 10px;
+  margin: 10px 0 4px;
+  padding: 14px 18px 16px;
+  border-left: 3px solid #28241b40;
+  background: #fff5;
+  font: 15px / 1.5 var(--typed);
+  user-select: text;
+}
+.context-document p {
+  max-width: 68ch;
+  white-space: pre-line;
+}
+.context-document h3 + p {
+  color: #5d543f;
+}
 .facts {
   grid-row: 3;
   align-self: end;

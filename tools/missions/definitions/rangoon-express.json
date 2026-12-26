@@ -10,6 +10,10 @@
     "fr": "Mandalay, 1943. Les douves, les remparts, puis le palais, où se préparent toutes les attaques de la frontière. Aucune porte n’est facile, aucune n’est seule.",
     "en": "Mandalay, 1943. The moat, the ramparts, then the palace, where every attack on the border is prepared. No gate is easy, none is the only one."
   },
+  "context": {
+    "fr": "Lettre d’un ancien serviteur du palais de Mandalay.\n\n« J’ai porté le thé dans ces salles quand on y parlait de poésie. À présent on y pousse de petits drapeaux sur une grande carte. Le matin, un drapeau avance. Le soir, on entend les camions. »\n\n« Les douves ont été creusées pour arrêter une armée. Personne n’a songé à ce qu’elles feraient de deux personnes. Mon maître disait qu’une forteresse ressemble à un homme orgueilleux : elle ne regarde jamais à ses pieds. »\n\n« Le trésor n’est pas ce qui brille dans la vitrine, c’est ce qu’ils ont décroché des murs. Ne vous fiez pas aux portes ouvertes. Dans ce palais, elles l’ont toujours été pour quelqu’un. »",
+    "en": "Letter from a former servant of the Mandalay palace.\n\n“I carried tea into those rooms when people spoke of poetry there. Now they push little flags across a great map. In the morning a flag moves forward. In the evening you hear the lorries.”\n\n“The moat was dug to stop an army. Nobody gave any thought to what it would do about two people. My master used to say that a fortress is like a proud man: it never looks down at its feet.”\n\n“The treasure isn’t what glitters in the case, it’s what they took down from the walls. Don’t trust an open door. In that palace they have always been open for somebody.”"
+  },
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 55 } },
     { "specialist": "sapper", "start": { "level": 0, "x": 3.5, "y": 55.5 } }

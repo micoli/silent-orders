@@ -10,6 +10,10 @@
     "fr": "Pinar del Río, 1964. Un courrier cache ses messages dans les cigares. La boîte part à midi.",
     "en": "Pinar del Río, 1964. A courier hides his messages in cigars. The box leaves at noon."
   },
+  "context": {
+    "fr": "Conversation entre deux rouleuses de cigares, Pinar del Río.\n\n« — Celui-ci est trop lourd.\n— Laisse-le.\n— Et celui-là a une bague de l’an dernier.\n— Je te dis de le laisser, Marisol. Il n’est pas fait pour être fumé. »\n\n« La boîte est posée au séchoir, au milieu de mille autres feuilles qui attendent. À midi, le chauffeur la prendra sans poser de questions. Un bon cigare se garde des années. Un message, lui, sèche en une matinée. »",
+    "en": "Conversation between two cigar rollers, Pinar del Río.\n\n“— This one’s too heavy.\n— Leave it.\n— And that one’s got last year’s band on.\n— I said leave it, Marisol. It isn’t meant for smoking.”\n\n“The box is in the drying barn, among a thousand leaves all waiting their turn. At noon the driver will pick it up and ask no questions. A good cigar keeps for years. A message dries out in a morning.”"
+  },
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 1.5, "y": 25.5 } },
     { "specialist": "spy", "start": { "level": 0, "x": 2.5, "y": 26.3 } }

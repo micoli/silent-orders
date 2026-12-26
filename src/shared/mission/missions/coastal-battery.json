@@ -7,6 +7,10 @@
     "fr": "Deux canons tiennent la baie sous leur feu, et la flotte arrive. Prenez aussi les codes de tir dans le bunker.",
     "en": "Two guns hold the bay under fire, and the fleet is coming. Take the firing codes from the bunker too."
   },
+  "context": {
+    "fr": "Dernier signal du dragueur de mines « Marigold », avant son remplacement.\n\n« Deux coups au but en quatre minutes. Le premier canon encadre, le second frappe. Ils se parlent, ces deux-là. Avons quitté la baie en marche arrière, ce qui est peu glorieux mais très efficace. »\n\nRéponse de l’amiral : « La flotte se présentera à l’heure prévue. Elle n’entrera pas en marche arrière. Que quelqu’un, d’ici là, ait l’obligeance de faire taire ces messieurs. »",
+    "en": "Last signal from the minesweeper Marigold before she was relieved.\n\n“Two hits in four minutes. The first gun brackets, the second one strikes. They talk to each other, those two. Left the bay in reverse, which is hardly glorious but most effective.”\n\nReply from the admiral: “The fleet will arrive at the hour stated. It will not be entering in reverse. Would somebody kindly silence those gentlemen in the meantime.”"
+  },
   "levels": [
     {
       "floors": [],

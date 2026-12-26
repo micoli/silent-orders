@@ -10,6 +10,10 @@
     "fr": "Dakar, 1943. L’or d’une banque européenne dort au fond du vieux fort. La grande porte est surveillée ; le mur nord, beaucoup moins.",
     "en": "Dakar, 1943. The gold of a European bank sleeps deep in the old fort. The main gate is watched; the north wall, much less."
   },
+  "context": {
+    "fr": "Note d’un employé de banque, évacué avec les caisses.\n\n« Nous avons quitté l’Europe avec quatre cents caisses marquées “archives”. Dans le train, les soldats s’asseyaient dessus pour jouer aux cartes. Aucun n’a demandé pourquoi des archives cassaient les essieux. »\n\n« Elles sont maintenant au fond du fort. Le commandant a fait doubler la garde à la grande porte. Du côté nord, il m’a montré le mur en disant : “Trois siècles, monsieur.” J’ai regardé le mur. On voyait très bien les trois siècles, surtout dans les trous. »",
+    "en": "Note by a bank clerk, evacuated with the crates.\n\n“We left Europe with four hundred crates marked ‘records’. On the train the soldiers sat on them to play cards. Not one of them asked why records should break an axle.”\n\n“They now lie deep inside the fort. The commandant has doubled the guard at the main gate. On the north side he showed me the wall and said: ‘Three centuries, sir.’ I looked at the wall. You could see all three centuries, mostly in the holes.”"
+  },
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 13 } },
     { "specialist": "sapper", "start": { "level": 0, "x": 2, "y": 15 } }

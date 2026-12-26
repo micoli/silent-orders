@@ -12,6 +12,10 @@
     "fr": "Atlas, 1943. Une locomotive chargée de minerai attend la nuit sous le feu des sentinelles. Elle ne doit pas atteindre le port.",
     "en": "Atlas mountains, 1943. A locomotive loaded with ore waits for the night under the eyes of the sentries. It must not reach the port."
   },
+  "context": {
+    "fr": "Témoignage d’un cheminot, dépôt de l’Atlas.\n\n« Je conduis la 141 depuis douze ans. Je connais ses humeurs, je sais quand elle tousse. Ils l’ont chargée de minerai jusqu’aux yeux et ils m’ont donné ma journée. On ne donne pas sa journée à un mécanicien la veille d’un départ. »\n\n« Vous allez la faire sauter, je le sais bien. Alors visez la chaudière, d’un seul coup. Ne la laissez pas boiter jusqu’à la mer avec ça dans le ventre. »",
+    "en": "Testimony of a railwayman, Atlas depot.\n\n“I’ve driven the 141 for twelve years. I know her moods, I know when she’s got a cough. They loaded her with ore up to the eyeballs and gave me the day off. You don’t give a driver the day off on the eve of a run.”\n\n“You’re going to blow her up, I know that. So go for the boiler, all in one go. Don’t let her limp down to the sea with that in her belly.”"
+  },
   "par": 150,
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 3 } },

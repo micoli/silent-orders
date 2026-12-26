@@ -10,6 +10,10 @@
     "fr": "Une voiture saisie part demain à la casse, avec ce qui est cousu dans son siège. Le registre dit où ; le gardien dit non.",
     "en": "A seized car goes to the scrapyard tomorrow, with what is sewn in its seat. The register says where; the guard says no."
   },
+  "context": {
+    "fr": "Registre de la fourrière, une entrée parmi d’autres.\n\n« Berline grise, vitre arrière étoilée. Motif : stationnement gênant. Durée du stationnement gênant : quatre minutes. Destruction demandée sous vingt-quatre heures, par téléphone, par quelqu’un qui connaissait mon prénom. »\n\n« Sa propriétaire est venue. Elle n’a pas demandé la voiture, elle a demandé le siège. Je lui ai dit que ce n’était pas possible. Elle a répondu qu’elle avait cousu ça elle-même et que les points étaient petits. Puis elle est partie très vite. »",
+    "en": "Police pound register, one entry among many.\n\n“Grey saloon, rear window cracked. Reason: obstructive parking. Duration of obstructive parking: four minutes. Destruction requested within twenty-four hours, by telephone, by someone who knew my first name.”\n\n“The owner came by. She didn’t ask for the car, she asked for the seat. I told her that wasn’t possible. She said she had sewn it herself and the stitches were small. Then she left in a great hurry.”"
+  },
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 30 } },
     { "specialist": "sapper", "start": { "level": 0, "x": 3.5, "y": 30.5 } }

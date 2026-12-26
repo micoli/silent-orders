@@ -10,6 +10,10 @@
     "fr": "Hong Kong, 1972. Le tailleur coud les messages dans les doublures. Le bon veston est à l’étage, au milieu de cent autres.",
     "en": "Hong Kong, 1972. The tailor sews messages into linings. The right jacket is upstairs, among a hundred others."
   },
+  "context": {
+    "fr": "Fiche d’un client, atelier de Kowloon.\n\n« Monsieur Lam. Veston trois boutons, laine anglaise. Épaule gauche plus basse que la droite. Demande une doublure cousue main et ne vient jamais aux essayages. A payé d’avance pour un costume à la taille d’un autre. »\n\nNote de l’apprenti : le patron coud celui-là lui-même, rideau tiré. Il y a cent vestons à l’étage et il ne se trompe jamais. Je lui ai demandé son secret. Il m’a dit : « Les autres, je les fais pour qu’on les remarque. »",
+    "en": "Customer card, Kowloon workshop.\n\n“Mr Lam. Three-button jacket, English wool. Left shoulder lower than the right. Wants the lining sewn by hand and never comes for a fitting. Paid in advance for a suit in another man’s size.”\n\nApprentice’s note: “The boss sews that one himself, with the curtain drawn. There are a hundred jackets upstairs and he never picks the wrong one. I asked him his secret. He said: ‘The others, I make to be noticed.’”"
+  },
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 26 } },
     { "specialist": "spy", "start": { "level": 0, "x": 3, "y": 27.5 } }

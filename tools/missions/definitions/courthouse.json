@@ -10,6 +10,10 @@
     "fr": "La pièce à conviction n° 7 va disparaître avant l’audience. Elle est aux scellés, au premier, derrière la salle des avocats.",
     "en": "Exhibit 7 is about to vanish before the hearing. It is under seal on the first floor, behind the lawyers’ room."
   },
+  "context": {
+    "fr": "Message d’une greffière à son frère, envoyé des toilettes du palais.\n\n« La pièce 7 est sur la liste. Puis elle n’est plus sur la liste. Puis on m’explique que je suis fatiguée. Je tiens ces scellés depuis dix-neuf ans, je n’ai jamais perdu une épingle. »\n\n« L’audience est demain, neuf heures. Ce soir, un monsieur très bien habillé viendra “vérifier l’inventaire”, avec une broyeuse sans doute. La pièce est au premier. J’ai laissé la fiche à sa place, bien droite. Le reste, je ne peux pas le faire, j’ai prêté serment. Toi, tu connais des gens qui n’ont rien prêté du tout. »",
+    "en": "Message from a court clerk to her brother, sent from the courthouse toilets.\n\n“Exhibit 7 is on the list. Then it isn’t on the list. Then they explain to me that I’m tired. I’ve looked after these exhibits for nineteen years and never lost so much as a pin.”\n\n“The hearing is tomorrow, nine o’clock. Tonight a very well-dressed gentleman is coming to ‘check the inventory’, no doubt with a shredder. The exhibit is on the first floor. I left the card in its place, nice and straight. The rest I can’t do, I took an oath. But you know people who never took one.”"
+  },
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 32 } },
     { "specialist": "spy", "start": { "level": 0, "x": 3.5, "y": 32.7 } }

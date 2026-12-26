@@ -10,6 +10,10 @@
     "fr": "Nouvelle-Guinée, 1943. La jungle vient mourir au bord de la piste. Trois appareils, un seul qui compte : celui de l’amiral.",
     "en": "New Guinea, 1943. The jungle stops at the edge of the strip. Three planes, only one that matters: the admiral’s."
   },
+  "context": {
+    "fr": "Rapport d’un guetteur côtier, transmis par pirogue puis par radio.\n\n« L’amiral voyage en gants blancs. Ses mécaniciens lavent l’avion chaque matin, et chaque matin la jungle le resalit. Les deux autres appareils peuvent bien rouiller, personne ne les regarde. »\n\n« Ils coupent les lianes au bord de la piste le lundi. Le jeudi, elles sont revenues. Mon guide dit que la forêt n’aime pas les lignes droites. Il dit aussi que l’amiral repart demain. »",
+    "en": "Report from a coastwatcher, sent by canoe and then by radio.\n\n“The admiral travels in white gloves. His mechanics wash the aircraft every morning, and every morning the jungle dirties it again. The other two machines can rust for all anyone cares.”\n\n“They cut back the creepers along the strip on Mondays. By Thursday they’re back. My guide says the forest dislikes straight lines. He also says the admiral leaves tomorrow.”"
+  },
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 34 } },
     { "specialist": "sapper", "start": { "level": 0, "x": 3.5, "y": 34.5 } }

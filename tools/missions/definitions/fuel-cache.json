@@ -10,6 +10,10 @@
     "fr": "Fezzan, 1943. Une colonne dort autour de ses citernes, à cent kilomètres de tout. Laisse-la à pied.",
     "en": "Fezzan, 1943. A column sleeps around its tankers, a hundred kilometres from anywhere. Leave it on foot."
   },
+  "context": {
+    "fr": "Dit par un guide toubou, autour d’un feu couvert.\n\n« Le désert ne tue pas les hommes, il les attend. Cette colonne a de l’eau pour trois jours et de l’essence pour dix. Ils dorment contre les citernes, parce que la tôle garde la chaleur. Ils croient que c’est l’essence qui les ramènera. »\n\n« Mon père disait : pour arrêter une caravane, ne touche pas aux hommes, détache les chameaux. Leurs chameaux ont des roues, voilà tout. À pied, ils marcheront vers le nord, et le nord ne vous gêne pas. »",
+    "en": "Told by a Toubou guide around a covered fire.\n\n“The desert doesn’t kill men, it waits for them. This column has water for three days and petrol for ten. They sleep against the tankers because the metal keeps the heat. They think it’s the petrol that will bring them home.”\n\n“My father used to say: to stop a caravan, leave the men alone and untie the camels. Their camels have wheels, that’s all. On foot they will walk north, and north is no trouble to you.”"
+  },
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 27 } },
     { "specialist": "sapper", "start": { "level": 0, "x": 3.5, "y": 27.5 } }

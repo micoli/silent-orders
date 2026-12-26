@@ -2,6 +2,7 @@ import { ERAS, LIGHTS, MAX_HEIGHT, MAX_WIDTH, type MissionJson, SURFACES } from 
 import { Choice } from './Choice'
 import { NumberField } from './NumberField'
 import { ObjectiveFields } from './ObjectiveFields'
+import { ParagraphsField } from './ParagraphsField'
 import { TextField } from './TextField'
 
 interface Props {
@@ -10,11 +11,12 @@ interface Props {
 }
 
 const QUIET = { kind: 'quiet' as const, name: { fr: 'Aucune alarme', en: 'No alarm' }, optional: true }
-// Either both languages have something to say or there is no briefing.
-const briefed = ({ fr, en }: { fr: string; en: string }) => (fr || en ? { fr: fr || '…', en: en || '…' } : undefined)
+// Either both languages have something to say or the field is left out.
+const inBoth = ({ fr, en }: { fr: string; en: string }) => (fr || en ? { fr: fr || '…', en: en || '…' } : undefined)
 
 export const MissionFields = ({ json, onChange }: Props) => {
   const briefing = json.briefing ?? { fr: '', en: '' }
+  const context = json.context ?? { fr: '', en: '' }
   return (
     <section>
       <h3>Mission</h3>
@@ -39,12 +41,22 @@ export const MissionFields = ({ json, onChange }: Props) => {
       <TextField
         label="French briefing"
         value={briefing.fr}
-        onChange={(fr) => onChange({ ...json, briefing: briefed({ ...briefing, fr }) })}
+        onChange={(fr) => onChange({ ...json, briefing: inBoth({ ...briefing, fr }) })}
       />
       <TextField
         label="English briefing"
         value={briefing.en}
-        onChange={(en) => onChange({ ...json, briefing: briefed({ ...briefing, en }) })}
+        onChange={(en) => onChange({ ...json, briefing: inBoth({ ...briefing, en }) })}
+      />
+      <ParagraphsField
+        label="French context"
+        value={context.fr}
+        onChange={(fr) => onChange({ ...json, context: inBoth({ ...context, fr }) })}
+      />
+      <ParagraphsField
+        label="English context"
+        value={context.en}
+        onChange={(en) => onChange({ ...json, context: inBoth({ ...context, en }) })}
       />
       <h3>Objectives</h3>
       {json.objectives.map((objective, i) => (

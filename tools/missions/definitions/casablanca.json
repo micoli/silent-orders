@@ -10,6 +10,10 @@
     "fr": "Casablanca, 1943. Un agent ennemi joue du piano au rez-de-chaussée pendant que sa mallette dort au premier. L’espionne connaît l’escalier de service.",
     "en": "Casablanca, 1943. An enemy agent plays the piano downstairs while his briefcase sleeps upstairs. The spy knows the service stairs."
   },
+  "context": {
+    "fr": "Rapport de l’espionne, griffonné au dos d’une carte des vins.\n\n« Il joue bien, c’est agaçant. Du Chopin pour les officiers, du jazz pour les autres, et toujours le même morceau quand un client important entre. Depuis ma table, j’ai compté trois clients importants ce soir. »\n\n« Il ne quitte pas le clavier avant deux heures. Sa mallette, elle, monte dès son arrivée, portée par un garçon qui a peur d’elle. Le patron dit qu’il ne se mêle de rien. C’est ce que disent tous les gens ici, avec beaucoup de détails. »",
+    "en": "The spy’s report, scribbled on the back of a wine list.\n\n“He plays well, which is irritating. Chopin for the officers, jazz for everyone else, and always the same tune when somebody important walks in. From my table I counted three somebodies tonight.”\n\n“He never leaves the keyboard before two. His briefcase goes upstairs the moment he arrives, carried by a waiter who is afraid of it. The owner says he keeps out of everything. Everybody here says that, and at great length.”"
+  },
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 3, "y": 28 } },
     { "specialist": "spy", "start": { "level": 0, "x": 4.5, "y": 28.5 } }

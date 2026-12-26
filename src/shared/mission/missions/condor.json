@@ -12,6 +12,10 @@
     "fr": "Andes, 1976. Une colonie fermée entraîne les polices secrètes d’un continent. Village modèle, piste clandestine, archives : rassemble les preuves une à une, puis cloue le dernier avion.",
     "en": "Andes, 1976. A closed colony trains the secret police of a continent. Model village, hidden strip, archives: gather the evidence piece by piece, then ground the last plane."
   },
+  "context": {
+    "fr": "Témoignage d’un ancien élève de la colonie, recueilli à l’étranger, 1976.\n\n« Nous chantions très bien. Des chorales venaient de loin pour nous entendre. On ne demandait jamais aux visiteurs s’ils avaient remarqué que nous ne disions pas nos noms. Moi, j’étais le numéro 31. »\n\n« La nuit, l’avion se posait sans lumières. Des messieurs en descendaient, chacun avec l’uniforme d’un pays différent, et le fondateur les appelait “mes élèves”, eux aussi. Le lendemain, il y avait plus de lits à la clinique, et on nous faisait chanter plus fort. »\n\n« J’ai marché onze jours dans la neige. S’il reste une liste, quelque part, avec un nom en face du 31, je voudrais bien le connaître. »",
+    "en": "Testimony of a former pupil of the colony, taken down abroad, 1976.\n\n“We sang very well. Choirs came from far away to hear us. Nobody ever asked the visitors whether they’d noticed that we didn’t give our names. I was number 31.”\n\n“At night the plane landed without lights. Gentlemen got out of it, each in the uniform of a different country, and the founder called them ‘my pupils’ too. The next day there were more beds in the clinic, and they made us sing louder.”\n\n“I walked eleven days through the snow. If there is still a list somewhere, with a name next to 31, I should very much like to know what it is.”"
+  },
   "par": 750,
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 53 } },

@@ -10,6 +10,10 @@
     "fr": "Malaisie, 1943. Les arbres sont alignés comme à la parade, et les gardes regardent entre les rangs. Le contremaître tient un registre.",
     "en": "Malaya, 1943. The trees stand in line as on parade, and the guards look between the rows. The foreman keeps a ledger."
   },
+  "context": {
+    "fr": "Récit d’un saigneur d’hévéas, recueilli près d’Ipoh.\n\n« On commence avant l’aube, quand le latex coule bien. Une entaille, un bol, l’arbre suivant. Le contremaître compte les bols, puis les hommes. Quand il manque un bol, il manque un homme le lendemain. »\n\n« Tout est dans son registre : les tonnes, les départs, et les noms de ceux qu’il a dénoncés, avec la somme en face. Il l’essuie avec son mouchoir. Il n’essuie rien d’autre. »",
+    "en": "Account of a rubber tapper, taken down near Ipoh.\n\n“We start before dawn, when the latex runs well. One cut, one bowl, next tree. The overseer counts the bowls, then the men. When a bowl is missing, a man is missing the day after.”\n\n“It’s all in his register: the tons, the shipments, and the names of those he informed on, with the price beside each. He wipes the cover with his handkerchief. It’s the only thing he ever wipes.”"
+  },
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 1.5, "y": 32 } },
     { "specialist": "spy", "start": { "level": 0, "x": 2.5, "y": 32.5 } }

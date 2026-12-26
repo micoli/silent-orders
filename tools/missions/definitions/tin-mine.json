@@ -10,6 +10,10 @@
     "fr": "Potosí, 1967. Le syndicat des mineurs a une liste, la milice aussi. Fais disparaître celle de la milice.",
     "en": "Potosí, 1967. The miners’ union has a list, and so has the militia. Make the militia’s disappear."
   },
+  "context": {
+    "fr": "Paroles d’un mineur de Potosí, enregistrées à quatre mille mètres.\n\n« En bas, on partage tout avec le diable : la coca, l’alcool, une cigarette. Il a sa statue dans la galerie. Lui, au moins, il ne note pas nos noms. »\n\n« La milice a une liste. Trente-deux personnes, avec l’adresse et l’heure où elles rentrent. Quand le treuil descend la nuit sans nous, on sait qu’ils cherchent un endroit où personne ne viendra regarder. Arrêtez ce treuil. »",
+    "en": "Words of a Potosí miner, recorded at four thousand metres.\n\n“Down below we share everything with the devil: the coca, the liquor, a cigarette. He has his statue in the gallery. He at least doesn’t write down our names.”\n\n“The militia have a list. Thirty-two people, with their address and the time they come home. When the winch goes down at night without us, we know they’re looking for a place where nobody will come to look. Stop that winch.”"
+  },
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 31.5 } },
     { "specialist": "sapper", "start": { "level": 0, "x": 3.5, "y": 32 } }

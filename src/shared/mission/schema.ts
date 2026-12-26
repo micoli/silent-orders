@@ -80,6 +80,8 @@ export const missionSchema = z.strictObject({
   rank: z.number().int().min(0).default(0),
   // What the players read before they start.
   briefing: text.optional(),
+  // A document of the time, for the mood only. An empty line separates its paragraphs.
+  context: text.optional(),
   // The time to beat for the fast medal, in seconds.
   par: z.number().int().positive().default(600),
   team: z

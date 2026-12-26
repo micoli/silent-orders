@@ -12,6 +12,10 @@
     "fr": "Kaboul, 1983. Les hélicoptères partent de cette cour. Sans carburant, la vallée respirera une semaine.",
     "en": "Kabul, 1983. The helicopters leave from this yard. Without fuel the valley will breathe for a week."
   },
+  "context": {
+    "fr": "Récit d’un instituteur de la vallée, traduit du dari.\n\n« Les enfants reconnaissent les hélicoptères au bruit. Ils savent lequel regarde et lequel tire. J’essaie de leur apprendre les fleuves d’Asie ; ils me répondent par des moteurs. »\n\n« Un cousin balaie la cour du dépôt, à Kaboul. Il dit que tout part de là : les bidons, les camions, les plans de vol accrochés à un clou. Une semaine sans carburant, c’est une semaine de classe. On pourrait finir les fleuves. »",
+    "en": "Told by a schoolteacher in the valley, translated from Dari.\n\n“The children know the helicopters by their sound. They know which one looks and which one shoots. I try to teach them the rivers of Asia; they answer me with engines.”\n\n“A cousin of mine sweeps the yard of the depot in Kabul. He says it all starts from there: the drums, the lorries, the flight plans hanging on a nail. A week without fuel is a week of school. We could finish the rivers.”"
+  },
   "par": 150,
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 32 } },

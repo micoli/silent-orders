@@ -10,6 +10,10 @@
     "fr": "Le papier filigrané de trois banques centrales sort par la porte de derrière. Prends le rouleau témoin et les plaques.",
     "en": "The watermarked paper of three central banks leaves by the back door. Take the plates and the sample."
   },
+  "context": {
+    "fr": "Confession d’un maître papetier, enregistrée dans sa voiture.\n\n« Un beau filigrane, on ne le voit pas, on le devine. J’ai mis trente ans à savoir faire ça. Un jour, on m’a apporté un modèle en me disant que c’était pour un musée. J’ai demandé quel musée. On m’a doublé mon salaire. »\n\n« Trois pays paient leurs instituteurs avec des billets qui valent un peu moins chaque semaine, et c’est mon travail, et il est parfait. Prenez les plaques. Prenez aussi un échantillon, sinon personne ne croira que c’est du faux. »",
+    "en": "Confession of a master papermaker, recorded in his car.\n\n“A fine watermark isn’t seen, it’s sensed. It took me thirty years to learn. One day they brought me a pattern and said it was for a museum. I asked which museum. They doubled my wages.”\n\n“Three countries are paying their teachers in banknotes worth a little less every week, and it’s my work, and it’s perfect. Take the plates. Take a sample too, or nobody will believe they’re forgeries.”"
+  },
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 32 } },
     { "specialist": "spy", "start": { "level": 0, "x": 3.5, "y": 32.5 } }

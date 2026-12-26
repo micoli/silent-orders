@@ -12,6 +12,10 @@
     "fr": "Les archives d’un procès entrent au four à l’aube. Il y a deux palettes de cartons et une seule bonne.",
     "en": "The archives of a trial go into the oven at dawn. There are two pallets of boxes, and only one is right."
   },
+  "context": {
+    "fr": "Appel d’un conducteur de four à une journaliste.\n\n« — Je brûle des ordures depuis vingt ans, madame. Les ordures, ça n’arrive pas sur palette, sous film, avec un huissier.\n— Il y avait une étiquette ?\n— Deux palettes, deux étiquettes. Sur l’une, c’est écrit “vieux annuaires”. Sur l’autre aussi. Seulement la deuxième, ils l’ont pesée trois fois. »\n\n« J’allume à l’aube. Je peux avoir du mal à allumer, ça arrive, avec l’humidité. Mais je ne peux pas avoir du mal toute la journée. »",
+    "en": "Phone call from a furnace operator to a journalist.\n\n“— I’ve been burning rubbish for twenty years, madam. Rubbish doesn’t arrive on pallets, shrink-wrapped, with a bailiff.\n— Was there a label?\n— Two pallets, two labels. One says ‘old phone books’. So does the other. Only, the second one, they weighed it three times.”\n\n“I light up at dawn. I might have trouble lighting it, that happens, with the damp. But I can’t go on having trouble all day.”"
+  },
   "par": 210,
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 32 } },

@@ -12,6 +12,10 @@
     "fr": "Côte ligure, 2024. Le tableau volé est au premier étage, la preuve des ventes sur le toit-terrasse. Le collectionneur paie bien ses gardes.",
     "en": "Ligurian coast, 2024. The stolen painting is on the first floor, the proof of the sales on the roof terrace. The collector pays his guards well."
   },
+  "context": {
+    "fr": "Entretien accordé par le collectionneur à un magazine de décoration.\n\n« Je ne possède pas ces œuvres, je les accueille. Un tableau doit vivre avec quelqu’un qui le mérite. D’où il vient ? D’une époque compliquée. Prenez plutôt une photo de la terrasse, la lumière y est divine vers dix-neuf heures. »\n\nLa photo est parue. On y voit la mer, un citronnier et, sur la table, un registre ouvert que personne n’avait pensé à fermer. Même agrandi, il reste illisible. Il va falloir se déplacer.",
+    "en": "Interview given by the collector to an interiors magazine.\n\n“I don’t own these works, I offer them hospitality. A painting should live with someone who deserves it. Where does it come from? From a complicated period. Do take a picture of the terrace instead, the light is divine around seven.”\n\nThe photograph was published. It shows the sea, a lemon tree and, on the table, an open ledger nobody had thought to close. Even enlarged, it can’t be read. Somebody will have to go there in person."
+  },
   "par": 180,
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 3, "y": 31 } },

@@ -12,6 +12,10 @@
     "fr": "Assouan, 1962. Deux puissances se disputent un barrage. Des calculs falsifiés circulent dans les bureaux : trouve les vrais.",
     "en": "Aswan, 1962. Two powers fight over a dam. False figures go round the offices: find the true ones."
   },
+  "context": {
+    "fr": "Lettre d’un dessinateur du chantier d’Assouan, 1962.\n\n« Le matin, les conseillers russes corrigent mes plans. L’après-midi, quelqu’un corrige les conseillers russes. J’ai comparé : une cote a changé de deux mètres pendant le déjeuner. Deux mètres, sur un fleuve, ce sont des villages. »\n\n« Le chef de bureau dit que les chiffres officiels sont les bons, puisqu’ils sont officiels. J’ai remis les vrais calculs dans un tiroir, sous les factures de thé. Le Nil, lui, ne lit pas les tampons. »",
+    "en": "Letter from a draughtsman on the Aswan site, 1962.\n\n“In the morning the Russian advisers correct my plans. In the afternoon somebody corrects the Russian advisers. I compared them: one level had moved by two metres over lunch. Two metres, on a river, means villages.”\n\n“The head of the office says the official figures are the right ones, since they are official. I put the true calculations in a drawer, under the tea receipts. The Nile does not read rubber stamps.”"
+  },
   "par": 180,
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 34 } },

@@ -10,6 +10,10 @@
     "fr": "Java, 1943. Le pétrole de l’île alimente toute une flotte. Une cuve, un derrick, puis cours.",
     "en": "Java, 1943. The oil of the island feeds a whole fleet. One tank, one derrick, then run."
   },
+  "context": {
+    "fr": "Rapport d’un ingénieur resté à la raffinerie, transmis sous un faux nom.\n\n« L’an passé, avant de partir, nous avions saboté les pompes. J’étais fier. Ils les ont réparées en quatre mois, et ils m’ont demandé, très poliment, de vérifier le travail. Il était excellent. »\n\n« Chaque pétrolier qui part d’ici fait marcher une flotte. La nuit, la torche éclaire jusqu’aux rizières et les enfants lisent à sa lumière. Dites à vos gens de courir dès que la mèche est prise. Je connais cette cuve. Elle n’attendra pas qu’ils soient loin. »",
+    "en": "Report from an engineer who stayed at the refinery, sent under a false name.\n\n“Last year, before the evacuation, we sabotaged the pumps. I was proud of it. They had them mended in four months, and asked me, very politely, to check the work. It was excellent.”\n\n“Every tanker that leaves here keeps a fleet moving. At night the flare lights the rice fields and children read by it. Tell your people to run as soon as the fuse is lit. I know that tank. It won’t wait for them to be far away.”"
+  },
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 32 } },
     { "specialist": "sapper", "start": { "level": 0, "x": 3.5, "y": 32.5 } }

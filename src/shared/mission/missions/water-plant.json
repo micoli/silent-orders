@@ -12,6 +12,10 @@
     "fr": "Quelqu’un empoisonne la rivière et falsifie les mesures. Les bassins compliquent la marche, mais l’eau ne regarde personne.",
     "en": "Someone poisons the river and forges the readings. The basins make walking hard, but water watches nobody."
   },
+  "context": {
+    "fr": "Courrier d’une classe de CM2 au directeur de la station.\n\n« Monsieur, nous avons compté les poissons de la rivière pour la science. En septembre il y en avait trente et un. En mars il y en avait deux, et ils étaient sur le dos. Notre maître dit que vos analyses sont excellentes. Pouvez-vous nous expliquer ? »\n\nRéponse : « Bravo pour votre curiosité ! L’eau est conforme. Ci-joint des autocollants. »\n\nUne employée a trouvé la lettre dans la corbeille. Elle tient deux cahiers de mesures : celui qu’on lui dicte, et le sien.",
+    "en": "Letter from a class of ten-year-olds to the plant director.\n\n“Dear Sir, we counted the fish in the river for science. In September there were thirty-one. In March there were two, and they were upside down. Our teacher says your test results are excellent. Can you please explain?”\n\nReply: “Well done for being so curious! The water meets all standards. Please find enclosed some stickers.”\n\nAn employee found the letter in the bin. She keeps two books of measurements: the one they dictate to her, and her own."
+  },
   "par": 390,
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 34.5 } },

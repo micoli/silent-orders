@@ -10,6 +10,10 @@
     "fr": "Leurs batteries brûlent, ils le savent, ils expédient. Il faut le rapport d’essai et la salle blanche hors service.",
     "en": "Their batteries burn, they know it, they ship. We need the test report and the clean room out of service."
   },
+  "context": {
+    "fr": "Extrait d’une réunion qualité, enregistrée par une montre connectée.\n\n« — Sur mille batteries, combien prennent feu ?\n— Quatre.\n— Et combien en expédie-t-on ?\n— Deux millions.\n— Donc c’est moins d’un pour cent. C’est très bon.\n— Ça fait huit mille incendies, monsieur.\n— Je vous demande un chiffre, vous me racontez une histoire. »\n\nLe rapport d’essai existe. Il est complet, signé, avec les photos. La personne qui l’a signé roule à vélo.",
+    "en": "From a quality meeting, recorded by a smartwatch.\n\n“— Out of a thousand batteries, how many catch fire?\n— Four.\n— And how many are we shipping?\n— Two million.\n— So that’s under one per cent. That’s very good.\n— That’s eight thousand fires, sir.\n— I ask you for a figure and you tell me a story.”\n\nThe test report exists. It is complete, signed, with photographs. The person who signed it cycles to work."
+  },
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 33.5 } },
     { "specialist": "sapper", "start": { "level": 0, "x": 3.5, "y": 34 } }

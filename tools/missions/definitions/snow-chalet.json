@@ -10,6 +10,10 @@
     "fr": "Un milliard en monnaie virtuelle tient dans un carnet : vingt-quatre mots, écrits à la main. Son propriétaire se méfie de tout, sauf de ses caméras. Coupez-lui la parabole avant de partir : il mettra des heures à prévenir quelqu’un.",
     "en": "A billion in virtual money fits in one notebook: twenty-four words, written by hand. Its owner trusts nobody, only his cameras. Blow up his dish before you go, and he will need hours to tell anyone."
   },
+  "context": {
+    "fr": "Conversation avec l’assistant vocal du chalet, restituée par le fabricant.\n\n« — Est-ce que quelqu’un est entré ?\n— Non. Vous me l’avez demandé il y a quatre minutes.\n— Combien vaut mon portefeuille ?\n— Un milliard douze millions.\n— Est-ce que quelqu’un est entré ?\n— Il neige. Il n’y a personne à onze kilomètres. »\n\nIl a écrit ses vingt-quatre mots à la main, parce qu’il ne fait confiance à aucune machine. Sauf à celle qui regarde la porte. Et à celle qui l’écoute avoir peur.",
+    "en": "Conversation with the chalet’s voice assistant, supplied by the manufacturer.\n\n“— Has anybody come in?\n— No. You asked me four minutes ago.\n— What is my wallet worth?\n— One billion, twelve million.\n— Has anybody come in?\n— It is snowing. There is nobody within eleven kilometres.”\n\nHe wrote down his twenty-four words by hand, because he trusts no machine. Except the one that watches the door. And the one that listens to him being afraid."
+  },
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 3 } },
     { "specialist": "sapper", "start": { "level": 0, "x": 2, "y": 5 } }

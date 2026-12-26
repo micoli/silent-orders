@@ -12,6 +12,10 @@
     "fr": "Désert d’Atacama, 1969. Le télescope regarde les satellites plutôt que les étoiles. Rien ne pousse ici, sauf les cactus.",
     "en": "Atacama desert, 1969. The telescope watches satellites rather than stars. Nothing grows here but cacti."
   },
+  "context": {
+    "fr": "Carnet d’un astronome chilien, désert d’Atacama, 1969.\n\n« Le ciel d’ici est si net qu’on a honte de fermer les yeux. J’étais venu compter des étoiles doubles. On m’a demandé de pointer plus bas, sur des étoiles qui traversent le ciel en huit minutes et qui ont un numéro de série. »\n\n« Le calculateur prévoit leur passage à la seconde près. Je lui ai soumis un jour l’orbite de Saturne, pour lui faire plaisir. On m’a repris la clé de la salle. Il n’a pas plu ici depuis ma naissance, et pourtant cet hiver, tout le monde attend l’orage. »",
+    "en": "Notebook of a Chilean astronomer, Atacama desert, 1969.\n\n“The sky here is so clear that you feel ashamed to close your eyes. I came to count double stars. They asked me to aim lower, at stars that cross the sky in eight minutes and carry a serial number.”\n\n“The computer predicts their passage to the second. One day I gave it the orbit of Saturn, as a treat. They took away my key to the room. It hasn’t rained here since I was born, and yet this winter everybody is waiting for the storm.”"
+  },
   "par": 210,
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 31.5 } },

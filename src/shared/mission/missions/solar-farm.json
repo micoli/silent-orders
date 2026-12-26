@@ -12,6 +12,10 @@
     "fr": "2023. Sous les panneaux, une société privée espionne tout un pays. Prenez l’ordinateur du directeur et grillez les serveurs.",
     "en": "2023. Under the panels, a private company spies on a whole country. Take the director’s laptop and fry the servers."
   },
+  "context": {
+    "fr": "Publicité de la société, puis message d’une ingénieure réseau.\n\n« Chaque jour, le soleil nous raconte une histoire. Nous, nous l’écoutons. »\n\n« Ils écoutent, ça oui. J’ai mesuré ce qui sort d’ici : trop peu d’électricité et beaucoup trop de données. Les panneaux alimentent les serveurs, et les serveurs avalent les conversations de tout le pays. Le directeur appelle ça de l’énergie propre. Il a tout sur son ordinateur. Il s’en sert aussi pour regarder ce que ses voisins disent de lui. »",
+    "en": "The company’s advert, then a message from a network engineer.\n\n“Every day, the sun tells us a story. And we listen.”\n\n“Oh, they listen all right. I measured what comes out of here: too little electricity and far too much data. The panels feed the servers, and the servers swallow the whole country’s conversations. The director calls it clean energy. He has it all on his computer. He also uses it to see what the neighbours say about him.”"
+  },
   "par": 330,
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 3, "y": 4 } },

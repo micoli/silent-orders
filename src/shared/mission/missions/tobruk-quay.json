@@ -12,6 +12,10 @@
     "fr": "Tobrouk, 1943. Un cargo ravitaille l’Afrikakorps cette nuit. Sans la citerne du quai, ses chars resteront à sec.",
     "en": "Tobruk, 1943. A freighter supplies the Afrika Korps tonight. Without the tank on the quay, their armour runs dry."
   },
+  "context": {
+    "fr": "Message intercepté, chiffre faible, intendance de l’Afrikakorps.\n\n« À tous les échelons. Le carburant annoncé hier est arrivé aujourd’hui. Le carburant annoncé pour aujourd’hui arrivera cette nuit. En attendant, les équipages sont priés de ne plus chauffer leur café au moteur. »\n\nDans la marge, une main britannique a écrit au crayon : « Un char sans essence est une cabane très chère. Offrons-leur un village. »",
+    "en": "Intercepted message, weak cipher, Afrika Korps supply corps.\n\n“To all units. The fuel announced yesterday arrived today. The fuel announced for today will arrive tonight. Until then, crews are requested to stop heating their coffee on the engine.”\n\nIn the margin, in pencil, in a British hand: “A tank without petrol is a very expensive shed. Let us give them a village.”"
+  },
   "par": 240,
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 3, "y": 28 } },

@@ -10,6 +10,10 @@
     "fr": "Delta du Mékong, 1970. Une base flottante écoute tout le Sud-Est asiatique. On l’atteint d’îlot en îlot, et chacun a son poste, ses codes, ses habitudes.",
     "en": "Mekong delta, 1970. A floating base listens to all of South-East Asia. It is reached islet by islet, and each has its post, its codes, its habits."
   },
+  "context": {
+    "fr": "Récit d’une batelière du delta, 1970.\n\n« Le fleuve a neuf bras, comme le dragon, mais personne ne les trouve tous. Moi j’en connais onze. Les soldats ont des cartes ; la carte est juste le jour où on la dessine. »\n\n« Sur chaque îlot, un poste. Au premier, ils pêchent. Au deuxième, ils boivent. Au troisième, ils ne font ni l’un ni l’autre, et c’est là qu’il faut couper le moteur. Tous parlent à la grande base qui flotte, avec ses antennes comme des roseaux morts. »\n\n« Elle écoute, elle écoute tout. Ma mère, qui est sourde, dit qu’elle la plaint. Moi, je chante faux en passant devant. Il faut bien leur donner du travail. »",
+    "en": "Told by a boatwoman of the delta, 1970.\n\n“The river has nine arms, like the dragon, but nobody ever finds them all. I know eleven. The soldiers have maps; a map is right on the day they draw it.”\n\n“On every islet, a post. At the first, they fish. At the second, they drink. At the third they do neither, and that’s where you cut the engine. They all talk to the big base that floats, with its aerials like dead reeds.”\n\n“It listens, it listens to everything. My mother, who is deaf, says she pities it. Me, I sing out of tune when I go past. You have to give them something to do.”"
+  },
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 47 } },
     { "specialist": "sapper", "start": { "level": 0, "x": 2, "y": 49 } }

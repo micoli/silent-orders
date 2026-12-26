@@ -12,6 +12,10 @@
     "fr": "Tunis, 1943. Un imprimeur de la résistance a caché ses listes dans sa maison, désormais occupée. Les ruelles sont étroites, les terrasses se touchent.",
     "en": "Tunis, 1943. A printer of the resistance hid his lists in his house, now occupied. The alleys are narrow and the terraces touch."
   },
+  "context": {
+    "fr": "Billet roulé dans une cartouche de cigarettes, Tunis.\n\n« L’imprimeur est sauf, sa maison ne l’est pas. Ils ont mis un planton là où sa femme servait le thé. Les listes sont restées à l’intérieur : quarante noms, quarante familles, et une écriture que tout le quartier reconnaîtrait. »\n\n« Les enfants de la rue passent d’une terrasse à l’autre pour voler des figues. Demande-leur le chemin. Ils ne parlent pas aux soldats, seulement aux gens qui marchent doucement. »",
+    "en": "Note rolled up inside a packet of cigarettes, Tunis.\n\n“The printer is safe; his house is not. They’ve posted an orderly where his wife used to pour the tea. The lists are still inside: forty names, forty families, in a hand the whole quarter would recognise.”\n\n“The street children go from terrace to terrace stealing figs. Ask them the way. They don’t talk to soldiers, only to people who walk softly.”"
+  },
   "par": 150,
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 31 } },

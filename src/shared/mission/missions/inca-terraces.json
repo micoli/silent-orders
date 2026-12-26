@@ -12,6 +12,10 @@
     "fr": "Pérou, 1965. Des pilleurs de tombes expédient un masque d’or par hélicoptère. Il quitte la vallée dans l’heure.",
     "en": "Peru, 1965. Grave robbers ship a gold mask by helicopter. It leaves the valley within the hour."
   },
+  "context": {
+    "fr": "Récit d’un berger de la vallée, au-dessus de Pisac.\n\n« Ils ont creusé là où mon grand-père m’interdisait de m’asseoir. Ils ont des lampes grandes comme la lune ; mes lamas ne dorment plus et moi non plus. »\n\n« J’ai vu le masque sortir de terre. Il souriait. Un homme l’a mis sur son visage pour faire rire les autres, et il a plu tout de suite, en juin. L’hélicoptère viendra dans l’heure. Remettez le visage à celui qui n’a plus que ça. »",
+    "en": "Told by a shepherd in the valley above Pisac.\n\n“They dug where my grandfather forbade me to sit. They have lamps as big as the moon; my llamas no longer sleep and neither do I.”\n\n“I saw the mask come out of the ground. It was smiling. A man put it on to make the others laugh, and it rained straight away, in June. The helicopter will come within the hour. Give the face back to the one who has nothing else left.”"
+  },
   "par": 120,
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 33.5 } },
