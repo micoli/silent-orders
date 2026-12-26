@@ -100,6 +100,9 @@ export class Play {
   // Set when the game is a lesson to be watched.
   private readonly guide: LessonDriver | null
   private intro: Intro | null = null
+  // Takes the taps on the map in place of the game, to close a panel.
+  onTapAside: (() => void) | null = null
+  private closedByTap = false
   private readonly listeners = new Set<() => void>()
   private stage: Stage | null = null
   private soundscape: Soundscape | null = null
@@ -404,6 +407,11 @@ export class Play {
   }
 
   private tap(at: Point, pointer: 'touch' | 'mouse', double: boolean): void {
+    // The second tap of a double one must not make someone run.
+    const isEcho = double && this.closedByTap
+    this.closedByTap = !!this.onTapAside
+    if (this.onTapAside) return this.onTapAside()
+    if (isEcho) return
     if (this.guide || this.paused || this.world.outcome !== 'playing' || !this.stage) return
     if (this.armed !== null) return this.aim(at, AIM_REACH[pointer])
     const mates = this.world.specialists

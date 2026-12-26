@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useEffectEvent } from 'react'
 import type { Play } from '../game/play'
 import { ABILITY_NAMES, type Ability } from '../shared/world/commands'
 import { ABILITY_KEYS, CRAWL_KEY } from './keys'
@@ -9,7 +9,8 @@ const useOrDrop = (play: Play, ability: Ability) => {
   else play.use(ability)
 }
 
-export const useShortcuts = (play: Play, listening: boolean) =>
+export const useShortcuts = (play: Play, listening: boolean, onEscape: () => void) => {
+  const escape = useEffectEvent(onEscape)
   useEffect(() => {
     if (!listening) return
     const actions: Record<string, () => void> = {
@@ -23,7 +24,7 @@ export const useShortcuts = (play: Play, listening: boolean) =>
       F9: () => play.load(),
       p: () => (play.getState().paused ? play.resume() : play.pause()),
       Enter: () => play.confirm(),
-      Escape: () => play.cancel(),
+      Escape: () => escape(),
       q: () => play.rotate(-1),
       e: () => play.rotate(1),
       PageUp: () => play.viewLevel(play.getState().viewed + 1),
@@ -41,3 +42,4 @@ export const useShortcuts = (play: Play, listening: boolean) =>
     addEventListener('keydown', press)
     return () => removeEventListener('keydown', press)
   }, [play, listening])
+}

@@ -143,7 +143,7 @@ A mission that has not been started opens with a short film, made from its file:
 
 ## Look of the interface
 
-The menus belong to the fiction: a title over a guarded camp at night, missions laid out as aerial photographs, orders and reports typed on paper and stamped. During a mission only pictures of the specialists, round action buttons and short lines are drawn, over the map itself; a pause leaves the map in sight and free to be moved. Icons are strokes of our own, never emoji. The photographs are drawn from the mission files, the faces from the models.
+The menus belong to the fiction: a title over a guarded camp at night, missions laid out as aerial photographs, orders and reports typed on paper and stamped. During a mission only pictures of the specialists, round action buttons and short lines are drawn, over the map itself; a pause leaves the map in sight and free to be moved, and a tap on it resumes. Icons are strokes of our own, never emoji. The photographs are drawn from the mission files, the faces from the models.
 
 A picture named `splash` (jpg, png, webp or avif) in `src/assets` takes the place of the scene behind the title.
 
