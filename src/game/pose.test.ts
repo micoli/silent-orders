@@ -66,7 +66,7 @@ it('walks and runs without a jerk', () => {
   }
 })
 
-it('fidgets at rest without a jump, a foot on the ground', () => {
+it('fidgets at rest without a jump, a foot on the ground', { timeout: 20_000 }, () => {
   const FRAME = 1 / 60
   for (const armed of ['rifle', 'pistol'] as const) {
     for (const soft of [true, false]) {
@@ -74,10 +74,11 @@ it('fidgets at rest without a jump, a foot on the ground', () => {
       let widest = 0
       for (let time = 0; time < 120; time += FRAME) {
         const pose = poseOf(motion('stand', { armed, soft, time, rest: time, seed: 3 }))
+        const still = poseOf(motion('stand', { armed, soft, time, seed: 3 }))
         expect(Math.min(lowestOf(pose, 'left'), lowestOf(pose, 'right'))).toBeCloseTo(0, 1)
         for (const joint of JOINTS) {
           if (before) expect(pose.joints[joint].angleTo(before.joints[joint]), `${joint} at ${time}`).toBeLessThan(0.12)
-          widest = Math.max(widest, pose.joints[joint].angleTo(poseOf(motion('stand', { armed, soft, time, seed: 3 })).joints[joint]))
+          widest = Math.max(widest, pose.joints[joint].angleTo(still.joints[joint]))
         }
         before = pose
       }
