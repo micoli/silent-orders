@@ -1,0 +1,156 @@
+{
+  "id": "babelsberg",
+  "name": { "fr": "Le studio de Babelsberg", "en": "The Babelsberg studio" },
+  "era": "1943",
+  "ground": "concrete",
+  "light": "day",
+  "width": 60,
+  "height": 44,
+  "briefing": {
+    "fr": "Berlin, 1943. On tourne ici des victoires en décors de carton. Volez la bobine d’une ville bombardée que personne ne doit voir, le scénario du prochain mensonge et les clés du coffre à films.",
+    "en": "Berlin, 1943. Victories are filmed here in cardboard sets. Steal the reel of a bombed city that nobody is meant to see, the script of the next lie and the keys to the film vault."
+  },
+  "context": {
+    "fr": "Feuille de service du 14 octobre.\n\n« 8 h : reprise de la scène de liesse. Les figurants sont priés de manger AVANT, on voit les joues. 10 h : la neige de l’acte II a été réquisitionnée comme plâtre. Tourner en été. »\n\n« 16 h : le figurant n° 40 a souri avec dix secondes de retard. À remplacer. » D’une autre main : « C’est mon frère. Il pensait à quelque chose. »",
+    "en": "Call sheet for 14 October.\n\n“08:00: retake of the rejoicing scene. Extras are requested to eat BEFOREHAND, their cheeks show. 10:00: the snow for Act II has been requisitioned as plaster. Shoot it as summer.”\n\n“16:00: extra no. 40 smiled ten seconds late. To be replaced.” In another hand: “That is my brother. He was thinking of something.”"
+  },
+  "team": [
+    { "specialist": "spy", "start": { "level": 0, "x": 3, "y": 41 } },
+    { "specialist": "technician", "start": { "level": 0, "x": 5, "y": 41.5 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "type": "hall", "name": "stage one", "shape": { "x": 12, "y": 8, "width": 16, "height": 12 } },
+        { "type": "workshop", "name": "scenery", "shape": { "x": 12, "y": 24, "width": 12, "height": 8 } },
+        { "type": "archive", "name": "film vault", "shape": { "x": 40, "y": 8, "width": 9, "height": 8 } },
+        { "type": "office", "name": "producer", "shape": { "x": 40, "y": 20, "width": 9, "height": 8 } },
+        { "type": "salon", "name": "dressing rooms", "shape": { "x": 28, "y": 24, "width": 8, "height": 8 } }
+      ],
+      "surfaces": [
+        { "kind": "road", "shape": { "x": 32, "y": 0, "width": 5, "height": 20 } },
+        { "kind": "road", "shape": { "x": 0, "y": 36, "width": 60, "height": 4 } },
+        { "kind": "wood", "shape": { "x": 14, "y": 10, "width": 12, "height": 8 } },
+        { "kind": "grass", "shape": { "x": 52, "y": 0, "width": 8, "height": 34 } }
+      ],
+      "doors": [
+        { "from": [28, 12], "to": [28, 14] },
+        { "from": [18, 20], "to": [20.5, 20] },
+        { "from": [24, 27], "to": [24, 28.5] },
+        { "from": [16, 32], "to": [18, 32] },
+        { "from": [40, 12], "to": [40, 13.5] },
+        { "from": [43, 16], "to": [44.5, 16], "locked": true },
+        { "from": [40, 22], "to": [40, 23.5] },
+        { "from": [49, 24], "to": [49, 25.5] },
+        { "from": [30, 24], "to": [31.5, 24] },
+        { "from": [36, 28], "to": [36, 29.5] },
+        { "from": [12, 12], "to": [12, 13.5] }
+      ],
+      "furniture": [
+        { "model": "film-camera", "x": 20, "y": 14 },
+        { "model": "film-camera", "x": 24, "y": 12 },
+        { "model": "board", "x": 16, "y": 11 },
+        { "model": "board", "x": 18.5, "y": 11 },
+        { "model": "ruin", "x": 30, "y": 4 },
+        { "model": "statue", "x": 38.6, "y": 17.4 },
+        { "model": "bus", "x": 34.4, "y": 6 },
+        { "model": "scaffold", "x": 8, "y": 16, "turn": 1 },
+        { "model": "scaffold", "x": 8, "y": 26, "turn": 1 },
+        { "model": "crate-stack", "x": 30, "y": 18.5 },
+        { "model": "crate-stack", "x": 25.6, "y": 22 },
+        { "model": "crate-long", "x": 38, "y": 30.6, "turn": 1 },
+        { "model": "market", "x": 44, "y": 31.5 },
+        { "model": "planter", "x": 50.6, "y": 20, "turn": 1 },
+        { "model": "crate-stack", "x": 47, "y": 18 },
+        { "model": "hedge", "x": 51, "y": 30, "turn": 1 },
+        { "model": "crate", "x": 38.4, "y": 9 }
+      ],
+      "scatter": [
+        { "model": "tree", "count": 10 },
+        { "model": "crate", "count": 8 },
+        { "model": "lamppost", "count": 5 },
+        { "model": "planter", "count": 5 },
+        { "model": "bench", "count": 4 },
+        { "model": "crate-stack", "count": 3 }
+      ]
+    }
+  ],
+  "guards": [
+    {
+      "kind": "sentry",
+      "patrol": [{ "level": 0, "x": 30, "y": 14.5, "wait": 8, "facing": 0 }, { "level": 0, "x": 30, "y": 9, "wait": 6, "facing": 270 }]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 15, "y": 17.6, "wait": 6 }, { "level": 0, "x": 26, "y": 16, "wait": 6 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 9.8, "y": 5, "wait": 4 }, { "level": 0, "x": 9.8, "y": 33.8, "wait": 4 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 26, "y": 21, "wait": 5 }, { "level": 0, "x": 38, "y": 18.6, "wait": 5 }] },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 42, "y": 22, "wait": 8, "facing": 0 }, { "level": 0, "x": 47, "y": 26, "wait": 7, "facing": 180 }]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 42, "y": 14, "wait": 7 }, { "level": 0, "x": 47, "y": 10, "wait": 6 }] },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 38.6, "y": 4, "wait": 4 },
+        { "level": 0, "x": 51, "y": 4, "wait": 4 },
+        { "level": 0, "x": 51, "y": 17.8, "wait": 4 }
+      ]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 14, "y": 26, "wait": 6 }, { "level": 0, "x": 22, "y": 30, "wait": 6 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 26, "y": 34, "wait": 4 }, { "level": 0, "x": 50, "y": 34, "wait": 4 }] },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 31, "y": 27, "wait": 7, "facing": 90 }, { "level": 0, "x": 34, "y": 30, "wait": 7, "facing": 270 }]
+    },
+    {
+      "kind": "sentry",
+      "patrol": [{ "level": 0, "x": 54, "y": 20, "wait": 8, "facing": 180 }, { "level": 0, "x": 54, "y": 12, "wait": 6, "facing": 180 }]
+    }
+  ],
+  "vehicles": [
+    {
+      "model": "motorcycle",
+      "patrol": [{ "level": 0, "x": 4, "y": 38, "wait": 6 }, { "level": 0, "x": 56, "y": 38, "wait": 6 }],
+      "crew": [{}, { "facing": 180 }]
+    }
+  ],
+  "alarms": [{ "level": 0, "x": 29, "y": 22 }, { "level": 0, "x": 50.4, "y": 18 }],
+  "reinforcements": { "entry": { "level": 0, "x": 34.5, "y": 1.5 }, "count": 3 },
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Voler la bobine interdite", "en": "Steal the forbidden reel" },
+      "item": "film",
+      "at": { "level": 0, "x": 47.8, "y": 14.7 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre le scénario", "en": "Take the script" },
+      "item": "documents",
+      "at": { "level": 0, "x": 47.7, "y": 21.2 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre les clés dans la loge", "en": "Take the keys from the dressing room" },
+      "item": "key",
+      "at": { "level": 0, "x": 29.3, "y": 30.8 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Emporter un masque de scène", "en": "Take a stage mask" },
+      "optional": true,
+      "item": "mask",
+      "at": { "level": 0, "x": 13.2, "y": 30.6 }
+    }
+  ],
+  "restricted": [{ "level": 0, "shape": { "x": 40, "y": 8, "width": 9, "height": 8 } }],
+  "extraction": { "level": 0, "shape": { "x": 53, "y": 1.5, "width": 6, "height": 5 } },
+  "walkthrough": [
+    { "who": "technician", "disable": { "alarm": 0 } },
+    { "who": "spy", "take": 3 },
+    { "who": "spy", "take": 2 },
+    { "who": "technician", "disable": { "lock": 0 } },
+    { "who": "technician", "take": 0 },
+    { "who": "spy", "take": 1 }
+  ]
+}

@@ -1,0 +1,176 @@
+{
+  "id": "helsinki-train",
+  "name": { "fr": "Le train de Vainikkala", "en": "The Vainikkala train" },
+  "era": "cold-war",
+  "ground": "snow",
+  "light": "dusk",
+  "width": 64,
+  "height": 44,
+  "briefing": {
+    "fr": "Frontière finno-soviétique, 1985. Le train de nuit s’arrête quarante minutes pour le contrôle. Un transfuge a caché sa valise à la douane : ouvrez le bureau, prenez la valise, le visa et le registre, avant le coup de sifflet.",
+    "en": "Finnish-Soviet border, 1985. The night train stops for forty minutes of checks. A defector hid a suitcase in the customs house: open the office and take the case, the visa and the register before the whistle blows."
+  },
+  "context": {
+    "fr": "Déclaration de douane remplie par un voyageur.\n\n« Avez-vous des livres ? — Un. Interdit ? — Ennuyeux. Avez-vous des devises ? — Pas assez. Avez-vous quelque chose à déclarer ? — Oui, mais pas ici. »\n\nTampon : ACCEPTÉ. Sous le tampon, minuscule, l’écriture du douanier : « Bonne chance. »",
+    "en": "Customs declaration completed by a traveller.\n\n“Are you carrying books? — One. Forbidden? — Boring. Are you carrying currency? — Not enough. Have you anything to declare? — Yes, but not here.”\n\nStamp: ACCEPTED. Under the stamp, tiny, in the customs officer’s hand: “Good luck.”"
+  },
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 3, "y": 3 } },
+    { "specialist": "technician", "start": { "level": 0, "x": 5, "y": 3 } },
+    { "specialist": "spy", "start": { "level": 0, "x": 3, "y": 5.5 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "type": "hall", "name": "passport hall", "shape": { "x": 16, "y": 12, "width": 12, "height": 8 } },
+        { "type": "office", "name": "customs", "shape": { "x": 28, "y": 12, "width": 9, "height": 8 } },
+        { "type": "store", "name": "luggage", "shape": { "x": 44, "y": 12, "width": 9, "height": 8 } },
+        { "type": "barracks", "name": "crew", "shape": { "x": 18, "y": 28, "width": 9, "height": 6 } }
+      ],
+      "surfaces": [
+        { "kind": "concrete", "shape": { "x": 12, "y": 20, "width": 44, "height": 3 } },
+        { "kind": "dirt", "shape": { "x": 0, "y": 23, "width": 64, "height": 3 } },
+        { "kind": "dirt", "shape": { "x": 0, "y": 35, "width": 64, "height": 4 } },
+        { "kind": "road", "shape": { "x": 57, "y": 0, "width": 4, "height": 22 } }
+      ],
+      "walls": [{ "from": [12, 8], "to": [55, 8] }, { "from": [12, 8], "to": [12, 20] }],
+      "fences": [{ "from": [8, 27], "to": [56, 27] }, { "from": [56, 27], "to": [56, 34] }, { "from": [8, 27], "to": [8, 34] }],
+      "doors": [
+        { "from": [20, 20], "to": [22.5, 20] },
+        { "from": [28, 15], "to": [28, 16.5] },
+        { "from": [31, 12], "to": [32.5, 12] },
+        { "from": [37, 14], "to": [37, 15.5], "locked": true },
+        { "from": [33, 20], "to": [34.5, 20] },
+        { "from": [44, 15], "to": [44, 16.5] },
+        { "from": [47, 20], "to": [49, 20] },
+        { "from": [21, 28], "to": [22.5, 28] },
+        { "from": [27, 30], "to": [27, 31.5] },
+        { "from": [19, 8], "to": [21, 8] },
+        { "from": [40, 27], "to": [43, 27] },
+        { "from": [18, 12], "to": [19.5, 12] }
+      ],
+      "furniture": [
+        { "model": "rails", "x": 4, "y": 24.5 },
+        { "model": "rails", "x": 8, "y": 24.5 },
+        { "model": "rails", "x": 12, "y": 24.5 },
+        { "model": "rails", "x": 16, "y": 24.5 },
+        { "model": "rails", "x": 52, "y": 24.5 },
+        { "model": "rails", "x": 56, "y": 24.5 },
+        { "model": "rails", "x": 60, "y": 24.5 },
+        { "model": "locomotive", "x": 48, "y": 24.5 },
+        { "model": "wagon", "x": 40, "y": 24.5 },
+        { "model": "wagon", "x": 32.6, "y": 24.5 },
+        { "model": "wagon", "x": 25, "y": 24.5 },
+        { "model": "rails", "x": 4, "y": 37 },
+        { "model": "rails", "x": 8, "y": 37 },
+        { "model": "rails", "x": 12, "y": 37 },
+        { "model": "rails", "x": 16, "y": 37 },
+        { "model": "rails", "x": 20, "y": 37 },
+        { "model": "rails", "x": 24, "y": 37 },
+        { "model": "rails", "x": 40, "y": 37 },
+        { "model": "rails", "x": 44, "y": 37 },
+        { "model": "rails", "x": 48, "y": 37 },
+        { "model": "wagon", "x": 32, "y": 37 },
+        { "model": "crate-stack", "x": 40, "y": 13, "turn": 1 },
+        { "model": "crate-stack", "x": 42.5, "y": 18.6, "turn": 1 },
+        { "model": "crate-stack", "x": 34, "y": 30 },
+        { "model": "crate-stack", "x": 46, "y": 31 },
+        { "model": "crate-stack", "x": 14, "y": 14, "turn": 1 },
+        { "model": "bench", "x": 18, "y": 21 },
+        { "model": "bench", "x": 28, "y": 21 },
+        { "model": "bench", "x": 42.6, "y": 21 },
+        { "model": "crate-long", "x": 26, "y": 10 },
+        { "model": "logs", "x": 50, "y": 31 },
+        { "model": "snowdrift", "x": 12, "y": 31 },
+        { "model": "signpost", "x": 58, "y": 21 }
+      ],
+      "scatter": [
+        { "model": "snowy-pine", "count": 24 },
+        { "model": "snowdrift", "count": 12 },
+        { "model": "logs", "count": 4 },
+        { "model": "crate", "count": 6 },
+        { "model": "lamppost", "count": 5 }
+      ]
+    }
+  ],
+  "guards": [
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 14, "y": 21.4, "wait": 4 }, { "level": 0, "x": 46, "y": 21.8, "wait": 4 }] },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 19, "y": 14, "wait": 8, "facing": 0 }, { "level": 0, "x": 25, "y": 18, "wait": 7, "facing": 270 }]
+    },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 30, "y": 18.4, "wait": 9, "facing": 0 }, { "level": 0, "x": 33, "y": 18.4, "wait": 5, "facing": 0 }]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 14, "y": 9.6, "wait": 4 }, { "level": 0, "x": 42, "y": 9.8, "wait": 4 }] },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 42.6, "y": 13.4, "wait": 8, "facing": 0 },
+        { "level": 0, "x": 42.6, "y": 17.6, "wait": 6, "facing": 90 }
+      ]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 46, "y": 14, "wait": 8, "facing": 0 }, { "level": 0, "x": 51, "y": 18, "wait": 6, "facing": 180 }]
+    },
+    {
+      "kind": "sentry",
+      "patrol": [{ "level": 0, "x": 38.6, "y": 28.4, "wait": 8, "facing": 90 }, { "level": 0, "x": 44, "y": 28.4, "wait": 7, "facing": 90 }]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 10, "y": 33, "wait": 4 }, { "level": 0, "x": 30, "y": 33.4, "wait": 4 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 54, "y": 10, "wait": 4 }, { "level": 0, "x": 54, "y": 19, "wait": 4 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 21, "y": 30, "wait": 7 }, { "level": 0, "x": 25, "y": 32, "wait": 7 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 21, "y": 41, "wait": 4 }, { "level": 0, "x": 50, "y": 41, "wait": 4 }] },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 7, "y": 21, "wait": 7, "facing": 270 }, { "level": 0, "x": 7, "y": 12, "wait": 6, "facing": 270 }]
+    }
+  ],
+  "vehicles": [
+    {
+      "model": "police-car",
+      "patrol": [{ "level": 0, "x": 59, "y": 4, "wait": 7 }, { "level": 0, "x": 59, "y": 18, "wait": 7 }],
+      "crew": [{}, {}]
+    }
+  ],
+  "cameras": [{ "level": 0, "x": 44, "y": 19.3, "facing": 180, "sweep": 40 }, { "level": 0, "x": 28, "y": 19, "facing": 180, "sweep": 60 }],
+  "alarms": [{ "level": 0, "x": 35.8, "y": 21 }, { "level": 0, "x": 36.4, "y": 10.6 }],
+  "reinforcements": { "entry": { "level": 0, "x": 59, "y": 2 }, "count": 4 },
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Récupérer la valise du transfuge", "en": "Recover the defector’s case" },
+      "item": "briefcase",
+      "at": { "level": 0, "x": 35.7, "y": 13.2 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre le visa au guichet", "en": "Take the visa from the counter" },
+      "item": "documents",
+      "at": { "level": 0, "x": 26.8, "y": 13.2 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Voler le registre des bagages", "en": "Steal the luggage register" },
+      "item": "codebook",
+      "at": { "level": 0, "x": 45.3, "y": 13.3 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre la trousse de l’équipage", "en": "Take the crew’s medical bag" },
+      "optional": true,
+      "item": "medicine",
+      "at": { "level": 0, "x": 19.4, "y": 32.8 }
+    }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 2, "y": 36.5, "width": 6, "height": 6 } },
+  "walkthrough": [
+    { "who": "technician", "disable": { "alarm": 1 } },
+    { "who": "spy", "take": 1 },
+    { "who": "technician", "disable": { "lock": 0 } },
+    { "who": "technician", "take": 0 },
+    { "who": "infiltrator", "take": 2 }
+  ]
+}

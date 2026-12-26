@@ -1,0 +1,209 @@
+{
+  "id": "summit",
+  "name": { "fr": "Le sommet de l’île", "en": "The island summit" },
+  "era": "2020s",
+  "ground": "grass",
+  "light": "dusk",
+  "width": 78,
+  "height": 52,
+  "briefing": {
+    "fr": "Vingt chefs d’État se réunissent sur une île pour signer un traité dont une page a été changée cette nuit. À six : retrouvez la vraie page, le stylo-espion et le brouillon, et coupez la liaison des faussaires.",
+    "en": "Twenty heads of state are meeting on an island to sign a treaty, one page of which was changed overnight. All six of you: find the real page, the spying pen and the draft, and cut the forgers’ link."
+  },
+  "context": {
+    "fr": "Notes d’une interprète, prises pendant la séance de nuit.\n\n« Le délégué A dit que c’est inacceptable. Le délégué B dit que c’est inacceptable. Ils sont d’accord. Pause. »\n\n« Entre 2 h et 2 h 10, la page 14 a changé de couleur : plus blanche. J’ai demandé si je devais traduire la blancheur. On m’a offert une corbeille de fruits et une chambre avec vue sur un mur. »",
+    "en": "Notes of an interpreter, taken during the night session.\n\n“Delegate A says it is unacceptable. Delegate B says it is unacceptable. They agree. Recess.”\n\n“Between 02:00 and 02:10 page 14 changed colour: whiter. I asked whether I should translate the whiteness. I was given a basket of fruit and a room with a view of a wall.”"
+  },
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 3, "y": 46 } },
+    { "specialist": "spy", "start": { "level": 0, "x": 5, "y": 47 } },
+    { "specialist": "diver", "start": { "level": 0, "x": 3, "y": 48 } },
+    { "specialist": "marksman", "start": { "level": 0, "x": 7, "y": 46 } },
+    { "specialist": "sapper", "start": { "level": 0, "x": 5, "y": 49 } },
+    { "specialist": "technician", "start": { "level": 0, "x": 7, "y": 48 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "type": "hall", "name": "plenary", "shape": { "x": 30, "y": 20, "width": 14, "height": 10 } },
+        { "type": "modern", "name": "delegation", "shape": { "x": 50, "y": 20, "width": 10, "height": 8 } },
+        { "type": "bar", "name": "press bar", "shape": { "x": 30, "y": 36, "width": 11, "height": 7 } },
+        { "type": "tech", "name": "interpreters", "shape": { "x": 50, "y": 34, "width": 9, "height": 7 } },
+        { "type": "home", "name": "guest villa", "shape": { "x": 52, "y": 8, "width": 9, "height": 7 } }
+      ],
+      "surfaces": [
+        { "kind": "water", "shape": { "x": 0, "y": 0, "width": 78, "height": 5 } },
+        { "kind": "water", "shape": { "x": 12, "y": 5, "width": 6, "height": 28 } },
+        { "kind": "water", "shape": { "x": 12, "y": 37, "width": 6, "height": 15 } },
+        { "kind": "road", "shape": { "x": 0, "y": 31, "width": 74, "height": 3 } },
+        { "kind": "tile", "shape": { "x": 26, "y": 16, "width": 38, "height": 3 } },
+        { "kind": "concrete", "shape": { "x": 11, "y": 33, "width": 8, "height": 4 } },
+        { "kind": "road", "shape": { "x": 70, "y": 8, "width": 4, "height": 25 } }
+      ],
+      "walls": [{ "from": [24, 13], "to": [48, 13] }, { "from": [24, 13], "to": [24, 31] }],
+      "fences": [
+        { "from": [24, 39], "to": [24, 47] },
+        { "from": [24, 47], "to": [66, 47] },
+        { "from": [66, 47], "to": [66, 38] },
+        { "from": [66, 31], "to": [66, 6] },
+        { "from": [66, 6], "to": [48, 6] },
+        { "from": [48, 6], "to": [48, 13] }
+      ],
+      "doors": [
+        { "from": [35, 30], "to": [38, 30] },
+        { "from": [44, 23], "to": [44, 24.5] },
+        { "from": [30, 24], "to": [30, 25.5] },
+        { "from": [50, 22], "to": [50, 23.5] },
+        { "from": [54, 20], "to": [55.5, 20], "locked": true },
+        { "from": [60, 24], "to": [60, 25.5] },
+        { "from": [34, 36], "to": [35.5, 36] },
+        { "from": [41, 39], "to": [41, 40.5] },
+        { "from": [53, 34], "to": [54.5, 34] },
+        { "from": [50, 37], "to": [50, 38.5] },
+        { "from": [55, 15], "to": [56.5, 15] },
+        { "from": [52, 10], "to": [52, 11.5] },
+        { "from": [34, 13], "to": [37, 13] },
+        { "from": [24, 22], "to": [24, 24] },
+        { "from": [66, 16], "to": [66, 19] },
+        { "from": [40, 47], "to": [43, 47] },
+        { "from": [36, 20], "to": [38, 20] }
+      ],
+      "furniture": [
+        { "model": "flag", "x": 27, "y": 17 },
+        { "model": "flag", "x": 33, "y": 17 },
+        { "model": "flag", "x": 39, "y": 17 },
+        { "model": "flag", "x": 45, "y": 17 },
+        { "model": "helipad", "x": 37, "y": 8.5 },
+        { "model": "helicopter", "x": 37, "y": 8.5 },
+        { "model": "satellite-dish", "x": 63.6, "y": 42 },
+        { "model": "black-car", "x": 63, "y": 27.6 },
+        { "model": "fountain", "x": 47, "y": 27 },
+        { "model": "hedge", "x": 26, "y": 20, "turn": 1 },
+        { "model": "hedge", "x": 26, "y": 27, "turn": 1 },
+        { "model": "crate-stack", "x": 47, "y": 21, "turn": 1 },
+        { "model": "crate-stack", "x": 62, "y": 21, "turn": 1 },
+        { "model": "crate-stack", "x": 46, "y": 39, "turn": 1 },
+        { "model": "crate-stack", "x": 46, "y": 44.6, "turn": 1 },
+        { "model": "crate-stack", "x": 27.6, "y": 40, "turn": 1 },
+        { "model": "crate-stack", "x": 64, "y": 12, "turn": 1 },
+        { "model": "hedge", "x": 50, "y": 17.8 },
+        { "model": "statue", "x": 26, "y": 36 },
+        { "model": "bench", "x": 40, "y": 18.4 },
+        { "model": "bench", "x": 58, "y": 18.4 },
+        { "model": "crate-stack", "x": 61.4, "y": 38, "turn": 1 },
+        { "model": "crate-long", "x": 28, "y": 45 },
+        { "model": "planter", "x": 33.6, "y": 30.7 },
+        { "model": "planter", "x": 40, "y": 30.7 }
+      ],
+      "scatter": [
+        { "model": "tree", "count": 30 },
+        { "model": "bush", "count": 16 },
+        { "model": "hedge", "count": 6 },
+        { "model": "planter", "count": 6 },
+        { "model": "bench", "count": 5 },
+        { "model": "rock", "count": 6 },
+        { "model": "palm", "count": 8 }
+      ]
+    }
+  ],
+  "guards": [
+    {
+      "kind": "sentry",
+      "patrol": [{ "level": 0, "x": 18.5, "y": 31, "wait": 8, "facing": 180 }, { "level": 0, "x": 18.5, "y": 37.5, "wait": 7, "facing": 0 }]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 26, "y": 14.8, "wait": 4 }, { "level": 0, "x": 62, "y": 16.4, "wait": 4 }] },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 28.5, "y": 21, "wait": 8, "facing": 180 }, { "level": 0, "x": 28.5, "y": 28, "wait": 7, "facing": 180 }]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 47.6, "y": 19.6, "wait": 4 }, { "level": 0, "x": 47.6, "y": 29, "wait": 4 }] },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 52, "y": 26.4, "wait": 8, "facing": 0 }, { "level": 0, "x": 57.6, "y": 26.4, "wait": 7, "facing": 0 }]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 26, "y": 31.9, "wait": 4 }, { "level": 0, "x": 62, "y": 31.9, "wait": 4 }] },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 33, "y": 38, "wait": 8, "facing": 0 }, { "level": 0, "x": 38.6, "y": 38, "wait": 7, "facing": 180 }]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 45, "y": 37, "wait": 4 }, { "level": 0, "x": 45, "y": 46, "wait": 4 }] },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 52, "y": 39.6, "wait": 8, "facing": 0 }, { "level": 0, "x": 57, "y": 39.6, "wait": 7, "facing": 0 }]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 62.6, "y": 19, "wait": 4 }, { "level": 0, "x": 62.6, "y": 31, "wait": 4 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 28, "y": 44, "wait": 4 }, { "level": 0, "x": 47, "y": 45.6, "wait": 4 }] },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 54, "y": 13.6, "wait": 8, "facing": 90 }, { "level": 0, "x": 58.6, "y": 13.6, "wait": 6, "facing": 90 }]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 21, "y": 8, "wait": 4 }, { "level": 0, "x": 21, "y": 28, "wait": 4 }] },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 5, "y": 29, "facing": 200 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 64.6, "y": 8, "wait": 4 }, { "level": 0, "x": 50, "y": 7.4, "wait": 4 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 68, "y": 40, "wait": 4 }, { "level": 0, "x": 68, "y": 49, "wait": 4 }] }
+  ],
+  "vehicles": [
+    {
+      "model": "jeep",
+      "patrol": [{ "level": 0, "x": 30, "y": 32.4, "wait": 7 }, { "level": 0, "x": 69.5, "y": 32.4, "wait": 7 }],
+      "crew": [{}, { "facing": 80 }, { "facing": -80 }, { "facing": 180 }]
+    },
+    {
+      "model": "motorcycle",
+      "patrol": [{ "level": 0, "x": 72, "y": 10, "wait": 6 }, { "level": 0, "x": 72, "y": 30, "wait": 6 }],
+      "crew": [{}]
+    }
+  ],
+  "cameras": [
+    { "level": 0, "x": 44, "y": 22, "facing": 0, "sweep": 70 },
+    { "level": 0, "x": 60, "y": 22.4, "facing": 0, "sweep": 60 },
+    { "level": 0, "x": 41, "y": 42, "facing": 0, "sweep": 70 },
+    { "level": 0, "x": 50, "y": 40.4, "facing": 180, "sweep": 60 }
+  ],
+  "drones": [{ "patrol": [{ "level": 0, "x": 32, "y": 49.6, "wait": 5 }, { "level": 0, "x": 60, "y": 49.6, "wait": 5 }] }],
+  "alarms": [{ "level": 0, "x": 45.4, "y": 26 }, { "level": 0, "x": 42.4, "y": 38.4 }, { "level": 0, "x": 61.4, "y": 23 }],
+  "reinforcements": { "entry": { "level": 0, "x": 76, "y": 34.5 }, "count": 3 },
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Retrouver la vraie page 14", "en": "Find the real page 14" },
+      "item": "documents",
+      "at": { "level": 0, "x": 43, "y": 21.3 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre l’enregistrement des interprètes", "en": "Take the interpreters’ recording" },
+      "item": "tapes",
+      "at": { "level": 0, "x": 57.8, "y": 35.3 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre le brouillon des faussaires", "en": "Take the forgers’ draft" },
+      "item": "blueprints",
+      "at": { "level": 0, "x": 58.8, "y": 21.3 }
+    },
+    {
+      "kind": "destroy",
+      "name": { "fr": "Couper la liaison des faussaires", "en": "Cut the forgers’ link" },
+      "target": { "level": 0, "x": 57, "y": 43.6, "model": "satellite-dish" }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre les clés de la villa", "en": "Take the keys of the villa" },
+      "optional": true,
+      "item": "key",
+      "at": { "level": 0, "x": 59.8, "y": 9.3 }
+    }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 2, "y": 8, "width": 8, "height": 7 } },
+  "walkthrough": [
+    { "who": "marksman", "snipe": 13 },
+    { "who": "diver", "drown": 0 },
+    { "who": "technician", "disable": { "alarm": 0 } },
+    { "who": "infiltrator", "take": 0 },
+    { "who": "spy", "take": 1 },
+    { "who": "technician", "disable": { "lock": 0 } },
+    { "who": "technician", "take": 2 },
+    { "who": "sapper", "charge": 3 }
+  ]
+}

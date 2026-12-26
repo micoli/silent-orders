@@ -1,0 +1,150 @@
+{
+  "id": "crypto-dam",
+  "name": { "fr": "La mine du barrage", "en": "The mine at the dam" },
+  "era": "2020s",
+  "ground": "snow",
+  "light": "night",
+  "width": 64,
+  "height": 44,
+  "briefing": {
+    "fr": "Dans une vallée de montagne, dix mille machines avalent le courant de trois villages pour fabriquer de la monnaie. Coupez le transformateur, prenez le portefeuille et le contrat du maire, et rendez la lumière.",
+    "en": "In a mountain valley ten thousand machines swallow the power of three villages to make money. Cut the transformer, take the wallet and the mayor’s contract, and give the lights back."
+  },
+  "context": {
+    "fr": "Fil de discussion du village.\n\n« — Encore une coupure. Quelqu’un a des bougies ?\n— La mairie dit que c’est la neige.\n— Il ne neige pas.\n— La mairie dit que c’est la neige qui va tomber. »\n\n« — Mon chat dort contre le mur du hangar. Il y fait vingt-huit degrés. Le chat est le seul du village à croire à la révolution numérique. »",
+    "en": "Village group chat.\n\n“— Another power cut. Has anyone got candles?\n— The town hall says it’s the snow.\n— It isn’t snowing.\n— The town hall says it’s the snow that is going to fall.”\n\n“— My cat sleeps against the wall of the shed. It’s twenty-eight degrees there. The cat is the only one in the village who believes in the digital revolution.”"
+  },
+  "team": [
+    { "specialist": "technician", "start": { "level": 0, "x": 3, "y": 41 } },
+    { "specialist": "sapper", "start": { "level": 0, "x": 5, "y": 41 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "type": "tech", "name": "mining hall A", "shape": { "x": 24, "y": 8, "width": 12, "height": 9 } },
+        { "type": "tech", "name": "mining hall B", "shape": { "x": 40, "y": 8, "width": 11, "height": 9 } },
+        { "type": "modern", "name": "office", "shape": { "x": 24, "y": 24, "width": 9, "height": 7 } },
+        { "type": "workshop", "name": "spares", "shape": { "x": 38, "y": 24, "width": 9, "height": 7 } }
+      ],
+      "surfaces": [
+        { "kind": "water", "shape": { "x": 0, "y": 0, "width": 14, "height": 24 } },
+        { "kind": "road", "shape": { "x": 0, "y": 35, "width": 64, "height": 4 } },
+        { "kind": "concrete", "shape": { "x": 22, "y": 18, "width": 32, "height": 5 } },
+        { "kind": "road", "shape": { "x": 56, "y": 0, "width": 5, "height": 35 } }
+      ],
+      "fences": [
+        { "from": [20, 5], "to": [54, 5] },
+        { "from": [54, 5], "to": [54, 33] },
+        { "from": [54, 33], "to": [20, 33] },
+        { "from": [20, 33], "to": [20, 5] }
+      ],
+      "doors": [
+        { "from": [29, 17], "to": [31, 17] },
+        { "from": [36, 11], "to": [36, 12.5] },
+        { "from": [40, 11], "to": [40, 12.5] },
+        { "from": [44, 17], "to": [46, 17] },
+        { "from": [24, 27], "to": [24, 28.5], "locked": true },
+        { "from": [28, 24], "to": [29.5, 24] },
+        { "from": [41, 24], "to": [42.5, 24] },
+        { "from": [47, 27], "to": [47, 28.5] },
+        { "from": [33, 28], "to": [33, 29.5] },
+        { "from": [54, 18], "to": [54, 21] },
+        { "from": [30, 33], "to": [33, 33] }
+      ],
+      "furniture": [
+        { "model": "hvac", "x": 27, "y": 6.4 },
+        { "model": "hvac", "x": 31, "y": 6.4 },
+        { "model": "hvac", "x": 43, "y": 6.4 },
+        { "model": "crate-stack", "x": 22, "y": 14, "turn": 1 },
+        { "model": "crate-stack", "x": 38, "y": 15, "turn": 1 },
+        { "model": "crate-stack", "x": 52.6, "y": 12, "turn": 1 },
+        { "model": "crate-stack", "x": 35.6, "y": 26, "turn": 1 },
+        { "model": "crate-long", "x": 36, "y": 31.4 },
+        { "model": "cable-reel", "x": 49.6, "y": 30 },
+        { "model": "crate-stack", "x": 22, "y": 21, "turn": 1 },
+        { "model": "pickup", "x": 51, "y": 25 },
+        { "model": "transformer", "x": 30, "y": 28.6 },
+        { "model": "big-rock", "x": 16, "y": 28 },
+        { "model": "big-rock", "x": 10, "y": 30 },
+        { "model": "snowdrift", "x": 17, "y": 12 }
+      ],
+      "scatter": [
+        { "model": "snowy-pine", "count": 28 },
+        { "model": "snowdrift", "count": 14 },
+        { "model": "rock", "count": 9 },
+        { "model": "big-rock", "count": 3 },
+        { "model": "crate", "count": 4 }
+      ]
+    }
+  ],
+  "guards": [
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 23, "y": 18.9, "wait": 4 }, { "level": 0, "x": 52.6, "y": 18.9, "wait": 4 }] },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 26, "y": 13, "wait": 8, "facing": 180 }, { "level": 0, "x": 26, "y": 10, "wait": 5, "facing": 270 }]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 21.6, "y": 7, "wait": 4 }, { "level": 0, "x": 21.6, "y": 31.4, "wait": 4 }] },
+    {
+      "kind": "sentry",
+      "patrol": [{ "level": 0, "x": 55, "y": 16.4, "wait": 8, "facing": 0 }, { "level": 0, "x": 55, "y": 23, "wait": 7, "facing": 0 }]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 48, "y": 10, "wait": 8, "facing": 0 }, { "level": 0, "x": 48, "y": 15, "wait": 6, "facing": 90 }]
+    },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 31.6, "y": 29.6, "wait": 8, "facing": 0 }, { "level": 0, "x": 31.6, "y": 26, "wait": 5, "facing": 270 }]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 34.6, "y": 24.8, "wait": 4 }, { "level": 0, "x": 34.6, "y": 32, "wait": 4 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 48.6, "y": 22.6, "wait": 4 }, { "level": 0, "x": 48.6, "y": 32, "wait": 4 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 38, "y": 7, "wait": 4 }, { "level": 0, "x": 52, "y": 7, "wait": 4 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 16, "y": 34, "wait": 4 }, { "level": 0, "x": 46, "y": 34, "wait": 4 }] }
+  ],
+  "vehicles": [
+    {
+      "model": "pickup",
+      "patrol": [{ "level": 0, "x": 58.5, "y": 4, "wait": 7 }, { "level": 0, "x": 58.5, "y": 30, "wait": 7 }],
+      "crew": [{}, {}, { "facing": 180 }]
+    }
+  ],
+  "cameras": [{ "level": 0, "x": 36, "y": 16, "facing": 0, "sweep": 90 }, { "level": 0, "x": 24, "y": 30.6, "facing": 180, "sweep": 80 }],
+  "drones": [
+    {
+      "patrol": [
+        { "level": 0, "x": 30, "y": 38, "wait": 4 },
+        { "level": 0, "x": 50, "y": 41, "wait": 4 },
+        { "level": 0, "x": 60, "y": 34, "wait": 3 }
+      ]
+    }
+  ],
+  "alarms": [{ "level": 0, "x": 37.4, "y": 18.6 }, { "level": 0, "x": 53, "y": 24 }],
+  "reinforcements": { "entry": { "level": 0, "x": 62, "y": 37 }, "count": 3 },
+  "objectives": [
+    {
+      "kind": "destroy",
+      "name": { "fr": "Couper le transformateur", "en": "Cut the transformer" },
+      "target": { "level": 0, "x": 44, "y": 22.4, "model": "transformer" }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre le portefeuille", "en": "Take the wallet" },
+      "item": "drive",
+      "at": { "level": 0, "x": 34.6, "y": 9.4 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Voler le contrat du maire", "en": "Steal the mayor’s contract" },
+      "item": "documents",
+      "at": { "level": 0, "x": 25.2, "y": 25.3 }
+    }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 2, "y": 27, "width": 6, "height": 6 } },
+  "walkthrough": [
+    { "who": "technician", "disable": { "lock": 0 } },
+    { "who": "technician", "take": 2 },
+    { "who": "technician", "take": 1 },
+    { "who": "sapper", "cut": [20, 24] },
+    { "who": "sapper", "charge": 0 }
+  ]
+}

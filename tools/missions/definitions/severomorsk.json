@@ -1,0 +1,150 @@
+{
+  "id": "severomorsk",
+  "name": { "fr": "Le sous-marin sous la glace", "en": "The submarine under the ice" },
+  "era": "cold-war",
+  "ground": "snow",
+  "light": "night",
+  "width": 70,
+  "height": 46,
+  "briefing": {
+    "fr": "Mer de Barents, 1969. Au fond d’un bassin gelé, un sous-marin attend son hélice, la plus silencieuse du monde. Volez-en les plans et l’enregistrement acoustique, et faites sauter la grue du quai.",
+    "en": "Barents Sea, 1969. In a half-frozen basin a submarine is waiting for its propeller, the quietest in the world. Steal the plans and the acoustic recording, and blow up the crane on the quay."
+  },
+  "context": {
+    "fr": "Journal de bord officieux d’un sonariste.\n\n« Entendu une baleine. Entendu l’autre sonariste entendre la baleine. Entendu le cuisinier, à trois compartiments, rater une omelette. »\n\n« Nouvelle hélice posée demain. On me dit que je n’entendrai plus rien du tout. Ma femme demande si on peut en avoir une pour les voisins. »",
+    "en": "Unofficial log of a sonar operator.\n\n“Heard a whale. Heard the other sonar operator hearing the whale. Heard the cook, three compartments away, spoil an omelette.”\n\n“New propeller to be fitted tomorrow. They tell me I shall hear nothing at all. My wife asks if we can have one for the neighbours.”"
+  },
+  "team": [
+    { "specialist": "diver", "start": { "level": 0, "x": 3, "y": 3 } },
+    { "specialist": "sapper", "start": { "level": 0, "x": 5, "y": 3 } },
+    { "specialist": "marksman", "start": { "level": 0, "x": 3, "y": 5.5 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "type": "workshop", "name": "propeller shop", "shape": { "x": 40, "y": 8, "width": 11, "height": 8 } },
+        { "type": "lab", "name": "acoustics", "shape": { "x": 54, "y": 8, "width": 9, "height": 7 } },
+        { "type": "office", "name": "dockmaster", "shape": { "x": 44, "y": 28, "width": 9, "height": 7 } },
+        { "type": "store", "name": "chandlery", "shape": { "x": 14, "y": 30, "width": 10, "height": 7 } }
+      ],
+      "surfaces": [
+        { "kind": "water", "shape": { "x": 12, "y": 0, "width": 22, "height": 24 } },
+        { "kind": "concrete", "shape": { "x": 22, "y": 13, "width": 3, "height": 11 } },
+        { "kind": "road", "shape": { "x": 0, "y": 38, "width": 70, "height": 4 } },
+        { "kind": "concrete", "shape": { "x": 36, "y": 18, "width": 26, "height": 6 } }
+      ],
+      "fences": [{ "from": [36, 5], "to": [66, 5] }, { "from": [66, 5], "to": [66, 25] }, { "from": [28, 26], "to": [66, 26] }],
+      "doors": [
+        { "from": [44, 16], "to": [46, 16] },
+        { "from": [40, 11], "to": [40, 12.5] },
+        { "from": [57, 15], "to": [58.5, 15] },
+        { "from": [54, 11], "to": [54, 12.5] },
+        { "from": [47, 28], "to": [48.5, 28] },
+        { "from": [44, 31], "to": [44, 32.5] },
+        { "from": [17, 30], "to": [18.5, 30] },
+        { "from": [24, 33], "to": [24, 34.5] },
+        { "from": [40, 26], "to": [43, 26] },
+        { "from": [60, 26], "to": [62, 26] },
+        { "from": [51, 10.5], "to": [51, 12] }
+      ],
+      "furniture": [
+        { "model": "submarine", "x": 17.5, "y": 9 },
+        { "model": "crane", "x": 31, "y": 27.5 },
+        { "model": "crate-stack", "x": 37.8, "y": 15, "turn": 1 },
+        { "model": "crate-stack", "x": 37.6, "y": 8, "turn": 1 },
+        { "model": "crate-stack", "x": 52.6, "y": 17.4 },
+        { "model": "container", "x": 58, "y": 21 },
+        { "model": "crate-stack", "x": 38, "y": 24 },
+        { "model": "crate-stack", "x": 26, "y": 28 },
+        { "model": "barrels", "x": 13, "y": 27 },
+        { "model": "snowdrift", "x": 9, "y": 22 },
+        { "model": "crate-long", "x": 42, "y": 30, "turn": 1 },
+        { "model": "truck", "x": 56, "y": 34, "turn": 1 },
+        { "model": "crate-stack", "x": 28, "y": 34, "turn": 1 },
+        { "model": "forklift", "x": 48, "y": 20, "turn": 1 },
+        { "model": "crate-stack", "x": 26, "y": 16.5, "turn": 1 }
+      ],
+      "scatter": [
+        { "model": "snowdrift", "count": 18 },
+        { "model": "snowy-pine", "count": 14 },
+        { "model": "crate", "count": 8 },
+        { "model": "barrels", "count": 6 },
+        { "model": "rock", "count": 6 },
+        { "model": "sacks", "count": 3 }
+      ]
+    }
+  ],
+  "guards": [
+    {
+      "kind": "sentry",
+      "patrol": [{ "level": 0, "x": 24.4, "y": 15, "wait": 8, "facing": 180 }, { "level": 0, "x": 24.4, "y": 20, "wait": 7, "facing": 90 }]
+    },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 5, "y": 20, "facing": 190 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 16, "y": 25, "wait": 4 }, { "level": 0, "x": 34.6, "y": 25, "wait": 4 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 42, "y": 10, "wait": 7 }, { "level": 0, "x": 49, "y": 14, "wait": 7 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 35, "y": 8, "wait": 4 }, { "level": 0, "x": 35, "y": 22, "wait": 4 }] },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 56, "y": 13, "wait": 8, "facing": 270 }, { "level": 0, "x": 61, "y": 10, "wait": 6, "facing": 180 }]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 38, "y": 18, "wait": 4 }, { "level": 0, "x": 63.6, "y": 18.4, "wait": 4 }] },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 53, "y": 7, "wait": 4 },
+        { "level": 0, "x": 64.4, "y": 7, "wait": 3 },
+        { "level": 0, "x": 64.4, "y": 22, "wait": 4 }
+      ]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 28, "y": 31, "wait": 4 }, { "level": 0, "x": 42, "y": 36, "wait": 4 }] },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 46, "y": 33, "wait": 8, "facing": 270 }, { "level": 0, "x": 51, "y": 30, "wait": 7, "facing": 180 }]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 12.5, "y": 31, "wait": 4 }, { "level": 0, "x": 12.5, "y": 37, "wait": 4 }] },
+    {
+      "kind": "sentry",
+      "patrol": [{ "level": 0, "x": 41.5, "y": 27.2, "wait": 8, "facing": 90 }, { "level": 0, "x": 35, "y": 27.2, "wait": 7, "facing": 90 }]
+    }
+  ],
+  "vehicles": [
+    {
+      "model": "jeep",
+      "patrol": [{ "level": 0, "x": 5, "y": 40, "wait": 6 }, { "level": 0, "x": 64, "y": 40, "wait": 7 }],
+      "crew": [{}, { "facing": 80 }, { "facing": 180 }]
+    }
+  ],
+  "cameras": [
+    { "level": 0, "x": 54, "y": 9.4, "facing": 180, "sweep": 80 },
+    { "level": 0, "x": 47, "y": 16.2, "facing": 90, "sweep": 100 }
+  ],
+  "alarms": [{ "level": 0, "x": 39, "y": 17 }, { "level": 0, "x": 53, "y": 23 }, { "level": 0, "x": 25.4, "y": 29 }],
+  "reinforcements": { "entry": { "level": 0, "x": 68, "y": 40 }, "count": 4 },
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Voler les plans de l’hélice", "en": "Steal the plans of the propeller" },
+      "item": "blueprints",
+      "at": { "level": 0, "x": 49.6, "y": 9.3 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Voler l’enregistrement acoustique", "en": "Steal the acoustic recording" },
+      "item": "tapes",
+      "at": { "level": 0, "x": 61.7, "y": 13.7 }
+    },
+    {
+      "kind": "destroy",
+      "name": { "fr": "Faire sauter la grue du quai", "en": "Blow up the quayside crane" },
+      "target": { "level": 0, "x": 23.3, "y": 16, "model": "crane" }
+    }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 2, "y": 31, "width": 7, "height": 6 } },
+  "walkthrough": [
+    { "who": "marksman", "snipe": 1 },
+    { "who": "diver", "drown": 0 },
+    { "who": "sapper", "charge": 2 },
+    { "who": "diver", "take": 0 },
+    { "who": "diver", "take": 1 }
+  ]
+}

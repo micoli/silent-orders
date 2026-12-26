@@ -1,0 +1,297 @@
+{
+  "format": 1,
+  "id": "thule",
+  "name": { "fr": "La ville sous la glace", "en": "The city under the ice" },
+  "era": "cold-war",
+  "ground": "snow",
+  "light": "night",
+  "width": 76,
+  "height": 50,
+  "rank": 185,
+  "briefing": {
+    "fr": "Groenland, 1962. Officiellement, on y étudie la neige. Officieusement, des missiles doivent rouler sous la calotte. À six : arrêtez le réacteur, sabotez la fraiseuse et prenez les plans et les carottes de glace.",
+    "en": "Greenland, 1962. Officially they are studying snow. Unofficially, missiles are to roll beneath the ice cap. All six of you: stop the reactor, wreck the milling machine and take the plans and the ice cores."
+  },
+  "context": {
+    "fr": "Lettre d’un glaciologue à son directeur de thèse.\n\n« Cher professeur, j’ai enfin mes mille mètres de glace, soit cent mille ans de climat. Les militaires ont, eux, un cinéma, un coiffeur et un réacteur. »\n\n« La glace avance d’un mètre par mois et personne ne le leur dit franchement. Le coiffeur s’en est aperçu : son miroir se rapproche. Le plus vieux flocon de ma carotte est tombé avant que nous ayons des mots. Il ne me semble pas impressionné. »",
+    "en": "Letter from a glaciologist to a thesis supervisor.\n\n“Dear Professor, I have my thousand metres of ice at last, a hundred thousand years of climate. The military have a cinema, a barber and a reactor.”\n\n“The ice moves a metre a month and nobody tells them so plainly. The barber has noticed: his mirror is getting closer. The oldest snowflake in my core fell before we had words. It does not seem impressed.”"
+  },
+  "par": 960,
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 3, "y": 46 } },
+    { "specialist": "spy", "start": { "level": 0, "x": 5, "y": 46 } },
+    { "specialist": "diver", "start": { "level": 0, "x": 3, "y": 48 } },
+    { "specialist": "marksman", "start": { "level": 0, "x": 7, "y": 46 } },
+    { "specialist": "sapper", "start": { "level": 0, "x": 5, "y": 48 } },
+    { "specialist": "technician", "start": { "level": 0, "x": 7, "y": 48 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "name": "core store", "shape": { "x": 26, "y": 8, "width": 10, "height": 8 }, "floor": "tile" },
+        { "name": "reactor hall", "shape": { "x": 48, "y": 8, "width": 10, "height": 9 }, "floor": "metal" },
+        { "name": "engineers", "shape": { "x": 26, "y": 28, "width": 9, "height": 7 }, "floor": "wood" },
+        { "name": "milling shop", "shape": { "x": 48, "y": 28, "width": 11, "height": 8 }, "floor": "concrete" },
+        { "name": "barber and cinema", "shape": { "x": 64, "y": 18, "width": 8, "height": 9 }, "floor": "wood" }
+      ],
+      "surfaces": [
+        { "kind": "water", "shape": { "x": 10, "y": 16, "width": 5, "height": 34 } },
+        { "kind": "water", "shape": { "x": 10, "y": 0, "width": 5, "height": 12 } },
+        { "kind": "concrete", "shape": { "x": 22, "y": 19, "width": 40, "height": 4 } },
+        { "kind": "road", "shape": { "x": 0, "y": 12, "width": 20, "height": 4 } }
+      ],
+      "walls": [
+        { "from": [22, 5], "to": [61, 5] },
+        { "from": [61, 5], "to": [61, 18] },
+        { "from": [61, 24], "to": [61, 40] },
+        { "from": [61, 40], "to": [22, 40] },
+        { "from": [22, 5], "to": [22, 18] },
+        { "from": [22, 24], "to": [22, 40] }
+      ],
+      "doors": [
+        { "from": [30, 16], "to": [32, 16] },
+        { "from": [36, 11], "to": [36, 12.5] },
+        { "from": [52, 17], "to": [54, 17] },
+        { "from": [48, 11], "to": [48, 12.5] },
+        { "from": [29, 28], "to": [30.5, 28] },
+        { "from": [35, 31], "to": [35, 32.5], "locked": true },
+        { "from": [52, 28], "to": [54, 28] },
+        { "from": [48, 31], "to": [48, 32.5] },
+        { "from": [64, 21], "to": [64, 22.5] },
+        { "from": [26, 30], "to": [26, 31.5] },
+        { "from": [40, 40], "to": [43, 40] },
+        { "from": [40, 5], "to": [43, 5] },
+        { "from": [61, 9], "to": [61, 11] }
+      ],
+      "furniture": [
+        { "model": "reactor", "x": 44, "y": 14, "turn": 0 },
+        { "model": "pipes", "x": 44, "y": 17, "turn": 0 },
+        { "model": "crate-stack", "x": 38.4, "y": 8, "turn": 1 },
+        { "model": "crate-stack", "x": 24, "y": 12, "turn": 1 },
+        { "model": "crate-stack", "x": 38, "y": 24.8, "turn": 0 },
+        { "model": "crate-stack", "x": 24, "y": 34, "turn": 1 },
+        { "model": "bulldozer", "x": 41, "y": 31, "turn": 0 },
+        { "model": "crate-stack", "x": 46.4, "y": 37, "turn": 1 },
+        { "model": "crate-stack", "x": 59.8, "y": 26, "turn": 1 },
+        { "model": "generator", "x": 24.4, "y": 24.6, "turn": 0 },
+        { "model": "crate-long", "x": 38.6, "y": 37.6, "turn": 0 },
+        { "model": "helipad", "x": 68, "y": 40, "turn": 0 },
+        { "model": "helicopter", "x": 68, "y": 40, "turn": 0 },
+        { "model": "snowdrift", "x": 17, "y": 22, "turn": 0 },
+        { "model": "snowdrift", "x": 17, "y": 34, "turn": 0 },
+        { "model": "antenna", "x": 68, "y": 10, "turn": 0 },
+        { "model": "gas-bottles", "x": 29.85, "y": 8.3, "turn": 0 },
+        { "model": "console", "x": 33.2, "y": 8.6, "turn": 0 },
+        { "model": "gas-bottles", "x": 26.65, "y": 15.7, "turn": 2 },
+        { "model": "cabinet", "x": 33.5, "y": 15.6, "turn": 2 },
+        { "model": "console", "x": 26.6, "y": 12.7, "turn": 3 },
+        { "model": "workbench", "x": 33, "y": 12, "turn": 0 },
+        { "model": "workbench", "x": 30, "y": 10.5, "turn": 0 },
+        { "model": "workbench", "x": 29, "y": 13.5, "turn": 0 },
+        { "model": "console", "x": 50, "y": 8.6, "turn": 0 },
+        { "model": "cabinet", "x": 51.95, "y": 8.4, "turn": 0 },
+        { "model": "console", "x": 57.4, "y": 14.9, "turn": 1 },
+        { "model": "servers", "x": 52, "y": 14.5, "turn": 1 },
+        { "model": "plant", "x": 34.6, "y": 28.8, "turn": 1 },
+        { "model": "cabinet", "x": 29.2, "y": 34.6, "turn": 2 },
+        { "model": "plant", "x": 30.05, "y": 34.6, "turn": 2 },
+        { "model": "shelf", "x": 31.35, "y": 34.65, "turn": 2 },
+        { "model": "safe", "x": 26.55, "y": 33.7, "turn": 3 },
+        { "model": "desk", "x": 31, "y": 31, "turn": 3 },
+        { "model": "desk", "x": 33, "y": 31.5, "turn": 3 },
+        { "model": "gas-bottles", "x": 49, "y": 28.3, "turn": 0 },
+        { "model": "workbench", "x": 56.4, "y": 28.55, "turn": 0 },
+        { "model": "workbench", "x": 58.45, "y": 34.5, "turn": 1 },
+        { "model": "gas-bottles", "x": 48.95, "y": 35.7, "turn": 2 },
+        { "model": "machine", "x": 51.35, "y": 35.3, "turn": 2 },
+        { "model": "gas-bottles", "x": 54.85, "y": 35.7, "turn": 2 },
+        { "model": "fuse-box", "x": 56.3, "y": 35.6, "turn": 2 },
+        { "model": "machine", "x": 51, "y": 32, "turn": 3 },
+        { "model": "machine", "x": 54.5, "y": 33.5, "turn": 1 },
+        { "model": "stove", "x": 65.05, "y": 18.55, "turn": 0 },
+        { "model": "bunk", "x": 67.5, "y": 18.6, "turn": 0 },
+        { "model": "bunk", "x": 71.4, "y": 24.4, "turn": 1 },
+        { "model": "stove", "x": 65.15, "y": 26.45, "turn": 2 },
+        { "model": "bunk", "x": 66.6, "y": 26.4, "turn": 2 },
+        { "model": "big-table", "x": 69, "y": 22, "turn": 0 },
+        { "model": "snowdrift", "x": 6.5, "y": 37.5, "turn": 0 },
+        { "model": "snowdrift", "x": 56, "y": 47.5, "turn": 3 },
+        { "model": "snowdrift", "x": 36, "y": 48.5, "turn": 1 },
+        { "model": "snowdrift", "x": 62.5, "y": 32, "turn": 3 },
+        { "model": "snowdrift", "x": 3.5, "y": 40.5, "turn": 3 },
+        { "model": "snowdrift", "x": 4.5, "y": 43.5, "turn": 0 },
+        { "model": "snowdrift", "x": 38.5, "y": 1, "turn": 0 },
+        { "model": "snowdrift", "x": 7, "y": 25.5, "turn": 0 },
+        { "model": "snowdrift", "x": 26.5, "y": 44, "turn": 2 },
+        { "model": "snowdrift", "x": 5.5, "y": 9, "turn": 3 },
+        { "model": "snowdrift", "x": 16, "y": 6.5, "turn": 1 },
+        { "model": "snowdrift", "x": 55, "y": 42, "turn": 3 },
+        { "model": "snowdrift", "x": 7, "y": 17.5, "turn": 0 },
+        { "model": "snowdrift", "x": 45.5, "y": 10, "turn": 3 },
+        { "model": "snowdrift", "x": 75, "y": 36.5, "turn": 3 },
+        { "model": "snowdrift", "x": 61.5, "y": 41.5, "turn": 0 },
+        { "model": "snowdrift", "x": 69, "y": 15, "turn": 2 },
+        { "model": "snowdrift", "x": 30, "y": 3, "turn": 0 },
+        { "model": "snowdrift", "x": 50.5, "y": 46.5, "turn": 3 },
+        { "model": "snowdrift", "x": 68, "y": 6, "turn": 1 },
+        { "model": "snowdrift", "x": 73.5, "y": 40, "turn": 3 },
+        { "model": "snowdrift", "x": 59, "y": 49, "turn": 2 },
+        { "model": "snowdrift", "x": 72, "y": 13, "turn": 2 },
+        { "model": "snowdrift", "x": 53.5, "y": 3, "turn": 1 },
+        { "model": "snowdrift", "x": 30, "y": 48.5, "turn": 0 },
+        { "model": "snowdrift", "x": 57, "y": 3, "turn": 3 },
+        { "model": "snowdrift", "x": 70, "y": 1.5, "turn": 0 },
+        { "model": "snowdrift", "x": 3, "y": 34.5, "turn": 1 },
+        { "model": "snowdrift", "x": 65.5, "y": 33.5, "turn": 2 },
+        { "model": "snowdrift", "x": 43, "y": 43, "turn": 3 },
+        { "model": "rock", "x": 52.5, "y": 43, "turn": 2 },
+        { "model": "rock", "x": 38.5, "y": 47.5, "turn": 3 },
+        { "model": "rock", "x": 41, "y": 46, "turn": 0 },
+        { "model": "rock", "x": 41.5, "y": 36.5, "turn": 1 },
+        { "model": "rock", "x": 65.5, "y": 7, "turn": 0 },
+        { "model": "rock", "x": 30.5, "y": 44.5, "turn": 3 },
+        { "model": "rock", "x": 21.5, "y": 21, "turn": 1 },
+        { "model": "crate", "x": 20.5, "y": 33.5, "turn": 1 },
+        { "model": "crate", "x": 24, "y": 7, "turn": 3 },
+        { "model": "crate", "x": 7.5, "y": 33, "turn": 1 },
+        { "model": "crate", "x": 63, "y": 38.5, "turn": 1 },
+        { "model": "crate", "x": 7.5, "y": 23, "turn": 2 },
+        { "model": "crate", "x": 16, "y": 1.5, "turn": 3 },
+        { "model": "crate", "x": 38, "y": 44.5, "turn": 0 },
+        { "model": "crate", "x": 16.5, "y": 27.5, "turn": 0 },
+        { "model": "fuel-drums", "x": 1.5, "y": 2.5, "turn": 2 },
+        { "model": "fuel-drums", "x": 64.5, "y": 4, "turn": 2 },
+        { "model": "fuel-drums", "x": 73.5, "y": 33, "turn": 3 },
+        { "model": "barrels", "x": 1, "y": 46, "turn": 3 },
+        { "model": "barrels", "x": 71, "y": 41, "turn": 1 },
+        { "model": "barrels", "x": 74.5, "y": 3.5, "turn": 3 },
+        { "model": "barrels", "x": 41.5, "y": 49, "turn": 3 },
+        { "model": "barrels", "x": 20.5, "y": 48, "turn": 3 },
+        { "model": "snowy-pine", "x": 8, "y": 11.5, "turn": 3 },
+        { "model": "snowy-pine", "x": 26, "y": 47, "turn": 0 },
+        { "model": "snowy-pine", "x": 43.5, "y": 47.5, "turn": 1 },
+        { "model": "snowy-pine", "x": 64, "y": 36.5, "turn": 2 }
+      ]
+    }
+  ],
+  "guards": [
+    {
+      "kind": "sentry",
+      "patrol": [
+        { "level": 0, "x": 15.6, "y": 19, "wait": 8, "facing": 180 },
+        { "level": 0, "x": 15.6, "y": 25, "wait": 7, "facing": 180 }
+      ],
+      "followers": 0
+    },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 4, "y": 30, "wait": 0, "facing": 200 }], "followers": 0 },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 24, "y": 18, "wait": 4 }, { "level": 0, "x": 59, "y": 18.4, "wait": 4 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 37.4, "y": 9, "wait": 8, "facing": 0 }, { "level": 0, "x": 37.4, "y": 15, "wait": 6, "facing": 0 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 59.4, "y": 9, "wait": 8, "facing": 0 }, { "level": 0, "x": 59.4, "y": 15.4, "wait": 6, "facing": 0 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 40, "y": 7, "wait": 4 },
+        { "level": 0, "x": 40, "y": 26, "wait": 4 },
+        { "level": 0, "x": 58, "y": 26, "wait": 4 }
+      ],
+      "followers": 0
+    },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 28, "y": 30, "wait": 8, "facing": 180 }, { "level": 0, "x": 28, "y": 33.6, "wait": 6, "facing": 180 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 59.8, "y": 29, "wait": 8, "facing": 0 }, { "level": 0, "x": 59.8, "y": 36, "wait": 7, "facing": 270 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 24, "y": 26, "wait": 4 }, { "level": 0, "x": 38, "y": 26.6, "wait": 4 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 26, "y": 38, "wait": 4 }, { "level": 0, "x": 58, "y": 38, "wait": 4 }],
+      "followers": 0
+    },
+    {
+      "kind": "sentry",
+      "patrol": [
+        { "level": 0, "x": 62.6, "y": 19, "wait": 8, "facing": 270 },
+        { "level": 0, "x": 62.6, "y": 23.6, "wait": 7, "facing": 90 }
+      ],
+      "followers": 0
+    },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 66, "y": 20, "wait": 8, "facing": 0 }, { "level": 0, "x": 69, "y": 25, "wait": 7, "facing": 180 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 19, "y": 28, "wait": 4 }, { "level": 0, "x": 19, "y": 44, "wait": 4 }],
+      "followers": 0
+    }
+  ],
+  "cameras": [{ "level": 0, "x": 31, "y": 8.2, "facing": 90, "sweep": 80 }, { "level": 0, "x": 60.8, "y": 12, "facing": 180, "sweep": 80 }],
+  "vehicles": [
+    {
+      "model": "jeep",
+      "patrol": [{ "level": 0, "x": 25, "y": 21, "wait": 7 }, { "level": 0, "x": 57.5, "y": 21, "wait": 7 }],
+      "crew": [{ "kind": "patroller", "facing": 0 }, { "kind": "patroller", "facing": 80 }, { "kind": "patroller", "facing": -80 }]
+    }
+  ],
+  "alarms": [{ "level": 0, "x": 34, "y": 17.4 }, { "level": 0, "x": 56, "y": 18.4 }, { "level": 0, "x": 37, "y": 30 }],
+  "objectives": [
+    {
+      "kind": "destroy",
+      "name": { "fr": "Arrêter le réacteur", "en": "Stop the reactor" },
+      "optional": false,
+      "target": { "level": 0, "x": 55.4, "y": 11, "model": "reactor", "turn": 0 }
+    },
+    {
+      "kind": "destroy",
+      "name": { "fr": "Saboter la fraiseuse", "en": "Wreck the milling machine" },
+      "optional": false,
+      "target": { "level": 0, "x": 56.6, "y": 31, "model": "machine", "turn": 0 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Voler les plans des tunnels", "en": "Steal the plans of the tunnels" },
+      "optional": false,
+      "item": "blueprints",
+      "at": { "level": 0, "x": 33.6, "y": 33.7 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre les carottes de glace", "en": "Take the ice cores" },
+      "optional": false,
+      "item": "vial",
+      "at": { "level": 0, "x": 27.2, "y": 9.4 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Voler la bobine du cinéma", "en": "Steal the cinema reel" },
+      "optional": true,
+      "item": "film",
+      "at": { "level": 0, "x": 70.8, "y": 19.4 }
+    },
+    { "kind": "quiet", "name": { "fr": "Aucune alarme", "en": "No alarm" }, "optional": true }
+  ],
+  "reinforcements": { "entry": { "level": 0, "x": 74, "y": 30 }, "count": 5 },
+  "extraction": { "level": 0, "shape": { "x": 66, "y": 43, "width": 8, "height": 6 } }
+}

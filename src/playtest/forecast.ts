@@ -39,6 +39,11 @@ export interface Interval {
   to: number
 }
 
+export interface SafeInterval extends Interval {
+  // Never 0, and unique in a forecast.
+  id: number
+}
+
 const shared = (some: Interval[], others: Interval[]): Interval[] =>
   some
     .flatMap((a) => others.map((b) => ({ from: Math.max(a.from, b.from), to: Math.min(a.to, b.to) })))
@@ -63,7 +68,8 @@ export class Forecast {
   private readonly start: number
   private readonly charges: number[]
   private readonly unlocked: number
-  private readonly known = new Map<number, Interval[]>()
+  private readonly known = new Map<number, SafeInterval[]>()
+  private intervals = 0
 
   constructor(
     original: Mission,
@@ -110,7 +116,7 @@ export class Forecast {
   }
 
   // When nobody would notice someone at the node closest to a spot. A bold player leaves no spare time.
-  safeAt({ level, x, y }: Spot, { crawling, uniform }: Look, bold = false, height = heightOf(level)): Interval[] {
+  safeAt({ level, x, y }: Spot, { crawling, uniform }: Look, bold = false, height = heightOf(level)): SafeInterval[] {
     const [column, row] = [Math.round(x / NODE_STEP), Math.round(y / NODE_STEP)]
     const look = (crawling ? 1 : 0) + (uniform === null ? 0 : uniform === 'guard' ? 2 : 4) + (bold ? 8 : 0)
     const above = Math.round((height - heightOf(level) + LEVEL_HEIGHT) * 2)
@@ -131,7 +137,7 @@ export class Forecast {
   safeOn({ from, to }: Link, look: Look): Interval[] {
     const [bottom, top] = [heightOf(from.level), heightOf(to.level)]
     return [0.25, 0.5, 0.75]
-      .map((done) => this.safeAt({ level: from.level, ...lerp(from, to, done) }, look, false, bottom + (top - bottom) * done))
+      .map((done): Interval[] => this.safeAt({ level: from.level, ...lerp(from, to, done) }, look, false, bottom + (top - bottom) * done))
       .reduce(shared)
   }
 
@@ -193,18 +199,18 @@ export class Forecast {
     })
   }
 
-  private intervalsAt(spot: Spot & { z: number }, look: Look, key: number, spare: number): Interval[] {
+  private intervalsAt(spot: Spot & { z: number }, look: Look, key: number, spare: number): SafeInterval[] {
     const count = this.frames.length
     const watched = new Uint8Array(count)
     for (const { frames } of this.posesNoticing(spot, look, key))
       for (const frame of frames) for (let k = -spare; k <= spare; k++) watched[frame + k] = 1
-    const intervals: Interval[] = []
+    const intervals: SafeInterval[] = []
     let from: number | null = null
     for (let i = 0; i <= count; i++) {
       const clear = i < count && !watched[i]
       if (clear && from === null) from = this.start + i * FRAME
       if (clear || from === null) continue
-      intervals.push({ from, to: i === count ? Number.POSITIVE_INFINITY : this.start + (i - 1) * FRAME })
+      intervals.push({ id: ++this.intervals, from, to: i === count ? Number.POSITIVE_INFINITY : this.start + (i - 1) * FRAME })
       from = null
     }
     return intervals

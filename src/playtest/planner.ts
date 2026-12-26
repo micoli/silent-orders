@@ -5,7 +5,7 @@ import { Heap } from '../shared/space/heap'
 import { canWalkStraight, gridOf, type Ways } from '../shared/space/path'
 import { CARRY_SPEED, CRAWL_SPEED, SWIM_SPEED, WALK_SPEED } from '../shared/world/rules'
 import type { Uniform } from '../shared/world/specialist'
-import type { Forecast, Interval } from './forecast'
+import type { Forecast, Interval, SafeInterval } from './forecast'
 
 // Something to do on the way. Returns when it is done by someone safe at a spot from `from` to `to`, null when it cannot be done there.
 export interface Phase {
@@ -33,9 +33,20 @@ export interface Waypoint {
 
 interface State extends Waypoint {
   node: number
-  safe: Interval
+  safe: SafeInterval
   parent: State | null
+  // What it takes to come from the parent, and when a link lets them through.
+  seconds: number
+  during: Interval | null
 }
+
+// A place on a way already found.
+interface Known {
+  way: State[]
+  index: number
+}
+
+type Memory = Map<number, Known>
 
 const POSTURE_SECONDS = 0.8
 const MAX_STATES = 400000
@@ -82,6 +93,53 @@ const fieldTo = (mission: Mission, goal: Spot, ways: Ways): Float32Array => {
   const field = known.get(key) ?? measure(mission, goal, ways)
   known.set(key, field)
   return field
+}
+
+const memories = new WeakMap<Forecast, WeakMap<Mission, WeakMap<Phase, Map<string, Memory>>>>()
+
+const within = <K extends object, V>(map: WeakMap<K, V>, key: K, make: () => V): V => {
+  const value = map.get(key) ?? make()
+  map.set(key, value)
+  return value
+}
+
+// The ways already found to the same end, as long as the guards do what was foreseen.
+const memoryOf = (forecast: Forecast, mission: Mission, phases: Phase[], { uniform, carrying, ways }: Walker): Memory => {
+  const byMission = within(memories, forecast, () => new WeakMap())
+  const byPhase = within(byMission, mission, () => new WeakMap())
+  const byLook = within(byPhase, phases.at(-1)!, () => new Map<string, Memory>())
+  const key = `${phases.length}/${uniform}/${carrying}/${!!ways.climbs}/${!!ways.swims}`
+  const memory = byLook.get(key) ?? new Map<number, Known>()
+  byLook.set(key, memory)
+  return memory
+}
+
+const keyOf = ({ safe, crawling, phase }: Pick<State, 'safe' | 'crawling' | 'phase'>) => (safe.id * 2 + (crawling ? 1 : 0)) * 8 + phase
+
+// The rest of a known way, from the moment someone gets on it. Null when that is too late.
+const follow = (phases: Phase[], state: State, { way, index }: Known): State[] | null => {
+  const followed: State[] = []
+  let last = state
+  for (const step of way.slice(index + 1)) {
+    const time = timeOf(phases, last, step)
+    if (time === null) return null
+    last = { ...step, time, parent: null }
+    followed.push(last)
+  }
+  return followed
+}
+
+const timeOf = (phases: Phase[], last: State, { phase, seconds, during, safe }: State): number | null => {
+  if (phase !== last.phase) return phases[last.phase]!.finish(last.spot, last.time, last.safe.to)
+  const leaving = Math.max(last.time, safe.from - seconds, during?.from ?? 0)
+  const arrival = leaving + seconds
+  return leaving > last.safe.to || arrival > safe.to || (during && arrival > during.to) ? null : arrival
+}
+
+const remember = (memory: Memory, way: State[]) => {
+  way.forEach((state, index) => {
+    if (state.safe.id) memory.set(keyOf(state), { way, index })
+  })
 }
 
 const AROUND = 2.5
@@ -134,7 +192,8 @@ export const planWalk = (
   // In the water they stay at the surface, where only a head shows.
   const lookAt = (spot: Spot, crawling: boolean) => ({ crawling: crawling || isSwum(spot), uniform })
   const links = linksFrom(mission, ways)
-  const best = new Map<string, number>()
+  const best = new Map<number, number>()
+  const memory = memoryOf(forecast, mission, phases, walker)
   const states: State[] = []
   const open = new Heap()
   const distances = phases.map(({ towards }, i) => towards && fieldTo(maps[i]!, towards, ways))
@@ -143,7 +202,7 @@ export const planWalk = (
 
   const reach = (state: Omit<State, 'node'>) => {
     const node = nodeOf(mission, state.spot)
-    const key = `${state.phase}/${node}/${state.crawling}/${state.safe.from}`
+    const key = keyOf(state)
     if ((best.get(key) ?? Number.POSITIVE_INFINITY) <= state.time) return
     best.set(key, state.time)
     const left = distances[state.phase]?.[node] ?? 0
@@ -155,7 +214,7 @@ export const planWalk = (
     for (const safe of forecast.safeAt(spot, lookAt(spot, crawling))) {
       const arrival = Math.max(parent.time + seconds, safe.from)
       if (arrival - seconds > parent.safe.to) return
-      if (arrival <= safe.to) reach({ spot, crawling, time: arrival, phase: parent.phase, safe, parent })
+      if (arrival <= safe.to) reach({ spot, crawling, time: arrival, phase: parent.phase, safe, parent, seconds, during: null })
     }
   }
 
@@ -166,7 +225,7 @@ export const planWalk = (
         const leaving = Math.max(parent.time, during.from, safe.from - link.seconds)
         const arrival = leaving + link.seconds
         if (leaving > parent.safe.to || arrival > during.to || arrival > safe.to) continue
-        reach({ ...parent, spot, time: arrival, safe, parent })
+        reach({ ...parent, spot, time: arrival, safe, parent, seconds: link.seconds, during })
       }
     }
   }
@@ -177,20 +236,26 @@ export const planWalk = (
   if (ahead && !calmNow) return null
   const safeNow = calmNow ?? forecast.safeAt(start, look, true).find(holdsNow)
   // Someone already in sight has a moment to leave.
-  reach({ spot: start, crawling: walker.crawling, time, phase: 0, safe: safeNow ?? { from: time, to: time + 1.5 }, parent: null })
+  const safe = safeNow ?? { id: 0, from: time, to: time + 1.5 }
+  reach({ spot: start, crawling: walker.crawling, time, phase: 0, safe, parent: null, seconds: 0, during: null })
+  const wayTo = (state: State, rest: State[]): Waypoint[] => {
+    const way = [...rest]
+    for (let each: State | null = state; each; each = each.parent) way.unshift(each)
+    remember(memory, way)
+    return way
+  }
 
   while (open.size && states.length < MAX_STATES) {
     const state = states[open.pop()!]!
     const { spot, crawling, phase, safe } = state
-    if (best.get(`${phase}/${state.node}/${crawling}/${safe.from}`)! < state.time) continue
+    if (best.get(keyOf(state))! < state.time) continue
+    const known = memory.get(keyOf(state))
+    const rest = known && follow(phases, state, known)
+    if (rest) return wayTo(state, rest)
     const finished = phases[phase]!.finish(spot, state.time, safe.to)
     if (finished !== null) {
-      const next = { ...state, phase: phase + 1, time: finished, parent: state }
-      if (next.phase === phases.length) {
-        const way: Waypoint[] = []
-        for (let each: State | null = next; each; each = each.parent) way.unshift(each)
-        return way
-      }
+      const next = { ...state, phase: phase + 1, time: finished, parent: state, seconds: 0, during: null }
+      if (next.phase === phases.length) return wayTo(next, [])
       reach(next)
     }
     const { columns, rows, levels } = maps[phase]!

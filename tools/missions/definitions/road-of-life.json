@@ -1,0 +1,138 @@
+{
+  "id": "road-of-life",
+  "name": { "fr": "La route de glace", "en": "The road of ice" },
+  "era": "1943",
+  "ground": "snow",
+  "light": "dusk",
+  "width": 70,
+  "height": 42,
+  "briefing": {
+    "fr": "Lac Ladoga, janvier 1943. Des camions nourrissent Leningrad en roulant sur la glace, et une batterie vient de les prendre pour cible. Nagez sous la banquise, faites taire les canons, rapportez les médicaments.",
+    "en": "Lake Ladoga, January 1943. Lorries feed Leningrad by driving over the ice, and a battery has just found their range. Swim through the broken floes, silence the guns and bring back the medicine."
+  },
+  "context": {
+    "fr": "Consignes aux conducteurs, copiées sur un carton.\n\n« Rouler portière ouverte. Ne jamais s’arrêter près d’un autre camion. Si la glace chante, accélérer. Si elle se tait, sauter. »\n\nAu dos, une écriture d’enfant : « Maman, merci pour les cent vingt-cinq grammes. J’en ai gardé un peu pour que tu le voies. »",
+    "en": "Instructions to drivers, copied onto a piece of card.\n\n“Drive with the door open. Never stop beside another lorry. If the ice sings, speed up. If it goes quiet, jump.”\n\nOn the back, in a child’s hand: “Mama, thank you for the hundred and twenty-five grams. I kept a little so you could see it.”"
+  },
+  "team": [
+    { "specialist": "marksman", "start": { "level": 0, "x": 2.5, "y": 38 } },
+    { "specialist": "diver", "start": { "level": 0, "x": 4.5, "y": 39 } },
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 2.5, "y": 40 } },
+    { "specialist": "sapper", "start": { "level": 0, "x": 6, "y": 40 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "type": "barracks", "name": "crew bunker", "shape": { "x": 44, "y": 28, "width": 10, "height": 7 } },
+        { "type": "store", "name": "medical store", "shape": { "x": 28, "y": 6, "width": 9, "height": 7 } },
+        { "type": "radio", "name": "fire control", "shape": { "x": 54, "y": 8, "width": 8, "height": 7 } }
+      ],
+      "surfaces": [
+        { "kind": "water", "shape": { "x": 8, "y": 18, "width": 20, "height": 5 } },
+        { "kind": "water", "shape": { "x": 20, "y": 23, "width": 6, "height": 12 } },
+        { "kind": "water", "shape": { "x": 34, "y": 16, "width": 16, "height": 4 } },
+        { "kind": "road", "shape": { "x": 0, "y": 1, "width": 70, "height": 4 } }
+      ],
+      "fences": [
+        { "from": [25, 5], "to": [25, 15] },
+        { "from": [25, 15], "to": [39, 15] },
+        { "from": [40, 26], "to": [66, 26] },
+        { "from": [66, 26], "to": [66, 40] },
+        { "from": [66, 40], "to": [40, 40] },
+        { "from": [40, 40], "to": [40, 26] }
+      ],
+      "doors": [
+        { "from": [31, 13], "to": [32.5, 13] },
+        { "from": [48, 28], "to": [49.5, 28] },
+        { "from": [57, 15], "to": [58.5, 15] },
+        { "from": [25, 8], "to": [25, 10] },
+        { "from": [50, 26], "to": [53, 26] },
+        { "from": [40, 36], "to": [40, 38] },
+        { "from": [33, 15], "to": [35, 15] }
+      ],
+      "furniture": [
+        { "model": "field-gun", "x": 58, "y": 24 },
+        { "model": "sandbags", "x": 62, "y": 30, "turn": 1 },
+        { "model": "field-gun", "x": 60, "y": 36 },
+        { "model": "crate-stack", "x": 44, "y": 37.5 },
+        { "model": "ammo-crate", "x": 57, "y": 33 },
+        { "model": "truck", "x": 18, "y": 8, "turn": 1 },
+        { "model": "half-track", "x": 12, "y": 12 },
+        { "model": "crate-stack", "x": 38, "y": 22 },
+        { "model": "crate-stack", "x": 30, "y": 26 },
+        { "model": "snowdrift", "x": 32, "y": 30 },
+        { "model": "snowdrift", "x": 36, "y": 34 },
+        { "model": "crate-stack", "x": 27, "y": 14 },
+        { "model": "tent", "x": 48, "y": 10 }
+      ],
+      "scatter": [
+        { "model": "snowdrift", "count": 26 },
+        { "model": "snowy-pine", "count": 18 },
+        { "model": "crate", "count": 5 },
+        { "model": "rock", "count": 7 },
+        { "model": "hedgehog", "count": 6 }
+      ]
+    }
+  ],
+  "guards": [
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 14, "y": 33, "facing": 180 }] },
+    {
+      "kind": "sentry",
+      "patrol": [{ "level": 0, "x": 27, "y": 24, "wait": 8, "facing": 0 }, { "level": 0, "x": 27, "y": 33, "wait": 7, "facing": 90 }]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 30, "y": 38, "wait": 4 }, { "level": 0, "x": 30, "y": 20, "wait": 4 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 42, "y": 24, "wait": 4 }, { "level": 0, "x": 64, "y": 18, "wait": 4 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 42, "y": 38.5, "wait": 4 }, { "level": 0, "x": 64, "y": 38.5, "wait": 4 }] },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 47, "y": 31, "wait": 8, "facing": 180 }, { "level": 0, "x": 52, "y": 31, "wait": 6, "facing": 0 }]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 27, "y": 16.7, "wait": 4 }, { "level": 0, "x": 48, "y": 14, "wait": 4 }] },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 36, "y": 14, "wait": 7, "facing": 180 }, { "level": 0, "x": 27, "y": 14.2, "wait": 5, "facing": 0 }]
+    },
+    {
+      "kind": "sentry",
+      "patrol": [{ "level": 0, "x": 58, "y": 16.5, "wait": 8, "facing": 90 }, { "level": 0, "x": 63.5, "y": 16, "wait": 7, "facing": 0 }]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 68, "y": 8, "wait": 3 }, { "level": 0, "x": 68, "y": 36, "wait": 3 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 10, "y": 8, "wait": 4 }, { "level": 0, "x": 22, "y": 14, "wait": 4 }] }
+  ],
+  "vehicles": [
+    {
+      "model": "half-track",
+      "patrol": [{ "level": 0, "x": 5, "y": 3, "wait": 6 }, { "level": 0, "x": 64, "y": 3, "wait": 8 }],
+      "crew": [{}, { "facing": 90 }, { "facing": -90 }]
+    }
+  ],
+  "alarms": [{ "level": 0, "x": 42, "y": 33.5 }, { "level": 0, "x": 39, "y": 12 }],
+  "reinforcements": { "entry": { "level": 0, "x": 68, "y": 3 }, "count": 4 },
+  "objectives": [
+    {
+      "kind": "destroy",
+      "name": { "fr": "Faire sauter le canon", "en": "Blow up the gun" },
+      "target": { "level": 0, "x": 56, "y": 31, "model": "field-gun", "turn": 1 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Reprendre les médicaments", "en": "Take the medicine back" },
+      "item": "medicine",
+      "at": { "level": 0, "x": 35.5, "y": 7.6 }
+    },
+    {
+      "kind": "destroy",
+      "name": { "fr": "Détruire la direction de tir", "en": "Destroy the fire control" },
+      "target": { "level": 0, "x": 60, "y": 9.2, "model": "radio" }
+    }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 1.5, "y": 6, "width": 6, "height": 6 } },
+  "walkthrough": [
+    { "who": "marksman", "snipe": 0 },
+    { "who": "diver", "drown": 1 },
+    { "who": "infiltrator", "take": 1 },
+    { "who": "sapper", "charge": 2 },
+    { "who": "sapper", "cut": [40, 31] },
+    { "who": "sapper", "charge": 0 }
+  ]
+}

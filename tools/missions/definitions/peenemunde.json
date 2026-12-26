@@ -1,0 +1,149 @@
+{
+  "id": "peenemunde",
+  "name": { "fr": "Les fusées de la Baltique", "en": "The Baltic rockets" },
+  "era": "1943",
+  "ground": "sand",
+  "light": "night",
+  "width": 66,
+  "height": 46,
+  "briefing": {
+    "fr": "Peenemünde, été 1943. Ce qui se construit dans les dunes n’a encore de nom dans aucune langue. Volez les plans et les enregistrements du labo, et couchez la fusée d’essai avant qu’elle n’apprenne à voler.",
+    "en": "Peenemünde, summer 1943. What they are building in the dunes has no name yet in any language. Steal the plans and the laboratory recordings, and lay the test rocket down before it learns to fly."
+  },
+  "context": {
+    "fr": "Brouillon d’un ingénieur, retrouvé dans une corbeille.\n\n« Essai 17 : tourne à gauche. Essai 18 : tourne à gauche. Essai 19 : tourne à droite, applaudissements. »\n\n« On me demande la portée exacte. Je réponds toujours : la mer Baltique. Un jour la mer ne suffira plus, et je chercherai une autre réponse. J’aimerais que quelqu’un nous retarde avant. »",
+    "en": "An engineer’s draft, found in a waste-paper basket.\n\n“Test 17: veers left. Test 18: veers left. Test 19: veers right, applause.”\n\n“They ask me for the exact range. I always answer: the Baltic Sea. One day the sea will not be enough and I shall need another answer. I wish someone would delay us before that.”"
+  },
+  "team": [
+    { "specialist": "marksman", "start": { "level": 0, "x": 2.5, "y": 3 } },
+    { "specialist": "technician", "start": { "level": 0, "x": 4.5, "y": 3 } },
+    { "specialist": "sapper", "start": { "level": 0, "x": 2.5, "y": 5.5 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "type": "lab", "name": "laboratory", "shape": { "x": 24, "y": 6, "width": 12, "height": 8 } },
+        { "type": "workshop", "name": "assembly hall", "shape": { "x": 44, "y": 6, "width": 14, "height": 10 } },
+        { "type": "office", "name": "drawing office", "shape": { "x": 24, "y": 28, "width": 9, "height": 8 } },
+        { "type": "barracks", "name": "crew hut", "shape": { "x": 38, "y": 30, "width": 10, "height": 6 } }
+      ],
+      "surfaces": [
+        { "kind": "concrete", "shape": { "x": 40, "y": 19, "width": 16, "height": 9 } },
+        { "kind": "road", "shape": { "x": 14, "y": 0, "width": 4, "height": 46 } },
+        { "kind": "road", "shape": { "x": 18, "y": 22, "width": 22, "height": 4 } },
+        { "kind": "water", "shape": { "x": 0, "y": 38, "width": 13, "height": 8 } }
+      ],
+      "fences": [
+        { "from": [21, 3], "to": [62, 3] },
+        { "from": [62, 3], "to": [62, 39] },
+        { "from": [62, 39], "to": [21, 39] },
+        { "from": [21, 39], "to": [21, 26] },
+        { "from": [21, 22], "to": [21, 3] }
+      ],
+      "doors": [
+        { "from": [24, 9], "to": [24, 10.5] },
+        { "from": [30, 14], "to": [31.5, 14], "locked": true },
+        { "from": [50, 16], "to": [53, 16] },
+        { "from": [44, 10], "to": [44, 11.5] },
+        { "from": [28, 28], "to": [29.5, 28] },
+        { "from": [24, 32], "to": [24, 33.5] },
+        { "from": [42, 30], "to": [43.5, 30] },
+        { "from": [36, 8], "to": [36, 9.5], "locked": true },
+        { "from": [62, 20], "to": [62, 23] }
+      ],
+      "furniture": [
+        { "model": "pine", "x": 10, "y": 10 },
+        { "model": "pine", "x": 11, "y": 14 },
+        { "model": "pine", "x": 9, "y": 20 },
+        { "model": "pine", "x": 8, "y": 27 },
+        { "model": "crate-stack", "x": 22.6, "y": 17 },
+        { "model": "crate-stack", "x": 35, "y": 17.5 },
+        { "model": "barrels", "x": 38.5, "y": 15 },
+        { "model": "tanker-truck", "x": 57, "y": 34 },
+        { "model": "crate-stack", "x": 40, "y": 12, "turn": 1 },
+        { "model": "generator", "x": 35.5, "y": 26.5 },
+        { "model": "sandbags", "x": 23, "y": 20.5 },
+        { "model": "antenna", "x": 59, "y": 8 },
+        { "model": "crate-long", "x": 34.5, "y": 33, "turn": 1 },
+        { "model": "crate-stack", "x": 50, "y": 33 }
+      ],
+      "scatter": [
+        { "model": "pine", "count": 26 },
+        { "model": "bush", "count": 10 },
+        { "model": "rock", "count": 5 },
+        { "model": "crate", "count": 6 },
+        { "model": "hedgehog", "count": 4 }
+      ]
+    }
+  ],
+  "guards": [
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 19.5, "y": 24, "facing": 180 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 22.5, "y": 15.5, "wait": 4 }, { "level": 0, "x": 38, "y": 15.5, "wait": 4 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 12, "y": 8, "wait": 3 }, { "level": 0, "x": 12, "y": 34, "wait": 4 }] },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 26, "y": 11, "wait": 9, "facing": 180 }, { "level": 0, "x": 33, "y": 12.4, "wait": 3, "facing": 90 }]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 42, "y": 17.6, "wait": 4 },
+        { "level": 0, "x": 58, "y": 17.6, "wait": 4 },
+        { "level": 0, "x": 58, "y": 28.5, "wait": 4 },
+        { "level": 0, "x": 42, "y": 28.5, "wait": 4 }
+      ]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 46, "y": 14, "wait": 5 }, { "level": 0, "x": 56, "y": 8, "wait": 5 }] },
+    {
+      "kind": "sentry",
+      "patrol": [{ "level": 0, "x": 26, "y": 26.8, "wait": 8, "facing": 90 }, { "level": 0, "x": 32, "y": 26.8, "wait": 7, "facing": 0 }]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 23, "y": 37.5, "wait": 3 }, { "level": 0, "x": 58, "y": 37.5, "wait": 3 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 64, "y": 6, "wait": 3 }, { "level": 0, "x": 64, "y": 38, "wait": 3 }] },
+    {
+      "kind": "sentry",
+      "patrol": [
+        { "level": 0, "x": 60.5, "y": 21.5, "wait": 8, "facing": 180 },
+        { "level": 0, "x": 60.5, "y": 16, "wait": 6, "facing": 270 }
+      ]
+    }
+  ],
+  "vehicles": [
+    {
+      "model": "motorcycle",
+      "patrol": [{ "level": 0, "x": 16, "y": 4, "wait": 5 }, { "level": 0, "x": 16, "y": 42, "wait": 5 }],
+      "crew": [{}, { "facing": 180 }]
+    }
+  ],
+  "alarms": [{ "level": 0, "x": 22.5, "y": 12.5 }, { "level": 0, "x": 37, "y": 29 }],
+  "reinforcements": { "entry": { "level": 0, "x": 16, "y": 44 }, "count": 4 },
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Voler les enregistrements du laboratoire", "en": "Steal the laboratory recordings" },
+      "item": "tapes",
+      "at": { "level": 0, "x": 34.6, "y": 7.5 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Voler les plans", "en": "Steal the plans" },
+      "item": "blueprints",
+      "at": { "level": 0, "x": 31.5, "y": 34.5 }
+    },
+    {
+      "kind": "destroy",
+      "name": { "fr": "Détruire la fusée d’essai", "en": "Destroy the test rocket" },
+      "target": { "level": 0, "x": 48.5, "y": 23.5, "model": "missile", "turn": 1 }
+    }
+  ],
+  "restricted": [{ "level": 0, "shape": { "x": 44, "y": 6, "width": 14, "height": 10 } }],
+  "extraction": { "level": 0, "shape": { "x": 58, "y": 41, "width": 7, "height": 4.5 } },
+  "walkthrough": [
+    { "who": "sapper", "cut": [21, 8] },
+    { "who": "technician", "disable": { "alarm": 0 } },
+    { "who": "technician", "disable": { "lock": 0 } },
+    { "who": "technician", "take": 0 },
+    { "who": "marksman", "take": 1 },
+    { "who": "sapper", "charge": 2 }
+  ]
+}

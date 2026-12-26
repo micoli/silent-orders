@@ -1,0 +1,171 @@
+{
+  "id": "cairo-tower",
+  "name": { "fr": "La tour du Caire", "en": "The Cairo tower" },
+  "era": "cold-war",
+  "ground": "sand",
+  "light": "day",
+  "width": 62,
+  "height": 46,
+  "briefing": {
+    "fr": "Le Caire, 1961. La plus haute antenne d’Afrique parle à tout un continent, et quelqu’un a glissé un message caché dans ses programmes. Trouvez la bande, la grille de lecture et l’identité du speaker.",
+    "en": "Cairo, 1961. Africa’s tallest aerial speaks to a whole continent, and somebody has slipped a hidden message into its programmes. Find the tape, the key to read it and the name of the announcer."
+  },
+  "context": {
+    "fr": "Courrier des auditeurs, trié par la secrétaire de la station.\n\n« Une dame de Tanta demande pourquoi la météo annonce de la neige à Assouan le premier mardi de chaque mois. »\n« Un monsieur d’Alger demande la même chose. »\n« Un monsieur qui ne dit pas d’où il écrit nous remercie pour la neige. »\n\nLa secrétaire a classé les trois lettres ensemble. On l’a mutée aux programmes pour enfants.",
+    "en": "Listeners’ letters, sorted by the station secretary.\n\n“A lady in Tanta asks why the weather forecast announces snow in Aswan on the first Tuesday of every month.”\n“A gentleman in Algiers asks the same thing.”\n“A gentleman who does not say where he is writing from thanks us for the snow.”\n\nThe secretary filed the three letters together. She was moved to children’s programmes."
+  },
+  "team": [
+    { "specialist": "technician", "start": { "level": 0, "x": 3, "y": 43 } },
+    { "specialist": "spy", "start": { "level": 0, "x": 5, "y": 43 } },
+    { "specialist": "marksman", "start": { "level": 0, "x": 3, "y": 41 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "type": "hall", "name": "lobby", "shape": { "x": 26, "y": 18, "width": 11, "height": 9 } },
+        { "type": "radio", "name": "studio", "shape": { "x": 37, "y": 18, "width": 9, "height": 9 } },
+        { "type": "archive", "name": "tape library", "shape": { "x": 26, "y": 27, "width": 9, "height": 7 } },
+        { "type": "office", "name": "announcers", "shape": { "x": 14, "y": 10, "width": 8, "height": 7 } }
+      ],
+      "surfaces": [
+        { "kind": "water", "shape": { "x": 0, "y": 0, "width": 62, "height": 6 } },
+        { "kind": "road", "shape": { "x": 0, "y": 37, "width": 62, "height": 4 } },
+        { "kind": "tile", "shape": { "x": 24, "y": 14, "width": 24, "height": 4 } },
+        { "kind": "grass", "shape": { "x": 50, "y": 8, "width": 10, "height": 22 } }
+      ],
+      "walls": [
+        { "from": [11, 8], "to": [49, 8] },
+        { "from": [49, 8], "to": [49, 35] },
+        { "from": [11, 8], "to": [11, 35] },
+        { "from": [11, 35], "to": [24, 35] }
+      ],
+      "doors": [
+        { "from": [30, 18], "to": [33, 18] },
+        { "from": [37, 22], "to": [37, 23.5] },
+        { "from": [46, 20], "to": [46, 21.5], "locked": true },
+        { "from": [28, 27], "to": [29.5, 27] },
+        { "from": [35, 29], "to": [35, 30.5] },
+        { "from": [17, 17], "to": [18.5, 17] },
+        { "from": [22, 12], "to": [22, 13.5] },
+        { "from": [49, 28], "to": [49, 31] },
+        { "from": [11, 20], "to": [11, 22] },
+        { "from": [28, 34], "to": [30, 34] },
+        { "from": [40, 27], "to": [41.5, 27] },
+        { "from": [26, 22], "to": [26, 23.5] }
+      ],
+      "furniture": [
+        { "model": "fountain", "x": 18, "y": 24 },
+        { "model": "planter", "x": 27, "y": 16 },
+        { "model": "planter", "x": 36, "y": 16 },
+        { "model": "column", "x": 25, "y": 15 },
+        { "model": "column", "x": 39, "y": 15 },
+        { "model": "column", "x": 44, "y": 15 },
+        { "model": "palm", "x": 20, "y": 29 },
+        { "model": "satellite-dish", "x": 41, "y": 31.6 },
+        { "model": "antenna", "x": 45, "y": 31 },
+        { "model": "black-car", "x": 40, "y": 42.8, "turn": 1 },
+        { "model": "crate-stack", "x": 47.6, "y": 16, "turn": 1 },
+        { "model": "crate-stack", "x": 24.8, "y": 31, "turn": 1 },
+        { "model": "hedge", "x": 14, "y": 20 },
+        { "model": "hedge", "x": 21, "y": 20 },
+        { "model": "crate-stack", "x": 37, "y": 33.6 },
+        { "model": "bench", "x": 16, "y": 28 },
+        { "model": "car", "x": 24, "y": 42.6, "turn": 1 },
+        { "model": "crate-long", "x": 47.4, "y": 25.4, "turn": 1 }
+      ],
+      "scatter": [
+        { "model": "palm", "count": 24 },
+        { "model": "bush", "count": 10 },
+        { "model": "planter", "count": 5 },
+        { "model": "lamppost", "count": 4 },
+        { "model": "bench", "count": 4 },
+        { "model": "rock", "count": 4 }
+      ]
+    },
+    {
+      "floors": [{ "x": 39, "y": 22, "width": 3, "height": 4 }],
+      "rooms": [{ "type": "tech", "name": "transmitter", "shape": { "x": 30, "y": 20, "width": 9, "height": 8 } }],
+      "doors": [{ "from": [39, 23], "to": [39, 24.5] }]
+    }
+  ],
+  "links": [{ "kind": "stairs", "from": { "level": 0, "x": 44.4, "y": 24 }, "to": { "level": 1, "x": 41, "y": 24 } }],
+  "guards": [
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 9, "y": 29, "facing": 120 }] },
+    {
+      "kind": "sentry",
+      "patrol": [
+        { "level": 0, "x": 31.5, "y": 16.8, "wait": 8, "facing": 270 },
+        { "level": 0, "x": 28.5, "y": 16.8, "wait": 6, "facing": 180 }
+      ]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 14, "y": 18.6, "wait": 4 },
+        { "level": 0, "x": 23.4, "y": 18.6, "wait": 3 },
+        { "level": 0, "x": 23.4, "y": 31, "wait": 4 }
+      ]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 28, "y": 20, "wait": 7 }, { "level": 0, "x": 35, "y": 25, "wait": 7 }] },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 39, "y": 20, "wait": 8, "facing": 90 }, { "level": 0, "x": 42, "y": 25, "wait": 7, "facing": 180 }]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 41, "y": 10, "wait": 4 }, { "level": 0, "x": 24, "y": 10.4, "wait": 4 }] },
+    {
+      "kind": "officer",
+      "patrol": [
+        { "level": 0, "x": 15.4, "y": 11.4, "wait": 9, "facing": 0 },
+        { "level": 0, "x": 20.4, "y": 11.4, "wait": 6, "facing": 180 }
+      ]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 47.8, "y": 10, "wait": 4 }, { "level": 0, "x": 47.8, "y": 33, "wait": 4 }] },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 28, "y": 32, "wait": 7, "facing": 180 }, { "level": 0, "x": 33, "y": 29, "wait": 7, "facing": 0 }]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 1, "x": 32, "y": 22, "wait": 8 }, { "level": 1, "x": 37, "y": 26, "wait": 7 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 52, "y": 10, "wait": 4 }, { "level": 0, "x": 52, "y": 34, "wait": 4 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 26, "y": 36, "wait": 4 }, { "level": 0, "x": 47, "y": 36, "wait": 4 }] }
+  ],
+  "vehicles": [
+    {
+      "model": "motorcycle",
+      "patrol": [{ "level": 0, "x": 14, "y": 39, "wait": 6 }, { "level": 0, "x": 56, "y": 39, "wait": 7 }],
+      "crew": [{}, { "facing": 180 }]
+    }
+  ],
+  "cameras": [{ "level": 0, "x": 11.4, "y": 32, "facing": 0, "sweep": 50 }, { "level": 0, "x": 46, "y": 23, "facing": 0, "sweep": 80 }],
+  "alarms": [{ "level": 0, "x": 34.6, "y": 16.6 }, { "level": 0, "x": 36.4, "y": 28.6 }],
+  "reinforcements": { "entry": { "level": 0, "x": 60, "y": 39 }, "count": 3 },
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Voler la bande", "en": "Steal the tape" },
+      "item": "tapes",
+      "at": { "level": 0, "x": 27.2, "y": 33 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre la grille de lecture", "en": "Take the key to the message" },
+      "item": "codebook",
+      "at": { "level": 1, "x": 31.2, "y": 27 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Identifier le speaker", "en": "Identify the announcer" },
+      "item": "documents",
+      "at": { "level": 0, "x": 20.4, "y": 16.1 }
+    }
+  ],
+  "restricted": [{ "level": 1, "shape": { "x": 30, "y": 20, "width": 9, "height": 8 } }],
+  "extraction": { "level": 0, "shape": { "x": 2, "y": 8, "width": 6, "height": 7 } },
+  "walkthrough": [
+    { "who": "marksman", "snipe": 0 },
+    { "who": "technician", "disable": { "alarm": 1 } },
+    { "who": "technician", "disable": { "lock": 0 } },
+    { "who": "technician", "take": 1 },
+    { "who": "spy", "take": 2 },
+    { "who": "spy", "take": 0 }
+  ]
+}

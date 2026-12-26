@@ -1,0 +1,321 @@
+{
+  "format": 1,
+  "id": "woodpecker",
+  "name": { "fr": "Le pic-vert", "en": "The Woodpecker" },
+  "era": "cold-war",
+  "ground": "grass",
+  "light": "dusk",
+  "width": 78,
+  "height": 52,
+  "rank": 192,
+  "briefing": {
+    "fr": "Ukraine, 1981. Une antenne haute comme une cathédrale tape dans toutes les radios du monde. Il faut les six : éteignez l’émetteur, brûlez la salle de calcul et rapportez le programme et les clés de fréquence.",
+    "en": "Ukraine, 1981. An aerial as tall as a cathedral is tapping in every radio in the world. It takes all six: shut the transmitter down, burn the computer room and bring back the program and the frequency keys."
+  },
+  "context": {
+    "fr": "Bulletin d’un club de radioamateurs.\n\n« Le Pic a encore couvert les vœux de Nouvel An de Reykjavik. Dix coups par seconde, toute la nuit. Notre membre du Yukon jure qu’il s’arrête quand on lui répond avec le même rythme. Notre membre d’Oslo a essayé : le Pic a changé de fréquence, vexé. »\n\n« Prochaine réunion jeudi. Apporter du café et un autre bruit. »",
+    "en": "Newsletter of an amateur radio club.\n\n“The Woodpecker drowned out Reykjavik’s New Year greetings again. Ten taps a second, all night long. Our member in the Yukon swears it stops if you answer with the same rhythm. Our member in Oslo tried: the Woodpecker changed frequency, offended.”\n\n“Next meeting on Thursday. Bring coffee and a different noise.”"
+  },
+  "par": 900,
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 3, "y": 3 } },
+    { "specialist": "spy", "start": { "level": 0, "x": 5, "y": 3 } },
+    { "specialist": "diver", "start": { "level": 0, "x": 3, "y": 5 } },
+    { "specialist": "marksman", "start": { "level": 0, "x": 7, "y": 3 } },
+    { "specialist": "sapper", "start": { "level": 0, "x": 5, "y": 5 } },
+    { "specialist": "technician", "start": { "level": 0, "x": 7, "y": 5 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "name": "computer hall", "shape": { "x": 30, "y": 12, "width": 12, "height": 9 }, "floor": "metal" },
+        { "name": "receivers", "shape": { "x": 42, "y": 12, "width": 9, "height": 9 }, "floor": "tile" },
+        { "name": "command", "shape": { "x": 58, "y": 12, "width": 9, "height": 7 }, "floor": "wood" },
+        { "name": "transmitter", "shape": { "x": 32, "y": 32, "width": 11, "height": 8 }, "floor": "concrete" },
+        { "name": "barracks", "shape": { "x": 54, "y": 32, "width": 10, "height": 7 }, "floor": "wood" }
+      ],
+      "surfaces": [
+        { "kind": "water", "shape": { "x": 14, "y": 0, "width": 5, "height": 22 } },
+        { "kind": "water", "shape": { "x": 14, "y": 26, "width": 5, "height": 26 } },
+        { "kind": "dirt", "shape": { "x": 0, "y": 22, "width": 78, "height": 4 } },
+        { "kind": "concrete", "shape": { "x": 26, "y": 27, "width": 46, "height": 3 } },
+        { "kind": "road", "shape": { "x": 70, "y": 0, "width": 4, "height": 52 } }
+      ],
+      "fences": [
+        { "from": [24, 8], "to": [68, 8] },
+        { "from": [68, 8], "to": [68, 43] },
+        { "from": [68, 43], "to": [24, 43] },
+        { "from": [24, 43], "to": [24, 26] },
+        { "from": [24, 22], "to": [24, 8] }
+      ],
+      "doors": [
+        { "from": [35, 21], "to": [37, 21] },
+        { "from": [30, 15], "to": [30, 16.5] },
+        { "from": [42, 15], "to": [42, 16.5] },
+        { "from": [45, 21], "to": [46.5, 21] },
+        { "from": [58, 14], "to": [58, 15.5] },
+        { "from": [61, 19], "to": [62.5, 19], "locked": true },
+        { "from": [36, 32], "to": [38, 32] },
+        { "from": [43, 35], "to": [43, 36.5] },
+        { "from": [57, 32], "to": [58.5, 32] },
+        { "from": [54, 35], "to": [54, 36.5] },
+        { "from": [68, 22], "to": [68, 26] },
+        { "from": [44, 43], "to": [47, 43] }
+      ],
+      "furniture": [
+        { "model": "antenna", "x": 28, "y": 39, "turn": 0 },
+        { "model": "antenna", "x": 28, "y": 35, "turn": 0 },
+        { "model": "antenna", "x": 47, "y": 39, "turn": 0 },
+        { "model": "antenna", "x": 47, "y": 34, "turn": 0 },
+        { "model": "pipes", "x": 30, "y": 29.4, "turn": 0 },
+        { "model": "generator", "x": 45, "y": 29.8, "turn": 0 },
+        { "model": "crate-stack", "x": 26, "y": 18, "turn": 1 },
+        { "model": "crate-stack", "x": 28.4, "y": 24.6, "turn": 0 },
+        { "model": "crate-stack", "x": 53, "y": 17, "turn": 1 },
+        { "model": "crate-stack", "x": 53, "y": 24.6, "turn": 0 },
+        { "model": "transformer", "x": 50, "y": 30.4, "turn": 0 },
+        { "model": "crate-stack", "x": 44.8, "y": 41, "turn": 0 },
+        { "model": "big-rock", "x": 10, "y": 16, "turn": 0 },
+        { "model": "big-rock", "x": 10, "y": 32, "turn": 0 },
+        { "model": "crate-stack", "x": 66, "y": 30, "turn": 1 },
+        { "model": "crate-stack", "x": 56, "y": 10, "turn": 0 },
+        { "model": "crate-long", "x": 35, "y": 41.6, "turn": 0 },
+        { "model": "satellite-dish", "x": 55, "y": 20.6, "turn": 0 },
+        { "model": "truck", "x": 62, "y": 24.2, "turn": 1 },
+        { "model": "cabinet", "x": 30.9, "y": 12.4, "turn": 0 },
+        { "model": "cabinet", "x": 37.4, "y": 12.4, "turn": 0 },
+        { "model": "fuse-box", "x": 31.1, "y": 20.6, "turn": 2 },
+        { "model": "cabinet", "x": 39.95, "y": 20.6, "turn": 2 },
+        { "model": "servers", "x": 36.5, "y": 16, "turn": 3 },
+        { "model": "servers", "x": 39.5, "y": 17.5, "turn": 1 },
+        { "model": "servers", "x": 33.5, "y": 18.5, "turn": 1 },
+        { "model": "gas-bottles", "x": 42.95, "y": 12.3, "turn": 0 },
+        { "model": "console", "x": 45.75, "y": 12.6, "turn": 0 },
+        { "model": "console", "x": 50.4, "y": 16.05, "turn": 1 },
+        { "model": "gas-bottles", "x": 43, "y": 20.7, "turn": 2 },
+        { "model": "console", "x": 49.35, "y": 20.4, "turn": 2 },
+        { "model": "workbench", "x": 44.5, "y": 17, "turn": 2 },
+        { "model": "workbench", "x": 48, "y": 16.5, "turn": 2 },
+        { "model": "workbench", "x": 44.5, "y": 14.5, "turn": 2 },
+        { "model": "shelf", "x": 59.55, "y": 12.35, "turn": 0 },
+        { "model": "board", "x": 62.4, "y": 12.3, "turn": 0 },
+        { "model": "shelf", "x": 66.65, "y": 14.9, "turn": 1 },
+        { "model": "shelf", "x": 66.65, "y": 16.9, "turn": 1 },
+        { "model": "safe", "x": 59.5, "y": 18.45, "turn": 2 },
+        { "model": "desk", "x": 60, "y": 15, "turn": 3 },
+        { "model": "desk", "x": 63, "y": 16, "turn": 1 },
+        { "model": "fuse-box", "x": 32.8, "y": 32.4, "turn": 0 },
+        { "model": "gas-bottles", "x": 33.75, "y": 32.3, "turn": 0 },
+        { "model": "gas-bottles", "x": 40.1, "y": 32.3, "turn": 0 },
+        { "model": "fuse-box", "x": 41.05, "y": 32.4, "turn": 0 },
+        { "model": "fuse-box", "x": 42.6, "y": 32.9, "turn": 1 },
+        { "model": "fuse-box", "x": 42.6, "y": 38.95, "turn": 1 },
+        { "model": "fuse-box", "x": 32.85, "y": 39.6, "turn": 2 },
+        { "model": "gas-bottles", "x": 33.85, "y": 39.7, "turn": 2 },
+        { "model": "metal-shelf", "x": 39.35, "y": 39.6, "turn": 2 },
+        { "model": "workbench", "x": 34.5, "y": 34, "turn": 0 },
+        { "model": "workbench", "x": 38.5, "y": 36.5, "turn": 2 },
+        { "model": "stove", "x": 54.75, "y": 32.55, "turn": 0 },
+        { "model": "stove", "x": 60.7, "y": 32.55, "turn": 0 },
+        { "model": "lockers", "x": 63.6, "y": 33.15, "turn": 1 },
+        { "model": "bunk", "x": 63.4, "y": 34.95, "turn": 1 },
+        { "model": "stove", "x": 63.45, "y": 36.4, "turn": 1 },
+        { "model": "bunk", "x": 55.65, "y": 38.4, "turn": 2 },
+        { "model": "lockers", "x": 58.35, "y": 38.6, "turn": 2 },
+        { "model": "bunk", "x": 60.15, "y": 38.4, "turn": 2 },
+        { "model": "big-table", "x": 56.5, "y": 36, "turn": 3 },
+        { "model": "pine", "x": 22, "y": 21, "turn": 3 },
+        { "model": "pine", "x": 13.5, "y": 25.5, "turn": 3 },
+        { "model": "pine", "x": 41, "y": 26, "turn": 1 },
+        { "model": "pine", "x": 9.5, "y": 20, "turn": 1 },
+        { "model": "pine", "x": 22.5, "y": 3, "turn": 2 },
+        { "model": "pine", "x": 21.5, "y": 8.5, "turn": 0 },
+        { "model": "pine", "x": 59.5, "y": 30, "turn": 2 },
+        { "model": "pine", "x": 2.5, "y": 9.5, "turn": 0 },
+        { "model": "pine", "x": 21.5, "y": 47.5, "turn": 2 },
+        { "model": "pine", "x": 25, "y": 49.5, "turn": 0 },
+        { "model": "pine", "x": 76.5, "y": 39.5, "turn": 1 },
+        { "model": "pine", "x": 10, "y": 10, "turn": 3 },
+        { "model": "pine", "x": 1, "y": 31.5, "turn": 0 },
+        { "model": "pine", "x": 64, "y": 51, "turn": 1 },
+        { "model": "pine", "x": 47, "y": 27.5, "turn": 2 },
+        { "model": "pine", "x": 75.5, "y": 42.5, "turn": 3 },
+        { "model": "pine", "x": 12, "y": 23.5, "turn": 3 },
+        { "model": "pine", "x": 2.5, "y": 40.5, "turn": 0 },
+        { "model": "pine", "x": 45, "y": 35.5, "turn": 0 },
+        { "model": "pine", "x": 39.5, "y": 28, "turn": 2 },
+        { "model": "pine", "x": 57.5, "y": 28, "turn": 1 },
+        { "model": "pine", "x": 51, "y": 45.5, "turn": 3 },
+        { "model": "pine", "x": 9.5, "y": 7, "turn": 0 },
+        { "model": "pine", "x": 23.5, "y": 1, "turn": 1 },
+        { "model": "pine", "x": 36, "y": 49.5, "turn": 2 },
+        { "model": "pine", "x": 28, "y": 20, "turn": 0 },
+        { "model": "pine", "x": 12, "y": 41, "turn": 1 },
+        { "model": "pine", "x": 45, "y": 28, "turn": 3 },
+        { "model": "pine", "x": 49.5, "y": 4.5, "turn": 0 },
+        { "model": "pine", "x": 43, "y": 6, "turn": 1 },
+        { "model": "pine", "x": 75.5, "y": 6, "turn": 0 },
+        { "model": "pine", "x": 7, "y": 34.5, "turn": 0 },
+        { "model": "pine", "x": 75.5, "y": 37.5, "turn": 2 },
+        { "model": "pine", "x": 58, "y": 45, "turn": 2 },
+        { "model": "bush", "x": 65.5, "y": 4, "turn": 3 },
+        { "model": "bush", "x": 32, "y": 27, "turn": 0 },
+        { "model": "bush", "x": 1, "y": 6, "turn": 0 },
+        { "model": "bush", "x": 76.5, "y": 12, "turn": 1 },
+        { "model": "bush", "x": 46.5, "y": 25.5, "turn": 0 },
+        { "model": "bush", "x": 33.5, "y": 44.5, "turn": 0 },
+        { "model": "bush", "x": 5.5, "y": 11, "turn": 3 },
+        { "model": "bush", "x": 62, "y": 29, "turn": 2 },
+        { "model": "bush", "x": 5, "y": 18, "turn": 2 },
+        { "model": "bush", "x": 2.5, "y": 15.5, "turn": 3 },
+        { "model": "bush", "x": 7.5, "y": 39, "turn": 0 },
+        { "model": "bush", "x": 54.5, "y": 48, "turn": 2 },
+        { "model": "bush", "x": 5.5, "y": 1, "turn": 2 },
+        { "model": "bush", "x": 28.5, "y": 5, "turn": 3 },
+        { "model": "bush", "x": 34, "y": 2, "turn": 1 },
+        { "model": "bush", "x": 13, "y": 10.5, "turn": 3 },
+        { "model": "rock", "x": 77, "y": 9.5, "turn": 2 },
+        { "model": "rock", "x": 66, "y": 38.5, "turn": 3 },
+        { "model": "rock", "x": 31.5, "y": 46.5, "turn": 3 },
+        { "model": "rock", "x": 8, "y": 12, "turn": 2 },
+        { "model": "rock", "x": 76, "y": 16, "turn": 2 },
+        { "model": "rock", "x": 27, "y": 28, "turn": 0 },
+        { "model": "rock", "x": 46.5, "y": 5, "turn": 3 },
+        { "model": "rock", "x": 10, "y": 39, "turn": 1 },
+        { "model": "rock", "x": 43.5, "y": 48, "turn": 2 },
+        { "model": "crate", "x": 8.5, "y": 36.5, "turn": 3 },
+        { "model": "crate", "x": 62.5, "y": 45.5, "turn": 1 },
+        { "model": "crate", "x": 11.5, "y": 4.5, "turn": 1 },
+        { "model": "crate", "x": 22.5, "y": 5, "turn": 3 },
+        { "model": "crate", "x": 1.5, "y": 38, "turn": 3 },
+        { "model": "crate", "x": 3.5, "y": 27.5, "turn": 3 },
+        { "model": "crate", "x": 4.5, "y": 32.5, "turn": 1 },
+        { "model": "cable-reel", "x": 76, "y": 50.5, "turn": 3 },
+        { "model": "cable-reel", "x": 52, "y": 5, "turn": 0 },
+        { "model": "cable-reel", "x": 32.5, "y": 5.5, "turn": 3 },
+        { "model": "cable-reel", "x": 11.5, "y": 36, "turn": 2 },
+        { "model": "barrels", "x": 39.5, "y": 4, "turn": 1 },
+        { "model": "barrels", "x": 48, "y": 51, "turn": 0 },
+        { "model": "barrels", "x": 39.5, "y": 49.5, "turn": 3 }
+      ]
+    }
+  ],
+  "guards": [
+    {
+      "kind": "sentry",
+      "patrol": [
+        { "level": 0, "x": 19.5, "y": 20.6, "wait": 8, "facing": 180 },
+        { "level": 0, "x": 19.5, "y": 26.6, "wait": 7, "facing": 180 }
+      ],
+      "followers": 0
+    },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 5, "y": 36, "wait": 0, "facing": 200 }], "followers": 0 },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 26, "y": 23.4, "wait": 4 }, { "level": 0, "x": 58, "y": 23, "wait": 4 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 32, "y": 14, "wait": 8, "facing": 180 }, { "level": 0, "x": 32, "y": 19, "wait": 7, "facing": 90 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 44, "y": 21.9, "wait": 8, "facing": 90 }, { "level": 0, "x": 49, "y": 21.9, "wait": 6, "facing": 90 }],
+      "followers": 0
+    },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 60, "y": 10.4, "wait": 8, "facing": 90 }, { "level": 0, "x": 65, "y": 10.4, "wait": 6, "facing": 90 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 26, "y": 10, "wait": 4 }, { "level": 0, "x": 52, "y": 10, "wait": 4 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 54.6, "y": 10, "wait": 4 }, { "level": 0, "x": 54.6, "y": 28.4, "wait": 4 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 27, "y": 31, "wait": 4 }, { "level": 0, "x": 50, "y": 31.6, "wait": 4 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 40.6, "y": 34, "wait": 8, "facing": 90 }, { "level": 0, "x": 40.6, "y": 38, "wait": 6, "facing": 180 }],
+      "followers": 0
+    },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 56, "y": 34, "wait": 8, "facing": 0 }, { "level": 0, "x": 61, "y": 37, "wait": 7, "facing": 270 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 26, "y": 41, "wait": 4 }, { "level": 0, "x": 52, "y": 41, "wait": 4 }],
+      "followers": 0
+    },
+    {
+      "kind": "sentry",
+      "patrol": [
+        { "level": 0, "x": 66.6, "y": 20.6, "wait": 8, "facing": 0 },
+        { "level": 0, "x": 66.6, "y": 27.4, "wait": 7, "facing": 0 }
+      ],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 21.6, "y": 30, "wait": 4 }, { "level": 0, "x": 21.6, "y": 46, "wait": 4 }],
+      "followers": 0
+    }
+  ],
+  "cameras": [
+    { "level": 0, "x": 36, "y": 11.8, "facing": 270, "sweep": 70 },
+    { "level": 0, "x": 41.8, "y": 19, "facing": 180, "sweep": 50 },
+    { "level": 0, "x": 31.8, "y": 36, "facing": 180, "sweep": 80 }
+  ],
+  "vehicles": [
+    {
+      "model": "jeep",
+      "patrol": [{ "level": 0, "x": 72, "y": 5, "wait": 7 }, { "level": 0, "x": 72, "y": 46, "wait": 7 }],
+      "crew": [{ "kind": "patroller", "facing": 0 }, { "kind": "patroller", "facing": 80 }, { "kind": "patroller", "facing": 180 }]
+    }
+  ],
+  "alarms": [{ "level": 0, "x": 34, "y": 22.4 }, { "level": 0, "x": 57, "y": 20.4 }, { "level": 0, "x": 45, "y": 31.4 }],
+  "objectives": [
+    {
+      "kind": "destroy",
+      "name": { "fr": "Brûler la salle de calcul", "en": "Burn the computer room" },
+      "optional": false,
+      "target": { "level": 0, "x": 40, "y": 14, "model": "servers", "turn": 0 }
+    },
+    {
+      "kind": "destroy",
+      "name": { "fr": "Éteindre l’émetteur", "en": "Shut the transmitter down" },
+      "optional": false,
+      "target": { "level": 0, "x": 34.6, "y": 36.8, "model": "transformer", "turn": 0 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Voler le programme", "en": "Steal the program" },
+      "optional": false,
+      "item": "tapes",
+      "at": { "level": 0, "x": 49.8, "y": 13.4 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Voler les clés de fréquence", "en": "Steal the frequency keys" },
+      "optional": false,
+      "item": "codebook",
+      "at": { "level": 0, "x": 65.6, "y": 13.2 }
+    },
+    { "kind": "quiet", "name": { "fr": "Aucune alarme", "en": "No alarm" }, "optional": true }
+  ],
+  "reinforcements": { "entry": { "level": 0, "x": 72, "y": 2 }, "count": 5 },
+  "extraction": { "level": 0, "shape": { "x": 2, "y": 43, "width": 8, "height": 6 } }
+}

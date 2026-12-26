@@ -1,0 +1,178 @@
+{
+  "id": "stadium",
+  "name": { "fr": "La finale", "en": "The final" },
+  "era": "2020s",
+  "ground": "concrete",
+  "light": "night",
+  "width": 66,
+  "height": 46,
+  "briefing": {
+    "fr": "Trois heures avant la finale, le résultat est déjà écrit. Le téléphone de l’arbitre, le contrat des parieurs et les images du vestiaire prouvent tout : prenez-les avant le coup d’envoi.",
+    "en": "Three hours before the final, the result has already been written. The referee’s laptop, the gamblers’ contract and the dressing-room footage prove it all: take them before kick-off."
+  },
+  "context": {
+    "fr": "Commentaire en direct, enregistré par erreur la veille du match.\n\n« Et c’est le but ! À la quatre-vingt-neuvième, comme prévu ! Quel suspense ! » Silence. « On la refait avec plus de surprise ? »\n\n« Et c’est le but ! À la quatre-vingt-neuvième ! Personne ne s’y attendait ! » Silence. « Parfait. Tu veux un sandwich ? Demain on n’aura pas le temps, il y a les prolongations. »",
+    "en": "Live commentary, recorded by mistake on the day before the match.\n\n“And it’s a goal! In the eighty-ninth minute, just as planned! What suspense!” Silence. “Shall we do it again with more surprise?”\n\n“And it’s a goal! In the eighty-ninth minute! Nobody saw it coming!” Silence. “Perfect. Want a sandwich? We won’t have time tomorrow, there’s extra time.”"
+  },
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 3, "y": 3 } },
+    { "specialist": "marksman", "start": { "level": 0, "x": 5, "y": 3 } },
+    { "specialist": "spy", "start": { "level": 0, "x": 3, "y": 5.5 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "type": "modern", "name": "referees", "shape": { "x": 14, "y": 8, "width": 10, "height": 7 } },
+        { "type": "hall", "name": "players’ tunnel", "shape": { "x": 26, "y": 8, "width": 14, "height": 6 } },
+        { "type": "ward", "name": "dressing room", "shape": { "x": 42, "y": 8, "width": 10, "height": 7 } },
+        { "type": "casino", "name": "hospitality", "shape": { "x": 14, "y": 32, "width": 11, "height": 7 } },
+        { "type": "tech", "name": "video room", "shape": { "x": 40, "y": 32, "width": 11, "height": 7 } }
+      ],
+      "surfaces": [
+        { "kind": "grass", "shape": { "x": 18, "y": 17, "width": 30, "height": 12 } },
+        { "kind": "road", "shape": { "x": 0, "y": 41, "width": 66, "height": 4 } },
+        { "kind": "road", "shape": { "x": 58, "y": 0, "width": 5, "height": 41 } }
+      ],
+      "walls": [
+        { "from": [11, 5], "to": [55, 5] },
+        { "from": [55, 5], "to": [55, 17] },
+        { "from": [11, 5], "to": [11, 17] },
+        { "from": [11, 29], "to": [11, 40.5] },
+        { "from": [11, 40.5], "to": [24, 40.5] },
+        { "from": [30, 40.5], "to": [55, 40.5] },
+        { "from": [55, 40.5], "to": [55, 29] }
+      ],
+      "doors": [
+        { "from": [18, 15], "to": [19.5, 15] },
+        { "from": [24, 10], "to": [24, 11.5] },
+        { "from": [26, 10], "to": [26, 11.5] },
+        { "from": [32, 14], "to": [34.5, 14] },
+        { "from": [40, 10], "to": [40, 11.5] },
+        { "from": [46, 15], "to": [47.5, 15] },
+        { "from": [18, 32], "to": [20, 32] },
+        { "from": [25, 35], "to": [25, 36.5] },
+        { "from": [40, 34], "to": [40, 35.5] },
+        { "from": [45, 32], "to": [46.5, 32] },
+        { "from": [30, 5], "to": [33, 5] },
+        { "from": [42, 10], "to": [42, 11.5] },
+        { "from": [14, 35], "to": [14, 36.5] }
+      ],
+      "furniture": [
+        { "model": "bench", "x": 24, "y": 16 },
+        { "model": "bench", "x": 42, "y": 16 },
+        { "model": "bench", "x": 24, "y": 30.2 },
+        { "model": "bench", "x": 42, "y": 30.2 },
+        { "model": "film-camera", "x": 33, "y": 30.4 },
+        { "model": "film-camera", "x": 16.6, "y": 23 },
+        { "model": "billboard", "x": 26, "y": 17 },
+        { "model": "billboard", "x": 40, "y": 17 },
+        { "model": "crate-stack", "x": 12.6, "y": 20, "turn": 1 },
+        { "model": "crate-stack", "x": 12.6, "y": 27, "turn": 1 },
+        { "model": "crate-stack", "x": 53.4, "y": 20, "turn": 1 },
+        { "model": "crate-stack", "x": 53.4, "y": 27, "turn": 1 },
+        { "model": "crate-stack", "x": 29, "y": 34, "turn": 1 },
+        { "model": "crate-stack", "x": 37, "y": 36, "turn": 1 },
+        { "model": "planter", "x": 33, "y": 33 },
+        { "model": "bus", "x": 24, "y": 43, "turn": 1 },
+        { "model": "van", "x": 61, "y": 12 },
+        { "model": "crate-long", "x": 12.4, "y": 12, "turn": 1 },
+        { "model": "vending-machine", "x": 53.8, "y": 9 }
+      ],
+      "scatter": [
+        { "model": "lamppost", "count": 6 },
+        { "model": "crate", "count": 6 },
+        { "model": "planter", "count": 6 },
+        { "model": "bench", "count": 4 },
+        { "model": "tree", "count": 8 },
+        { "model": "dustbin", "count": 3 }
+      ]
+    }
+  ],
+  "guards": [
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 16, "y": 16.2, "wait": 4 }, { "level": 0, "x": 50, "y": 16.2, "wait": 4 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 28, "y": 10, "wait": 7 }, { "level": 0, "x": 37, "y": 12, "wait": 7 }] },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 25, "y": 9, "wait": 8, "facing": 180 }, { "level": 0, "x": 25, "y": 13, "wait": 6, "facing": 90 }]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 53.6, "y": 10, "wait": 8, "facing": 90 }, { "level": 0, "x": 53.6, "y": 14.6, "wait": 6, "facing": 90 }]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 14, "y": 31, "wait": 4 }, { "level": 0, "x": 52, "y": 31, "wait": 4 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 13, "y": 18, "wait": 4 }, { "level": 0, "x": 13, "y": 38, "wait": 4 }] },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 17, "y": 33.6, "wait": 8, "facing": 0 }, { "level": 0, "x": 22.6, "y": 33.6, "wait": 6, "facing": 0 }]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 38.6, "y": 33, "wait": 4 }, { "level": 0, "x": 38.6, "y": 39, "wait": 4 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 52.6, "y": 18, "wait": 4 }, { "level": 0, "x": 52.6, "y": 38, "wait": 4 }] },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 42, "y": 37, "wait": 8, "facing": 0 }, { "level": 0, "x": 48.6, "y": 34, "wait": 6, "facing": 270 }]
+    },
+    {
+      "kind": "sentry",
+      "patrol": [{ "level": 0, "x": 31.5, "y": 3.6, "wait": 8, "facing": 270 }, { "level": 0, "x": 26, "y": 3.6, "wait": 6, "facing": 180 }]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 8, "y": 8, "wait": 4 }, { "level": 0, "x": 8, "y": 38, "wait": 4 }] }
+  ],
+  "vehicles": [
+    {
+      "model": "police-car",
+      "patrol": [{ "level": 0, "x": 60.5, "y": 17, "wait": 7 }, { "level": 0, "x": 60.5, "y": 38, "wait": 7 }],
+      "crew": [{}, {}]
+    }
+  ],
+  "cameras": [
+    { "level": 0, "x": 24, "y": 13, "facing": 0, "sweep": 60 },
+    { "level": 0, "x": 55.2, "y": 23, "facing": 0, "sweep": 90 },
+    { "level": 0, "x": 40, "y": 36.6, "facing": 180, "sweep": 70 }
+  ],
+  "drones": [
+    {
+      "patrol": [
+        { "level": 0, "x": 22, "y": 21, "wait": 4 },
+        { "level": 0, "x": 44, "y": 21, "wait": 4 },
+        { "level": 0, "x": 44, "y": 26, "wait": 4 },
+        { "level": 0, "x": 22, "y": 26, "wait": 4 }
+      ]
+    }
+  ],
+  "alarms": [{ "level": 0, "x": 35.8, "y": 15.2 }, { "level": 0, "x": 36.6, "y": 31 }],
+  "reinforcements": { "entry": { "level": 0, "x": 60.5, "y": 2 }, "count": 3 },
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Voler l’ordinateur de l’arbitre", "en": "Steal the referee’s laptop" },
+      "item": "laptop",
+      "at": { "level": 0, "x": 15.3, "y": 9.4 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre les images du vestiaire", "en": "Take the dressing-room footage" },
+      "item": "film",
+      "at": { "level": 0, "x": 50.7, "y": 9.4 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre le contrat des parieurs", "en": "Take the gamblers’ contract" },
+      "item": "documents",
+      "at": { "level": 0, "x": 15.3, "y": 37.6 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre les clés de la régie", "en": "Take the video room keys" },
+      "optional": true,
+      "item": "key",
+      "at": { "level": 0, "x": 49.8, "y": 37.8 }
+    }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 2, "y": 36, "width": 5, "height": 4.5 } },
+  "walkthrough": [
+    { "who": "marksman", "snipe": 15 },
+    { "who": "infiltrator", "take": 0 },
+    { "who": "infiltrator", "take": 1 },
+    { "who": "spy", "take": 2 }
+  ]
+}

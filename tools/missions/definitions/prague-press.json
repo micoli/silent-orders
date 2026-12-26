@@ -1,0 +1,158 @@
+{
+  "id": "prague-press",
+  "name": { "fr": "L’imprimerie clandestine", "en": "The underground press" },
+  "era": "cold-war",
+  "ground": "concrete",
+  "light": "night",
+  "width": 58,
+  "height": 44,
+  "briefing": {
+    "fr": "Prague, août 1968. Les chars sont là depuis trois jours et les journaux paraissent toujours. L’occupant a saisi les plaques d’impression : reprenez-les, avec la liste des imprimeurs, avant l’édition du matin.",
+    "en": "Prague, August 1968. The tanks have been here three days and the newspapers still come out. The occupiers have seized the printing plates: take them back, with the list of printers, before the morning edition."
+  },
+  "context": {
+    "fr": "Petites annonces d’un journal clandestin.\n\n« Échange panneau de rue contre panneau de rue. Toutes directions acceptées, pourvu qu’elles soient fausses. »\n« Perdu : une colonne blindée, vue pour la dernière fois tournant autour de Kladno. Ne pas aider. »\n« Cours du soir : comment ne pas comprendre le russe, niveau avancé. »\n\nTirage : onze mille. Tous lus deux fois.",
+    "en": "Classified advertisements from an underground newspaper.\n\n“Street sign offered in exchange for street sign. All directions welcome, so long as they are wrong.”\n“Lost: one armoured column, last seen going round and round Kladno. Do not help.”\n“Evening class: how not to understand Russian, advanced level.”\n\nPrint run: eleven thousand. Every copy read twice."
+  },
+  "team": [
+    { "specialist": "spy", "start": { "level": 0, "x": 3, "y": 3 } },
+    { "specialist": "technician", "start": { "level": 0, "x": 5, "y": 3 } },
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 3, "y": 5 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "type": "factory", "name": "press hall", "shape": { "x": 18, "y": 10, "width": 13, "height": 9 } },
+        { "type": "office", "name": "editor", "shape": { "x": 31, "y": 10, "width": 8, "height": 9 } },
+        { "type": "store", "name": "paper store", "shape": { "x": 18, "y": 24, "width": 9, "height": 7 } },
+        { "type": "home", "name": "flat", "shape": { "x": 34, "y": 25, "width": 9, "height": 7 } }
+      ],
+      "surfaces": [
+        { "kind": "road", "shape": { "x": 0, "y": 34, "width": 58, "height": 5 } },
+        { "kind": "road", "shape": { "x": 46, "y": 0, "width": 5, "height": 34 } },
+        { "kind": "tile", "shape": { "x": 20, "y": 20, "width": 20, "height": 4 } }
+      ],
+      "walls": [
+        { "from": [12, 7], "to": [43, 7] },
+        { "from": [43, 7], "to": [43, 22] },
+        { "from": [12, 7], "to": [12, 33] },
+        { "from": [12, 33], "to": [30, 33] }
+      ],
+      "doors": [
+        { "from": [22, 19], "to": [24, 19] },
+        { "from": [31, 13], "to": [31, 14.5] },
+        { "from": [34, 19], "to": [35.5, 19] },
+        { "from": [39, 12], "to": [39, 13.5], "locked": true },
+        { "from": [18, 13], "to": [18, 14.5] },
+        { "from": [21, 24], "to": [22.5, 24] },
+        { "from": [27, 27], "to": [27, 28.5] },
+        { "from": [37, 25], "to": [38.5, 25] },
+        { "from": [34, 28], "to": [34, 29.5] },
+        { "from": [12, 25], "to": [12, 27] },
+        { "from": [43, 16], "to": [43, 18] },
+        { "from": [18, 27], "to": [18, 28.5] }
+      ],
+      "furniture": [
+        { "model": "tank", "x": 52.5, "y": 37, "turn": 1 },
+        { "model": "statue", "x": 30, "y": 21.8 },
+        { "model": "dustbin", "x": 16.8, "y": 20 },
+        { "model": "paper-roll", "x": 14, "y": 11 },
+        { "model": "paper-roll", "x": 14, "y": 14 },
+        { "model": "crate-stack", "x": 14, "y": 30, "turn": 1 },
+        { "model": "crate-stack", "x": 41.8, "y": 10, "turn": 1 },
+        { "model": "car", "x": 26, "y": 41, "turn": 1 },
+        { "model": "van", "x": 40, "y": 41, "turn": 1 },
+        { "model": "planter", "x": 32, "y": 24 },
+        { "model": "kiosk", "x": 9, "y": 30 },
+        { "model": "lamppost", "x": 28, "y": 23 },
+        { "model": "crate-stack", "x": 29, "y": 30, "turn": 1 },
+        { "model": "crate-long", "x": 32, "y": 31.5, "turn": 1 },
+        { "model": "bench", "x": 25, "y": 20.6 }
+      ],
+      "scatter": [
+        { "model": "tree", "count": 10 },
+        { "model": "lamppost", "count": 5 },
+        { "model": "dustbin", "count": 4 },
+        { "model": "crate", "count": 6 },
+        { "model": "bench", "count": 4 },
+        { "model": "planter", "count": 4 }
+      ]
+    }
+  ],
+  "guards": [
+    {
+      "kind": "sentry",
+      "patrol": [
+        { "level": 0, "x": 41.6, "y": 17.5, "wait": 8, "facing": 90 },
+        { "level": 0, "x": 41.6, "y": 20.6, "wait": 6, "facing": 180 }
+      ]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 14, "y": 20.8, "wait": 4 }, { "level": 0, "x": 28, "y": 20.4, "wait": 4 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 20, "y": 12, "wait": 7 }, { "level": 0, "x": 28, "y": 17, "wait": 7 }] },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 33, "y": 12, "wait": 9, "facing": 180 }, { "level": 0, "x": 33, "y": 17, "wait": 5, "facing": 270 }]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 14, "y": 8.6, "wait": 4 }, { "level": 0, "x": 41, "y": 8.4, "wait": 4 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 20, "y": 29, "wait": 7 }, { "level": 0, "x": 25, "y": 26, "wait": 7 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 30, "y": 24, "wait": 4 }, { "level": 0, "x": 30, "y": 28, "wait": 4 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 10, "y": 8, "wait": 4 }, { "level": 0, "x": 10, "y": 31, "wait": 4 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 44.6, "y": 4, "wait": 4 }, { "level": 0, "x": 44.6, "y": 31, "wait": 4 }] },
+    {
+      "kind": "sentry",
+      "patrol": [{ "level": 0, "x": 24, "y": 32, "wait": 8, "facing": 90 }, { "level": 0, "x": 15, "y": 32, "wait": 7, "facing": 0 }]
+    },
+    {
+      "kind": "officer",
+      "patrol": [
+        { "level": 0, "x": 37, "y": 23.6, "wait": 8, "facing": 270 },
+        { "level": 0, "x": 41.6, "y": 23.6, "wait": 6, "facing": 270 }
+      ]
+    }
+  ],
+  "vehicles": [
+    {
+      "model": "jeep",
+      "patrol": [{ "level": 0, "x": 24, "y": 36.5, "wait": 7 }, { "level": 0, "x": 44, "y": 36.5, "wait": 7 }],
+      "crew": [{}, { "facing": 70 }, { "facing": -70 }]
+    }
+  ],
+  "cameras": [{ "level": 0, "x": 31, "y": 11.2, "facing": 180, "sweep": 60 }],
+  "alarms": [{ "level": 0, "x": 40.8, "y": 14.6 }, { "level": 0, "x": 16.8, "y": 22.4 }],
+  "reinforcements": { "entry": { "level": 0, "x": 48.5, "y": 2 }, "count": 4 },
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Reprendre les plaques d’impression", "en": "Take back the printing plates" },
+      "item": "blueprints",
+      "at": { "level": 0, "x": 37.6, "y": 17.7 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre la liste des imprimeurs", "en": "Take the list of printers" },
+      "item": "documents",
+      "at": { "level": 0, "x": 19.4, "y": 17.6 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Voler les ordres de l’occupant", "en": "Steal the occupiers’ orders" },
+      "item": "codebook",
+      "at": { "level": 0, "x": 41.6, "y": 30.8 }
+    },
+    {
+      "kind": "reach",
+      "name": { "fr": "Compter le papier restant", "en": "Count the paper left" },
+      "optional": true,
+      "level": 0,
+      "shape": { "x": 19.5, "y": 26, "width": 4, "height": 4 }
+    }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 2, "y": 38.8, "width": 6, "height": 4.8 } },
+  "walkthrough": [
+    { "who": "technician", "disable": { "alarm": 0 } },
+    { "who": "technician", "disable": { "lock": 0 } },
+    { "who": "infiltrator", "take": 0 },
+    { "who": "spy", "take": 1 },
+    { "who": "spy", "take": 2 }
+  ]
+}

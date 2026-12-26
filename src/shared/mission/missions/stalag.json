@@ -1,0 +1,256 @@
+{
+  "format": 1,
+  "id": "stalag",
+  "name": { "fr": "Le théâtre du Stalag", "en": "The camp theatre" },
+  "era": "1943",
+  "ground": "dirt",
+  "light": "night",
+  "width": 64,
+  "height": 48,
+  "rank": 158,
+  "briefing": {
+    "fr": "Silésie, 1943. Sous la scène du théâtre, un tunnel attend ses papiers. Volez les tampons et les horaires à la Kommandantur, coupez les alarmes et passez prévenir la baraque 104 que c’est pour cette nuit.",
+    "en": "Silesia, 1943. Beneath the theatre stage a tunnel is waiting for its papers. Steal the stamps and the timetables from headquarters, kill the alarms, and tell hut 104 that it is tonight."
+  },
+  "context": {
+    "fr": "Programme du spectacle, tapé en un seul exemplaire.\n\n« Ce soir, “Le Fantôme du manoir”, comédie en trois actes. Le public est prié de rire très fort au deuxième acte, entre 21 h 10 et 21 h 25, que ce soit drôle ou non. »\n\n« Décors : cent quarante planches de lit. Terre des jardinières : gracieusement fournie par les jardiniers, qui en ont trop. »",
+    "en": "Programme of the show, typed in a single copy.\n\n“Tonight, ‘The Ghost of the Manor’, a comedy in three acts. The audience is requested to laugh very loudly in the second act, between 21:10 and 21:25, whether or not it is funny.”\n\n“Scenery: one hundred and forty bed boards. Soil for the window boxes: kindly supplied by the gardeners, who have too much of it.”"
+  },
+  "par": 630,
+  "team": [
+    { "specialist": "technician", "start": { "level": 0, "x": 3, "y": 45 } },
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 5, "y": 45 } },
+    { "specialist": "marksman", "start": { "level": 0, "x": 3, "y": 43 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "name": "hut 104", "shape": { "x": 14, "y": 26, "width": 10, "height": 6 }, "floor": "wood" },
+        { "name": "hut 105", "shape": { "x": 28, "y": 26, "width": 10, "height": 6 }, "floor": "wood" },
+        { "name": "theatre", "shape": { "x": 14, "y": 12, "width": 11, "height": 8 }, "floor": "tile" },
+        { "name": "kommandantur", "shape": { "x": 44, "y": 10, "width": 10, "height": 8 }, "floor": "wood" },
+        { "name": "parcels", "shape": { "x": 44, "y": 24, "width": 8, "height": 7 }, "floor": "concrete" }
+      ],
+      "surfaces": [
+        { "kind": "road", "shape": { "x": 57, "y": 0, "width": 5, "height": 48 } },
+        { "kind": "dirt", "shape": { "x": 10, "y": 8, "width": 30, "height": 28 } }
+      ],
+      "fences": [
+        { "from": [10, 8], "to": [40, 8] },
+        { "from": [40, 8], "to": [40, 36] },
+        { "from": [40, 36], "to": [10, 36] },
+        { "from": [10, 36], "to": [10, 8] },
+        { "from": [6, 4], "to": [55, 4] },
+        { "from": [55, 4], "to": [55, 40] },
+        { "from": [55, 40], "to": [6, 40] },
+        { "from": [6, 40], "to": [6, 4] }
+      ],
+      "doors": [
+        { "from": [18, 32], "to": [19.5, 32] },
+        { "from": [32, 32], "to": [33.5, 32] },
+        { "from": [18, 20], "to": [20, 20] },
+        { "from": [25, 15], "to": [25, 16.5] },
+        { "from": [40, 20], "to": [40, 23] },
+        { "from": [48, 18], "to": [49.5, 18] },
+        { "from": [44, 12], "to": [44, 13.5], "locked": true },
+        { "from": [47, 24], "to": [48.5, 24] },
+        { "from": [55, 20], "to": [55, 23] },
+        { "from": [10, 30], "to": [10, 32] },
+        { "from": [52, 27], "to": [52, 28.5] },
+        { "from": [24, 40], "to": [27, 40] }
+      ],
+      "furniture": [
+        { "model": "searchlight", "x": 8, "y": 6, "turn": 0 },
+        { "model": "searchlight", "x": 53, "y": 38, "turn": 0 },
+        { "model": "crate-stack", "x": 26.4, "y": 24, "turn": 1 },
+        { "model": "crate-stack", "x": 12, "y": 22, "turn": 1 },
+        { "model": "crate-stack", "x": 38.6, "y": 18, "turn": 1 },
+        { "model": "crate-stack", "x": 42.2, "y": 8.5, "turn": 0 },
+        { "model": "barrels", "x": 42, "y": 17, "turn": 0 },
+        { "model": "crate-long", "x": 53.6, "y": 14, "turn": 1 },
+        { "model": "sacks", "x": 30, "y": 20, "turn": 0 },
+        { "model": "sacks", "x": 33, "y": 17, "turn": 0 },
+        { "model": "crate-stack", "x": 42.4, "y": 33, "turn": 1 },
+        { "model": "flag", "x": 43, "y": 20.4, "turn": 0 },
+        { "model": "logs", "x": 30, "y": 38, "turn": 0 },
+        { "model": "crate-stack", "x": 14, "y": 38, "turn": 0 },
+        { "model": "crate-stack", "x": 12, "y": 34, "turn": 0 },
+        { "model": "bunk", "x": 15.45, "y": 26.6, "turn": 0 },
+        { "model": "stove", "x": 19.85, "y": 26.55, "turn": 0 },
+        { "model": "bunk", "x": 23.4, "y": 27.55, "turn": 1 },
+        { "model": "bunk", "x": 23.4, "y": 29.6, "turn": 1 },
+        { "model": "bunk", "x": 15.3, "y": 31.4, "turn": 2 },
+        { "model": "big-table", "x": 21.5, "y": 29.5, "turn": 3 },
+        { "model": "bunk", "x": 29.65, "y": 26.6, "turn": 0 },
+        { "model": "bunk", "x": 31.7, "y": 26.6, "turn": 0 },
+        { "model": "bunk", "x": 34.6, "y": 26.6, "turn": 0 },
+        { "model": "bunk", "x": 36.6, "y": 26.6, "turn": 0 },
+        { "model": "bunk", "x": 37.4, "y": 29, "turn": 1 },
+        { "model": "lockers", "x": 35.7, "y": 31.6, "turn": 2 },
+        { "model": "bunk", "x": 28.6, "y": 29.3, "turn": 3 },
+        { "model": "big-table", "x": 31, "y": 29.5, "turn": 3 },
+        { "model": "big-table", "x": 34.5, "y": 29.5, "turn": 0 },
+        { "model": "board", "x": 15.5, "y": 12.3, "turn": 0 },
+        { "model": "board", "x": 20.45, "y": 12.3, "turn": 0 },
+        { "model": "armchair", "x": 22.8, "y": 12.55, "turn": 0 },
+        { "model": "sofa", "x": 15.4, "y": 19.45, "turn": 2 },
+        { "model": "armchair", "x": 21.65, "y": 19.45, "turn": 2 },
+        { "model": "board", "x": 23.05, "y": 19.7, "turn": 2 },
+        { "model": "sofa", "x": 14.55, "y": 14.7, "turn": 3 },
+        { "model": "armchair", "x": 14.55, "y": 16.2, "turn": 3 },
+        { "model": "planter", "x": 18.5, "y": 14.5, "turn": 1 },
+        { "model": "planter", "x": 21, "y": 15, "turn": 2 },
+        { "model": "planter", "x": 19.5, "y": 17, "turn": 2 },
+        { "model": "planter", "x": 16.5, "y": 15.5, "turn": 3 },
+        { "model": "safe", "x": 45.15, "y": 10.55, "turn": 0 },
+        { "model": "plant", "x": 45.95, "y": 10.4, "turn": 0 },
+        { "model": "safe", "x": 49.2, "y": 10.55, "turn": 0 },
+        { "model": "lockers", "x": 51.8, "y": 17.6, "turn": 2 },
+        { "model": "desk", "x": 45.5, "y": 13, "turn": 3 },
+        { "model": "crate", "x": 50.45, "y": 24.65, "turn": 0 },
+        { "model": "metal-shelf", "x": 47.1, "y": 30.6, "turn": 2 },
+        { "model": "barrels", "x": 49.75, "y": 30.55, "turn": 2 },
+        { "model": "crate-stack", "x": 44.65, "y": 25.35, "turn": 3 },
+        { "model": "crate-stack", "x": 44.65, "y": 28.4, "turn": 3 },
+        { "model": "pine", "x": 24, "y": 9.5, "turn": 0 },
+        { "model": "pine", "x": 5.5, "y": 2, "turn": 1 },
+        { "model": "pine", "x": 43, "y": 43.5, "turn": 3 },
+        { "model": "pine", "x": 36, "y": 20, "turn": 0 },
+        { "model": "pine", "x": 7.5, "y": 24.5, "turn": 2 },
+        { "model": "pine", "x": 56.5, "y": 21, "turn": 0 },
+        { "model": "pine", "x": 50.5, "y": 46.5, "turn": 2 },
+        { "model": "pine", "x": 44.5, "y": 45, "turn": 0 },
+        { "model": "pine", "x": 26.5, "y": 28, "turn": 3 },
+        { "model": "pine", "x": 49.5, "y": 8.5, "turn": 2 },
+        { "model": "pine", "x": 41, "y": 42, "turn": 0 },
+        { "model": "pine", "x": 45, "y": 20, "turn": 3 },
+        { "model": "pine", "x": 2.5, "y": 37, "turn": 1 },
+        { "model": "pine", "x": 26.5, "y": 38, "turn": 1 },
+        { "model": "crate", "x": 36, "y": 2, "turn": 0 },
+        { "model": "crate", "x": 44, "y": 38, "turn": 1 },
+        { "model": "crate", "x": 38, "y": 12, "turn": 2 },
+        { "model": "crate", "x": 40, "y": 44, "turn": 0 },
+        { "model": "crate", "x": 23.5, "y": 38, "turn": 2 },
+        { "model": "crate", "x": 44, "y": 2, "turn": 2 },
+        { "model": "crate", "x": 4.5, "y": 27, "turn": 2 },
+        { "model": "barrels", "x": 35.5, "y": 38, "turn": 3 },
+        { "model": "barrels", "x": 53, "y": 47, "turn": 3 },
+        { "model": "barrels", "x": 56.5, "y": 28, "turn": 1 },
+        { "model": "barrels", "x": 20.5, "y": 47, "turn": 0 },
+        { "model": "barrels", "x": 47.5, "y": 43, "turn": 1 },
+        { "model": "bench", "x": 2.5, "y": 21.5, "turn": 2 },
+        { "model": "bench", "x": 10, "y": 46, "turn": 1 },
+        { "model": "bench", "x": 46, "y": 43, "turn": 3 },
+        { "model": "bench", "x": 53, "y": 42, "turn": 2 },
+        { "model": "bench", "x": 62.5, "y": 35, "turn": 1 },
+        { "model": "sacks", "x": 48.5, "y": 1.5, "turn": 3 },
+        { "model": "sacks", "x": 22, "y": 10, "turn": 3 },
+        { "model": "sacks", "x": 47, "y": 8, "turn": 2 },
+        { "model": "sacks", "x": 55.5, "y": 44.5, "turn": 3 }
+      ]
+    },
+    {
+      "floors": [{ "x": 52, "y": 33, "width": 3, "height": 3 }]
+    }
+  ],
+  "links": [{ "kind": "ladder", "from": { "level": 0, "x": 51.2, "y": 34.5 }, "to": { "level": 1, "x": 52.8, "y": 34.5 } }],
+  "guards": [
+    { "kind": "sentry", "patrol": [{ "level": 1, "x": 53.8, "y": 34, "wait": 0, "facing": 225 }], "followers": 0 },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 16, "y": 23.4, "wait": 4 }, { "level": 0, "x": 37, "y": 23.4, "wait": 4 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 8, "y": 8, "wait": 4 }, { "level": 0, "x": 8, "y": 18, "wait": 4 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 26, "y": 10, "wait": 4 },
+        { "level": 0, "x": 26, "y": 20, "wait": 3 },
+        { "level": 0, "x": 36, "y": 10, "wait": 4 }
+      ],
+      "followers": 0
+    },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 50.5, "y": 12, "wait": 8, "facing": 0 }, { "level": 0, "x": 50.5, "y": 16.5, "wait": 6, "facing": 90 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 42, "y": 21.4, "wait": 4 },
+        { "level": 0, "x": 53.5, "y": 21.4, "wait": 4 },
+        { "level": 0, "x": 53.5, "y": 7, "wait": 4 }
+      ],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 26, "y": 33.8, "wait": 4 }, { "level": 0, "x": 38, "y": 33.8, "wait": 4 }],
+      "followers": 0
+    },
+    {
+      "kind": "sentry",
+      "patrol": [
+        { "level": 0, "x": 25.5, "y": 41.4, "wait": 8, "facing": 90 },
+        { "level": 0, "x": 32, "y": 41.4, "wait": 7, "facing": 180 }
+      ],
+      "followers": 0
+    },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 3.5, "y": 30, "wait": 0, "facing": 180 }], "followers": 0 },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 14, "y": 6, "wait": 4 }, { "level": 0, "x": 46, "y": 6, "wait": 4 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 46, "y": 28, "wait": 7 }, { "level": 0, "x": 50, "y": 26, "wait": 7 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 42.4, "y": 26, "wait": 4 }, { "level": 0, "x": 42.4, "y": 38, "wait": 4 }],
+      "followers": 0
+    }
+  ],
+  "vehicles": [
+    {
+      "model": "motorcycle",
+      "patrol": [{ "level": 0, "x": 59.5, "y": 4, "wait": 6 }, { "level": 0, "x": 59.5, "y": 44, "wait": 6 }],
+      "crew": [{ "kind": "patroller", "facing": 0 }, { "kind": "patroller", "facing": 180 }]
+    }
+  ],
+  "alarms": [{ "level": 0, "x": 41.4, "y": 14.8 }, { "level": 0, "x": 27, "y": 8.8 }, { "level": 0, "x": 53.8, "y": 24.6 }],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Voler les tampons officiels", "en": "Steal the official stamps" },
+      "optional": false,
+      "item": "key",
+      "at": { "level": 0, "x": 47.6, "y": 10.9 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Voler les horaires des trains", "en": "Steal the train timetables" },
+      "optional": false,
+      "item": "documents",
+      "at": { "level": 0, "x": 45.3, "y": 16.7 }
+    },
+    {
+      "kind": "reach",
+      "name": { "fr": "Prévenir la baraque 104", "en": "Tell hut 104" },
+      "optional": false,
+      "level": 0,
+      "shape": { "x": 15, "y": 27, "width": 4, "height": 4 }
+    },
+    { "kind": "quiet", "name": { "fr": "Aucune alarme", "en": "No alarm" }, "optional": true }
+  ],
+  "reinforcements": { "entry": { "level": 0, "x": 59.5, "y": 2 }, "count": 4 },
+  "extraction": { "level": 0, "shape": { "x": 1.5, "y": 9, "width": 4, "height": 7 } }
+}

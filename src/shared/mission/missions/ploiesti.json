@@ -1,0 +1,223 @@
+{
+  "format": 1,
+  "id": "ploiesti",
+  "name": { "fr": "Les feux de Ploiești", "en": "The fires of Ploiești" },
+  "era": "1943",
+  "ground": "dirt",
+  "light": "dusk",
+  "width": 68,
+  "height": 44,
+  "rank": 122,
+  "briefing": {
+    "fr": "Ploiești, août 1943. Les avions ont manqué la moitié de la raffinerie. À vous l’autre moitié : la colonne, le réservoir et la salle de contrôle. Le canal de refroidissement passe sous tous les grillages.",
+    "en": "Ploiești, August 1943. The bombers missed half the refinery. The other half is yours: the still, the tank and the control room. The cooling canal runs under every fence."
+  },
+  "context": {
+    "fr": "Message d’un guetteur roumain à sa cousine de la campagne.\n\n« Les avions sont passés si bas que les poules de madame Ionescu ne pondent plus. Un aviateur a saigné du nez dans notre cuisine. Il a dit merci en italien, c’était gentil d’essayer. »\n\n« Tout brûle encore. On lit le journal dehors à minuit. Le journal dit que rien ne brûle. »",
+    "en": "Message from a Romanian lookout to a cousin in the country.\n\n“The planes flew so low that Mrs Ionescu’s hens have stopped laying. An airman had a nosebleed in our kitchen. He said thank you in Italian, it was nice of him to try.”\n\n“It is all still burning. You can read the paper outdoors at midnight. The paper says nothing is burning.”"
+  },
+  "par": 420,
+  "team": [
+    { "specialist": "diver", "start": { "level": 0, "x": 2.5, "y": 21.5 } },
+    { "specialist": "sapper", "start": { "level": 0, "x": 2.5, "y": 38 }, "supplies": { "traps": 3 } },
+    { "specialist": "technician", "start": { "level": 0, "x": 4.5, "y": 40 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "name": "control room", "shape": { "x": 44, "y": 4, "width": 10, "height": 7 }, "floor": "metal" },
+        { "name": "repair shop", "shape": { "x": 20, "y": 28, "width": 10, "height": 7 }, "floor": "concrete" },
+        { "name": "fire post", "shape": { "x": 54, "y": 28, "width": 8, "height": 7 }, "floor": "wood" }
+      ],
+      "surfaces": [
+        { "kind": "water", "shape": { "x": 0, "y": 17, "width": 14, "height": 4 } },
+        { "kind": "water", "shape": { "x": 17, "y": 17, "width": 13, "height": 4 } },
+        { "kind": "water", "shape": { "x": 34, "y": 17, "width": 16, "height": 4 } },
+        { "kind": "water", "shape": { "x": 46, "y": 21, "width": 4, "height": 12 } },
+        { "kind": "concrete", "shape": { "x": 30, "y": 17, "width": 4, "height": 4 } },
+        { "kind": "road", "shape": { "x": 0, "y": 36, "width": 68, "height": 4 } },
+        { "kind": "concrete", "shape": { "x": 14, "y": 17, "width": 3, "height": 4 } }
+      ],
+      "fences": [
+        { "from": [10, 2], "to": [64, 2] },
+        { "from": [64, 2], "to": [64, 35] },
+        { "from": [64, 35], "to": [10, 35] },
+        { "from": [10, 35], "to": [10, 22] },
+        { "from": [10, 16], "to": [10, 2] }
+      ],
+      "doors": [
+        { "from": [24, 35], "to": [28, 35] },
+        { "from": [48, 11], "to": [49.5, 11] },
+        { "from": [44, 6], "to": [44, 7.5], "locked": true },
+        { "from": [23, 28], "to": [24.5, 28] },
+        { "from": [30, 31], "to": [30, 32.5] },
+        { "from": [57, 28], "to": [58.5, 28] },
+        { "from": [10, 8], "to": [10, 10.5] },
+        { "from": [64, 12], "to": [64, 14.5] }
+      ],
+      "furniture": [
+        { "model": "tank-fuel", "x": 16, "y": 6, "turn": 0 },
+        { "model": "tank-fuel", "x": 21, "y": 6, "turn": 0 },
+        { "model": "tank-fuel", "x": 26, "y": 6, "turn": 0 },
+        { "model": "tank-fuel", "x": 36, "y": 26, "turn": 0 },
+        { "model": "tank-fuel", "x": 41, "y": 26, "turn": 0 },
+        { "model": "pipes", "x": 32, "y": 8, "turn": 0 },
+        { "model": "pipes", "x": 35, "y": 8, "turn": 0 },
+        { "model": "cooling-tower", "x": 57, "y": 18, "turn": 0 },
+        { "model": "crate-stack", "x": 19, "y": 24.5, "turn": 0 },
+        { "model": "pipes", "x": 25, "y": 24, "turn": 0 },
+        { "model": "barrels", "x": 33, "y": 31, "turn": 0 },
+        { "model": "fuel-drums", "x": 13, "y": 25, "turn": 1 },
+        { "model": "chimney", "x": 38, "y": 7, "turn": 0 },
+        { "model": "crate-stack", "x": 41.5, "y": 9.5, "turn": 1 },
+        { "model": "pipes", "x": 52, "y": 13.5, "turn": 0 },
+        { "model": "crate", "x": 12, "y": 14, "turn": 0 },
+        { "model": "tanker-truck", "x": 8, "y": 30, "turn": 0 },
+        { "model": "servers", "x": 45.85, "y": 4.6, "turn": 0 },
+        { "model": "servers", "x": 49.35, "y": 4.6, "turn": 0 },
+        { "model": "servers", "x": 52, "y": 4.6, "turn": 0 },
+        { "model": "cabinet", "x": 53.6, "y": 7.2, "turn": 1 },
+        { "model": "fuse-box", "x": 20.8, "y": 28.4, "turn": 0 },
+        { "model": "workbench", "x": 26.6, "y": 28.55, "turn": 0 },
+        { "model": "fuse-box", "x": 28.6, "y": 28.4, "turn": 0 },
+        { "model": "gas-bottles", "x": 20.3, "y": 30.25, "turn": 3 },
+        { "model": "workbench", "x": 22.5, "y": 31.5, "turn": 3 },
+        { "model": "workbench", "x": 27.5, "y": 33, "turn": 2 },
+        { "model": "workbench", "x": 26.5, "y": 31, "turn": 2 },
+        { "model": "plant", "x": 59.8, "y": 28.4, "turn": 0 },
+        { "model": "safe", "x": 60.6, "y": 28.55, "turn": 0 },
+        { "model": "plant", "x": 61.45, "y": 28.4, "turn": 0 },
+        { "model": "lockers", "x": 61.6, "y": 30.75, "turn": 1 },
+        { "model": "board", "x": 55.2, "y": 34.7, "turn": 2 },
+        { "model": "cabinet", "x": 58.95, "y": 34.6, "turn": 2 },
+        { "model": "lockers", "x": 60.25, "y": 34.6, "turn": 2 },
+        { "model": "plant", "x": 61.4, "y": 34.6, "turn": 2 },
+        { "model": "plant", "x": 54.4, "y": 28.6, "turn": 3 },
+        { "model": "plant", "x": 54.4, "y": 30.15, "turn": 3 },
+        { "model": "cabinet", "x": 54.4, "y": 31.85, "turn": 3 },
+        { "model": "desk", "x": 57.5, "y": 32, "turn": 3 },
+        { "model": "barrel", "x": 38.5, "y": 3.5, "turn": 3 },
+        { "model": "barrel", "x": 7.5, "y": 8.5, "turn": 2 },
+        { "model": "barrel", "x": 56, "y": 7.5, "turn": 3 },
+        { "model": "barrel", "x": 28.5, "y": 15, "turn": 3 },
+        { "model": "barrel", "x": 2, "y": 33, "turn": 2 },
+        { "model": "barrel", "x": 5.5, "y": 22, "turn": 2 },
+        { "model": "barrel", "x": 45, "y": 23, "turn": 0 },
+        { "model": "barrel", "x": 39.5, "y": 15.5, "turn": 3 },
+        { "model": "barrels", "x": 58, "y": 23, "turn": 0 },
+        { "model": "barrels", "x": 52, "y": 30.5, "turn": 0 },
+        { "model": "barrels", "x": 16, "y": 42.5, "turn": 2 },
+        { "model": "barrels", "x": 57, "y": 4.5, "turn": 1 },
+        { "model": "barrels", "x": 27, "y": 26.5, "turn": 2 },
+        { "model": "barrels", "x": 60.5, "y": 23.5, "turn": 3 },
+        { "model": "pallet", "x": 1, "y": 14.5, "turn": 0 },
+        { "model": "pallet", "x": 4.5, "y": 42, "turn": 0 },
+        { "model": "pallet", "x": 31, "y": 41, "turn": 1 },
+        { "model": "pallet", "x": 15.5, "y": 18, "turn": 1 },
+        { "model": "pallet", "x": 23, "y": 9.5, "turn": 1 },
+        { "model": "crate", "x": 28, "y": 42, "turn": 2 },
+        { "model": "crate", "x": 17, "y": 30, "turn": 2 },
+        { "model": "crate", "x": 17.5, "y": 27, "turn": 1 },
+        { "model": "crate", "x": 58, "y": 8, "turn": 0 },
+        { "model": "crate", "x": 61.5, "y": 17.5, "turn": 2 },
+        { "model": "crate", "x": 44.5, "y": 25.5, "turn": 2 },
+        { "model": "crate", "x": 61.5, "y": 12, "turn": 2 },
+        { "model": "rock", "x": 1, "y": 28.5, "turn": 3 },
+        { "model": "rock", "x": 1, "y": 26, "turn": 3 },
+        { "model": "rock", "x": 8.5, "y": 5.5, "turn": 1 },
+        { "model": "rock", "x": 2.5, "y": 23, "turn": 0 },
+        { "model": "rock", "x": 46.5, "y": 14.5, "turn": 1 }
+      ]
+    }
+  ],
+  "guards": [
+    {
+      "kind": "sentry",
+      "patrol": [
+        { "level": 0, "x": 30.5, "y": 20.4, "wait": 8, "facing": 90 },
+        { "level": 0, "x": 30.5, "y": 17.6, "wait": 7, "facing": 270 }
+      ],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 13, "y": 12.5, "wait": 4 }, { "level": 0, "x": 42, "y": 12.5, "wait": 4 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 13, "y": 22.6, "wait": 4 }, { "level": 0, "x": 28, "y": 22.6, "wait": 4 }],
+      "followers": 0
+    },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 49, "y": 12.6, "wait": 8, "facing": 90 }, { "level": 0, "x": 57, "y": 12.6, "wait": 5, "facing": 0 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 46, "y": 9, "wait": 6 }, { "level": 0, "x": 52.5, "y": 6, "wait": 6 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 32, "y": 33.4, "wait": 4 }, { "level": 0, "x": 52, "y": 33.8, "wait": 4 }],
+      "followers": 0
+    },
+    {
+      "kind": "sentry",
+      "patrol": [
+        { "level": 0, "x": 26, "y": 36.4, "wait": 8, "facing": 180 },
+        { "level": 0, "x": 20, "y": 36.4, "wait": 5, "facing": 180 }
+      ],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 66, "y": 6, "wait": 3 }, { "level": 0, "x": 66, "y": 32, "wait": 3 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 52, "y": 24, "wait": 4 }, { "level": 0, "x": 62, "y": 25.5, "wait": 4 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 6, "y": 6, "wait": 3 }, { "level": 0, "x": 6, "y": 14, "wait": 5 }],
+      "followers": 0
+    }
+  ],
+  "vehicles": [
+    {
+      "model": "half-track",
+      "patrol": [{ "level": 0, "x": 5, "y": 38, "wait": 6 }, { "level": 0, "x": 60, "y": 38, "wait": 7 }],
+      "crew": [{ "kind": "patroller", "facing": 0 }, { "kind": "patroller", "facing": 90 }]
+    }
+  ],
+  "alarms": [{ "level": 0, "x": 43, "y": 13.3 }, { "level": 0, "x": 31.2, "y": 30 }],
+  "objectives": [
+    {
+      "kind": "destroy",
+      "name": { "fr": "Faire sauter le réservoir central", "en": "Blow up the central tank" },
+      "optional": false,
+      "target": { "level": 0, "x": 31.5, "y": 26, "model": "tank-fuel", "turn": 0 }
+    },
+    {
+      "kind": "destroy",
+      "name": { "fr": "Détruire la salle de contrôle", "en": "Wreck the control room" },
+      "optional": false,
+      "target": { "level": 0, "x": 51.5, "y": 9.5, "model": "console", "turn": 0 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Voler le calendrier des convois", "en": "Steal the convoy schedule" },
+      "optional": false,
+      "item": "documents",
+      "at": { "level": 0, "x": 21.2, "y": 33.5 }
+    },
+    { "kind": "quiet", "name": { "fr": "Aucune alarme", "en": "No alarm" }, "optional": true }
+  ],
+  "reinforcements": { "entry": { "level": 0, "x": 66, "y": 38 }, "count": 4 },
+  "extraction": { "level": 0, "shape": { "x": 1.5, "y": 3, "width": 4, "height": 6 } }
+}

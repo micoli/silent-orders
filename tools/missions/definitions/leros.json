@@ -1,0 +1,146 @@
+{
+  "id": "leros",
+  "name": { "fr": "La radio de Leros", "en": "The Leros wireless" },
+  "era": "1943",
+  "ground": "sand",
+  "light": "dusk",
+  "width": 62,
+  "height": 46,
+  "briefing": {
+    "fr": "Leros, octobre 1943. L’île a changé de mains en une nuit. La station radio guide encore les parachutistes : volez ses codes, réduisez-la au silence et repérez l’hydravion de liaison dans la crique.",
+    "en": "Leros, October 1943. The island changed hands in one night. Its wireless station is still guiding the parachutists: steal its codes, silence its alarms and have a look at the liaison boat in the cove."
+  },
+  "context": {
+    "fr": "Lettre d’un instituteur de l’île à l’inspection scolaire.\n\n« Monsieur l’inspecteur, l’école compte désormais trois drapeaux dans son placard. Les enfants ont appris bonjour dans la langue de chacun. Ils ont décidé eux-mêmes de ne pas apprendre la suite. »\n\n« Il manque onze craies, une mappemonde et le mur nord. Je demande des craies. »",
+    "en": "Letter from the island’s schoolteacher to the inspector of schools.\n\n“Sir, the school now has three flags in its cupboard. The children have learnt ‘good morning’ in the language of each. They decided by themselves not to learn the rest.”\n\n“We are short of eleven pieces of chalk, a globe and the north wall. I am asking for chalk.”"
+  },
+  "team": [
+    { "specialist": "diver", "start": { "level": 0, "x": 3, "y": 3 } },
+    { "specialist": "technician", "start": { "level": 0, "x": 5, "y": 3 } },
+    { "specialist": "spy", "start": { "level": 0, "x": 3, "y": 5.5 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "type": "radio", "name": "wireless station", "shape": { "x": 36, "y": 14, "width": 10, "height": 8 } },
+        { "type": "barracks", "name": "school", "shape": { "x": 22, "y": 16, "width": 9, "height": 7 } },
+        { "type": "home", "name": "fisherman", "shape": { "x": 36, "y": 30, "width": 8, "height": 6 } },
+        { "type": "store", "name": "boathouse", "shape": { "x": 50, "y": 24, "width": 7, "height": 8 } }
+      ],
+      "surfaces": [
+        { "kind": "water", "shape": { "x": 10, "y": 0, "width": 8, "height": 30 } },
+        { "kind": "water", "shape": { "x": 0, "y": 40, "width": 40, "height": 6 } },
+        { "kind": "water", "shape": { "x": 57, "y": 10, "width": 5, "height": 36 } },
+        { "kind": "dirt", "shape": { "x": 14, "y": 30, "width": 4, "height": 4 } },
+        { "kind": "concrete", "shape": { "x": 48, "y": 32.5, "width": 9, "height": 3 } },
+        { "kind": "wood", "shape": { "x": 10, "y": 12, "width": 8, "height": 3 } }
+      ],
+      "walls": [
+        { "from": [33, 11], "to": [49, 11] },
+        { "from": [49, 11], "to": [49, 22] },
+        { "from": [33, 11], "to": [33, 26] },
+        { "from": [33, 26], "to": [38, 26] }
+      ],
+      "doors": [
+        { "from": [33, 16], "to": [33, 18] },
+        { "from": [41, 22], "to": [42.5, 22] },
+        { "from": [46, 16], "to": [46, 17.5], "locked": true },
+        { "from": [25, 23], "to": [26.5, 23] },
+        { "from": [31, 18], "to": [31, 19.5] },
+        { "from": [39, 30], "to": [40.5, 30] },
+        { "from": [50, 27], "to": [50, 28.5] },
+        { "from": [53, 32], "to": [54.5, 32] },
+        { "from": [38, 36], "to": [39.5, 36] }
+      ],
+      "furniture": [
+        { "model": "boat", "x": 55, "y": 35.2, "turn": 1 },
+        { "model": "antenna", "x": 47.6, "y": 13 },
+        { "model": "well", "x": 30, "y": 29 },
+        { "model": "crate-stack", "x": 34.6, "y": 24.5, "turn": 1 },
+        { "model": "crate-stack", "x": 47.8, "y": 20, "turn": 1 },
+        { "model": "market", "x": 27, "y": 27 },
+        { "model": "market", "x": 31, "y": 32 },
+        { "model": "statue", "x": 28, "y": 12.5 },
+        { "model": "crate-stack", "x": 20.5, "y": 13, "turn": 1 },
+        { "model": "sandbags", "x": 32, "y": 14.6, "turn": 1 },
+        { "model": "barrels", "x": 46, "y": 28 },
+        { "model": "crate-long", "x": 45.5, "y": 35.4 },
+        { "model": "jars", "x": 44.8, "y": 31.5, "turn": 1 },
+        { "model": "bench", "x": 24, "y": 25.6 }
+      ],
+      "scatter": [
+        { "model": "tree", "count": 12 },
+        { "model": "rock", "count": 13 },
+        { "model": "cactus", "count": 8 },
+        { "model": "bush", "count": 9 },
+        { "model": "crate", "count": 5 }
+      ]
+    }
+  ],
+  "guards": [
+    {
+      "kind": "sentry",
+      "patrol": [
+        { "level": 0, "x": 18.5, "y": 14.5, "wait": 9, "facing": 180 },
+        { "level": 0, "x": 18.5, "y": 10, "wait": 5, "facing": 270 }
+      ]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 20.5, "y": 6, "wait": 4 }, { "level": 0, "x": 20.5, "y": 26, "wait": 4 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 34.8, "y": 12.6, "wait": 4 }, { "level": 0, "x": 47.6, "y": 24.3, "wait": 5 }] },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 38, "y": 16, "wait": 8, "facing": 90 }, { "level": 0, "x": 44, "y": 20, "wait": 7, "facing": 180 }]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 24, "y": 18, "wait": 6 }, { "level": 0, "x": 29, "y": 21, "wait": 6 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 24, "y": 9, "wait": 4 }, { "level": 0, "x": 52, "y": 8.5, "wait": 4 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 22, "y": 28, "wait": 4 }, { "level": 0, "x": 46, "y": 26.6, "wait": 4 }] },
+    {
+      "kind": "sentry",
+      "patrol": [
+        { "level": 0, "x": 48.6, "y": 30.4, "wait": 8, "facing": 180 },
+        { "level": 0, "x": 48.6, "y": 24, "wait": 6, "facing": 270 }
+      ]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 52, "y": 29.5, "wait": 7 }, { "level": 0, "x": 55, "y": 25.5, "wait": 6 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 24, "y": 38, "wait": 4 }, { "level": 0, "x": 46, "y": 38, "wait": 4 }] }
+  ],
+  "vehicles": [
+    {
+      "model": "motorcycle",
+      "patrol": [{ "level": 0, "x": 54, "y": 4, "wait": 6 }, { "level": 0, "x": 54, "y": 20, "wait": 6 }],
+      "crew": [{}, { "facing": 180 }]
+    }
+  ],
+  "alarms": [{ "level": 0, "x": 35, "y": 27.4 }, { "level": 0, "x": 32, "y": 21.5 }],
+  "reinforcements": { "entry": { "level": 0, "x": 60, "y": 4 }, "count": 3 },
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Voler les codes radio", "en": "Steal the wireless codes" },
+      "item": "codebook",
+      "at": { "level": 0, "x": 44.8, "y": 15.3 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Récupérer la clé du pêcheur", "en": "Collect the fisherman’s key" },
+      "item": "key",
+      "at": { "level": 0, "x": 42.6, "y": 34.8 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre les médicaments du hangar", "en": "Take the medicine from the boathouse" },
+      "item": "medicine",
+      "at": { "level": 0, "x": 51.3, "y": 25.2 }
+    }
+  ],
+  "restricted": [{ "level": 0, "shape": { "x": 36, "y": 14, "width": 10, "height": 8 } }],
+  "extraction": { "level": 0, "shape": { "x": 1.5, "y": 32, "width": 6, "height": 5 } },
+  "walkthrough": [
+    { "who": "diver", "drown": 0 },
+    { "who": "diver", "take": 2 },
+    { "who": "technician", "disable": { "alarm": 1 } },
+    { "who": "technician", "disable": { "lock": 0 } },
+    { "who": "technician", "take": 0 },
+    { "who": "spy", "take": 1 }
+  ]
+}

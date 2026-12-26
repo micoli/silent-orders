@@ -1,0 +1,146 @@
+{
+  "id": "oresund",
+  "name": { "fr": "Les barques de l’Øresund", "en": "The boats of the Øresund" },
+  "era": "1943",
+  "ground": "grass",
+  "light": "night",
+  "width": 62,
+  "height": 46,
+  "briefing": {
+    "fr": "Danemark, octobre 1943. Une rafle se prépare et des familles attendent dans l’église du port. Volez les horaires du patrouilleur, prévenez l’église et libérez la jetée : la Suède est en face.",
+    "en": "Denmark, October 1943. A round-up is coming and families are waiting in the harbour church. Steal the patrol boat’s timetable, warn the church and clear the jetty: Sweden is just across the water."
+  },
+  "context": {
+    "fr": "Conversation au guichet de la gare, rapportée par le guichetier.\n\n« — Un aller simple pour Gilleleje.\n— Encore ? C’est le quarantième ce soir. Vous aimez tous la pêche ?\n— Énormément.\n— Alors ne prenez pas le train de huit heures : il y a trop de monde pour pêcher. Prenez celui de neuf heures. Et la petite voyage gratuitement, elle n’a pas l’air d’exister. »",
+    "en": "Conversation at the station ticket window, as told by the clerk.\n\n“— One single to Gilleleje.\n— Another one? That makes forty tonight. Are you all fond of fishing?\n— Very.\n— Then don’t take the eight o’clock, there are too many people on it for fishing. Take the nine o’clock. And the little girl travels free, she doesn’t look as though she exists.”"
+  },
+  "team": [
+    { "specialist": "diver", "start": { "level": 0, "x": 3, "y": 42 } },
+    { "specialist": "spy", "start": { "level": 0, "x": 5, "y": 43 } },
+    { "specialist": "marksman", "start": { "level": 0, "x": 3, "y": 44.5 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "type": "temple", "name": "church", "shape": { "x": 22, "y": 24, "width": 9, "height": 9 } },
+        { "type": "office", "name": "harbour police", "shape": { "x": 40, "y": 24, "width": 9, "height": 7 } },
+        { "type": "home", "name": "baker", "shape": { "x": 10, "y": 24, "width": 7, "height": 7 } },
+        { "type": "store", "name": "fish store", "shape": { "x": 40, "y": 10, "width": 9, "height": 7 } }
+      ],
+      "surfaces": [
+        { "kind": "water", "shape": { "x": 0, "y": 0, "width": 62, "height": 8 } },
+        { "kind": "water", "shape": { "x": 26, "y": 8, "width": 10, "height": 8 } },
+        { "kind": "water", "shape": { "x": 54, "y": 8, "width": 8, "height": 38 } },
+        { "kind": "wood", "shape": { "x": 20, "y": 2, "width": 3, "height": 6 } },
+        { "kind": "wood", "shape": { "x": 44, "y": 2, "width": 3, "height": 6 } },
+        { "kind": "road", "shape": { "x": 0, "y": 34, "width": 52, "height": 4 } },
+        { "kind": "dirt", "shape": { "x": 34, "y": 18, "width": 5, "height": 16 } }
+      ],
+      "doors": [
+        { "from": [25, 33], "to": [27, 33] },
+        { "from": [31, 27], "to": [31, 28.5] },
+        { "from": [40, 26], "to": [40, 27.5] },
+        { "from": [44, 31], "to": [45.5, 31] },
+        { "from": [13, 31], "to": [14.5, 31] },
+        { "from": [43, 17], "to": [44.5, 17] },
+        { "from": [40, 13], "to": [40, 14.5] },
+        { "from": [22, 26], "to": [22, 27.5] },
+        { "from": [49, 27], "to": [49, 28.5] }
+      ],
+      "furniture": [
+        { "model": "boat", "x": 18, "y": 5 },
+        { "model": "boat", "x": 48.4, "y": 5 },
+        { "model": "boat", "x": 33, "y": 12, "turn": 1 },
+        { "model": "graves", "x": 20, "y": 22 },
+        { "model": "graves", "x": 23, "y": 22 },
+        { "model": "graves", "x": 26, "y": 22 },
+        { "model": "graves", "x": 29, "y": 22 },
+        { "model": "crate-stack", "x": 38.6, "y": 20.5, "turn": 1 },
+        { "model": "barrels", "x": 37.6, "y": 11.5, "turn": 1 },
+        { "model": "crate-stack", "x": 50.6, "y": 20, "turn": 1 },
+        { "model": "crate-long", "x": 46, "y": 19 },
+        { "model": "hay", "x": 12, "y": 20 },
+        { "model": "market", "x": 34.6, "y": 31 },
+        { "model": "crate-stack", "x": 51, "y": 31, "turn": 1 },
+        { "model": "tree", "x": 18, "y": 29 },
+        { "model": "well", "x": 19, "y": 31.8 },
+        { "model": "crate-stack", "x": 24, "y": 18.5 }
+      ],
+      "scatter": [
+        { "model": "tree", "count": 20 },
+        { "model": "bush", "count": 14 },
+        { "model": "rock", "count": 7 },
+        { "model": "crate", "count": 6 },
+        { "model": "barrels", "count": 4 },
+        { "model": "lamppost", "count": 4 }
+      ]
+    }
+  ],
+  "guards": [
+    {
+      "kind": "sentry",
+      "patrol": [{ "level": 0, "x": 53.4, "y": 17, "wait": 8, "facing": 180 }, { "level": 0, "x": 53.4, "y": 24, "wait": 7, "facing": 180 }]
+    },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 9, "y": 37.5, "facing": 120 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 20, "y": 17, "wait": 4 }, { "level": 0, "x": 38, "y": 17.3, "wait": 4 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 19.5, "y": 33, "wait": 4 }, { "level": 0, "x": 38, "y": 33, "wait": 4 }] },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 42, "y": 26, "wait": 8, "facing": 0 }, { "level": 0, "x": 47, "y": 29, "wait": 7, "facing": 180 }]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 42, "y": 12, "wait": 7 }, { "level": 0, "x": 47, "y": 15, "wait": 7 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 36.6, "y": 20, "wait": 4 }, { "level": 0, "x": 36.6, "y": 32, "wait": 4 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 8, "y": 10, "wait": 4 }, { "level": 0, "x": 24, "y": 10.6, "wait": 4 }] },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 42, "y": 33, "wait": 4 },
+        { "level": 0, "x": 51, "y": 33, "wait": 3 },
+        { "level": 0, "x": 51, "y": 22, "wait": 4 },
+        { "level": 0, "x": 42, "y": 22, "wait": 4 }
+      ]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 7.5, "y": 20, "wait": 4 }, { "level": 0, "x": 7.5, "y": 31, "wait": 4 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 26, "y": 41, "wait": 4 }, { "level": 0, "x": 48, "y": 41, "wait": 4 }] },
+    {
+      "kind": "sentry",
+      "patrol": [{ "level": 0, "x": 45.5, "y": 7, "wait": 8, "facing": 270 }, { "level": 0, "x": 45.5, "y": 9, "wait": 7, "facing": 90 }]
+    }
+  ],
+  "vehicles": [
+    {
+      "model": "motorcycle",
+      "patrol": [{ "level": 0, "x": 14, "y": 36, "wait": 5 }, { "level": 0, "x": 48, "y": 36, "wait": 6 }],
+      "crew": [{}, { "facing": 180 }]
+    }
+  ],
+  "alarms": [{ "level": 0, "x": 37.4, "y": 22 }, { "level": 0, "x": 50.4, "y": 24.6 }],
+  "reinforcements": { "entry": { "level": 0, "x": 2, "y": 36 }, "count": 3 },
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Voler les horaires du patrouilleur", "en": "Steal the timetable of the patrol boat" },
+      "item": "documents",
+      "at": { "level": 0, "x": 47.7, "y": 25.3 }
+    },
+    {
+      "kind": "reach",
+      "name": { "fr": "Prévenir les familles dans l’église", "en": "Warn the families in the church" },
+      "level": 0,
+      "shape": { "x": 24, "y": 26, "width": 5, "height": 4 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre la clé des barques", "en": "Take the key of the boats" },
+      "item": "key",
+      "at": { "level": 0, "x": 47.7, "y": 11.2 }
+    }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 1.5, "y": 11, "width": 5, "height": 6 } },
+  "walkthrough": [
+    { "who": "diver", "drown": 0 },
+    { "who": "diver", "take": 2 },
+    { "who": "spy", "go": [26.5, 28] },
+    { "who": "spy", "take": 0 }
+  ]
+}

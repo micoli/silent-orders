@@ -1,0 +1,173 @@
+{
+  "id": "vladivostok",
+  "name": { "fr": "Le terminus de Vladivostok", "en": "The end of the line" },
+  "era": "cold-war",
+  "ground": "concrete",
+  "light": "night",
+  "width": 68,
+  "height": 44,
+  "briefing": {
+    "fr": "Vladivostok, 1978. Au bout de neuf mille kilomètres de rails, un wagon frigorifique cache un instrument qui n’a rien à faire avec le poisson. Prenez le capteur, le carnet du quai et le film du port.",
+    "en": "Vladivostok, 1978. At the end of nine thousand kilometres of track, a refrigerated wagon hides an instrument that has nothing to do with fish. Take the sensor, the quay ledger and the film of the harbour."
+  },
+  "context": {
+    "fr": "Conversation de quai, notée par une contrôleuse du Transsibérien.\n\n« — Huit jours de train pour livrer un seul poisson ?\n— Un très gros poisson.\n— Il ne sent rien.\n— Il est très frais.\n— Il fait tic-tac.\n— Il est très, très frais. »\n\nElle a poinçonné le billet du poisson, deuxième classe, aller simple.",
+    "en": "Platform conversation, noted by a conductress on the Trans-Siberian.\n\n“— Eight days on a train to deliver a single fish?\n— A very big fish.\n— It doesn’t smell.\n— It is very fresh.\n— It is ticking.\n— It is very, very fresh.”\n\nShe punched the fish’s ticket: second class, one way."
+  },
+  "team": [
+    { "specialist": "diver", "start": { "level": 0, "x": 3, "y": 3 } },
+    { "specialist": "marksman", "start": { "level": 0, "x": 3, "y": 5.5 } },
+    { "specialist": "technician", "start": { "level": 0, "x": 5, "y": 3 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "type": "store", "name": "cold store", "shape": { "x": 24, "y": 22, "width": 12, "height": 7 } },
+        { "type": "office", "name": "quay office", "shape": { "x": 44, "y": 22, "width": 9, "height": 7 } },
+        { "type": "workshop", "name": "sensor bench", "shape": { "x": 30, "y": 34, "width": 11, "height": 7 } },
+        { "type": "bar", "name": "sailors’ bar", "shape": { "x": 50, "y": 34, "width": 9, "height": 6 } }
+      ],
+      "surfaces": [
+        { "kind": "water", "shape": { "x": 0, "y": 8, "width": 58, "height": 9 } },
+        { "kind": "concrete", "shape": { "x": 20, "y": 8, "width": 4, "height": 9 } },
+        { "kind": "concrete", "shape": { "x": 40, "y": 8, "width": 4, "height": 9 } },
+        { "kind": "dirt", "shape": { "x": 0, "y": 30, "width": 68, "height": 3 } },
+        { "kind": "road", "shape": { "x": 61, "y": 0, "width": 4, "height": 44 } }
+      ],
+      "fences": [
+        { "from": [16, 19], "to": [58, 19] },
+        { "from": [58, 19], "to": [58, 43] },
+        { "from": [58, 43], "to": [16, 43] },
+        { "from": [16, 43], "to": [16, 33] },
+        { "from": [16, 30], "to": [16, 19] }
+      ],
+      "doors": [
+        { "from": [28, 29], "to": [30, 29] },
+        { "from": [24, 24], "to": [24, 25.5] },
+        { "from": [44, 24], "to": [44, 25.5] },
+        { "from": [47, 29], "to": [48.5, 29] },
+        { "from": [41, 36], "to": [41, 37.5], "locked": true },
+        { "from": [34, 34], "to": [35.5, 34] },
+        { "from": [53, 34], "to": [54.5, 34] },
+        { "from": [20, 19], "to": [23.5, 19] },
+        { "from": [40.5, 19], "to": [43.5, 19] },
+        { "from": [58, 30], "to": [58, 33] },
+        { "from": [53, 25], "to": [53, 26.5] }
+      ],
+      "furniture": [
+        { "model": "rails", "x": 4, "y": 31.5 },
+        { "model": "rails", "x": 8, "y": 31.5 },
+        { "model": "rails", "x": 12, "y": 31.5 },
+        { "model": "rails", "x": 18, "y": 31.5 },
+        { "model": "rails", "x": 22, "y": 31.5 },
+        { "model": "rails", "x": 26, "y": 31.5 },
+        { "model": "rails", "x": 44, "y": 31.5 },
+        { "model": "rails", "x": 48, "y": 31.5 },
+        { "model": "wagon", "x": 38, "y": 31.5 },
+        { "model": "freighter", "x": 31, "y": 12.4, "turn": 1 },
+        { "model": "crane", "x": 21.4, "y": 15.5 },
+        { "model": "crane", "x": 42.6, "y": 15.5 },
+        { "model": "container", "x": 48, "y": 16.8 },
+        { "model": "crate-stack", "x": 38.6, "y": 21 },
+        { "model": "crate-stack", "x": 38.6, "y": 26, "turn": 1 },
+        { "model": "crate-stack", "x": 19, "y": 27, "turn": 1 },
+        { "model": "crate-stack", "x": 56, "y": 24, "turn": 1 },
+        { "model": "crate-stack", "x": 44, "y": 38, "turn": 1 },
+        { "model": "barrels", "x": 46, "y": 41.6 },
+        { "model": "crate-long", "x": 27, "y": 37, "turn": 1 },
+        { "model": "fuel-drums", "x": 20, "y": 38 },
+        { "model": "crate-stack", "x": 55.6, "y": 31.4 }
+      ],
+      "scatter": [
+        { "model": "crate", "count": 10 },
+        { "model": "barrels", "count": 6 },
+        { "model": "sacks", "count": 5 },
+        { "model": "lamppost", "count": 5 },
+        { "model": "pallet", "count": 4 },
+        { "model": "cable-reel", "count": 3 }
+      ]
+    }
+  ],
+  "guards": [
+    {
+      "kind": "sentry",
+      "patrol": [{ "level": 0, "x": 22, "y": 9, "wait": 8, "facing": 270 }, { "level": 0, "x": 22, "y": 16, "wait": 6, "facing": 90 }]
+    },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 5, "y": 25, "facing": 180 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 18, "y": 20.6, "wait": 4 }, { "level": 0, "x": 56.6, "y": 20.6, "wait": 4 }] },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 27, "y": 25, "wait": 8, "facing": 180 }, { "level": 0, "x": 33.6, "y": 24, "wait": 6, "facing": 0 }]
+    },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 46, "y": 24, "wait": 8, "facing": 0 }, { "level": 0, "x": 51, "y": 27, "wait": 6, "facing": 90 }]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 37.4, "y": 25, "wait": 8, "facing": 0 }, { "level": 0, "x": 37.4, "y": 28, "wait": 6, "facing": 0 }]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 20, "y": 41.8, "wait": 4 }, { "level": 0, "x": 28.6, "y": 41.8, "wait": 4 }] },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 32, "y": 33, "wait": 8, "facing": 270 }, { "level": 0, "x": 38, "y": 33, "wait": 7, "facing": 270 }]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 43, "y": 33.4, "wait": 4 }, { "level": 0, "x": 57, "y": 33.2, "wait": 4 }] },
+    {
+      "kind": "sentry",
+      "patrol": [{ "level": 0, "x": 42, "y": 10, "wait": 8, "facing": 0 }, { "level": 0, "x": 42, "y": 16.4, "wait": 7, "facing": 90 }]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 59.6, "y": 8, "wait": 4 }, { "level": 0, "x": 59.6, "y": 40, "wait": 4 }] },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 48, "y": 36, "wait": 4 },
+        { "level": 0, "x": 48, "y": 42, "wait": 4 },
+        { "level": 0, "x": 57, "y": 42, "wait": 4 }
+      ]
+    }
+  ],
+  "vehicles": [
+    {
+      "model": "jeep",
+      "patrol": [{ "level": 0, "x": 63, "y": 4, "wait": 7 }, { "level": 0, "x": 63, "y": 40, "wait": 7 }],
+      "crew": [{}, { "facing": 80 }, { "facing": -80 }]
+    }
+  ],
+  "cameras": [
+    { "level": 0, "x": 35.8, "y": 22.2, "facing": 135, "sweep": 60 },
+    { "level": 0, "x": 58, "y": 35, "facing": 270, "sweep": 60 }
+  ],
+  "alarms": [{ "level": 0, "x": 42.6, "y": 28 }, { "level": 0, "x": 26, "y": 33.2 }],
+  "reinforcements": { "entry": { "level": 0, "x": 63, "y": 2 }, "count": 4 },
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Voler le capteur acoustique", "en": "Steal the acoustic sensor" },
+      "item": "tapes",
+      "at": { "level": 0, "x": 39.8, "y": 35.2 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre le carnet du quai", "en": "Take the quay ledger" },
+      "item": "documents",
+      "at": { "level": 0, "x": 51.8, "y": 23.2 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre le film du port", "en": "Take the film of the harbour" },
+      "item": "film",
+      "at": { "level": 0, "x": 31.3, "y": 39.8 }
+    }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 2, "y": 36, "width": 7, "height": 6 } },
+  "walkthrough": [
+    { "who": "marksman", "snipe": 1 },
+    { "who": "diver", "drown": 0 },
+    { "who": "diver", "take": 1 },
+    { "who": "technician", "disable": { "alarm": 0 } },
+    { "who": "technician", "disable": { "lock": 0 } },
+    { "who": "technician", "take": 0 },
+    { "who": "technician", "take": 2 }
+  ]
+}

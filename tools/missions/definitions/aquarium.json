@@ -1,0 +1,169 @@
+{
+  "id": "aquarium",
+  "name": { "fr": "Le grand bassin", "en": "The big tank" },
+  "era": "2020s",
+  "ground": "concrete",
+  "light": "dusk",
+  "width": 62,
+  "height": 46,
+  "briefing": {
+    "fr": "Un aquarium tout neuf cache dans ses pompes un laboratoire d’algues brevetées. Le plongeur connaît le chemin de l’eau. Prenez l’échantillon, coupez les caméras et sortez le registre des animaux jamais déclarés.",
+    "en": "A brand-new aquarium hides a laboratory of patented algae among its pumps. The diver knows the way the water takes. Collect the sample, kill the cameras and bring out the register of animals nobody declared."
+  },
+  "context": {
+    "fr": "Audioguide, station 14, version non validée.\n\n« Voici Octave, notre poulpe. Octave a trois cœurs et ouvre les bocaux. Depuis mars, il ouvre aussi le couvercle, la porte du local et l’armoire à crevettes. »\n\n« Le poste de garde a visionné onze nuits d’images. Octave salue la caméra avant d’en sortir. Appuyez sur 15 pour les manchots, qui sont au courant. »",
+    "en": "Audio guide, stop 14, version not approved.\n\n“This is Octave, our octopus. Octave has three hearts and can open jars. Since March he can also open the lid, the store room door and the shrimp cupboard.”\n\n“Security watched eleven nights of footage. Octave waves to the camera before leaving the frame. Press 15 for the penguins, who know all about it.”"
+  },
+  "team": [
+    { "specialist": "diver", "start": { "level": 0, "x": 3, "y": 42 } },
+    { "specialist": "technician", "start": { "level": 0, "x": 3, "y": 4 } },
+    { "specialist": "spy", "start": { "level": 0, "x": 5, "y": 4 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "type": "hall", "name": "entrance", "shape": { "x": 12, "y": 10, "width": 12, "height": 8 } },
+        { "type": "museum", "name": "gallery", "shape": { "x": 26, "y": 10, "width": 13, "height": 8 } },
+        { "type": "lab", "name": "algae lab", "shape": { "x": 42, "y": 24, "width": 10, "height": 8 } },
+        { "type": "tech", "name": "pumps", "shape": { "x": 42, "y": 10, "width": 10, "height": 8 } },
+        { "type": "modern", "name": "curator", "shape": { "x": 12, "y": 30, "width": 10, "height": 7 } }
+      ],
+      "surfaces": [
+        { "kind": "water", "shape": { "x": 24, "y": 22, "width": 14, "height": 14 } },
+        { "kind": "water", "shape": { "x": 0, "y": 24, "width": 8, "height": 14 } },
+        { "kind": "water", "shape": { "x": 8, "y": 40, "width": 40, "height": 6 } },
+        { "kind": "water", "shape": { "x": 34, "y": 36, "width": 4, "height": 4 } },
+        { "kind": "grass", "shape": { "x": 0, "y": 0, "width": 62, "height": 6 } },
+        { "kind": "road", "shape": { "x": 56, "y": 6, "width": 4, "height": 34 } }
+      ],
+      "fences": [
+        { "from": [8, 7], "to": [54, 7] },
+        { "from": [54, 7], "to": [54, 39] },
+        { "from": [54, 39], "to": [38, 39] },
+        { "from": [34, 39], "to": [8, 39] },
+        { "from": [8, 39], "to": [8, 7] }
+      ],
+      "doors": [
+        { "from": [16, 10], "to": [18, 10] },
+        { "from": [24, 13], "to": [24, 14.5] },
+        { "from": [30, 18], "to": [32, 18] },
+        { "from": [39, 13], "to": [39, 14.5] },
+        { "from": [42, 13], "to": [42, 14.5], "locked": true },
+        { "from": [45, 18], "to": [46.5, 18] },
+        { "from": [45, 24], "to": [46.5, 24] },
+        { "from": [42, 28], "to": [42, 29.5] },
+        { "from": [16, 30], "to": [17.5, 30] },
+        { "from": [22, 33], "to": [22, 34.5] },
+        { "from": [16, 7], "to": [19, 7] },
+        { "from": [54, 20], "to": [54, 23] },
+        { "from": [14, 18], "to": [15.5, 18] }
+      ],
+      "furniture": [
+        { "model": "crate-stack", "x": 40.4, "y": 20.6, "turn": 1 },
+        { "model": "crate-stack", "x": 40.4, "y": 34, "turn": 1 },
+        { "model": "planter", "x": 27, "y": 20 },
+        { "model": "planter", "x": 35, "y": 20 },
+        { "model": "planter", "x": 20, "y": 21 },
+        { "model": "planter", "x": 12, "y": 21 },
+        { "model": "bench", "x": 10.4, "y": 26, "turn": 1 },
+        { "model": "pipes", "x": 47, "y": 20.6 },
+        { "model": "pipes", "x": 48, "y": 34 },
+        { "model": "crate-stack", "x": 52.6, "y": 27, "turn": 1 },
+        { "model": "vat", "x": 46, "y": 36.6 },
+        { "model": "vat", "x": 50, "y": 36.6 },
+        { "model": "crate-stack", "x": 10, "y": 35, "turn": 1 },
+        { "model": "crate-stack", "x": 23, "y": 20 },
+        { "model": "statue", "x": 18, "y": 25 },
+        { "model": "fountain", "x": 13, "y": 25.4 },
+        { "model": "van", "x": 58, "y": 14 }
+      ],
+      "scatter": [
+        { "model": "planter", "count": 7 },
+        { "model": "tree", "count": 12 },
+        { "model": "bench", "count": 5 },
+        { "model": "lamppost", "count": 5 },
+        { "model": "bush", "count": 8 },
+        { "model": "crate", "count": 5 }
+      ]
+    }
+  ],
+  "guards": [
+    {
+      "kind": "sentry",
+      "patrol": [{ "level": 0, "x": 38.5, "y": 26, "wait": 8, "facing": 180 }, { "level": 0, "x": 38.5, "y": 32, "wait": 7, "facing": 0 }]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 14, "y": 13, "wait": 8, "facing": 0 }, { "level": 0, "x": 21, "y": 16, "wait": 7, "facing": 180 }]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 28, "y": 12, "wait": 7 }, { "level": 0, "x": 36, "y": 16, "wait": 7 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 10, "y": 20, "wait": 4 }, { "level": 0, "x": 38, "y": 19.6, "wait": 4 }] },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 44, "y": 12, "wait": 8, "facing": 0 }, { "level": 0, "x": 49.6, "y": 16, "wait": 7, "facing": 270 }]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 53, "y": 9, "wait": 4 }, { "level": 0, "x": 53, "y": 37, "wait": 4 }] },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 47, "y": 30, "wait": 8, "facing": 180 }, { "level": 0, "x": 47, "y": 26, "wait": 6, "facing": 270 }]
+    },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 14, "y": 35, "wait": 8, "facing": 0 }, { "level": 0, "x": 19.6, "y": 33, "wait": 6, "facing": 180 }]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 24, "y": 37.6, "wait": 4 }, { "level": 0, "x": 10, "y": 37.6, "wait": 4 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 40.6, "y": 8.6, "wait": 4 }, { "level": 0, "x": 12, "y": 8.6, "wait": 4 }] },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 23, "y": 24, "wait": 4 },
+        { "level": 0, "x": 23, "y": 29, "wait": 4 },
+        { "level": 0, "x": 10, "y": 28, "wait": 4 }
+      ]
+    }
+  ],
+  "vehicles": [
+    {
+      "model": "pickup",
+      "patrol": [{ "level": 0, "x": 58, "y": 19.5, "wait": 7 }, { "level": 0, "x": 58, "y": 37, "wait": 6 }],
+      "crew": [{}, {}, { "facing": 180 }]
+    }
+  ],
+  "cameras": [
+    { "level": 0, "x": 42, "y": 16.6, "facing": 180, "sweep": 70 },
+    { "level": 0, "x": 52.2, "y": 30.4, "facing": 0, "sweep": 80 },
+    { "level": 0, "x": 22.2, "y": 36, "facing": 290, "sweep": 50 }
+  ],
+  "drones": [{ "patrol": [{ "level": 0, "x": 14, "y": 3, "wait": 5 }, { "level": 0, "x": 46, "y": 3, "wait": 5 }] }],
+  "alarms": [{ "level": 0, "x": 39.8, "y": 18.8 }, { "level": 0, "x": 24.6, "y": 19 }],
+  "reinforcements": { "entry": { "level": 0, "x": 58, "y": 7.5 }, "count": 3 },
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre l’échantillon d’algues", "en": "Take the algae sample" },
+      "item": "vial",
+      "at": { "level": 0, "x": 50.8, "y": 25.3 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre le disque des pompes", "en": "Take the drive from the pump room" },
+      "item": "drive",
+      "at": { "level": 0, "x": 50.8, "y": 11.2 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Voler le registre des animaux", "en": "Steal the register of animals" },
+      "item": "documents",
+      "at": { "level": 0, "x": 13.3, "y": 31.3 }
+    }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 1.5, "y": 15, "width": 5, "height": 6 } },
+  "walkthrough": [
+    { "who": "diver", "drown": 0 },
+    { "who": "diver", "take": 0 },
+    { "who": "technician", "disable": { "alarm": 1 } },
+    { "who": "technician", "disable": { "lock": 0 } },
+    { "who": "technician", "take": 1 },
+    { "who": "spy", "take": 2 }
+  ]
+}

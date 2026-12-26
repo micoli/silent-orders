@@ -1,0 +1,202 @@
+{
+  "id": "spaceport",
+  "name": { "fr": "La fenêtre de tir", "en": "The launch window" },
+  "era": "2020s",
+  "ground": "sand",
+  "light": "night",
+  "width": 80,
+  "height": 52,
+  "briefing": {
+    "fr": "Une société privée lance ce soir mille satellites qui effaceront les étoiles et écouteront tout le monde. La fenêtre de tir dure dix minutes. À six, faites en sorte qu’elle se referme.",
+    "en": "Tonight a private company launches a thousand satellites that will blot out the stars and listen to everyone. The launch window lasts ten minutes. The six of you are to make sure it closes."
+  },
+  "context": {
+    "fr": "Compte à rebours, canal vocal, extrait.\n\n« Carburant ? — Bon. Guidage ? — Bon. Météo ? — Bonne. Juridique ? — Nous n’avons pas de commentaire. Météo ? — J’ai déjà dit bonne. Conscience ? — Qui a dit ça ? »\n\n« Personne n’a rien dit. Reprenons. Carburant ? — Bon. Guidage ? — Il me manque un disque. — Comment ça, il te manque un disque ? »",
+    "en": "Countdown, voice channel, extract.\n\n“Fuel? — Go. Guidance? — Go. Weather? — Go. Legal? — We have no comment. Weather? — I already said go. Conscience? — Who said that?”\n\n“Nobody said anything. From the top. Fuel? — Go. Guidance? — I’m missing a drive. — What do you mean, you’re missing a drive?”"
+  },
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 3, "y": 3 } },
+    { "specialist": "spy", "start": { "level": 0, "x": 5, "y": 3 } },
+    { "specialist": "diver", "start": { "level": 0, "x": 3, "y": 5 } },
+    { "specialist": "marksman", "start": { "level": 0, "x": 7, "y": 3 } },
+    { "specialist": "sapper", "start": { "level": 0, "x": 5, "y": 5 } },
+    { "specialist": "technician", "start": { "level": 0, "x": 7, "y": 5 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "type": "tech", "name": "launch control", "shape": { "x": 28, "y": 10, "width": 12, "height": 8 } },
+        { "type": "lab", "name": "payload", "shape": { "x": 46, "y": 10, "width": 11, "height": 8 } },
+        { "type": "modern", "name": "board room", "shape": { "x": 28, "y": 34, "width": 10, "height": 7 } },
+        { "type": "workshop", "name": "fuel farm", "shape": { "x": 46, "y": 34, "width": 11, "height": 8 } },
+        { "type": "barracks", "name": "security", "shape": { "x": 64, "y": 10, "width": 8, "height": 8 } }
+      ],
+      "surfaces": [
+        { "kind": "water", "shape": { "x": 14, "y": 0, "width": 6, "height": 23 } },
+        { "kind": "water", "shape": { "x": 14, "y": 28, "width": 6, "height": 24 } },
+        { "kind": "concrete", "shape": { "x": 28, "y": 21, "width": 32, "height": 10 } },
+        { "kind": "road", "shape": { "x": 0, "y": 23.5, "width": 26, "height": 4 } },
+        { "kind": "road", "shape": { "x": 75, "y": 0, "width": 4, "height": 52 } },
+        { "kind": "road", "shape": { "x": 60, "y": 24, "width": 15, "height": 4 } }
+      ],
+      "fences": [
+        { "from": [24, 6], "to": [73, 6] },
+        { "from": [73, 6], "to": [73, 45] },
+        { "from": [73, 45], "to": [24, 45] },
+        { "from": [24, 45], "to": [24, 28] },
+        { "from": [24, 23], "to": [24, 6] }
+      ],
+      "doors": [
+        { "from": [32, 18], "to": [34.5, 18] },
+        { "from": [40, 13], "to": [40, 14.5] },
+        { "from": [46, 12], "to": [46, 13.5] },
+        { "from": [50, 18], "to": [51.5, 18], "locked": true },
+        { "from": [32, 34], "to": [33.5, 34] },
+        { "from": [38, 37], "to": [38, 38.5] },
+        { "from": [49, 34], "to": [51, 34] },
+        { "from": [46, 38], "to": [46, 39.5] },
+        { "from": [67, 18], "to": [68.5, 18] },
+        { "from": [73, 24], "to": [73, 28] },
+        { "from": [28, 13], "to": [28, 14.5] },
+        { "from": [57, 14], "to": [57, 15.5] },
+        { "from": [28, 37], "to": [28, 38.5] },
+        { "from": [40, 45], "to": [43, 45] },
+        { "from": [64, 13], "to": [64, 14.5] }
+      ],
+      "furniture": [
+        { "model": "missile", "x": 44, "y": 26, "turn": 1 },
+        { "model": "missile", "x": 52, "y": 26, "turn": 1 },
+        { "model": "searchlight", "x": 30, "y": 22.4 },
+        { "model": "searchlight", "x": 58, "y": 29.4 },
+        { "model": "tank-fuel", "x": 61, "y": 34 },
+        { "model": "tank-fuel", "x": 61, "y": 39 },
+        { "model": "crate-stack", "x": 26, "y": 16, "turn": 1 },
+        { "model": "crate-stack", "x": 26, "y": 32, "turn": 1 },
+        { "model": "crate-stack", "x": 43, "y": 9.4, "turn": 1 },
+        { "model": "crate-stack", "x": 42.6, "y": 17, "turn": 1 },
+        { "model": "crate-stack", "x": 59.4, "y": 17, "turn": 1 },
+        { "model": "crate-stack", "x": 42, "y": 36, "turn": 1 },
+        { "model": "crate-stack", "x": 42, "y": 42, "turn": 1 },
+        { "model": "crate-stack", "x": 71, "y": 34, "turn": 1 },
+        { "model": "crate-stack", "x": 64, "y": 22 },
+        { "model": "satellite-dish", "x": 66, "y": 40 },
+        { "model": "satellite-dish", "x": 69, "y": 40 },
+        { "model": "pipes", "x": 44.6, "y": 32.4 },
+        { "model": "crate-long", "x": 33, "y": 32.4 },
+        { "model": "antenna", "x": 62, "y": 8.4 },
+        { "model": "rock", "x": 10, "y": 14 },
+        { "model": "big-rock", "x": 10, "y": 34 },
+        { "model": "crate-stack", "x": 59.6, "y": 43.4 }
+      ],
+      "scatter": [
+        { "model": "palm", "count": 14 },
+        { "model": "rock", "count": 12 },
+        { "model": "bush", "count": 14 },
+        { "model": "cactus", "count": 5 },
+        { "model": "crate", "count": 8 },
+        { "model": "barrels", "count": 5 }
+      ]
+    }
+  ],
+  "guards": [
+    {
+      "kind": "sentry",
+      "patrol": [{ "level": 0, "x": 20.5, "y": 24, "wait": 8, "facing": 180 }, { "level": 0, "x": 20.5, "y": 28, "wait": 7, "facing": 0 }]
+    },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 5, "y": 35, "facing": 180 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 26, "y": 19.6, "wait": 4 }, { "level": 0, "x": 58, "y": 19.6, "wait": 4 }] },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 30, "y": 12, "wait": 8, "facing": 270 }, { "level": 0, "x": 37, "y": 12, "wait": 7, "facing": 180 }]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 43, "y": 11, "wait": 8, "facing": 270 }, { "level": 0, "x": 43, "y": 16, "wait": 6, "facing": 90 }]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 26, "y": 8, "wait": 4 }, { "level": 0, "x": 60, "y": 8, "wait": 4 }] },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 48, "y": 16.6, "wait": 8, "facing": 270 }, { "level": 0, "x": 54, "y": 16.6, "wait": 6, "facing": 270 }]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 31, "y": 31.6, "wait": 4 }, { "level": 0, "x": 58, "y": 31.8, "wait": 4 }] },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 30, "y": 39.6, "wait": 8, "facing": 90 }, { "level": 0, "x": 35, "y": 39.6, "wait": 7, "facing": 0 }]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 41, "y": 34, "wait": 4 }, { "level": 0, "x": 41, "y": 43.6, "wait": 4 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 58.6, "y": 33.6, "wait": 4 }, { "level": 0, "x": 58.6, "y": 43, "wait": 4 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 26, "y": 43.4, "wait": 4 }, { "level": 0, "x": 56, "y": 43.6, "wait": 4 }] },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 66, "y": 12, "wait": 8, "facing": 0 }, { "level": 0, "x": 70, "y": 16, "wait": 6, "facing": 180 }]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 62, "y": 20, "wait": 4 },
+        { "level": 0, "x": 72, "y": 20, "wait": 4 },
+        { "level": 0, "x": 72, "y": 42, "wait": 4 }
+      ]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 22, "y": 30, "wait": 4 }, { "level": 0, "x": 22, "y": 48, "wait": 4 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 48, "y": 28.8, "wait": 4 }, { "level": 0, "x": 57, "y": 28.8, "wait": 4 }] }
+  ],
+  "vehicles": [
+    {
+      "model": "pickup",
+      "patrol": [{ "level": 0, "x": 77, "y": 5, "wait": 7 }, { "level": 0, "x": 77, "y": 47, "wait": 7 }],
+      "crew": [{}, {}, { "facing": 180 }]
+    }
+  ],
+  "cameras": [
+    { "level": 0, "x": 40, "y": 16, "facing": 0, "sweep": 60 },
+    { "level": 0, "x": 46, "y": 15, "facing": 240, "sweep": 40 },
+    { "level": 0, "x": 57, "y": 12, "facing": 0, "sweep": 70 }
+  ],
+  "drones": [{ "patrol": [{ "level": 0, "x": 34, "y": 48.6, "wait": 5 }, { "level": 0, "x": 58, "y": 48.6, "wait": 5 }] }],
+  "alarms": [{ "level": 0, "x": 41, "y": 19 }, { "level": 0, "x": 45, "y": 33 }, { "level": 0, "x": 58.4, "y": 19 }],
+  "reinforcements": { "entry": { "level": 0, "x": 77, "y": 2 }, "count": 5 },
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Voler le disque de guidage", "en": "Steal the guidance drive" },
+      "item": "drive",
+      "at": { "level": 0, "x": 38.8, "y": 16.8 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre la charge utile", "en": "Take the payload" },
+      "item": "vial",
+      "at": { "level": 0, "x": 55.8, "y": 11.3 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre les contrats du conseil", "en": "Take the board’s contracts" },
+      "item": "documents",
+      "at": { "level": 0, "x": 36.8, "y": 35.3 }
+    },
+    {
+      "kind": "destroy",
+      "name": { "fr": "Saboter le carburant", "en": "Sabotage the fuel" },
+      "target": { "level": 0, "x": 52, "y": 38.6, "model": "boiler" }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre les clés de la sécurité", "en": "Take the security keys" },
+      "optional": true,
+      "item": "key",
+      "at": { "level": 0, "x": 65.3, "y": 16.8 }
+    }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 2, "y": 43, "width": 8, "height": 7 } },
+  "walkthrough": [
+    { "who": "marksman", "snipe": 1 },
+    { "who": "diver", "drown": 0 },
+    { "who": "technician", "disable": { "alarm": 0 } },
+    { "who": "infiltrator", "take": 0 },
+    { "who": "technician", "disable": { "lock": 0 } },
+    { "who": "technician", "take": 1 },
+    { "who": "spy", "take": 2 },
+    { "who": "sapper", "charge": 3 }
+  ]
+}

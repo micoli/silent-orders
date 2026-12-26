@@ -1,0 +1,311 @@
+{
+  "format": 1,
+  "id": "kharkov",
+  "name": { "fr": "Les chars de Kharkov", "en": "The tanks of Kharkov" },
+  "era": "1943",
+  "ground": "snow",
+  "light": "dusk",
+  "width": 76,
+  "height": 50,
+  "rank": 184,
+  "briefing": {
+    "fr": "Kharkov, hiver 1943. L’usine de tracteurs répare des chars pour l’offensive du printemps. À six, neutralisez l’atelier, la grue et la centrale, et trouvez pour quand l’attaque est prévue.",
+    "en": "Kharkov, winter 1943. The tractor works are mending tanks for the spring offensive. With all six, put the shop, the crane and the power house out of action, and find out when the attack is due."
+  },
+  "context": {
+    "fr": "Consignes écrites à la craie sur une porte d’atelier.\n\n« Boulons : serrer à fond. » Barré. « Boulons : serrer. » Barré. « Boulons : faire semblant. »\n\nUne ouvrière de seize ans, interrogée en 1982 : « Nous étions très lentes, et ils disaient que les femmes sont lentes. Nous étions maladroites, et ils disaient que les femmes sont maladroites. C’était la meilleure couverture du monde. »",
+    "en": "Instructions chalked on a workshop door.\n\n“Bolts: tighten fully.” Crossed out. “Bolts: tighten.” Crossed out. “Bolts: pretend.”\n\nA worker who was sixteen at the time, interviewed in 1982: “We were very slow, and they said women are slow. We were clumsy, and they said women are clumsy. It was the best cover in the world.”"
+  },
+  "par": 660,
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 3, "y": 3 } },
+    { "specialist": "spy", "start": { "level": 0, "x": 5, "y": 3 } },
+    { "specialist": "diver", "start": { "level": 0, "x": 3, "y": 5 } },
+    { "specialist": "marksman", "start": { "level": 0, "x": 7, "y": 3 } },
+    { "specialist": "sapper", "start": { "level": 0, "x": 5, "y": 5 } },
+    { "specialist": "technician", "start": { "level": 0, "x": 7, "y": 5 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "name": "tank shop", "shape": { "x": 26, "y": 10, "width": 18, "height": 10 }, "floor": "concrete" },
+        { "name": "power house", "shape": { "x": 50, "y": 10, "width": 9, "height": 8 }, "floor": "metal" },
+        { "name": "planning", "shape": { "x": 28, "y": 28, "width": 10, "height": 7 }, "floor": "wood" },
+        { "name": "crews", "shape": { "x": 46, "y": 30, "width": 10, "height": 7 }, "floor": "wood" },
+        { "name": "tracks", "shape": { "x": 14, "y": 28, "width": 8, "height": 7 }, "floor": "concrete" }
+      ],
+      "surfaces": [
+        { "kind": "water", "shape": { "x": 12, "y": 0, "width": 5, "height": 11 } },
+        { "kind": "water", "shape": { "x": 12, "y": 15, "width": 5, "height": 9 } },
+        { "kind": "road", "shape": { "x": 0, "y": 24, "width": 76, "height": 3 } },
+        { "kind": "water", "shape": { "x": 64, "y": 28, "width": 12, "height": 22 } },
+        { "kind": "concrete", "shape": { "x": 12, "y": 11, "width": 5, "height": 4 } }
+      ],
+      "fences": [
+        { "from": [22, 6], "to": [62, 6] },
+        { "from": [62, 6], "to": [62, 22] },
+        { "from": [62, 22], "to": [22, 22] },
+        { "from": [22, 22], "to": [22, 6] }
+      ],
+      "doors": [
+        { "from": [30, 20], "to": [33, 20] },
+        { "from": [26, 14], "to": [26, 16] },
+        { "from": [44, 13], "to": [44, 15] },
+        { "from": [50, 13], "to": [50, 14.5] },
+        { "from": [53, 18], "to": [54.5, 18], "locked": true },
+        { "from": [32, 28], "to": [33.5, 28] },
+        { "from": [38, 30], "to": [38, 31.5] },
+        { "from": [48, 30], "to": [49.5, 30] },
+        { "from": [17, 28], "to": [18.5, 28] },
+        { "from": [22, 31], "to": [22, 32.5] },
+        { "from": [22, 12], "to": [22, 14] },
+        { "from": [38, 22], "to": [41, 22] },
+        { "from": [56, 33], "to": [56, 34.5] }
+      ],
+      "furniture": [
+        { "model": "tank", "x": 47, "y": 8, "turn": 1 },
+        { "model": "tank", "x": 34, "y": 40, "turn": 0 },
+        { "model": "tank", "x": 40, "y": 40, "turn": 0 },
+        { "model": "half-track", "x": 58, "y": 20, "turn": 1 },
+        { "model": "crate-stack", "x": 24, "y": 18, "turn": 1 },
+        { "model": "crate-stack", "x": 24.4, "y": 8.6, "turn": 0 },
+        { "model": "crate-stack", "x": 46.6, "y": 20.5, "turn": 0 },
+        { "model": "barrels", "x": 48, "y": 15, "turn": 1 },
+        { "model": "crate-stack", "x": 26, "y": 30, "turn": 1 },
+        { "model": "crate-long", "x": 42, "y": 32, "turn": 1 },
+        { "model": "snowdrift", "x": 20, "y": 44, "turn": 0 },
+        { "model": "snowdrift", "x": 44, "y": 44, "turn": 0 },
+        { "model": "hedgehog", "x": 8, "y": 20, "turn": 0 },
+        { "model": "hedgehog", "x": 5, "y": 14, "turn": 0 },
+        { "model": "crate-stack", "x": 60.6, "y": 14, "turn": 1 },
+        { "model": "crate-stack", "x": 12.5, "y": 31, "turn": 1 },
+        { "model": "gas-bottles", "x": 26.65, "y": 10.3, "turn": 0 },
+        { "model": "gas-bottles", "x": 28.5, "y": 10.3, "turn": 0 },
+        { "model": "fuse-box", "x": 30.35, "y": 10.4, "turn": 0 },
+        { "model": "gas-bottles", "x": 31.35, "y": 10.3, "turn": 0 },
+        { "model": "gas-bottles", "x": 32.25, "y": 10.3, "turn": 0 },
+        { "model": "workbench", "x": 34.6, "y": 10.55, "turn": 0 },
+        { "model": "gas-bottles", "x": 36.1, "y": 10.3, "turn": 0 },
+        { "model": "gas-bottles", "x": 37, "y": 10.3, "turn": 0 },
+        { "model": "workbench", "x": 38.5, "y": 10.55, "turn": 0 },
+        { "model": "metal-shelf", "x": 43.6, "y": 17.1, "turn": 1 },
+        { "model": "cable-reel", "x": 27.5, "y": 19.35, "turn": 2 },
+        { "model": "fuse-box", "x": 35.3, "y": 19.6, "turn": 2 },
+        { "model": "cable-reel", "x": 36.65, "y": 19.35, "turn": 2 },
+        { "model": "gas-bottles", "x": 39.4, "y": 19.7, "turn": 2 },
+        { "model": "fuse-box", "x": 41.3, "y": 19.6, "turn": 2 },
+        { "model": "machine", "x": 42, "y": 14.5, "turn": 3 },
+        { "model": "pallet", "x": 40, "y": 17.5, "turn": 2 },
+        { "model": "servers", "x": 51.55, "y": 10.6, "turn": 0 },
+        { "model": "servers", "x": 55.85, "y": 10.6, "turn": 0 },
+        { "model": "console", "x": 58.4, "y": 13.55, "turn": 1 },
+        { "model": "servers", "x": 58.4, "y": 16.3, "turn": 1 },
+        { "model": "fuse-box", "x": 50.7, "y": 17.6, "turn": 2 },
+        { "model": "cabinet", "x": 56.25, "y": 17.6, "turn": 2 },
+        { "model": "servers", "x": 55.5, "y": 15, "turn": 1 },
+        { "model": "lockers", "x": 32.35, "y": 34.6, "turn": 2 },
+        { "model": "plant", "x": 34.4, "y": 34.6, "turn": 2 },
+        { "model": "cabinet", "x": 35.2, "y": 34.6, "turn": 2 },
+        { "model": "safe", "x": 36.25, "y": 34.45, "turn": 2 },
+        { "model": "safe", "x": 37.25, "y": 34.45, "turn": 2 },
+        { "model": "lockers", "x": 28.4, "y": 29.1, "turn": 3 },
+        { "model": "plant", "x": 28.4, "y": 30.25, "turn": 3 },
+        { "model": "shelf", "x": 28.35, "y": 32.45, "turn": 3 },
+        { "model": "desk", "x": 36.5, "y": 32, "turn": 1 },
+        { "model": "bunk", "x": 51.85, "y": 30.6, "turn": 0 },
+        { "model": "bunk", "x": 54.75, "y": 30.6, "turn": 0 },
+        { "model": "stove", "x": 48.75, "y": 36.45, "turn": 2 },
+        { "model": "bunk", "x": 52.9, "y": 36.4, "turn": 2 },
+        { "model": "bunk", "x": 46.6, "y": 31.85, "turn": 3 },
+        { "model": "stove", "x": 46.55, "y": 34.2, "turn": 3 },
+        { "model": "barrels", "x": 21.55, "y": 29.25, "turn": 1 },
+        { "model": "barrels", "x": 15.3, "y": 34.55, "turn": 2 },
+        { "model": "barrels", "x": 16.6, "y": 34.55, "turn": 2 },
+        { "model": "sacks", "x": 18.25, "y": 34.55, "turn": 2 },
+        { "model": "barrels", "x": 20.75, "y": 34.55, "turn": 2 },
+        { "model": "crate-stack", "x": 14.65, "y": 29.45, "turn": 3 },
+        { "model": "metal-shelf", "x": 14.4, "y": 32.45, "turn": 3 },
+        { "model": "snowdrift", "x": 19.5, "y": 47, "turn": 3 },
+        { "model": "snowdrift", "x": 57.5, "y": 2, "turn": 2 },
+        { "model": "snowdrift", "x": 67, "y": 16, "turn": 3 },
+        { "model": "snowdrift", "x": 68.5, "y": 3.5, "turn": 0 },
+        { "model": "snowdrift", "x": 5, "y": 9, "turn": 0 },
+        { "model": "snowdrift", "x": 4.5, "y": 20, "turn": 3 },
+        { "model": "snowdrift", "x": 7, "y": 17, "turn": 1 },
+        { "model": "snowdrift", "x": 7.5, "y": 32, "turn": 1 },
+        { "model": "snowdrift", "x": 11.5, "y": 34.5, "turn": 0 },
+        { "model": "snowdrift", "x": 38, "y": 48.5, "turn": 2 },
+        { "model": "snowdrift", "x": 2.5, "y": 38.5, "turn": 1 },
+        { "model": "snowdrift", "x": 65.5, "y": 21.5, "turn": 0 },
+        { "model": "snowdrift", "x": 42, "y": 46.5, "turn": 3 },
+        { "model": "snowdrift", "x": 25.5, "y": 2, "turn": 1 },
+        { "model": "snowdrift", "x": 21, "y": 40.5, "turn": 2 },
+        { "model": "snowdrift", "x": 34, "y": 47.5, "turn": 0 },
+        { "model": "snowdrift", "x": 29.5, "y": 48.5, "turn": 1 },
+        { "model": "snowdrift", "x": 60.5, "y": 48, "turn": 2 },
+        { "model": "snowdrift", "x": 54.5, "y": 1.5, "turn": 1 },
+        { "model": "snowdrift", "x": 65, "y": 19, "turn": 0 },
+        { "model": "snowy-pine", "x": 29.5, "y": 4, "turn": 0 },
+        { "model": "snowy-pine", "x": 51, "y": 44.5, "turn": 3 },
+        { "model": "snowy-pine", "x": 2.5, "y": 30, "turn": 1 },
+        { "model": "snowy-pine", "x": 62.5, "y": 33.5, "turn": 3 },
+        { "model": "snowy-pine", "x": 9, "y": 2.5, "turn": 0 },
+        { "model": "snowy-pine", "x": 53.5, "y": 43.5, "turn": 1 },
+        { "model": "snowy-pine", "x": 12, "y": 12, "turn": 2 },
+        { "model": "snowy-pine", "x": 57, "y": 47, "turn": 2 },
+        { "model": "snowy-pine", "x": 71.5, "y": 14, "turn": 3 },
+        { "model": "snowy-pine", "x": 22.5, "y": 38, "turn": 1 },
+        { "model": "snowy-pine", "x": 45.5, "y": 41.5, "turn": 2 },
+        { "model": "snowy-pine", "x": 58, "y": 30, "turn": 2 },
+        { "model": "snowy-pine", "x": 23.5, "y": 11.5, "turn": 0 },
+        { "model": "snowy-pine", "x": 36.5, "y": 4, "turn": 3 },
+        { "model": "tyres", "x": 63.5, "y": 2.5, "turn": 0 },
+        { "model": "tyres", "x": 59, "y": 39.5, "turn": 1 },
+        { "model": "tyres", "x": 65, "y": 9.5, "turn": 0 },
+        { "model": "tyres", "x": 18.5, "y": 23, "turn": 1 },
+        { "model": "tyres", "x": 9, "y": 39.5, "turn": 1 },
+        { "model": "crate", "x": 19.5, "y": 3, "turn": 0 },
+        { "model": "crate", "x": 66, "y": 2.5, "turn": 2 },
+        { "model": "crate", "x": 15.5, "y": 42.5, "turn": 2 },
+        { "model": "crate", "x": 28.5, "y": 1, "turn": 2 },
+        { "model": "crate", "x": 11, "y": 47, "turn": 1 },
+        { "model": "crate", "x": 70, "y": 16.5, "turn": 0 },
+        { "model": "crate", "x": 49, "y": 3, "turn": 1 },
+        { "model": "crate", "x": 6, "y": 36, "turn": 0 },
+        { "model": "crate", "x": 11, "y": 44.5, "turn": 3 },
+        { "model": "barrels", "x": 74.5, "y": 16.5, "turn": 2 },
+        { "model": "barrels", "x": 19.5, "y": 6.5, "turn": 0 },
+        { "model": "barrels", "x": 26, "y": 45, "turn": 3 },
+        { "model": "barrels", "x": 34, "y": 3.5, "turn": 2 },
+        { "model": "barrels", "x": 8.5, "y": 48.5, "turn": 3 },
+        { "model": "barrels", "x": 71, "y": 8.5, "turn": 2 },
+        { "model": "rock", "x": 2, "y": 17.5, "turn": 2 },
+        { "model": "rock", "x": 9.5, "y": 29.5, "turn": 0 },
+        { "model": "rock", "x": 17, "y": 37.5, "turn": 1 },
+        { "model": "rock", "x": 11.5, "y": 38.5, "turn": 3 },
+        { "model": "rock", "x": 9, "y": 15, "turn": 3 },
+        { "model": "rock", "x": 69, "y": 22, "turn": 1 },
+        { "model": "hedgehog", "x": 61, "y": 41, "turn": 2 },
+        { "model": "hedgehog", "x": 60, "y": 30, "turn": 3 },
+        { "model": "hedgehog", "x": 10.5, "y": 17.5, "turn": 3 },
+        { "model": "hedgehog", "x": 11, "y": 7, "turn": 0 },
+        { "model": "cable-reel", "x": 75, "y": 14, "turn": 2 },
+        { "model": "cable-reel", "x": 74.5, "y": 7, "turn": 2 },
+        { "model": "cable-reel", "x": 65, "y": 7, "turn": 0 }
+      ]
+    }
+  ],
+  "guards": [
+    {
+      "kind": "sentry",
+      "patrol": [
+        { "level": 0, "x": 17.5, "y": 13, "wait": 8, "facing": 180 },
+        { "level": 0, "x": 17.5, "y": 18, "wait": 7, "facing": 180 }
+      ],
+      "followers": 0
+    },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 5, "y": 11, "wait": 0, "facing": 90 }], "followers": 0 },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 23.8, "y": 7.6, "wait": 4 }, { "level": 0, "x": 44, "y": 7.5, "wait": 4 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 28, "y": 17, "wait": 6 }, { "level": 0, "x": 41, "y": 12, "wait": 6 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 24, "y": 21, "wait": 4 }, { "level": 0, "x": 48, "y": 21, "wait": 4 }],
+      "followers": 0
+    },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 30, "y": 30, "wait": 8, "facing": 0 }, { "level": 0, "x": 35, "y": 33, "wait": 7, "facing": 270 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 52, "y": 12, "wait": 9, "facing": 180 }, { "level": 0, "x": 52, "y": 16, "wait": 4, "facing": 180 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 60.4, "y": 8, "wait": 4 }, { "level": 0, "x": 60.5, "y": 18.5, "wait": 4 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 24.4, "y": 28, "wait": 4 }, { "level": 0, "x": 24.4, "y": 40, "wait": 4 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 44, "y": 28.4, "wait": 4 }, { "level": 0, "x": 58, "y": 28.4, "wait": 4 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 16, "y": 33, "wait": 7 }, { "level": 0, "x": 20, "y": 30, "wait": 7 }],
+      "followers": 0
+    },
+    {
+      "kind": "sentry",
+      "patrol": [
+        { "level": 0, "x": 39.5, "y": 23.2, "wait": 8, "facing": 90 },
+        { "level": 0, "x": 34, "y": 23.2, "wait": 7, "facing": 90 }
+      ],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 58, "y": 42, "wait": 4 }, { "level": 0, "x": 28, "y": 44, "wait": 4 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 48, "y": 35, "wait": 8 }, { "level": 0, "x": 54, "y": 32, "wait": 8 }],
+      "followers": 0
+    }
+  ],
+  "vehicles": [
+    {
+      "model": "half-track",
+      "patrol": [{ "level": 0, "x": 5, "y": 25.5, "wait": 7 }, { "level": 0, "x": 58, "y": 25.5, "wait": 8 }],
+      "crew": [{ "kind": "patroller", "facing": 0 }, { "kind": "patroller", "facing": 90 }, { "kind": "patroller", "facing": -90 }]
+    }
+  ],
+  "alarms": [{ "level": 0, "x": 46.4, "y": 18.4 }, { "level": 0, "x": 27.6, "y": 26.9 }, { "level": 0, "x": 21, "y": 23.2 }],
+  "objectives": [
+    {
+      "kind": "destroy",
+      "name": { "fr": "Détruire le char en réparation", "en": "Destroy the tank under repair" },
+      "optional": false,
+      "target": { "level": 0, "x": 35, "y": 14.5, "model": "tank", "turn": 1 }
+    },
+    {
+      "kind": "destroy",
+      "name": { "fr": "Détruire la génératrice", "en": "Destroy the generator" },
+      "optional": false,
+      "target": { "level": 0, "x": 55, "y": 20.5, "model": "generator", "turn": 0 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Voler la date de l’offensive", "en": "Steal the date of the offensive" },
+      "optional": false,
+      "item": "documents",
+      "at": { "level": 0, "x": 36.7, "y": 29.3 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Voler les fréquences des équipages", "en": "Steal the crews’ frequencies" },
+      "optional": true,
+      "item": "codebook",
+      "at": { "level": 0, "x": 46.9, "y": 35.8 }
+    },
+    { "kind": "quiet", "name": { "fr": "Aucune alarme", "en": "No alarm" }, "optional": true }
+  ],
+  "reinforcements": { "entry": { "level": 0, "x": 74, "y": 25.5 }, "count": 5 },
+  "extraction": { "level": 0, "shape": { "x": 2, "y": 41, "width": 8, "height": 6 } }
+}

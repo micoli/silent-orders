@@ -1,0 +1,8 @@
+[
+  { "who": "marksman", "snipe": 0 },
+  { "who": "sapper", "cut": [16, 31] },
+  { "who": "sapper", "charge": 2 },
+  { "who": "technician", "disable": { "lock": 0 } },
+  { "who": "technician", "take": 1 },
+  { "who": "marksman", "take": 0 }
+]

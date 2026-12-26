@@ -1,0 +1,156 @@
+{
+  "id": "tirana-bunkers",
+  "name": { "fr": "Le pays aux mille bunkers", "en": "The land of a thousand bunkers" },
+  "era": "cold-war",
+  "ground": "dirt",
+  "light": "day",
+  "width": 66,
+  "height": 44,
+  "briefing": {
+    "fr": "Albanie, 1978. Le pays s’est fâché avec tout le monde et bâtit un bunker par famille. Au milieu, un général garde ce que ses anciens alliés ont oublié : des bombes à gaz, une carte et sa vraie correspondance.",
+    "en": "Albania, 1978. The country has fallen out with everybody and is building one bunker per family. In the middle a general keeps what his former allies left behind: gas shells, a map and his real letters."
+  },
+  "context": {
+    "fr": "Rapport d’essai du bunker modèle 40, signé par son architecte.\n\n« Conformément à la demande du Guide, l’architecte s’est tenu à l’intérieur pendant le tir d’un char. Résultat : l’architecte est vivant. Remarque : l’architecte n’entend plus les félicitations. »\n\nUn berger, trente ans plus tard : « Il y en a un dans mon pré. Les brebis y mettent bas. C’est un très bon bunker. »",
+    "en": "Test report on the model 40 bunker, signed by its architect.\n\n“At the Leader’s request the architect stood inside while a tank opened fire. Result: the architect is alive. Remark: the architect can no longer hear the congratulations.”\n\nA shepherd, thirty years later: “There’s one in my meadow. The ewes lamb in it. It’s a very good bunker.”"
+  },
+  "team": [
+    { "specialist": "sapper", "start": { "level": 0, "x": 3, "y": 40 } },
+    { "specialist": "marksman", "start": { "level": 0, "x": 5, "y": 41 } },
+    { "specialist": "spy", "start": { "level": 0, "x": 3, "y": 42 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "type": "office", "name": "general", "shape": { "x": 32, "y": 8, "width": 9, "height": 7 } },
+        { "type": "store", "name": "shell store", "shape": { "x": 46, "y": 8, "width": 10, "height": 8 } },
+        { "type": "barracks", "name": "conscripts", "shape": { "x": 22, "y": 24, "width": 10, "height": 6 } },
+        { "type": "radio", "name": "map bunker", "shape": { "x": 42, "y": 26, "width": 9, "height": 7 } }
+      ],
+      "surfaces": [
+        { "kind": "road", "shape": { "x": 0, "y": 18, "width": 66, "height": 4 } },
+        { "kind": "grass", "shape": { "x": 18, "y": 32, "width": 40, "height": 10 } }
+      ],
+      "fences": [
+        { "from": [18, 4], "to": [60, 4] },
+        { "from": [60, 4], "to": [60, 17.5] },
+        { "from": [60, 17.5], "to": [18, 17.5] },
+        { "from": [18, 17.5], "to": [18, 4] },
+        { "from": [38, 23], "to": [55, 23] },
+        { "from": [55, 23], "to": [55, 36] },
+        { "from": [55, 36], "to": [38, 36] },
+        { "from": [38, 36], "to": [38, 23] }
+      ],
+      "doors": [
+        { "from": [35, 15], "to": [36.5, 15] },
+        { "from": [41, 10], "to": [41, 11.5] },
+        { "from": [46, 11], "to": [46, 12.5] },
+        { "from": [50, 16], "to": [52, 16] },
+        { "from": [26, 24], "to": [27.5, 24] },
+        { "from": [32, 26], "to": [32, 27.5] },
+        { "from": [42, 28], "to": [42, 29.5] },
+        { "from": [45, 33], "to": [46.5, 33] },
+        { "from": [36, 17.5], "to": [39, 17.5] },
+        { "from": [44, 23], "to": [47, 23] },
+        { "from": [51, 28], "to": [51, 29.5] },
+        { "from": [55, 30], "to": [55, 32] }
+      ],
+      "furniture": [
+        { "model": "round-hut", "x": 10, "y": 10 },
+        { "model": "round-hut", "x": 12, "y": 28 },
+        { "model": "round-hut", "x": 60, "y": 40 },
+        { "model": "round-hut", "x": 24, "y": 38 },
+        { "model": "round-hut", "x": 36, "y": 40 },
+        { "model": "sandbags", "x": 34, "y": 22.7 },
+        { "model": "sandbags", "x": 50, "y": 22.4 },
+        { "model": "crate-stack", "x": 27, "y": 8 },
+        { "model": "crate-stack", "x": 30.4, "y": 12, "turn": 1 },
+        { "model": "crate-stack", "x": 20, "y": 14, "turn": 1 },
+        { "model": "crate-stack", "x": 58, "y": 9, "turn": 1 },
+        { "model": "crate-stack", "x": 40, "y": 33, "turn": 1 },
+        { "model": "crate-stack", "x": 53.4, "y": 34, "turn": 1 },
+        { "model": "tank", "x": 24, "y": 10 },
+        { "model": "field-gun", "x": 64, "y": 28 },
+        { "model": "crate-long", "x": 52, "y": 25 },
+        { "model": "hay", "x": 16, "y": 34 }
+      ],
+      "scatter": [
+        { "model": "rock", "count": 14 },
+        { "model": "bush", "count": 14 },
+        { "model": "cactus", "count": 5 },
+        { "model": "tree", "count": 12 },
+        { "model": "big-rock", "count": 4 },
+        { "model": "logs", "count": 3 }
+      ]
+    }
+  ],
+  "guards": [
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 6, "y": 27, "facing": 90 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 20, "y": 16.4, "wait": 4 }, { "level": 0, "x": 45, "y": 16.4, "wait": 4 }] },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 34, "y": 10, "wait": 8, "facing": 0 }, { "level": 0, "x": 38.6, "y": 13, "wait": 6, "facing": 270 }]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 44.4, "y": 6, "wait": 4 }, { "level": 0, "x": 44.4, "y": 14.6, "wait": 4 }] },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 48, "y": 14, "wait": 8, "facing": 0 }, { "level": 0, "x": 54, "y": 10, "wait": 6, "facing": 180 }]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 24, "y": 22.8, "wait": 4 },
+        { "level": 0, "x": 36.6, "y": 22.8, "wait": 4 },
+        { "level": 0, "x": 36.6, "y": 34, "wait": 4 }
+      ]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 34, "y": 30.6, "wait": 4 }, { "level": 0, "x": 20, "y": 31, "wait": 4 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 40, "y": 24.6, "wait": 4 }, { "level": 0, "x": 53, "y": 24.6, "wait": 4 }] },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 44, "y": 28, "wait": 8, "facing": 90 }, { "level": 0, "x": 49, "y": 31.4, "wait": 6, "facing": 180 }]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 58.4, "y": 6, "wait": 4 }, { "level": 0, "x": 58.4, "y": 16, "wait": 4 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 57, "y": 24, "wait": 4 }, { "level": 0, "x": 57, "y": 38, "wait": 4 }] },
+    {
+      "kind": "sentry",
+      "patrol": [{ "level": 0, "x": 43, "y": 37.4, "wait": 8, "facing": 90 }, { "level": 0, "x": 50, "y": 37.4, "wait": 7, "facing": 180 }]
+    }
+  ],
+  "vehicles": [
+    {
+      "model": "motorcycle",
+      "patrol": [{ "level": 0, "x": 26, "y": 20, "wait": 7 }, { "level": 0, "x": 62, "y": 20, "wait": 7 }],
+      "crew": [{}, { "facing": 180 }]
+    }
+  ],
+  "alarms": [{ "level": 0, "x": 37.6, "y": 16 }, { "level": 0, "x": 41, "y": 30.8 }],
+  "reinforcements": { "entry": { "level": 0, "x": 64, "y": 20 }, "count": 4 },
+  "objectives": [
+    {
+      "kind": "destroy",
+      "name": { "fr": "Détruire les obus à gaz", "en": "Destroy the gas shells" },
+      "target": { "level": 0, "x": 54, "y": 14, "model": "crate-stack" }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Voler la carte des bunkers", "en": "Steal the map of the bunkers" },
+      "item": "blueprints",
+      "at": { "level": 0, "x": 49.8, "y": 27.2 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Voler les lettres du général", "en": "Steal the general’s letters" },
+      "item": "documents",
+      "at": { "level": 0, "x": 39.8, "y": 9.2 }
+    }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 2, "y": 2, "width": 6, "height": 6 } },
+  "walkthrough": [
+    { "who": "marksman", "snipe": 0 },
+    { "who": "sapper", "cut": [18, 8] },
+    { "who": "sapper", "charge": 0 },
+    { "who": "marksman", "take": 1 },
+    { "who": "spy", "take": 2 }
+  ]
+}

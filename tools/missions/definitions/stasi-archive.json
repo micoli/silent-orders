@@ -1,0 +1,125 @@
+{
+  "id": "stasi-archive",
+  "name": { "fr": "Les sacs de papier", "en": "The paper sacks" },
+  "era": "cold-war",
+  "ground": "concrete",
+  "light": "dusk",
+  "width": 58,
+  "height": 44,
+  "briefing": {
+    "fr": "Leipzig, 1989. Les broyeuses tournent jour et nuit et avalent quarante ans de fiches. Volez le fichier des informateurs et les bobines, puis passez voir la salle des broyeuses avant qu’il ne reste que des confettis.",
+    "en": "Leipzig, 1989. The shredders run day and night, eating forty years of index cards. Steal the list of informers and the tapes, then look into the shredder room before nothing is left but confetti."
+  },
+  "context": {
+    "fr": "Note de service affichée près de l’ascenseur.\n\n« Rappel : les broyeuses ont droit à dix minutes de repos par heure. Les camarades, non. »\n\nAu crayon, dessous : « La troisième a rendu l’âme sur la lettre K. Quelqu’un déchire à la main. » Puis, d’une autre écriture : « Dis-lui de ne pas trop s’appliquer. »",
+    "en": "Notice posted beside the lift.\n\n“Reminder: the shredders are entitled to ten minutes’ rest an hour. Comrades are not.”\n\nIn pencil, underneath: “The third one died on the letter K. Somebody is tearing by hand.” And in another hand: “Tell them not to try too hard.”"
+  },
+  "team": [
+    { "specialist": "technician", "start": { "level": 0, "x": 2.5, "y": 40 } },
+    { "specialist": "spy", "start": { "level": 0, "x": 4.5, "y": 41 } },
+    { "specialist": "marksman", "start": { "level": 0, "x": 2.5, "y": 42.5 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "type": "hall", "name": "lobby", "shape": { "x": 20, "y": 14, "width": 10, "height": 10 } },
+        { "type": "archive", "name": "card index", "shape": { "x": 30, "y": 8, "width": 14, "height": 9 } },
+        { "type": "workshop", "name": "shredders", "shape": { "x": 30, "y": 17, "width": 14, "height": 8 } },
+        { "type": "radio", "name": "listening room", "shape": { "x": 12, "y": 14, "width": 8, "height": 7 } }
+      ],
+      "surfaces": [
+        { "kind": "road", "shape": { "x": 0, "y": 30, "width": 58, "height": 5 } },
+        { "kind": "road", "shape": { "x": 48, "y": 0, "width": 5, "height": 30 } },
+        { "kind": "grass", "shape": { "x": 0, "y": 0, "width": 58, "height": 4 } }
+      ],
+      "walls": [{ "from": [10, 5], "to": [46, 5] }, { "from": [10, 5], "to": [10, 28] }, { "from": [46, 5], "to": [46, 28] }],
+      "fences": [{ "from": [10, 28], "to": [46, 28] }],
+      "doors": [
+        { "from": [10, 22], "to": [10, 24] },
+        { "from": [26, 28], "to": [29, 28] },
+        { "from": [46, 12], "to": [46, 14] },
+        { "from": [24, 24], "to": [26, 24] },
+        { "from": [30, 19], "to": [30, 20.5] },
+        { "from": [20, 16], "to": [20, 17.5], "locked": true },
+        { "from": [12, 18], "to": [12, 19.5] },
+        { "from": [44, 11], "to": [44, 12.5] },
+        { "from": [36, 17], "to": [37.5, 17] }
+      ],
+      "furniture": [
+        { "model": "black-car", "x": 40, "y": 37, "turn": 1 },
+        { "model": "van", "x": 33, "y": 37, "turn": 1 },
+        { "model": "bus-shelter", "x": 14, "y": 37 },
+        { "model": "planter", "x": 22, "y": 26.3 },
+        { "model": "planter", "x": 28, "y": 26.3 },
+        { "model": "dustbin", "x": 45, "y": 26 },
+        { "model": "tram", "x": 26, "y": 42, "turn": 1 },
+        { "model": "crate-stack", "x": 12, "y": 8 },
+        { "model": "barrels", "x": 28, "y": 7 }
+      ],
+      "scatter": [
+        { "model": "tree", "count": 12 },
+        { "model": "lamppost", "count": 5 },
+        { "model": "bench", "count": 5 },
+        { "model": "planter", "count": 5 },
+        { "model": "car", "count": 2 }
+      ]
+    }
+  ],
+  "guards": [
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 25, "y": 26, "facing": 90 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 12, "y": 26.5, "wait": 4 }, { "level": 0, "x": 44.8, "y": 26.5, "wait": 4 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 12, "y": 11, "wait": 4 }, { "level": 0, "x": 28, "y": 11, "wait": 4 }] },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 23, "y": 21, "wait": 6, "facing": 90 }, { "level": 0, "x": 28, "y": 18, "wait": 8, "facing": 270 }]
+    },
+    {
+      "kind": "sentry",
+      "patrol": [{ "level": 0, "x": 45, "y": 7, "wait": 7, "facing": 180 }, { "level": 0, "x": 45, "y": 19, "wait": 6, "facing": 90 }]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 6, "y": 28, "wait": 3 }, { "level": 0, "x": 6, "y": 8, "wait": 3 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 54.5, "y": 6, "wait": 3 }, { "level": 0, "x": 54.5, "y": 27, "wait": 4 }] }
+  ],
+  "vehicles": [
+    {
+      "model": "police-car",
+      "patrol": [{ "level": 0, "x": 5, "y": 32.5, "wait": 6 }, { "level": 0, "x": 53, "y": 32.5, "wait": 6 }],
+      "crew": [{}, {}]
+    }
+  ],
+  "cameras": [
+    { "level": 0, "x": 44, "y": 9.5, "facing": 180, "sweep": 80 },
+    { "level": 0, "x": 20, "y": 22, "facing": 0, "sweep": 70 },
+    { "level": 0, "x": 30, "y": 37, "facing": 270, "sweep": 120 }
+  ],
+  "alarms": [{ "level": 0, "x": 22, "y": 15 }, { "level": 0, "x": 45, "y": 21 }],
+  "reinforcements": { "entry": { "level": 0, "x": 50.5, "y": 1.5 }, "count": 3 },
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Voler le fichier des informateurs", "en": "Steal the list of informers" },
+      "item": "documents",
+      "at": { "level": 0, "x": 42.5, "y": 15.5 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre les bobines d’écoute", "en": "Take the listening tapes" },
+      "item": "tapes",
+      "at": { "level": 0, "x": 13.5, "y": 15.5 }
+    },
+    {
+      "kind": "reach",
+      "name": { "fr": "Inspecter la salle des broyeuses", "en": "Look into the shredder room" },
+      "level": 0,
+      "shape": { "x": 33, "y": 20, "width": 5, "height": 4 }
+    }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 50, "y": 38, "width": 6, "height": 4.5 } },
+  "walkthrough": [
+    { "who": "technician", "disable": { "alarm": 0 } },
+    { "who": "technician", "disable": { "lock": 0 } },
+    { "who": "spy", "take": 1 },
+    { "who": "spy", "go": [35.5, 22] },
+    { "who": "spy", "take": 0 }
+  ]
+}

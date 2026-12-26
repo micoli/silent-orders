@@ -112,37 +112,97 @@ What the simulated player of [ADR 0010](adr/0010-missions-are-proved-by-a-simula
 | 101 | The Aswan building site | cold-war | 7 | 3 | 4/4 | 2/6 | 1:46 | 24.2 |
 | 102 | The Singapore docks | 1943 | 6 | 2 | 4/4 | 2/6 | 2:17 | 16.6 |
 | 103 | The Katanga mine | 1943 | 6 | 3 | 3/4 | 4/6 | 3:02 | 16.9 |
-| 104 | The Lunda diamonds | cold-war | 6 | 3 | 4/4 | 0/6 | 1:55 | 20.8 |
-| 105 | The ksar | 1943 | 6 | 2 | 3/4 | 1/6 | 2:04 | 22.2 |
-| 106 | The thirty-eighth parallel | cold-war | 6 | 3 | 4/4 | 2/6 | 3:20 | 21.0 |
-| 107 | The desert rocket | cold-war | 7 | 3 | 4/4 | 0/6 | 2:08 | 20.2 |
-| 108 | The helicopter base | cold-war | 12 | 5 | 4/4 | 6/6 | 3:34 | 14.9 |
-| 109 | The missile wood | cold-war | 10 | 4 | 4/4 | 6/6 | 4:34 | 19.9 |
-| 110 | The coastal battery | 1943 | 9 | 4 | 4/4 | 4/6 | 4:29 | 16.5 |
-| 111 | The container port | 2020s | 10 | 3 | 4/4 | 4/6 | 3:39 | 21.4 |
-| 112 | The collector’s villa | 2020s | 6 | 3 | 4/4 | 2/6 | 1:40 | 21.6 |
-| 113 | The water treatment plant | 2020s | 7 | 3 | 2/4 | 2/6 | 3:47 | 21.5 |
-| 114 | The laboratory | 2020s | 11 | 4 | 4/4 | 2/6 | 4:45 | 14.1 |
-| 115 | The castle | 1943 | 11 | 3 | 4/4 | 2/6 | 3:35 | 17.5 |
-| 116 | The snowbound chalet | 2020s | 11 | 3 | 3/4 | 1/6 | 3:44 | 22.8 |
-| 117 | The reactor | cold-war | 14 | 4 | 3/4 | 3/6 | 5:25 | 17.5 |
-| 118 | The dam | 1943 | 12 | 4 | 3/4 | 2/6 | 5:57 | 16.5 |
-| 119 | The jade island | 1943 | 18 | 9 | 4/4 | 6/6 | 6:25 | 23.5 |
-| 120 | The desert headquarters | 1943 | 17 | 9 | 2/4 | 4/6 | 5:40 | 19.4 |
-| 121 | The headquarters | cold-war | 18 | 5 | 4/4 | 2/6 | 5:41 | 17.6 |
-| 122 | The glass towers | 2020s | 18 | 7 | 2/2 | – | 6:12 | 19.0 |
-| 123 | The last days of Tunis | 1943 | 18 | 7 | 2/4 | 4/6 | 6:34 | 21.5 |
-| 124 | The Burma line | 1943 | 16 | 7 | 2/2 | – | 7:41 | 21.2 |
-| 125 | The river | cold-war | 18 | 9 | 2/4 | 2/6 | 6:11 | 22.1 |
-| 126 | The fortress of Mandalay | 1943 | 16 | 7 | 3/4 | 1/6 | 6:58 | 21.7 |
-| 127 | Terminal three | 2020s | 20 | 8 | 2/2 | – | 6:33 | 20.8 |
-| 128 | The megaport | 2020s | 20 | 10 | 2/2 | – | 6:45 | 22.5 |
-| 129 | The condor’s nest | cold-war | 18 | 8 | 2/2 | – | 7:32 | 20.3 |
-| 130 | The old harbour | 2020s | 20 | 10 | 3/4 | 2/6 | 6:22 | 20.6 |
-| 131 | Thirteen days | cold-war | 18 | 9 | 3/4 | 0/6 | 6:15 | 17.4 |
-| 132 | The drone base | 2020s | 14 | 5 | 4/4 | 1/6 | 9:53 | 18.1 |
-| 133 | The nine arms of the Mekong | cold-war | 18 | 8 | 3/4 | 1/6 | 9:11 | 21.9 |
-| 134 | The rust belt | 2020s | 20 | 8 | 1/2 | – | 8:48 | 15.0 |
-| 135 | The Kabul palace | cold-war | 19 | 7 | 1/4 | 1/6 | 9:11 | 18.7 |
+| 104 | The paper sacks | cold-war | 12 | 4 | 4/4 | 6/6 | 2:49 | 21.7 |
+| 105 | The Lunda diamonds | cold-war | 6 | 3 | 4/4 | 0/6 | 1:55 | 20.8 |
+| 106 | The ksar | 1943 | 6 | 2 | 3/4 | 1/6 | 2:04 | 22.2 |
+| 107 | The gliders of Heraklion | 1943 | 11 | 5 | 4/4 | 6/6 | 3:28 | 15.9 |
+| 108 | The thirty-eighth parallel | cold-war | 6 | 3 | 4/4 | 2/6 | 3:20 | 21.0 |
+| 109 | The desert rocket | cold-war | 7 | 3 | 4/4 | 0/6 | 2:08 | 20.2 |
+| 110 | The helicopter base | cold-war | 12 | 5 | 4/4 | 6/6 | 3:34 | 14.9 |
+| 111 | The missile wood | cold-war | 10 | 4 | 4/4 | 6/6 | 4:34 | 19.9 |
+| 112 | The Amsterdam registry | 1943 | 11 | 4 | 4/4 | 5/6 | 4:03 | 18.3 |
+| 113 | The coastal battery | 1943 | 9 | 4 | 4/4 | 4/6 | 4:29 | 16.5 |
+| 114 | The container port | 2020s | 10 | 3 | 4/4 | 4/6 | 3:39 | 21.4 |
+| 115 | The collector’s villa | 2020s | 6 | 3 | 4/4 | 2/6 | 1:40 | 21.6 |
+| 116 | The Saint-Nazaire lock | 1943 | 13 | 4 | 4/4 | 4/6 | 3:25 | 13.2 |
+| 117 | The water treatment plant | 2020s | 7 | 3 | 2/4 | 2/6 | 3:47 | 21.5 |
+| 118 | The Leros wireless | 1943 | 12 | 4 | 3/4 | 4/6 | 3:50 | 22.0 |
+| 119 | The Vienna wheel | cold-war | 14 | 5 | 4/4 | 3/6 | 3:08 | 17.8 |
+| 120 | The four days | 1943 | 14 | 4 | 4/4 | 5/6 | 4:32 | 23.6 |
+| 121 | The boats of the Øresund | 1943 | 14 | 4 | 4/4 | 4/6 | 4:14 | 23.7 |
+| 122 | The fires of Ploiești | 1943 | 12 | 4 | 4/4 | 2/6 | 4:13 | 18.8 |
+| 123 | The road of ice | 1943 | 14 | 4 | 4/4 | 4/6 | 4:39 | 17.0 |
+| 124 | The laboratory | 2020s | 11 | 4 | 4/4 | 2/6 | 4:45 | 14.1 |
+| 125 | The castle | 1943 | 11 | 3 | 4/4 | 2/6 | 3:35 | 17.5 |
+| 126 | The snowbound chalet | 2020s | 11 | 3 | 3/4 | 1/6 | 3:44 | 22.8 |
+| 127 | A night at the zoo | 2020s | 18 | 5 | 4/4 | 4/6 | 3:16 | 20.2 |
+| 128 | The night of the carnations | cold-war | 14 | 5 | 3/4 | 2/6 | 3:13 | 19.0 |
+| 129 | 84, avenue Foch | 1943 | 11 | 4 | 3/4 | 2/6 | 4:35 | 22.2 |
+| 130 | Pad number one | cold-war | 17 | 4 | 4/4 | 4/6 | 4:02 | 20.0 |
+| 131 | The guns of Syracuse | 1943 | 11 | 4 | 4/4 | 0/6 | 4:11 | 18.9 |
+| 132 | The final | 2020s | 18 | 5 | 4/4 | 3/6 | 3:11 | 23.3 |
+| 133 | The Oullins workshops | 1943 | 13 | 4 | 3/4 | 3/6 | 4:36 | 21.7 |
+| 134 | The cafés of Trieste | cold-war | 13 | 5 | 3/4 | 0/6 | 3:00 | 25.3 |
+| 135 | The mine at the dam | 2020s | 16 | 4 | 3/4 | 2/6 | 3:06 | 21.0 |
+| 136 | Pit box seven | 2020s | 18 | 4 | 4/4 | 4/6 | 4:00 | 21.8 |
+| 137 | The Babelsberg studio | 1943 | 13 | 5 | 3/4 | 1/6 | 3:47 | 22.5 |
+| 138 | The submarine under the ice | cold-war | 17 | 4 | 4/4 | 2/6 | 3:24 | 21.2 |
+| 139 | The midnight screening | 2020s | 17 | 4 | 4/4 | 3/6 | 3:59 | 22.1 |
+| 140 | The Baltic rockets | 1943 | 12 | 4 | 3/4 | 3/6 | 5:24 | 21.7 |
+| 141 | Night call | 2020s | 16 | 5 | 4/4 | 2/6 | 3:53 | 21.1 |
+| 142 | The vertical farm | 2020s | 17 | 4 | 3/4 | 3/6 | 3:40 | 27.0 |
+| 143 | The abandoned park | 2020s | 17 | 5 | 3/4 | 4/6 | 4:17 | 16.1 |
+| 144 | The campus cat | 2020s | 18 | 5 | 3/4 | 2/6 | 2:53 | 23.9 |
+| 145 | The crates of the abbey | 1943 | 11 | 5 | 2/4 | 2/6 | 5:05 | 20.5 |
+| 146 | The land of a thousand bunkers | cold-war | 14 | 4 | 3/4 | 2/6 | 4:33 | 14.5 |
+| 147 | The Vainikkala train | cold-war | 16 | 5 | 4/4 | 2/6 | 4:28 | 24.2 |
+| 148 | The reactor | cold-war | 14 | 4 | 3/4 | 3/6 | 5:25 | 17.5 |
+| 149 | Pontoon D | 2020s | 17 | 4 | 3/4 | 0/6 | 2:35 | 20.1 |
+| 150 | The bar of the Saint George | cold-war | 16 | 4 | 4/4 | 1/6 | 4:06 | 24.2 |
+| 151 | The yali on the Bosphorus | cold-war | 14 | 4 | 4/4 | 1/6 | 4:57 | 22.0 |
+| 152 | Radio Zanzibar | cold-war | 18 | 6 | 4/4 | 5/6 | 5:45 | 15.7 |
+| 153 | The emirate’s water | 2020s | 18 | 4 | 3/4 | 3/6 | 4:09 | 21.2 |
+| 154 | The dam | 1943 | 12 | 4 | 3/4 | 2/6 | 5:57 | 16.5 |
+| 155 | The jade island | 1943 | 18 | 9 | 4/4 | 6/6 | 6:25 | 23.5 |
+| 156 | The glass foundation | 2020s | 19 | 4 | 4/4 | 2/6 | 3:50 | 18.0 |
+| 157 | The big tank | 2020s | 18 | 4 | 3/4 | 3/6 | 4:37 | 21.5 |
+| 158 | The camp theatre | 1943 | 14 | 4 | 4/4 | 2/6 | 6:15 | 20.6 |
+| 159 | The Neretva hospital | 1943 | 15 | 5 | 2/4 | 3/6 | 5:25 | 18.7 |
+| 160 | The Cairo tower | cold-war | 16 | 4 | 3/4 | 0/6 | 3:57 | 24.0 |
+| 161 | The cranes of Gdansk | cold-war | 17 | 5 | 3/4 | 3/6 | 5:19 | 19.2 |
+| 162 | The desert headquarters | 1943 | 17 | 9 | 2/4 | 4/6 | 5:40 | 19.4 |
+| 163 | Heavy water | 1943 | 11 | 5 | 4/4 | 3/6 | 8:44 | 17.4 |
+| 164 | The underground press | cold-war | 15 | 5 | 3/4 | 1/6 | 5:36 | 22.7 |
+| 165 | The data fjord | 2020s | 12 | 4 | 3/4 | 1/6 | 6:49 | 22.7 |
+| 166 | The headquarters | cold-war | 18 | 5 | 4/4 | 2/6 | 5:41 | 17.6 |
+| 167 | The Bastia maquis | 1943 | 16 | 6 | 4/4 | 2/6 | 6:44 | 17.7 |
+| 168 | The glass towers | 2020s | 18 | 7 | 2/2 | – | 6:12 | 19.0 |
+| 169 | Where the ocean talks | 2020s | 17 | 4 | 2/4 | 0/6 | 4:27 | 20.2 |
+| 170 | The last days of Tunis | 1943 | 18 | 7 | 2/4 | 4/6 | 6:34 | 21.5 |
+| 171 | The end of the line | cold-war | 17 | 4 | 2/4 | 1/6 | 5:31 | 16.7 |
+| 172 | The Panama locks | cold-war | 18 | 4 | 4/4 | 0/6 | 5:42 | 19.7 |
+| 173 | The Berlin tunnel | cold-war | 18 | 5 | 2/4 | 4/6 | 6:52 | 18.1 |
+| 174 | The Burma line | 1943 | 16 | 7 | 2/2 | – | 7:41 | 21.2 |
+| 175 | The Tehran shredders | cold-war | 17 | 5 | 2/4 | 1/6 | 5:47 | 22.0 |
+| 176 | The river | cold-war | 18 | 9 | 2/4 | 2/6 | 6:11 | 22.1 |
+| 177 | The fortress of Mandalay | 1943 | 16 | 7 | 3/4 | 1/6 | 6:58 | 21.7 |
+| 178 | Terminal three | 2020s | 20 | 8 | 2/2 | – | 6:33 | 20.8 |
+| 179 | The seed vault | 2020s | 21 | 6 | 4/4 | 3/6 | 6:52 | 18.6 |
+| 180 | The megaport | 2020s | 20 | 10 | 2/2 | – | 6:45 | 22.5 |
+| 181 | The condor’s nest | cold-war | 18 | 8 | 2/2 | – | 7:32 | 20.3 |
+| 182 | The old harbour | 2020s | 20 | 10 | 3/4 | 2/6 | 6:22 | 20.6 |
+| 183 | Thirteen days | cold-war | 18 | 9 | 3/4 | 0/6 | 6:15 | 17.4 |
+| 184 | The tanks of Kharkov | 1943 | 17 | 5 | 2/4 | 1/6 | 6:39 | 19.3 |
+| 185 | The city under the ice | cold-war | 18 | 6 | 3/4 | 6/6 | 9:44 | 15.4 |
+| 186 | The launch window | 2020s | 23 | 6 | 3/4 | 4/6 | 7:19 | 18.5 |
+| 187 | The lightest gas | 2020s | 19 | 4 | 3/4 | 1/6 | 7:17 | 18.0 |
+| 188 | The drone base | 2020s | 14 | 5 | 4/4 | 1/6 | 9:53 | 18.1 |
+| 189 | The Solomon coastwatcher | 1943 | 16 | 6 | 4/4 | 0/6 | 9:34 | 22.8 |
+| 190 | The nine arms of the Mekong | cold-war | 18 | 8 | 3/4 | 1/6 | 9:11 | 21.9 |
+| 191 | The rust belt | 2020s | 20 | 8 | 1/2 | – | 8:48 | 15.0 |
+| 192 | The Woodpecker | cold-war | 20 | 5 | 3/4 | 1/6 | 9:05 | 19.9 |
+| 193 | The Kabul palace | cold-war | 19 | 7 | 1/4 | 1/6 | 9:11 | 18.7 |
+| 194 | The last ferry | 2020s | 24 | 6 | 2/4 | 0/6 | 9:29 | 23.4 |
+| 195 | The island summit | 2020s | 26 | 6 | 2/4 | 0/6 | 9:50 | 16.8 |
 
 Ranks follow these results together with the size of the mission and its number of guards; ten games are too few to separate neighbours. The simulated player foresees the patrols without having to watch them first, so a person takes longer, and a mission it loses often is not proved hard for a person, nor the other way round. It mostly sneaks: stealing uniforms, talking, traps and grenades are left for people to find.

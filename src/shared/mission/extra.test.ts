@@ -34,7 +34,10 @@ describe('the extra specialist', () => {
     expect(world.outcome).toBe('won')
   })
 
-  it.each(MISSIONS.map((json) => [json.id, json] as const))('fits in %s', (_, json) => {
+  // Some missions call for everyone.
+  const roomy = MISSIONS.filter((json) => extrasFor(json).length)
+
+  it.each(roomy.map((json) => [json.id, json] as const))('fits in %s', (_, json) => {
     const extra = extrasFor(json).at(-1)!
     const joined = withExtra(json, extra)
     const { start } = joined.team.at(-1)!

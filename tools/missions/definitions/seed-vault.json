@@ -1,0 +1,185 @@
+{
+  "id": "seed-vault",
+  "name": { "fr": "La réserve de graines", "en": "The seed vault" },
+  "era": "2020s",
+  "ground": "snow",
+  "light": "night",
+  "width": 76,
+  "height": 50,
+  "briefing": {
+    "fr": "Une montagne de glace garde les graines de toutes les récoltes du monde, et un consortium vient d’en louer la porte. À six : rouvrez les coffres, reprenez les graines et les contrats, coupez les relais de l’occupant.",
+    "en": "A mountain of ice keeps the seeds of every harvest in the world, and a consortium has just leased the door. All six of you: reopen the vaults, take back the seeds and the contracts, cut the occupiers’ relays."
+  },
+  "context": {
+    "fr": "Étiquettes relevées sur des caisses, rayonnage 12.\n\n« Orge, vallée sèche. À semer après la guerre. »\n« Riz rouge. Ma mère le faisait cuire avec du sel. Pas de nom scientifique. »\n« Haricot inconnu, trouvé dans la poche d’un manteau. Il a l’air d’y tenir. »\n\nAu bout du rayon, neuve, en plastique : « Propriété du consortium. Ne pas germer. »",
+    "en": "Labels copied from the boxes on shelf 12.\n\n“Barley, dry valley. Sow after the war.”\n“Red rice. My mother used to cook it with salt. No scientific name.”\n“Unknown bean, found in a coat pocket. It seems attached to it.”\n\nAt the end of the shelf, new, in plastic: “Property of the consortium. Do not germinate.”"
+  },
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 3, "y": 3 } },
+    { "specialist": "spy", "start": { "level": 0, "x": 5, "y": 3 } },
+    { "specialist": "diver", "start": { "level": 0, "x": 3, "y": 5 } },
+    { "specialist": "marksman", "start": { "level": 0, "x": 7, "y": 3 } },
+    { "specialist": "sapper", "start": { "level": 0, "x": 5, "y": 5 } },
+    { "specialist": "technician", "start": { "level": 0, "x": 7, "y": 5 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "type": "store", "name": "vault one", "shape": { "x": 28, "y": 10, "width": 11, "height": 9 } },
+        { "type": "store", "name": "vault two", "shape": { "x": 41, "y": 10, "width": 11, "height": 9 } },
+        { "type": "tech", "name": "climate control", "shape": { "x": 56, "y": 10, "width": 9, "height": 8 } },
+        { "type": "modern", "name": "consortium", "shape": { "x": 28, "y": 30, "width": 10, "height": 7 } },
+        { "type": "barracks", "name": "security", "shape": { "x": 46, "y": 30, "width": 10, "height": 7 } }
+      ],
+      "surfaces": [
+        { "kind": "water", "shape": { "x": 14, "y": 0, "width": 6, "height": 22 } },
+        { "kind": "water", "shape": { "x": 14, "y": 27, "width": 6, "height": 23 } },
+        { "kind": "concrete", "shape": { "x": 24, "y": 20, "width": 44, "height": 5 } },
+        { "kind": "road", "shape": { "x": 0, "y": 22, "width": 24, "height": 5 } },
+        { "kind": "road", "shape": { "x": 69, "y": 0, "width": 4, "height": 50 } }
+      ],
+      "fences": [
+        { "from": [24, 6], "to": [67, 6] },
+        { "from": [67, 6], "to": [67, 40] },
+        { "from": [67, 40], "to": [24, 40] },
+        { "from": [24, 40], "to": [24, 27] },
+        { "from": [24, 21], "to": [24, 6] }
+      ],
+      "doors": [
+        { "from": [33, 19], "to": [35, 19] },
+        { "from": [39, 13], "to": [39, 14.5] },
+        { "from": [46, 19], "to": [48, 19] },
+        { "from": [52, 13], "to": [52, 14.5], "locked": true },
+        { "from": [56, 12.5], "to": [56, 14] },
+        { "from": [60, 18], "to": [61.5, 18] },
+        { "from": [32, 30], "to": [33.5, 30] },
+        { "from": [38, 33], "to": [38, 34.5] },
+        { "from": [50, 30], "to": [51.5, 30] },
+        { "from": [46, 33], "to": [46, 34.5] },
+        { "from": [67, 22], "to": [67, 25] },
+        { "from": [28, 13], "to": [28, 14.5] },
+        { "from": [44, 40], "to": [47, 40] },
+        { "from": [28, 33], "to": [28, 34.5] }
+      ],
+      "furniture": [
+        { "model": "satellite-dish", "x": 60, "y": 28 },
+        { "model": "hvac", "x": 58, "y": 8 },
+        { "model": "crate-stack", "x": 26, "y": 16, "turn": 1 },
+        { "model": "crate-stack", "x": 40, "y": 20.6 },
+        { "model": "crate-stack", "x": 54, "y": 17, "turn": 1 },
+        { "model": "crate-stack", "x": 40.4, "y": 28.4 },
+        { "model": "crate-stack", "x": 26, "y": 30, "turn": 1 },
+        { "model": "crate-stack", "x": 43, "y": 36, "turn": 1 },
+        { "model": "crate-stack", "x": 58.4, "y": 34, "turn": 1 },
+        { "model": "crate-stack", "x": 65, "y": 14, "turn": 1 },
+        { "model": "crate-long", "x": 34, "y": 28 },
+        { "model": "helipad", "x": 62, "y": 46 },
+        { "model": "big-rock", "x": 10, "y": 14 },
+        { "model": "big-rock", "x": 10, "y": 34 },
+        { "model": "snowdrift", "x": 21.6, "y": 14 },
+        { "model": "antenna", "x": 63, "y": 31 },
+        { "model": "generator", "x": 43, "y": 25.6 },
+        { "model": "crate-stack", "x": 60, "y": 24.6 }
+      ],
+      "scatter": [
+        { "model": "snowdrift", "count": 28 },
+        { "model": "rock", "count": 9 },
+        { "model": "snowy-pine", "count": 14 },
+        { "model": "big-rock", "count": 4 },
+        { "model": "crate", "count": 6 }
+      ]
+    }
+  ],
+  "guards": [
+    {
+      "kind": "sentry",
+      "patrol": [{ "level": 0, "x": 20.5, "y": 22.4, "wait": 8, "facing": 180 }, { "level": 0, "x": 20.5, "y": 28, "wait": 7, "facing": 0 }]
+    },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 5, "y": 34, "facing": 180 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 25.6, "y": 21.6, "wait": 4 }, { "level": 0, "x": 65, "y": 21.6, "wait": 4 }] },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 30, "y": 12.4, "wait": 8, "facing": 0 }, { "level": 0, "x": 36.6, "y": 16.4, "wait": 7, "facing": 270 }]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 49.4, "y": 12, "wait": 8, "facing": 180 }, { "level": 0, "x": 49.4, "y": 17, "wait": 6, "facing": 90 }]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 26, "y": 8, "wait": 4 }, { "level": 0, "x": 53.6, "y": 8, "wait": 4 }] },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 58, "y": 16.4, "wait": 8, "facing": 0 }, { "level": 0, "x": 63, "y": 16.4, "wait": 6, "facing": 270 }]
+    },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 36.6, "y": 31.6, "wait": 8, "facing": 0 }, { "level": 0, "x": 36.6, "y": 35.6, "wait": 6, "facing": 0 }]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 48, "y": 35, "wait": 8, "facing": 0 }, { "level": 0, "x": 54, "y": 32, "wait": 7, "facing": 270 }]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 40.4, "y": 30, "wait": 4 }, { "level": 0, "x": 40.4, "y": 38.6, "wait": 4 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 26, "y": 26.4, "wait": 4 }, { "level": 0, "x": 38, "y": 26.4, "wait": 4 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 65.6, "y": 8, "wait": 4 }, { "level": 0, "x": 65.6, "y": 38, "wait": 4 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 28, "y": 38.6, "wait": 4 }, { "level": 0, "x": 60, "y": 38.6, "wait": 4 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 22, "y": 31, "wait": 4 }, { "level": 0, "x": 22, "y": 46, "wait": 4 }] }
+  ],
+  "vehicles": [
+    {
+      "model": "jeep",
+      "patrol": [{ "level": 0, "x": 71, "y": 5, "wait": 7 }, { "level": 0, "x": 71, "y": 45, "wait": 7 }],
+      "crew": [{}, { "facing": 80 }, { "facing": 180 }]
+    }
+  ],
+  "cameras": [
+    { "level": 0, "x": 52, "y": 17.4, "facing": 0, "sweep": 70 },
+    { "level": 0, "x": 38, "y": 31.4, "facing": 0, "sweep": 80 },
+    { "level": 0, "x": 56, "y": 34, "facing": 0, "sweep": 90 }
+  ],
+  "drones": [{ "patrol": [{ "level": 0, "x": 34, "y": 45, "wait": 5 }, { "level": 0, "x": 58, "y": 44, "wait": 5 }] }],
+  "alarms": [{ "level": 0, "x": 39.8, "y": 22.8 }, { "level": 0, "x": 55, "y": 20.4 }, { "level": 0, "x": 45, "y": 28.4 }],
+  "reinforcements": { "entry": { "level": 0, "x": 71, "y": 2 }, "count": 4 },
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Reprendre les graines du premier coffre", "en": "Take back the seeds from vault one" },
+      "item": "vial",
+      "at": { "level": 0, "x": 29.3, "y": 17.8 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Reprendre les graines du second coffre", "en": "Take back the seeds from vault two" },
+      "item": "medicine",
+      "at": { "level": 0, "x": 42.3, "y": 11.4 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Voler les contrats", "en": "Steal the contracts" },
+      "item": "documents",
+      "at": { "level": 0, "x": 29.3, "y": 31.4 }
+    },
+    {
+      "kind": "destroy",
+      "name": { "fr": "Couper les relais", "en": "Cut the relays" },
+      "target": { "level": 0, "x": 55, "y": 26.4, "model": "satellite-dish" }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre les clés de la sécurité", "en": "Take the security keys" },
+      "optional": true,
+      "item": "key",
+      "at": { "level": 0, "x": 54.8, "y": 35.8 }
+    }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 2, "y": 42, "width": 8, "height": 6 } },
+  "walkthrough": [
+    { "who": "marksman", "snipe": 1 },
+    { "who": "diver", "drown": 0 },
+    { "who": "technician", "disable": { "alarm": 0 } },
+    { "who": "infiltrator", "take": 0 },
+    { "who": "technician", "disable": { "lock": 0 } },
+    { "who": "technician", "take": 1 },
+    { "who": "spy", "take": 2 },
+    { "who": "sapper", "charge": 3 }
+  ]
+}

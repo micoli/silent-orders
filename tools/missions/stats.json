@@ -971,5 +971,425 @@
     "sloppy": 6,
     "time": 139.1999999999974,
     "pace": 9.91379310344846
+  },
+  "amsterdam-registry": {
+    "games": 4,
+    "steady": 4,
+    "sloppy": 5,
+    "time": 242.5500000000209,
+    "pace": 18.30550401978816
+  },
+  "aquarium": {
+    "games": 4,
+    "steady": 3,
+    "sloppy": 3,
+    "time": 276.6500000000286,
+    "pace": 21.47117296222442
+  },
+  "art-foundation": {
+    "games": 4,
+    "steady": 4,
+    "sloppy": 2,
+    "time": 230.2500000000181,
+    "pace": 17.98045602605722
+  },
+  "avenue-foch": {
+    "games": 4,
+    "steady": 3,
+    "sloppy": 2,
+    "time": 275.2000000000283,
+    "pace": 22.23837209302097
+  },
+  "babelsberg": {
+    "games": 4,
+    "steady": 3,
+    "sloppy": 1,
+    "time": 226.6500000000173,
+    "pace": 22.50165453341986
+  },
+  "baikonur": {
+    "games": 4,
+    "steady": 4,
+    "sloppy": 4,
+    "time": 242.40000000002087,
+    "pace": 20.049504950493322
+  },
+  "bastia": {
+    "games": 4,
+    "steady": 4,
+    "sloppy": 2,
+    "time": 403.95000000005757,
+    "pace": 17.67545488302756
+  },
+  "beirut": {
+    "games": 4,
+    "steady": 4,
+    "sloppy": 1,
+    "time": 245.55000000002158,
+    "pace": 24.190592547340575
+  },
+  "berlin-tunnel": {
+    "games": 4,
+    "steady": 2,
+    "sloppy": 4,
+    "time": 411.6500000000593,
+    "pace": 18.07360621887265
+  },
+  "bosphorus": {
+    "games": 4,
+    "steady": 4,
+    "sloppy": 1,
+    "time": 296.90000000003323,
+    "pace": 22.02761872684159
+  },
+  "cable-landing": {
+    "games": 4,
+    "steady": 2,
+    "sloppy": 0,
+    "time": 267.4000000000265,
+    "pace": 20.194465220641227
+  },
+  "cairo-tower": {
+    "games": 4,
+    "steady": 3,
+    "sloppy": 0,
+    "time": 237.40000000001973,
+    "pace": 24.01010951979581
+  },
+  "coastwatcher": {
+    "games": 4,
+    "steady": 4,
+    "sloppy": 0,
+    "time": 573.700000000026,
+    "pace": 22.799372494333983
+  },
+  "cruise-quay": {
+    "games": 4,
+    "steady": 4,
+    "sloppy": 2,
+    "time": 232.8500000000187,
+    "pace": 21.129482499461474
+  },
+  "crypto-dam": {
+    "games": 4,
+    "steady": 3,
+    "sloppy": 2,
+    "time": 185.95000000000803,
+    "pace": 20.973379940843408
+  },
+  "data-fjord": {
+    "games": 4,
+    "steady": 3,
+    "sloppy": 1,
+    "time": 409.15000000005875,
+    "pace": 22.73005010387062
+  },
+  "desalination": {
+    "games": 4,
+    "steady": 3,
+    "sloppy": 3,
+    "time": 248.7500000000223,
+    "pace": 21.226130653264427
+  },
+  "festival-palace": {
+    "games": 4,
+    "steady": 4,
+    "sloppy": 3,
+    "time": 238.70000000002003,
+    "pace": 22.11981566820091
+  },
+  "fun-park": {
+    "games": 4,
+    "steady": 3,
+    "sloppy": 4,
+    "time": 256.7500000000241,
+    "pace": 16.124634858810563
+  },
+  "gdansk": {
+    "games": 4,
+    "steady": 3,
+    "sloppy": 3,
+    "time": 318.8000000000382,
+    "pace": 19.1969887076514
+  },
+  "grand-prix": {
+    "games": 4,
+    "steady": 4,
+    "sloppy": 4,
+    "time": 239.55000000002022,
+    "pace": 21.79085785848282
+  },
+  "heavy-water": {
+    "games": 4,
+    "steady": 4,
+    "sloppy": 3,
+    "time": 523.6000000000715,
+    "pace": 17.417876241403274
+  },
+  "helsinki-train": {
+    "games": 4,
+    "steady": 4,
+    "sloppy": 2,
+    "time": 267.95000000002665,
+    "pace": 24.18361634633087
+  },
+  "heraklion": {
+    "games": 4,
+    "steady": 4,
+    "sloppy": 6,
+    "time": 208.2000000000131,
+    "pace": 15.850144092218024
+  },
+  "hydrogen": {
+    "games": 4,
+    "steady": 3,
+    "sloppy": 1,
+    "time": 437.20000000006513,
+    "pace": 17.97804208599915
+  },
+  "kharkov": {
+    "games": 4,
+    "steady": 2,
+    "sloppy": 1,
+    "time": 398.95000000005643,
+    "pace": 19.250532648198806
+  },
+  "last-ferry": {
+    "games": 4,
+    "steady": 2,
+    "sloppy": 0,
+    "time": 569.30000000003,
+    "pace": 23.397154400139293
+  },
+  "leros": {
+    "games": 4,
+    "steady": 3,
+    "sloppy": 4,
+    "time": 229.60000000001796,
+    "pace": 21.951219512193408
+  },
+  "lisbon-carnation": {
+    "games": 4,
+    "steady": 3,
+    "sloppy": 2,
+    "time": 192.8500000000096,
+    "pace": 18.97848068446885
+  },
+  "marina": {
+    "games": 4,
+    "steady": 3,
+    "sloppy": 0,
+    "time": 155.4500000000011,
+    "pace": 20.070762302991174
+  },
+  "monte-cassino": {
+    "games": 4,
+    "steady": 2,
+    "sloppy": 2,
+    "time": 304.650000000035,
+    "pace": 20.482520925650036
+  },
+  "naples-harbour": {
+    "games": 4,
+    "steady": 4,
+    "sloppy": 5,
+    "time": 271.55000000002747,
+    "pace": 23.642054870187263
+  },
+  "neretva": {
+    "games": 4,
+    "steady": 2,
+    "sloppy": 3,
+    "time": 324.5000000000395,
+    "pace": 18.674884437594027
+  },
+  "night-zoo": {
+    "games": 4,
+    "steady": 4,
+    "sloppy": 4,
+    "time": 196.4000000000104,
+    "pace": 20.162932790222964
+  },
+  "oresund": {
+    "games": 4,
+    "steady": 4,
+    "sloppy": 4,
+    "time": 253.5000000000234,
+    "pace": 23.668639053252253
+  },
+  "oullins": {
+    "games": 4,
+    "steady": 3,
+    "sloppy": 3,
+    "time": 276.1500000000285,
+    "pace": 21.727322107547998
+  },
+  "panama-locks": {
+    "games": 4,
+    "steady": 4,
+    "sloppy": 0,
+    "time": 341.50000000004337,
+    "pace": 19.677891654463092
+  },
+  "peenemunde": {
+    "games": 4,
+    "steady": 3,
+    "sloppy": 3,
+    "time": 324.0000000000394,
+    "pace": 21.66666666666403
+  },
+  "ploiesti": {
+    "games": 4,
+    "steady": 4,
+    "sloppy": 2,
+    "time": 252.75000000002322,
+    "pace": 18.753709198811332
+  },
+  "prague-press": {
+    "games": 4,
+    "steady": 3,
+    "sloppy": 1,
+    "time": 336.20000000004217,
+    "pace": 22.665080309336837
+  },
+  "quantum-campus": {
+    "games": 4,
+    "steady": 3,
+    "sloppy": 2,
+    "time": 173.4500000000052,
+    "pace": 23.868550014412662
+  },
+  "road-of-life": {
+    "games": 4,
+    "steady": 4,
+    "sloppy": 4,
+    "time": 279.35000000002924,
+    "pace": 16.967961338820487
+  },
+  "saint-nazaire-lock": {
+    "games": 4,
+    "steady": 4,
+    "sloppy": 4,
+    "time": 204.55000000001226,
+    "pace": 13.199706673184249
+  },
+  "seed-vault": {
+    "games": 4,
+    "steady": 4,
+    "sloppy": 3,
+    "time": 412.4500000000595,
+    "pace": 18.620438841068957
+  },
+  "severomorsk": {
+    "games": 4,
+    "steady": 4,
+    "sloppy": 2,
+    "time": 203.70000000001207,
+    "pace": 21.207658321059125
+  },
+  "spaceport": {
+    "games": 4,
+    "steady": 3,
+    "sloppy": 4,
+    "time": 438.60000000006545,
+    "pace": 18.46785225717919
+  },
+  "stadium": {
+    "games": 4,
+    "steady": 4,
+    "sloppy": 3,
+    "time": 190.6000000000091,
+    "pace": 23.294858342076537
+  },
+  "stalag": {
+    "games": 4,
+    "steady": 4,
+    "sloppy": 2,
+    "time": 375.35000000005107,
+    "pace": 20.620753962965093
+  },
+  "stasi-archive": {
+    "games": 4,
+    "steady": 4,
+    "sloppy": 6,
+    "time": 169.0500000000042,
+    "pace": 21.650399290150308
+  },
+  "summit": {
+    "games": 4,
+    "steady": 2,
+    "sloppy": 0,
+    "time": 590.2500000000109,
+    "pace": 16.772554002540986
+  },
+  "syracuse-guns": {
+    "games": 4,
+    "steady": 4,
+    "sloppy": 0,
+    "time": 251.25000000002288,
+    "pace": 18.865671641789326
+  },
+  "tehran-archive": {
+    "games": 4,
+    "steady": 2,
+    "sloppy": 1,
+    "time": 347.05000000004463,
+    "pace": 21.956490419245124
+  },
+  "thule": {
+    "games": 4,
+    "steady": 3,
+    "sloppy": 6,
+    "time": 584.2500000000164,
+    "pace": 15.404364569961059
+  },
+  "tirana-bunkers": {
+    "games": 4,
+    "steady": 3,
+    "sloppy": 2,
+    "time": 272.6500000000277,
+    "pace": 14.524115165962213
+  },
+  "trieste": {
+    "games": 4,
+    "steady": 3,
+    "sloppy": 0,
+    "time": 180.35000000000676,
+    "pace": 25.284169670084996
+  },
+  "vertical-farm": {
+    "games": 4,
+    "steady": 3,
+    "sloppy": 3,
+    "time": 219.95000000001576,
+    "pace": 27.00613775857956
+  },
+  "vienna-wheel": {
+    "games": 4,
+    "steady": 4,
+    "sloppy": 3,
+    "time": 188.25000000000855,
+    "pace": 17.84860557768843
+  },
+  "vladivostok": {
+    "games": 4,
+    "steady": 2,
+    "sloppy": 1,
+    "time": 330.5500000000409,
+    "pace": 16.699440326726112
+  },
+  "zanzibar": {
+    "games": 4,
+    "steady": 4,
+    "sloppy": 5,
+    "time": 345.00000000004417,
+    "pace": 15.652173913041477
+  },
+  "woodpecker": {
+    "games": 4,
+    "steady": 3,
+    "sloppy": 1,
+    "time": 544.6500000000524,
+    "pace": 19.939410630678335
   }
 }

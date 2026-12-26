@@ -1,0 +1,150 @@
+{
+  "id": "syracuse-guns",
+  "name": { "fr": "Les canons de Syracuse", "en": "The guns of Syracuse" },
+  "era": "1943",
+  "ground": "dirt",
+  "light": "night",
+  "width": 64,
+  "height": 44,
+  "briefing": {
+    "fr": "Sicile, juillet 1943. Demain à l’aube, des milliers d’hommes débarquent sous ces canons. L’infiltré escalade la falaise, le plongeur contourne la pointe, le tireur garde le phare à l’œil. Prenez les tables de tir et la clé des soutes.",
+    "en": "Sicily, July 1943. At dawn tomorrow thousands of men will land under these guns. The infiltrator climbs the cliff, the diver goes round the point, the marksman keeps an eye on the lighthouse. Take the firing tables and the magazine key."
+  },
+  "context": {
+    "fr": "Registre du phare, dernière page.\n\n« 9 juillet. Vent fort. Interdit d’allumer. J’ai ciré la lampe quand même, on ne sait jamais qui rentre. »\n\n« Vu à 23 h un homme sortir de la mer et s’essuyer les pieds avant de monter mon escalier. Je n’ai rien inscrit. Je l’inscris ici parce que cette page, je vais la manger. »",
+    "en": "Lighthouse log, last page.\n\n“9 July. Strong wind. Forbidden to light up. Polished the lamp anyway, you never know who is coming home.”\n\n“At 23:00 saw a man come out of the sea and wipe his feet before climbing my stairs. I recorded nothing. I am recording it here because I am going to eat this page.”"
+  },
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 3, "y": 41 } },
+    { "specialist": "diver", "start": { "level": 0, "x": 5, "y": 42 } },
+    { "specialist": "marksman", "start": { "level": 0, "x": 3, "y": 38.5 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "type": "store", "name": "magazine", "shape": { "x": 38, "y": 8, "width": 10, "height": 7 } },
+        { "type": "office", "name": "range room", "shape": { "x": 26, "y": 16, "width": 9, "height": 7 } },
+        { "type": "empty", "name": "lighthouse", "shape": { "x": 52, "y": 30, "width": 5, "height": 5 } },
+        { "type": "barracks", "name": "gunners", "shape": { "x": 38, "y": 22, "width": 10, "height": 6 } }
+      ],
+      "surfaces": [
+        { "kind": "water", "shape": { "x": 0, "y": 0, "width": 64, "height": 5 } },
+        { "kind": "water", "shape": { "x": 10, "y": 5, "width": 6, "height": 20 } },
+        { "kind": "water", "shape": { "x": 58, "y": 5, "width": 6, "height": 39 } },
+        { "kind": "road", "shape": { "x": 20, "y": 34, "width": 30, "height": 4 } },
+        { "kind": "concrete", "shape": { "x": 24, "y": 8, "width": 12, "height": 6 } }
+      ],
+      "walls": [
+        { "from": [22, 6], "to": [52, 6] },
+        { "from": [52, 6], "to": [52, 29] },
+        { "from": [22, 6], "to": [22, 14] },
+        { "from": [22, 18], "to": [22, 31] },
+        { "from": [22, 31], "to": [34, 31] },
+        { "from": [38, 31], "to": [50, 31] }
+      ],
+      "doors": [
+        { "from": [26, 18], "to": [26, 19.5] },
+        { "from": [30, 23], "to": [31.5, 23] },
+        { "from": [41, 15], "to": [43, 15] },
+        { "from": [48, 10], "to": [48, 11.5] },
+        { "from": [52, 32], "to": [52, 33.5] },
+        { "from": [42, 28], "to": [43.5, 28] },
+        { "from": [52, 18], "to": [52, 20] },
+        { "from": [35, 18.5], "to": [35, 20], "locked": true }
+      ],
+      "furniture": [
+        { "model": "field-gun", "x": 26, "y": 10.5 },
+        { "model": "field-gun", "x": 30, "y": 10.5 },
+        { "model": "field-gun", "x": 34, "y": 10.5 },
+        { "model": "sandbags", "x": 28, "y": 7.4 },
+        { "model": "sandbags", "x": 32, "y": 7.4 },
+        { "model": "crate-stack", "x": 36.5, "y": 16.5 },
+        { "model": "crate-stack", "x": 50.4, "y": 14, "turn": 1 },
+        { "model": "ammo-crate", "x": 37, "y": 12 },
+        { "model": "searchlight", "x": 20, "y": 8 },
+        { "model": "big-rock", "x": 17.5, "y": 30 },
+        { "model": "big-rock", "x": 12, "y": 32 },
+        { "model": "crate-stack", "x": 24, "y": 28.5, "turn": 1 },
+        { "model": "crate-stack", "x": 44, "y": 33 },
+        { "model": "truck", "x": 30, "y": 36, "turn": 1 },
+        { "model": "boat", "x": 56, "y": 9 }
+      ],
+      "scatter": [
+        { "model": "cactus", "count": 12 },
+        { "model": "rock", "count": 14 },
+        { "model": "bush", "count": 12 },
+        { "model": "crate", "count": 5 },
+        { "model": "sacks", "count": 3 }
+      ]
+    },
+    {
+      "rooms": [{ "type": "radio", "name": "lamp room", "shape": { "x": 52, "y": 30, "width": 5, "height": 5 } }]
+    }
+  ],
+  "links": [
+    { "kind": "ladder", "from": { "level": 0, "x": 55.8, "y": 34 }, "to": { "level": 1, "x": 55.8, "y": 31.5 } },
+    { "kind": "climb", "from": { "level": 0, "x": 51, "y": 31.2 }, "to": { "level": 1, "x": 53, "y": 31.2 } }
+  ],
+  "guards": [
+    {
+      "kind": "sentry",
+      "patrol": [{ "level": 0, "x": 57, "y": 21, "wait": 8, "facing": 180 }, { "level": 0, "x": 57, "y": 14, "wait": 7, "facing": 90 }]
+    },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 21, "y": 26, "facing": 200 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 24, "y": 14.8, "wait": 4 }, { "level": 0, "x": 50, "y": 16.8, "wait": 4 }] },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 28, "y": 18.3, "wait": 8, "facing": 0 }, { "level": 0, "x": 33, "y": 21.6, "wait": 7, "facing": 180 }]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 40, "y": 10, "wait": 6 }, { "level": 0, "x": 46, "y": 13, "wait": 6 }] },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 24, "y": 25, "wait": 4 },
+        { "level": 0, "x": 36.6, "y": 25, "wait": 4 },
+        { "level": 0, "x": 36.6, "y": 29.5, "wait": 4 }
+      ]
+    },
+    {
+      "kind": "sentry",
+      "patrol": [{ "level": 0, "x": 33, "y": 8.2, "wait": 8, "facing": 270 }, { "level": 0, "x": 25, "y": 8, "wait": 6, "facing": 270 }]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 54.5, "y": 8, "wait": 4 }, { "level": 0, "x": 54.5, "y": 27, "wait": 4 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 24, "y": 33, "wait": 4 }, { "level": 0, "x": 48, "y": 33, "wait": 4 }] },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 1, "x": 54.5, "y": 33, "wait": 8, "facing": 90 }, { "level": 1, "x": 54, "y": 31, "wait": 6, "facing": 270 }]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 60, "y": 40, "wait": 2 }, { "level": 0, "x": 34, "y": 40, "wait": 4 }] }
+  ],
+  "alarms": [{ "level": 0, "x": 36.8, "y": 20.5 }, { "level": 0, "x": 49, "y": 29.5 }],
+  "reinforcements": { "entry": { "level": 0, "x": 30, "y": 42 }, "count": 4 },
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Voler les tables de tir", "en": "Steal the firing tables" },
+      "item": "documents",
+      "at": { "level": 0, "x": 27.2, "y": 21.7 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre la clé des soutes", "en": "Take the magazine key" },
+      "item": "key",
+      "at": { "level": 0, "x": 39.4, "y": 9.4 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre les signaux du phare", "en": "Take the signals of the lighthouse" },
+      "item": "codebook",
+      "at": { "level": 1, "x": 56, "y": 34 }
+    }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 1.5, "y": 8, "width": 6, "height": 6 } },
+  "walkthrough": [
+    { "who": "marksman", "snipe": 1 },
+    { "who": "diver", "drown": 0 },
+    { "who": "diver", "take": 1 },
+    { "who": "infiltrator", "take": 0 },
+    { "who": "infiltrator", "take": 2 }
+  ]
+}
