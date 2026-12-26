@@ -1,5 +1,5 @@
 import { distance, type Point } from '../geometry/polygon'
-import { distanceBetween } from '../geometry/segment'
+import { areFurther, distanceBetween } from '../geometry/segment'
 import { BODY_RADIUS, fits, type Link, type Mission, NODE_STEP } from '../mission/compile'
 import type { Spot } from '../mission/schema'
 import { WALK_SPEED } from '../world/rules'
@@ -18,7 +18,10 @@ const isFree = ({ levels, columns, rows }: Mission, level: number, column: numbe
   column >= 0 && row >= 0 && column < columns && row < rows && levels[level]?.free[row * columns + column] === 1
 
 export const canWalkStraight = (mission: Mission, level: number, a: Point, b: Point): boolean =>
-  mission.levels[level]!.barriers.every((barrier) => distanceBetween(barrier, { a, b }) >= barrier.half + BODY_RADIUS - 1e-6)
+  mission.levels[level]!.barriers.every((barrier) => {
+    const gap = barrier.half + BODY_RADIUS
+    return areFurther(barrier, a, b, gap) || distanceBetween(barrier, { a, b }) >= gap - 1e-6
+  })
 
 const nodesAround = ({ x, y }: Point, reach: number) => {
   const cells = Math.ceil(reach / NODE_STEP)

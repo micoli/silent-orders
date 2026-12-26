@@ -44,6 +44,13 @@ export const distanceBetween = (s: Segment, t: Segment): number => {
   return Math.min(distanceToSegment(s, t.a), distanceToSegment(s, t.b), distanceToSegment(t, s.a), distanceToSegment(t, s.b))
 }
 
+// Told from their bounding boxes alone: false when it takes a closer look.
+export const areFurther = ({ a, b }: Segment, c: Point, d: Point, gap: number): boolean =>
+  Math.min(a.x, b.x) - Math.max(c.x, d.x) > gap ||
+  Math.min(c.x, d.x) - Math.max(a.x, b.x) > gap ||
+  Math.min(a.y, b.y) - Math.max(c.y, d.y) > gap ||
+  Math.min(c.y, d.y) - Math.max(a.y, b.y) > gap
+
 const piecesOf = (segment: Segment, cuts: number[]): Segment[] => {
   const stops = [0, ...cuts.filter((t) => t > EPSILON && t < 1 - EPSILON), 1].sort((p, q) => p - q)
   return stops
