@@ -7,12 +7,12 @@
   "light": "day",
   "width": 56,
   "height": 34,
-  "rank": 24,
+  "rank": 39,
   "briefing": {
     "fr": "El Agheila, 1943. Deux chasseurs protègent les convois qui remontent la côte. Cloue-les au sol.",
     "en": "El Agheila, 1943. Two fighters protect the convoys along the coast. Ground them."
   },
-  "par": 300,
+  "par": 210,
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 3, "y": 31 } },
     { "specialist": "sapper", "start": { "level": 0, "x": 4.5, "y": 32 } }

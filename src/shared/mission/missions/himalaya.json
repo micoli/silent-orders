@@ -1,0 +1,149 @@
+{
+  "format": 1,
+  "id": "himalaya",
+  "name": { "fr": "Le col", "en": "The mountain pass" },
+  "era": "cold-war",
+  "ground": "snow",
+  "light": "day",
+  "width": 50,
+  "height": 34,
+  "rank": 11,
+  "briefing": {
+    "fr": "Himalaya, 1965. Une sonde au plutonium surveille la vallée voisine. Un poste frontière l’a trouvée ; il ne sait pas encore ce que c’est.",
+    "en": "Himalaya, 1965. A plutonium probe watches the next valley. A border post found it, and does not know yet what it is."
+  },
+  "par": 150,
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 31.5 } },
+    { "specialist": "sapper", "start": { "level": 0, "x": 3.5, "y": 32 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "name": "post", "shape": { "x": 22, "y": 8, "width": 8, "height": 6 }, "floor": "wood" },
+        { "name": "sheepfold", "shape": { "x": 34, "y": 19, "width": 8, "height": 5 }, "floor": "dirt" }
+      ],
+      "surfaces": [{ "kind": "dirt", "shape": { "x": 0, "y": 15, "width": 50, "height": 3 } }],
+      "doors": [
+        { "from": [25, 14], "to": [26.5, 14] },
+        { "from": [34, 21], "to": [34, 22.5] },
+        { "from": [30, 10], "to": [30, 11.5] },
+        { "from": [37, 19], "to": [38.5, 19] }
+      ],
+      "furniture": [
+        { "model": "big-rock", "x": 10, "y": 6, "turn": 0 },
+        { "model": "big-rock", "x": 14, "y": 10, "turn": 0 },
+        { "model": "big-rock", "x": 38, "y": 6, "turn": 0 },
+        { "model": "big-rock", "x": 44, "y": 9, "turn": 1 },
+        { "model": "big-rock", "x": 10, "y": 25, "turn": 0 },
+        { "model": "big-rock", "x": 17, "y": 22, "turn": 0 },
+        { "model": "big-rock", "x": 28, "y": 25, "turn": 0 },
+        { "model": "big-rock", "x": 45, "y": 26, "turn": 0 },
+        { "model": "pagoda", "x": 6, "y": 11, "turn": 0 },
+        { "model": "stone-lantern", "x": 9, "y": 14, "turn": 0 },
+        { "model": "stone-lantern", "x": 12, "y": 19, "turn": 0 },
+        { "model": "flag", "x": 21, "y": 14.8, "turn": 0 },
+        { "model": "llama", "x": 36, "y": 27, "turn": 0 },
+        { "model": "llama", "x": 40, "y": 28, "turn": 0 },
+        { "model": "tent", "x": 33, "y": 11, "turn": 0 },
+        { "model": "sandbags", "x": 20, "y": 12, "turn": 1 },
+        { "model": "antenna", "x": 33, "y": 6.5, "turn": 0 },
+        { "model": "jeep", "x": 41, "y": 16.5, "turn": 1 },
+        { "model": "bunk", "x": 27.4, "y": 8.6, "turn": 0 },
+        { "model": "stove", "x": 22.55, "y": 12.55, "turn": 3 },
+        { "model": "metal-shelf", "x": 41.6, "y": 20.25, "turn": 1 },
+        { "model": "snowy-pine", "x": 24, "y": 27, "turn": 3 },
+        { "model": "snowy-pine", "x": 24, "y": 32, "turn": 1 },
+        { "model": "snowy-pine", "x": 15.5, "y": 26, "turn": 0 },
+        { "model": "snowy-pine", "x": 44, "y": 2, "turn": 2 },
+        { "model": "snowy-pine", "x": 2, "y": 12, "turn": 0 },
+        { "model": "snowy-pine", "x": 48, "y": 25.5, "turn": 3 },
+        { "model": "snowy-pine", "x": 3.5, "y": 25.5, "turn": 0 },
+        { "model": "snowy-pine", "x": 30, "y": 29, "turn": 0 },
+        { "model": "snowy-pine", "x": 7.5, "y": 19.5, "turn": 3 },
+        { "model": "snowy-pine", "x": 23, "y": 5.5, "turn": 1 },
+        { "model": "snowy-pine", "x": 5.5, "y": 32, "turn": 0 },
+        { "model": "snowy-pine", "x": 3.5, "y": 29, "turn": 2 },
+        { "model": "snowy-pine", "x": 13.5, "y": 30.5, "turn": 2 },
+        { "model": "snowy-pine", "x": 24.5, "y": 23.5, "turn": 1 },
+        { "model": "snowy-pine", "x": 7, "y": 5.5, "turn": 2 },
+        { "model": "snowy-pine", "x": 2, "y": 23, "turn": 0 },
+        { "model": "rock", "x": 10, "y": 20, "turn": 3 },
+        { "model": "rock", "x": 14, "y": 3.5, "turn": 1 },
+        { "model": "rock", "x": 29, "y": 1.5, "turn": 1 },
+        { "model": "rock", "x": 44.5, "y": 31, "turn": 2 },
+        { "model": "rock", "x": 1.5, "y": 14, "turn": 1 },
+        { "model": "rock", "x": 1.5, "y": 6.5, "turn": 0 },
+        { "model": "rock", "x": 19.5, "y": 27, "turn": 0 },
+        { "model": "rock", "x": 26.5, "y": 5, "turn": 3 },
+        { "model": "rock", "x": 14, "y": 23, "turn": 0 },
+        { "model": "rock", "x": 39, "y": 1.5, "turn": 2 },
+        { "model": "rock", "x": 9.5, "y": 3.5, "turn": 1 },
+        { "model": "rock", "x": 10.5, "y": 10.5, "turn": 2 },
+        { "model": "snowdrift", "x": 4.5, "y": 23.5, "turn": 2 },
+        { "model": "snowdrift", "x": 13.5, "y": 28.5, "turn": 2 },
+        { "model": "snowdrift", "x": 35, "y": 32.5, "turn": 3 },
+        { "model": "snowdrift", "x": 31.5, "y": 1.5, "turn": 0 },
+        { "model": "snowdrift", "x": 32.5, "y": 31, "turn": 1 },
+        { "model": "snowdrift", "x": 2.5, "y": 20, "turn": 3 },
+        { "model": "snowdrift", "x": 27, "y": 29, "turn": 2 },
+        { "model": "snowdrift", "x": 19.5, "y": 2, "turn": 2 },
+        { "model": "snowdrift", "x": 26.5, "y": 21.5, "turn": 1 },
+        { "model": "snowdrift", "x": 19, "y": 32.5, "turn": 0 },
+        { "model": "big-rock", "x": 4.5, "y": 2.5, "turn": 0 },
+        { "model": "big-rock", "x": 41.5, "y": 5, "turn": 3 },
+        { "model": "big-rock", "x": 48.5, "y": 29, "turn": 3 },
+        { "model": "big-rock", "x": 22.5, "y": 2.5, "turn": 3 }
+      ]
+    }
+  ],
+  "guards": [
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 8, "y": 16.5, "wait": 2 }, { "level": 0, "x": 44, "y": 14.3, "wait": 2 }],
+      "followers": 0
+    },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 27, "y": 15.5, "wait": 0, "facing": 90 }], "followers": 0 },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 18, "y": 6, "wait": 2 },
+        { "level": 0, "x": 18, "y": 19, "wait": 2 },
+        { "level": 0, "x": 31, "y": 20, "wait": 2 }
+      ],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 32.5, "y": 17.8, "wait": 2 },
+        { "level": 0, "x": 32.5, "y": 24.5, "wait": 2 },
+        { "level": 0, "x": 43.5, "y": 24.5, "wait": 2 }
+      ],
+      "followers": 0
+    },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 24, "y": 11.5, "wait": 5, "facing": 0 }, { "level": 0, "x": 32, "y": 13.8, "wait": 5, "facing": 90 }],
+      "followers": 0
+    }
+  ],
+  "alarms": [{ "level": 0, "x": 23.5, "y": 15.3 }],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Récupérer la sonde", "en": "Recover the probe" },
+      "optional": false,
+      "item": "vial",
+      "at": { "level": 0, "x": 40.6, "y": 22.6 }
+    },
+    {
+      "kind": "destroy",
+      "name": { "fr": "Détruire leur radio", "en": "Destroy their radio" },
+      "optional": true,
+      "target": { "level": 0, "x": 24.5, "y": 9.5, "model": "radio", "turn": 0 }
+    },
+    { "kind": "quiet", "name": { "fr": "Aucune alarme", "en": "No alarm" }, "optional": true }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 45, "y": 1, "width": 4.5, "height": 4.5 } }
+}

@@ -227,7 +227,7 @@
   "era": "cold-war",
   "ground": "grass",
   "light": "night",
-  "rank": 3,
+  "rank": 24,
   "par": 150,
   "extraction": { "level": 0, "shape": { "x": 1.5, "y": 14, "width": 3, "height": 5 } }
 }

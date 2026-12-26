@@ -1,0 +1,167 @@
+{
+  "format": 1,
+  "id": "mandalay",
+  "name": { "fr": "Le monastère de Mandalay", "en": "The Mandalay monastery" },
+  "era": "1943",
+  "ground": "dirt",
+  "light": "dusk",
+  "width": 48,
+  "height": 36,
+  "rank": 78,
+  "briefing": {
+    "fr": "Mandalay, 1943. Un pilote abattu se cache derrière les pagodes. Rejoins-le, puis volez les cartes de l’officier qui le cherche.",
+    "en": "Mandalay, 1943. A downed pilot hides behind the pagodas. Reach him, then steal the maps of the officer hunting him."
+  },
+  "par": 210,
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 3 } },
+    { "specialist": "spy", "start": { "level": 0, "x": 2, "y": 5 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "name": "hall of monks", "shape": { "x": 20, "y": 10, "width": 8, "height": 7 }, "floor": "tile" },
+        { "name": "officer’s room", "shape": { "x": 13, "y": 16, "width": 7, "height": 6 }, "floor": "wood" }
+      ],
+      "walls": [
+        { "from": [8, 6], "to": [40, 6] },
+        { "from": [40, 6], "to": [40, 28] },
+        { "from": [40, 28], "to": [8, 28] },
+        { "from": [8, 28], "to": [8, 6] }
+      ],
+      "doors": [
+        { "from": [22, 28], "to": [26, 28] },
+        { "from": [8, 10], "to": [8, 11.5] },
+        { "from": [40, 20], "to": [40, 21.5] },
+        { "from": [28, 13], "to": [28, 14.5] },
+        { "from": [17, 22], "to": [18.5, 22] }
+      ],
+      "furniture": [
+        { "model": "pagoda", "x": 13, "y": 10.5, "turn": 0 },
+        { "model": "pagoda", "x": 34, "y": 10, "turn": 0 },
+        { "model": "pagoda", "x": 35, "y": 23.5, "turn": 0 },
+        { "model": "pagoda", "x": 28, "y": 23, "turn": 0 },
+        { "model": "buddha", "x": 24, "y": 20, "turn": 0 },
+        { "model": "stone-lantern", "x": 21, "y": 24, "turn": 0 },
+        { "model": "stone-lantern", "x": 27, "y": 25.7, "turn": 0 },
+        { "model": "stone-lantern", "x": 20, "y": 19, "turn": 0 },
+        { "model": "stone-lantern", "x": 31, "y": 14, "turn": 0 },
+        { "model": "column", "x": 31, "y": 19, "turn": 0 },
+        { "model": "column", "x": 31, "y": 22, "turn": 0 },
+        { "model": "bamboo", "x": 10, "y": 26, "turn": 0 },
+        { "model": "bamboo", "x": 38, "y": 14, "turn": 0 },
+        { "model": "jeep", "x": 24, "y": 31.5, "turn": 1 },
+        { "model": "tent", "x": 6, "y": 32, "turn": 0 },
+        { "model": "jars", "x": 29.5, "y": 9, "turn": 0 },
+        { "model": "jars", "x": 21.45, "y": 10.5, "turn": 0 },
+        { "model": "column", "x": 24.05, "y": 10.6, "turn": 0 },
+        { "model": "stone-lantern", "x": 26.65, "y": 10.5, "turn": 0 },
+        { "model": "jars", "x": 24.7, "y": 16.5, "turn": 2 },
+        { "model": "jars", "x": 26.35, "y": 16.5, "turn": 2 },
+        { "model": "stone-lantern", "x": 20.5, "y": 12.45, "turn": 3 },
+        { "model": "column", "x": 20.6, "y": 13.35, "turn": 3 },
+        { "model": "column", "x": 20.6, "y": 15.25, "turn": 3 },
+        { "model": "stone-lantern", "x": 20.5, "y": 16.2, "turn": 3 },
+        { "model": "column", "x": 24.5, "y": 14, "turn": 1 },
+        { "model": "column", "x": 22.5, "y": 14, "turn": 2 },
+        { "model": "plant", "x": 15.35, "y": 16.4, "turn": 0 },
+        { "model": "board", "x": 16.65, "y": 16.3, "turn": 0 },
+        { "model": "shelf", "x": 14.25, "y": 21.65, "turn": 2 },
+        { "model": "lockers", "x": 13.4, "y": 19.25, "turn": 3 },
+        { "model": "desk", "x": 17, "y": 18.5, "turn": 2 },
+        { "model": "palm", "x": 17.5, "y": 29.5, "turn": 0 },
+        { "model": "palm", "x": 33.5, "y": 19.5, "turn": 1 },
+        { "model": "palm", "x": 27.5, "y": 3.5, "turn": 0 },
+        { "model": "palm", "x": 47, "y": 9.5, "turn": 1 },
+        { "model": "palm", "x": 24.5, "y": 35, "turn": 2 },
+        { "model": "palm", "x": 2, "y": 11.5, "turn": 3 },
+        { "model": "tree", "x": 2, "y": 24, "turn": 1 },
+        { "model": "tree", "x": 19, "y": 24, "turn": 1 },
+        { "model": "tree", "x": 5.5, "y": 6, "turn": 2 },
+        { "model": "tree", "x": 45, "y": 11, "turn": 0 },
+        { "model": "tree", "x": 10, "y": 10.5, "turn": 0 },
+        { "model": "tree", "x": 36, "y": 15, "turn": 3 },
+        { "model": "bush", "x": 4.5, "y": 13.5, "turn": 2 },
+        { "model": "bush", "x": 1, "y": 7, "turn": 1 },
+        { "model": "bush", "x": 11, "y": 29.5, "turn": 3 },
+        { "model": "bush", "x": 29, "y": 2, "turn": 0 },
+        { "model": "bush", "x": 46.5, "y": 2.5, "turn": 0 },
+        { "model": "bush", "x": 33.5, "y": 15, "turn": 0 },
+        { "model": "bush", "x": 14.5, "y": 29.5, "turn": 3 },
+        { "model": "bush", "x": 21.5, "y": 4, "turn": 3 },
+        { "model": "stone-lantern", "x": 16.5, "y": 13, "turn": 0 },
+        { "model": "stone-lantern", "x": 13.5, "y": 2, "turn": 0 },
+        { "model": "stone-lantern", "x": 46, "y": 16.5, "turn": 1 },
+        { "model": "stone-lantern", "x": 18, "y": 9, "turn": 1 },
+        { "model": "bamboo", "x": 44.5, "y": 25, "turn": 0 },
+        { "model": "bamboo", "x": 11.5, "y": 3, "turn": 1 },
+        { "model": "bamboo", "x": 44, "y": 4, "turn": 2 },
+        { "model": "bamboo", "x": 36.5, "y": 19.5, "turn": 2 },
+        { "model": "bamboo", "x": 10, "y": 34.5, "turn": 3 },
+        { "model": "jars", "x": 44, "y": 20.5, "turn": 0 },
+        { "model": "jars", "x": 1, "y": 16.5, "turn": 2 },
+        { "model": "jars", "x": 31, "y": 1, "turn": 1 },
+        { "model": "jars", "x": 23, "y": 26, "turn": 2 },
+        { "model": "rock", "x": 39, "y": 1.5, "turn": 2 },
+        { "model": "rock", "x": 27.5, "y": 29.5, "turn": 1 },
+        { "model": "rock", "x": 45.5, "y": 33, "turn": 0 }
+      ]
+    }
+  ],
+  "guards": [
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 24, "y": 29.5, "wait": 0, "facing": 90 }], "followers": 0 },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 11, "y": 24, "wait": 2 }, { "level": 0, "x": 11, "y": 14, "wait": 2 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 30, "y": 26, "wait": 2 }, { "level": 0, "x": 30, "y": 11.5, "wait": 2 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 38, "y": 8, "wait": 2 },
+        { "level": 0, "x": 30.5, "y": 7.5, "wait": 2 },
+        { "level": 0, "x": 16.5, "y": 7.5, "wait": 2 }
+      ],
+      "followers": 0
+    },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 16, "y": 20, "wait": 5, "facing": 90 }, { "level": 0, "x": 21, "y": 22, "wait": 5, "facing": 0 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 42.5, "y": 32, "wait": 2 }, { "level": 0, "x": 42.5, "y": 5, "wait": 2 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 14, "y": 31.5, "wait": 2 }, { "level": 0, "x": 36, "y": 31.5, "wait": 2 }],
+      "followers": 0
+    }
+  ],
+  "alarms": [{ "level": 0, "x": 22, "y": 23 }],
+  "objectives": [
+    {
+      "kind": "reach",
+      "name": { "fr": "Retrouver le pilote", "en": "Find the pilot" },
+      "optional": false,
+      "level": 0,
+      "shape": { "x": 36.5, "y": 16, "width": 2.5, "height": 3 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Voler les cartes", "en": "Steal the maps" },
+      "optional": false,
+      "item": "blueprints",
+      "at": { "level": 0, "x": 14.4, "y": 17.6 }
+    },
+    { "kind": "quiet", "name": { "fr": "Aucune alarme", "en": "No alarm" }, "optional": true }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 1.5, "y": 18, "width": 4.5, "height": 4.5 } }
+}

@@ -14,10 +14,10 @@ const LEAST_GAP = 0.25
 const REPLAY_MS = 30_000
 const STUDY_SECONDS = 300
 
-const PARTS = 4
+const PARTS = 8
 
 // Split among several files, which the tests run at the same time.
-export const proveMissions = (part: 0 | 1 | 2 | 3) =>
+export const proveMissions = (part: number) =>
   describe.each(MISSIONS.filter((_, i) => i % PARTS === part).map((mission) => [mission.id, mission] as const))('%s', (id, json) => {
     it('can be played', () => expect(missionProblems(json)).toEqual([]), REPLAY_MS)
 

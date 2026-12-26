@@ -1,0 +1,144 @@
+{
+  "format": 1,
+  "id": "berbera",
+  "name": { "fr": "Le radar de Berbera", "en": "The Berbera radar" },
+  "era": "cold-war",
+  "ground": "sand",
+  "light": "night",
+  "width": 50,
+  "height": 32,
+  "rank": 52,
+  "briefing": {
+    "fr": "Somalie, 1977. Les alliances changent cette semaine ; le radar, lui, n’a pas encore choisi. Décide pour lui.",
+    "en": "Somalia, 1977. Alliances change this week; the radar has not chosen yet. Decide for it."
+  },
+  "par": 180,
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 2 } },
+    { "specialist": "sapper", "start": { "level": 0, "x": 3.5, "y": 1.5 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "name": "radar post", "shape": { "x": 28, "y": 7, "width": 8, "height": 6 }, "floor": "metal" },
+        { "name": "quarters", "shape": { "x": 12, "y": 8, "width": 8, "height": 6 }, "floor": "wood" }
+      ],
+      "surfaces": [
+        { "kind": "water", "shape": { "x": 0, "y": 31, "width": 50, "height": 1 } },
+        { "kind": "water", "shape": { "x": 0, "y": 27, "width": 22, "height": 4 } },
+        { "kind": "water", "shape": { "x": 26, "y": 27, "width": 24, "height": 4 } },
+        { "kind": "wood", "shape": { "x": 22, "y": 26, "width": 4, "height": 5 } },
+        { "kind": "road", "shape": { "x": 0, "y": 19, "width": 50, "height": 3 } }
+      ],
+      "doors": [{ "from": [28, 9], "to": [28, 10.5] }, { "from": [31, 13], "to": [32.5, 13] }, { "from": [15, 14], "to": [16.5, 14] }],
+      "furniture": [
+        { "model": "boat", "x": 28, "y": 29, "turn": 1 },
+        { "model": "tank", "x": 40, "y": 20.5, "turn": 1 },
+        { "model": "armoured", "x": 14, "y": 20.5, "turn": 1 },
+        { "model": "dromedary", "x": 8, "y": 24, "turn": 0 },
+        { "model": "dromedary", "x": 36, "y": 24, "turn": 0 },
+        { "model": "round-hut", "x": 6, "y": 13, "turn": 0 },
+        { "model": "round-hut", "x": 43, "y": 24, "turn": 0 },
+        { "model": "field-gun", "x": 40, "y": 15, "turn": 2 },
+        { "model": "antenna", "x": 25, "y": 6, "turn": 0 },
+        { "model": "generator", "x": 38, "y": 9, "turn": 0 },
+        { "model": "tank-fuel", "x": 44, "y": 9, "turn": 0 },
+        { "model": "sandbags", "x": 25, "y": 15, "turn": 0 },
+        { "model": "sandbags", "x": 36, "y": 16, "turn": 0 },
+        { "model": "crate-stack", "x": 22, "y": 10, "turn": 1 },
+        { "model": "acacia", "x": 20, "y": 16, "turn": 0 },
+        { "model": "fuse-box", "x": 29.1, "y": 7.4, "turn": 0 },
+        { "model": "stove", "x": 12.7, "y": 8.55, "turn": 0 },
+        { "model": "bunk", "x": 14.2, "y": 8.6, "turn": 0 },
+        { "model": "bunk", "x": 17.1, "y": 8.6, "turn": 0 },
+        { "model": "bunk", "x": 19.4, "y": 12.75, "turn": 1 },
+        { "model": "stove", "x": 13.15, "y": 13.45, "turn": 2 },
+        { "model": "lockers", "x": 12.4, "y": 10.95, "turn": 3 },
+        { "model": "big-table", "x": 15, "y": 10.5, "turn": 0 },
+        { "model": "acacia", "x": 34, "y": 23, "turn": 1 },
+        { "model": "acacia", "x": 46.5, "y": 15, "turn": 3 },
+        { "model": "acacia", "x": 44, "y": 15, "turn": 1 },
+        { "model": "acacia", "x": 42, "y": 14, "turn": 1 },
+        { "model": "acacia", "x": 1.5, "y": 9.5, "turn": 3 },
+        { "model": "acacia", "x": 2.5, "y": 17, "turn": 1 },
+        { "model": "acacia", "x": 33, "y": 3, "turn": 3 },
+        { "model": "acacia", "x": 24.5, "y": 27.5, "turn": 1 },
+        { "model": "rock", "x": 20, "y": 3.5, "turn": 2 },
+        { "model": "rock", "x": 9.5, "y": 7.5, "turn": 2 },
+        { "model": "rock", "x": 49, "y": 8, "turn": 0 },
+        { "model": "rock", "x": 21.5, "y": 5.5, "turn": 3 },
+        { "model": "rock", "x": 1.5, "y": 14, "turn": 0 },
+        { "model": "rock", "x": 38, "y": 1, "turn": 0 },
+        { "model": "rock", "x": 18.5, "y": 26, "turn": 2 },
+        { "model": "rock", "x": 17.5, "y": 23, "turn": 1 },
+        { "model": "rock", "x": 26, "y": 10, "turn": 1 },
+        { "model": "bush", "x": 25.5, "y": 1.5, "turn": 2 },
+        { "model": "bush", "x": 5, "y": 2.5, "turn": 2 },
+        { "model": "bush", "x": 17, "y": 3.5, "turn": 0 },
+        { "model": "bush", "x": 9, "y": 15, "turn": 1 },
+        { "model": "bush", "x": 2.5, "y": 5.5, "turn": 1 },
+        { "model": "bush", "x": 30, "y": 22.5, "turn": 2 },
+        { "model": "crate", "x": 47.5, "y": 18, "turn": 1 },
+        { "model": "crate", "x": 4.5, "y": 5, "turn": 2 },
+        { "model": "crate", "x": 9, "y": 3.5, "turn": 2 },
+        { "model": "crate", "x": 16, "y": 26, "turn": 0 },
+        { "model": "crate", "x": 27.5, "y": 2.5, "turn": 3 },
+        { "model": "barrels", "x": 22.5, "y": 15.5, "turn": 3 },
+        { "model": "barrels", "x": 2.5, "y": 12, "turn": 2 },
+        { "model": "barrels", "x": 1, "y": 25, "turn": 1 },
+        { "model": "palm", "x": 23, "y": 7.5, "turn": 1 },
+        { "model": "palm", "x": 43, "y": 4.5, "turn": 0 },
+        { "model": "palm", "x": 22.5, "y": 2.5, "turn": 1 },
+        { "model": "palm", "x": 27, "y": 16, "turn": 0 },
+        { "model": "cactus", "x": 42.5, "y": 1.5, "turn": 0 },
+        { "model": "cactus", "x": 21.5, "y": 7.5, "turn": 1 },
+        { "model": "cactus", "x": 28.5, "y": 16, "turn": 1 }
+      ]
+    }
+  ],
+  "guards": [
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 5, "y": 17.5, "wait": 2 }, { "level": 0, "x": 45, "y": 17.5, "wait": 2 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 26, "y": 4.5, "wait": 2 },
+        { "level": 0, "x": 41, "y": 4.5, "wait": 2 },
+        { "level": 0, "x": 41, "y": 12.5, "wait": 2 }
+      ],
+      "followers": 0
+    },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 27, "y": 12, "wait": 0, "facing": 180 }], "followers": 0 },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 45, "y": 24.5, "wait": 2 }, { "level": 0, "x": 10, "y": 24.5, "wait": 2 }],
+      "followers": 0
+    },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 31, "y": 10, "wait": 5, "facing": 90 }, { "level": 0, "x": 33, "y": 14.8, "wait": 5, "facing": 90 }],
+      "followers": 0
+    }
+  ],
+  "alarms": [{ "level": 0, "x": 26.5, "y": 14.5 }],
+  "objectives": [
+    {
+      "kind": "destroy",
+      "name": { "fr": "Détruire le radar", "en": "Destroy the radar" },
+      "optional": false,
+      "target": { "level": 0, "x": 34, "y": 16.5, "model": "radar", "turn": 0 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre les codes", "en": "Take the codes" },
+      "optional": true,
+      "item": "codebook",
+      "at": { "level": 0, "x": 34.7, "y": 8.3 }
+    },
+    { "kind": "quiet", "name": { "fr": "Aucune alarme", "en": "No alarm" }, "optional": true }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 45, "y": 1, "width": 4.5, "height": 4 } }
+}

@@ -1,0 +1,198 @@
+{
+  "format": 1,
+  "id": "museum",
+  "name": { "fr": "La nuit au musée", "en": "A night at the museum" },
+  "era": "2020s",
+  "ground": "grass",
+  "light": "night",
+  "width": 50,
+  "height": 36,
+  "rank": 90,
+  "briefing": {
+    "fr": "Le tableau exposé est volé, le musée le sait et l’expose quand même. Rends-le à ses propriétaires.",
+    "en": "The painting on display is stolen, the museum knows it and shows it all the same. Give it back to its owners."
+  },
+  "par": 180,
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 2 } },
+    { "specialist": "spy", "start": { "level": 0, "x": 3.5, "y": 1.5 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "name": "west gallery", "shape": { "x": 9, "y": 9, "width": 10, "height": 9 }, "floor": "wood" },
+        { "name": "atrium", "shape": { "x": 19, "y": 13, "width": 12, "height": 11 }, "floor": "tile" },
+        { "name": "east gallery", "shape": { "x": 31, "y": 9, "width": 10, "height": 9 }, "floor": "wood" },
+        { "name": "rotunda", "shape": { "x": 20, "y": 5, "width": 10, "height": 8 }, "floor": "wood" }
+      ],
+      "surfaces": [
+        { "kind": "road", "shape": { "x": 0, "y": 30, "width": 50, "height": 4 } },
+        { "kind": "tile", "shape": { "x": 18, "y": 24, "width": 14, "height": 6 } }
+      ],
+      "doors": [
+        { "from": [23, 24], "to": [27, 24] },
+        { "from": [19, 15], "to": [19, 17] },
+        { "from": [31, 15], "to": [31, 17] },
+        { "from": [23, 13], "to": [27, 13] },
+        { "from": [35, 18], "to": [36.5, 18] },
+        { "from": [12, 9], "to": [13.5, 9] }
+      ],
+      "furniture": [
+        { "model": "statue", "x": 25, "y": 18, "turn": 0 },
+        { "model": "column", "x": 21, "y": 25.5, "turn": 0 },
+        { "model": "column", "x": 29, "y": 25.5, "turn": 0 },
+        { "model": "column", "x": 21, "y": 28.5, "turn": 0 },
+        { "model": "column", "x": 29, "y": 28.5, "turn": 0 },
+        { "model": "fountain", "x": 11, "y": 25, "turn": 0 },
+        { "model": "hedge", "x": 14, "y": 22, "turn": 0 },
+        { "model": "hedge", "x": 36, "y": 22, "turn": 0 },
+        { "model": "hedge", "x": 8, "y": 21, "turn": 0 },
+        { "model": "hedge", "x": 42, "y": 22, "turn": 0 },
+        { "model": "bus", "x": 12, "y": 31.3, "turn": 1 },
+        { "model": "bench", "x": 15, "y": 28, "turn": 0 },
+        { "model": "bench", "x": 35, "y": 28, "turn": 0 },
+        { "model": "lamppost", "x": 18, "y": 29.5, "turn": 0 },
+        { "model": "lamppost", "x": 33, "y": 29.5, "turn": 0 },
+        { "model": "buddha", "x": 25, "y": 7, "turn": 0 },
+        { "model": "idol", "x": 34, "y": 11, "turn": 0 },
+        { "model": "camera", "x": 32, "y": 24.5, "turn": 0 },
+        { "model": "camera", "x": 17.5, "y": 24.5, "turn": 0 },
+        { "model": "planter", "x": 22, "y": 20, "turn": 0 },
+        { "model": "planter", "x": 28, "y": 20, "turn": 0 },
+        { "model": "plant", "x": 10.3, "y": 9.4, "turn": 0 },
+        { "model": "plant", "x": 17.7, "y": 9.4, "turn": 0 },
+        { "model": "bench", "x": 18.6, "y": 11.55, "turn": 1 },
+        { "model": "plant", "x": 18.6, "y": 12.75, "turn": 1 },
+        { "model": "display-case", "x": 13.4, "y": 17.45, "turn": 2 },
+        { "model": "display-case", "x": 16.3, "y": 17.45, "turn": 2 },
+        { "model": "plant", "x": 9.4, "y": 11.1, "turn": 3 },
+        { "model": "display-case", "x": 9.55, "y": 12.3, "turn": 3 },
+        { "model": "plant", "x": 9.4, "y": 13.45, "turn": 3 },
+        { "model": "bench", "x": 9.4, "y": 14.7, "turn": 3 },
+        { "model": "plant", "x": 9.4, "y": 16.8, "turn": 3 },
+        { "model": "statue", "x": 17, "y": 15, "turn": 3 },
+        { "model": "display-case", "x": 14.5, "y": 13.5, "turn": 1 },
+        { "model": "plant", "x": 29.1, "y": 13.4, "turn": 0 },
+        { "model": "armchair", "x": 30.45, "y": 18.9, "turn": 1 },
+        { "model": "bench", "x": 29.3, "y": 23.6, "turn": 2 },
+        { "model": "sofa", "x": 19.55, "y": 19.55, "turn": 3 },
+        { "model": "armchair", "x": 19.55, "y": 21, "turn": 3 },
+        { "model": "armchair", "x": 19.55, "y": 22.85, "turn": 3 },
+        { "model": "planter", "x": 25, "y": 21, "turn": 0 },
+        { "model": "planter", "x": 25, "y": 15, "turn": 2 },
+        { "model": "bench", "x": 32.15, "y": 9.4, "turn": 0 },
+        { "model": "bench", "x": 33.95, "y": 9.4, "turn": 0 },
+        { "model": "bench", "x": 35.8, "y": 9.4, "turn": 0 },
+        { "model": "display-case", "x": 40.45, "y": 14.3, "turn": 1 },
+        { "model": "display-case", "x": 39.2, "y": 17.45, "turn": 2 },
+        { "model": "display-case", "x": 31.55, "y": 11.6, "turn": 3 },
+        { "model": "plant", "x": 31.4, "y": 13.25, "turn": 3 },
+        { "model": "statue", "x": 36.5, "y": 12.5, "turn": 2 },
+        { "model": "statue", "x": 37, "y": 16, "turn": 1 },
+        { "model": "plant", "x": 23.1, "y": 5.4, "turn": 0 },
+        { "model": "display-case", "x": 27.2, "y": 5.55, "turn": 0 },
+        { "model": "plant", "x": 29.6, "y": 5.7, "turn": 1 },
+        { "model": "display-case", "x": 29.45, "y": 6.9, "turn": 1 },
+        { "model": "display-case", "x": 29.45, "y": 8.6, "turn": 1 },
+        { "model": "plant", "x": 29.6, "y": 10.65, "turn": 1 },
+        { "model": "bench", "x": 20.4, "y": 8.5, "turn": 3 },
+        { "model": "plant", "x": 20.4, "y": 10.6, "turn": 3 },
+        { "model": "display-case", "x": 20.55, "y": 11.8, "turn": 3 },
+        { "model": "statue", "x": 22.5, "y": 10, "turn": 3 },
+        { "model": "statue", "x": 27.5, "y": 7.5, "turn": 0 },
+        { "model": "tree", "x": 40.5, "y": 27, "turn": 1 },
+        { "model": "tree", "x": 49, "y": 29.5, "turn": 0 },
+        { "model": "tree", "x": 44, "y": 28.5, "turn": 1 },
+        { "model": "tree", "x": 13, "y": 7.5, "turn": 0 },
+        { "model": "tree", "x": 7.5, "y": 9, "turn": 2 },
+        { "model": "tree", "x": 49, "y": 22.5, "turn": 0 },
+        { "model": "tree", "x": 7.5, "y": 19, "turn": 2 },
+        { "model": "tree", "x": 7.5, "y": 6, "turn": 0 },
+        { "model": "tree", "x": 45.5, "y": 9.5, "turn": 2 },
+        { "model": "tree", "x": 5, "y": 11.5, "turn": 3 },
+        { "model": "tree", "x": 33, "y": 26.5, "turn": 2 },
+        { "model": "tree", "x": 22.5, "y": 3.5, "turn": 2 },
+        { "model": "hedge", "x": 4.5, "y": 21, "turn": 2 },
+        { "model": "hedge", "x": 2.5, "y": 8, "turn": 2 },
+        { "model": "hedge", "x": 9.5, "y": 7, "turn": 3 },
+        { "model": "hedge", "x": 7, "y": 28.5, "turn": 0 },
+        { "model": "hedge", "x": 48.5, "y": 11.5, "turn": 2 },
+        { "model": "hedge", "x": 16.5, "y": 20, "turn": 1 },
+        { "model": "bush", "x": 45.5, "y": 1.5, "turn": 0 },
+        { "model": "bush", "x": 32.5, "y": 22.5, "turn": 1 },
+        { "model": "bush", "x": 5, "y": 25, "turn": 2 },
+        { "model": "bush", "x": 26, "y": 2.5, "turn": 2 },
+        { "model": "bush", "x": 47.5, "y": 8.5, "turn": 0 },
+        { "model": "bush", "x": 48.5, "y": 18.5, "turn": 3 },
+        { "model": "bush", "x": 49, "y": 1.5, "turn": 2 },
+        { "model": "bush", "x": 12.5, "y": 19.5, "turn": 0 },
+        { "model": "bench", "x": 1.5, "y": 17, "turn": 3 },
+        { "model": "bench", "x": 11, "y": 28.5, "turn": 0 },
+        { "model": "bench", "x": 49, "y": 14, "turn": 3 },
+        { "model": "statue", "x": 1.5, "y": 25.5, "turn": 1 },
+        { "model": "statue", "x": 45.5, "y": 22.5, "turn": 3 }
+      ]
+    }
+  ],
+  "guards": [
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 25, "y": 26, "wait": 0, "facing": 90 }], "followers": 0 },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 22, "y": 22, "wait": 3 }, { "level": 0, "x": 22, "y": 15, "wait": 3 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 12, "y": 16, "wait": 3 }, { "level": 0, "x": 28, "y": 16, "wait": 3 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 34, "y": 16.5, "wait": 2 }, { "level": 0, "x": 39, "y": 12, "wait": 2 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 6.5, "y": 26, "wait": 2 },
+        { "level": 0, "x": 6.5, "y": 5, "wait": 2 },
+        { "level": 0, "x": 17, "y": 3.5, "wait": 2 }
+      ],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 44, "y": 5, "wait": 2 }, { "level": 0, "x": 44, "y": 26, "wait": 2 }],
+      "followers": 0
+    },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 27, "y": 11, "wait": 5, "facing": 270 }, { "level": 0, "x": 27, "y": 21, "wait": 5, "facing": 90 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 33.5, "y": 3, "wait": 3 }, { "level": 0, "x": 33.5, "y": 6.5, "wait": 3 }],
+      "followers": 0
+    }
+  ],
+  "alarms": [{ "level": 0, "x": 29.8, "y": 21.8 }],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Décrocher le tableau", "en": "Take the painting down" },
+      "optional": false,
+      "item": "painting",
+      "at": { "level": 0, "x": 21.5, "y": 6.5 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Rendre aussi le masque", "en": "Give the mask back too" },
+      "optional": true,
+      "item": "mask",
+      "at": { "level": 0, "x": 40, "y": 10.2 }
+    },
+    { "kind": "quiet", "name": { "fr": "Aucune alarme", "en": "No alarm" }, "optional": true }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 44.5, "y": 30.5, "width": 4.5, "height": 4.5 } }
+}

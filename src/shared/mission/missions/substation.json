@@ -1,0 +1,147 @@
+{
+  "format": 1,
+  "id": "substation",
+  "name": { "fr": "Le poste électrique", "en": "The substation" },
+  "era": "2020s",
+  "ground": "dirt",
+  "light": "night",
+  "width": 44,
+  "height": 32,
+  "rank": 71,
+  "briefing": {
+    "fr": "Un quartier général privé a sa propre ligne à haute tension. Deux transformateurs, et la nuit devient ta complice.",
+    "en": "A private headquarters has its own high voltage line. Two transformers, and the night is on your side."
+  },
+  "par": 240,
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 30.5 } },
+    { "specialist": "sapper", "start": { "level": 0, "x": 3.5, "y": 31 } }
+  ],
+  "levels": [
+    {
+      "rooms": [{ "name": "relay room", "shape": { "x": 28, "y": 18, "width": 6, "height": 5 }, "floor": "metal" }],
+      "surfaces": [
+        { "kind": "concrete", "shape": { "x": 12, "y": 7, "width": 22, "height": 15 } },
+        { "kind": "road", "shape": { "x": 0, "y": 27, "width": 44, "height": 3 } }
+      ],
+      "fences": [
+        { "from": [10, 5], "to": [36, 5] },
+        { "from": [36, 5], "to": [36, 24] },
+        { "from": [36, 24], "to": [10, 24] },
+        { "from": [10, 24], "to": [10, 5] }
+      ],
+      "doors": [{ "from": [20, 24], "to": [24, 24] }, { "from": [28, 19], "to": [28, 20.5] }],
+      "furniture": [
+        { "model": "transformer", "x": 20, "y": 10, "turn": 0 },
+        { "model": "transformer", "x": 25, "y": 10, "turn": 0 },
+        { "model": "transformer", "x": 15, "y": 15, "turn": 0 },
+        { "model": "fuse-box", "x": 23, "y": 14, "turn": 0 },
+        { "model": "fuse-box", "x": 25, "y": 14, "turn": 0 },
+        { "model": "cable-reel", "x": 13, "y": 20, "turn": 0 },
+        { "model": "cable-reel", "x": 31, "y": 15, "turn": 0 },
+        { "model": "antenna", "x": 32, "y": 9, "turn": 0 },
+        { "model": "hvac", "x": 26, "y": 16.5, "turn": 0 },
+        { "model": "van", "x": 16, "y": 21, "turn": 1 },
+        { "model": "pipes", "x": 19, "y": 13.3, "turn": 0 },
+        { "model": "camera", "x": 11, "y": 23, "turn": 0 },
+        { "model": "camera", "x": 35, "y": 6, "turn": 0 },
+        { "model": "generator", "x": 31, "y": 12, "turn": 0 },
+        { "model": "barrier", "x": 22, "y": 25.3, "turn": 0 },
+        { "model": "satellite-dish", "x": 38, "y": 12, "turn": 0 },
+        { "model": "cabinet", "x": 29.45, "y": 18.4, "turn": 0 },
+        { "model": "console", "x": 32.2, "y": 18.6, "turn": 0 },
+        { "model": "fuse-box", "x": 33.6, "y": 21.45, "turn": 1 },
+        { "model": "servers", "x": 29.95, "y": 22.4, "turn": 2 },
+        { "model": "tree", "x": 6, "y": 20, "turn": 3 },
+        { "model": "tree", "x": 43, "y": 8, "turn": 0 },
+        { "model": "tree", "x": 39.5, "y": 10.5, "turn": 3 },
+        { "model": "tree", "x": 11.5, "y": 26, "turn": 1 },
+        { "model": "tree", "x": 42.5, "y": 9.5, "turn": 2 },
+        { "model": "tree", "x": 19.5, "y": 1, "turn": 2 },
+        { "model": "tree", "x": 32, "y": 1.5, "turn": 2 },
+        { "model": "tree", "x": 19, "y": 18.5, "turn": 1 },
+        { "model": "bush", "x": 4.5, "y": 18, "turn": 3 },
+        { "model": "bush", "x": 1, "y": 9.5, "turn": 0 },
+        { "model": "bush", "x": 41, "y": 31, "turn": 3 },
+        { "model": "bush", "x": 40.5, "y": 4, "turn": 0 },
+        { "model": "bush", "x": 4.5, "y": 14.5, "turn": 2 },
+        { "model": "bush", "x": 1, "y": 16.5, "turn": 3 },
+        { "model": "bush", "x": 13.5, "y": 31, "turn": 0 },
+        { "model": "bush", "x": 20.5, "y": 20.5, "turn": 2 },
+        { "model": "bush", "x": 23.5, "y": 1, "turn": 3 },
+        { "model": "bush", "x": 33, "y": 26, "turn": 0 },
+        { "model": "bush", "x": 12, "y": 16, "turn": 0 },
+        { "model": "bush", "x": 25, "y": 26, "turn": 1 },
+        { "model": "rock", "x": 38, "y": 20.5, "turn": 1 },
+        { "model": "rock", "x": 43, "y": 3, "turn": 2 },
+        { "model": "rock", "x": 39.5, "y": 6, "turn": 1 },
+        { "model": "rock", "x": 4.5, "y": 7.5, "turn": 0 },
+        { "model": "rock", "x": 35.5, "y": 1.5, "turn": 0 },
+        { "model": "rock", "x": 24, "y": 19, "turn": 2 },
+        { "model": "cable-reel", "x": 3.5, "y": 10, "turn": 1 },
+        { "model": "cable-reel", "x": 29, "y": 1.5, "turn": 1 },
+        { "model": "cable-reel", "x": 2.5, "y": 20, "turn": 1 },
+        { "model": "cable-reel", "x": 11, "y": 1.5, "turn": 2 },
+        { "model": "crate", "x": 43, "y": 19.5, "turn": 0 },
+        { "model": "crate", "x": 37.5, "y": 8, "turn": 0 },
+        { "model": "crate", "x": 3.5, "y": 24, "turn": 2 },
+        { "model": "crate", "x": 39, "y": 23, "turn": 1 },
+        { "model": "fuse-box", "x": 8.5, "y": 6, "turn": 3 },
+        { "model": "fuse-box", "x": 41.5, "y": 14, "turn": 3 }
+      ]
+    }
+  ],
+  "guards": [
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 22, "y": 26, "wait": 0, "facing": 90 }], "followers": 0 },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 11.5, "y": 12.5, "wait": 2 }, { "level": 0, "x": 34.3, "y": 13.3, "wait": 2 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 22, "y": 21, "wait": 2 }, { "level": 0, "x": 22, "y": 16.3, "wait": 2 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 7.5, "y": 24.5, "wait": 2 },
+        { "level": 0, "x": 7.5, "y": 3, "wait": 2 },
+        { "level": 0, "x": 39, "y": 3, "wait": 2 }
+      ],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 34.5, "y": 16.8, "wait": 2 },
+        { "level": 0, "x": 34.5, "y": 7, "wait": 2 },
+        { "level": 0, "x": 12, "y": 7, "wait": 2 }
+      ],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 40.5, "y": 8, "wait": 2 }, { "level": 0, "x": 40.5, "y": 25.5, "wait": 2 }],
+      "followers": 0
+    }
+  ],
+  "alarms": [{ "level": 0, "x": 27, "y": 22 }],
+  "objectives": [
+    {
+      "kind": "destroy",
+      "name": { "fr": "Détruire le transformateur ouest", "en": "Destroy the western transformer" },
+      "optional": false,
+      "target": { "level": 0, "x": 15, "y": 10, "model": "transformer", "turn": 0 }
+    },
+    {
+      "kind": "destroy",
+      "name": { "fr": "Détruire le transformateur est", "en": "Destroy the eastern transformer" },
+      "optional": false,
+      "target": { "level": 0, "x": 29, "y": 9.8, "model": "transformer", "turn": 1 }
+    },
+    { "kind": "quiet", "name": { "fr": "Aucune alarme", "en": "No alarm" }, "optional": true }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 1, "y": 1, "width": 4.5, "height": 4.5 } }
+}

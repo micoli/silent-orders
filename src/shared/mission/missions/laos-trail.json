@@ -1,0 +1,157 @@
+{
+  "format": 1,
+  "id": "laos-trail",
+  "name": { "fr": "La piste sous les arbres", "en": "The trail under the trees" },
+  "era": "cold-war",
+  "ground": "grass",
+  "light": "day",
+  "width": 58,
+  "height": 32,
+  "rank": 6,
+  "briefing": {
+    "fr": "Laos, 1969. Une route que personne n’a dessinée sur les cartes. Compte les camions, détruis la réserve, ne laisse pas de traces.",
+    "en": "Laos, 1969. A road nobody drew on the maps. Count the trucks, destroy the dump, leave no trace."
+  },
+  "par": 150,
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 29.5 } },
+    { "specialist": "sapper", "start": { "level": 0, "x": 3, "y": 30.5 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "name": "dump", "shape": { "x": 27, "y": 21, "width": 7, "height": 5 }, "floor": "concrete" },
+        { "name": "relay", "shape": { "x": 46, "y": 8, "width": 6, "height": 5 }, "floor": "wood" }
+      ],
+      "surfaces": [
+        { "kind": "dirt", "shape": { "x": 0, "y": 14, "width": 58, "height": 4 } },
+        { "kind": "water", "shape": { "x": 38, "y": 0, "width": 4, "height": 14 } },
+        { "kind": "water", "shape": { "x": 38, "y": 18, "width": 4, "height": 14 } },
+        { "kind": "dirt", "shape": { "x": 26, "y": 19, "width": 10, "height": 8 } }
+      ],
+      "doors": [{ "from": [29, 21], "to": [30.5, 21] }, { "from": [48, 13], "to": [49.5, 13] }],
+      "furniture": [
+        { "model": "truck", "x": 14, "y": 15.5, "turn": 1 },
+        { "model": "truck", "x": 24, "y": 16.5, "turn": 1 },
+        { "model": "truck", "x": 48, "y": 16.3, "turn": 1 },
+        { "model": "bamboo", "x": 8, "y": 12, "turn": 0 },
+        { "model": "bamboo", "x": 19, "y": 12, "turn": 0 },
+        { "model": "bamboo", "x": 33, "y": 12, "turn": 0 },
+        { "model": "bamboo", "x": 44, "y": 21, "turn": 0 },
+        { "model": "tent", "x": 10, "y": 23, "turn": 0 },
+        { "model": "stilt-house", "x": 20, "y": 6, "turn": 0 },
+        { "model": "fuel-drums", "x": 24.5, "y": 22, "turn": 0 },
+        { "model": "sandbags", "x": 36.5, "y": 13, "turn": 1 },
+        { "model": "sandbags", "x": 43.5, "y": 19, "turn": 1 },
+        { "model": "hut", "x": 51, "y": 24, "turn": 0 },
+        { "model": "generator", "x": 45, "y": 14.5, "turn": 0 },
+        { "model": "scooter", "x": 33, "y": 19, "turn": 0 },
+        { "model": "sacks", "x": 32.85, "y": 21.45, "turn": 0 },
+        { "model": "sacks", "x": 33.55, "y": 24.05, "turn": 1 },
+        { "model": "metal-shelf", "x": 28.3, "y": 25.6, "turn": 2 },
+        { "model": "metal-shelf", "x": 27.4, "y": 22.6, "turn": 3 },
+        { "model": "radio", "x": 48.25, "y": 8.5, "turn": 0 },
+        { "model": "board", "x": 49.95, "y": 8.3, "turn": 0 },
+        { "model": "board", "x": 51.7, "y": 10.1, "turn": 1 },
+        { "model": "board", "x": 46.3, "y": 9.7, "turn": 3 },
+        { "model": "jungle-tree", "x": 12.5, "y": 28, "turn": 0 },
+        { "model": "jungle-tree", "x": 53.5, "y": 28.5, "turn": 0 },
+        { "model": "jungle-tree", "x": 8.5, "y": 7.5, "turn": 1 },
+        { "model": "jungle-tree", "x": 16, "y": 22, "turn": 1 },
+        { "model": "jungle-tree", "x": 18, "y": 1, "turn": 1 },
+        { "model": "jungle-tree", "x": 43.5, "y": 24, "turn": 3 },
+        { "model": "jungle-tree", "x": 55.5, "y": 17, "turn": 1 },
+        { "model": "jungle-tree", "x": 7, "y": 5, "turn": 3 },
+        { "model": "jungle-tree", "x": 29.5, "y": 2.5, "turn": 0 },
+        { "model": "jungle-tree", "x": 48, "y": 29.5, "turn": 1 },
+        { "model": "jungle-tree", "x": 34, "y": 9, "turn": 0 },
+        { "model": "jungle-tree", "x": 2, "y": 8.5, "turn": 1 },
+        { "model": "jungle-tree", "x": 25, "y": 25, "turn": 2 },
+        { "model": "jungle-tree", "x": 25.5, "y": 6.5, "turn": 2 },
+        { "model": "jungle-tree", "x": 6.5, "y": 1.5, "turn": 3 },
+        { "model": "jungle-tree", "x": 33.5, "y": 1.5, "turn": 1 },
+        { "model": "jungle-tree", "x": 36, "y": 29, "turn": 0 },
+        { "model": "jungle-tree", "x": 8, "y": 16, "turn": 3 },
+        { "model": "jungle-tree", "x": 27, "y": 10, "turn": 0 },
+        { "model": "jungle-tree", "x": 18, "y": 24, "turn": 1 },
+        { "model": "jungle-tree", "x": 53, "y": 20.5, "turn": 2 },
+        { "model": "jungle-tree", "x": 13.5, "y": 10, "turn": 2 },
+        { "model": "bamboo", "x": 31.5, "y": 15, "turn": 3 },
+        { "model": "bamboo", "x": 4, "y": 27.5, "turn": 1 },
+        { "model": "bamboo", "x": 16, "y": 26.5, "turn": 3 },
+        { "model": "bamboo", "x": 15, "y": 30.5, "turn": 2 },
+        { "model": "bamboo", "x": 44.5, "y": 30, "turn": 1 },
+        { "model": "bamboo", "x": 5.5, "y": 10, "turn": 2 },
+        { "model": "bamboo", "x": 50.5, "y": 2.5, "turn": 3 },
+        { "model": "bamboo", "x": 46, "y": 24.5, "turn": 1 },
+        { "model": "bamboo", "x": 10, "y": 31, "turn": 1 },
+        { "model": "bamboo", "x": 25.5, "y": 3, "turn": 0 },
+        { "model": "bamboo", "x": 45.5, "y": 3.5, "turn": 0 },
+        { "model": "bamboo", "x": 1.5, "y": 27.5, "turn": 1 },
+        { "model": "bush", "x": 23.5, "y": 13.5, "turn": 2 },
+        { "model": "bush", "x": 35, "y": 6.5, "turn": 0 },
+        { "model": "bush", "x": 1.5, "y": 13, "turn": 1 },
+        { "model": "bush", "x": 53.5, "y": 3.5, "turn": 3 },
+        { "model": "bush", "x": 10.5, "y": 26.5, "turn": 0 },
+        { "model": "bush", "x": 42.5, "y": 1.5, "turn": 1 },
+        { "model": "bush", "x": 40.5, "y": 17, "turn": 0 },
+        { "model": "bush", "x": 21.5, "y": 20, "turn": 2 },
+        { "model": "bush", "x": 44, "y": 7, "turn": 0 },
+        { "model": "bush", "x": 23.5, "y": 28, "turn": 2 },
+        { "model": "bush", "x": 33.5, "y": 14.5, "turn": 1 },
+        { "model": "bush", "x": 56.5, "y": 25.5, "turn": 3 },
+        { "model": "bush", "x": 54, "y": 6.5, "turn": 3 },
+        { "model": "bush", "x": 31, "y": 7.5, "turn": 3 },
+        { "model": "banana-tree", "x": 53.5, "y": 14, "turn": 2 },
+        { "model": "banana-tree", "x": 33, "y": 4, "turn": 3 },
+        { "model": "banana-tree", "x": 7, "y": 28.5, "turn": 3 },
+        { "model": "banana-tree", "x": 1, "y": 31, "turn": 1 },
+        { "model": "banana-tree", "x": 8.5, "y": 1, "turn": 3 },
+        { "model": "banana-tree", "x": 19.5, "y": 28, "turn": 0 },
+        { "model": "rock", "x": 29.5, "y": 10, "turn": 1 },
+        { "model": "rock", "x": 36.5, "y": 3.5, "turn": 2 },
+        { "model": "rock", "x": 23, "y": 2.5, "turn": 1 },
+        { "model": "rock", "x": 20.5, "y": 24, "turn": 1 },
+        { "model": "logs", "x": 28, "y": 6.5, "turn": 1 },
+        { "model": "logs", "x": 56.5, "y": 10.5, "turn": 0 },
+        { "model": "logs", "x": 15, "y": 4.5, "turn": 1 }
+      ]
+    }
+  ],
+  "guards": [
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 36, "y": 18.8, "wait": 2 }, { "level": 0, "x": 6, "y": 18.8, "wait": 2 }],
+      "followers": 0
+    },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 44, "y": 15.5, "wait": 0, "facing": 180 }], "followers": 0 },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 53, "y": 18.8, "wait": 3 }, { "level": 0, "x": 45, "y": 18.8, "wait": 3 }],
+      "followers": 0
+    },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 49, "y": 11, "wait": 5, "facing": 90 }, { "level": 0, "x": 45, "y": 12, "wait": 5, "facing": 180 }],
+      "followers": 0
+    }
+  ],
+  "alarms": [{ "level": 0, "x": 35.2, "y": 19.6 }],
+  "objectives": [
+    {
+      "kind": "reach",
+      "name": { "fr": "Compter les camions", "en": "Count the trucks" },
+      "optional": false,
+      "level": 0,
+      "shape": { "x": 13, "y": 9.5, "width": 5, "height": 3 }
+    },
+    {
+      "kind": "destroy",
+      "name": { "fr": "Détruire la réserve", "en": "Destroy the dump" },
+      "optional": false,
+      "target": { "level": 0, "x": 31.5, "y": 24.2, "model": "ammo-crate", "turn": 0 }
+    },
+    { "kind": "quiet", "name": { "fr": "Aucune alarme", "en": "No alarm" }, "optional": true }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 1, "y": 1, "width": 4.5, "height": 4.5 } }
+}

@@ -1,0 +1,155 @@
+{
+  "format": 1,
+  "id": "bank",
+  "name": { "fr": "L’agence du centre", "en": "The downtown branch" },
+  "era": "2020s",
+  "ground": "concrete",
+  "light": "night",
+  "width": 44,
+  "height": 32,
+  "rank": 19,
+  "briefing": {
+    "fr": "Cette banque blanchit l’argent d’un cartel. Le coffre 214 contient la preuve. Le toit donne sur la salle des serveurs.",
+    "en": "This bank launders the money of a cartel. Box 214 holds the proof. The roof opens on the server room."
+  },
+  "par": 150,
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 30 } },
+    { "specialist": "spy", "start": { "level": 0, "x": 3, "y": 30.7 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "name": "banking hall", "shape": { "x": 12, "y": 11, "width": 11, "height": 8 }, "floor": "tile" },
+        { "name": "offices", "shape": { "x": 23, "y": 11, "width": 8, "height": 8 }, "floor": "carpet" },
+        { "name": "vault", "shape": { "x": 17, "y": 5, "width": 8, "height": 6 }, "floor": "metal" },
+        { "name": "servers", "shape": { "x": 25, "y": 5, "width": 6, "height": 6 }, "floor": "metal" }
+      ],
+      "surfaces": [
+        { "kind": "road", "shape": { "x": 0, "y": 23, "width": 44, "height": 5 } },
+        { "kind": "road", "shape": { "x": 36, "y": 0, "width": 5, "height": 23 } }
+      ],
+      "doors": [
+        { "from": [16, 19], "to": [19, 19] },
+        { "from": [23, 14], "to": [23, 15.5] },
+        { "from": [21, 11], "to": [22.5, 11] },
+        { "from": [27, 11], "to": [28.5, 11] },
+        { "from": [25, 7], "to": [25, 8.5] },
+        { "from": [31, 15], "to": [31, 16.5] }
+      ],
+      "furniture": [
+        { "model": "cash-machine", "x": 13.5, "y": 19.7, "turn": 2 },
+        { "model": "cash-machine", "x": 21, "y": 19.7, "turn": 2 },
+        { "model": "police-car", "x": 8, "y": 24.3, "turn": 1 },
+        { "model": "car", "x": 26, "y": 26.5, "turn": 1 },
+        { "model": "taxi", "x": 38, "y": 10, "turn": 0 },
+        { "model": "ambulance", "x": 39.5, "y": 17, "turn": 0 },
+        { "model": "bus-shelter", "x": 28, "y": 21.8, "turn": 0 },
+        { "model": "traffic-light", "x": 34.8, "y": 22, "turn": 0 },
+        { "model": "traffic-light", "x": 42, "y": 22, "turn": 0 },
+        { "model": "crosswalk", "x": 38.5, "y": 21, "turn": 0 },
+        { "model": "crosswalk", "x": 33.5, "y": 25.5, "turn": 1 },
+        { "model": "tree", "x": 10, "y": 21, "turn": 0 },
+        { "model": "tree", "x": 24, "y": 21, "turn": 0 },
+        { "model": "safe", "x": 24.2, "y": 6.5, "turn": 1 },
+        { "model": "safe", "x": 19, "y": 5.7, "turn": 0 },
+        { "model": "counter", "x": 19, "y": 13.5, "turn": 0 },
+        { "model": "counter", "x": 15, "y": 13.5, "turn": 0 },
+        { "model": "hedge", "x": 9.5, "y": 15, "turn": 1 },
+        { "model": "dustbin", "x": 33, "y": 9, "turn": 1 },
+        { "model": "plant", "x": 12.85, "y": 11.4, "turn": 0 },
+        { "model": "board", "x": 14.1, "y": 11.3, "turn": 0 },
+        { "model": "board", "x": 16.95, "y": 11.3, "turn": 0 },
+        { "model": "plant", "x": 19.1, "y": 11.4, "turn": 0 },
+        { "model": "armchair", "x": 22.45, "y": 17.6, "turn": 1 },
+        { "model": "bench", "x": 12.4, "y": 14.75, "turn": 3 },
+        { "model": "armchair", "x": 12.55, "y": 17.05, "turn": 3 },
+        { "model": "planter", "x": 18, "y": 15.5, "turn": 0 },
+        { "model": "computer-desk", "x": 30.45, "y": 12.25, "turn": 1 },
+        { "model": "plant", "x": 30.6, "y": 17.85, "turn": 1 },
+        { "model": "computer-desk", "x": 26.5, "y": 16, "turn": 0 },
+        { "model": "sacks", "x": 20.55, "y": 5.45, "turn": 0 },
+        { "model": "crate-stack", "x": 20.5, "y": 8.5, "turn": 0 },
+        { "model": "servers", "x": 27.05, "y": 5.6, "turn": 0 },
+        { "model": "servers", "x": 30.4, "y": 8.45, "turn": 1 },
+        { "model": "planter", "x": 7, "y": 20, "turn": 2 },
+        { "model": "planter", "x": 13.5, "y": 1, "turn": 2 },
+        { "model": "planter", "x": 2.5, "y": 16.5, "turn": 0 },
+        { "model": "planter", "x": 7, "y": 11, "turn": 2 },
+        { "model": "planter", "x": 35.5, "y": 8.5, "turn": 1 },
+        { "model": "tree", "x": 11, "y": 28.5, "turn": 2 },
+        { "model": "tree", "x": 18, "y": 1.5, "turn": 3 },
+        { "model": "tree", "x": 15, "y": 28.5, "turn": 2 },
+        { "model": "tree", "x": 34.5, "y": 28.5, "turn": 0 },
+        { "model": "tree", "x": 6, "y": 31, "turn": 0 },
+        { "model": "dustbin", "x": 24.5, "y": 1, "turn": 3 },
+        { "model": "dustbin", "x": 31.5, "y": 31, "turn": 0 },
+        { "model": "bench", "x": 23.5, "y": 30.5, "turn": 2 },
+        { "model": "bench", "x": 7, "y": 2, "turn": 1 },
+        { "model": "bench", "x": 6, "y": 6.5, "turn": 2 },
+        { "model": "scooter", "x": 42, "y": 20, "turn": 2 },
+        { "model": "scooter", "x": 1, "y": 20.5, "turn": 2 },
+        { "model": "scooter", "x": 4.5, "y": 14, "turn": 2 },
+        { "model": "hedge", "x": 35.5, "y": 13.5, "turn": 3 },
+        { "model": "hedge", "x": 42.5, "y": 13, "turn": 3 },
+        { "model": "hedge", "x": 2, "y": 8, "turn": 1 },
+        { "model": "crate", "x": 27.5, "y": 1.5, "turn": 3 },
+        { "model": "crate", "x": 42, "y": 30, "turn": 0 },
+        { "model": "crate", "x": 13, "y": 8.5, "turn": 3 }
+      ]
+    }
+  ],
+  "guards": [
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 17.5, "y": 20.5, "wait": 0, "facing": 90 }], "followers": 0 },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 4, "y": 21.3, "wait": 2 }, { "level": 0, "x": 33, "y": 21, "wait": 2 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 33.5, "y": 19, "wait": 2 },
+        { "level": 0, "x": 33.5, "y": 3, "wait": 2 },
+        { "level": 0, "x": 10, "y": 3, "wait": 2 },
+        { "level": 0, "x": 10, "y": 19, "wait": 2 }
+      ],
+      "followers": 0
+    },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 26, "y": 14, "wait": 5, "facing": 180 }, { "level": 0, "x": 20, "y": 16.5, "wait": 5, "facing": 180 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 28, "y": 17, "wait": 3 }, { "level": 0, "x": 28, "y": 8, "wait": 3 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 6, "y": 29.5, "wait": 2 }, { "level": 0, "x": 40, "y": 29.5, "wait": 2 }],
+      "followers": 0
+    }
+  ],
+  "alarms": [{ "level": 0, "x": 11, "y": 20 }],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Vider le coffre 214", "en": "Empty box 214" },
+      "optional": false,
+      "item": "briefcase",
+      "at": { "level": 0, "x": 18.3, "y": 8.5 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Copier les serveurs", "en": "Copy the servers" },
+      "optional": true,
+      "item": "drive",
+      "at": { "level": 0, "x": 30, "y": 6 }
+    },
+    { "kind": "quiet", "name": { "fr": "Aucune alarme", "en": "No alarm" }, "optional": true }
+  ],
+  "restricted": [{ "level": 0, "shape": { "x": 17, "y": 5, "width": 8, "height": 6 } }],
+  "extraction": { "level": 0, "shape": { "x": 1, "y": 1, "width": 4.5, "height": 4 } }
+}

@@ -1,0 +1,139 @@
+{
+  "format": 1,
+  "id": "steelworks",
+  "name": { "fr": "L’aciérie", "en": "The steelworks" },
+  "era": "2020s",
+  "ground": "concrete",
+  "light": "dusk",
+  "width": 52,
+  "height": 34,
+  "rank": 12,
+  "briefing": {
+    "fr": "On fond ici des armes déclarées détruites, pour en refaire d’autres. Le four ne doit plus chauffer.",
+    "en": "Weapons declared destroyed are melted here to make new ones. The furnace must go cold."
+  },
+  "par": 120,
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 31.5 } },
+    { "specialist": "sapper", "start": { "level": 0, "x": 3.5, "y": 32 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "name": "casting hall", "shape": { "x": 14, "y": 7, "width": 18, "height": 12 }, "floor": "concrete" },
+        { "name": "control", "shape": { "x": 32, "y": 9, "width": 7, "height": 6 }, "floor": "carpet" }
+      ],
+      "surfaces": [
+        { "kind": "road", "shape": { "x": 0, "y": 26, "width": 52, "height": 4 } },
+        { "kind": "metal", "shape": { "x": 16, "y": 9, "width": 14, "height": 8 } }
+      ],
+      "doors": [
+        { "from": [20, 19], "to": [24, 19] },
+        { "from": [32, 11], "to": [32, 12.5] },
+        { "from": [35, 15], "to": [36.5, 15] },
+        { "from": [14, 11], "to": [14, 14] },
+        { "from": [27, 7], "to": [29, 7] }
+      ],
+      "furniture": [
+        { "model": "furnace", "x": 28.8, "y": 10, "turn": 0 },
+        { "model": "press", "x": 17.5, "y": 16.5, "turn": 0 },
+        { "model": "conveyor", "x": 23.5, "y": 16.8, "turn": 0 },
+        { "model": "pallet", "x": 17, "y": 9, "turn": 0 },
+        { "model": "pallet", "x": 30, "y": 17, "turn": 0 },
+        { "model": "pipes", "x": 22, "y": 8, "turn": 0 },
+        { "model": "chimney", "x": 42, "y": 9, "turn": 0 },
+        { "model": "chimney", "x": 42, "y": 13, "turn": 0 },
+        { "model": "silo", "x": 10, "y": 8, "turn": 0 },
+        { "model": "scrap-heap", "x": 12, "y": 22, "turn": 0 },
+        { "model": "scrap-heap", "x": 17, "y": 23, "turn": 0 },
+        { "model": "dump-truck", "x": 26, "y": 23, "turn": 1 },
+        { "model": "truck", "x": 34, "y": 27.3, "turn": 1 },
+        { "model": "forklift", "x": 36, "y": 20, "turn": 0 },
+        { "model": "crate-stack", "x": 40, "y": 19, "turn": 1 },
+        { "model": "cable-reel", "x": 31, "y": 21, "turn": 0 },
+        { "model": "tank-fuel", "x": 46, "y": 18, "turn": 0 },
+        { "model": "cabinet", "x": 35.1, "y": 9.4, "turn": 0 },
+        { "model": "shelf", "x": 38.65, "y": 12.35, "turn": 1 },
+        { "model": "plant", "x": 32.4, "y": 9.7, "turn": 3 },
+        { "model": "barrels", "x": 48, "y": 12.5, "turn": 0 },
+        { "model": "barrels", "x": 43, "y": 2.5, "turn": 3 },
+        { "model": "barrels", "x": 29.5, "y": 32.5, "turn": 1 },
+        { "model": "barrels", "x": 50, "y": 8.5, "turn": 1 },
+        { "model": "barrels", "x": 48, "y": 25, "turn": 2 },
+        { "model": "barrels", "x": 4, "y": 22, "turn": 3 },
+        { "model": "pallet", "x": 21.5, "y": 32.5, "turn": 2 },
+        { "model": "pallet", "x": 37, "y": 2, "turn": 3 },
+        { "model": "pallet", "x": 3.5, "y": 7.5, "turn": 3 },
+        { "model": "pallet", "x": 5.5, "y": 11, "turn": 1 },
+        { "model": "pallet", "x": 5.5, "y": 15, "turn": 1 },
+        { "model": "pallet", "x": 6, "y": 17, "turn": 0 },
+        { "model": "crate", "x": 49, "y": 33, "turn": 3 },
+        { "model": "crate", "x": 9.5, "y": 4, "turn": 0 },
+        { "model": "crate", "x": 45.5, "y": 3.5, "turn": 0 },
+        { "model": "crate", "x": 51, "y": 20.5, "turn": 3 },
+        { "model": "crate", "x": 10, "y": 18.5, "turn": 0 },
+        { "model": "cable-reel", "x": 44.5, "y": 23.5, "turn": 2 },
+        { "model": "cable-reel", "x": 32.5, "y": 2, "turn": 3 },
+        { "model": "cable-reel", "x": 41, "y": 33, "turn": 1 },
+        { "model": "pipes", "x": 2.5, "y": 19.5, "turn": 2 },
+        { "model": "pipes", "x": 41.5, "y": 22.5, "turn": 1 },
+        { "model": "pipes", "x": 3, "y": 17, "turn": 0 },
+        { "model": "gas-bottles", "x": 48, "y": 1, "turn": 3 },
+        { "model": "gas-bottles", "x": 38, "y": 7.5, "turn": 2 },
+        { "model": "gas-bottles", "x": 49, "y": 22, "turn": 3 },
+        { "model": "gas-bottles", "x": 46, "y": 1, "turn": 2 }
+      ]
+    }
+  ],
+  "guards": [
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 22, "y": 20.8, "wait": 0, "facing": 90 }], "followers": 0 },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 15.7, "y": 12.5, "wait": 2 }, { "level": 0, "x": 30.5, "y": 14.5, "wait": 2 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 6, "y": 24.8, "wait": 2 }, { "level": 0, "x": 46, "y": 24.8, "wait": 2 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 12, "y": 17.8, "wait": 2 },
+        { "level": 0, "x": 12, "y": 4.5, "wait": 2 },
+        { "level": 0, "x": 40, "y": 4.7, "wait": 2 }
+      ],
+      "followers": 0
+    },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 35, "y": 12, "wait": 5, "facing": 180 }, { "level": 0, "x": 34, "y": 17, "wait": 5, "facing": 180 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 43.5, "y": 22, "wait": 2 }, { "level": 0, "x": 43.5, "y": 15.5, "wait": 2 }],
+      "followers": 0
+    }
+  ],
+  "alarms": [{ "level": 0, "x": 25.5, "y": 20.2 }],
+  "objectives": [
+    {
+      "kind": "destroy",
+      "name": { "fr": "Détruire le four", "en": "Destroy the furnace" },
+      "optional": false,
+      "target": { "level": 0, "x": 23, "y": 12.3, "model": "furnace", "turn": 0 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre les bons de livraison", "en": "Take the delivery notes" },
+      "optional": true,
+      "item": "documents",
+      "at": { "level": 0, "x": 37.8, "y": 10.3 }
+    },
+    { "kind": "quiet", "name": { "fr": "Aucune alarme", "en": "No alarm" }, "optional": true }
+  ],
+  "reinforcements": { "entry": { "level": 0, "x": 51, "y": 28 }, "count": 3 },
+  "extraction": { "level": 0, "shape": { "x": 1, "y": 1, "width": 4.5, "height": 4.5 } }
+}

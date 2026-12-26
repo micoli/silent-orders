@@ -1,0 +1,169 @@
+{
+  "format": 1,
+  "id": "car-park",
+  "name": { "fr": "Le parking silo", "en": "The multi-storey car park" },
+  "era": "2020s",
+  "ground": "concrete",
+  "light": "night",
+  "width": 48,
+  "height": 32,
+  "rank": 13,
+  "briefing": {
+    "fr": "Un échange doit se faire au premier niveau du parking. Tu y seras avant l’acheteur, et la mallette ne l’attendra pas.",
+    "en": "A trade is due on the first deck of the car park. You will be there before the buyer, and the briefcase will not wait for him."
+  },
+  "par": 120,
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 30 } },
+    { "specialist": "spy", "start": { "level": 0, "x": 3.5, "y": 30.5 } }
+  ],
+  "levels": [
+    {
+      "rooms": [{ "name": "booth", "shape": { "x": 12, "y": 16, "width": 5, "height": 4 }, "floor": "wood" }],
+      "surfaces": [{ "kind": "road", "shape": { "x": 0, "y": 24, "width": 48, "height": 4 } }],
+      "walls": [
+        { "from": [12, 6], "to": [38, 6] },
+        { "from": [12, 6], "to": [12, 12] },
+        { "from": [12, 15], "to": [12, 20] },
+        { "from": [38, 6], "to": [38, 20] },
+        { "from": [12, 20], "to": [20, 20] },
+        { "from": [24, 20], "to": [38, 20] }
+      ],
+      "doors": [{ "from": [17, 17], "to": [17, 18.5] }],
+      "furniture": [
+        { "model": "parking-bay", "x": 16, "y": 9, "turn": 0 },
+        { "model": "parking-bay", "x": 19, "y": 9, "turn": 0 },
+        { "model": "parking-bay", "x": 22, "y": 9, "turn": 0 },
+        { "model": "parking-bay", "x": 25, "y": 9, "turn": 0 },
+        { "model": "parking-bay", "x": 28, "y": 9, "turn": 0 },
+        { "model": "parking-bay", "x": 31, "y": 9, "turn": 0 },
+        { "model": "parking-bay", "x": 34, "y": 9, "turn": 0 },
+        { "model": "car", "x": 19, "y": 9, "turn": 0 },
+        { "model": "car", "x": 28, "y": 9, "turn": 0 },
+        { "model": "black-car", "x": 25, "y": 9, "turn": 0 },
+        { "model": "pickup", "x": 34, "y": 9, "turn": 0 },
+        { "model": "parking-bay", "x": 27, "y": 17, "turn": 0 },
+        { "model": "parking-bay", "x": 30, "y": 17, "turn": 0 },
+        { "model": "van", "x": 30, "y": 16.8, "turn": 0 },
+        { "model": "column", "x": 20, "y": 13, "turn": 0 },
+        { "model": "column", "x": 27, "y": 13, "turn": 0 },
+        { "model": "column", "x": 34, "y": 13, "turn": 0 },
+        { "model": "police-car", "x": 8, "y": 25.3, "turn": 1 },
+        { "model": "bus", "x": 34, "y": 26.6, "turn": 1 },
+        { "model": "barrier", "x": 22, "y": 21.5, "turn": 0 },
+        { "model": "traffic-light", "x": 26, "y": 23.4, "turn": 0 },
+        { "model": "dustbin", "x": 9, "y": 8, "turn": 1 },
+        { "model": "tree", "x": 6, "y": 20, "turn": 0 },
+        { "model": "tree", "x": 42, "y": 20, "turn": 0 },
+        { "model": "billboard", "x": 30, "y": 21.5, "turn": 0 },
+        { "model": "cash-machine", "x": 11, "y": 18.5, "turn": 3 },
+        { "model": "cabinet", "x": 13.15, "y": 16.4, "turn": 0 },
+        { "model": "cabinet", "x": 15.55, "y": 16.4, "turn": 0 },
+        { "model": "shelf", "x": 15.3, "y": 19.65, "turn": 2 },
+        { "model": "planter", "x": 20.5, "y": 29.5, "turn": 1 },
+        { "model": "planter", "x": 26, "y": 31, "turn": 0 },
+        { "model": "planter", "x": 46, "y": 3, "turn": 2 },
+        { "model": "planter", "x": 3, "y": 7.5, "turn": 3 },
+        { "model": "tree", "x": 30.5, "y": 2, "turn": 1 },
+        { "model": "tree", "x": 1, "y": 8.5, "turn": 1 },
+        { "model": "tree", "x": 42.5, "y": 7, "turn": 1 },
+        { "model": "tree", "x": 39, "y": 5.5, "turn": 0 },
+        { "model": "tree", "x": 7, "y": 16, "turn": 3 },
+        { "model": "dustbin", "x": 3, "y": 20, "turn": 0 },
+        { "model": "dustbin", "x": 19, "y": 2, "turn": 2 },
+        { "model": "dustbin", "x": 1.5, "y": 14, "turn": 0 },
+        { "model": "scooter", "x": 19, "y": 17, "turn": 3 },
+        { "model": "scooter", "x": 47, "y": 13, "turn": 2 },
+        { "model": "scooter", "x": 22.5, "y": 1.5, "turn": 3 },
+        { "model": "crate", "x": 11, "y": 31, "turn": 2 },
+        { "model": "crate", "x": 24.5, "y": 29, "turn": 1 },
+        { "model": "crate", "x": 16, "y": 29, "turn": 2 },
+        { "model": "crate", "x": 27.5, "y": 1.5, "turn": 3 },
+        { "model": "traffic-cone", "x": 10.5, "y": 15, "turn": 2 },
+        { "model": "traffic-cone", "x": 41.5, "y": 5.5, "turn": 3 },
+        { "model": "traffic-cone", "x": 28, "y": 29.5, "turn": 1 },
+        { "model": "traffic-cone", "x": 4, "y": 29, "turn": 0 },
+        { "model": "bench", "x": 4, "y": 14, "turn": 2 },
+        { "model": "bench", "x": 42, "y": 29.5, "turn": 1 }
+      ]
+    },
+    {
+      "floors": [{ "x": 12, "y": 6, "width": 26, "height": 14 }],
+      "walls": [{ "from": [12, 6], "to": [38, 6] }, { "from": [38, 6], "to": [38, 20] }],
+      "furniture": [
+        { "model": "parking-bay", "x": 17, "y": 9, "turn": 0 },
+        { "model": "parking-bay", "x": 20, "y": 9, "turn": 0 },
+        { "model": "parking-bay", "x": 23, "y": 9, "turn": 0 },
+        { "model": "parking-bay", "x": 26, "y": 9, "turn": 0 },
+        { "model": "parking-bay", "x": 29, "y": 9, "turn": 0 },
+        { "model": "parking-bay", "x": 32, "y": 9, "turn": 0 },
+        { "model": "black-car", "x": 17, "y": 9, "turn": 0 },
+        { "model": "car", "x": 23, "y": 9, "turn": 0 },
+        { "model": "taxi", "x": 29, "y": 9, "turn": 0 },
+        { "model": "van", "x": 32, "y": 9.3, "turn": 0 },
+        { "model": "parking-bay", "x": 23, "y": 17, "turn": 0 },
+        { "model": "parking-bay", "x": 26, "y": 17, "turn": 0 },
+        { "model": "car", "x": 26, "y": 17.3, "turn": 0 },
+        { "model": "barrier", "x": 20, "y": 13, "turn": 1 },
+        { "model": "column", "x": 21, "y": 13, "turn": 0 },
+        { "model": "column", "x": 28, "y": 13, "turn": 0 },
+        { "model": "traffic-cone", "x": 13, "y": 18, "turn": 0 },
+        { "model": "traffic-cone", "x": 36.5, "y": 10, "turn": 1 },
+        { "model": "traffic-cone", "x": 17, "y": 18, "turn": 1 },
+        { "model": "crate", "x": 19, "y": 18.5, "turn": 1 },
+        { "model": "crate", "x": 29, "y": 16.5, "turn": 2 }
+      ]
+    }
+  ],
+  "links": [
+    { "kind": "stairs", "from": { "level": 0, "x": 36.5, "y": 18.5 }, "to": { "level": 1, "x": 32.5, "y": 18.5 } },
+    { "kind": "ladder", "from": { "level": 0, "x": 11, "y": 10 }, "to": { "level": 1, "x": 13.3, "y": 10 } }
+  ],
+  "guards": [
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 22, "y": 22.3, "wait": 0, "facing": 90 }], "followers": 0 },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 14.5, "y": 13, "wait": 2 }, { "level": 0, "x": 36, "y": 13, "wait": 2 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 4, "y": 22.6, "wait": 2 }, { "level": 0, "x": 44, "y": 22.6, "wait": 2 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 9.8, "y": 3.8, "wait": 2 },
+        { "level": 0, "x": 40.5, "y": 3.8, "wait": 2 },
+        { "level": 0, "x": 40.5, "y": 20, "wait": 2 }
+      ],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 1, "x": 15, "y": 13, "wait": 3 }, { "level": 1, "x": 35.5, "y": 13, "wait": 3 }],
+      "followers": 0
+    },
+    {
+      "kind": "officer",
+      "patrol": [
+        { "level": 1, "x": 34.5, "y": 16, "wait": 5, "facing": 180 },
+        { "level": 1, "x": 30, "y": 13.5, "wait": 5, "facing": 180 }
+      ],
+      "followers": 0
+    }
+  ],
+  "alarms": [{ "level": 0, "x": 18.5, "y": 19 }],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre la mallette", "en": "Take the briefcase" },
+      "optional": false,
+      "item": "briefcase",
+      "at": { "level": 1, "x": 36.8, "y": 8 }
+    },
+    { "kind": "quiet", "name": { "fr": "Aucune alarme", "en": "No alarm" }, "optional": true }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 1, "y": 1, "width": 4.5, "height": 4 } }
+}

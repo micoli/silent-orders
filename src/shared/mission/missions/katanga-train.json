@@ -1,0 +1,148 @@
+{
+  "format": 1,
+  "id": "katanga-train",
+  "name": { "fr": "Le wagon postal", "en": "The mail car" },
+  "era": "cold-war",
+  "ground": "grass",
+  "light": "dusk",
+  "width": 56,
+  "height": 28,
+  "rank": 7,
+  "briefing": {
+    "fr": "Katanga, 1961. Un sac de courrier diplomatique est tombé aux mains des mercenaires. Le train repart dans dix minutes.",
+    "en": "Katanga, 1961. A bag of diplomatic mail fell into the hands of mercenaries. The train leaves in ten minutes."
+  },
+  "par": 120,
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 3 } },
+    { "specialist": "spy", "start": { "level": 0, "x": 3.5, "y": 2.5 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "name": "station", "shape": { "x": 24, "y": 19.5, "width": 9, "height": 5 }, "floor": "wood" },
+        { "name": "mail shed", "shape": { "x": 40, "y": 5, "width": 7, "height": 5 }, "floor": "concrete" }
+      ],
+      "surfaces": [{ "kind": "dirt", "shape": { "x": 4, "y": 10, "width": 48, "height": 9 } }],
+      "doors": [{ "from": [27, 19.5], "to": [29, 19.5] }, { "from": [42, 10], "to": [43.5, 10] }, { "from": [33, 21], "to": [33, 22.5] }],
+      "furniture": [
+        { "model": "rails", "x": 2, "y": 14, "turn": 0 },
+        { "model": "rails", "x": 6, "y": 14, "turn": 0 },
+        { "model": "rails", "x": 10, "y": 14, "turn": 0 },
+        { "model": "rails", "x": 14, "y": 14, "turn": 0 },
+        { "model": "rails", "x": 18, "y": 14, "turn": 0 },
+        { "model": "rails", "x": 22, "y": 14, "turn": 0 },
+        { "model": "rails", "x": 26, "y": 14, "turn": 0 },
+        { "model": "rails", "x": 30, "y": 14, "turn": 0 },
+        { "model": "rails", "x": 34, "y": 14, "turn": 0 },
+        { "model": "rails", "x": 38, "y": 14, "turn": 0 },
+        { "model": "rails", "x": 42, "y": 14, "turn": 0 },
+        { "model": "rails", "x": 46, "y": 14, "turn": 0 },
+        { "model": "rails", "x": 50, "y": 14, "turn": 0 },
+        { "model": "rails", "x": 54, "y": 14, "turn": 0 },
+        { "model": "locomotive", "x": 13, "y": 14, "turn": 0 },
+        { "model": "wagon", "x": 20.5, "y": 14, "turn": 0 },
+        { "model": "wagon", "x": 27.8, "y": 14, "turn": 0 },
+        { "model": "wagon", "x": 35.1, "y": 14, "turn": 0 },
+        { "model": "round-hut", "x": 6, "y": 23, "turn": 0 },
+        { "model": "round-hut", "x": 12, "y": 24, "turn": 0 },
+        { "model": "baobab", "x": 50, "y": 23, "turn": 0 },
+        { "model": "jeep", "x": 38, "y": 21, "turn": 1 },
+        { "model": "signpost", "x": 34.5, "y": 18.5, "turn": 0 },
+        { "model": "crate-stack", "x": 37, "y": 8.8, "turn": 0 },
+        { "model": "barrels", "x": 22, "y": 18.6, "turn": 0 },
+        { "model": "bench", "x": 31, "y": 18.9, "turn": 0 },
+        { "model": "armoured", "x": 47, "y": 17.5, "turn": 1 },
+        { "model": "safe", "x": 24.85, "y": 20.05, "turn": 0 },
+        { "model": "cabinet", "x": 31.8, "y": 19.9, "turn": 0 },
+        { "model": "plant", "x": 24.6, "y": 24.1, "turn": 2 },
+        { "model": "safe", "x": 26.3, "y": 23.95, "turn": 2 },
+        { "model": "lockers", "x": 27.65, "y": 24.1, "turn": 2 },
+        { "model": "lockers", "x": 30.15, "y": 24.1, "turn": 2 },
+        { "model": "desk", "x": 30, "y": 21.5, "turn": 1 },
+        { "model": "metal-shelf", "x": 41.85, "y": 5.4, "turn": 0 },
+        { "model": "sacks", "x": 46.55, "y": 8.3, "turn": 1 },
+        { "model": "metal-shelf", "x": 40.4, "y": 8.55, "turn": 3 },
+        { "model": "acacia", "x": 15, "y": 7, "turn": 3 },
+        { "model": "acacia", "x": 12, "y": 18.5, "turn": 0 },
+        { "model": "acacia", "x": 32.5, "y": 26.5, "turn": 2 },
+        { "model": "acacia", "x": 34.5, "y": 4, "turn": 0 },
+        { "model": "acacia", "x": 29.5, "y": 6.5, "turn": 3 },
+        { "model": "acacia", "x": 38, "y": 26.5, "turn": 3 },
+        { "model": "acacia", "x": 52, "y": 25.5, "turn": 0 },
+        { "model": "acacia", "x": 52, "y": 18, "turn": 2 },
+        { "model": "acacia", "x": 9, "y": 8.5, "turn": 3 },
+        { "model": "bush", "x": 1.5, "y": 10, "turn": 2 },
+        { "model": "bush", "x": 31.5, "y": 3, "turn": 0 },
+        { "model": "bush", "x": 25.5, "y": 10, "turn": 2 },
+        { "model": "bush", "x": 51.5, "y": 4, "turn": 2 },
+        { "model": "bush", "x": 19, "y": 17.5, "turn": 1 },
+        { "model": "bush", "x": 44, "y": 26, "turn": 1 },
+        { "model": "bush", "x": 18.5, "y": 5.5, "turn": 3 },
+        { "model": "bush", "x": 25, "y": 26, "turn": 2 },
+        { "model": "bush", "x": 26.5, "y": 6.5, "turn": 0 },
+        { "model": "bush", "x": 55, "y": 1.5, "turn": 0 },
+        { "model": "bush", "x": 21.5, "y": 5.5, "turn": 0 },
+        { "model": "bush", "x": 54, "y": 4.5, "turn": 0 },
+        { "model": "termite-mound", "x": 5.5, "y": 6.5, "turn": 2 },
+        { "model": "termite-mound", "x": 14.5, "y": 20.5, "turn": 1 },
+        { "model": "termite-mound", "x": 8, "y": 4.5, "turn": 1 },
+        { "model": "termite-mound", "x": 13, "y": 6.5, "turn": 1 },
+        { "model": "termite-mound", "x": 22.5, "y": 25.5, "turn": 3 },
+        { "model": "rock", "x": 45.5, "y": 1, "turn": 0 },
+        { "model": "rock", "x": 17, "y": 21, "turn": 2 },
+        { "model": "rock", "x": 31.5, "y": 5, "turn": 3 },
+        { "model": "rock", "x": 37, "y": 1.5, "turn": 3 },
+        { "model": "rock", "x": 35, "y": 24, "turn": 3 },
+        { "model": "crate", "x": 53, "y": 22.5, "turn": 0 },
+        { "model": "crate", "x": 6, "y": 4, "turn": 3 },
+        { "model": "crate", "x": 33.5, "y": 6.5, "turn": 0 },
+        { "model": "crate", "x": 19.5, "y": 27, "turn": 1 },
+        { "model": "sacks", "x": 14.5, "y": 10.5, "turn": 2 },
+        { "model": "sacks", "x": 5, "y": 17, "turn": 0 },
+        { "model": "sacks", "x": 21.5, "y": 3, "turn": 1 },
+        { "model": "sacks", "x": 20, "y": 7.5, "turn": 1 },
+        { "model": "baobab", "x": 53.5, "y": 11.5, "turn": 1 }
+      ]
+    }
+  ],
+  "guards": [
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 9, "y": 11.8, "wait": 2 }, { "level": 0, "x": 45, "y": 11.8, "wait": 2 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 45, "y": 16, "wait": 2 }, { "level": 0, "x": 9, "y": 16.2, "wait": 2 }],
+      "followers": 0
+    },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 39, "y": 11.5, "wait": 0, "facing": 90 }], "followers": 0 },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 28, "y": 22, "wait": 5, "facing": 0 }, { "level": 0, "x": 28, "y": 18.3, "wait": 5, "facing": 270 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 36, "y": 4, "wait": 3 },
+        { "level": 0, "x": 50, "y": 4, "wait": 3 },
+        { "level": 0, "x": 50, "y": 12, "wait": 2 }
+      ],
+      "followers": 0
+    }
+  ],
+  "alarms": [{ "level": 0, "x": 36, "y": 18 }],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Reprendre la valise diplomatique", "en": "Take the diplomatic bag back" },
+      "optional": false,
+      "item": "briefcase",
+      "at": { "level": 0, "x": 45.5, "y": 6.3 }
+    },
+    { "kind": "quiet", "name": { "fr": "Aucune alarme", "en": "No alarm" }, "optional": true }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 1, "y": 20.5, "width": 3, "height": 6 } }
+}

@@ -1,0 +1,153 @@
+{
+  "format": 1,
+  "id": "radio-algiers",
+  "name": { "fr": "Radio Alger", "en": "Radio Algiers" },
+  "era": "cold-war",
+  "ground": "concrete",
+  "light": "night",
+  "width": 44,
+  "height": 30,
+  "rank": 80,
+  "briefing": {
+    "fr": "Alger, avril 1961. Des généraux tiennent le micro. Une bande enregistrée suffirait à faire douter les casernes.",
+    "en": "Algiers, April 1961. Generals hold the microphone. One recorded tape would be enough to make the barracks doubt."
+  },
+  "par": 180,
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 28 } },
+    { "specialist": "sapper", "start": { "level": 0, "x": 3, "y": 28.5 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "name": "lobby", "shape": { "x": 14, "y": 11, "width": 8, "height": 7 }, "floor": "tile" },
+        { "name": "studio", "shape": { "x": 22, "y": 5, "width": 9, "height": 7 }, "floor": "wood" },
+        { "name": "control room", "shape": { "x": 22, "y": 12, "width": 9, "height": 6 }, "floor": "metal" },
+        { "name": "tape library", "shape": { "x": 14, "y": 5, "width": 8, "height": 6 }, "floor": "wood" }
+      ],
+      "surfaces": [{ "kind": "road", "shape": { "x": 0, "y": 21, "width": 44, "height": 5 } }],
+      "doors": [
+        { "from": [17, 18], "to": [19, 18] },
+        { "from": [22, 14], "to": [22, 15.5] },
+        { "from": [25, 12], "to": [26.5, 12] },
+        { "from": [17, 11], "to": [18.5, 11] },
+        { "from": [31, 14], "to": [31, 15.5] },
+        { "from": [22, 7], "to": [22, 8.5] }
+      ],
+      "furniture": [
+        { "model": "armoured", "x": 12, "y": 22.3, "turn": 1 },
+        { "model": "jeep", "x": 27, "y": 24.5, "turn": 1 },
+        { "model": "tank", "x": 34, "y": 23, "turn": 1 },
+        { "model": "palm", "x": 9, "y": 19, "turn": 0 },
+        { "model": "palm", "x": 34, "y": 19, "turn": 0 },
+        { "model": "sandbags", "x": 14.5, "y": 20, "turn": 0 },
+        { "model": "sandbags", "x": 21.5, "y": 20, "turn": 0 },
+        { "model": "antenna", "x": 35, "y": 8, "turn": 0 },
+        { "model": "kiosk", "x": 6, "y": 17, "turn": 0 },
+        { "model": "lamppost", "x": 11, "y": 20.4, "turn": 0 },
+        { "model": "lamppost", "x": 29, "y": 20.4, "turn": 0 },
+        { "model": "adobe-house", "x": 38, "y": 14, "turn": 0 },
+        { "model": "dustbin", "x": 33, "y": 17, "turn": 0 },
+        { "model": "bench", "x": 8, "y": 8, "turn": 3 },
+        { "model": "plant", "x": 14.4, "y": 11.7, "turn": 3 },
+        { "model": "plant", "x": 14.4, "y": 14.3, "turn": 3 },
+        { "model": "radio", "x": 22.95, "y": 5.5, "turn": 0 },
+        { "model": "board", "x": 26.25, "y": 5.3, "turn": 0 },
+        { "model": "radio", "x": 28, "y": 5.5, "turn": 0 },
+        { "model": "board", "x": 30.7, "y": 6.9, "turn": 1 },
+        { "model": "radio", "x": 30.5, "y": 9.5, "turn": 1 },
+        { "model": "fuse-box", "x": 22.75, "y": 11.6, "turn": 2 },
+        { "model": "cabinet", "x": 28.35, "y": 11.6, "turn": 2 },
+        { "model": "fuse-box", "x": 30.05, "y": 12.4, "turn": 0 },
+        { "model": "cabinet", "x": 22.75, "y": 17.6, "turn": 2 },
+        { "model": "cabinet", "x": 25.15, "y": 17.6, "turn": 2 },
+        { "model": "servers", "x": 27.5, "y": 14.5, "turn": 3 },
+        { "model": "servers", "x": 25.5, "y": 14.5, "turn": 1 },
+        { "model": "shelf", "x": 15.6, "y": 5.35, "turn": 0 },
+        { "model": "cabinet", "x": 17.1, "y": 5.4, "turn": 0 },
+        { "model": "shelf", "x": 19.65, "y": 5.35, "turn": 0 },
+        { "model": "shelf", "x": 19.5, "y": 8, "turn": 1 },
+        { "model": "palm", "x": 43, "y": 8, "turn": 0 },
+        { "model": "palm", "x": 2.5, "y": 17, "turn": 1 },
+        { "model": "palm", "x": 24, "y": 2, "turn": 1 },
+        { "model": "palm", "x": 42, "y": 11.5, "turn": 0 },
+        { "model": "crate", "x": 5.5, "y": 11.5, "turn": 0 },
+        { "model": "crate", "x": 42.5, "y": 14.5, "turn": 1 },
+        { "model": "crate", "x": 28.5, "y": 1, "turn": 0 },
+        { "model": "crate", "x": 40.5, "y": 6.5, "turn": 0 },
+        { "model": "crate", "x": 40.5, "y": 9.5, "turn": 2 },
+        { "model": "planter", "x": 2.5, "y": 14.5, "turn": 2 },
+        { "model": "planter", "x": 1, "y": 11, "turn": 1 },
+        { "model": "planter", "x": 38, "y": 1, "turn": 2 },
+        { "model": "planter", "x": 10, "y": 12, "turn": 3 },
+        { "model": "dustbin", "x": 5.5, "y": 6.5, "turn": 0 },
+        { "model": "dustbin", "x": 1.5, "y": 8, "turn": 3 },
+        { "model": "sandbags", "x": 36, "y": 4.5, "turn": 1 },
+        { "model": "sandbags", "x": 31.5, "y": 2.5, "turn": 0 },
+        { "model": "sandbags", "x": 8, "y": 3.5, "turn": 3 },
+        { "model": "barrels", "x": 1.5, "y": 20.5, "turn": 0 },
+        { "model": "barrels", "x": 7.5, "y": 13, "turn": 2 }
+      ]
+    },
+    {
+      "floors": [{ "x": 14, "y": 5, "width": 17, "height": 13 }],
+      "furniture": [
+        { "model": "hvac", "x": 18, "y": 8, "turn": 0 },
+        { "model": "crate", "x": 28, "y": 15, "turn": 0 },
+        { "model": "satellite-dish", "x": 20, "y": 14, "turn": 0 }
+      ]
+    }
+  ],
+  "links": [{ "kind": "climb", "from": { "level": 0, "x": 13, "y": 8 }, "to": { "level": 1, "x": 15.3, "y": 8 } }],
+  "guards": [
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 18, "y": 19.5, "wait": 0, "facing": 90 }], "followers": 0 },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 4, "y": 20, "wait": 2 }, { "level": 0, "x": 40, "y": 20, "wait": 2 }],
+      "followers": 0
+    },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 20.5, "y": 16.5, "wait": 0, "facing": 180 }], "followers": 0 },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 11.5, "y": 18, "wait": 2 },
+        { "level": 0, "x": 11.5, "y": 3.5, "wait": 2 },
+        { "level": 0, "x": 33, "y": 3.5, "wait": 2 }
+      ],
+      "followers": 0
+    },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 24, "y": 14, "wait": 5, "facing": 0 }, { "level": 0, "x": 24.5, "y": 9, "wait": 5, "facing": 0 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 33, "y": 18, "wait": 2 }, { "level": 0, "x": 33, "y": 5, "wait": 2 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 40, "y": 28, "wait": 2 }, { "level": 0, "x": 6, "y": 28, "wait": 2 }],
+      "followers": 0
+    }
+  ],
+  "alarms": [{ "level": 0, "x": 16, "y": 19 }],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre la bande", "en": "Take the tape" },
+      "optional": false,
+      "item": "tapes",
+      "at": { "level": 0, "x": 29.7, "y": 16.8 }
+    },
+    {
+      "kind": "destroy",
+      "name": { "fr": "Couper l’antenne", "en": "Take them off the air" },
+      "optional": true,
+      "target": { "level": 0, "x": 28, "y": 8.5, "model": "radio", "turn": 0 }
+    },
+    { "kind": "quiet", "name": { "fr": "Aucune alarme", "en": "No alarm" }, "optional": true }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 2, "y": 1, "width": 4.5, "height": 4 } }
+}

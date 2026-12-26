@@ -1,0 +1,179 @@
+{
+  "format": 1,
+  "id": "gigafactory",
+  "name": { "fr": "La gigafactory", "en": "The gigafactory" },
+  "era": "2020s",
+  "ground": "concrete",
+  "light": "day",
+  "width": 58,
+  "height": 36,
+  "rank": 81,
+  "briefing": {
+    "fr": "Leurs batteries brûlent, ils le savent, ils expédient. Il faut le rapport d’essai et la salle blanche hors service.",
+    "en": "Their batteries burn, they know it, they ship. We need the test report and the clean room out of service."
+  },
+  "par": 240,
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 33.5 } },
+    { "specialist": "sapper", "start": { "level": 0, "x": 3.5, "y": 34 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "name": "cell line", "shape": { "x": 12, "y": 8, "width": 14, "height": 11 }, "floor": "concrete" },
+        { "name": "clean room", "shape": { "x": 26, "y": 8, "width": 10, "height": 7 }, "floor": "tile" },
+        { "name": "test bench", "shape": { "x": 36, "y": 8, "width": 9, "height": 7 }, "floor": "carpet" },
+        { "name": "dispatch", "shape": { "x": 26, "y": 15, "width": 12, "height": 7 }, "floor": "concrete" }
+      ],
+      "surfaces": [{ "kind": "road", "shape": { "x": 0, "y": 28, "width": 58, "height": 4 } }],
+      "doors": [
+        { "from": [16, 19], "to": [18.5, 19] },
+        { "from": [26, 11], "to": [26, 12.5] },
+        { "from": [36, 10], "to": [36, 11.5] },
+        { "from": [30, 22], "to": [32.5, 22] },
+        { "from": [29, 15], "to": [30.5, 15] },
+        { "from": [45, 10], "to": [45, 11.5] },
+        { "from": [40, 15], "to": [41.5, 15] },
+        { "from": [12, 12], "to": [12, 13.5] }
+      ],
+      "furniture": [
+        { "model": "robot-arm", "x": 16, "y": 10, "turn": 0 },
+        { "model": "robot-arm", "x": 20, "y": 10, "turn": 0 },
+        { "model": "conveyor", "x": 18, "y": 12.5, "turn": 0 },
+        { "model": "conveyor", "x": 19, "y": 16, "turn": 0 },
+        { "model": "truck", "x": 29, "y": 25, "turn": 0 },
+        { "model": "truck", "x": 33, "y": 25, "turn": 0 },
+        { "model": "solar-panel", "x": 48, "y": 18, "turn": 0 },
+        { "model": "solar-panel", "x": 50.5, "y": 18, "turn": 0 },
+        { "model": "solar-panel", "x": 48, "y": 21, "turn": 0 },
+        { "model": "solar-panel", "x": 50.5, "y": 21, "turn": 0 },
+        { "model": "transformer", "x": 50, "y": 9, "turn": 0 },
+        { "model": "tree", "x": 8, "y": 23, "turn": 0 },
+        { "model": "tree", "x": 42, "y": 24, "turn": 0 },
+        { "model": "car", "x": 14, "y": 29.4, "turn": 1 },
+        { "model": "car", "x": 40, "y": 30.8, "turn": 1 },
+        { "model": "parking-bay", "x": 14, "y": 25, "turn": 0 },
+        { "model": "parking-bay", "x": 17, "y": 25, "turn": 0 },
+        { "model": "parking-bay", "x": 20, "y": 25, "turn": 0 },
+        { "model": "car", "x": 17, "y": 25, "turn": 0 },
+        { "model": "car", "x": 20, "y": 25, "turn": 0 },
+        { "model": "camera", "x": 25, "y": 20.5, "turn": 0 },
+        { "model": "cable-reel", "x": 41, "y": 19, "turn": 0 },
+        { "model": "hvac", "x": 31, "y": 6, "turn": 0 },
+        { "model": "vending-machine", "x": 44, "y": 16.8, "turn": 0 },
+        { "model": "workbench", "x": 13.3, "y": 8.55, "turn": 0 },
+        { "model": "gas-bottles", "x": 14.75, "y": 8.3, "turn": 0 },
+        { "model": "pipes", "x": 17.9, "y": 8.55, "turn": 0 },
+        { "model": "gas-bottles", "x": 19.9, "y": 8.3, "turn": 0 },
+        { "model": "fuse-box", "x": 22.15, "y": 8.4, "turn": 0 },
+        { "model": "fuse-box", "x": 24.1, "y": 8.4, "turn": 0 },
+        { "model": "fuse-box", "x": 25.6, "y": 17.4, "turn": 1 },
+        { "model": "gas-bottles", "x": 25.7, "y": 18.35, "turn": 1 },
+        { "model": "gas-bottles", "x": 12.3, "y": 16.4, "turn": 3 },
+        { "model": "fuse-box", "x": 12.4, "y": 18.25, "turn": 3 },
+        { "model": "pallet", "x": 14.5, "y": 16.5, "turn": 1 },
+        { "model": "servers", "x": 28.95, "y": 8.6, "turn": 0 },
+        { "model": "gas-bottles", "x": 26.7, "y": 14.7, "turn": 2 },
+        { "model": "gas-bottles", "x": 32.25, "y": 14.7, "turn": 2 },
+        { "model": "computer-desk", "x": 39.65, "y": 8.55, "turn": 0 },
+        { "model": "plant", "x": 42.25, "y": 8.4, "turn": 0 },
+        { "model": "plant", "x": 42.8, "y": 14.6, "turn": 2 },
+        { "model": "computer-desk", "x": 41, "y": 11, "turn": 2 },
+        { "model": "computer-desk", "x": 38.5, "y": 11, "turn": 1 },
+        { "model": "barrels", "x": 34.3, "y": 15.45, "turn": 0 },
+        { "model": "pallet", "x": 35.5, "y": 15.65, "turn": 0 },
+        { "model": "barrels", "x": 37.55, "y": 16.3, "turn": 1 },
+        { "model": "sacks", "x": 26.45, "y": 20.45, "turn": 3 },
+        { "model": "crate-long", "x": 31, "y": 19.5, "turn": 2 },
+        { "model": "planter", "x": 37.5, "y": 25, "turn": 2 },
+        { "model": "planter", "x": 26.5, "y": 33, "turn": 0 },
+        { "model": "planter", "x": 45.5, "y": 26.5, "turn": 3 },
+        { "model": "planter", "x": 1.5, "y": 26, "turn": 2 },
+        { "model": "planter", "x": 22, "y": 3, "turn": 2 },
+        { "model": "tree", "x": 35, "y": 35, "turn": 2 },
+        { "model": "tree", "x": 1.5, "y": 9, "turn": 1 },
+        { "model": "tree", "x": 6.5, "y": 12, "turn": 3 },
+        { "model": "tree", "x": 19.5, "y": 2, "turn": 2 },
+        { "model": "tree", "x": 5, "y": 10.5, "turn": 1 },
+        { "model": "tree", "x": 4.5, "y": 24, "turn": 1 },
+        { "model": "tree", "x": 46.5, "y": 12, "turn": 0 },
+        { "model": "pallet", "x": 7.5, "y": 14, "turn": 0 },
+        { "model": "pallet", "x": 31.5, "y": 3.5, "turn": 0 },
+        { "model": "pallet", "x": 10, "y": 2.5, "turn": 2 },
+        { "model": "pallet", "x": 2.5, "y": 21.5, "turn": 3 },
+        { "model": "pallet", "x": 17, "y": 2, "turn": 0 },
+        { "model": "crate", "x": 52.5, "y": 2.5, "turn": 1 },
+        { "model": "crate", "x": 56.5, "y": 27, "turn": 0 },
+        { "model": "crate", "x": 1, "y": 15, "turn": 1 },
+        { "model": "crate", "x": 24.5, "y": 1.5, "turn": 2 },
+        { "model": "crate", "x": 47.5, "y": 25.5, "turn": 0 },
+        { "model": "cable-reel", "x": 49, "y": 3.5, "turn": 1 },
+        { "model": "cable-reel", "x": 12.5, "y": 35, "turn": 0 },
+        { "model": "cable-reel", "x": 39.5, "y": 2, "turn": 0 },
+        { "model": "traffic-cone", "x": 54.5, "y": 2.5, "turn": 3 },
+        { "model": "traffic-cone", "x": 56.5, "y": 11, "turn": 0 },
+        { "model": "traffic-cone", "x": 4.5, "y": 19, "turn": 3 }
+      ]
+    }
+  ],
+  "guards": [
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 14, "y": 14.3, "wait": 2 }, { "level": 0, "x": 24.5, "y": 14.3, "wait": 2 }],
+      "followers": 0
+    },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 17.5, "y": 20.7, "wait": 0, "facing": 90 }], "followers": 0 },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 9.5, "y": 21.5, "wait": 2 },
+        { "level": 0, "x": 9.5, "y": 5.5, "wait": 2 },
+        { "level": 0, "x": 38, "y": 5.5, "wait": 2 }
+      ],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 23.5, "y": 23, "wait": 2 },
+        { "level": 0, "x": 46, "y": 23, "wait": 2 },
+        { "level": 0, "x": 46.5, "y": 17, "wait": 2 }
+      ],
+      "followers": 0
+    },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 33, "y": 13, "wait": 5, "facing": 180 }, { "level": 0, "x": 40, "y": 12.5, "wait": 5, "facing": 0 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 28, "y": 18.5, "wait": 3 }, { "level": 0, "x": 36.5, "y": 18.5, "wait": 3 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 53, "y": 24, "wait": 2 }, { "level": 0, "x": 47.5, "y": 5, "wait": 2 }],
+      "followers": 0
+    }
+  ],
+  "alarms": [{ "level": 0, "x": 25.2, "y": 22 }],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre le rapport d’essai", "en": "Take the test report" },
+      "optional": false,
+      "item": "documents",
+      "at": { "level": 0, "x": 43.7, "y": 9.2 }
+    },
+    {
+      "kind": "destroy",
+      "name": { "fr": "Mettre la salle blanche hors service", "en": "Put the clean room out of service" },
+      "optional": false,
+      "target": { "level": 0, "x": 32, "y": 10.5, "model": "servers", "turn": 0 }
+    },
+    { "kind": "quiet", "name": { "fr": "Aucune alarme", "en": "No alarm" }, "optional": true }
+  ],
+  "reinforcements": { "entry": { "level": 0, "x": 57, "y": 30 }, "count": 3 },
+  "extraction": { "level": 0, "shape": { "x": 1, "y": 1, "width": 4.5, "height": 4.5 } }
+}

@@ -11,7 +11,7 @@ Real-time infiltration in the browser, in the spirit of the Commandos series, wi
 
 ## First version
 
-Twenty missions and a training yard, over the three eras, with three specialists (infiltrator, spy, sapper), up to three levels, one to three players. It was first planned with the Cold War pilot mission alone.
+A hundred and twenty-five missions and a training yard, over the three eras, with three specialists (infiltrator, spy, sapper), up to three levels, one to three players. It was first planned with the Cold War pilot mission alone.
 
 Out of scope: the marksman, the diver, the technician, swimming, driving, dogs, sweeping searchlights, microphones, threats of their own for each era, escorting, progression, sharing missions between players.
 
@@ -128,9 +128,15 @@ Every mission is proved winnable by one person before it is accepted: a simulate
 
 The debrief shows time, alarms, guards taken down and named saves, with three medals: fast, ghost, no death. Nothing is unlocked.
 
-### The twenty missions
+### The hundred and twenty-five missions
 
-They are numbered by growing difficulty, from three guards around an orchard to eighteen in a headquarters of three floors and three drones scattered over a base. How forgiving each one was to the simulated player is in [the playtest report](playtest.md).
+They are numbered by growing difficulty over all eras, and listed era by era. How forgiving each one was to the simulated player is in [the playtest report](playtest.md).
+
+- **1943**: Europe, then Africa from Dakar to the Mareth line, and Asia from Burma to New Guinea.
+- **Cold War**: Europe, then Cuba and South America, Africa and Asia.
+- **2020s**: cities (a bank, a museum, a metro station, a hospital) and industry (a steelworks, a gigafactory, a scrapyard, a shipyard).
+
+Five missions of each era are long: six to nine objectives on the largest maps, about four times the time of the short ones.
 
 ### Pilot mission: listening post, Harz, 1974
 
@@ -170,13 +176,13 @@ Each step is playable and checked on a phone.
 5. The three specialists, plans, saves.
 6. Playing together: sharing specialists, host migration.
 7. Pilot mission with editor point 5, debrief, medals.
-8. Twenty missions of growing difficulty, each proved winnable alone.
+8. Missions of growing difficulty, each proved winnable alone: twenty at first, a hundred and twenty-five now.
 
 Step 1 is done: the prototype, kept on the branch `prototype/stealth-touch`, was approved on 2026-12-25, which settles the controls above. Two of its answers changed this document: cones shown for all guards, and the sealed extraction.
 
 Step 2 is built: mission format and check, levels, paths, sight, and a two-level training yard played with three specialists, without guards or abilities.
 
-Step 8 is built: the twenty missions, each won alone by the simulated player without raising an alarm; see [the report](playtest.md). It wins them in 1 to 10 minutes, short of the 15 to 25 minutes aimed at, but it knows the patrols beforehand and never hesitates; the time a person takes is still to be measured.
+Step 8 is built: the missions, each won alone by the simulated player without raising an alarm; see [the report](playtest.md). It wins them in 1 to 10 minutes, short of the 15 to 25 minutes aimed at, but it knows the patrols beforehand and never hesitates; the time a person takes is still to be measured.
 
 Step 7 is built: the pilot mission, the debrief with its three medals, which the device remembers, and the editor's point 5 with objectives, restricted zones, walls to climb and supplies.
 

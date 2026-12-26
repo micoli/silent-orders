@@ -1,0 +1,163 @@
+{
+  "format": 1,
+  "id": "mareth",
+  "name": { "fr": "La ligne Mareth", "en": "The Mareth line" },
+  "era": "1943",
+  "ground": "dirt",
+  "light": "dusk",
+  "width": 54,
+  "height": 34,
+  "rank": 44,
+  "briefing": {
+    "fr": "Mareth, 1943. Le champ de mines a un plan, et le plan a un tiroir. Franchis les barbelés, trouve le bunker de commandement.",
+    "en": "Mareth, 1943. The minefield has a map, and the map has a drawer. Cross the wire and find the command bunker."
+  },
+  "par": 180,
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 31 } },
+    { "specialist": "sapper", "start": { "level": 0, "x": 3.5, "y": 31.5 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "name": "command bunker", "shape": { "x": 34, "y": 13, "width": 9, "height": 7 }, "floor": "concrete" },
+        { "name": "munitions", "shape": { "x": 25, "y": 4, "width": 7, "height": 5 }, "floor": "concrete" },
+        { "name": "shelter", "shape": { "x": 25, "y": 25, "width": 8, "height": 6 }, "floor": "wood" }
+      ],
+      "fences": [{ "from": [16, 0], "to": [16, 34] }, { "from": [20, 0], "to": [20, 34] }],
+      "doors": [
+        { "from": [16, 15], "to": [16, 18] },
+        { "from": [20, 15], "to": [20, 18] },
+        { "from": [34, 16], "to": [34, 17.5] },
+        { "from": [28, 9], "to": [29.5, 9] },
+        { "from": [28, 25], "to": [29.5, 25] },
+        { "from": [43, 15], "to": [43, 16.5] }
+      ],
+      "furniture": [
+        { "model": "hedgehog", "x": 18, "y": 4, "turn": 0 },
+        { "model": "hedgehog", "x": 18, "y": 9, "turn": 0 },
+        { "model": "hedgehog", "x": 18, "y": 22, "turn": 0 },
+        { "model": "hedgehog", "x": 18, "y": 28, "turn": 0 },
+        { "model": "sandbags", "x": 23, "y": 13, "turn": 1 },
+        { "model": "sandbags", "x": 23, "y": 20, "turn": 1 },
+        { "model": "sandbags", "x": 33, "y": 11, "turn": 0 },
+        { "model": "field-gun", "x": 27, "y": 16, "turn": 3 },
+        { "model": "mortar", "x": 24, "y": 10, "turn": 0 },
+        { "model": "mortar", "x": 24, "y": 23, "turn": 0 },
+        { "model": "tank", "x": 45, "y": 25, "turn": 0 },
+        { "model": "big-rock", "x": 8, "y": 8, "turn": 0 },
+        { "model": "big-rock", "x": 10, "y": 26, "turn": 0 },
+        { "model": "half-track", "x": 47, "y": 10, "turn": 1 },
+        { "model": "generator", "x": 45, "y": 16, "turn": 1 },
+        { "model": "antenna", "x": 37, "y": 10, "turn": 0 },
+        { "model": "ammo-crate", "x": 29, "y": 13, "turn": 0 },
+        { "model": "cabinet", "x": 35.2, "y": 13.4, "turn": 0 },
+        { "model": "fuse-box", "x": 36.2, "y": 13.4, "turn": 0 },
+        { "model": "cabinet", "x": 42.6, "y": 19.15, "turn": 1 },
+        { "model": "fuse-box", "x": 35.15, "y": 19.6, "turn": 2 },
+        { "model": "radio", "x": 37.85, "y": 19.5, "turn": 2 },
+        { "model": "fuse-box", "x": 40.05, "y": 19.6, "turn": 2 },
+        { "model": "map-table", "x": 38.5, "y": 15.5, "turn": 0 },
+        { "model": "pallet", "x": 27.5, "y": 4.65, "turn": 0 },
+        { "model": "crate", "x": 28.6, "y": 4.65, "turn": 0 },
+        { "model": "barrels", "x": 29.8, "y": 4.45, "turn": 0 },
+        { "model": "sacks", "x": 31.55, "y": 6.05, "turn": 1 },
+        { "model": "crate", "x": 25.8, "y": 8.35, "turn": 2 },
+        { "model": "metal-shelf", "x": 25.4, "y": 5.35, "turn": 3 },
+        { "model": "bunk", "x": 32.4, "y": 26.65, "turn": 1 },
+        { "model": "stove", "x": 25.9, "y": 30.45, "turn": 2 },
+        { "model": "bunk", "x": 27.4, "y": 30.4, "turn": 2 },
+        { "model": "bunk", "x": 29.4, "y": 30.4, "turn": 2 },
+        { "model": "stove", "x": 31.75, "y": 30.45, "turn": 2 },
+        { "model": "lockers", "x": 25.4, "y": 27.45, "turn": 3 },
+        { "model": "big-table", "x": 28, "y": 27, "turn": 0 },
+        { "model": "rock", "x": 44, "y": 31, "turn": 1 },
+        { "model": "rock", "x": 52, "y": 25, "turn": 3 },
+        { "model": "rock", "x": 34.5, "y": 3, "turn": 3 },
+        { "model": "rock", "x": 40.5, "y": 2.5, "turn": 0 },
+        { "model": "rock", "x": 53, "y": 20, "turn": 3 },
+        { "model": "rock", "x": 38, "y": 32.5, "turn": 3 },
+        { "model": "rock", "x": 10, "y": 30, "turn": 1 },
+        { "model": "rock", "x": 37.5, "y": 30, "turn": 1 },
+        { "model": "rock", "x": 2.5, "y": 13, "turn": 3 },
+        { "model": "rock", "x": 49.5, "y": 19.5, "turn": 0 },
+        { "model": "rock", "x": 28, "y": 23, "turn": 1 },
+        { "model": "rock", "x": 48, "y": 25.5, "turn": 3 },
+        { "model": "bush", "x": 37.5, "y": 21.5, "turn": 0 },
+        { "model": "bush", "x": 3.5, "y": 17.5, "turn": 1 },
+        { "model": "bush", "x": 36.5, "y": 26.5, "turn": 1 },
+        { "model": "bush", "x": 52.5, "y": 11.5, "turn": 1 },
+        { "model": "bush", "x": 6, "y": 24.5, "turn": 3 },
+        { "model": "bush", "x": 8, "y": 1, "turn": 1 },
+        { "model": "bush", "x": 41.5, "y": 10.5, "turn": 2 },
+        { "model": "bush", "x": 18.5, "y": 20, "turn": 0 },
+        { "model": "dead-tree", "x": 48, "y": 5.5, "turn": 3 },
+        { "model": "dead-tree", "x": 35.5, "y": 31, "turn": 3 },
+        { "model": "dead-tree", "x": 1, "y": 17.5, "turn": 2 },
+        { "model": "dead-tree", "x": 22, "y": 31, "turn": 1 },
+        { "model": "dead-tree", "x": 28, "y": 21, "turn": 2 },
+        { "model": "dead-tree", "x": 44.5, "y": 4, "turn": 0 },
+        { "model": "dead-tree", "x": 36.5, "y": 24, "turn": 0 },
+        { "model": "dead-tree", "x": 18.5, "y": 32, "turn": 1 },
+        { "model": "big-rock", "x": 2.5, "y": 4, "turn": 1 },
+        { "model": "big-rock", "x": 8, "y": 16, "turn": 1 },
+        { "model": "big-rock", "x": 44, "y": 1.5, "turn": 0 },
+        { "model": "big-rock", "x": 51.5, "y": 4.5, "turn": 2 },
+        { "model": "crate", "x": 6, "y": 5.5, "turn": 3 },
+        { "model": "crate", "x": 14.5, "y": 7.5, "turn": 3 },
+        { "model": "crate", "x": 14.5, "y": 23, "turn": 2 },
+        { "model": "crate", "x": 23.5, "y": 17.5, "turn": 1 },
+        { "model": "cactus", "x": 14.5, "y": 25.5, "turn": 3 },
+        { "model": "cactus", "x": 3, "y": 28.5, "turn": 2 },
+        { "model": "cactus", "x": 34.5, "y": 6.5, "turn": 1 },
+        { "model": "cactus", "x": 10, "y": 32, "turn": 3 }
+      ]
+    }
+  ],
+  "guards": [
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 22, "y": 16.5, "wait": 0, "facing": 180 }], "followers": 0 },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 22, "y": 3, "wait": 2 }, { "level": 0, "x": 22, "y": 30, "wait": 2 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 13, "y": 28, "wait": 3 }, { "level": 0, "x": 13, "y": 5, "wait": 3 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 30, "y": 11, "wait": 2 }, { "level": 0, "x": 30, "y": 23, "wait": 2 }],
+      "followers": 0
+    },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 36, "y": 16, "wait": 5, "facing": 0 }, { "level": 0, "x": 31.5, "y": 17, "wait": 5, "facing": 180 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 47, "y": 20, "wait": 2 },
+        { "level": 0, "x": 47, "y": 6, "wait": 2 },
+        { "level": 0, "x": 34, "y": 8, "wait": 2 }
+      ],
+      "followers": 0
+    },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 44, "y": 22, "wait": 0, "facing": 90 }], "followers": 0 }
+  ],
+  "alarms": [{ "level": 0, "x": 33, "y": 20.5 }],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Voler le plan du champ de mines", "en": "Steal the map of the minefield" },
+      "optional": false,
+      "item": "blueprints",
+      "at": { "level": 0, "x": 41.5, "y": 14.3 }
+    },
+    { "kind": "quiet", "name": { "fr": "Aucune alarme", "en": "No alarm" }, "optional": true }
+  ],
+  "reinforcements": { "entry": { "level": 0, "x": 53, "y": 17 }, "count": 4 },
+  "extraction": { "level": 0, "shape": { "x": 48.5, "y": 29, "width": 5, "height": 4.5 } }
+}

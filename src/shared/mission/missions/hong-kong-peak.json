@@ -1,0 +1,165 @@
+{
+  "format": 1,
+  "id": "hong-kong-peak",
+  "name": { "fr": "Le pic de Hong Kong", "en": "The peak of Hong Kong" },
+  "era": "1943",
+  "ground": "grass",
+  "light": "night",
+  "width": 46,
+  "height": 36,
+  "rank": 69,
+  "briefing": {
+    "fr": "Hong Kong, 1943. L’observatoire guide les bombardiers. Fais taire l’antenne et rapporte les relevés.",
+    "en": "Hong Kong, 1943. The observatory guides the bombers. Silence the antenna and bring the records back."
+  },
+  "par": 210,
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 33.5 } },
+    { "specialist": "sapper", "start": { "level": 0, "x": 2, "y": 35 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "name": "observatory", "shape": { "x": 16, "y": 8, "width": 8, "height": 7 }, "floor": "wood" },
+        { "name": "lodge", "shape": { "x": 34, "y": 10, "width": 7, "height": 6 }, "floor": "wood" }
+      ],
+      "surfaces": [
+        { "kind": "road", "shape": { "x": 0, "y": 30, "width": 30, "height": 3 } },
+        { "kind": "road", "shape": { "x": 27, "y": 18, "width": 3, "height": 15 } },
+        { "kind": "concrete", "shape": { "x": 14, "y": 6, "width": 18, "height": 14 } }
+      ],
+      "walls": [
+        { "from": [14, 6], "to": [32, 6] },
+        { "from": [32, 6], "to": [32, 20] },
+        { "from": [14, 6], "to": [14, 20] },
+        { "from": [14, 20], "to": [26, 20] },
+        { "from": [30, 20], "to": [32, 20] }
+      ],
+      "doors": [
+        { "from": [24, 11], "to": [24, 12.5] },
+        { "from": [34, 12], "to": [34, 13.5] },
+        { "from": [19, 15], "to": [20.5, 15] },
+        { "from": [14, 16], "to": [14, 17.5] }
+      ],
+      "furniture": [
+        { "model": "searchlight", "x": 30.5, "y": 7.5, "turn": 0 },
+        { "model": "big-rock", "x": 8, "y": 8, "turn": 0 },
+        { "model": "big-rock", "x": 38, "y": 24, "turn": 0 },
+        { "model": "big-rock", "x": 10, "y": 23, "turn": 0 },
+        { "model": "stone-lantern", "x": 25, "y": 22, "turn": 0 },
+        { "model": "stone-lantern", "x": 31.5, "y": 22, "turn": 0 },
+        { "model": "black-car", "x": 26, "y": 17, "turn": 0 },
+        { "model": "pagoda", "x": 38, "y": 31, "turn": 0 },
+        { "model": "sandbags", "x": 28, "y": 21.7, "turn": 0 },
+        { "model": "bamboo", "x": 35, "y": 7, "turn": 0 },
+        { "model": "crate-stack", "x": 17, "y": 18, "turn": 1 },
+        { "model": "lockers", "x": 17.5, "y": 8.4, "turn": 0 },
+        { "model": "cabinet", "x": 20.4, "y": 8.4, "turn": 0 },
+        { "model": "cabinet", "x": 16.4, "y": 9.95, "turn": 3 },
+        { "model": "shelf", "x": 21.5, "y": 11, "turn": 1 },
+        { "model": "shelf", "x": 20, "y": 11.5, "turn": 3 },
+        { "model": "lockers", "x": 35, "y": 10.4, "turn": 0 },
+        { "model": "bunk", "x": 40.4, "y": 11.4, "turn": 1 },
+        { "model": "bunk", "x": 36.85, "y": 15.4, "turn": 2 },
+        { "model": "pine", "x": 28.5, "y": 16, "turn": 1 },
+        { "model": "pine", "x": 13, "y": 28, "turn": 1 },
+        { "model": "pine", "x": 3.5, "y": 34, "turn": 3 },
+        { "model": "pine", "x": 32, "y": 32.5, "turn": 2 },
+        { "model": "pine", "x": 8, "y": 2.5, "turn": 2 },
+        { "model": "pine", "x": 9, "y": 15, "turn": 0 },
+        { "model": "pine", "x": 37.5, "y": 20.5, "turn": 3 },
+        { "model": "pine", "x": 35, "y": 4, "turn": 2 },
+        { "model": "pine", "x": 28, "y": 1, "turn": 1 },
+        { "model": "pine", "x": 31.5, "y": 35, "turn": 0 },
+        { "model": "bush", "x": 3, "y": 18, "turn": 2 },
+        { "model": "bush", "x": 13.5, "y": 22.5, "turn": 2 },
+        { "model": "bush", "x": 25, "y": 33.5, "turn": 0 },
+        { "model": "bush", "x": 5, "y": 12.5, "turn": 3 },
+        { "model": "bush", "x": 16, "y": 3.5, "turn": 3 },
+        { "model": "bush", "x": 2, "y": 3.5, "turn": 2 },
+        { "model": "bush", "x": 42.5, "y": 23.5, "turn": 0 },
+        { "model": "bush", "x": 3, "y": 24, "turn": 1 },
+        { "model": "bush", "x": 22, "y": 28, "turn": 2 },
+        { "model": "bush", "x": 15, "y": 1, "turn": 2 },
+        { "model": "bush", "x": 45, "y": 15.5, "turn": 0 },
+        { "model": "bush", "x": 11, "y": 34, "turn": 2 },
+        { "model": "rock", "x": 21, "y": 4, "turn": 2 },
+        { "model": "rock", "x": 18, "y": 2, "turn": 3 },
+        { "model": "rock", "x": 38.5, "y": 35, "turn": 2 },
+        { "model": "rock", "x": 4.5, "y": 6.5, "turn": 1 },
+        { "model": "rock", "x": 25.5, "y": 3.5, "turn": 3 },
+        { "model": "rock", "x": 39, "y": 4.5, "turn": 0 },
+        { "model": "rock", "x": 35.5, "y": 18.5, "turn": 1 },
+        { "model": "rock", "x": 31, "y": 25, "turn": 1 },
+        { "model": "bamboo", "x": 1.5, "y": 6.5, "turn": 3 },
+        { "model": "bamboo", "x": 29.5, "y": 34, "turn": 3 },
+        { "model": "bamboo", "x": 34.5, "y": 24.5, "turn": 0 },
+        { "model": "bamboo", "x": 30, "y": 1.5, "turn": 3 },
+        { "model": "bamboo", "x": 10.5, "y": 28, "turn": 3 },
+        { "model": "big-rock", "x": 6, "y": 20, "turn": 0 },
+        { "model": "big-rock", "x": 2, "y": 11.5, "turn": 2 },
+        { "model": "big-rock", "x": 43, "y": 29.5, "turn": 3 },
+        { "model": "stone-lantern", "x": 16, "y": 24, "turn": 2 },
+        { "model": "stone-lantern", "x": 25.5, "y": 28, "turn": 0 }
+      ]
+    },
+    {
+      "floors": [{ "x": 16, "y": 8, "width": 8, "height": 7 }],
+      "furniture": [
+        { "model": "satellite-dish", "x": 19, "y": 10, "turn": 0 },
+        { "model": "crate", "x": 22, "y": 9.5, "turn": 0 },
+        { "model": "searchlight", "x": 22.5, "y": 13.5, "turn": 0 }
+      ]
+    }
+  ],
+  "links": [{ "kind": "ladder", "from": { "level": 0, "x": 25, "y": 9 }, "to": { "level": 1, "x": 23, "y": 9 } }],
+  "guards": [
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 28, "y": 22.5, "wait": 0, "facing": 90 }], "followers": 0 },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 11, "y": 4, "wait": 2 },
+        { "level": 0, "x": 11, "y": 26, "wait": 2 },
+        { "level": 0, "x": 24, "y": 26, "wait": 2 }
+      ],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 31, "y": 18.5, "wait": 3 }, { "level": 0, "x": 16, "y": 17, "wait": 3 }],
+      "followers": 0
+    },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 36, "y": 13, "wait": 4, "facing": 90 }, { "level": 0, "x": 33, "y": 17, "wait": 4, "facing": 90 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 34, "y": 5, "wait": 2 },
+        { "level": 0, "x": 43, "y": 8, "wait": 2 },
+        { "level": 0, "x": 43, "y": 20, "wait": 2 }
+      ],
+      "followers": 0
+    }
+  ],
+  "alarms": [{ "level": 0, "x": 27, "y": 8 }],
+  "objectives": [
+    {
+      "kind": "destroy",
+      "name": { "fr": "Faire taire l’antenne", "en": "Silence the antenna" },
+      "optional": false,
+      "target": { "level": 0, "x": 29, "y": 11, "model": "antenna", "turn": 0 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Rapporter les relevés", "en": "Bring the records back" },
+      "optional": false,
+      "item": "documents",
+      "at": { "level": 0, "x": 17.3, "y": 13.5 }
+    },
+    { "kind": "quiet", "name": { "fr": "Aucune alarme", "en": "No alarm" }, "optional": true }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 41, "y": 1, "width": 4.5, "height": 4.5 } }
+}

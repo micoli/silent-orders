@@ -1,0 +1,127 @@
+{
+  "format": 1,
+  "id": "kasserine",
+  "name": { "fr": "La passe de Kasserine", "en": "The Kasserine pass" },
+  "era": "1943",
+  "ground": "dirt",
+  "light": "dusk",
+  "width": 50,
+  "height": 32,
+  "rank": 58,
+  "briefing": {
+    "fr": "Kasserine, 1943. Deux canons tiennent le défilé et la colonne alliée attend en bas. Les rochers montent presque jusqu’aux pièces.",
+    "en": "Kasserine, 1943. Two guns hold the defile while the Allied column waits below. The rocks climb almost to the pieces."
+  },
+  "par": 210,
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 29 } },
+    { "specialist": "sapper", "start": { "level": 0, "x": 3.5, "y": 29.5 } }
+  ],
+  "levels": [
+    {
+      "surfaces": [{ "kind": "road", "shape": { "x": 0, "y": 14, "width": 50, "height": 4 } }],
+      "furniture": [
+        { "model": "big-rock", "x": 10, "y": 6, "turn": 0 },
+        { "model": "big-rock", "x": 14, "y": 5, "turn": 1 },
+        { "model": "big-rock", "x": 22, "y": 4, "turn": 0 },
+        { "model": "big-rock", "x": 29, "y": 5, "turn": 0 },
+        { "model": "big-rock", "x": 37, "y": 4, "turn": 1 },
+        { "model": "big-rock", "x": 9, "y": 25, "turn": 0 },
+        { "model": "big-rock", "x": 17, "y": 27, "turn": 1 },
+        { "model": "big-rock", "x": 24, "y": 25, "turn": 0 },
+        { "model": "big-rock", "x": 33, "y": 26, "turn": 0 },
+        { "model": "big-rock", "x": 41, "y": 27, "turn": 1 },
+        { "model": "sandbags", "x": 28, "y": 11, "turn": 0 },
+        { "model": "sandbags", "x": 36, "y": 11, "turn": 0 },
+        { "model": "sandbags", "x": 28, "y": 21, "turn": 0 },
+        { "model": "sandbags", "x": 36, "y": 21, "turn": 0 },
+        { "model": "half-track", "x": 43, "y": 10, "turn": 1 },
+        { "model": "tent", "x": 42, "y": 21, "turn": 0 },
+        { "model": "ammo-crate", "x": 30, "y": 8, "turn": 0 },
+        { "model": "ammo-crate", "x": 35, "y": 24, "turn": 0 },
+        { "model": "hedgehog", "x": 20, "y": 13, "turn": 0 },
+        { "model": "hedgehog", "x": 21, "y": 19, "turn": 0 },
+        { "model": "truck", "x": 45, "y": 16, "turn": 1 },
+        { "model": "tank", "x": 26, "y": 16, "turn": 1 },
+        { "model": "rock", "x": 15.5, "y": 21, "turn": 3 },
+        { "model": "rock", "x": 2, "y": 8, "turn": 3 },
+        { "model": "rock", "x": 5.5, "y": 13, "turn": 1 },
+        { "model": "rock", "x": 29, "y": 30, "turn": 2 },
+        { "model": "rock", "x": 34.5, "y": 4.5, "turn": 1 },
+        { "model": "rock", "x": 13, "y": 24.5, "turn": 2 },
+        { "model": "rock", "x": 7, "y": 9.5, "turn": 1 },
+        { "model": "rock", "x": 24.5, "y": 28, "turn": 0 },
+        { "model": "rock", "x": 15.5, "y": 31, "turn": 3 },
+        { "model": "rock", "x": 20, "y": 27, "turn": 0 },
+        { "model": "rock", "x": 5, "y": 1, "turn": 2 },
+        { "model": "rock", "x": 3, "y": 21.5, "turn": 2 },
+        { "model": "rock", "x": 44, "y": 30, "turn": 2 },
+        { "model": "rock", "x": 10, "y": 1.5, "turn": 2 },
+        { "model": "cactus", "x": 10.5, "y": 27.5, "turn": 1 },
+        { "model": "cactus", "x": 14, "y": 11.5, "turn": 0 },
+        { "model": "cactus", "x": 39, "y": 1.5, "turn": 3 },
+        { "model": "cactus", "x": 34.5, "y": 1.5, "turn": 2 },
+        { "model": "cactus", "x": 20, "y": 10.5, "turn": 0 },
+        { "model": "cactus", "x": 42.5, "y": 24, "turn": 0 },
+        { "model": "cactus", "x": 5.5, "y": 30, "turn": 3 },
+        { "model": "cactus", "x": 28, "y": 28, "turn": 1 },
+        { "model": "big-rock", "x": 18, "y": 20, "turn": 3 },
+        { "model": "big-rock", "x": 12, "y": 19.5, "turn": 2 },
+        { "model": "big-rock", "x": 3.5, "y": 24, "turn": 0 },
+        { "model": "big-rock", "x": 11.5, "y": 30, "turn": 0 },
+        { "model": "dead-tree", "x": 31.5, "y": 6, "turn": 3 },
+        { "model": "dead-tree", "x": 46.5, "y": 23, "turn": 0 },
+        { "model": "dead-tree", "x": 25.5, "y": 9, "turn": 0 },
+        { "model": "dead-tree", "x": 47, "y": 3, "turn": 1 },
+        { "model": "dead-tree", "x": 49, "y": 9, "turn": 3 },
+        { "model": "dead-tree", "x": 6, "y": 6.5, "turn": 0 },
+        { "model": "bush", "x": 8.5, "y": 20.5, "turn": 3 },
+        { "model": "bush", "x": 35.5, "y": 13, "turn": 2 },
+        { "model": "bush", "x": 19.5, "y": 23.5, "turn": 1 },
+        { "model": "bush", "x": 42, "y": 5, "turn": 0 },
+        { "model": "bush", "x": 19, "y": 4, "turn": 1 },
+        { "model": "bush", "x": 18, "y": 7, "turn": 3 },
+        { "model": "crate", "x": 25, "y": 6, "turn": 3 },
+        { "model": "crate", "x": 20.5, "y": 29.5, "turn": 3 },
+        { "model": "crate", "x": 21.5, "y": 1, "turn": 2 }
+      ]
+    }
+  ],
+  "guards": [
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 6, "y": 16, "wait": 2 }, { "level": 0, "x": 40, "y": 16.5, "wait": 3 }],
+      "followers": 0
+    },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 28, "y": 9.5, "wait": 0, "facing": 180 }], "followers": 0 },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 38, "y": 8, "wait": 3 }, { "level": 0, "x": 24, "y": 8, "wait": 3 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 39, "y": 23, "wait": 2 }, { "level": 0, "x": 25, "y": 23, "wait": 2 }],
+      "followers": 0
+    },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 46, "y": 20, "wait": 0, "facing": 180 }], "followers": 0 }
+  ],
+  "alarms": [{ "level": 0, "x": 40, "y": 12.5 }],
+  "objectives": [
+    {
+      "kind": "destroy",
+      "name": { "fr": "Détruire le canon nord", "en": "Destroy the northern gun" },
+      "optional": false,
+      "target": { "level": 0, "x": 32, "y": 9, "model": "field-gun", "turn": 0 }
+    },
+    {
+      "kind": "destroy",
+      "name": { "fr": "Détruire le canon sud", "en": "Destroy the southern gun" },
+      "optional": false,
+      "target": { "level": 0, "x": 32, "y": 22.5, "model": "field-gun", "turn": 0 }
+    },
+    { "kind": "quiet", "name": { "fr": "Aucune alarme", "en": "No alarm" }, "optional": true }
+  ],
+  "reinforcements": { "entry": { "level": 0, "x": 49, "y": 16 }, "count": 3 },
+  "extraction": { "level": 0, "shape": { "x": 1, "y": 2, "width": 4, "height": 4 } }
+}

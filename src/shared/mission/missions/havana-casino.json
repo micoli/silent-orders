@@ -1,0 +1,194 @@
+{
+  "format": 1,
+  "id": "havana-casino",
+  "name": { "fr": "Le casino de La Havane", "en": "The Havana casino" },
+  "era": "cold-war",
+  "ground": "concrete",
+  "light": "night",
+  "width": 48,
+  "height": 32,
+  "rank": 40,
+  "briefing": {
+    "fr": "La Havane, 1958. La recette de la nuit monte au bureau du directeur. L’orchestre couvre les pas, pas les cris.",
+    "en": "Havana, 1958. The night’s takings go up to the manager’s office. The band covers footsteps, not shouts."
+  },
+  "par": 150,
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 30 } },
+    { "specialist": "spy", "start": { "level": 0, "x": 3.5, "y": 30 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "name": "gaming room", "shape": { "x": 12, "y": 7, "width": 14, "height": 12 }, "floor": "carpet" },
+        { "name": "bar", "shape": { "x": 26, "y": 7, "width": 8, "height": 7 }, "floor": "wood" },
+        { "name": "kitchen", "shape": { "x": 26, "y": 14, "width": 8, "height": 5 }, "floor": "tile" }
+      ],
+      "surfaces": [
+        { "kind": "road", "shape": { "x": 0, "y": 24, "width": 48, "height": 4 } },
+        { "kind": "tile", "shape": { "x": 14, "y": 19, "width": 14, "height": 5 } }
+      ],
+      "doors": [
+        { "from": [18, 19], "to": [21, 19] },
+        { "from": [26, 9], "to": [26, 10.5] },
+        { "from": [26, 15.5], "to": [26, 17] },
+        { "from": [34, 15.5], "to": [34, 17] },
+        { "from": [34, 9], "to": [34, 10.5] },
+        { "from": [12, 11], "to": [12, 12.5] }
+      ],
+      "furniture": [
+        { "model": "black-car", "x": 16, "y": 25, "turn": 1 },
+        { "model": "black-car", "x": 24, "y": 27, "turn": 1 },
+        { "model": "car", "x": 36, "y": 25, "turn": 1 },
+        { "model": "taxi", "x": 6, "y": 26, "turn": 1 },
+        { "model": "fountain", "x": 8, "y": 20, "turn": 0 },
+        { "model": "palm", "x": 13, "y": 21, "turn": 0 },
+        { "model": "palm", "x": 29, "y": 21, "turn": 0 },
+        { "model": "piano", "x": 24.5, "y": 17.5, "turn": 2 },
+        { "model": "roulette-table", "x": 17, "y": 11, "turn": 0 },
+        { "model": "roulette-table", "x": 22, "y": 11, "turn": 0 },
+        { "model": "cafe-table", "x": 38, "y": 10, "turn": 0 },
+        { "model": "cafe-table", "x": 38, "y": 14, "turn": 0 },
+        { "model": "hedge", "x": 37, "y": 19, "turn": 0 },
+        { "model": "lamppost", "x": 12, "y": 23, "turn": 0 },
+        { "model": "lamppost", "x": 31, "y": 23, "turn": 0 },
+        { "model": "armchair", "x": 13.1, "y": 7.55, "turn": 0 },
+        { "model": "counter", "x": 15, "y": 7.55, "turn": 0 },
+        { "model": "sofa", "x": 19.4, "y": 7.55, "turn": 0 },
+        { "model": "plant", "x": 20.7, "y": 7.4, "turn": 0 },
+        { "model": "armchair", "x": 15.6, "y": 18.45, "turn": 2 },
+        { "model": "plant", "x": 23.15, "y": 18.6, "turn": 2 },
+        { "model": "plant", "x": 12.4, "y": 14.7, "turn": 3 },
+        { "model": "armchair", "x": 12.55, "y": 18.3, "turn": 3 },
+        { "model": "roulette-table", "x": 20, "y": 17, "turn": 0 },
+        { "model": "roulette-table", "x": 23.5, "y": 14.5, "turn": 0 },
+        { "model": "sofa", "x": 27.35, "y": 7.55, "turn": 0 },
+        { "model": "plant", "x": 29.6, "y": 7.4, "turn": 0 },
+        { "model": "sofa", "x": 30.9, "y": 7.55, "turn": 0 },
+        { "model": "barrels", "x": 27.2, "y": 13.55, "turn": 2 },
+        { "model": "shelf", "x": 31.1, "y": 13.65, "turn": 2 },
+        { "model": "plant", "x": 33.3, "y": 13.6, "turn": 2 },
+        { "model": "big-table", "x": 30, "y": 10, "turn": 1 },
+        { "model": "metal-shelf", "x": 28.55, "y": 18.6, "turn": 2 },
+        { "model": "cabinet", "x": 30.05, "y": 18.6, "turn": 2 },
+        { "model": "cabinet", "x": 32, "y": 18.6, "turn": 2 },
+        { "model": "workbench", "x": 30.5, "y": 15.5, "turn": 2 },
+        { "model": "palm", "x": 40.5, "y": 21.5, "turn": 0 },
+        { "model": "palm", "x": 6, "y": 15.5, "turn": 0 },
+        { "model": "palm", "x": 6, "y": 5.5, "turn": 0 },
+        { "model": "palm", "x": 32, "y": 20.5, "turn": 0 },
+        { "model": "palm", "x": 33, "y": 1, "turn": 3 },
+        { "model": "palm", "x": 6.5, "y": 3, "turn": 2 },
+        { "model": "palm", "x": 36.5, "y": 2.5, "turn": 0 },
+        { "model": "palm", "x": 29, "y": 30.5, "turn": 0 },
+        { "model": "planter", "x": 42, "y": 10, "turn": 0 },
+        { "model": "planter", "x": 42, "y": 6, "turn": 0 },
+        { "model": "planter", "x": 7.5, "y": 10, "turn": 2 },
+        { "model": "planter", "x": 45, "y": 7, "turn": 2 },
+        { "model": "dustbin", "x": 2, "y": 20, "turn": 3 },
+        { "model": "dustbin", "x": 35, "y": 5, "turn": 3 },
+        { "model": "crate", "x": 1.5, "y": 12.5, "turn": 0 },
+        { "model": "crate", "x": 46.5, "y": 30.5, "turn": 1 },
+        { "model": "crate", "x": 46.5, "y": 21, "turn": 2 },
+        { "model": "bush", "x": 8, "y": 13, "turn": 1 },
+        { "model": "bush", "x": 10, "y": 2, "turn": 1 },
+        { "model": "bush", "x": 3, "y": 10, "turn": 2 },
+        { "model": "bush", "x": 7.5, "y": 30, "turn": 3 },
+        { "model": "bush", "x": 7, "y": 1, "turn": 1 }
+      ]
+    },
+    {
+      "rooms": [
+        { "name": "landing", "shape": { "x": 12, "y": 7, "width": 8, "height": 12 }, "floor": "carpet" },
+        { "name": "manager", "shape": { "x": 20, "y": 7, "width": 14, "height": 6 }, "floor": "wood" },
+        { "name": "suite", "shape": { "x": 20, "y": 13, "width": 14, "height": 6 }, "floor": "carpet" }
+      ],
+      "doors": [{ "from": [20, 9], "to": [20, 10.5] }, { "from": [20, 15], "to": [20, 16.5] }, { "from": [27, 13], "to": [28.5, 13] }],
+      "furniture": [
+        { "model": "armchair", "x": 12.65, "y": 7.55, "turn": 0 },
+        { "model": "bench", "x": 14.05, "y": 7.4, "turn": 0 },
+        { "model": "bench", "x": 15.85, "y": 7.4, "turn": 0 },
+        { "model": "bench", "x": 18.65, "y": 7.4, "turn": 0 },
+        { "model": "armchair", "x": 19.45, "y": 13.55, "turn": 1 },
+        { "model": "board", "x": 13.35, "y": 18.7, "turn": 2 },
+        { "model": "board", "x": 15.75, "y": 18.7, "turn": 2 },
+        { "model": "board", "x": 17.65, "y": 18.7, "turn": 2 },
+        { "model": "plant", "x": 18.95, "y": 18.6, "turn": 2 },
+        { "model": "sofa", "x": 12.55, "y": 15.1, "turn": 3 },
+        { "model": "planter", "x": 15.5, "y": 14.5, "turn": 1 },
+        { "model": "safe", "x": 21.05, "y": 7.55, "turn": 0 },
+        { "model": "safe", "x": 22.95, "y": 7.55, "turn": 0 },
+        { "model": "safe", "x": 24, "y": 7.55, "turn": 0 },
+        { "model": "lockers", "x": 25.3, "y": 7.4, "turn": 0 },
+        { "model": "plant", "x": 27.3, "y": 7.4, "turn": 0 },
+        { "model": "plant", "x": 33.4, "y": 7.4, "turn": 0 },
+        { "model": "shelf", "x": 33.65, "y": 9.9, "turn": 1 },
+        { "model": "lockers", "x": 21.45, "y": 12.6, "turn": 2 },
+        { "model": "safe", "x": 23.7, "y": 12.45, "turn": 2 },
+        { "model": "plant", "x": 30, "y": 12.6, "turn": 2 },
+        { "model": "desk", "x": 30.5, "y": 10.5, "turn": 0 },
+        { "model": "desk", "x": 26, "y": 9.5, "turn": 0 },
+        { "model": "plant", "x": 31.45, "y": 13.4, "turn": 0 },
+        { "model": "sofa", "x": 32.75, "y": 13.55, "turn": 0 },
+        { "model": "cabinet", "x": 33.6, "y": 16.7, "turn": 1 },
+        { "model": "sofa", "x": 21.5, "y": 18.45, "turn": 2 },
+        { "model": "shelf", "x": 26.95, "y": 18.65, "turn": 2 },
+        { "model": "cabinet", "x": 28.45, "y": 18.6, "turn": 2 },
+        { "model": "cabinet", "x": 29.5, "y": 18.6, "turn": 2 },
+        { "model": "sofa", "x": 31.9, "y": 18.45, "turn": 2 },
+        { "model": "armchair", "x": 26, "y": 16.5, "turn": 1 },
+        { "model": "armchair", "x": 23, "y": 16.5, "turn": 0 }
+      ]
+    }
+  ],
+  "links": [
+    { "kind": "stairs", "from": { "level": 0, "x": 14, "y": 17.5 }, "to": { "level": 1, "x": 14, "y": 13.5 } },
+    { "kind": "ladder", "from": { "level": 0, "x": 35.5, "y": 12 }, "to": { "level": 1, "x": 32.8, "y": 12 } }
+  ],
+  "guards": [
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 19.5, "y": 20.5, "wait": 0, "facing": 90 }], "followers": 0 },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 4, "y": 22.5, "wait": 2 }, { "level": 0, "x": 44, "y": 22.5, "wait": 2 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 9.5, "y": 18, "wait": 2 },
+        { "level": 0, "x": 9.5, "y": 4, "wait": 2 },
+        { "level": 0, "x": 30, "y": 4, "wait": 2 }
+      ],
+      "followers": 0
+    },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 15.5, "y": 9, "wait": 0, "facing": 45 }], "followers": 0 },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 1, "x": 24, "y": 9, "wait": 5, "facing": 180 }, { "level": 1, "x": 17, "y": 11, "wait": 5, "facing": 180 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 40, "y": 20, "wait": 2 }, { "level": 0, "x": 40, "y": 5, "wait": 2 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 1, "x": 23, "y": 15, "wait": 3 }, { "level": 1, "x": 31, "y": 16.5, "wait": 3 }],
+      "followers": 0
+    }
+  ],
+  "alarms": [{ "level": 0, "x": 11, "y": 13.5 }],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Emporter la recette", "en": "Take the night’s takings" },
+      "optional": false,
+      "item": "gold",
+      "at": { "level": 1, "x": 31.5, "y": 8.5 }
+    },
+    { "kind": "quiet", "name": { "fr": "Aucune alarme", "en": "No alarm" }, "optional": true }
+  ],
+  "restricted": [{ "level": 1, "shape": { "x": 20, "y": 7, "width": 14, "height": 6 } }],
+  "extraction": { "level": 0, "shape": { "x": 43, "y": 1, "width": 4, "height": 4 } }
+}

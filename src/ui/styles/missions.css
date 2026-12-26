@@ -1,0 +1,37 @@
+.mission-list {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.mission-list .missions {
+  flex: 1;
+  min-height: 0;
+}
+.mission-list .mission {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 190px;
+}
+.eras {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  padding: 0 4px 6px;
+}
+.eras button {
+  min-height: 44px;
+  font-size: 20px;
+  color: var(--mist);
+  border-bottom: 3px solid transparent;
+}
+.eras button[aria-pressed="true"] {
+  color: var(--paper);
+  border-color: var(--red);
+}
+.eras small {
+  font: 13px var(--typed);
+}
+@media (max-width: 800px) {
+  .operations.open .mission-list {
+    display: none;
+  }
+}

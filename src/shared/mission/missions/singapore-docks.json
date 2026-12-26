@@ -1,0 +1,156 @@
+{
+  "format": 1,
+  "id": "singapore-docks",
+  "name": { "fr": "Les docks de Singapour", "en": "The Singapore docks" },
+  "era": "1943",
+  "ground": "concrete",
+  "light": "night",
+  "width": 52,
+  "height": 34,
+  "rank": 93,
+  "briefing": {
+    "fr": "Singapour, 1943. Des médicaments saisis dorment dans le hangar 3. À l’hôpital du camp, chaque caisse compte.",
+    "en": "Singapore, 1943. Seized medicine lies in shed 3. At the camp hospital, every box counts."
+  },
+  "par": 240,
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 1.5 } },
+    { "specialist": "spy", "start": { "level": 0, "x": 3.5, "y": 1.5 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "name": "shed 1", "shape": { "x": 5, "y": 12, "width": 10, "height": 8 }, "floor": "concrete" },
+        { "name": "shed 2", "shape": { "x": 20, "y": 12, "width": 10, "height": 8 }, "floor": "concrete" },
+        { "name": "shed 3", "shape": { "x": 35, "y": 12, "width": 10, "height": 8 }, "floor": "concrete" }
+      ],
+      "surfaces": [
+        { "kind": "water", "shape": { "x": 0, "y": 26, "width": 52, "height": 8 } },
+        { "kind": "road", "shape": { "x": 0, "y": 3, "width": 52, "height": 4 } }
+      ],
+      "doors": [
+        { "from": [9, 12], "to": [11, 12] },
+        { "from": [24, 20], "to": [26, 20] },
+        { "from": [35, 15], "to": [35, 16.5] },
+        { "from": [40, 20], "to": [41.5, 20] },
+        { "from": [20, 15], "to": [20, 16.5] }
+      ],
+      "furniture": [
+        { "model": "freighter", "x": 30, "y": 29.5, "turn": 1 },
+        { "model": "crane", "x": 18, "y": 23, "turn": 2 },
+        { "model": "crane", "x": 42, "y": 23, "turn": 2 },
+        { "model": "crate-stack", "x": 33, "y": 10, "turn": 1 },
+        { "model": "crate-stack", "x": 17.5, "y": 11, "turn": 0 },
+        { "model": "pallet", "x": 32, "y": 22, "turn": 0 },
+        { "model": "pallet", "x": 28, "y": 22.5, "turn": 0 },
+        { "model": "truck", "x": 13, "y": 5, "turn": 1 },
+        { "model": "rickshaw", "x": 26, "y": 9, "turn": 0 },
+        { "model": "bus", "x": 40, "y": 5, "turn": 1 },
+        { "model": "lamppost", "x": 17, "y": 8, "turn": 0 },
+        { "model": "lamppost", "x": 33, "y": 8, "turn": 0 },
+        { "model": "lamppost", "x": 47, "y": 22, "turn": 0 },
+        { "model": "sampan", "x": 10, "y": 28, "turn": 1 },
+        { "model": "sacks", "x": 47, "y": 14, "turn": 1 },
+        { "model": "barrels", "x": 8, "y": 22, "turn": 0 },
+        { "model": "barrels", "x": 12.7, "y": 12.45, "turn": 0 },
+        { "model": "sacks", "x": 14.55, "y": 13.5, "turn": 1 },
+        { "model": "crate-stack", "x": 14.35, "y": 16.45, "turn": 1 },
+        { "model": "sacks", "x": 14.55, "y": 18.45, "turn": 1 },
+        { "model": "metal-shelf", "x": 6.35, "y": 19.6, "turn": 2 },
+        { "model": "barrels", "x": 8.9, "y": 19.55, "turn": 2 },
+        { "model": "barrels", "x": 10.25, "y": 19.55, "turn": 2 },
+        { "model": "crate-stack", "x": 11.95, "y": 19.35, "turn": 2 },
+        { "model": "sacks", "x": 5.45, "y": 13.4, "turn": 3 },
+        { "model": "crate-long", "x": 11, "y": 17, "turn": 2 },
+        { "model": "crate-long", "x": 8, "y": 16, "turn": 0 },
+        { "model": "barrels", "x": 20.9, "y": 12.45, "turn": 0 },
+        { "model": "pallet", "x": 22.1, "y": 12.65, "turn": 0 },
+        { "model": "crate-stack", "x": 23.75, "y": 12.65, "turn": 0 },
+        { "model": "crate", "x": 26.25, "y": 12.65, "turn": 0 },
+        { "model": "pallet", "x": 28.25, "y": 12.65, "turn": 0 },
+        { "model": "metal-shelf", "x": 29.6, "y": 15.5, "turn": 1 },
+        { "model": "metal-shelf", "x": 29.6, "y": 17.55, "turn": 1 },
+        { "model": "crate", "x": 21, "y": 19.35, "turn": 2 },
+        { "model": "crate-long", "x": 24, "y": 17, "turn": 3 },
+        { "model": "crate-stack", "x": 26.5, "y": 16, "turn": 0 },
+        { "model": "crate", "x": 35.75, "y": 12.65, "turn": 0 },
+        { "model": "metal-shelf", "x": 37.35, "y": 12.4, "turn": 0 },
+        { "model": "sacks", "x": 40.85, "y": 12.45, "turn": 0 },
+        { "model": "metal-shelf", "x": 44.6, "y": 15.75, "turn": 1 },
+        { "model": "pallet", "x": 44.35, "y": 17.3, "turn": 1 },
+        { "model": "crate", "x": 36.2, "y": 19.35, "turn": 2 },
+        { "model": "barrels", "x": 38.35, "y": 19.55, "turn": 2 },
+        { "model": "crate-stack", "x": 37, "y": 16, "turn": 3 },
+        { "model": "crate", "x": 45, "y": 23.5, "turn": 0 },
+        { "model": "crate", "x": 8.5, "y": 8, "turn": 1 },
+        { "model": "crate", "x": 38, "y": 24.5, "turn": 2 },
+        { "model": "crate", "x": 1.5, "y": 12.5, "turn": 0 },
+        { "model": "crate", "x": 20, "y": 8.5, "turn": 2 },
+        { "model": "crate", "x": 7, "y": 24, "turn": 2 },
+        { "model": "crate", "x": 29.5, "y": 25, "turn": 3 },
+        { "model": "crate", "x": 50.5, "y": 11, "turn": 3 },
+        { "model": "pallet", "x": 48.5, "y": 1, "turn": 3 },
+        { "model": "pallet", "x": 26, "y": 1, "turn": 2 },
+        { "model": "pallet", "x": 39.5, "y": 2, "turn": 1 },
+        { "model": "pallet", "x": 20, "y": 1, "turn": 1 },
+        { "model": "pallet", "x": 49.5, "y": 18, "turn": 1 },
+        { "model": "barrels", "x": 25, "y": 25, "turn": 0 },
+        { "model": "barrels", "x": 36, "y": 23.5, "turn": 3 },
+        { "model": "barrels", "x": 2, "y": 14.5, "turn": 2 },
+        { "model": "barrels", "x": 12, "y": 1.5, "turn": 2 },
+        { "model": "crate-stack", "x": 2.5, "y": 16.5, "turn": 0 },
+        { "model": "crate-stack", "x": 49, "y": 20.5, "turn": 2 },
+        { "model": "crate-stack", "x": 34.5, "y": 1.5, "turn": 3 },
+        { "model": "palm", "x": 16, "y": 24.5, "turn": 3 },
+        { "model": "palm", "x": 32, "y": 1, "turn": 3 },
+        { "model": "palm", "x": 50, "y": 16, "turn": 2 },
+        { "model": "palm", "x": 31, "y": 2.5, "turn": 0 },
+        { "model": "sacks", "x": 49.5, "y": 24, "turn": 3 },
+        { "model": "sacks", "x": 6.5, "y": 2.5, "turn": 0 },
+        { "model": "sacks", "x": 43, "y": 8, "turn": 2 },
+        { "model": "sacks", "x": 45.5, "y": 2.5, "turn": 0 }
+      ]
+    }
+  ],
+  "guards": [
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 4, "y": 22.5, "wait": 2 }, { "level": 0, "x": 48, "y": 22, "wait": 2 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 48, "y": 10, "wait": 2 }, { "level": 0, "x": 5, "y": 10, "wait": 2 }],
+      "followers": 0
+    },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 32.5, "y": 13, "wait": 0, "facing": 90 }], "followers": 0 },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 17.5, "y": 13.5, "wait": 3 }, { "level": 0, "x": 17.5, "y": 20, "wait": 3 }],
+      "followers": 0
+    },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 38, "y": 14, "wait": 4, "facing": 90 }, { "level": 0, "x": 43, "y": 18, "wait": 4, "facing": 270 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 47, "y": 12, "wait": 2 }, { "level": 0, "x": 47, "y": 24, "wait": 2 }],
+      "followers": 0
+    }
+  ],
+  "alarms": [{ "level": 0, "x": 31.5, "y": 21 }],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre les médicaments", "en": "Take the medicine" },
+      "optional": false,
+      "item": "medicine",
+      "at": { "level": 0, "x": 43, "y": 13.8 }
+    },
+    { "kind": "quiet", "name": { "fr": "Aucune alarme", "en": "No alarm" }, "optional": true }
+  ],
+  "reinforcements": { "entry": { "level": 0, "x": 1, "y": 8 }, "count": 3 },
+  "extraction": { "level": 0, "shape": { "x": 1, "y": 21, "width": 3, "height": 4 } }
+}

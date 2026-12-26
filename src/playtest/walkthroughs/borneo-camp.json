@@ -1,0 +1,6 @@
+[
+  { "who": "sapper", "cut": [15, 28] },
+  { "who": "sapper", "charge": 1 },
+  { "who": "sapper", "cut": [12, 14] },
+  { "who": "infiltrator", "go": [20, 12] }
+]

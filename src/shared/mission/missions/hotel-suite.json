@@ -1,0 +1,220 @@
+{
+  "format": 1,
+  "id": "hotel-suite",
+  "name": { "fr": "Suite 21", "en": "Suite 21" },
+  "era": "2020s",
+  "ground": "concrete",
+  "light": "night",
+  "width": 46,
+  "height": 34,
+  "rank": 61,
+  "briefing": {
+    "fr": "Le négociateur dort au second et son portable, jamais loin. Trois étages, un ascenseur en panne, une échelle de service.",
+    "en": "The negotiator sleeps on the second floor, his laptop never far. Three floors, a broken lift, a service ladder."
+  },
+  "par": 150,
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 32 } },
+    { "specialist": "spy", "start": { "level": 0, "x": 3.5, "y": 32.5 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "name": "lobby", "shape": { "x": 14, "y": 12, "width": 11, "height": 9 }, "floor": "tile" },
+        { "name": "restaurant", "shape": { "x": 25, "y": 12, "width": 9, "height": 9 }, "floor": "wood" },
+        { "name": "kitchen", "shape": { "x": 25, "y": 6, "width": 9, "height": 6 }, "floor": "tile" }
+      ],
+      "surfaces": [{ "kind": "road", "shape": { "x": 0, "y": 26, "width": 46, "height": 4 } }],
+      "doors": [
+        { "from": [18, 21], "to": [21, 21] },
+        { "from": [25, 15], "to": [25, 17] },
+        { "from": [29, 12], "to": [30.5, 12] },
+        { "from": [34, 8], "to": [34, 9.5] },
+        { "from": [14, 14], "to": [14, 15.5] }
+      ],
+      "furniture": [
+        { "model": "black-car", "x": 20, "y": 24, "turn": 1 },
+        { "model": "taxi", "x": 13, "y": 27.3, "turn": 1 },
+        { "model": "car", "x": 32, "y": 28.7, "turn": 1 },
+        { "model": "bus-shelter", "x": 38, "y": 24.7, "turn": 0 },
+        { "model": "fountain", "x": 8, "y": 21, "turn": 0 },
+        { "model": "planter", "x": 16, "y": 22.8, "turn": 0 },
+        { "model": "planter", "x": 24, "y": 22.8, "turn": 0 },
+        { "model": "tree", "x": 12, "y": 24, "turn": 0 },
+        { "model": "tree", "x": 28, "y": 23, "turn": 0 },
+        { "model": "lamppost", "x": 26, "y": 25.4, "turn": 0 },
+        { "model": "piano", "x": 32, "y": 19.5, "turn": 0 },
+        { "model": "dustbin", "x": 36, "y": 7, "turn": 1 },
+        { "model": "dustbin", "x": 36, "y": 9.5, "turn": 1 },
+        { "model": "traffic-light", "x": 42, "y": 25.4, "turn": 0 },
+        { "model": "crosswalk", "x": 40, "y": 28, "turn": 0 },
+        { "model": "board", "x": 16.55, "y": 12.3, "turn": 0 },
+        { "model": "bench", "x": 18.45, "y": 12.4, "turn": 0 },
+        { "model": "plant", "x": 19.65, "y": 12.4, "turn": 0 },
+        { "model": "armchair", "x": 24.45, "y": 13.05, "turn": 1 },
+        { "model": "board", "x": 24.7, "y": 19, "turn": 1 },
+        { "model": "board", "x": 22.95, "y": 20.7, "turn": 2 },
+        { "model": "plant", "x": 14.4, "y": 12.7, "turn": 3 },
+        { "model": "planter", "x": 22, "y": 17, "turn": 0 },
+        { "model": "planter", "x": 18.5, "y": 17.5, "turn": 1 },
+        { "model": "planter", "x": 16.5, "y": 15, "turn": 3 },
+        { "model": "shelf", "x": 27, "y": 12.35, "turn": 0 },
+        { "model": "counter", "x": 33.45, "y": 13.9, "turn": 1 },
+        { "model": "counter", "x": 27.1, "y": 20.45, "turn": 2 },
+        { "model": "barrels", "x": 29.7, "y": 20.55, "turn": 2 },
+        { "model": "big-table", "x": 31.5, "y": 15.5, "turn": 3 },
+        { "model": "big-table", "x": 27.5, "y": 14.5, "turn": 1 },
+        { "model": "big-table", "x": 28, "y": 17.5, "turn": 0 },
+        { "model": "cabinet", "x": 25.7, "y": 6.4, "turn": 0 },
+        { "model": "barrels", "x": 27.8, "y": 6.45, "turn": 0 },
+        { "model": "barrels", "x": 30, "y": 6.45, "turn": 0 },
+        { "model": "metal-shelf", "x": 25.4, "y": 8.9, "turn": 3 },
+        { "model": "workbench", "x": 32, "y": 9.5, "turn": 3 },
+        { "model": "tree", "x": 3, "y": 9, "turn": 2 },
+        { "model": "tree", "x": 38.5, "y": 4.5, "turn": 1 },
+        { "model": "tree", "x": 35, "y": 24, "turn": 1 },
+        { "model": "tree", "x": 38, "y": 18, "turn": 1 },
+        { "model": "tree", "x": 23.5, "y": 33, "turn": 3 },
+        { "model": "tree", "x": 38, "y": 32.5, "turn": 2 },
+        { "model": "tree", "x": 23, "y": 6, "turn": 3 },
+        { "model": "planter", "x": 43, "y": 32.5, "turn": 2 },
+        { "model": "planter", "x": 6, "y": 14.5, "turn": 3 },
+        { "model": "planter", "x": 35.5, "y": 2, "turn": 1 },
+        { "model": "planter", "x": 1, "y": 16, "turn": 3 },
+        { "model": "planter", "x": 43.5, "y": 4.5, "turn": 2 },
+        { "model": "hedge", "x": 44.5, "y": 7.5, "turn": 0 },
+        { "model": "hedge", "x": 40.5, "y": 14.5, "turn": 3 },
+        { "model": "hedge", "x": 42.5, "y": 22, "turn": 2 },
+        { "model": "hedge", "x": 8, "y": 18, "turn": 0 },
+        { "model": "dustbin", "x": 24, "y": 1.5, "turn": 1 },
+        { "model": "dustbin", "x": 21.5, "y": 32.5, "turn": 1 },
+        { "model": "crate", "x": 7, "y": 7.5, "turn": 3 },
+        { "model": "crate", "x": 20.5, "y": 5.5, "turn": 1 },
+        { "model": "crate", "x": 18, "y": 8.5, "turn": 2 },
+        { "model": "crate", "x": 3.5, "y": 6, "turn": 3 },
+        { "model": "bench", "x": 40, "y": 9.5, "turn": 2 },
+        { "model": "bench", "x": 3, "y": 22.5, "turn": 1 }
+      ]
+    },
+    {
+      "rooms": [
+        { "name": "first floor", "shape": { "x": 14, "y": 12, "width": 11, "height": 9 }, "floor": "carpet" },
+        { "name": "room 11", "shape": { "x": 25, "y": 12, "width": 9, "height": 4 }, "floor": "wood" },
+        { "name": "room 12", "shape": { "x": 25, "y": 16, "width": 9, "height": 5 }, "floor": "wood" }
+      ],
+      "doors": [{ "from": [25, 13.5], "to": [25, 15] }, { "from": [25, 18], "to": [25, 19.5] }],
+      "furniture": [
+        { "model": "armchair", "x": 14.85, "y": 12.55, "turn": 0 },
+        { "model": "plant", "x": 15.6, "y": 12.4, "turn": 0 },
+        { "model": "board", "x": 21.2, "y": 12.3, "turn": 0 },
+        { "model": "bench", "x": 17.2, "y": 20.6, "turn": 2 },
+        { "model": "armchair", "x": 18.55, "y": 20.45, "turn": 2 },
+        { "model": "armchair", "x": 20.4, "y": 20.45, "turn": 2 },
+        { "model": "board", "x": 22.7, "y": 20.7, "turn": 2 },
+        { "model": "plant", "x": 24, "y": 20.6, "turn": 2 },
+        { "model": "board", "x": 14.3, "y": 18.95, "turn": 3 },
+        { "model": "planter", "x": 18, "y": 15.5, "turn": 3 },
+        { "model": "planter", "x": 23.5, "y": 17, "turn": 1 },
+        { "model": "plant", "x": 27.65, "y": 12.4, "turn": 0 },
+        { "model": "armchair", "x": 28.4, "y": 12.55, "turn": 0 },
+        { "model": "cabinet", "x": 29.4, "y": 12.4, "turn": 0 },
+        { "model": "cabinet", "x": 28.7, "y": 15.6, "turn": 2 },
+        { "model": "armchair", "x": 30.6, "y": 15.45, "turn": 2 },
+        { "model": "armchair", "x": 32.4, "y": 15.45, "turn": 2 },
+        { "model": "armchair", "x": 26.9, "y": 16.55, "turn": 0 },
+        { "model": "armchair", "x": 33.45, "y": 18.65, "turn": 1 },
+        { "model": "bed", "x": 26.9, "y": 20.4, "turn": 2 },
+        { "model": "kitchen", "x": 29.5, "y": 20.5, "turn": 2 },
+        { "model": "big-table", "x": 28, "y": 18.5, "turn": 0 }
+      ]
+    },
+    {
+      "rooms": [
+        { "name": "second floor", "shape": { "x": 14, "y": 12, "width": 11, "height": 9 }, "floor": "carpet" },
+        { "name": "suite 21", "shape": { "x": 25, "y": 12, "width": 9, "height": 9 }, "floor": "carpet" }
+      ],
+      "doors": [{ "from": [25, 15], "to": [25, 16.5] }],
+      "furniture": [
+        { "model": "shelf", "x": 15.25, "y": 12.35, "turn": 0 },
+        { "model": "sofa", "x": 15.25, "y": 20.45, "turn": 2 },
+        { "model": "armchair", "x": 16.7, "y": 20.45, "turn": 2 },
+        { "model": "armchair", "x": 17.6, "y": 20.45, "turn": 2 },
+        { "model": "cabinet", "x": 18.6, "y": 20.6, "turn": 2 },
+        { "model": "plant", "x": 20.3, "y": 20.6, "turn": 2 },
+        { "model": "plant", "x": 23.65, "y": 20.6, "turn": 2 },
+        { "model": "shelf", "x": 14.35, "y": 14.95, "turn": 3 },
+        { "model": "plant", "x": 14.4, "y": 16.3, "turn": 3 },
+        { "model": "cabinet", "x": 14.4, "y": 18, "turn": 3 },
+        { "model": "armchair", "x": 16.5, "y": 15, "turn": 3 },
+        { "model": "armchair", "x": 19.5, "y": 17.5, "turn": 0 },
+        { "model": "armchair", "x": 21, "y": 15.5, "turn": 0 },
+        { "model": "armchair", "x": 25.65, "y": 12.55, "turn": 0 },
+        { "model": "armchair", "x": 26.6, "y": 12.55, "turn": 0 },
+        { "model": "armchair", "x": 27.5, "y": 12.55, "turn": 0 },
+        { "model": "shelf", "x": 29, "y": 12.35, "turn": 0 },
+        { "model": "plant", "x": 30.8, "y": 12.4, "turn": 0 },
+        { "model": "sofa", "x": 33.45, "y": 15.7, "turn": 1 },
+        { "model": "armchair", "x": 33.45, "y": 18.2, "turn": 1 },
+        { "model": "plant", "x": 25.55, "y": 20.6, "turn": 2 },
+        { "model": "sofa", "x": 27.8, "y": 20.45, "turn": 2 },
+        { "model": "sofa", "x": 29.8, "y": 20.45, "turn": 2 },
+        { "model": "cabinet", "x": 33.35, "y": 20.6, "turn": 2 },
+        { "model": "armchair", "x": 31.5, "y": 17, "turn": 1 },
+        { "model": "armchair", "x": 27, "y": 15.5, "turn": 2 },
+        { "model": "armchair", "x": 30, "y": 18.5, "turn": 0 }
+      ]
+    }
+  ],
+  "links": [
+    { "kind": "stairs", "from": { "level": 0, "x": 15.3, "y": 19.5 }, "to": { "level": 1, "x": 15.3, "y": 15.5 } },
+    { "kind": "stairs", "from": { "level": 1, "x": 17.5, "y": 13.3 }, "to": { "level": 2, "x": 21.5, "y": 13.3 } }
+  ],
+  "guards": [
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 19.5, "y": 22.8, "wait": 0, "facing": 90 }], "followers": 0 },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 4, "y": 25, "wait": 2 }, { "level": 0, "x": 43, "y": 25, "wait": 2 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 11.5, "y": 20, "wait": 2 },
+        { "level": 0, "x": 11.5, "y": 4, "wait": 2 },
+        { "level": 0, "x": 36.5, "y": 4, "wait": 2 }
+      ],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 1, "x": 17, "y": 18.5, "wait": 3 }, { "level": 1, "x": 23.5, "y": 14, "wait": 3 }],
+      "followers": 0
+    },
+    { "kind": "sentry", "patrol": [{ "level": 1, "x": 23.8, "y": 19.5, "wait": 0, "facing": 180 }], "followers": 0 },
+    {
+      "kind": "officer",
+      "patrol": [
+        { "level": 2, "x": 23, "y": 14.5, "wait": 5, "facing": 180 },
+        { "level": 2, "x": 23.3, "y": 19, "wait": 5, "facing": 180 }
+      ],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 37, "y": 12, "wait": 2 }, { "level": 0, "x": 37, "y": 22, "wait": 2 }],
+      "followers": 0
+    }
+  ],
+  "alarms": [{ "level": 0, "x": 22.5, "y": 21.8 }],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre le portable", "en": "Take the laptop" },
+      "optional": false,
+      "item": "laptop",
+      "at": { "level": 2, "x": 32.8, "y": 13.3 }
+    },
+    { "kind": "quiet", "name": { "fr": "Aucune alarme", "en": "No alarm" }, "optional": true }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 1, "y": 1, "width": 4.5, "height": 4 } }
+}

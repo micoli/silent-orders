@@ -1,0 +1,410 @@
+{
+  "format": 1,
+  "id": "megaport",
+  "name": { "fr": "Le mégaport", "en": "The megaport" },
+  "era": "2020s",
+  "ground": "concrete",
+  "light": "dusk",
+  "width": 80,
+  "height": 58,
+  "rank": 118,
+  "briefing": {
+    "fr": "Dix mille conteneurs, un labyrinthe qui change chaque nuit. Quelque part, une cargaison interdite ; ailleurs, les hommes qui la vendent. Trouve les deux, puis éteins le port.",
+    "en": "Ten thousand containers, a maze that changes every night. Somewhere, a forbidden cargo; elsewhere, the men who sell it. Find both, then switch the port off."
+  },
+  "par": 660,
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 56 } },
+    { "specialist": "sapper", "start": { "level": 0, "x": 3.5, "y": 56.5 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "name": "harbour master", "shape": { "x": 5, "y": 36, "width": 9, "height": 7 }, "floor": "carpet" },
+        { "name": "crane control", "shape": { "x": 5, "y": 14, "width": 8, "height": 6 }, "floor": "metal" },
+        { "name": "customs", "shape": { "x": 20, "y": 36, "width": 9, "height": 7 }, "floor": "wood" },
+        { "name": "cold store", "shape": { "x": 35, "y": 37, "width": 12, "height": 8 }, "floor": "concrete" },
+        { "name": "repair dock", "shape": { "x": 63, "y": 36, "width": 12, "height": 8 }, "floor": "concrete" },
+        { "name": "crew room", "shape": { "x": 64, "y": 48, "width": 9, "height": 6 }, "floor": "wood" },
+        { "name": "shipping line", "shape": { "x": 35, "y": 49, "width": 9, "height": 6 }, "floor": "carpet" },
+        { "name": "substation", "shape": { "x": 66, "y": 14, "width": 9, "height": 7 }, "floor": "metal" }
+      ],
+      "surfaces": [
+        { "kind": "water", "shape": { "x": 0, "y": 0, "width": 80, "height": 8 } },
+        { "kind": "road", "shape": { "x": 0, "y": 30, "width": 80, "height": 4 } },
+        { "kind": "metal", "shape": { "x": 0, "y": 8, "width": 80, "height": 3 } },
+        { "kind": "road", "shape": { "x": 56, "y": 34, "width": 4, "height": 24 } }
+      ],
+      "doors": [
+        { "from": [8, 36], "to": [9.5, 36] },
+        { "from": [14, 39], "to": [14, 40.5] },
+        { "from": [8, 20], "to": [9.5, 20] },
+        { "from": [13, 16], "to": [13, 17.5] },
+        { "from": [23, 36], "to": [24.5, 36] },
+        { "from": [29, 39], "to": [29, 40.5] },
+        { "from": [39, 37], "to": [41.5, 37] },
+        { "from": [47, 40], "to": [47, 42] },
+        { "from": [67, 36], "to": [70, 36] },
+        { "from": [63, 39], "to": [63, 41] },
+        { "from": [67, 48], "to": [68.5, 48] },
+        { "from": [64, 50], "to": [64, 51.5] },
+        { "from": [38, 49], "to": [39.5, 49] },
+        { "from": [44, 51], "to": [44, 52.5] },
+        { "from": [69, 21], "to": [70.5, 21] },
+        { "from": [66, 16], "to": [66, 17.5] }
+      ],
+      "furniture": [
+        { "model": "container", "x": 20, "y": 14.5, "turn": 0 },
+        { "model": "container", "x": 28, "y": 14.5, "turn": 0 },
+        { "model": "container", "x": 36, "y": 14.5, "turn": 0 },
+        { "model": "container", "x": 52, "y": 14.5, "turn": 0 },
+        { "model": "container", "x": 60, "y": 14.5, "turn": 0 },
+        { "model": "container", "x": 21.5, "y": 18.5, "turn": 0 },
+        { "model": "container", "x": 37.5, "y": 18.5, "turn": 0 },
+        { "model": "container", "x": 45.5, "y": 18.5, "turn": 0 },
+        { "model": "container", "x": 53.5, "y": 18.5, "turn": 0 },
+        { "model": "container", "x": 61.5, "y": 18.5, "turn": 0 },
+        { "model": "container", "x": 20, "y": 22.5, "turn": 0 },
+        { "model": "container", "x": 28, "y": 22.5, "turn": 0 },
+        { "model": "container", "x": 36, "y": 22.5, "turn": 0 },
+        { "model": "container", "x": 44, "y": 22.5, "turn": 0 },
+        { "model": "container", "x": 60, "y": 22.5, "turn": 0 },
+        { "model": "container", "x": 21.5, "y": 26.5, "turn": 0 },
+        { "model": "container", "x": 29.5, "y": 26.5, "turn": 0 },
+        { "model": "container", "x": 45.5, "y": 26.5, "turn": 0 },
+        { "model": "container", "x": 53.5, "y": 26.5, "turn": 0 },
+        { "model": "container", "x": 61.5, "y": 26.5, "turn": 0 },
+        { "model": "freighter", "x": 20, "y": 4, "turn": 1 },
+        { "model": "freighter", "x": 46, "y": 4, "turn": 1 },
+        { "model": "boat", "x": 70, "y": 5, "turn": 1 },
+        { "model": "crane", "x": 12, "y": 10, "turn": 0 },
+        { "model": "crane", "x": 32, "y": 10, "turn": 0 },
+        { "model": "crane", "x": 52, "y": 10, "turn": 0 },
+        { "model": "truck", "x": 14, "y": 31.2, "turn": 1 },
+        { "model": "truck", "x": 36, "y": 32.8, "turn": 1 },
+        { "model": "truck", "x": 52, "y": 31.2, "turn": 1 },
+        { "model": "tanker-truck", "x": 68, "y": 32.8, "turn": 1 },
+        { "model": "forklift", "x": 17, "y": 40, "turn": 0 },
+        { "model": "pallet", "x": 32, "y": 40, "turn": 0 },
+        { "model": "pallet", "x": 50, "y": 38, "turn": 0 },
+        { "model": "pallet", "x": 50, "y": 44, "turn": 0 },
+        { "model": "crate-stack", "x": 49, "y": 41, "turn": 1 },
+        { "model": "crate-stack", "x": 32, "y": 47, "turn": 0 },
+        { "model": "crate-stack", "x": 17, "y": 48, "turn": 0 },
+        { "model": "car", "x": 8, "y": 47, "turn": 0 },
+        { "model": "car", "x": 12, "y": 47, "turn": 0 },
+        { "model": "parking-bay", "x": 8, "y": 47, "turn": 0 },
+        { "model": "parking-bay", "x": 12, "y": 47, "turn": 0 },
+        { "model": "parking-bay", "x": 16, "y": 53, "turn": 0 },
+        { "model": "police-car", "x": 58, "y": 44, "turn": 0 },
+        { "model": "tree", "x": 4, "y": 53, "turn": 0 },
+        { "model": "tree", "x": 22, "y": 54, "turn": 0 },
+        { "model": "tree", "x": 28, "y": 50, "turn": 0 },
+        { "model": "bus-shelter", "x": 22, "y": 47.4, "turn": 0 },
+        { "model": "transformer", "x": 62, "y": 18, "turn": 1 },
+        { "model": "transformer", "x": 77, "y": 17, "turn": 1 },
+        { "model": "satellite-dish", "x": 8, "y": 23.5, "turn": 0 },
+        { "model": "camera", "x": 15, "y": 23, "turn": 0 },
+        { "model": "camera", "x": 64, "y": 24, "turn": 0 },
+        { "model": "chimney", "x": 77, "y": 38, "turn": 0 },
+        { "model": "excavator", "x": 52, "y": 50, "turn": 0 },
+        { "model": "gas-bottles", "x": 61, "y": 38, "turn": 1 },
+        { "model": "lamppost", "x": 24, "y": 29.3, "turn": 0 },
+        { "model": "lamppost", "x": 48, "y": 29.3, "turn": 0 },
+        { "model": "lamppost", "x": 70, "y": 29.3, "turn": 0 },
+        { "model": "scooter", "x": 32, "y": 53, "turn": 0 },
+        { "model": "hvac", "x": 45, "y": 46.5, "turn": 0 },
+        { "model": "plant", "x": 13.6, "y": 36.9, "turn": 1 },
+        { "model": "computer-desk", "x": 8.35, "y": 42.45, "turn": 2 },
+        { "model": "cabinet", "x": 5.4, "y": 36.9, "turn": 3 },
+        { "model": "computer-desk", "x": 5.55, "y": 39.25, "turn": 3 },
+        { "model": "computer-desk", "x": 9.5, "y": 39.5, "turn": 0 },
+        { "model": "cabinet", "x": 6.25, "y": 14.4, "turn": 0 },
+        { "model": "cabinet", "x": 6, "y": 19.6, "turn": 2 },
+        { "model": "fuse-box", "x": 11.95, "y": 19.6, "turn": 2 },
+        { "model": "plant", "x": 20.5, "y": 42.6, "turn": 2 },
+        { "model": "plant", "x": 21.15, "y": 42.6, "turn": 2 },
+        { "model": "shelf", "x": 23.8, "y": 42.65, "turn": 2 },
+        { "model": "cabinet", "x": 26.2, "y": 42.6, "turn": 2 },
+        { "model": "plant", "x": 27.95, "y": 42.6, "turn": 2 },
+        { "model": "plant", "x": 20.4, "y": 38.4, "turn": 3 },
+        { "model": "lockers", "x": 20.4, "y": 39.5, "turn": 3 },
+        { "model": "desk", "x": 22.5, "y": 40.5, "turn": 3 },
+        { "model": "desk", "x": 25.5, "y": 38, "turn": 0 },
+        { "model": "crate-stack", "x": 44.5, "y": 37.65, "turn": 0 },
+        { "model": "crate", "x": 46.35, "y": 43.85, "turn": 1 },
+        { "model": "crate", "x": 39.4, "y": 44.35, "turn": 2 },
+        { "model": "barrels", "x": 41.5, "y": 44.55, "turn": 2 },
+        { "model": "crate", "x": 35.65, "y": 38.25, "turn": 3 },
+        { "model": "crate", "x": 35.65, "y": 39.35, "turn": 3 },
+        { "model": "crate-long", "x": 41.5, "y": 39, "turn": 2 },
+        { "model": "gas-bottles", "x": 72.1, "y": 36.3, "turn": 0 },
+        { "model": "metal-shelf", "x": 74.6, "y": 37.25, "turn": 1 },
+        { "model": "workbench", "x": 74.45, "y": 39.25, "turn": 1 },
+        { "model": "fuse-box", "x": 74.6, "y": 40.75, "turn": 1 },
+        { "model": "fuse-box", "x": 74.6, "y": 42.7, "turn": 1 },
+        { "model": "machine", "x": 67.45, "y": 43.3, "turn": 2 },
+        { "model": "machine", "x": 71.5, "y": 43.3, "turn": 2 },
+        { "model": "fuse-box", "x": 63.4, "y": 42.5, "turn": 3 },
+        { "model": "workbench", "x": 72.5, "y": 39, "turn": 3 },
+        { "model": "machine", "x": 67, "y": 39, "turn": 1 },
+        { "model": "lockers", "x": 71.45, "y": 48.4, "turn": 0 },
+        { "model": "stove", "x": 64.85, "y": 53.45, "turn": 2 },
+        { "model": "lockers", "x": 66.1, "y": 53.6, "turn": 2 },
+        { "model": "stove", "x": 68.3, "y": 53.45, "turn": 2 },
+        { "model": "stove", "x": 70.1, "y": 53.45, "turn": 2 },
+        { "model": "big-table", "x": 68, "y": 50.5, "turn": 0 },
+        { "model": "plant", "x": 41.2, "y": 49.4, "turn": 0 },
+        { "model": "shelf", "x": 42.5, "y": 49.35, "turn": 0 },
+        { "model": "computer-desk", "x": 36.95, "y": 54.45, "turn": 2 },
+        { "model": "shelf", "x": 35.35, "y": 50.25, "turn": 3 },
+        { "model": "plant", "x": 35.4, "y": 52.5, "turn": 3 },
+        { "model": "computer-desk", "x": 40, "y": 51.5, "turn": 1 },
+        { "model": "servers", "x": 67.75, "y": 14.6, "turn": 0 },
+        { "model": "fuse-box", "x": 69.55, "y": 14.4, "turn": 0 },
+        { "model": "servers", "x": 72.3, "y": 14.6, "turn": 0 },
+        { "model": "cabinet", "x": 74.1, "y": 14.4, "turn": 0 },
+        { "model": "cabinet", "x": 74.6, "y": 18.7, "turn": 1 },
+        { "model": "cabinet", "x": 66.4, "y": 20.15, "turn": 3 },
+        { "model": "pallet", "x": 76.5, "y": 44, "turn": 0 },
+        { "model": "pallet", "x": 29.5, "y": 56.5, "turn": 0 },
+        { "model": "pallet", "x": 26, "y": 50, "turn": 1 },
+        { "model": "pallet", "x": 52, "y": 37, "turn": 2 },
+        { "model": "pallet", "x": 32.5, "y": 42, "turn": 0 },
+        { "model": "pallet", "x": 25, "y": 55, "turn": 1 },
+        { "model": "pallet", "x": 22.5, "y": 45, "turn": 3 },
+        { "model": "pallet", "x": 4.5, "y": 23, "turn": 2 },
+        { "model": "pallet", "x": 78.5, "y": 9.5, "turn": 1 },
+        { "model": "pallet", "x": 35.5, "y": 26, "turn": 2 },
+        { "model": "crate", "x": 42, "y": 9.5, "turn": 3 },
+        { "model": "crate", "x": 19.5, "y": 51.5, "turn": 0 },
+        { "model": "crate", "x": 8.5, "y": 10.5, "turn": 3 },
+        { "model": "crate", "x": 40.5, "y": 26.5, "turn": 3 },
+        { "model": "crate", "x": 1, "y": 11.5, "turn": 1 },
+        { "model": "crate", "x": 65.5, "y": 55.5, "turn": 1 },
+        { "model": "crate", "x": 6.5, "y": 55, "turn": 3 },
+        { "model": "crate", "x": 20.5, "y": 49.5, "turn": 0 },
+        { "model": "crate", "x": 54.5, "y": 42.5, "turn": 3 },
+        { "model": "crate", "x": 74, "y": 45.5, "turn": 3 },
+        { "model": "crate", "x": 50.5, "y": 57, "turn": 2 },
+        { "model": "crate", "x": 49, "y": 50.5, "turn": 3 },
+        { "model": "crate", "x": 21, "y": 10.5, "turn": 0 },
+        { "model": "crate", "x": 22.5, "y": 50.5, "turn": 3 },
+        { "model": "crate", "x": 58.5, "y": 10.5, "turn": 3 },
+        { "model": "crate", "x": 67, "y": 27.5, "turn": 1 },
+        { "model": "barrels", "x": 72, "y": 10.5, "turn": 2 },
+        { "model": "barrels", "x": 49, "y": 23.5, "turn": 0 },
+        { "model": "barrels", "x": 79, "y": 47.5, "turn": 0 },
+        { "model": "barrels", "x": 75, "y": 56, "turn": 0 },
+        { "model": "barrels", "x": 6, "y": 26.5, "turn": 0 },
+        { "model": "barrels", "x": 17, "y": 10.5, "turn": 3 },
+        { "model": "barrels", "x": 29, "y": 53.5, "turn": 3 },
+        { "model": "barrels", "x": 68.5, "y": 9, "turn": 3 },
+        { "model": "traffic-cone", "x": 29.5, "y": 9, "turn": 1 },
+        { "model": "traffic-cone", "x": 5.5, "y": 51.5, "turn": 0 },
+        { "model": "traffic-cone", "x": 62.5, "y": 10, "turn": 3 },
+        { "model": "traffic-cone", "x": 57, "y": 9, "turn": 0 },
+        { "model": "traffic-cone", "x": 8.5, "y": 26.5, "turn": 3 },
+        { "model": "traffic-cone", "x": 75.5, "y": 23, "turn": 0 },
+        { "model": "traffic-cone", "x": 75, "y": 50, "turn": 3 },
+        { "model": "traffic-cone", "x": 13.5, "y": 24, "turn": 3 },
+        { "model": "traffic-cone", "x": 68.5, "y": 11, "turn": 3 },
+        { "model": "traffic-cone", "x": 46.5, "y": 9.5, "turn": 2 },
+        { "model": "cable-reel", "x": 71.5, "y": 46, "turn": 0 },
+        { "model": "cable-reel", "x": 75, "y": 53.5, "turn": 1 },
+        { "model": "cable-reel", "x": 78, "y": 23.5, "turn": 0 },
+        { "model": "cable-reel", "x": 20, "y": 55, "turn": 3 },
+        { "model": "cable-reel", "x": 35, "y": 10, "turn": 2 },
+        { "model": "cable-reel", "x": 2.5, "y": 25, "turn": 2 },
+        { "model": "tree", "x": 73.5, "y": 27.5, "turn": 3 },
+        { "model": "tree", "x": 14, "y": 26, "turn": 1 },
+        { "model": "tree", "x": 42, "y": 15, "turn": 3 },
+        { "model": "tree", "x": 70, "y": 56, "turn": 0 },
+        { "model": "tree", "x": 3, "y": 27.5, "turn": 3 },
+        { "model": "tree", "x": 77.5, "y": 20.5, "turn": 0 },
+        { "model": "tree", "x": 4, "y": 8.5, "turn": 2 },
+        { "model": "tree", "x": 67, "y": 45.5, "turn": 2 },
+        { "model": "planter", "x": 54.5, "y": 53.5, "turn": 3 },
+        { "model": "planter", "x": 28, "y": 46.5, "turn": 3 },
+        { "model": "planter", "x": 1.5, "y": 40.5, "turn": 2 },
+        { "model": "planter", "x": 19, "y": 9.5, "turn": 1 },
+        { "model": "planter", "x": 27, "y": 18.5, "turn": 3 },
+        { "model": "crate-stack", "x": 24, "y": 9.5, "turn": 1 },
+        { "model": "crate-stack", "x": 2, "y": 45.5, "turn": 0 },
+        { "model": "crate-stack", "x": 78, "y": 13, "turn": 3 },
+        { "model": "crate-stack", "x": 12, "y": 55, "turn": 3 },
+        { "model": "pipes", "x": 9, "y": 53, "turn": 3 },
+        { "model": "pipes", "x": 78.5, "y": 55, "turn": 3 },
+        { "model": "pipes", "x": 25, "y": 53, "turn": 0 }
+      ]
+    }
+  ],
+  "guards": [
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 4, "y": 12.2, "wait": 2 }, { "level": 0, "x": 40, "y": 12.2, "wait": 2 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 76, "y": 12.2, "wait": 2 }, { "level": 0, "x": 44, "y": 12.2, "wait": 2 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 15.7, "y": 14, "wait": 2 }, { "level": 0, "x": 15.7, "y": 28, "wait": 2 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 18, "y": 20.4, "wait": 2 }, { "level": 0, "x": 62, "y": 20.4, "wait": 2 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 62.5, "y": 24.6, "wait": 2 }, { "level": 0, "x": 20, "y": 24.6, "wait": 2 }],
+      "followers": 0
+    },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 40, "y": 16.5, "wait": 0, "facing": 0 }], "followers": 0 },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 4, "y": 28.8, "wait": 2 }, { "level": 0, "x": 76, "y": 28.8, "wait": 2 }],
+      "followers": 0
+    },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 9, "y": 17, "wait": 5, "facing": 90 }, { "level": 0, "x": 10.5, "y": 22, "wait": 5, "facing": 90 }],
+      "followers": 0
+    },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 71, "y": 18, "wait": 5, "facing": 180 }, { "level": 0, "x": 68, "y": 23, "wait": 5, "facing": 180 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 76, "y": 25.5, "wait": 2 },
+        { "level": 0, "x": 64, "y": 25, "wait": 2 },
+        { "level": 0, "x": 64, "y": 13, "wait": 2 }
+      ],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 3.5, "y": 35, "wait": 2 }, { "level": 0, "x": 54, "y": 35, "wait": 2 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 16.5, "y": 37, "wait": 2 },
+        { "level": 0, "x": 16.5, "y": 51, "wait": 2 },
+        { "level": 0, "x": 5, "y": 50, "wait": 2 }
+      ],
+      "followers": 0
+    },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 25, "y": 41, "wait": 0, "facing": 270 }], "followers": 0 },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 31, "y": 38, "wait": 2 }, { "level": 0, "x": 31, "y": 55.5, "wait": 2 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 49, "y": 36.5, "wait": 2 },
+        { "level": 0, "x": 49, "y": 47, "wait": 2 },
+        { "level": 0, "x": 33.5, "y": 47, "wait": 2 }
+      ],
+      "followers": 0
+    },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 41, "y": 41, "wait": 5, "facing": 180 }, { "level": 0, "x": 48.5, "y": 48.5, "wait": 5, "facing": 90 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 61.5, "y": 35.5, "wait": 2 }, { "level": 0, "x": 61.5, "y": 55, "wait": 2 }],
+      "followers": 0
+    },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 69, "y": 46, "wait": 0, "facing": 90 }], "followers": 0 },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 76.5, "y": 46, "wait": 2 }, { "level": 0, "x": 76.5, "y": 56, "wait": 2 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 46.5, "y": 56, "wait": 2 }, { "level": 0, "x": 54.5, "y": 50, "wait": 2 }],
+      "followers": 0
+    }
+  ],
+  "alarms": [{ "level": 0, "x": 30.5, "y": 35.8 }, { "level": 0, "x": 63.5, "y": 23 }],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre le plan d’amarrage", "en": "Take the berthing plan" },
+      "optional": false,
+      "item": "documents",
+      "at": { "level": 0, "x": 6.4, "y": 41.6 }
+    },
+    {
+      "kind": "destroy",
+      "name": { "fr": "Bloquer les grues", "en": "Jam the cranes" },
+      "optional": false,
+      "target": { "level": 0, "x": 9.5, "y": 15.3, "model": "console", "turn": 0 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre le portable du douanier", "en": "Take the customs officer’s laptop" },
+      "optional": false,
+      "item": "laptop",
+      "at": { "level": 0, "x": 27.6, "y": 37.4 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Reprendre l’aide humanitaire", "en": "Take the humanitarian aid back" },
+      "optional": false,
+      "item": "medicine",
+      "at": { "level": 0, "x": 36.4, "y": 43.6 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre le fichier clients", "en": "Take the client file" },
+      "optional": false,
+      "item": "drive",
+      "at": { "level": 0, "x": 42.6, "y": 53.6 }
+    },
+    {
+      "kind": "destroy",
+      "name": { "fr": "Éteindre le port", "en": "Switch the port off" },
+      "optional": false,
+      "target": { "level": 0, "x": 71, "y": 17, "model": "fuse-box", "turn": 0 }
+    },
+    {
+      "kind": "destroy",
+      "name": { "fr": "Détruire l’atelier clandestin", "en": "Destroy the hidden workshop" },
+      "optional": false,
+      "target": { "level": 0, "x": 70, "y": 40.5, "model": "machine", "turn": 0 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre la caisse des passeurs", "en": "Take the smugglers’ cash" },
+      "optional": false,
+      "item": "gold",
+      "at": { "level": 0, "x": 64.4, "y": 37.4 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre le tableau des équipes", "en": "Take the shift roster" },
+      "optional": false,
+      "item": "codebook",
+      "at": { "level": 0, "x": 71.6, "y": 52.6 }
+    },
+    { "kind": "quiet", "name": { "fr": "Aucune alarme", "en": "No alarm" }, "optional": true }
+  ],
+  "reinforcements": { "entry": { "level": 0, "x": 79, "y": 32 }, "count": 3 },
+  "extraction": { "level": 0, "shape": { "x": 55.8, "y": 54, "width": 4.5, "height": 3.8 } }
+}

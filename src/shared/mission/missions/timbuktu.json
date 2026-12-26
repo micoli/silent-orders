@@ -1,0 +1,148 @@
+{
+  "format": 1,
+  "id": "timbuktu",
+  "name": { "fr": "Les manuscrits de Tombouctou", "en": "The Timbuktu manuscripts" },
+  "era": "1943",
+  "ground": "sand",
+  "light": "day",
+  "width": 42,
+  "height": 32,
+  "rank": 72,
+  "briefing": {
+    "fr": "Tombouctou, 1943. Un pilleur a rassemblé des manuscrits dans la bibliothèque. Rends-les à la famille qui les garde depuis cinq siècles.",
+    "en": "Timbuktu, 1943. A looter gathered manuscripts in the library. Return them to the family that has kept them for five centuries."
+  },
+  "par": 180,
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 29.5 } },
+    { "specialist": "spy", "start": { "level": 0, "x": 3.5, "y": 30 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "name": "library", "shape": { "x": 16, "y": 11, "width": 11, "height": 8 }, "floor": "wood" },
+        { "name": "house", "shape": { "x": 30, "y": 6, "width": 7, "height": 7 }, "floor": "wood" }
+      ],
+      "walls": [
+        { "from": [12, 7], "to": [27, 7] },
+        { "from": [12, 7], "to": [12, 22] },
+        { "from": [12, 22], "to": [20, 22] },
+        { "from": [24, 22], "to": [30, 22] },
+        { "from": [30, 22], "to": [30, 16] }
+      ],
+      "doors": [{ "from": [21, 19], "to": [22.5, 19] }, { "from": [16, 13], "to": [16, 14.5] }, { "from": [30, 9], "to": [30, 10.5] }],
+      "furniture": [
+        { "model": "adobe-house", "x": 6, "y": 6, "turn": 0 },
+        { "model": "adobe-house", "x": 6, "y": 24, "turn": 0 },
+        { "model": "adobe-house", "x": 36, "y": 20, "turn": 0 },
+        { "model": "adobe-house", "x": 35, "y": 28, "turn": 0 },
+        { "model": "adobe-house", "x": 20, "y": 27, "turn": 0 },
+        { "model": "market", "x": 26, "y": 27, "turn": 0 },
+        { "model": "market", "x": 29, "y": 27, "turn": 0 },
+        { "model": "dromedary", "x": 24, "y": 9, "turn": 1 },
+        { "model": "dromedary", "x": 14, "y": 26, "turn": 0 },
+        { "model": "dromedary", "x": 32, "y": 24.5, "turn": 0 },
+        { "model": "well", "x": 25, "y": 24.5, "turn": 0 },
+        { "model": "jars", "x": 14, "y": 10, "turn": 1 },
+        { "model": "jars", "x": 28.5, "y": 13, "turn": 0 },
+        { "model": "carpets", "x": 21, "y": 21, "turn": 0 },
+        { "model": "truck", "x": 5, "y": 15, "turn": 0 },
+        { "model": "crate-stack", "x": 29, "y": 19, "turn": 1 },
+        { "model": "palm", "x": 13.5, "y": 20.5, "turn": 0 },
+        { "model": "palm", "x": 28.5, "y": 9, "turn": 0 },
+        { "model": "metal-shelf", "x": 20.35, "y": 11.4, "turn": 0 },
+        { "model": "shelf", "x": 22.35, "y": 11.35, "turn": 0 },
+        { "model": "shelf", "x": 24.4, "y": 11.35, "turn": 0 },
+        { "model": "shelf", "x": 26.65, "y": 12.35, "turn": 1 },
+        { "model": "shelf", "x": 26.65, "y": 14.35, "turn": 1 },
+        { "model": "cabinet", "x": 26.6, "y": 17.6, "turn": 1 },
+        { "model": "metal-shelf", "x": 18.65, "y": 18.6, "turn": 2 },
+        { "model": "cabinet", "x": 24.15, "y": 18.6, "turn": 2 },
+        { "model": "lockers", "x": 16.4, "y": 16.5, "turn": 3 },
+        { "model": "shelf", "x": 25, "y": 13.5, "turn": 1 },
+        { "model": "cabinet", "x": 30.7, "y": 6.4, "turn": 0 },
+        { "model": "cabinet", "x": 32.65, "y": 6.4, "turn": 0 },
+        { "model": "armchair", "x": 35.6, "y": 6.55, "turn": 0 },
+        { "model": "kitchen", "x": 36.5, "y": 9.4, "turn": 1 },
+        { "model": "armchair", "x": 32.95, "y": 12.45, "turn": 2 },
+        { "model": "bed", "x": 34.45, "y": 12.4, "turn": 2 },
+        { "model": "big-table", "x": 33, "y": 9.5, "turn": 0 },
+        { "model": "palm", "x": 39.5, "y": 5.5, "turn": 3 },
+        { "model": "palm", "x": 10.5, "y": 1.5, "turn": 0 },
+        { "model": "palm", "x": 31, "y": 14.5, "turn": 1 },
+        { "model": "palm", "x": 20.5, "y": 30.5, "turn": 1 },
+        { "model": "palm", "x": 15.5, "y": 28.5, "turn": 3 },
+        { "model": "palm", "x": 15, "y": 5, "turn": 0 },
+        { "model": "jars", "x": 28.5, "y": 29, "turn": 2 },
+        { "model": "jars", "x": 4.5, "y": 2, "turn": 2 },
+        { "model": "jars", "x": 19, "y": 1, "turn": 2 },
+        { "model": "jars", "x": 41, "y": 2.5, "turn": 0 },
+        { "model": "jars", "x": 9, "y": 2, "turn": 1 },
+        { "model": "rock", "x": 19.5, "y": 9.5, "turn": 0 },
+        { "model": "rock", "x": 20.5, "y": 3, "turn": 0 },
+        { "model": "rock", "x": 16, "y": 30.5, "turn": 1 },
+        { "model": "rock", "x": 29.5, "y": 24, "turn": 1 },
+        { "model": "rock", "x": 7.5, "y": 18.5, "turn": 2 },
+        { "model": "rock", "x": 6, "y": 28, "turn": 1 },
+        { "model": "cactus", "x": 8, "y": 31, "turn": 0 },
+        { "model": "cactus", "x": 10.5, "y": 30, "turn": 3 },
+        { "model": "cactus", "x": 13.5, "y": 1.5, "turn": 0 },
+        { "model": "crate", "x": 35.5, "y": 23.5, "turn": 0 },
+        { "model": "crate", "x": 39.5, "y": 17.5, "turn": 3 },
+        { "model": "crate", "x": 35, "y": 3, "turn": 3 },
+        { "model": "acacia", "x": 7.5, "y": 2, "turn": 0 },
+        { "model": "acacia", "x": 34, "y": 15, "turn": 0 },
+        { "model": "acacia", "x": 36.5, "y": 4.5, "turn": 2 },
+        { "model": "acacia", "x": 26, "y": 30, "turn": 2 },
+        { "model": "dromedary", "x": 27.5, "y": 24.5, "turn": 2 },
+        { "model": "dromedary", "x": 24.5, "y": 3, "turn": 1 }
+      ]
+    }
+  ],
+  "guards": [
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 14, "y": 8.5, "wait": 2 },
+        { "level": 0, "x": 14, "y": 20.5, "wait": 2 },
+        { "level": 0, "x": 28.5, "y": 20.5, "wait": 2 }
+      ],
+      "followers": 0
+    },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 22, "y": 23.5, "wait": 0, "facing": 90 }], "followers": 0 },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 9.5, "y": 28.5, "wait": 2 }, { "level": 0, "x": 10, "y": 3.5, "wait": 2 }],
+      "followers": 0
+    },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 24, "y": 13, "wait": 5, "facing": 90 }, { "level": 0, "x": 19, "y": 17, "wait": 5, "facing": 90 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 28.7, "y": 5, "wait": 2 }, { "level": 0, "x": 33, "y": 16, "wait": 2 }],
+      "followers": 0
+    }
+  ],
+  "alarms": [{ "level": 0, "x": 27.8, "y": 18 }],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Reprendre les manuscrits", "en": "Take the manuscripts back" },
+      "optional": false,
+      "item": "codebook",
+      "at": { "level": 0, "x": 25, "y": 16.5 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Sauver le masque ancien", "en": "Save the ancient mask" },
+      "optional": true,
+      "item": "mask",
+      "at": { "level": 0, "x": 34.5, "y": 8 }
+    },
+    { "kind": "quiet", "name": { "fr": "Aucune alarme", "en": "No alarm" }, "optional": true }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 36.5, "y": 26.5, "width": 5, "height": 4.5 } }
+}
