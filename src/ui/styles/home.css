@@ -324,8 +324,59 @@
   height: 74px;
   margin-bottom: 3px;
 }
+.extras {
+  min-width: 0;
+  margin: 10px 0 0;
+  padding: 0;
+  border: 0;
+}
+.extras legend {
+  padding: 0;
+  font-weight: 700;
+}
+.extras .options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+}
+.extras button {
+  width: 74px;
+  font-size: 15px;
+  text-align: center;
+  opacity: 0.7;
+}
+.extras button[aria-pressed="true"] {
+  outline: 3px solid var(--red);
+  outline-offset: 2px;
+  opacity: 1;
+}
+.extras .face {
+  height: 60px;
+}
+.extras .nobody {
+  display: grid;
+  color: var(--chalk);
+  font-size: 30px;
+  place-items: center;
+}
+.extras .name {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.extras .hint {
+  margin-top: 6px;
+  font-size: 15px;
+}
+.lobby .extras {
+  margin-bottom: 20px;
+}
 .dossier .medals {
   grid-column: 2;
+}
+.dossier .extras {
+  grid-column: 1 / -1;
 }
 
 .narrow > * {

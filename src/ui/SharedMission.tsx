@@ -4,6 +4,7 @@ import { SharedDriver } from '../game/sharedDriver'
 import type { GameSession } from '../net/gameSession'
 import type { Snapshot } from '../net/protocol'
 import { compile } from '../shared/mission/compile'
+import { withExtra } from '../shared/mission/extra'
 import { missionById } from '../shared/mission/missions'
 import { HandOver } from './HandOver'
 import { MissionScreen } from './MissionScreen'
@@ -19,7 +20,7 @@ interface Props {
 export const SharedMission = ({ session, snapshot, onLeave }: Props) => {
   const [firstRound] = useState(snapshot.round)
   const { driver, play } = useMemo(() => {
-    const json = missionById(snapshot.mission)!
+    const json = withExtra(missionById(snapshot.mission)!, snapshot.extra)
     const driver = new SharedDriver(compile(json), session, snapshot)
     return { driver, play: new Play(json, driver, snapshot.round === firstRound) }
   }, [session, snapshot.round])

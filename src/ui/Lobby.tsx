@@ -3,6 +3,7 @@ import type { GameSession } from '../net/gameSession'
 import type { Snapshot } from '../net/protocol'
 import { missionById } from '../shared/mission/missions'
 import { BackButton } from './BackButton'
+import { ExtraPicker } from './ExtraPicker'
 import { Invite } from './Invite'
 import { MissionCard } from './MissionCard'
 import { MissionList } from './MissionList'
@@ -16,9 +17,10 @@ interface Props {
 }
 
 export const Lobby = ({ code, session, snapshot, onLeave }: Props) => {
-  const { players, host, selfId, owners } = snapshot
+  const { players, host, selfId, owners, extra } = snapshot
   const mission = missionById(snapshot.mission)!
   const hosting = host === selfId
+  const kinds = [...mission.team.map(({ specialist }) => specialist), ...(extra ? [extra] : [])]
   return (
     <div className="screen lobby">
       <header>
@@ -40,7 +42,7 @@ export const Lobby = ({ code, session, snapshot, onLeave }: Props) => {
         <section>
           <p>{texts.chooseSpecialists}</p>
           <div className="team">
-            {mission.team.map(({ specialist }) => {
+            {kinds.map((specialist) => {
               const owner = players.find(({ id }) => id === owners[specialist])
               return (
                 <SpecialistChoice
@@ -54,6 +56,7 @@ export const Lobby = ({ code, session, snapshot, onLeave }: Props) => {
               )
             })}
           </div>
+          {hosting && <ExtraPicker mission={mission} chosen={extra} onChoose={(kind) => session.act({ do: 'extra', kind })} />}
           <button className="main" disabled={!hosting} onClick={() => session.act({ do: 'start' })}>
             {hosting ? texts.start : texts.waitStart}
           </button>

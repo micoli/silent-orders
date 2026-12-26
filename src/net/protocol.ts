@@ -16,6 +16,7 @@ const save = z.number().int()
 // Whatever comes from another machine is checked before the host acts on it.
 export const actionSchema = z.discriminatedUnion('do', [
   z.strictObject({ do: z.literal('choose'), mission: z.string().max(40) }),
+  z.strictObject({ do: z.literal('extra'), kind: kind.nullable() }),
   z.strictObject({ do: z.literal('start') }),
   z.strictObject({ do: z.literal('lobby') }),
   z.strictObject({ do: z.literal('claim'), kind }),
@@ -48,6 +49,8 @@ export interface Proposal {
 
 interface Shared {
   mission: string
+  // Who comes along on top of the team of the mission.
+  extra: SpecialistKind | null
   players: Player[]
   owners: Owners
   proposal: Proposal | null

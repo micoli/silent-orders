@@ -1,8 +1,9 @@
 import type { HostGame, HostGameFactory } from '@micoli/p2p-game'
 import { countStarted, countWon } from '../monitoring/missionMetrics'
 import { compile } from '../shared/mission/compile'
+import { extrasFor, withExtra } from '../shared/mission/extra'
 import { MISSIONS, missionById } from '../shared/mission/missions'
-import type { SpecialistKind } from '../shared/mission/schema'
+import type { MissionJson, SpecialistKind } from '../shared/mission/schema'
 import { TICK_SECONDS } from '../shared/world/rules'
 import {
   addAutomatic,
@@ -39,6 +40,7 @@ const cleanName = (name: unknown) => String(name).trim().slice(0, NAME_LENGTH) |
 // One game shared by several players: the lobby, who plays whom, and the mission itself. Runs on the host only.
 export class MissionGame implements HostGame<GameProtocol> {
   private mission = MISSIONS[0]!.id
+  private extra: SpecialistKind | null = null
   private players: Player[] = []
   private owners: Owners = {}
   private proposal: Proposal | null = null
@@ -53,7 +55,7 @@ export class MissionGame implements HostGame<GameProtocol> {
     const game = new MissionGame()
     const { world, ...shared } = structuredClone(save)
     Object.assign(game, shared)
-    game.world = world && World.restore(compile(missionById(save.mission)!), world)
+    game.world = world && World.restore(compile(game.joined), world)
     return game
   }
 
@@ -117,6 +119,9 @@ export class MissionGame implements HostGame<GameProtocol> {
       case 'choose':
         if (id === this.host) this.choose(action.mission)
         return
+      case 'extra':
+        if (id === this.host) this.takeAlong(action.kind)
+        return
       case 'start':
         if (id === this.host) this.start()
         return
@@ -148,8 +153,19 @@ export class MissionGame implements HostGame<GameProtocol> {
   }
 
   snapshotFor(id: string): Snapshot {
-    const { mission, players, owners, proposal, round, host, tree, world } = this
-    return { selfId: id, host, mission, players, owners, proposal, round, saves: outlineOf(tree), world: world && lighten(world.save()) }
+    const { mission, extra, players, owners, proposal, round, host, tree, world } = this
+    return {
+      selfId: id,
+      host,
+      mission,
+      extra,
+      players,
+      owners,
+      proposal,
+      round,
+      saves: outlineOf(tree),
+      world: world && lighten(world.save()),
+    }
   }
 
   successor(): string | null {
@@ -162,8 +178,8 @@ export class MissionGame implements HostGame<GameProtocol> {
   }
 
   save(): GameSave {
-    const { mission, players, owners, proposal, round, tree, world } = this
-    return structuredClone({ mission, players, owners, proposal, round, tree, world: world?.save() ?? null })
+    const { mission, extra, players, owners, proposal, round, tree, world } = this
+    return structuredClone({ mission, extra, players, owners, proposal, round, tree, world: world?.save() ?? null })
   }
 
   private playerOf(id: string): Player | undefined {
@@ -171,7 +187,12 @@ export class MissionGame implements HostGame<GameProtocol> {
   }
 
   private get kinds(): SpecialistKind[] {
-    return missionById(this.mission)!.team.map(({ specialist }) => specialist)
+    const team = missionById(this.mission)!.team.map(({ specialist }) => specialist)
+    return this.extra ? [...team, this.extra] : team
+  }
+
+  private get joined(): MissionJson {
+    return withExtra(missionById(this.mission)!, this.extra)
   }
 
   private setAway(id: string, away: boolean): void {
@@ -188,7 +209,15 @@ export class MissionGame implements HostGame<GameProtocol> {
   private choose(mission: string): void {
     if (this.world || !missionById(mission)) return
     this.mission = mission
+    this.extra = null
     this.owners = {}
+    this.changes++
+  }
+
+  private takeAlong(extra: SpecialistKind | null): void {
+    if (this.world || (extra && !extrasFor(missionById(this.mission)!).includes(extra))) return
+    if (this.extra && this.extra !== extra) delete this.owners[this.extra]
+    this.extra = extra
     this.changes++
   }
 
@@ -202,9 +231,9 @@ export class MissionGame implements HostGame<GameProtocol> {
       delete this.owners[kind]
       this.owners[kind] = playing.reduce((least, player) => (held(player.id) < held(least.id) ? player : least)).id
     }
-    const mission = missionById(this.mission)!
-    this.world = new World(compile(mission))
-    countStarted(mission)
+    const { joined } = this
+    this.world = new World(compile(joined))
+    countStarted(joined)
     Object.assign(this, { tree: { ...this.tree, current: null }, proposal: null, owed: 0 })
     this.round++
     this.changes++
