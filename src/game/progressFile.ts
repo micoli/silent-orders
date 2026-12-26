@@ -1,0 +1,76 @@
+import { z } from 'zod'
+import { isKeptTree } from './saves'
+
+const ROOT = 'silent-orders/'
+const GAME = 'silent-orders'
+const FORMAT = 1
+const MEDALS = 'medals/'
+const SAVES = 'saves/'
+const SETTINGS = ['name', 'sound', 'text-size', 'specialist-names']
+const FAMILIES = [MEDALS, SAVES, 'extra/']
+
+// What the device keeps, by key without its root, as it is stored.
+export type Progress = Record<string, string>
+
+const fileSchema = z.object({ game: z.literal(GAME), format: z.literal(FORMAT), kept: z.record(z.string(), z.string()) })
+
+// The token is left out on purpose: whoever holds it can take the place of the player in a shared game.
+const travels = (key: string): boolean => SETTINGS.includes(key) || FAMILIES.some((family) => key.startsWith(family))
+
+const isUsable = (key: string, value: string): boolean => travels(key) && (!key.startsWith(SAVES) || isKeptTree(value))
+
+const usableOnly = (progress: Progress): Progress =>
+  Object.fromEntries(Object.entries(progress).filter(([key, value]) => isUsable(key, value)))
+
+export const collectProgress = (storage: Storage): Progress => {
+  const keys = Array.from({ length: storage.length }, (_, i) => storage.key(i)!).filter((key) => key.startsWith(ROOT))
+  return usableOnly(Object.fromEntries(keys.map((key) => [key.slice(ROOT.length), storage.getItem(key)!])))
+}
+
+export const writeProgress = (kept: Progress): string => JSON.stringify({ game: GAME, format: FORMAT, kept })
+
+// Null when the text is not a progress file, or holds nothing this version can use.
+export const readProgress = (text: string): Progress | null => {
+  try {
+    const progress = usableOnly(fileSchema.parse(JSON.parse(text)).kept)
+    return Object.keys(progress).length ? progress : null
+  } catch {
+    return null
+  }
+}
+
+export const progressCounts = (progress: Progress): { won: number; saved: number } => {
+  const count = (family: string) => Object.keys(progress).filter((key) => key.startsWith(family)).length
+  return { won: count(MEDALS), saved: count(SAVES) }
+}
+
+const medalsIn = (value: string | null): unknown[] => {
+  try {
+    const medals = JSON.parse(value ?? '[]')
+    return Array.isArray(medals) ? medals : []
+  } catch {
+    return []
+  }
+}
+
+const merged = (key: string, before: string | null, value: string): string =>
+  key.startsWith(MEDALS) ? JSON.stringify([...new Set([...medalsIn(before), ...medalsIn(value)])]) : value
+
+// Everything or nothing: false when it does not fit, and the device keeps what it had.
+export const restoreProgress = (storage: Storage, progress: Progress): boolean => {
+  const before = new Map<string, string | null>()
+  try {
+    for (const [key, value] of Object.entries(progress)) {
+      const place = ROOT + key
+      const old = storage.getItem(place)
+      before.set(place, old)
+      storage.setItem(place, merged(key, old, value))
+    }
+    return true
+  } catch {
+    // All removed first, so that the old values fit again.
+    for (const place of before.keys()) storage.removeItem(place)
+    for (const [place, old] of before) if (old !== null) storage.setItem(place, old)
+    return false
+  }
+}

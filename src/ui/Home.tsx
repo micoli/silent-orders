@@ -8,6 +8,7 @@ import { Backdrop } from './Backdrop'
 import { InstallHelp } from './InstallHelp'
 import { NewReleaseBanner } from './NewReleaseBanner'
 import { Operations } from './Operations'
+import { ProgressPanel } from './ProgressPanel'
 import { ReleaseNotesPanel } from './ReleaseNotesPanel'
 import { Title } from './Title'
 import { TogetherForm } from './TogetherForm'
@@ -27,8 +28,10 @@ interface Props {
 export const Home = ({ onAlone, onShow, onHost, onJoin, newRelease, releaseNotes }: Props) => {
   const [screen, setScreen] = useState<'title' | 'operations' | 'together'>(invitedTo() ? 'together' : 'title')
   const [asked, setAsked] = useState(false)
+  const [carrying, setCarrying] = useState(false)
   const install = useInstall()
   const reading = screen === 'title' && (asked || releaseNotes.unseen)
+  const covered = reading || carrying || install.helping
   const read = () => {
     if (releaseNotes.notes?.length === 0) releaseNotes.onRetry()
     setAsked(true)
@@ -41,16 +44,18 @@ export const Home = ({ onAlone, onShow, onHost, onJoin, newRelease, releaseNotes
   useEffect(playTitleAmbience, [])
   return (
     <>
-      <Backdrop dimmed={screen !== 'title' || reading || install.helping} />
-      {screen === 'title' && !reading && !install.helping && newRelease && <NewReleaseBanner {...newRelease} />}
+      <Backdrop dimmed={screen !== 'title' || covered} />
+      {screen === 'title' && !covered && newRelease && <NewReleaseBanner {...newRelease} />}
       {reading && <ReleaseNotesPanel notes={releaseNotes.notes} onClose={closeNotes} />}
+      {carrying && <ProgressPanel onClose={() => setCarrying(false)} />}
       {install.helping && <InstallHelp onClose={install.onCloseHelp} />}
-      {screen === 'title' && !reading && !install.helping && (
+      {screen === 'title' && !covered && (
         <Title
           onPlay={onAlone}
           onOperations={() => setScreen('operations')}
           onTogether={() => setScreen('together')}
           onNews={read}
+          onProgress={() => setCarrying(true)}
           onInstall={install.onInstall}
         />
       )}

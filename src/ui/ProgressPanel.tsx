@@ -1,0 +1,62 @@
+import { useRef, useState } from 'react'
+import { collectProgress, type Progress, readProgress, restoreProgress, writeProgress } from '../game/progressFile'
+import { texts } from '../i18n/texts'
+import { downloadText } from './downloadText'
+import { Panel } from './Panel'
+import { RestorePanel } from './RestorePanel'
+
+const fileName = () => `silent-orders-${new Date().toISOString().slice(0, 10)}.json`
+
+export const ProgressPanel = ({ onClose }: { onClose: () => void }) => {
+  const picker = useRef<HTMLInputElement>(null)
+  const [found, setFound] = useState<Progress | null>(null)
+  const [problem, setProblem] = useState<string | null>(null)
+
+  const exportFile = () => {
+    setProblem(null)
+    try {
+      downloadText(fileName(), writeProgress(collectProgress(localStorage)))
+    } catch {
+      setProblem(texts.exportFailed)
+    }
+  }
+  const open = async (file: File | undefined) => {
+    if (!file) return
+    const progress = readProgress(await file.text().catch(() => ''))
+    setFound(progress)
+    setProblem(progress ? null : texts.notProgress)
+  }
+  const restore = (progress: Progress) => {
+    // Settings are read once when the game starts.
+    if (restoreProgress(localStorage, progress)) return location.reload()
+    setFound(null)
+    setProblem(texts.importFailed)
+  }
+
+  if (found) return <RestorePanel progress={found} onRestore={() => restore(found)} onCancel={() => setFound(null)} />
+  return (
+    <Panel
+      title={texts.progress}
+      button={texts.close}
+      onButton={onClose}
+      others={[
+        { icon: 'save', label: texts.exportProgress, onUse: exportFile },
+        { icon: 'file', label: texts.importProgress, onUse: () => picker.current?.click() },
+      ]}
+    >
+      <p>{texts.progressHint}</p>
+      {problem && <p role="alert">{problem}</p>}
+      <input
+        ref={picker}
+        type="file"
+        accept=".json,application/json"
+        hidden
+        onChange={({ target }) => {
+          void open(target.files?.[0])
+          // Lets the same file be picked again.
+          target.value = ''
+        }}
+      />
+    </Panel>
+  )
+}

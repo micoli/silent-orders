@@ -98,6 +98,7 @@ Before a mission, the players may take along one specialist it does not call for
 - A tree keeps 20 named and 10 automatic saves. The oldest automatic one makes room; past 20 named ones, saving is refused with a short message.
 - Deleting a save keeps those that came after it, which move up to its parent.
 - Restarting starts a new branch. A mission goes on from its last save, unless it was won or restarted.
+- From the title, medals, saves, extra specialists and personal settings can be exported to a file and imported on another device. Importing asks first, then replaces the settings and the saves of the same missions, adds the medals and keeps the rest; it changes nothing when they do not all fit. Saves of another version of the format are left out, and so is the token that proves who a player is in a shared game.
 - The tree of a shared game is apart from the host's own. It follows the game to the next host and is gone once back in the lobby.
 
 ## Controls

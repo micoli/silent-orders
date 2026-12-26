@@ -25,5 +25,20 @@ export const readTree = (game: string): SaveTree => {
   }
 }
 
+const isTree = (tree: SaveTree): boolean =>
+  Number.isInteger(tree.next) &&
+  tree.saves.every(({ id, state }) => Number.isInteger(id) && Array.isArray(state.done)) &&
+  (tree.current === null || tree.saves.some(({ id }) => id === tree.current))
+
+// Whether a stored value holds saves this version can load.
+export const isKeptTree = (value: string): boolean => {
+  try {
+    const { version, tree } = JSON.parse(value)
+    return version === SAVE_VERSION && isTree(tree)
+  } catch {
+    return false
+  }
+}
+
 // To raise whenever the state of a world changes shape.
 const SAVE_VERSION = 3
