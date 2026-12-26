@@ -1,0 +1,26 @@
+{
+  "id": "metro-station",
+  "fr": "La station de métro",
+  "en": "The metro station",
+  "era": "2020s",
+  "g": "tile",
+  "l": "night",
+  "w": 52,
+  "h": 30,
+  "brief": [
+    "Dernière rame. Un informaticien a laissé son portable à la consigne, et trois équipes le cherchent. Le quai n’offre que ses piliers.",
+    "Last train. A programmer left his laptop in the locker room, and three teams want it. The platform offers only its pillars."
+  ],
+  "surf": "road 0 11 52 5",
+  "rooms": "office stationmaster | 30 19 7 6; store locker room | 40 2 8 6; shop kiosk | 8 19 7 5",
+  "doors": "33 19 34.5 19; 43 8 44.5 8; 11 19 12.5 19; 37 21 37 22.5",
+  "walls": "0 11 14 11; 26 11 28 11; 40 11 52 11; 0 16 6 16; 18 16 24 16; 36 16 46 16",
+  "f": "tram 21 13.5 1; tram 34 13.5 1; column 6 6/12 6/18 6/24 6/30 6/36 6/18 22/24 22/42 22/47 22; turnstile 20 3/22 3/24 3; vending-machine 15 9.6/48 20/27 9.6; bench 9 9.8/33 9.8/21 17.4/44 17.4; cash-machine 28 26; planter 18 27/24 27; billboard 6 1.2/32 1.2",
+  "wild": "planter*5 bench*4 dustbin*4 vending-machine*3 crate*4 display-case*2",
+  "guards": "p 3,8.5,2 38,8.5,2; p 49,18.3,2 3,18,2; s 41,9.5,0,180; p 21,24.5,2 39,25,2; p 15,3.5,3 15,8.5,3; s 27,3,0,90; o 32,22,5,0 33.8,17.8,5,180",
+  "alarms": "39 9.8",
+  "team": "inf 2 27; spy 3.5 28",
+  "obj": "take laptop 46.5 3.3 | Reprendre le portable | Recover the laptop",
+  "ex": "1 1 4 4",
+  "walk": "inf take 0"
+}

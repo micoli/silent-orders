@@ -1,0 +1,26 @@
+{
+  "id": "chemical-plant",
+  "fr": "L’usine chimique",
+  "en": "The chemical plant",
+  "era": "2020s",
+  "g": "concrete",
+  "l": "night",
+  "w": 54,
+  "h": 36,
+  "brief": [
+    "Un sous-produit « agricole » intéresse trop de militaires. Prends un flacon, ferme la vanne à ta manière.",
+    "An “agricultural” by-product interests too many soldiers. Take a vial, then close the valve your own way."
+  ],
+  "rooms": "lab laboratory | 34 8 9 7; factory mixing room | 13 9 11 9",
+  "doors": "34 11 34 12.5; 37 15 38.5 15; 17 18 19 18; 24 12 24 14; 13 12 13 13.5; 43 10 43 11.5",
+  "surf": "road 0 28 54 4; metal 25 20 16 6",
+  "f": "vat 27 8/30.5 8/27.5 12; tank-fuel 28 22.5/32 22.5; pipes 37 19.5/29 17/22 21; chimney 47 8; silo 10 6; cooling-tower 47 22; tanker-truck 16 24.5 1; gas-bottles 24.8 10.5 1; vat 16.5 12.5; barrels 22 24/11 20; camera 33 16; generator 44 17; container 14 21.5; hvac 40 6.5",
+  "wild": "barrels*7 gas-bottles*5 pallet*4 pipes*4 crate*5 cable-reel*2",
+  "guards": "p 5,26.8,2 50,26.8,2; p 25.8,19,2 42,17,2; s 32.5,14,0,180; p 20,15.5,3 20,11,3; p 11.3,18,2 11.3,3.5,2 32,4,2; o 39,12,5,180 36,17.5,5,180; p 45,4,2 45,14,2; s 24.5,25.5,0,0",
+  "alarms": "32.7 10",
+  "reinf": "53 30 x3",
+  "team": "inf 2 34; sap 3.5 34.5",
+  "obj": "take vial 41.8 9.2 | Prendre un flacon | Take a vial; destroy tank-fuel 36.5 22.5 | Détruire la cuve | Destroy the tank",
+  "ex": "1 1 4.5 4.5",
+  "walk": "inf take 0; sap charge 1"
+}

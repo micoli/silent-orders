@@ -1,0 +1,26 @@
+{
+  "id": "scrapyard",
+  "fr": "La casse",
+  "en": "The scrapyard",
+  "era": "2020s",
+  "g": "dirt",
+  "l": "dusk",
+  "w": 48,
+  "h": 34,
+  "brief": [
+    "Tout disparaît dans cette casse, même les gens. Le patron garde un souvenir de chacun dans sa caravane.",
+    "Everything vanishes in this scrapyard, people included. The boss keeps a souvenir of each in his cabin."
+  ],
+  "fences": "ring 7 4 34 24",
+  "doors": "20 28 24 28; 32 16 33.5 16",
+  "rooms": "office cabin | 30 10 7 6",
+  "surf": "road 0 30 48 3; dirt 9 6 20 20",
+  "f": "scrap-heap 12 8/17 8.5/12 13/13 21 1/18 18/25 8/26 20/34 23; crane 21 13 1; press 26 14; excavator 21 22; car 17 13.5/29 24.6 1; tyres 9.3 17 1/37.5 19 1/23 17.7; bus 38 9; container 17 25.7; barrels 28 11.5 1; pickup 33 19.3 1; dead-tree 5 8",
+  "wild": "tyres*7 scrap-heap*3 barrel*6 dead-tree*5 crate*4 bush*5 cable-reel*2",
+  "guards": "s 22,29,0,90; p 9,10.5,2 28,10.8,2; p 15.5,16,2 28.5,17.3,2 28.5,26,2; p 24,24.5,2 9,24,2; p 4.5,28.5,2 4.5,3,2 43,2.6,2; o 34,13.5,5,180 34.5,17.4,5,90",
+  "alarms": "29.7 17.5",
+  "team": "inf 1.5 29; sap 3.5 31.8",
+  "obj": "take key 35.7 11.3 | Prendre la boîte à souvenirs | Take the box of souvenirs; ?destroy press 23 7 | Détruire la presse | Destroy the press",
+  "ex": "42.5 24.5 4.5 4.5",
+  "walk": "sap cut 9,28; inf take 0"
+}

@@ -1,0 +1,33 @@
+{
+  "id": "hong-kong-peak",
+  "fr": "Le pic de Hong Kong",
+  "en": "The peak of Hong Kong",
+  "era": "1943",
+  "g": "grass",
+  "l": "night",
+  "w": 46,
+  "h": 36,
+  "brief": [
+    "Hong Kong, 1943. L’observatoire guide les bombardiers. Fais taire l’antenne et rapporte les relevés.",
+    "Hong Kong, 1943. The observatory guides the bombers. Silence the antenna and bring the records back."
+  ],
+  "surf": "road 0 30 30 3; road 27 18 3 15; concrete 14 6 18 14",
+  "walls": "14 6 32 6; 32 6 32 20; 14 6 14 20; 14 20 26 20; 30 20 32 20",
+  "rooms": "archive observatory | 16 8 8 7; barracks lodge | 34 10 7 6",
+  "doors": "24 11 24 12.5; 34 12 34 13.5; 19 15 20.5 15; 14 16 14 17.5",
+  "up": [
+    {
+      "floors": "16 8 8 7",
+      "f": "satellite-dish 19 10; crate 22 9.5; searchlight 22.5 13.5"
+    }
+  ],
+  "links": "ladder 0 25 9 23 9",
+  "f": "searchlight 30.5 7.5; big-rock 8 8/38 24/10 23; stone-lantern 25 22/31.5 22; black-car 26 17; pagoda 38 31; sandbags 28 21.7; bamboo 35 7; crate-stack 17 18 1",
+  "wild": "pine*10 bush*12 rock*8 bamboo*5 big-rock*3 stone-lantern*2",
+  "guards": "s 28,22.5,0,90; p 11,4,2 11,26,2 24,26,2; p 31,18.5,3 16,17,3; o 36,13,4,90 33,17,4,90; p 34,5,2 43,8,2 43,20,2",
+  "alarms": "27 8",
+  "team": "inf 2 33.5; sap 2 35",
+  "obj": "destroy antenna 29 11 | Faire taire l’antenne | Silence the antenna; take documents 17.3 13.5 | Rapporter les relevés | Bring the records back",
+  "ex": "41 1 4.5 4.5",
+  "walk": "inf take 1; sap charge 0"
+}

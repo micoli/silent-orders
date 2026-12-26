@@ -1,0 +1,27 @@
+{
+  "id": "mareth",
+  "fr": "La ligne Mareth",
+  "en": "The Mareth line",
+  "era": "1943",
+  "g": "dirt",
+  "l": "dusk",
+  "w": 54,
+  "h": 34,
+  "brief": [
+    "Mareth, 1943. Le champ de mines a un plan, et le plan a un tiroir. Franchis les barbelés, trouve le bunker de commandement.",
+    "Mareth, 1943. The minefield has a map, and the map has a drawer. Cross the wire and find the command bunker."
+  ],
+  "fences": "16 0 16 34; 20 0 20 34",
+  "doors": "16 15 16 18; 20 15 20 18; 34 16 34 17.5; 28 9 29.5 9; 28 25 29.5 25; 43 15 43 16.5",
+  "rooms": "radio command bunker | 34 13 9 7 > concrete; store munitions | 25 4 7 5; barracks shelter | 25 25 8 6",
+  "doors2": "",
+  "f": "hedgehog 18 4/18 9/18 22/18 28; sandbags 23 13 1/23 20 1/33 11; field-gun 27 16 3; mortar 24 10/24 23; tank 45 25; big-rock 8 8/10 26; half-track 47 10 1; generator 45 16 1; antenna 37 10; ammo-crate 29 13",
+  "wild": "rock*12 bush*8 dead-tree*8 big-rock*4 crate*4 cactus*4",
+  "guards": "s 22,16.5,0,180; p 22,3,2 22,30,2; p 13,28,3 13,5,3; p 30,11,2 30,23,2; o 36,16,5,0 31.5,17,5,180; p 47,20,2 47,6,2 34,8,2; s 44,22,0,90",
+  "alarms": "33 20.5",
+  "reinf": "53 17 x4",
+  "team": "inf 2 31; sap 3.5 31.5",
+  "obj": "take blueprints 41.5 14.3 | Voler le plan du champ de mines | Steal the map of the minefield",
+  "ex": "48.5 29 5 4.5",
+  "walk": "sap cut 16,24; sap cut 20,24; inf take 0"
+}

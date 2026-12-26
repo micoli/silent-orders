@@ -1,0 +1,25 @@
+{
+  "id": "maracaibo",
+  "fr": "Les derricks de Maracaibo",
+  "en": "The Maracaibo derricks",
+  "era": "cold-war",
+  "g": "dirt",
+  "l": "dusk",
+  "w": 52,
+  "h": 32,
+  "brief": [
+    "Maracaibo, 1963. Une compagnie paie des hommes pour incendier ses concurrents. Prends le contrat dans la baraque du chef.",
+    "Maracaibo, 1963. A company pays men to burn its competitors. Take the contract from the boss’s cabin."
+  ],
+  "surf": "water 0 0 52 6; wood 24 5 3 4; road 0 23 52 3",
+  "rooms": "office boss’s cabin | 28 13 7 5; workshop pump house | 12 12 8 6",
+  "doors": "28 14.5 28 16; 31 18 32.5 18; 15 18 17 18; 20 14 20 15.5",
+  "f": "derrick 9 9.5/22 9.5/38 9.5/46 10; pump-jack 24 16/40 16/45 17; pipes 14 10/30 10/34 10; tank-fuel 8 18; fuel-drums 26.5 20; tanker-truck 36 24.5 1; pickup 18 24.5 1; boat 30 3 1; crate-stack 37 20; barrels 33 20",
+  "wild": "barrels*6 palm*8 bush*6 crate*5 pipes*3 cable-reel*3 rock*3",
+  "guards": "p 5,7.5,2 48,7.5,2; p 48,21.5,2 5,21.5,2; s 27,12.5,0,180; p 22.5,12,3 22.5,19.5,3; p 36.5,12,3 36.5,18.5,3; o 33,15,5,180 32,19.3,4,90",
+  "alarms": "26.8 17.5",
+  "team": "inf 2 29.5; sap 3.5 30",
+  "obj": "take documents 33.7 14.3 | Prendre le contrat | Take the contract; ?destroy pump-jack 49 14 | Saboter une pompe | Sabotage a pump",
+  "ex": "47 27.5 4.5 4",
+  "walk": "inf take 0"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "macau",
+  "fr": "La nuit de Macao",
+  "en": "The Macau night",
+  "era": "cold-war",
+  "g": "concrete",
+  "l": "night",
+  "w": 46,
+  "h": 34,
+  "brief": [
+    "Macao, 1966. L’or arrive par jonque et repart en lingots neufs. Le changeur garde ses comptes près de la table de jeu.",
+    "Macau, 1966. Gold comes by junk and leaves as new ingots. The money changer keeps his accounts near the gaming table."
+  ],
+  "surf": "water 0 0 46 6; wood 31 5 3 3; road 0 25 46 4",
+  "rooms": "casino gaming house | 13 11 11 9; shop money changer | 24 11 8 9; bar tavern | 36 14 7 7",
+  "doors": "17 20 19 20; 24 14 24 15.5; 27 11 28.5 11; 32 16 32 17.5; 36 17 36 18.5; 13 13 13 14.5",
+  "f": "sampan 27 3 1/36 2.5 1/10 3 1; rickshaw 12 23/21 23.3; taxi 28 26 1; pagoda 6 17; stone-lantern 15.5 21.8/20.5 21.8; market 29 22.5/33.5 22.8; lamppost 24 24.3/9 24.3; crate-stack 34 9; roulette-table 17 16; jars 25.5 9; bamboo 41 10",
+  "wild": "crate*5 stone-lantern*3 jars*3 dustbin*3 palm*4 bamboo*3",
+  "guards": "p 4,23.5,2 42,23.9,2; p 6,8,2 42,8,2; p 34,21,3 34,11,3; o 16,13,5,90 26.5,16,5,0; p 11,21,2 11,9.5,2; p 40,31.5,2 8,31.5,2",
+  "alarms": "22.5 21.5",
+  "team": "inf 2 32; spy 3.5 32.5",
+  "obj": "take gold 30.7 12.5 | Prendre les lingots | Take the ingots; ?take codebook 30.5 18.7 | Copier les comptes | Copy the accounts",
+  "ex": "1 9.5 3.5 4",
+  "walk": "inf take 0"
+}

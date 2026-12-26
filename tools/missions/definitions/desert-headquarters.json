@@ -1,0 +1,27 @@
+{
+  "id": "desert-headquarters",
+  "fr": "Le quartier général du désert",
+  "en": "The desert headquarters",
+  "era": "1943",
+  "g": "sand",
+  "l": "dusk",
+  "w": 80,
+  "h": 56,
+  "brief": [
+    "Libye, 1943. Un état-major entier campe entre l’oasis et le vieux fort. Suis la chaîne : la clé chez l’intendant, le chiffre à la radio, les ordres au fort, puis prive la colonne de carburant et d’avions. La nuit sera longue.",
+    "Libya, 1943. A whole staff camps between the oasis and the old fort. Follow the chain: the key at the quartermaster’s, the cipher in the radio hut, the orders in the fort, then deprive the column of fuel and planes. The night will be long."
+  ],
+  "surf": "road 0 27 80 4; grass 6 8 14 11; water 10 11 6 4; dirt 50 36 26 14; road 38 0 4 27",
+  "walls": "ring 50 5 24 17",
+  "rooms": "store quartermaster | 24 6 8 6; radio radio hut | 24 18 7 6; office staff room | 62 7 9 6; barracks garrison | 53 7 7 6; store arsenal | 63 15 8 6; barracks airmen | 53 45 8 6; workshop garage | 20 38 10 8; office intendant | 6 40 7 6",
+  "doors": "27 12 28.5 12; 27 24 28.5 24; 50 14 50 17; 60 22 63 22; 65 13 66.5 13; 56 13 57.5 13; 63 17 63 18.5; 56 45 57.5 45; 24 38 27 38; 30 41 30 42.5; 13 42 13 43.5; 74 10 74 11.5",
+  "f": "tent 34 34/40 34/34 40; big-table 40 38; half-track 14 28.8 1/48 29 1; tank 60 28.8 1; jeep 30 33 1; fuel-drums 42 44/36 46; crate-stack 34 9 1/46 18; adobe-house 8 24/16 34/46 8; palm 7 9/18 17/18 9; well 56 17; flag 48.5 13; field-gun 70 25.5 1; sandbags 58 24/65 24; antenna 33 21; fighter 57 40; tanker-truck 24 35 1; searchlight 76 6/48 24; dromedary 12 20/21 14; market 36 20",
+  "wild": "palm*14 rock*26 cactus*16 bush*12 crate*12 barrels*10 big-rock*5 acacia*6 jars*4 sacks*5",
+  "guards": "p 22,14,2 36,14,2 36,5,2; p 4,26,2 46,26,2; p 46,32,2 6,32.2,2; s 48,16,0,180; p 52,19,2 61,19.5,2 61,14.5,2; o 66,10,5,180 69,14,5,90; p 76.5,4,2 76.5,24,2 47.5,24.5,2; p 44,20,3 44,4,3; p 32,37,2 44,41,2 32,44,2; p 18,36,2 18,49,2 32,49,2; p 50,36,2 74,36.5,2; p 74,44,2 63,44,2 63,51,2; s 17,45,0,0; p 34,16,3 34,25,3; s 61.5,24,0,90; p 48,38,3 48,52,3; o 26,21,5,90 32.5,23,5,0",
+  "alarms": "47.5 18.5; 45 33.5",
+  "reinf": "79 29 x4",
+  "team": "inf 2 53; sap 3.5 53.5",
+  "obj": "take key 7.5 41.4 | Prendre la clé de l’intendant | Take the quartermaster’s key; take codebook 25.4 19.4 | Copier le chiffre de la radio | Copy the radio cipher; take medicine 30.6 7.4 | Reprendre les médicaments | Take the medicine back; take documents 69.8 8.4 | Voler les ordres de l’état-major | Steal the orders of the staff; destroy tank-fuel 40 48.5 | Faire sauter la réserve de carburant | Blow up the fuel reserve; destroy fighter 69 40 | Détruire l’avion de liaison | Destroy the liaison plane; take gold 54.4 8.4 | Reprendre la solde des ouvriers | Take the workers’ pay back; destroy workbench 25 42 | Saboter le garage | Sabotage the garage",
+  "ex": "73.5 51.5 5.5 4",
+  "walk": "sap charge 7; inf take 0; inf take 1; inf take 2; inf take 6; inf take 3; sap charge 4; sap charge 5"
+}

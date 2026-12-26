@@ -1,0 +1,25 @@
+{
+  "id": "timbuktu",
+  "fr": "Les manuscrits de Tombouctou",
+  "en": "The Timbuktu manuscripts",
+  "era": "1943",
+  "g": "sand",
+  "l": "day",
+  "w": 42,
+  "h": 32,
+  "brief": [
+    "Tombouctou, 1943. Un pilleur a rassemblé des manuscrits dans la bibliothèque. Rends-les à la famille qui les garde depuis cinq siècles.",
+    "Timbuktu, 1943. A looter gathered manuscripts in the library. Return them to the family that has kept them for five centuries."
+  ],
+  "rooms": "archive library | 16 11 11 8; home house | 30 6 7 7",
+  "doors": "21 19 22.5 19; 16 13 16 14.5; 30 9 30 10.5",
+  "walls": "12 7 27 7; 12 7 12 22; 12 22 20 22; 24 22 30 22; 30 22 30 16",
+  "f": "adobe-house 6 6/6 24/36 20/35 28/20 27; market 26 27/29 27; dromedary 24 9 1/14 26/32 24.5; well 25 24.5; jars 14 10 1/28.5 13; carpets 21 21; truck 5 15; crate-stack 29 19 1; palm 13.5 20.5/28.5 9",
+  "wild": "palm*6 jars*5 rock*6 cactus*3 crate*3 acacia*4 dromedary*2",
+  "guards": "p 14,9,2 14,20.5,2 28.5,20.5,2; s 22,23.5,0,90; p 9.5,28.5,2 10,3.5,2; o 24,13,5,90 19,17,5,90; p 28.7,5,2 33,16,2",
+  "alarms": "27.8 18",
+  "team": "inf 2 29.5; spy 3.5 30",
+  "obj": "take codebook 25 16.5 | Reprendre les manuscrits | Take the manuscripts back; ?take mask 34.5 8 | Sauver le masque ancien | Save the ancient mask",
+  "ex": "36.5 26.5 5 4.5",
+  "walk": "inf take 0"
+}

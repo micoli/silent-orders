@@ -1,0 +1,26 @@
+{
+  "id": "borneo-camp",
+  "fr": "Le camp de Bornéo",
+  "en": "The Borneo camp",
+  "era": "1943",
+  "g": "dirt",
+  "l": "night",
+  "w": 52,
+  "h": 36,
+  "brief": [
+    "Bornéo, 1943. Les prisonniers ont besoin d’un signe et le projecteur, d’une panne. Entre, montre-toi au baraquement, coupe le courant.",
+    "Borneo, 1943. The prisoners need a sign, and the searchlight a failure. Get in, show yourself at the hut, cut the power."
+  ],
+  "fences": "ring 12 6 30 22",
+  "rooms": "barracks hut A | 16 9 8 6; barracks hut B | 28 9 8 6; office commandant | 32 20 8 6",
+  "doors": "24 28 27 28; 19 15 20.5 15; 31 15 32.5 15; 32 22 32 23.5",
+  "f": "searchlight 14 8/40 8/14 26; hut 26 20; well 21 20; stilt-house 6 10/47 30; truck 28 31 1; logs 17 23; flag 26 17.5; sandbags 23 29.5/28.5 29.3; crate-stack 39 17 1",
+  "wild": "jungle-tree*14 bush*10 bamboo*6 banana-tree*6 logs*3 barrel*3 crate*3",
+  "guards": "s 25.5,30,0,90; p 14,18,2 38,18,2; p 9.5,32,2 9.5,4,2; p 10,4,2 45,4,2 45,31,2; s 26,12,0,90; p 15,24.5,3 29,25,3; o 36,22,5,180 30,21.5,5,270; s 40.5,12,0,180",
+  "alarms": "30.5 19",
+  "reinf": "51 33 x3",
+  "team": "inf 2 34; sap 3.5 34.5",
+  "obj": "reach 17 10 6 4 | Montrer aux prisonniers qu’on ne les oublie pas | Show the prisoners they are not forgotten; destroy generator 18 26 | Couper le courant | Cut the power",
+  "ex": "1 1 4.5 4.5",
+  "walk": "sap cut 15,28; sap charge 1; sap cut 12,14; inf go 20,12"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "atlas-train",
+  "fr": "Le train de l’Atlas",
+  "en": "The Atlas train",
+  "era": "1943",
+  "g": "dirt",
+  "l": "day",
+  "w": 54,
+  "h": 30,
+  "brief": [
+    "Atlas, 1943. Une locomotive chargée de minerai attend la nuit sous le feu des sentinelles. Elle ne doit pas atteindre le port.",
+    "Atlas mountains, 1943. A locomotive loaded with ore waits for the night under the eyes of the sentries. It must not reach the port."
+  ],
+  "rooms": "office station | 20 19 9 6; store sheds | 34 20 8 6",
+  "doors": "24 19 25.5 19; 37 20 38.5 20; 29 21 29 22.5",
+  "f": "rails 2 14/6 14/10 14/14 14/18 14/22 14/26 14/30 14/34 14/38 14/42 14/46 14/50 14; wagon 24.5 14/17 14; logs 12 18; mine-cart 40 17.5/43 17.5; crate-stack 32 17.5; silo 46 23; signpost 19 17.5; big-rock 8 5/20 4/33 6 1/45 5; truck 14 23 1; bench 22 18.4; well 8 22",
+  "wild": "pine*8 rock*10 bush*8 crate*4 barrels*3 big-rock*2",
+  "guards": "p 12,11.5,2 40,11.5,2; p 15,16.8,2 42,16.8,2; s 37,12,0,0; o 26,22,4,90 26.5,17.5,4,270; p 45,18,3 45,10,3",
+  "alarms": "30 18",
+  "reinf": "53 26 x3",
+  "team": "inf 2 3; sap 3.5 2.5",
+  "obj": "destroy locomotive 32.5 14 | Faire sauter la locomotive | Blow up the locomotive; ?take documents 22 24 | Copier l’horaire des convois | Copy the convoy timetable",
+  "ex": "2 25.5 4 4",
+  "walk": "sap charge 0"
+}

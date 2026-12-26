@@ -1,0 +1,26 @@
+{
+  "id": "bizerte-pen",
+  "fr": "Le sous-marin de Bizerte",
+  "en": "The Bizerte submarine",
+  "era": "1943",
+  "g": "concrete",
+  "l": "night",
+  "w": 52,
+  "h": 32,
+  "brief": [
+    "Bizerte, 1943. Un sous-marin charge ses torpilles avant l’aube. Deux grues, un quai, et très peu d’ombre.",
+    "Bizerte, 1943. A submarine loads its torpedoes before dawn. Two cranes, one quay and very little shade."
+  ],
+  "surf": "water 8 0 36 8; road 0 22 52 4",
+  "rooms": "workshop torpedo shop | 12 13 9 7; office naval office | 36 13 8 6",
+  "doors": "15 13 17 13; 21 16 21 17.5; 39 19 40.5 19; 36 15 36 16.5",
+  "f": "crane 14 10/40 10 2; crate-stack 22 10/31 11 1; tank-fuel 48 12; container 28 18; truck 24 24 1; searchlight 6 10; barrels 34 10; lamppost 22 21.4/36 21.4; forklift 25 15; pipes 32 15 1; boat 40 5 1; missile 47 18",
+  "wild": "crate*6 barrels*5 pallet*5 crate-stack*3 sacks*3 gas-bottles*2",
+  "guards": "p 10,10.5,2 42,11.5,2; p 5,21,2 46,21,2; s 30,13,0,180; p 24,12,3 24,20,3; o 38,16,4,180 34,17,4,90; p 48,28,2 20,28,2; s 46,9.5,0,180",
+  "alarms": "33 12.5",
+  "reinf": "51 24 x3",
+  "team": "inf 2 30; sap 3.5 30.5",
+  "obj": "destroy submarine 26 6.5 1 | Couler le sous-marin | Sink the submarine; ?take blueprints 41.5 14.5 | Prendre les plans du port | Take the plans of the harbour",
+  "ex": "1 1.5 5 4",
+  "walk": "sap charge 0"
+}

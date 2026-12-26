@@ -1,0 +1,25 @@
+{
+  "id": "hospital",
+  "fr": "L’hôpital Saint-Luc",
+  "en": "St Luke’s hospital",
+  "era": "2020s",
+  "g": "concrete",
+  "l": "dusk",
+  "w": 48,
+  "h": 34,
+  "brief": [
+    "Un lanceur d’alerte est soigné sous bonne garde. Passe le voir, puis prends l’échantillon que le laboratoire veut perdre.",
+    "A whistleblower is treated under close guard. See him, then take the sample the laboratory wants to lose."
+  ],
+  "surf": "road 0 26 48 4; tile 17 20 10 6",
+  "rooms": "hall emergency | 16 12 12 8; ward ward | 28 12 10 8; lab laboratory | 28 5 10 7; ward intensive care | 16 5 12 7",
+  "doors": "20 20 23 20; 28 15 28 16.5; 28 8 28 9.5; 24 12 25.5 12; 33 12 34.5 12; 38 15 38 16.5; 16 8 16 9.5",
+  "f": "ambulance 13 22 1; ambulance 34 23; fire-truck 40 27.4 1; helipad 8 12; helicopter 8 11.8; bus-shelter 6 24.7; vending-machine 27.4 13.2 1; hospital-bed 20 14.5; planter 18 24/26 24; traffic-light 30 25.5; crosswalk 32 28; hedge 41 10 1/41 14 1; camera 27.5 21",
+  "wild": "planter*6 tree*7 bench*3 car*0 hedge*3 crate*3 dustbin*2",
+  "guards": "s 21.5,21.5,0,90; p 4,25,2 44,25,2; p 13.5,18.5,2 13.5,3,2 40,3,2; p 18,17.8,2 26.5,17.8,2; s 26,10.5,0,90; o 36,17.8,5,180 33.5,10,5,180; p 40.5,20,2 40.5,5,2",
+  "alarms": "24.5 21",
+  "team": "inf 2 32; spy 3.5 32.5",
+  "obj": "reach 16.5 5.5 5 3 | Voir le témoin | See the witness; take vial 36.7 6.2 | Prendre l’échantillon | Take the sample",
+  "ex": "43 30.3 4.5 3.2",
+  "walk": "inf go 19,7.5; inf take 1"
+}

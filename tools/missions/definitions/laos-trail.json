@@ -1,0 +1,25 @@
+{
+  "id": "laos-trail",
+  "fr": "La piste sous les arbres",
+  "en": "The trail under the trees",
+  "era": "cold-war",
+  "g": "grass",
+  "l": "day",
+  "w": 58,
+  "h": 32,
+  "brief": [
+    "Laos, 1969. Une route que personne n’a dessinée sur les cartes. Compte les camions, détruis la réserve, ne laisse pas de traces.",
+    "Laos, 1969. A road nobody drew on the maps. Count the trucks, destroy the dump, leave no trace."
+  ],
+  "surf": "dirt 0 14 58 4; water 38 0 4 14; water 38 18 4 14; dirt 26 19 10 8",
+  "rooms": "store dump | 27 21 7 5; radio relay | 46 8 6 5",
+  "doors": "29 21 30.5 21; 48 13 49.5 13",
+  "f": "truck 14 15.5 1/24 16.5 1/48 16.3 1; bamboo 8 12/19 12/33 12/44 21; tent 10 23; stilt-house 20 6; fuel-drums 24.5 22; sandbags 36.5 13 1/43.5 19 1; hut 51 24; generator 45 14.5 0; scooter 33 19",
+  "wild": "jungle-tree*22 bamboo*12 bush*14 banana-tree*6 rock*4 logs*3",
+  "guards": "p 36,18.8,2 6,18.8,2; s 44,15.5,0,180; p 53,18.8,3 45,18.8,3; o 49,11,5,90 45,12,5,180",
+  "alarms": "35.2 19.6",
+  "team": "inf 2 29.5; sap 3 30.5",
+  "obj": "reach 13 9.5 5 3 | Compter les camions | Count the trucks; destroy ammo-crate 31.5 24.2 | Détruire la réserve | Destroy the dump",
+  "ex": "1 1 4.5 4.5",
+  "walk": "inf go 15.5,11; sap charge 1"
+}

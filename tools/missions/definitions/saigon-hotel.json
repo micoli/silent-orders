@@ -1,0 +1,32 @@
+{
+  "id": "saigon-hotel",
+  "fr": "L’hôtel Majestic",
+  "en": "The Majestic hotel",
+  "era": "cold-war",
+  "g": "concrete",
+  "l": "night",
+  "w": 46,
+  "h": 32,
+  "brief": [
+    "Saïgon, 1966. Un correspondant de presse travaille pour trois agences, dont deux secrètes. Sa pellicule est chambre 12.",
+    "Saigon, 1966. A press correspondent works for three agencies, two of them secret. His film is in room 12."
+  ],
+  "surf": "road 0 24 46 4",
+  "rooms": "hall lobby | 15 12 12 8; bar bar | 27 12 8 8; kitchen kitchen | 15 6 10 6; store laundry | 25 6 10 6",
+  "doors": "20 20 23 20; 27 15 27 16.5; 18 12 19.5 12; 28 6 29.5 6; 30 12 31.5 12; 15 8 15 9.5; 25 8 25 9.5",
+  "up": [
+    {
+      "rooms": "hall corridor | 15 12 20 4 > carpet; home room 11 | 15 6 10 6; home room 12 | 25 6 10 6; home room 14 | 15 16 10 4; home room 15 | 25 16 10 4",
+      "doors": "19 12 20.5 12; 28 12 29.5 12; 19 16 20.5 16; 29 16 30.5 16"
+    }
+  ],
+  "links": "stairs 0 25.5 13.5 22 13.5; ladder 0 36 9 33.8 9",
+  "f": "rickshaw 13 22.5/33 22.5; black-car 18 25.2 1; taxi 28 26.8 1; scooter 11 21.5/10 21.5; jeep 38 26 1; palm 14 21.3/29 21.3; market 40 20; cafe-table 31.5 22; hedge 12 17 1; lamppost 24 23.3; banana-tree 38 9; crate-stack 38 13 1",
+  "wild": "palm*5 scooter*4 dustbin*3 crate*4 banana-tree*4 planter*2",
+  "guards": "s 21.5,21.7,0,90; p 4,22.7,2 42,22.7,2; p 12.5,20,2 12.5,4,2 37.5,4,2; o 21,17,5,90 30,17.5,5,270; p 17,14.6,3@1 33.5,14,3@1; s 23,7.5,0,90@1; p 40,17,2 37,5,2",
+  "alarms": "17.5 21.5",
+  "team": "inf 2 30; spy 3.5 30.5",
+  "obj": "take film 26.8 7.5@1 | Prendre la pellicule | Take the film",
+  "ex": "1 1 4.5 4",
+  "walk": "inf take 0"
+}

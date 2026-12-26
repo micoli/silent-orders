@@ -1,0 +1,25 @@
+{
+  "id": "safari-lodge",
+  "fr": "Le lodge",
+  "en": "The safari lodge",
+  "era": "cold-war",
+  "g": "grass",
+  "l": "day",
+  "w": 48,
+  "h": 34,
+  "brief": [
+    "Rhodésie, 1966. Un marchand d’armes chasse le buffle et signe des contrats entre deux battues. Laisse le trophée, prends les contrats.",
+    "Rhodesia, 1966. An arms dealer hunts buffalo and signs contracts between two drives. Leave the trophy, take the contracts."
+  ],
+  "rooms": "salon lodge | 20 10 10 8; home bungalow | 34 8 7 5; home west bungalow | 9 9 6 5; kitchen kitchen | 30 14 6 5",
+  "surf": "dirt 16 20 18 4; water 38 22 7 5",
+  "doors": "24 18 26 18; 30 15 30 16.5; 20 13 20 14.5; 37 13 38.5 13; 12 14 13.5 14; 36 16 36 17.5; 34 10 34 11.5",
+  "f": "jeep 20 22 1/28 22 1; round-hut 12 20/42 17; baobab 6 19/33 28; cafe-table 18 8/32 11; well 25 27; hedge 22 9/27 9; flag 22.5 19; crate-stack 38 17; statue 25 21.5",
+  "wild": "acacia*12 bush*14 termite-mound*6 rock*6 cactus*0 logs*2",
+  "guards": "p 17,5.5,2 32,5.5,2 32.5,12.5,2; s 26.5,19.5,0,90; p 8,24.5,2 36,25,2; p 17,20,2 17,7,2 7.5,7.5,2; o 23,14,5,0 28,13,5,90; p 44,6,2 43,20,2",
+  "alarms": "21.5 19.3",
+  "team": "inf 2 31.5; spy 3.5 32",
+  "obj": "take documents 28.5 11.8 | Voler les contrats | Steal the contracts",
+  "ex": "1 1 4.5 4.5",
+  "walk": "inf take 0"
+}

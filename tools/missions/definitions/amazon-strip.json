@@ -1,0 +1,25 @@
+{
+  "id": "amazon-strip",
+  "fr": "La piste de l’Amazone",
+  "en": "The Amazon strip",
+  "era": "cold-war",
+  "g": "grass",
+  "l": "day",
+  "w": 52,
+  "h": 34,
+  "brief": [
+    "Amazonie, 1971. Un avion sans immatriculation repart à la nuit. Prends son carnet de vol, puis veille à ce qu’il reste.",
+    "Amazonia, 1971. An unmarked plane leaves at nightfall. Take its logbook, then make sure it stays."
+  ],
+  "surf": "dirt 6 13 42 6; water 0 27 52 3; wood 24 26.5 3 4",
+  "rooms": "office pilot’s hut | 32 21 6 5; store shed | 12 21 7 5",
+  "doors": "34 21 35.5 21; 38 22.5 38 24; 15 21 16.5 21",
+  "f": "stilt-house 9 7/42 24; fuel-drums 27 11/22 21; barrels 28.5 22; crate-stack 16 11/36 11 1; tent 25 8; jeep 40 11 1; sampan 31 28.5 1; banana-tree 30 24; sacks 21 24",
+  "wild": "jungle-tree*20 banana-tree*10 bush*10 bamboo*4 logs*2 rock*3 crate*3",
+  "guards": "p 9,12,2 45,12,2; p 44,20,2 10,20,2; s 24.5,17,0,180; p 20,6,3 34,6,3; o 33.5,23,5,90 35,19.5,5,270",
+  "alarms": "30.8 20.3",
+  "team": "inf 2 32; sap 3.5 32.5",
+  "obj": "take codebook 36.8 22 | Prendre le carnet de vol | Take the logbook; destroy cargo-plane 31 15.5 1 | Clouer l’avion au sol | Ground the plane",
+  "ex": "47 1.5 4.5 4.5",
+  "walk": "inf take 0; sap charge 1"
+}

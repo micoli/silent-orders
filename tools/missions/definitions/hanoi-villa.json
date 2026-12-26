@@ -1,0 +1,35 @@
+{
+  "id": "hanoi-villa",
+  "fr": "La villa de Hanoï",
+  "en": "The Hanoi villa",
+  "era": "1943",
+  "g": "grass",
+  "l": "night",
+  "w": 42,
+  "h": 32,
+  "brief": [
+    "Hanoï, 1943. Le conseiller reçoit au salon ; son coffre est à l’étage, derrière la chambre. La glycine monte jusqu’au balcon.",
+    "Hanoi, 1943. The adviser entertains in the drawing room; his safe is upstairs, behind the bedroom. The wisteria climbs to the balcony."
+  ],
+  "walls": "ring 8 4 28 23",
+  "surf": "road 0 28 42 4; concrete 19 20 4 8",
+  "rooms": "salon drawing room | 13 9 9 7; kitchen kitchen | 22 9 7 7; hall veranda | 13 16 16 4 > wood",
+  "doors": "19 27 22 27; 16 16 17.5 16; 22 12 22 13.5; 20 20 22 20; 29 11 29 12.5; 25 16 26.5 16; 8 7 8 8.5",
+  "up": [
+    {
+      "floors": "13 16 16 4",
+      "rooms": "home bedroom | 13 9 8 7; office study | 21 9 8 7",
+      "doors": "16 16 17.5 16; 21 11 21 12.5; 24 16 25.5 16"
+    }
+  ],
+  "links": "climb 0 12 18 14.3 18; stairs 0 23.5 14.5 27.5 14.5",
+  "f": "fountain 21 23.5; black-car 30 23; hedge 11 24/14 24/27 25; stone-lantern 18 22/24 22; bamboo 10 6/33 6/33 20; statue 32 11; lamppost 17 29.5/27 29.5; rickshaw 6 26; banana-tree 10 12",
+  "wild": "palm*4 bush*8 hedge*4 bamboo*4 tree*4",
+  "guards": "s 20.5,29,0,90; p 10,22,2 10,6,2 31,6,2 31,20,2; p 15,18,3@1 27.5,18,3@1; o 17,12,5,90 17,18,5,90; p 12,29,2 36,29.5,2; p 24,22,2 13,22,2",
+  "alarms": "18 21.5",
+  "restr": "21 9 8 7@1",
+  "team": "inf 2 3; spy 3 2",
+  "obj": "take gold 28 10@1 | Vider le coffre | Empty the safe; ?take documents 14.5 12@1 | Lire son courrier | Read his letters",
+  "ex": "38 23 3 4",
+  "walk": "inf take 0"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "burma-bridge",
+  "fr": "Le pont de Birmanie",
+  "en": "The Burma bridge",
+  "era": "1943",
+  "g": "grass",
+  "l": "day",
+  "w": 52,
+  "h": 34,
+  "brief": [
+    "Birmanie, 1943. Un train passe chaque nuit sur ce pont de bois. Place la charge sur la grue qui le consolide et file par la jungle.",
+    "Burma, 1943. A train crosses this wooden bridge every night. Set the charge on the crane that shores it up and leave through the jungle."
+  ],
+  "surf": "water 22 0 8 13; water 22 18 8 16; wood 21 13 10 5; dirt 31 6 14 22",
+  "rooms": "barracks camp | 35 21 8 6; radio post | 34 7 6 5",
+  "doors": "38 21 39.5 21; 36 12 37.5 12",
+  "f": "rails 2 15.5/6 15.5/10 15.5/14 15.5/18 15.5/22.9 15.5/26 15.5/29.1 15.5/33 15.5/37 15.5/41 15.5/45 15.5/49 15.5; logs 18 11/17 20/33 18.7; tent 43 10 1; crate-stack 33 13; stilt-house 8 8; bamboo 15 6/12 24/46 20; sampan 20.5 24",
+  "wild": "jungle-tree*14 bamboo*9 bush*8 banana-tree*8 rock*4 crate*3",
+  "guards": "p 8,13,2 20,13.5,2; p 33,19.5,2 45,18.5,2; s 32,12,0,180; p 20,17.5,3 32,17,3; p 41,13,2 41,5,2; o 37,18.8,5,180 37,13,5,270",
+  "alarms": "34.5 12.8",
+  "team": "inf 2 31; sap 3.5 31.5",
+  "obj": "destroy crane 19 8.5 | Abattre la grue du pont | Bring down the crane of the bridge; ?take documents 38.5 8.5 | Copier l’horaire des trains | Copy the train timetable",
+  "ex": "2 1.5 4.5 4",
+  "walk": "sap charge 0"
+}

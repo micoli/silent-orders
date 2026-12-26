@@ -1,0 +1,26 @@
+{
+  "id": "inca-terraces",
+  "fr": "Les terrasses de l’Inca",
+  "en": "The Inca terraces",
+  "era": "cold-war",
+  "g": "grass",
+  "l": "day",
+  "w": 48,
+  "h": 36,
+  "brief": [
+    "Pérou, 1965. Des pilleurs de tombes expédient un masque d’or par hélicoptère. Il quitte la vallée dans l’heure.",
+    "Peru, 1965. Grave robbers ship a gold mask by helicopter. It leaves the valley within the hour."
+  ],
+  "walls": "10 10 28 10; 32 10 40 10; 10 17 20 17; 24 17 40 17; 10 24 30 24; 34 24 40 24",
+  "surf": "dirt 10 10 30 7; dirt 18 24 22 7",
+  "rooms": "temple sun temple | 19 2 9 6 > tile",
+  "doors": "22 8 24 8; 28 4 28 5.5",
+  "f": "ruin 14 12.5/35 12.5/15 20/28 20/36 21 1/13 27; idol 25 13.5/32 20.5; llama 21 21/38 27/16 31; tent 26 28; crate-stack 31 27; helipad 36 29.5; helicopter 36 29.3; big-rock 5 14/44 20; column 18 10.8/30 3.5; statue 33 5",
+  "wild": "bush*14 rock*12 llama*4 cactus*4 ruin*3 tree*5",
+  "guards": "p 13,14.8,2 37,14.8,2; p 38,19.5,2 12,22,2; s 23,9.2,0,90; p 22,30,2 33,25.8,2; p 7,28,2 7,6,2; p 43,6,2 43,30,2; s 30,32.5,0,270",
+  "alarms": "29 25.8",
+  "team": "inf 2 33.5; sap 3.5 34",
+  "obj": "take mask 24 3.5 | Reprendre le masque d’or | Take the gold mask back; ?destroy generator 22 27 | Couper leur éclairage | Cut their lighting",
+  "ex": "1 1 4.5 4.5",
+  "walk": "inf take 0"
+}

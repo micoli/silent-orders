@@ -1,0 +1,26 @@
+{
+  "id": "bank",
+  "fr": "L’agence du centre",
+  "en": "The downtown branch",
+  "era": "2020s",
+  "g": "concrete",
+  "l": "night",
+  "w": 44,
+  "h": 32,
+  "brief": [
+    "Cette banque blanchit l’argent d’un cartel. Le coffre 214 contient la preuve. Le toit donne sur la salle des serveurs.",
+    "This bank launders the money of a cartel. Box 214 holds the proof. The roof opens on the server room."
+  ],
+  "surf": "road 0 23 44 5; road 36 0 5 23",
+  "rooms": "hall banking hall | 12 11 11 8; modern offices | 23 11 8 8; store vault | 17 5 8 6 > metal; tech servers | 25 5 6 6",
+  "doors": "16 19 19 19; 23 14 23 15.5; 21 11 22.5 11; 27 11 28.5 11; 25 7 25 8.5; 31 15 31 16.5",
+  "f": "cash-machine 13.5 19.7 2/21 19.7 2; police-car 8 24.3 1; car 26 26.5 1; taxi 38 10; ambulance 39.5 17; bus-shelter 28 21.8; traffic-light 34.8 22/42 22; crosswalk 38.5 21/33.5 25.5 1; tree 10 21/24 21; safe 24.2 6.5 1/19 5.7; counter 19 13.5; counter 15 13.5; hedge 9.5 15 1; dustbin 33 9 1",
+  "wild": "planter*5 tree*5 dustbin*2 bench*3 scooter*3 hedge*3 crate*3",
+  "guards": "s 17.5,20.5,0,90; p 4,21.3,2 33,21,2; p 33.5,19,2 33.5,3,2 10,3,2 10,19,2; o 26,14,5,180 20,16.5,5,180; p 28,17,3 28,8,3; p 6,29.5,2 40,29.5,2",
+  "alarms": "11 20",
+  "restr": "17 5 8 6",
+  "team": "inf 2 30; spy 3 30.7",
+  "obj": "take briefcase 18.3 8.5 | Vider le coffre 214 | Empty box 214; ?take drive 30 6 | Copier les serveurs | Copy the servers",
+  "ex": "1 1 4.5 4",
+  "walk": "inf take 0"
+}

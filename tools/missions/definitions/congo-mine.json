@@ -1,0 +1,27 @@
+{
+  "id": "congo-mine",
+  "fr": "La mine du Katanga",
+  "en": "The Katanga mine",
+  "era": "1943",
+  "g": "dirt",
+  "l": "day",
+  "w": 50,
+  "h": 34,
+  "brief": [
+    "Congo, 1943. Quelqu’un détourne un minerai dont personne ne doit connaître le nom. Prends un échantillon et détruis la machine.",
+    "Congo, 1943. Someone diverts an ore whose name nobody may know. Take a sample and destroy the machine."
+  ],
+  "fences": "ring 14 5 30 23",
+  "doors": "14 15 14 18; 22 13 23.5 13; 38 11 38 12.5; 26 28 29 28",
+  "surf": "sand 28 16 12 9; road 0 15 26 3.5",
+  "rooms": "workshop crusher | 19 7 9 6; lab laboratory | 38 8 5 7",
+  "f": "mine-cart 24 21/27 21/21 21; rails 19 24/23 24/27 24/31 24; scrap-heap 33 20; conveyor 32 9; dump-truck 18 18.5 1; bulldozer 36 23 1; crate-stack 41 18 1; generator 31 13; termite-mound 6 8/9 26; round-hut 5 28/8 4; tent 20 26",
+  "wild": "jungle-tree*10 banana-tree*7 bush*8 rock*6 termite-mound*3 barrel*4 crate*3",
+  "guards": "p 16.5,15,2 35,15,2; p 16,26,2 41,26,2 41,17,2; s 30,11.5,0,90; p 11,6,3 11,28,3; o 40,16.5,5,90 40,12,5,270; p 36,6.5,2 30,6.5,2",
+  "alarms": "29 14.5",
+  "reinf": "1 16.5 x3",
+  "team": "inf 2 32; sap 3.5 32.5",
+  "obj": "take vial 41.5 10 | Prendre l’échantillon | Take the sample; destroy machine 23.5 10 | Détruire le concasseur | Destroy the crusher",
+  "ex": "45.5 29 4 4",
+  "walk": "sap charge 1; inf take 0"
+}

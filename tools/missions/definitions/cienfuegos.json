@@ -1,0 +1,27 @@
+{
+  "id": "cienfuegos",
+  "fr": "Les camions de Cienfuegos",
+  "en": "The Cienfuegos trucks",
+  "era": "cold-war",
+  "g": "dirt",
+  "l": "night",
+  "w": 54,
+  "h": 36,
+  "brief": [
+    "Cuba, octobre 1962. Les photographies aériennes ne suffisent pas : il faut les plans. Un convoi attend sous les palmiers.",
+    "Cuba, October 1962. Aerial photographs are not enough: we need the plans. A convoy waits under the palms."
+  ],
+  "fences": "ring 12 5 34 24",
+  "surf": "road 0 15 46 4",
+  "doors": "12 14.5 12 19.5; 30 29 33 29; 20 7 20 8.5; 38 23 39.5 23",
+  "rooms": "tech survey hut | 14 6 6 6; barracks barracks | 35 23 9 5",
+  "f": "missile 25 9/29 9/33 9; truck 26 21 1; tent 18 24; generator 38 8; radar 42 9; tanker-truck 36 13 1; sandbags 14 21; crate-stack 23 13; jeep 40 20.5 1; searchlight 44 7/14 27; antenna 31 25; barrels 28 26",
+  "wild": "palm*16 bush*8 sugar-cane*6 crate*5 rock*4",
+  "guards": "s 14,13.5,0,180; p 15,13.8,2 44,16.5,2; p 22,6.5,2 22,27,2 33,27.5,2; p 36,6.5,3 43,12.5,3; p 9.5,31.5,2 9.5,3,2; p 48.5,4,2 48.5,31,2 33,31.5,2",
+  "alarms": "21.5 14",
+  "reinf": "1 17 x4",
+  "team": "inf 2 33; sap 3.5 33.5",
+  "obj": "take blueprints 15.5 10 | Photographier les plans | Take the plans; ?destroy console 40 26 | Aveugler le radar | Blind the radar",
+  "ex": "49.5 31.5 4 4",
+  "walk": "sap cut 17,29; inf take 0"
+}

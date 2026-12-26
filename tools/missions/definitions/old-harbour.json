@@ -1,0 +1,35 @@
+{
+  "id": "old-harbour",
+  "fr": "Le vieux port",
+  "en": "The old harbour",
+  "era": "2020s",
+  "g": "concrete",
+  "l": "night",
+  "w": 80,
+  "h": 56,
+  "brief": [
+    "Une ville portuaire achetée en une nuit : la banque, le journal, la police, l’hôtel. Remonte le fil de l’argent, d’immeuble en immeuble, jusqu’au yacht.",
+    "A harbour city bought in one night: the bank, the newspaper, the police, the hotel. Follow the money from building to building, up to the yacht."
+  ],
+  "surf": "water 0 0 80 7; road 0 20 80 4; road 0 40 80 4; road 38 7 4 49; wood 58 4 4 3; tile 6 28 8 8",
+  "rooms": "office newspaper | 6 10 10 7; bar harbour bar | 21 10 9 7; shop gallery | 46 10 9 7; hall yacht club | 60 10 12 7; modern police station | 18 28 11 8; tech evidence room | 29 28 7 8; hall bank | 46 28 10 8; store vault | 56 28 6 8 > metal; modern law firm | 67 28 9 8; home flat | 8 47 8 6; store warehouse | 22 46 12 7; hall hotel | 48 46 12 7",
+  "doors": "10 17 11.5 17; 24 17 25.5 17; 30 12 30 13.5; 49 17 50.5 17; 65 17 67 17; 60 13 60 14.5; 22 36 23.5 36; 29 31 29 32.5; 32 28 33.5 28; 50 36 52 36; 56 31 56 32.5; 70 36 71.5 36; 67 31 67 32.5; 11 47 12.5 47; 26 46 28.5 46; 34 49 34 50.5; 52 46 54.5 46; 49 28 50.5 28",
+  "up": [
+    {
+      "floors": "46 28 16 8",
+      "rooms": "modern director | 56 28 6 8; home hotel suite | 48 46 12 7",
+      "doors": "56 31 56 32.5; 53 46 54.5 46",
+      "wild": "hvac*2 crate*3 planter*2"
+    }
+  ],
+  "links": "ladder 0 44.8 31.5 47.3 31.5; stairs 0 58.8 51.8 54.8 51.8",
+  "f": "boat 12 4 1/24 4 1/36 4 1/48 4 1; freighter 70 3.4 1; crate-stack 34 9/44 8.5; fountain 10 32; police-car 22 38 1/16 21.3 1; taxi 30 22.7 1/52 41.3 1; tram 60 22 1; bus 14 42 1; car 70 41.3 1/48 21.3 1; crosswalk 40 26 1/40 38 1; traffic-light 37.3 26/42.7 38; cash-machine 47 36.6 2; cafe-table 22 18.6/27 18.6/62 18.6; kiosk 34 38; planter 48 38/54 38; tree 4 26/16 26/44 26/64 26/78 26/6 38; dustbin 36 34 1/64 48 1; phone-booth 44 45; scooter 18 45/33 18.5; billboard 72 45; black-car 58 41.3 1; vending-machine 36.5 11 1; lamppost 20 25/60 25/20 39.3/60 39.3; fire-truck 72 50 1",
+  "wild": "planter*14 tree*18 dustbin*6 scooter*8 crate*10 bench*8 traffic-cone*6 hedge*6 crate-stack*3 pallet*4",
+  "guards": "p 4,8.3,2 34,8.3,2; p 18.5,9,2 18.5,18.5,2; p 6,18.8,2 36,19,2; p 44,18.7,2 76,18.8,2; p 57.5,9,2 57.5,17,2; o 66,13,5,90 62,17.8,5,180; p 36.8,25.5,2 5,25.5,2; s 23,37.5,0,90; o 25,32,5,180 31,37.5,5,180; p 16.5,27,2 16.5,38,2; s 51,37.5,0,90; p 44,25.5,2 77.5,25.5,2; p 64.5,27,2 64.5,38,2; p 77,38.7,2 44,38.7,2; p 51,31,3@1 59.5,33,3@1; p 5,45.3,2 36,44.8,2; p 44.5,44.8,2 76,44.8,2; p 62,46,2 62,54,2 46,54.3,2; s 28,49,0,90; o 57,49,5,180@1 51,50.5,5,180@1",
+  "alarms": "37 18; 65.5 37.5",
+  "reinf": "79 42 x3",
+  "team": "inf 2 54; spy 3.5 54.5",
+  "obj": "take key 9.4 52.6 | Prendre la clé du comptable | Take the accountant’s key; take documents 7.4 11.4 | Prendre l’article censuré | Take the censored article; take drive 34.6 34.6 | Sortir les preuves de la police | Bring the evidence out of the police station; take painting 53.6 11.4 | Reprendre le tableau | Take the painting back; take laptop 74.6 29.4 | Prendre le portable de l’avocat | Take the lawyer’s laptop; take briefcase 60.6 29.4@1 | Prendre le contrat du directeur | Take the director’s contract; take diamonds 49.4 51.6@1 | Prendre les diamants de la suite | Take the diamonds from the suite; take tapes 71.4 11.4 | Prendre les bandes du yacht-club | Take the yacht club tapes; take codebook 22.4 11.4 | Prendre le carnet du barman | Take the barman’s notebook",
+  "ex": "1 11 3.5 5",
+  "walk": "inf take 0; inf take 2; inf take 5; inf take 6; inf take 4; inf take 7; inf take 3; inf take 8; inf take 1"
+}

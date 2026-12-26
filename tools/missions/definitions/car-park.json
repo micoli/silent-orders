@@ -1,0 +1,35 @@
+{
+  "id": "car-park",
+  "fr": "Le parking silo",
+  "en": "The multi-storey car park",
+  "era": "2020s",
+  "g": "concrete",
+  "l": "night",
+  "w": 48,
+  "h": 32,
+  "brief": [
+    "Un échange doit se faire au premier niveau du parking. Tu y seras avant l’acheteur, et la mallette ne l’attendra pas.",
+    "A trade is due on the first deck of the car park. You will be there before the buyer, and the briefcase will not wait for him."
+  ],
+  "surf": "road 0 24 48 4",
+  "walls": "12 6 38 6; 12 6 12 12; 12 15 12 20; 38 6 38 20; 12 20 20 20; 24 20 38 20",
+  "rooms": "office booth | 12 16 5 4",
+  "up": [
+    {
+      "floors": "12 6 26 14",
+      "walls": "12 6 38 6; 38 6 38 20",
+      "f": "parking-bay 17 9/20 9/23 9/26 9/29 9/32 9; black-car 17 9; car 23 9; taxi 29 9; van 32 9.3; parking-bay 23 17/26 17; car 26 17.3; barrier 20 13 1; column 21 13/28 13",
+      "wild": "traffic-cone*3 crate*2"
+    }
+  ],
+  "links": "stairs 0 36.5 18.5 32.5 18.5; ladder 0 11 10 13.3 10",
+  "doors": "17 17 17 18.5",
+  "f": "parking-bay 16 9/19 9/22 9/25 9/28 9/31 9/34 9; car 19 9/28 9; black-car 25 9; pickup 34 9; parking-bay 27 17/30 17; van 30 16.8; column 20 13/27 13/34 13; police-car 8 25.3 1; bus 34 26.6 1; barrier 22 21.5; traffic-light 26 23.4; dustbin 9 8 1; tree 6 20/42 20; billboard 30 21.5; cash-machine 11 18.5 3",
+  "wild": "planter*4 tree*5 dustbin*3 scooter*3 crate*4 traffic-cone*4 bench*2",
+  "guards": "s 22,22.3,0,90; p 14.5,13,2 36,13,2; p 4,22.6,2 44,22.6,2; p 9.8,3.8,2 40.5,3.8,2 40.5,20,2; p 15,13,3@1 35.5,13,3@1; o 34.5,16,5,180@1 30,13.5,5,180@1",
+  "alarms": "18.5 19",
+  "team": "inf 2 30; spy 3.5 30.5",
+  "obj": "take briefcase 36.8 8@1 | Prendre la mallette | Take the briefcase",
+  "ex": "1 1 4.5 4",
+  "walk": "inf take 0"
+}

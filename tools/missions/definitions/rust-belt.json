@@ -1,0 +1,26 @@
+{
+  "id": "rust-belt",
+  "fr": "La ceinture de rouille",
+  "en": "The rust belt",
+  "era": "2020s",
+  "g": "dirt",
+  "l": "dusk",
+  "w": 80,
+  "h": 58,
+  "brief": [
+    "Quatre usines, un seul propriétaire, un même secret réparti entre elles. Aciérie, chimie, casse, centrale : il faut toutes les pièces pour que le procès ait lieu.",
+    "Four plants, one owner, one secret shared between them. Steel, chemicals, scrap, power: it takes every piece for the trial to be held."
+  ],
+  "surf": "road 0 27 80 4; road 38 0 4 58; concrete 5 5 30 19; concrete 45 5 31 19; concrete 45 34 31 20",
+  "rooms": "empty casting hall | 8 7 14 9; modern steel office | 25 7 8 6; lab chemistry lab | 48 7 9 7; factory mixing hall | 62 7 11 9; office scrap office | 8 36 7 6; workshop crusher | 21 36 10 7; tech power control | 48 36 9 7; empty turbine hall | 62 37 12 9",
+  "doors": "13 16 16 16; 22 10 22 11.5; 28 13 29.5 13; 51 14 52.5 14; 57 9 57 10.5; 66 16 68.5 16; 62 11 62 12.5; 11 36 12.5 36; 15 38 15 39.5; 24 36 26.5 36; 31 39 31 40.5; 51 36 52.5 36; 57 39 57 40.5; 66 37 68.5 37; 62 41 62 42.5",
+  "f": "furnace 11.5 10; conveyor 17 14.2; chimney 24 20/30 20; silo 7 21; scrap-heap 8 48/14 50/20 47/27 51/33 48/33 36; press 22 51.5; tyres 18 43.8/8 44.5; car 12 45.3 1/28 47 1; vat 60 20/64 20; pipes 54 17.5/48 20; tank-fuel 72 20.5; cooling-tower 50 49; transformer 60 50/65 50; turbine 70 43.5; cable-reel 46 45/58 34; dump-truck 14 28.3 1/62 29.8 1; truck 26 29.7 1; tanker-truck 52 28.2 1; container 36 12 1/44 20 1; bulldozer 32 31.8 1; crane 32 17; excavator 26 44; gas-bottles 59 12 1; bus 40 48; forklift 20 18; camera 43 32.5; fire-truck 40 8",
+  "wild": "barrels*16 pallet*10 crate*16 cable-reel*6 pipes*6 tyres*6 bush*14 rock*8 dead-tree*8 gas-bottles*4 builders-skip*2 tree*5",
+  "guards": "p 5,18.3,2 34,18,2; p 23.5,5,2 23.5,17.5,2; p 10,13,3 20,12,3; o 29,10.5,5,90 27,15,5,180; p 35,25,2 4,25,2; p 44.5,25.3,2 77,25.3,2; p 46,16,2 60,15.8,2; p 59.8,5,2 59.8,17.8,2 76,18,2; o 52.5,11,5,180 54,15.6,5,90; s 67.5,18,0,90; p 71,13,3 64.5,10,3; p 5,33,2 36,33.3,2; p 18.5,35,2 18.5,45.5,2 6,43,2; p 35,54.5,2 5,54.5,2; s 25,34.8,0,180; p 45,33,2 77,33,2; p 59.8,35,2 59.8,47,2; p 76.5,36,2 76.5,53,2 56,54,2; o 53,40,5,180 54,44.8,5,90; p 71,40,3 64,40,3",
+  "alarms": "36.5 24; 58.5 46",
+  "reinf": "79 29 x3",
+  "team": "inf 2 56; sap 3.5 56.5",
+  "obj": "take drive 9.4 40.6 | Prendre le registre de la casse | Take the scrapyard register; destroy machine 27 40 | Détruire le broyeur | Destroy the crusher; take documents 31.6 8.4 | Prendre les comptes de l’aciérie | Take the steelworks accounts; destroy furnace 17 10.5 | Éteindre le haut fourneau | Put out the furnace; take vial 49.4 8.4 | Prendre l’échantillon | Take the sample; destroy vat 69 11.5 | Vider la cuve de mélange | Empty the mixing vat; take tapes 49.4 41.6 | Prendre les relevés de la centrale | Take the power plant readings",
+  "ex": "74.8 54 5 3.8",
+  "walk": "inf take 0; sap charge 1; sap charge 3; inf take 2; inf take 4; sap charge 5; inf take 6"
+}

@@ -1,0 +1,24 @@
+{
+  "id": "kasserine",
+  "fr": "La passe de Kasserine",
+  "en": "The Kasserine pass",
+  "era": "1943",
+  "g": "dirt",
+  "l": "dusk",
+  "w": 50,
+  "h": 32,
+  "brief": [
+    "Kasserine, 1943. Deux canons tiennent le défilé et la colonne alliée attend en bas. Les rochers montent presque jusqu’aux pièces.",
+    "Kasserine, 1943. Two guns hold the defile while the Allied column waits below. The rocks climb almost to the pieces."
+  ],
+  "surf": "road 0 14 50 4",
+  "f": "big-rock 10 6/14 5 1/22 4/29 5/37 4 1/9 25/17 27 1/24 25/33 26/41 27 1; sandbags 28 11/36 11/28 21/36 21; half-track 43 10 1; tent 42 21; ammo-crate 30 8/35 24; hedgehog 20 13/21 19; truck 45 16 1; tank 26 16 1",
+  "wild": "rock*14 cactus*8 big-rock*4 dead-tree*6 bush*6 crate*3",
+  "guards": "p 6,16,2 40,16.5,3; s 28,9.5,0,180; p 38,8,3 24,8,3; p 39,23,2 25,23,2; s 46,20,0,180",
+  "alarms": "40 12.5",
+  "reinf": "49 16 x3",
+  "team": "inf 2 29; sap 3.5 29.5",
+  "obj": "destroy field-gun 32 9 | Détruire le canon nord | Destroy the northern gun; destroy field-gun 32 22.5 | Détruire le canon sud | Destroy the southern gun",
+  "ex": "1 2 4 4",
+  "walk": "sap charge 1; sap charge 0"
+}

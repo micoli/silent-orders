@@ -1,0 +1,27 @@
+{
+  "id": "burma-line",
+  "fr": "La voie ferrée de Birmanie",
+  "en": "The Burma line",
+  "era": "1943",
+  "g": "grass",
+  "l": "day",
+  "w": 80,
+  "h": 58,
+  "brief": [
+    "Birmanie, 1943. Le camp, le pont, le village, le dépôt : quarante kilomètres de rails tiennent à quatre endroits. Rends l’espoir aux prisonniers, puis coupe la ligne partout où elle plie.",
+    "Burma, 1943. The camp, the bridge, the village, the depot: forty kilometres of track hang on four places. Give the prisoners hope, then cut the line wherever it bends."
+  ],
+  "surf": "water 36 0 7 24; water 36 30 7 28; dirt 6 6 24 16; dirt 48 34 26 18; road 0 25 80 4",
+  "fences": "ring 6 6 24 15",
+  "rooms": "barracks hut one | 9 8 8 6; barracks hut two | 19 8 8 6; office commandant | 50 8 8 6; radio signals | 62 8 7 6; store depot | 52 36 10 7; workshop engine shed | 64 36 9 8; home village hall | 8 38 8 6; kitchen cookhouse | 20 36 6 5",
+  "doors": "16 21 19 21; 12 14 13.5 14; 22 14 23.5 14; 53 14 54.5 14; 65 14 66.5 14; 58 10 58 11.5; 56 36 58 36; 52 39 52 40.5; 67 36 69.5 36; 11 38 12.5 38; 16 40 16 41.5; 22 36 23.5 36",
+  "f": "rails 2 27; rails 6 27; rails 10 27; rails 14 27; rails 18 27; rails 22 27; rails 26 27; rails 30 27; rails 34 27; rails 38 27; rails 42 27; rails 46 27; rails 50 27; rails 54 27; rails 58 27; rails 62 27; rails 66 27; rails 70 27; rails 74 27; rails 78 27; stilt-house 10 49/18 50/27 46; pagoda 28 39; paddy 6 53/11 54; bamboo 32 10/32 34/46 8/46 40/60 20; tent 70 20; crate-stack 50 47/60 47; logs 46 20/72 31; searchlight 7.5 19/28.5 7.5; wagon 60 27; truck 55 31.5 1; fuel-drums 68 48; stone-lantern 24 44; tractor 20 32 1; sampan 39.5 12/39 40; generator 60 17; sandbags 33 23/45 23 0; banana-tree 4 34/30 50",
+  "wild": "jungle-tree*34 bamboo*18 bush*24 banana-tree*18 rock*8 crate*9 barrels*5 logs*4 sacks*3",
+  "guards": "s 17.5,22.5,0,90; p 8,17.5,7 28,17.5,7; p 3.5,4,2 33,4,2 33,19,2; p 4,23.6,2 33.5,23.6,2; p 33,31,2 5,31,2; p 46,25,2 76,24,2; o 56,16.8,6,90 48.7,12,6,180; p 48,17.5,2 74,17.5,2 74,6,2; p 60,6,3 60,15,3; s 57,34,0,270; p 50,45,2 74,46,2; p 63,34,3 63,45,3; p 46,54,2 76,54,2; o 12,41,5,0 18,36.5,5,0; p 24,47,2 6,46,2; p 34.3,26,5 45,26,8",
+  "alarms": "48 32; 14 23",
+  "reinf": "79 25 x4",
+  "team": "inf 2 56; sap 3.5 56.5",
+  "obj": "take codebook 9.4 42.6 | Reprendre la liste des villageois | Take back the list of villagers; reach 20 9.5 6 4 | Montrer aux prisonniers qu’on ne les oublie pas | Show the prisoners they are not forgotten; destroy crane 34 21 | Abattre la grue du pont | Bring down the crane of the bridge; take documents 56.6 9.4 | Voler les horaires des trains | Steal the train timetables; destroy radio 66.5 10.8 | Détruire la radio | Destroy the radio; destroy locomotive 70 27 | Détruire la locomotive | Destroy the locomotive",
+  "ex": "74 49.5 5.5 4",
+  "walk": "inf take 0; sap cut 9,21; inf go 23,11.5; sap charge 2; sap charge 4; sap charge 5; inf take 3"
+}

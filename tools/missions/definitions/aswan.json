@@ -1,0 +1,26 @@
+{
+  "id": "aswan",
+  "fr": "Le chantier d’Assouan",
+  "en": "The Aswan building site",
+  "era": "cold-war",
+  "g": "sand",
+  "l": "day",
+  "w": 56,
+  "h": 36,
+  "brief": [
+    "Assouan, 1962. Deux puissances se disputent un barrage. Des calculs falsifiés circulent dans les bureaux : trouve les vrais.",
+    "Aswan, 1962. Two powers fight over a dam. False figures go round the offices: find the true ones."
+  ],
+  "surf": "water 0 0 56 6; concrete 6 6 44 6; road 0 25 56 4",
+  "rooms": "office drawing office | 34 16 9 7; store cement shed | 13 16 9 6",
+  "doors": "37 23 38.5 23; 34 18 34 19.5; 16 16 18 16; 22 18.5 22 20",
+  "f": "crane 12 9/28 9/44 9; dump-truck 22 26 1/42 27.5 1; cement-mixer 31 26 1; bulldozer 27 19; excavator 48 16 1; scaffold 20 11/36 11; pipes 24 14/29 22; sacks 11 14; turbine 38 9; crate-stack 31 15; tent 8 30/14 31; dromedary 40 32",
+  "wild": "rock*10 pipes*4 crate*6 cable-reel*4 sacks*4 palm*5 traffic-cone*0",
+  "guards": "p 5,13.3,2 50,13.3,2; p 50,24,2 6,23.8,2; s 33,20.5,0,180; p 25,16.5,3 25,23,3; o 38,20,5,270 36,24,5,90; p 46,21,3 46,14,3; p 9,33,3 38,33.5,3",
+  "alarms": "32.5 23.5",
+  "reinf": "55 27 x3",
+  "team": "inf 2 34; sap 3.5 34.5",
+  "obj": "take blueprints 41.5 17.6 | Prendre les vrais calculs | Take the true figures; ?destroy generator 30.5 18.5 1 | Couper le chantier | Cut the power",
+  "ex": "51 30.5 4.5 4.5",
+  "walk": "inf take 0"
+}

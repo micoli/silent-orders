@@ -1,0 +1,35 @@
+{
+  "id": "brewery",
+  "fr": "La brasserie",
+  "en": "The brewery",
+  "era": "2020s",
+  "g": "concrete",
+  "l": "dusk",
+  "w": 46,
+  "h": 32,
+  "brief": [
+    "Une microbrasserie très macro : sa comptabilité passe par onze pays. Le grand livre est au-dessus des cuves.",
+    "A microbrewery with macro habits: its accounts go through eleven countries. The ledger is above the vats."
+  ],
+  "surf": "road 0 24 46 4",
+  "rooms": "empty brewhouse | 12 7 14 10 > tile; bar taproom | 26 7 8 10",
+  "doors": "17 17 19.5 17; 26 10 26 11.5; 29 17 31 17; 34 10 34 11.5; 12 10 12 11.5",
+  "up": [
+    {
+      "floors": "12 13 14 4",
+      "rooms": "modern accounts | 12 7 14 6; store malt loft | 26 7 8 10",
+      "doors": "18 13 19.5 13; 26 14 26 15.5",
+      "f": "sacks 14 16"
+    }
+  ],
+  "links": "stairs 0 24.8 15.8 20.8 15.8; ladder 0 11 14.8 13.3 14.8",
+  "f": "vat 14.5 9.2/18.5 9.2/22.5 9.2; pipes 18 12; barrels 21 13.5; silo 37.5 8/37.5 12; truck 22 21 1; forklift 28 21; cafe-table 32 19.8/35.5 19.8; planter 26 19; barrels 14 19/16 19; scooter 38 21; tree 9 20/40 19; car 12 25.3 1; bus-shelter 6 22.7; billboard 38 23",
+  "wild": "barrels*6 crate*5 planter*4 tree*5 pallet*4 dustbin*2",
+  "guards": "p 9.5,18.5,2 38.5,18,2; p 16,14.3,3 23.5,12,3; p 9.5,16,2 9.5,4.5,2 35.5,4.5,2; o 23.5,10.5,5,180@1 20,14.6,5,90@1; s 28,15.5,0,0; p 4,23,2 42,23,2",
+  "alarms": "24.5 18",
+  "team": "inf 2 30; spy 3.5 30.5",
+  "obj": "take codebook 13.3 8.3@1 | Prendre le grand livre | Take the ledger",
+  "ex": "41 1 4.5 4.5",
+  "walk": "inf take 0",
+  "salt": 40
+}

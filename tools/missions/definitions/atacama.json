@@ -1,0 +1,25 @@
+{
+  "id": "atacama",
+  "fr": "L’observatoire d’Atacama",
+  "en": "The Atacama observatory",
+  "era": "cold-war",
+  "g": "sand",
+  "l": "night",
+  "w": 50,
+  "h": 34,
+  "brief": [
+    "Désert d’Atacama, 1969. Le télescope regarde les satellites plutôt que les étoiles. Rien ne pousse ici, sauf les cactus.",
+    "Atacama desert, 1969. The telescope watches satellites rather than stars. Nothing grows here but cacti."
+  ],
+  "rooms": "tech control | 21 10 9 7; barracks dormitory | 34 20 8 6",
+  "doors": "24 17 26 17; 30 12 30 13.5; 37 20 38.5 20",
+  "surf": "road 0 25 32 3",
+  "f": "satellite-dish 14 9/14 13/35 9/35 13/39 11; radar 25 7; generator 19 19; truck 26 26.5 1; tank-fuel 44 16; big-rock 8 20/12 28/44 6/6 6; sandbags 24 20; jeep 32 23; pipes 33 17",
+  "wild": "rock*18 cactus*14 big-rock*4 crate*4 barrels*3",
+  "guards": "p 17,8,2 17,22,2 31,21.5,2; p 32,18.5,2 32,7,2 20,7,2; s 27.5,18.5,0,90; p 42,8,3 42,18,3; p 10,24,2 38,29,2; o 28,12,5,180 25,18.5,4,90",
+  "alarms": "23 18",
+  "team": "inf 2 31.5; sap 3.5 32",
+  "obj": "destroy servers 23.5 12 | Détruire le calculateur | Destroy the computer; ?take film 38 25 | Prendre les clichés | Take the plates",
+  "ex": "45 1.5 4.5 4",
+  "walk": "sap charge 0"
+}

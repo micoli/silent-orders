@@ -1,0 +1,34 @@
+{
+  "id": "ksar",
+  "fr": "Le ksar",
+  "en": "The ksar",
+  "era": "1943",
+  "g": "sand",
+  "l": "dusk",
+  "w": 44,
+  "h": 34,
+  "brief": [
+    "Sud marocain, 1943. Une radio émet depuis la tour du ksar. Seul un grimpeur peut atteindre les terrasses sans traverser la cour.",
+    "Southern Morocco, 1943. A radio transmits from the tower of the ksar. Only a climber reaches the terraces without crossing the courtyard."
+  ],
+  "rooms": "store granary | 12 8 8 6; barracks guardroom | 26 8 8 6; home kitchen | 12 20 8 6; temple hall | 26 20 8 6",
+  "walls": "20 8 26 8; 12 14 12 20; 34 14 34 20; 20 26 22 26; 24 26 26 26",
+  "doors": "16 14 17.5 14; 29 14 30.5 14; 16 20 17.5 20; 29 20 30.5 20; 12 16.5 12 18",
+  "up": [
+    {
+      "floors": "12 8 22 6; 26 14 8 12",
+      "rooms": "radio radio room | 26 8 8 6",
+      "doors": "26 10.5 26 12; 29 14 30.5 14",
+      "wild": "jars*3 crate*3"
+    }
+  ],
+  "links": "climb 0 11 11 13 11; ladder 0 25 21 27 21",
+  "f": "well 23 17; palm 21 10/25 24.5; dromedary 21 21 1; adobe-house 5 8/39 24; market 36.5 30; crate-stack 14.5 17 1; truck 38 12; jars 31.5 17.5",
+  "wild": "palm*8 rock*8 cactus*5 jars*3 crate*3 bush*3",
+  "guards": "s 23,28,0,90; p 9.5,5,2 9.5,29,2 23,30.5,2; p 14,18.5,2 32,18.5,2; p 22,12,3,180@1 24.5,9.5,3,90@1; s 30,17,0,90@1; p 36,28,2 36,5,2 23,5,2",
+  "alarms": "21.5 15",
+  "team": "inf 2 31; sap 3.5 31.5",
+  "obj": "take codebook 32 10@1 | Voler les chiffres de la radio | Steal the ciphers of the radio",
+  "ex": "38.5 1.5 4 4",
+  "walk": "inf take 0"
+}

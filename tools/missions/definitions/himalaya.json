@@ -1,0 +1,25 @@
+{
+  "id": "himalaya",
+  "fr": "Le col",
+  "en": "The mountain pass",
+  "era": "cold-war",
+  "g": "snow",
+  "l": "day",
+  "w": 50,
+  "h": 34,
+  "brief": [
+    "Himalaya, 1965. Une sonde au plutonium surveille la vallée voisine. Un poste frontière l’a trouvée ; il ne sait pas encore ce que c’est.",
+    "Himalaya, 1965. A plutonium probe watches the next valley. A border post found it, and does not know yet what it is."
+  ],
+  "surf": "dirt 0 15 50 3",
+  "rooms": "barracks post | 22 8 8 6; store sheepfold | 34 19 8 5 > dirt",
+  "doors": "25 14 26.5 14; 34 21 34 22.5; 30 10 30 11.5; 37 19 38.5 19",
+  "f": "big-rock 10 6/14 10/38 6/44 9 1/10 25/17 22/28 25/45 26; pagoda 6 11; stone-lantern 9 14/12 19; flag 21 14.8; llama 36 27/40 28; tent 33 11; sandbags 20 12 1; antenna 33 6.5; jeep 41 16.5 1",
+  "wild": "snowy-pine*16 rock*12 snowdrift*10 big-rock*4",
+  "guards": "p 8,16.5,2 44,14.3,2; s 27,15.5,0,90; p 18,6,2 18,19,2 31,20,2; p 32.5,17.8,2 32.5,24.5,2 43.5,25,2; o 24,11.5,5,0 32,13.8,5,90",
+  "alarms": "23.5 15.3",
+  "team": "inf 2 31.5; sap 3.5 32",
+  "obj": "take vial 40.6 22.6 | Récupérer la sonde | Recover the probe; ?destroy radio 24.5 9.5 | Détruire leur radio | Destroy their radio",
+  "ex": "45 1 4.5 4.5",
+  "walk": "inf take 0"
+}

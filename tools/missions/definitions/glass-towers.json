@@ -1,0 +1,41 @@
+{
+  "id": "glass-towers",
+  "fr": "Les tours de verre",
+  "en": "The glass towers",
+  "era": "2020s",
+  "g": "concrete",
+  "l": "night",
+  "w": 80,
+  "h": 56,
+  "brief": [
+    "Le quartier d’affaires ne dort jamais, il se surveille. Trois tours, trois étages, un consortium : le code dans l’une, les clés dans l’autre, la vérité dans la dernière.",
+    "The business district never sleeps, it watches itself. Three towers, three floors, one consortium: the code in one, the keys in another, the truth in the last."
+  ],
+  "surf": "road 0 24 80 4; road 26 0 4 56; road 54 0 4 56; tile 6 16 18 6; tile 33 30 18 6; tile 61 16 16 6",
+  "rooms": "hall north lobby | 6 5 11 10; modern trading desk | 17 5 7 10; hall centre lobby | 33 38 10 11; tech data centre | 43 38 8 11; hall east lobby | 61 5 10 10; bar panorama bar | 71 5 7 10; shop mall wing | 34 8 15 8; bar underground club | 6 36 14 9; modern start-up | 62 36 13 9",
+  "doors": "10 15 12 15; 17 9 17 10.5; 37 38 39 38; 43 42 43 43.5; 64 15 66 15; 71 9 71 10.5; 40 16 42 16; 34 11 34 12.5; 11 36 13 36; 20 40 20 41.5; 66 36 68.5 36; 62 40 62 41.5; 46 49 47.5 49; 20 5 21.5 5",
+  "up": [
+    {
+      "floors": "33 38 10 11",
+      "rooms": "modern north offices | 6 5 11 10; archive contracts | 17 5 7 10; modern research | 43 38 8 11; salon east lounge | 61 5 10 10; office notary | 71 5 7 10",
+      "doors": "17 9 17 10.5; 43 42 43 43.5; 71 9 71 10.5",
+      "wild": "hvac*1 planter*2"
+    },
+    {
+      "floors": "43 38 8 11",
+      "rooms": "salon board room | 61 5 10 10; modern chairman | 71 5 7 10; tech server vault | 33 38 10 11",
+      "doors": "71 9 71 10.5; 43 42 43 43.5",
+      "wild": "hvac*2 crate*1"
+    }
+  ],
+  "links": "stairs 0 8 13.5 12 13.5; stairs 0 63 13.5 67 13.5; stairs 1 63 6.5 67 6.5; ladder 0 32 42 34.3 42; ladder 1 41.5 47.5 44.3 47.5",
+  "f": "fountain 15 19; fountain 69 19; statue 42 33; planter 36 32/48 32/10 18/20 18/64 18/74 18; taxi 12 25.2 1/64 26.8 1; black-car 42 25.2 1; bus 28.7 44; tram 55.3 10; car 27.3 12/56.8 40; police-car 72 25.2 1; crosswalk 28 22.3/56 29.8/31.5 26 1/52.5 26 1; traffic-light 31 22.8/25.3 29/59 22.8/53.2 29; bus-shelter 38 22.6 0/18 29.7 2; cash-machine 35.5 17 2; kiosk 46 20; cafe-table 72 20/76.5 20/8 34/14 34; tree 4 24/24 33/60 33/76 33/32 20/52 20; scaffold 68 47/64 47; crane 72 50; builders-skip 60 49 1; helipad 14 51; helicopter 14 51; billboard 40 53; dustbin 22 47 1/52 53; phone-booth 24.5 21; scooter 34 28.8/36 28.8",
+  "wild": "planter*14 tree*18 hedge*8 bench*8 scooter*6 dustbin*4 traffic-cone*6 crate*8 display-case*0",
+  "guards": "s 11,16.8,0,90; p 5,22.8,2 24.5,22.8,2; p 14,8,3 8.5,8,3; p 3.5,4,2 3.5,21,2; o 20.5,10,5,90@1 13,10,5,0@1; p 32,18,2 51.5,18,2; p 32,5,2 52,5.5,2; p 31.5,29.7,2 52,29.7,2; s 38,36.8,0,270; p 36,41,3 41.5,46,3; s 47,43,0,180; o 47.5,46,5,180@2 45,40,5,90@2; p 31.5,51,2 52.5,51,2 52.5,37,2; p 60,22.8,2 78,22.8,2; s 65,16.5,0,90; p 75,8,5@1 75,12.5,5@1; p 5,31,2 24.5,31,2 22.5,46,2; p 60,30,2 77.5,30,2 77.5,46.5,2",
+  "alarms": "31.3 35; 60 16.8",
+  "reinf": "79 26 x4",
+  "team": "inf 2 53; spy 3.5 53.5",
+  "obj": "take key 18.4 37.4 | Prendre la carte d’accès au club | Take the access card at the club; take documents 22.6 6.4@1 | Prendre les contrats | Take the contracts; take drive 34.4 47.4@2 | Copier les serveurs | Copy the servers; take codebook 47.6 9.4 | Prendre le code du coffre | Take the code of the safe; take blueprints 73.6 43.6 | Prendre le prototype | Take the prototype; take briefcase 76.6 13.4@2 | Prendre la mallette du président | Take the chairman’s briefcase",
+  "ex": "75 51.5 4.5 4",
+  "walk": "inf take 0; inf take 1; inf take 3; inf take 5; inf take 4; inf take 2"
+}

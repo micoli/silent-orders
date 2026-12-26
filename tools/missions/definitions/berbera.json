@@ -1,0 +1,25 @@
+{
+  "id": "berbera",
+  "fr": "Le radar de Berbera",
+  "en": "The Berbera radar",
+  "era": "cold-war",
+  "g": "sand",
+  "l": "night",
+  "w": 50,
+  "h": 32,
+  "brief": [
+    "Somalie, 1977. Les alliances changent cette semaine ; le radar, lui, n’a pas encore choisi. Décide pour lui.",
+    "Somalia, 1977. Alliances change this week; the radar has not chosen yet. Decide for it."
+  ],
+  "surf": "water 0 27 50 5; wood 22 26 4 5; road 0 19 50 3",
+  "rooms": "tech radar post | 28 7 8 6; barracks quarters | 12 8 8 6",
+  "doors": "28 9 28 10.5; 31 13 32.5 13; 15 14 16.5 14",
+  "f": "boat 28 29 1; tank 40 20.5 1; armoured 14 20.5 1; dromedary 8 24/36 24; round-hut 6 13/43 24; field-gun 40 15 2; antenna 25 6; generator 38 9; tank-fuel 44 9; sandbags 25 15/36 16; crate-stack 22 10 1; acacia 20 16",
+  "wild": "acacia*8 rock*9 bush*6 crate*5 barrels*3 palm*4 cactus*3",
+  "guards": "p 5,17.5,2 45,17.5,2; p 26,4.5,2 41,4.5,2 41,12.5,2; s 27,12,0,180; p 45,24.5,2 10,24.5,2; o 31,10,5,90 33,14.8,5,90",
+  "alarms": "26.5 14.5",
+  "team": "inf 2 2; sap 3.5 1.5",
+  "obj": "destroy radar 34 16.5 | Détruire le radar | Destroy the radar; ?take codebook 34.7 8.3 | Prendre les codes | Take the codes",
+  "ex": "45 1 4.5 4",
+  "walk": "sap charge 0"
+}

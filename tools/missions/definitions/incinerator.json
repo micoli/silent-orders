@@ -1,0 +1,25 @@
+{
+  "id": "incinerator",
+  "fr": "L’incinérateur",
+  "en": "The incinerator",
+  "era": "2020s",
+  "g": "concrete",
+  "l": "dusk",
+  "w": 50,
+  "h": 34,
+  "brief": [
+    "Les archives d’un procès entrent au four à l’aube. Il y a deux palettes de cartons et une seule bonne.",
+    "The archives of a trial go into the oven at dawn. There are two pallets of boxes, and only one is right."
+  ],
+  "rooms": "empty furnace hall | 26 7 12 10; store waiting room | 14 8 12 8 > concrete",
+  "doors": "18 16 20.5 16; 26 11 26 13; 31 17 33 17; 38 10 38 11.5; 14 11 14 12.5; 29 7 30.5 7",
+  "surf": "road 0 26 50 4",
+  "f": "furnace 35.6 9.4; conveyor 30.5 10.8; furnace 35.6 14.3; chimney 41 8; chimney 41 13; dump-truck 18 21 1; dump-truck 27 21 1; builders-skip 33 21/9 13 1; scrap-heap 10 20; fire-truck 40 21; bulldozer 10 24; pallet 28 15; dustbin 12.7 8.3 1; camera 25 17.2; tree 5 21/45 23; silo 46 10",
+  "wild": "dustbin*6 crate*6 pallet*5 barrels*4 builders-skip*2 tree*3 tyres*3",
+  "guards": "p 11.5,18.3,2 40,18.3,2; p 28,13,2 32.5,8.8,2; s 25,14.5,0,180; p 11.8,6,2 43.5,5.8,2; p 4,25,2 46,24.7,2; o 32,15.3,5,180 32,18.7,5,90; p 7,22,2 7,4,2",
+  "alarms": "24 17.2",
+  "team": "inf 2 32; sap 3.5 32.5",
+  "obj": "take documents 24.7 9.3 | Sauver les archives | Save the archives; destroy machine 28.3 9.3 1 | Arrêter la chaîne | Stop the line",
+  "ex": "1 1 4.5 4.5",
+  "walk": "inf take 0; sap charge 1"
+}

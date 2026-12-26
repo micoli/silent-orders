@@ -1,0 +1,25 @@
+{
+  "id": "paddies",
+  "fr": "Les rizières",
+  "en": "The rice fields",
+  "era": "1943",
+  "g": "grass",
+  "l": "day",
+  "w": 46,
+  "h": 32,
+  "brief": [
+    "Tonkin, 1943. Peu d’abris dans les rizières : quelques digues, des bambous et la patience. Le percepteur compte ses pièces au village.",
+    "Tonkin, 1943. Little cover in the rice fields: a few dykes, bamboo and patience. The tax collector counts his coins in the village."
+  ],
+  "rooms": "home tax house | 27 12 8 6",
+  "doors": "27 14 27 15.5; 30 18 31.5 18",
+  "surf": "dirt 22 8 18 15",
+  "f": "paddy 5 4/10 4/15 4/5 8/10 8/15 8/5 18/10 18/15 18/5 22/10 22/15 22/26 28/31 28/36 28; stilt-house 37 11/25 20.7; tractor 23 10; rickshaw 36 20 1; well 33 21; pagoda 41 5; hay 24.5 17/38 16; bamboo 8 13/14 13/19 11/21 25; sacks 30 10",
+  "wild": "bamboo*7 bush*10 banana-tree*6 rock*3 jars*3 palm*3",
+  "guards": "p 12.5,2,2 12.5,24,2; p 21,6,2 40,7.5,2; s 25.5,13,0,180; p 28,24.5,2 39.5,24,2 39.5,12.5,2; o 32,15,5,180 32,19.5,5,90",
+  "alarms": "26 11",
+  "team": "inf 2 29.5; spy 3.5 30",
+  "obj": "take gold 33.8 13.3 | Reprendre l’impôt | Take the tax back",
+  "ex": "41 27.5 4.5 4",
+  "walk": "inf take 0"
+}

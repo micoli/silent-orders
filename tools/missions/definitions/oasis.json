@@ -1,0 +1,23 @@
+{
+  "id": "oasis",
+  "fr": "L’oasis",
+  "en": "The oasis",
+  "era": "1943",
+  "g": "sand",
+  "l": "day",
+  "w": 36,
+  "h": 28,
+  "brief": [
+    "Désert de Libye, 1943. Un officier de liaison a laissé son carnet de codes sous la tente, le temps d’une sieste. Trois hommes gardent le puits.",
+    "Libyan desert, 1943. A liaison officer left his codebook in the tent for the length of a nap. Three men guard the well."
+  ],
+  "surf": "grass 13 9 11 10; water 16 11 5 4",
+  "f": "tent 27 9; big-table 27 12; well 11 14; jeep 30.5 15; dromedary 9 18 1/11.5 19.5 1; jars 24.5 17; crate-stack 24 7 1; carpets 27 14; half-track 32 21; adobe-house 19 22.5",
+  "wild": "palm*14 rock*7 bush*5 cactus*4",
+  "guards": "p 12,7,2 25,6,2; p 23,20,3 23,10,3; s 31,18,0,90",
+  "alarms": "29 8.5",
+  "team": "inf 3 24; spy 4.5 25",
+  "obj": "take codebook 27 12 | Voler le carnet de codes | Steal the codebook",
+  "ex": "1.5 3 4 4",
+  "walk": "inf take 0"
+}

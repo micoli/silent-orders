@@ -1,0 +1,26 @@
+{
+  "id": "steelworks",
+  "fr": "L’aciérie",
+  "en": "The steelworks",
+  "era": "2020s",
+  "g": "concrete",
+  "l": "dusk",
+  "w": 52,
+  "h": 34,
+  "brief": [
+    "On fond ici des armes déclarées détruites, pour en refaire d’autres. Le four ne doit plus chauffer.",
+    "Weapons declared destroyed are melted here to make new ones. The furnace must go cold."
+  ],
+  "rooms": "empty casting hall | 14 7 18 12; modern control | 32 9 7 6",
+  "doors": "20 19 24 19; 32 11 32 12.5; 35 15 36.5 15; 14 11 14 14; 27 7 29 7",
+  "surf": "road 0 26 52 4; metal 16 9 14 8",
+  "f": "furnace 28.8 10; press 17.5 16.5; conveyor 23.5 16.8; pallet 17 9/30 17; pipes 22 8; chimney 42 9/42 13; silo 10 8; scrap-heap 12 22/17 23; dump-truck 26 23 1; truck 34 27.3 1; forklift 36 20; crate-stack 40 19 1; cable-reel 31 21; tank-fuel 46 18",
+  "wild": "barrels*6 pallet*6 crate*5 cable-reel*3 pipes*3 gas-bottles*4",
+  "guards": "s 22,20.8,0,90; p 15.7,12.5,2 30.5,14.5,2; p 6,24.8,2 46,24.8,2; p 12,17.8,2 12,4.5,2 40,4.7,2; o 35,12,5,180 34,17,5,180; p 43.5,22,2 43.5,15.5,2",
+  "alarms": "25.5 20.2",
+  "reinf": "51 28 x3",
+  "team": "inf 2 31.5; sap 3.5 32",
+  "obj": "destroy furnace 23 12.3 | Détruire le four | Destroy the furnace; ?take documents 37.8 10.3 | Prendre les bons de livraison | Take the delivery notes",
+  "ex": "1 1 4.5 4.5",
+  "walk": "sap charge 0"
+}

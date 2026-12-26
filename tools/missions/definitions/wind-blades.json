@@ -1,0 +1,25 @@
+{
+  "id": "wind-blades",
+  "fr": "Les pales géantes",
+  "en": "The giant blades",
+  "era": "2020s",
+  "g": "grass",
+  "l": "day",
+  "w": 56,
+  "h": 34,
+  "brief": [
+    "Une usine d’éoliennes sert de façade à une fonderie de coques de missile. Les pales alignées valent toutes les haies du monde.",
+    "A wind turbine factory fronts for a foundry of missile casings. The rows of blades are worth any hedge."
+  ],
+  "surf": "concrete 8 5 42 19; road 0 27 56 4",
+  "rooms": "factory moulding shop | 35 8 11 9; modern design office | 35 17 8 6",
+  "doors": "35 11 35 13; 46 12 46 14; 38 23 39.5 23; 35 19 35 20.5; 40 17 41.5 17",
+  "f": "wind-blade 17 8 1/17 12 1/17 16 1/17 20 1/29.5 10 1; crane 28 15; truck 29 21.5 1; forklift 26 18; cable-reel 32 13.5; press 38 10.3; solar-panel 48 21/48 23.5; pallet 33 17.5; container 48 9 1; vending-machine 34 21.8 3",
+  "wild": "tree*9 bush*10 pallet*5 crate*5 cable-reel*4 traffic-cone*3",
+  "guards": "p 24.5,18,2 10,18,2; p 25,6,2 25,22.5,2; s 33.5,15,0,180; p 5,25.5,2 51,25.5,2; o 39.5,20,5,180 33.5,19,5,180; p 40,15,3 44,11,3; p 51.5,5,2 51.5,20,2",
+  "alarms": "33.7 9.8",
+  "team": "inf 2 32.5; sap 3.5 33",
+  "obj": "take blueprints 41.8 18.2 | Prendre les plans des coques | Take the plans of the casings; ?destroy press 42.5 11.5 | Détruire la presse | Destroy the press",
+  "ex": "1 1 4.5 4.5",
+  "walk": "inf take 0"
+}

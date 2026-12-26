@@ -1,0 +1,25 @@
+{
+  "id": "shanghai-lane",
+  "fr": "La ruelle de Shanghai",
+  "en": "The Shanghai lane",
+  "era": "1943",
+  "g": "concrete",
+  "l": "night",
+  "w": 44,
+  "h": 32,
+  "brief": [
+    "Shanghai, 1943. L’imprimerie clandestine est encerclée et la presse sert maintenant l’ennemi. Récupère les plaques avant l’aube.",
+    "Shanghai, 1943. The secret print shop is surrounded and its press now serves the enemy. Recover the plates before dawn."
+  ],
+  "surf": "road 0 14 44 4",
+  "rooms": "shop tailor | 4 5 7 7; home flat | 13 5 7 7; shop tea house | 24 5 8 7; factory print shop | 13 20 9 7; bar mah-jong room | 25 20 8 7; store coal | 35 20 6 7",
+  "doors": "7 12 8.5 12; 16 12 17.5 12; 27 12 28.5 12; 22 23 22 24.5; 28 20 29.5 20; 35 23 35 24.5; 16 27 17.5 27",
+  "f": "rickshaw 11.5 13/33 13/23 28.5 1; tram 20 16 1; lamppost 12 18.7/34 13.2; market 37 9/40 9; stone-lantern 23 19; crate-stack 11 23 1; dustbin 34 29; black-car 38 16 1; planter 5 19; bamboo 36 5",
+  "wild": "crate*5 dustbin*4 barrels*4 crate-stack*3 sacks*3 jars*3",
+  "guards": "p 4,18.8,2 42,18.8,2; p 42,13,2 12,13,2; s 23.5,25,0,270; p 12,29.5,2 34,29,2; o 27,22,4,90 23.5,21,4,270; p 22,4,2 22,11,2",
+  "alarms": "24.3 18.8",
+  "team": "inf 1.5 29; spy 2.5 30",
+  "obj": "take blueprints 14.8 21.5 | Reprendre les plaques | Recover the plates",
+  "ex": "40 1 3.5 4",
+  "walk": "inf take 0"
+}

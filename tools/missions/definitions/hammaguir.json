@@ -1,0 +1,27 @@
+{
+  "id": "hammaguir",
+  "fr": "La fusée du désert",
+  "en": "The desert rocket",
+  "era": "cold-war",
+  "g": "sand",
+  "l": "dusk",
+  "w": 56,
+  "h": 34,
+  "brief": [
+    "Sahara, 1965. Une fusée-sonde emporte plus qu’un thermomètre. Le journal de bord est au poste de tir.",
+    "Sahara, 1965. A sounding rocket carries more than a thermometer. The log is in the firing post."
+  ],
+  "surf": "concrete 24 6 16 12; road 0 20 44 3",
+  "fences": "ring 21 3 22 16",
+  "doors": "30 19 34 19; 14 27 15.5 27; 42 24 42 25.5; 45 23 46.5 23",
+  "rooms": "tech firing post | 42 23 8 6; barracks quarters | 11 27 8 5",
+  "f": "missile 28 11; missile 36 11; crane 32 8; fuel-drums 24 15 1; tanker-truck 38 21.5 1; radar 48 12; satellite-dish 50 17; sandbags 40 26 1/40 23.8 1; big-rock 8 9/14 14/6 20; truck 20 21.5 1; generator 46 9; searchlight 22.5 4.5/41.5 4.5",
+  "wild": "rock*14 cactus*8 bush*5 big-rock*2 crate*5 barrels*4",
+  "guards": "s 32,20.8,0,90; p 23,17,2 41,17,2; p 18.5,2,2 18.5,18.5,2; p 40.5,30.5,2 40.3,21.2,2 53,21.2,2; o 44,27,5,0 47,21.8,5,90; p 24,5,3 40,5,3; p 45.5,18,3 45.5,3,3",
+  "alarms": "41 30.3",
+  "reinf": "1 21.5 x3",
+  "team": "inf 2 30; sap 3.5 31",
+  "obj": "take documents 48.8 24.4 | Prendre le journal de tir | Take the firing log; ?destroy console 45.5 28 2 | Détruire le pupitre | Destroy the desk",
+  "ex": "50.5 1 4.5 4.5",
+  "walk": "inf take 0"
+}

@@ -1,0 +1,24 @@
+{
+  "id": "tin-mine",
+  "fr": "La mine d’étain",
+  "en": "The tin mine",
+  "era": "cold-war",
+  "g": "dirt",
+  "l": "day",
+  "w": 48,
+  "h": 34,
+  "brief": [
+    "Potosí, 1967. Le syndicat des mineurs a une liste, la milice aussi. Fais disparaître celle de la milice.",
+    "Potosí, 1967. The miners’ union has a list, and so has the militia. Make the militia’s disappear."
+  ],
+  "rooms": "workshop winding house | 18 8 9 7; office militia post | 32 17 8 6; store explosives | 8 17 6 5",
+  "doors": "21 15 23 15; 32 19 32 20.5; 35 23 36.5 23; 14 19 14 20.5; 27 11 27 12.5",
+  "f": "mine-cart 22 18/25 18/28 18; rails 17 19.8/21 19.8/25 19.8/29 19.8; big-rock 5 5/12 4/32 6/38 8/44 5/5 29; scrap-heap 31 12; conveyor 13 13 1; derrick 23 5; llama 40 27/42 28; adobe-house 22 28/43 14; truck 29 26 1; jeep 38 25.5; statue 14 27",
+  "wild": "rock*14 llama*3 bush*6 cactus*5 big-rock*3 crate*3 barrel*3",
+  "guards": "p 16,17,2 30.5,16.5,2; p 16,6,2 16,24,2; s 31,22.5,0,180; p 34,14.5,2 43,18.5,2 42,24.5,2 28,23.8,2",
+  "alarms": "30.8 18",
+  "team": "inf 2 31.5; sap 3.5 32",
+  "obj": "take documents 38.8 18.5 | Voler la liste | Steal the list; ?destroy machine 24.5 10 | Arrêter le treuil | Stop the winch",
+  "ex": "43.5 29.5 4 4",
+  "walk": "inf take 0"
+}

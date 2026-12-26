@@ -1,0 +1,25 @@
+{
+  "id": "saigon-warehouse",
+  "fr": "L’entrepôt de Cholon",
+  "en": "The Cholon warehouse",
+  "era": "1943",
+  "g": "dirt",
+  "l": "night",
+  "w": 44,
+  "h": 32,
+  "brief": [
+    "Cholon, 1943. Un trafiquant vend aux deux camps. Brûle son stock, et prends la liste de ses clients si tu en trouves le temps.",
+    "Cholon, 1943. A dealer sells to both sides. Blow up his stock, and take the list of his clients if you find the time."
+  ],
+  "surf": "water 0 0 44 5; wood 30 4 3 4; road 0 23 44 4",
+  "rooms": "store warehouse | 14 9 13 10; office counter | 30 12 7 6; bar den | 4 11 7 7",
+  "doors": "19 19 21 19; 27 12 27 13.5; 30 14 30 15.5; 11 14 11 15.5; 14 11 14 12.5",
+  "f": "sampan 20 3 1/36 3 1/10 3 1; rickshaw 23 21.3 1; truck 34 25 1; market 38 10/8 21.3; lamppost 13 22.4/29 22.4; jars 28.5 10; sacks 12.5 18 1; stone-lantern 39 20",
+  "wild": "crate*6 sacks*5 barrels*4 palm*5 banana-tree*4 jars*3",
+  "guards": "p 4,21,2 40,21.8,2; p 5,7.3,2 40,7.3,2; s 28.5,18,0,90; p 16,14,3 25,16.5,3; o 34,14,4,180 39,14.5,4,0; p 12.5,9,2 12.5,20,2",
+  "alarms": "28 20",
+  "team": "inf 2 29.5; sap 3.5 30",
+  "obj": "destroy crate-stack 23.5 12 | Brûler le stock | Burn the stock; ?take documents 35.6 13.3 | Prendre la liste des clients | Take the list of clients",
+  "ex": "39 28 4.5 3.5",
+  "walk": "sap charge 0"
+}

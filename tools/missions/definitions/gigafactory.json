@@ -1,0 +1,26 @@
+{
+  "id": "gigafactory",
+  "fr": "La gigafactory",
+  "en": "The gigafactory",
+  "era": "2020s",
+  "g": "concrete",
+  "l": "day",
+  "w": 58,
+  "h": 36,
+  "brief": [
+    "Leurs batteries brûlent, ils le savent, ils expédient. Il faut le rapport d’essai et la salle blanche hors service.",
+    "Their batteries burn, they know it, they ship. We need the test report and the clean room out of service."
+  ],
+  "rooms": "factory cell line | 12 8 14 11; lab clean room | 26 8 10 7; modern test bench | 36 8 9 7; store dispatch | 26 15 12 7",
+  "doors": "16 19 18.5 19; 26 11 26 12.5; 36 10 36 11.5; 30 22 32.5 22; 29 15 30.5 15; 45 10 45 11.5; 40 15 41.5 15; 12 12 12 13.5",
+  "surf": "road 0 28 58 4",
+  "f": "robot-arm 16 10/20 10; conveyor 18 12.5/19 16; truck 29 25; truck 33 25; solar-panel 48 18/50.5 18/48 21/50.5 21; transformer 50 9; tree 8 23/42 24; car 14 29.4 1/40 30.8 1; parking-bay 14 25/17 25/20 25; car 17 25/20 25; camera 25 20.5; cable-reel 41 19; hvac 31 6; vending-machine 44 16.8",
+  "wild": "planter*5 tree*7 pallet*5 crate*5 cable-reel*3 traffic-cone*3",
+  "guards": "p 14,14.3,2 24.5,14.3,2; s 17.5,20.7,0,90; p 9.5,21.5,2 9.5,5.5,2 38,5.5,2; p 23.5,23,2 46,23,2 46.5,17,2; o 33,13,5,180 40,12.5,5,0; p 28,18.5,3 36.5,18.5,3; p 53,24,2 47.5,5,2",
+  "alarms": "25.2 22",
+  "reinf": "57 30 x3",
+  "team": "inf 2 33.5; sap 3.5 34",
+  "obj": "take documents 43.7 9.2 | Prendre le rapport d’essai | Take the test report; destroy servers 32 10.5 | Mettre la salle blanche hors service | Put the clean room out of service",
+  "ex": "1 1 4.5 4.5",
+  "walk": "inf take 0; sap charge 1"
+}

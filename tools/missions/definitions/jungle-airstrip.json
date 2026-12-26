@@ -1,0 +1,26 @@
+{
+  "id": "jungle-airstrip",
+  "fr": "La piste de Nouvelle-Guinée",
+  "en": "The New Guinea airstrip",
+  "era": "1943",
+  "g": "grass",
+  "l": "day",
+  "w": 58,
+  "h": 36,
+  "brief": [
+    "Nouvelle-Guinée, 1943. La jungle vient mourir au bord de la piste. Trois appareils, un seul qui compte : celui de l’amiral.",
+    "New Guinea, 1943. The jungle stops at the edge of the strip. Three planes, only one that matters: the admiral’s."
+  ],
+  "surf": "dirt 8 15 44 6",
+  "rooms": "radio tower hut | 25 24 6 5; barracks crew | 35 24 8 6",
+  "doors": "27 24 28.5 24; 38 24 39.5 24",
+  "f": "fighter 15 10/23 10; stilt-house 10 28; tent 18 26/48 25 1; fuel-drums 33 11/20 23; crate-stack 27.5 8 1/45 11; ammo-crate 19 6; truck 45 22.7 1; sandbags 30 13/42 13; antenna 33 27; jeep 48 12 1",
+  "wild": "jungle-tree*18 bamboo*8 banana-tree*8 bush*10 rock*4 crate*3",
+  "guards": "p 11,14,2 47,14,2; p 47,21.8,2 14,21.8,2; s 34,14,0,90; p 30,5,3 44,5,3; p 23,30,2 33,31.5,2 45,31.5,2; s 41,10,0,0",
+  "alarms": "24 22.8",
+  "reinf": "57 18 x3",
+  "team": "inf 2 34; sap 3.5 34.5",
+  "obj": "destroy cargo-plane 37 9 1 | Détruire l’avion de l’amiral | Destroy the admiral’s plane",
+  "ex": "52.5 1.5 4.5 4.5",
+  "walk": "sap charge 0"
+}

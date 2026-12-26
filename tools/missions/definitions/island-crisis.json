@@ -1,0 +1,27 @@
+{
+  "id": "island-crisis",
+  "fr": "Treize jours",
+  "en": "Thirteen days",
+  "era": "cold-war",
+  "g": "grass",
+  "l": "night",
+  "w": 80,
+  "h": 58,
+  "brief": [
+    "Cuba, octobre 1962. Le monde retient son souffle et toi, ta respiration. Photographies, codes, radar, ogive : chaque preuve compte, et la dernière part à l’aube.",
+    "Cuba, October 1962. The world holds its breath, and so do you. Photographs, codes, radar, warhead: every piece of evidence counts, and the last one leaves at dawn."
+  ],
+  "surf": "road 0 28 80 4; concrete 46 6 26 16; dirt 6 38 26 14; water 0 54 80 4",
+  "fences": "ring 42 3 34 22",
+  "rooms": "tech control bunker | 63 7 9 7 > concrete; office political officer | 48 7 8 6; barracks north barracks | 8 7 10 7; radio signals | 24 8 7 6; store warhead store | 62 38 10 7; home farm | 10 42 8 6; factory sugar mill | 36 38 11 8; workshop motor pool | 24 18 9 6",
+  "doors": "42 14 42 17; 56 25 60 25; 66 14 67.5 14; 63 10 63 11.5; 51 13 52.5 13; 12 14 13.5 14; 27 14 28.5 14; 65 38 67.5 38; 62 41 62 42.5; 13 42 14.5 42; 18 44 18 45.5; 40 38 42 38; 47 41 47 42.5; 27 24 29.5 24",
+  "f": "missile 48 18.5/52.5 18.5; missile 57 18.5; radar 72.5 20; truck 36 29 1/12 29 1; tanker-truck 66 30.8 1; armoured 50 29 1; tent 36 8/36 14; antenna 34 20; crate-stack 60 9 1/58 40 1; generator 60 6; sugar-cane 8 35/11 35/14 35/17 35/20 35/23 35/8 50/11 50/14 50/17 50/22 46/22 42/25 42/25 46; tractor 28 38; silo 51 42; chimney 34 48; boat 60 53.9 1; palm 40 27/58 27; searchlight 44 5/74 5; jeep 20 17 1; cottage 72 50; sandbags 40 13 1/40 18 1; barrels 34 25; bus 26 33.5 1",
+  "wild": "palm*34 bush*24 sugar-cane*10 crate*12 barrels*7 rock*10 sacks*3 jungle-tree*6",
+  "guards": "s 40.5,15.5,0,180; s 58,26.5,0,90; p 45,16,2 60,15.5,2 60,22.8,2; p 44,23.5,2 74.5,23.5,2; p 74.5,5,2 58,5,2; o 67,12.5,5,90 65,16.5,5,90; o 52,10,5,180 54,15,5,90; p 5,16.5,2 22,16,2 22,5,2; p 33,16,2 33,6,2; p 4,26.5,2 38,26.5,2; p 38,33.5,2 5,33,2; p 77.5,27,2 77.5,34,2 46,34,2; p 60,36.5,2 75,36.5,2 75,47,2; p 34,36.3,2 49,36.3,2 49,48.5,2; p 20,40,2 20,49,2 6.5,49,2; p 54,37,2 54,51,2; s 66.5,36.5,0,270; p 34,51.5,2 70,51.8,2",
+  "alarms": "44 19.5; 52 35.5",
+  "reinf": "79 30 x4",
+  "team": "inf 2 3; spy 3.5 2.5; sap 5 3",
+  "obj": "take film 16.5 8.4 | Prendre les photographies | Take the photographs; take codebook 25.4 9.4 | Prendre les codes | Take the codes; take documents 49.4 8.4 | Prendre les ordres de tir | Take the firing orders; destroy console 69 11.6 | Détruire la salle de tir | Destroy the firing room; take vial 70.6 43.6 | Prélever l’échantillon de l’ogive | Take the sample of the warhead; destroy machine 44 42 | Détruire l’atelier du moulin | Destroy the workshop in the mill; take tapes 11.4 46.6 | Retrouver les bandes de l’agent | Find the agent’s tapes; destroy workbench 28.5 20.5 | Détruire le parc automobile | Destroy the motor pool",
+  "ex": "2 49.8 4 3.8",
+  "walk": "inf take 0; inf take 1; sap charge 7; sap cut 42,8; inf take 2; sap charge 3; inf take 4; sap charge 5; inf take 6"
+}

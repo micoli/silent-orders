@@ -1,0 +1,27 @@
+{
+  "id": "kabul-depot",
+  "fr": "Le dépôt de Kaboul",
+  "en": "The Kabul depot",
+  "era": "cold-war",
+  "g": "dirt",
+  "l": "dusk",
+  "w": 52,
+  "h": 34,
+  "brief": [
+    "Kaboul, 1983. Les hélicoptères partent de cette cour. Sans carburant, la vallée respirera une semaine.",
+    "Kabul, 1983. The helicopters leave from this yard. Without fuel the valley will breathe for a week."
+  ],
+  "walls": "ring 10 5 34 21",
+  "surf": "concrete 26 7 16 12; road 0 27 52 3",
+  "doors": "22 26 25 26; 10 9 10 10.5; 44 20 44 21.5; 15 13 16.5 13; 33 20 34.5 20",
+  "rooms": "barracks quarters | 12 7 8 6; office staff | 30 20 9 5",
+  "f": "helipad 31 12/38 12; helicopter 31 12/38 12; tanker-truck 24 17; tank 14 19; armoured 18.5 20; truck 27 28.5 1; adobe-house 5 20/48 30/48 9; crate-stack 22.5 8/41 22 1; antenna 28 22; searchlight 11.5 24.5/42.5 6.5",
+  "wild": "rock*12 crate*5 barrels*5 bush*5 dead-tree*5 big-rock*3",
+  "guards": "s 23.5,28,0,90; p 12,15,2 27.5,15.5,2; p 28,19,2 42.5,19,2; p 8,30.5,2 8,3,2; p 46.5,4,2 46.5,24.5,2; o 34,22.5,5,180 32,18.5,5,270; p 23,24,3 23,6.5,3; p 12,31.5,2 42,31.5,2",
+  "alarms": "26.5 24.3",
+  "reinf": "51 28 x4",
+  "team": "inf 2 32; sap 3.5 32.5",
+  "obj": "destroy tank-fuel 24.5 11.5 | Faire sauter le carburant | Blow up the fuel; ?take documents 37.6 21.4 | Prendre le plan de vol | Take the flight plan",
+  "ex": "1 1 4.5 4.5",
+  "walk": "sap charge 0"
+}

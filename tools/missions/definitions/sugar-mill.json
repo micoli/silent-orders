@@ -1,0 +1,25 @@
+{
+  "id": "sugar-mill",
+  "fr": "La sucrerie",
+  "en": "The sugar mill",
+  "era": "cold-war",
+  "g": "grass",
+  "l": "dusk",
+  "w": 50,
+  "h": 34,
+  "brief": [
+    "Matanzas, 1960. Un saboteur a caché son émetteur parmi les cannes. Trouve la cache avant que les coupeurs ne reviennent.",
+    "Matanzas, 1960. A saboteur hid his transmitter among the canes. Find the cache before the cutters return."
+  ],
+  "surf": "road 0 17 50 3; dirt 24 4 22 12",
+  "rooms": "factory mill | 27 5 12 8; office weigh house | 41 22 6 6",
+  "doors": "31 13 33 13; 39 8 39 9.5; 41 24 41 25.5",
+  "f": "sugar-cane 3 3; sugar-cane 3 6; sugar-cane 3 9; sugar-cane 3 12; sugar-cane 11 23; sugar-cane 11 26; sugar-cane 11 29; sugar-cane 7 3; sugar-cane 7 6; sugar-cane 7 9; sugar-cane 7 12; sugar-cane 15 23; sugar-cane 15 26; sugar-cane 15 29; sugar-cane 11 3; sugar-cane 11 6; sugar-cane 11 9; sugar-cane 11 12; sugar-cane 19 23; sugar-cane 19 26; sugar-cane 19 29; sugar-cane 15 3; sugar-cane 15 6; sugar-cane 15 9; sugar-cane 15 12; sugar-cane 23 23; sugar-cane 23 26; sugar-cane 23 29; sugar-cane 19 3; sugar-cane 19 6; sugar-cane 19 9; sugar-cane 19 12; sugar-cane 27 23; sugar-cane 27 26; sugar-cane 27 29; silo 43 6.5; chimney 24.5 7; tractor 20 21 1; truck 34 18.5 1; wagon 33 23; vat 36 10.5; sacks 26 15; barrels 40 15",
+  "wild": "palm*8 bush*6 crate*4 sacks*4 hay*3 rock*3",
+  "guards": "p 5,16,2 45,16,2; p 22.5,3,2 22.5,15,2; p 45,20.8,2 8,20.8,2; s 30,15,0,180; p 29,31,3 9,31,3; p 41.5,12,3 41.5,4,3",
+  "alarms": "34.5 14.3",
+  "team": "inf 1.5 32; sap 3 32.5",
+  "obj": "destroy radio 29.5 11 | Détruire l’émetteur | Destroy the transmitter; ?take documents 45.8 23 | Prendre le registre des pesées | Take the weighing ledger",
+  "ex": "45.5 29.5 4 4",
+  "walk": "sap charge 0"
+}

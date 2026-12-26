@@ -1,0 +1,26 @@
+{
+  "id": "impound",
+  "fr": "La fourrière",
+  "en": "The police pound",
+  "era": "2020s",
+  "g": "concrete",
+  "l": "night",
+  "w": 46,
+  "h": 32,
+  "brief": [
+    "Une voiture saisie part demain à la casse, avec ce qui est cousu dans son siège. Le registre dit où ; le gardien dit non.",
+    "A seized car goes to the scrapyard tomorrow, with what is sewn in its seat. The register says where; the guard says no."
+  ],
+  "fences": "ring 9 5 28 19",
+  "surf": "road 0 26 46 4",
+  "doors": "20 24 24 24; 27 19 28.5 19",
+  "rooms": "office guardroom | 26 19 7 5",
+  "f": "car 12 8.3; pickup 12.6 14.6; black-car 15.2 8.3; car 15.799999999999999 14.6; taxi 18.4 8.3; black-car 19 14.6; car 24 8.3; taxi 24.6 14.6; van 27.2 8.3; car 27.8 14.6; black-car 30.4 8.3; car 31 14.6; police-car 14 21.5 1/18.8 27.2 1; scrap-heap 12 18.4; tyres 34.5 17/34.5 12 1; camera 10 23/36 6; barrier 22 25.2; lamppost 25.5 25.3; tree 6 10/40 14; container 40 20 1; dustbin 24.5 22.5",
+  "wild": "traffic-cone*6 tyres*4 tree*5 planter*2 crate*4 barrels*3",
+  "guards": "p 10.7,11.5,2 35.3,11.5,2; p 21.3,22,2 21.3,7,2; s 25,17.8,0,180; p 6.5,24.5,2 6.5,3,2; o 29.5,21.5,5,270 27.5,17.5,5,270; p 4,25,2 42,25,2",
+  "alarms": "25 19.3",
+  "team": "inf 2 30; sap 3.5 30.5",
+  "obj": "take drive 33 14.5 | Fouiller la voiture saisie | Search the seized car",
+  "ex": "40.5 1 4.5 4",
+  "walk": "sap cut 12,24; inf take 0"
+}

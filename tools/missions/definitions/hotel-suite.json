@@ -1,0 +1,36 @@
+{
+  "id": "hotel-suite",
+  "fr": "Suite 21",
+  "en": "Suite 21",
+  "era": "2020s",
+  "g": "concrete",
+  "l": "night",
+  "w": 46,
+  "h": 34,
+  "brief": [
+    "Le négociateur dort au second et son portable, jamais loin. Trois étages, un ascenseur en panne, une échelle de service.",
+    "The negotiator sleeps on the second floor, his laptop never far. Three floors, a broken lift, a service ladder."
+  ],
+  "surf": "road 0 26 46 4",
+  "rooms": "hall lobby | 14 12 11 9; bar restaurant | 25 12 9 9; kitchen kitchen | 25 6 9 6",
+  "doors": "18 21 21 21; 25 15 25 17; 29 12 30.5 12; 34 8 34 9.5; 14 14 14 15.5",
+  "up": [
+    {
+      "rooms": "hall first floor | 14 12 11 9 > carpet; home room 11 | 25 12 9 4; home room 12 | 25 16 9 5",
+      "doors": "25 13.5 25 15; 25 18 25 19.5"
+    },
+    {
+      "rooms": "salon second floor | 14 12 11 9 > carpet; salon suite 21 | 25 12 9 9",
+      "doors": "25 15 25 16.5"
+    }
+  ],
+  "links": "stairs 0 15.3 19.5 15.3 15.5; stairs 1 17.5 13.3 21.5 13.3",
+  "f": "black-car 20 24 1; taxi 13 27.3 1; car 32 28.7 1; bus-shelter 38 24.7; fountain 8 21; planter 16 22.8/24 22.8; tree 12 24/28 23; lamppost 26 25.4; piano 32 19.5; dustbin 36 7 1/36 9.5 1; traffic-light 42 25.4; crosswalk 40 28",
+  "wild": "tree*7 planter*5 hedge*4 dustbin*2 crate*4 bench*2",
+  "guards": "s 19.5,22.8,0,90; p 4,25,2 43,25,2; p 11.5,20,2 11.5,4,2 36.5,4,2; p 17,18.5,3@1 23.5,14,3@1; s 23.8,19.5,0,180@1; o 23,14.5,5,180@2 23.3,19,5,180@2; p 37,12,2 37,22,2",
+  "alarms": "22.5 21.8",
+  "team": "inf 2 32; spy 3.5 32.5",
+  "obj": "take laptop 32.8 13.3@2 | Prendre le portable | Take the laptop",
+  "ex": "1 1 4.5 4",
+  "walk": "inf take 0"
+}

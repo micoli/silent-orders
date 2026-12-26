@@ -1,0 +1,26 @@
+{
+  "id": "megaport",
+  "fr": "Le mégaport",
+  "en": "The megaport",
+  "era": "2020s",
+  "g": "concrete",
+  "l": "dusk",
+  "w": 80,
+  "h": 58,
+  "brief": [
+    "Dix mille conteneurs, un labyrinthe qui change chaque nuit. Quelque part, une cargaison interdite ; ailleurs, les hommes qui la vendent. Trouve les deux, puis éteins le port.",
+    "Ten thousand containers, a maze that changes every night. Somewhere, a forbidden cargo; elsewhere, the men who sell it. Find both, then switch the port off."
+  ],
+  "surf": "water 0 0 80 8; road 0 30 80 4; metal 0 8 80 3; road 56 34 4 24",
+  "rooms": "modern harbour master | 5 36 9 7; tech crane control | 5 14 8 6; office customs | 20 36 9 7; store cold store | 35 37 12 8; workshop repair dock | 63 36 12 8; barracks crew room | 64 48 9 6; modern shipping line | 35 49 9 6; tech substation | 66 14 9 7",
+  "doors": "8 36 9.5 36; 14 39 14 40.5; 8 20 9.5 20; 13 16 13 17.5; 23 36 24.5 36; 29 39 29 40.5; 39 37 41.5 37; 47 40 47 42; 67 36 70 36; 63 39 63 41; 67 48 68.5 48; 64 50 64 51.5; 38 49 39.5 49; 44 51 44 52.5; 69 21 70.5 21; 66 16 66 17.5",
+  "f": "container 20 14.5; container 28 14.5; container 36 14.5; container 52 14.5; container 60 14.5; container 21.5 18.5; container 37.5 18.5; container 45.5 18.5; container 53.5 18.5; container 61.5 18.5; container 20 22.5; container 28 22.5; container 36 22.5; container 44 22.5; container 60 22.5; container 21.5 26.5; container 29.5 26.5; container 45.5 26.5; container 53.5 26.5; container 61.5 26.5; freighter 20 4 1; freighter 46 4 1; boat 70 5 1; crane 12 10/32 10/52 10; truck 14 31.2 1/36 32.8 1/52 31.2 1; tanker-truck 68 32.8 1; forklift 17 40; pallet 32 40/50 38/50 44; crate-stack 49 41 1/32 47/17 48; car 8 47/12 47; parking-bay 8 47/12 47/16 53; police-car 58 44; tree 4 53/22 54/28 50; bus-shelter 22 47.4; transformer 62 18 1/77 17 1; satellite-dish 8 23.5; camera 15 23/64 24; chimney 77 38; excavator 52 50; gas-bottles 61 38 1; lamppost 24 29.3/48 29.3/70 29.3; scooter 32 53; hvac 45 46.5",
+  "wild": "pallet*10 crate*16 barrels*8 traffic-cone*10 cable-reel*6 tree*8 planter*5 crate-stack*4 pipes*3",
+  "guards": "p 4,12.2,2 40,12.2,2; p 76,12.2,2 44,12.2,2; p 15.7,14,2 15.7,28,2; p 18,20.4,2 62,20.4,2; p 62.5,24.6,2 20,24.6,2; s 40,16.5,0,0; p 4,28.8,2 76,28.8,2; o 9,17,5,90 10.5,22,5,90; o 71,18,5,180 68,23,5,180; p 76,25.5,2 64,25.5,2 64,13,2; p 3.5,35,2 54,35,2; p 16.5,37,2 16.5,51,2 5,50,2; s 25,41,0,270; p 31,38,2 31,55.5,2; p 49,36.5,2 49,47,2 33.5,47,2; o 41,41,5,180 48.5,48.5,5,90; p 61.5,35.5,2 61.5,55,2; s 69,46,0,90; p 76.5,46,2 76.5,56,2; p 46.5,56,2 54.5,50,2",
+  "alarms": "30.5 35.8; 63 23",
+  "reinf": "79 32 x3",
+  "team": "inf 2 56; sap 3.5 56.5",
+  "obj": "take documents 6.4 41.6 | Prendre le plan d’amarrage | Take the berthing plan; destroy console 9.5 15.3 | Bloquer les grues | Jam the cranes; take laptop 27.6 37.4 | Prendre le portable du douanier | Take the customs officer’s laptop; take medicine 36.4 43.6 | Reprendre l’aide humanitaire | Take the humanitarian aid back; take drive 42.6 53.6 | Prendre le fichier clients | Take the client file; destroy fuse-box 71 17 | Éteindre le port | Switch the port off; destroy machine 70 40.5 | Détruire l’atelier clandestin | Destroy the hidden workshop; take gold 64.4 37.4 | Prendre la caisse des passeurs | Take the smugglers’ cash; take codebook 71.6 52.6 | Prendre le tableau des équipes | Take the shift roster",
+  "ex": "55.8 54 4.5 3.8",
+  "walk": "inf take 0; inf take 2; inf take 4; inf take 3; inf take 7; inf take 8; sap charge 1; sap charge 5; sap charge 6"
+}

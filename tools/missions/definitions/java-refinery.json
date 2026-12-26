@@ -1,0 +1,27 @@
+{
+  "id": "java-refinery",
+  "fr": "La raffinerie de Java",
+  "en": "The Java refinery",
+  "era": "1943",
+  "g": "dirt",
+  "l": "dusk",
+  "w": 54,
+  "h": 34,
+  "brief": [
+    "Java, 1943. Le pétrole de l’île alimente toute une flotte. Une cuve, un derrick, puis cours.",
+    "Java, 1943. The oil of the island feeds a whole fleet. One tank, one derrick, then run."
+  ],
+  "fences": "ring 12 5 36 24",
+  "surf": "road 0 16 48 3",
+  "rooms": "factory boiler house | 16 7 9 6; office laboratory | 38 21 8 6",
+  "doors": "12 15.5 12 19; 48 15 48 19; 19 13 21 13; 41 21 42.5 21; 28 29 31 29",
+  "f": "tank-fuel 29 9/33.5 9; pump-jack 18 23/22.5 23.5; pipes 27 13/36 13; chimney 26.5 7; tanker-truck 33 17.5 1; fuel-drums 37 20 1; derrick 27 23.5; vat 42 9; jeep 7 12; stilt-house 5 28",
+  "wild": "palm*8 barrels*6 crate*5 bush*6 jungle-tree*4 gas-bottles*4 pipes*3",
+  "guards": "s 13.5,14,0,180; p 15,15,2 45,15,2; p 14,27,2 45.5,28,2; p 46,7,2 28,6,2; s 35,25,0,180; p 24.5,20,3 40,19.8,3; p 9.5,30,3 9.5,4,3",
+  "alarms": "37 15",
+  "reinf": "53 17 x4",
+  "team": "inf 2 32; sap 3.5 32.5",
+  "obj": "destroy tank-fuel 38 9 | Faire sauter la cuve | Blow up the tank; destroy derrick 32 24 | Abattre le derrick | Bring down the derrick",
+  "ex": "49 1.5 4.5 5",
+  "walk": "sap cut 20,29; sap charge 1; sap charge 0"
+}

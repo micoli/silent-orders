@@ -1,0 +1,35 @@
+{
+  "id": "rooftops",
+  "fr": "La fête sur le toit",
+  "en": "The rooftop party",
+  "era": "2020s",
+  "g": "concrete",
+  "l": "night",
+  "w": 44,
+  "h": 32,
+  "brief": [
+    "Une soirée privée, un DJ, un disque dur dans le vestiaire du toit. Personne ne lève les yeux vers l’échelle de secours.",
+    "A private party, a DJ, a hard drive in the rooftop cloakroom. Nobody looks up at the fire escape."
+  ],
+  "surf": "road 0 24 44 4",
+  "rooms": "hall lobby | 13 10 16 10; store basement | 29 12 6 6",
+  "doors": "19 20 22 20; 29 14 29 15.5; 35 14 35 15.5; 13 13 13 14.5",
+  "up": [
+    {
+      "floors": "13 10 16 10",
+      "rooms": "store cloakroom | 23 10 6 5",
+      "doors": "23 12 23 13.5",
+      "f": "hvac 14.5 11.5; counter 18 11; piano 14.8 18.3; cafe-table 20 17.3",
+      "wild": "planter*3 cafe-table*1"
+    }
+  ],
+  "links": "ladder 0 12 17 14.5 16; stairs 0 27.3 18.8 22.8 18.8",
+  "f": "taxi 16 25.3 1; black-car 26 25.3 1; police-car 38 26.7 1; bus-shelter 8 22.6; traffic-light 31 23.5; crosswalk 33 26; tree 11 22/31 22; scooter 24 22.5/25.2 22.5; vending-machine 37 13; dustbin 37.5 16/11 12 1; kiosk 5 19",
+  "wild": "planter*5 tree*6 dustbin*2 bench*3 traffic-cone*4 crate*4",
+  "guards": "s 20.5,21.5,0,90; p 4,22,2 40,22.3,2; p 10,20,2 10,5,2 37,5,2; s 21.5,14,0,90@1; p 16,14,3@1 26,17,3@1; o 24,16,5,180 20,22.5,5,90",
+  "alarms": "23.8 21",
+  "team": "inf 2 30; spy 3.5 30.5",
+  "obj": "take drive 27.8 11.3@1 | Prendre le disque dur | Take the hard drive",
+  "ex": "38 1 4.5 4",
+  "walk": "inf take 0"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "night-market",
+  "fr": "Le marché de nuit",
+  "en": "The night market",
+  "era": "2020s",
+  "g": "concrete",
+  "l": "night",
+  "w": 44,
+  "h": 34,
+  "brief": [
+    "Des allées, des lampions, mille odeurs. Un faussaire travaille derrière l’étal de nouilles, sous la protection d’un clan.",
+    "Aisles, lanterns, a thousand smells. A forger works behind the noodle stall, protected by a clan."
+  ],
+  "surf": "road 0 0 44 4",
+  "rooms": "workshop forger’s den | 31 12 7 7; bar tea room | 6 8 7 6",
+  "doors": "31 15 31 16.5; 34 19 35.5 19; 9 14 10.5 14",
+  "f": "market 16 11.5 0; market 19 11.5 0; market 22 11.5 0; market 25.5 11.5 0; market 16 15.5 2; market 19 15.5 2; market 22 15.5 2; market 25.5 15.5 2; market 16 19.5 0; market 19 19.5 0; market 22 19.5 0; market 25.5 19.5 0; market 16 23.5 2; market 19 23.5 2; market 22 23.5 2; market 25.5 23.5 2; stone-lantern 14 9/28 9/14 25/28 25; pagoda 8 21; scooter 30 21.5/31.5 21.5/33 21.5; vending-machine 14 15.2 3; kiosk 38 24; taxi 10 2 1; car 30 1.2 1; bamboo 40 9; cafe-table 22 28/26 28; crate-stack 39.5 13 1",
+  "wild": "crate*6 stone-lantern*4 bamboo*4 jars*4 dustbin*3 planter*4 sacks*4",
+  "guards": "p 14.5,13.3,2 28,13.3,2; p 28.5,21,2 14.5,21,2; p 29,6,2 29,28,2; s 30,18,0,180; p 4,6,2 26,6.5,2; o 34,16,5,180 29.7,14.3,5,180; p 8,30.5,2 36,30.5,2",
+  "alarms": "30 11.3",
+  "team": "inf 2 31; spy 2.5 32.5",
+  "obj": "take key 36.7 13.3 | Prendre le sceau du faussaire | Take the forger’s seal",
+  "ex": "39 5 4 4",
+  "walk": "inf take 0"
+}

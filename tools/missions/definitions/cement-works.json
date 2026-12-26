@@ -1,0 +1,25 @@
+{
+  "id": "cement-works",
+  "fr": "La cimenterie",
+  "en": "The cement works",
+  "era": "2020s",
+  "g": "dirt",
+  "l": "day",
+  "w": 52,
+  "h": 34,
+  "brief": [
+    "La cimenterie finance une milice à la frontière. Prends les virements, puis laisse le broyeur en morceaux.",
+    "The cement works funds a militia at the border. Take the transfers, then leave the mill in pieces."
+  ],
+  "rooms": "factory mill house | 14 9 10 7; modern accounts | 33 18 8 6",
+  "doors": "18 16 20 16; 24 12 24 13.5; 36 18 37.5 18; 33 20 33 21.5; 14 11 14 12.5",
+  "surf": "road 0 27 52 4; concrete 12 7 32 18",
+  "f": "silo 28 9/32 9/36 9/40 9; conveyor 28 13.5/33.5 13.5; cement-mixer 17 21 1/26 21.5 1; dump-truck 40 14.5 1; chimney 11 6; scrap-heap 8 14; bulldozer 8 20; sacks 25 17.5/27 17.5; pallet 29 24; big-rock 5 9/47 12; excavator 47 20",
+  "wild": "sacks*7 rock*7 pallet*5 crate*4 traffic-cone*4 bush*5 barrels*3",
+  "guards": "p 13,18.5,2 42.5,16.3,2; p 5,25.7,2 48,25.7,2; s 31.5,19,0,180; p 26,7,2 43.5,6.5,2 43.5,13,2; p 21.5,14.5,3 16,11,3; o 38,21,5,180 38.5,17,5,270; p 9.5,23,2 9.5,3.5,2",
+  "alarms": "32 17.3",
+  "team": "inf 2 32.5; sap 3.5 33",
+  "obj": "take documents 39.8 19.2 | Prendre les virements | Take the transfers; destroy machine 19 11.8 | Détruire le broyeur | Destroy the mill",
+  "ex": "1 1 4.5 4.5",
+  "walk": "inf take 0; sap charge 1"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "katanga-train",
+  "fr": "Le wagon postal",
+  "en": "The mail car",
+  "era": "cold-war",
+  "g": "grass",
+  "l": "dusk",
+  "w": 56,
+  "h": 28,
+  "brief": [
+    "Katanga, 1961. Un sac de courrier diplomatique est tombé aux mains des mercenaires. Le train repart dans dix minutes.",
+    "Katanga, 1961. A bag of diplomatic mail fell into the hands of mercenaries. The train leaves in ten minutes."
+  ],
+  "surf": "dirt 4 10 48 9",
+  "rooms": "office station | 24 19.5 9 5; store mail shed | 40 5 7 5",
+  "doors": "27 19.5 29 19.5; 42 10 43.5 10; 33 21 33 22.5",
+  "f": "rails 2 14; rails 6 14; rails 10 14; rails 14 14; rails 18 14; rails 22 14; rails 26 14; rails 30 14; rails 34 14; rails 38 14; rails 42 14; rails 46 14; rails 50 14; rails 54 14; locomotive 13 14; wagon 20.5 14/27.8 14/35.1 14; round-hut 6 23/12 24; baobab 50 23; jeep 38 21 1; signpost 34.5 18.5; crate-stack 37 8.8; barrels 22 18.6; bench 31 18.9; armoured 47 17.5 1",
+  "wild": "acacia*9 bush*12 termite-mound*5 rock*5 crate*4 sacks*4 baobab*1",
+  "guards": "p 9,11.8,2 45,11.8,2; p 45,16.2,2 9,16.2,2; s 39,11.5,0,90; o 28,22,5,0 28,18.3,5,270; p 36,4,3 50,4,3 50,12,2",
+  "alarms": "36 18",
+  "team": "inf 2 3; spy 3.5 2.5",
+  "obj": "take briefcase 45.5 6.3 | Reprendre la valise diplomatique | Take the diplomatic bag back",
+  "ex": "1 20.5 3 6",
+  "walk": "inf take 0"
+}

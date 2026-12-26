@@ -1,0 +1,27 @@
+{
+  "id": "condor",
+  "fr": "Le nid du condor",
+  "en": "The condor’s nest",
+  "era": "cold-war",
+  "g": "dirt",
+  "l": "dusk",
+  "w": 80,
+  "h": 56,
+  "brief": [
+    "Andes, 1976. Une colonie fermée entraîne les polices secrètes d’un continent. Village modèle, piste clandestine, archives : rassemble les preuves une à une, puis cloue le dernier avion.",
+    "Andes, 1976. A closed colony trains the secret police of a continent. Model village, hidden strip, archives: gather the evidence piece by piece, then ground the last plane."
+  ],
+  "surf": "road 0 40 80 4; concrete 8 46 60 6; grass 6 6 30 28; road 38 0 4 40",
+  "fences": "ring 46 6 28 28",
+  "rooms": "home founder’s house | 9 9 10 7; hall school | 22 9 10 7; bar canteen | 9 23 9 7; ward clinic | 23 23 9 7; archive archives | 49 9 9 7; barracks trainers | 63 9 8 7; radio monitoring | 49 24 8 7; store armoury | 62 24 9 7",
+  "doors": "13 16 14.5 16; 19 11 19 12.5; 26 16 27.5 16; 12 23 13.5 23; 18 25 18 26.5; 26 23 27.5 23; 32 25 32 26.5; 46 19 46 22; 56 34 60 34; 52 16 53.5 16; 58 11 58 12.5; 66 16 67.5 16; 52 24 53.5 24; 57 27 57 28.5; 65 24 66.5 24",
+  "f": "fountain 21 19.5; bench 17 19/25 19.5; statue 30 20; hedge 20 7/8 19/34 12 1; llama 12 34/16 35/22 34; tractor 33 36 1; hay 27 34/30 34; flag 44 20; truck 54 41.5 1; bus 20 41.5 1; jeep 60 20 1; sandbags 54 20/64 20; antenna 60 29; helicopter 14 49; helipad 14 49; fuel-drums 30 45/34 45; tent 72 47 1; crate-stack 40 45.5/60 8 1; big-rock 77 10/77 22/4 20/4 8; searchlight 48 32.5/72 7.5; generator 60 32; tanker-truck 44 53.7 1; graves 40 3 1",
+  "wild": "pine*20 rock*22 bush*22 cactus*8 big-rock*5 llama*4 hay*4 crate*9 barrels*6 tree*8 sacks*3",
+  "guards": "p 6,17.8,2 34,17.8,2; p 20.5,8,2 20.5,30,2; p 34,21,2 34,32,2 7,32,2; o 14,12.5,5,90 16,18.8,5,0; s 28,21.5,0,270; p 36,4,2 36,37,2; s 44.5,18,0,180; p 48,18,2 72,18.5,2; p 60.5,19,3 60.5,22.5,3 48,22.5,3; o 56,18,5,90 60.5,12,5,0; p 73,32.5,2 61,32.5,2 73,22.5,2; s 58,35.5,0,90; p 43.5,4,2 76,4,2 76,36,2; p 5,38.5,2 74,38.5,2; p 74,45,2 6,45,2; p 24,53.8,2 66,53.8,2; s 67,18,0,0; p 28,19.5,3 34,8,3",
+  "alarms": "48 20; 36.8 20",
+  "reinf": "79 42 x4",
+  "team": "inf 2 53; spy 3.5 53.5; sap 5 53",
+  "obj": "take documents 16.6 24.4 | Prendre les noms des élèves | Take the names of the pupils; take medicine 24.4 28.6 | Prendre les registres de la clinique | Take the clinic’s registers; take painting 10.4 10.4 | Prendre le vrai portrait du fondateur | Take the founder’s real portrait; take tapes 50.4 25.4 | Prendre les écoutes | Take the wiretaps; take codebook 50.4 14.6 | Prendre les archives | Take the archives; destroy crate-long 68 28.5 | Détruire l’armurerie | Destroy the armoury; destroy cargo-plane 50 49 1 | Clouer l’avion au sol | Ground the plane",
+  "ex": "74.5 50.5 5 4.5",
+  "walk": "inf take 0; inf take 1; inf take 2; sap cut 46,13; inf take 4; inf take 3; sap charge 5; sap charge 6"
+}

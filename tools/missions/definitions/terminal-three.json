@@ -1,0 +1,35 @@
+{
+  "id": "terminal-three",
+  "fr": "Le terminal 3",
+  "en": "Terminal three",
+  "era": "2020s",
+  "g": "concrete",
+  "l": "night",
+  "w": 80,
+  "h": 58,
+  "brief": [
+    "Un aéroport de nuit : des kilomètres de verre et un seul vol privé qui compte. Douanes, bagages, tour de contrôle, hangar : ne laisse décoller personne.",
+    "An airport at night: miles of glass and only one private flight that matters. Customs, luggage, control tower, hangar: let nobody take off."
+  ],
+  "surf": "road 0 50 80 4; tile 12 24 44 10; road 4 4 72 5; grass 0 0 80 3",
+  "walls": "12 24 24 24; 27 24 40 24; 43 24 56 24; 12 34 20 34; 23 34 38 34; 41 34 56 34; 12 24 12 28; 12 31 12 34; 56 24 56 28; 56 31 56 34",
+  "rooms": "modern customs | 14 36 9 7; store luggage hall | 26 36 12 8; shop duty free | 42 36 10 7; tech control tower | 62 24 8 7; workshop hangar | 62 38 13 9; barracks security | 14 15 9 7; modern airline office | 28 15 9 7; ward sick bay | 42 15 9 7",
+  "doors": "18 36 19.5 36; 23 38 23 39.5; 31 36 33 36; 31 44 33 44; 46 36 47.5 36; 52 38 52 39.5; 65 31 66.5 31; 62 27 62 28.5; 66 38 70 38; 62 42 62 43.5; 18 22 19.5 22; 32 22 33.5 22; 46 22 47.5 22; 14 40 14 41.5",
+  "up": [
+    {
+      "rooms": "tech radar room | 62 24 8 7",
+      "doors": "",
+      "f": ""
+    }
+  ],
+  "links": "ladder 0 71 27.5 68.8 27.5",
+  "f": "cargo-plane 24 10.5 1; jet 46 11 1; helipad 58 15; helicopter 58 15; tanker-truck 38 9.8 1; fire-truck 70 18 1/70 21 1; conveyor 30 40/30 42/18 26/18 32; turnstile 25.5 26/41.5 26; column 22 29/32 29/42 29/50 29; bench 26 31.5/36 31.5/46 31.5/36 26.5/48 26.5; planter 30 29/38 29; vending-machine 14 24.8/54 24.8; bus 20 51.3 1/40 52.8 1; taxi 54 51.3 1/60 51.3 1; ambulance 72 52.7 1; bus-shelter 30 48.6/48 48.6; car 10 52.6 1; radar 74 27; antenna 73 33; crate-stack 58 44 1/26 46.5; forklift 40 46; pallet 36 46.5; van 58 36 0; camera 10 34/57.5 23; tree 6 46/76 48; billboard 10 48; satellite-dish 58 20.5; container 8 20 1",
+  "wild": "planter*12 traffic-cone*14 pallet*8 crate*12 tree*8 dustbin*5 bench*5 hedge*6 cable-reel*4 crate-stack*3",
+  "guards": "p 14,29.8,2 34,29.8,2; p 54,30.5,2 36,30.5,2; s 25.5,23,0,270; s 41.5,23,0,270; p 6,12.8,2 40,13.2,2; p 78,11,2 50,13.2,2; o 18.5,19,5,90 20,23,5,0; p 25.5,14,2 25.5,22.8,2; p 40,22.8,2 40,14.5,2; p 53.5,14,2 53.5,22.5,2; p 24.5,46,2 24.5,35.3,2; o 32,38.5,5,180 32,45.5,5,90; p 40,35.2,2 40,48,2; p 54,45.5,2 54,35.3,2; p 60,22.5,6 60,34.5,6; s 66,36.7,0,90; p 68,44,3 65,40.5,3; p 4,48.8,7 76,49,7; p 10,24,2 10,45,2; s 66,28.5,0,90@1",
+  "alarms": "24.8 34.8; 58.5 30",
+  "reinf": "1 52 x3",
+  "team": "inf 2 56; spy 3.5 56.5; sap 5 56",
+  "obj": "take documents 15.4 37.4 | Prendre la fausse déclaration | Take the false declaration; take briefcase 36.6 42.6 | Retrouver la valise | Find the suitcase; take vial 49.6 16.4 | Prendre l’échantillon de l’infirmerie | Take the sample from the sick bay; take laptop 29.4 16.4 | Prendre la liste des passagers | Take the passenger list; destroy console 65.5 25.5@1 | Neutraliser le radar | Disable the radar; take diamonds 50.6 41.6 | Prendre les diamants de la boutique | Take the diamonds from the shop; destroy machine 71 43.5 | Saboter le hangar privé | Sabotage the private hangar",
+  "ex": "74.5 54.3 5 3.5",
+  "walk": "sap go 72,30; sap charge 4; sap charge 6; inf take 0; inf take 1; inf take 3; inf take 2; inf take 5"
+}

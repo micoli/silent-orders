@@ -1,0 +1,25 @@
+{
+  "id": "rangoon-mill",
+  "fr": "La rizerie de Rangoun",
+  "en": "The Rangoon rice mill",
+  "era": "1943",
+  "g": "dirt",
+  "l": "dusk",
+  "w": 44,
+  "h": 30,
+  "brief": [
+    "Rangoun, 1943. Le riz de toute une province part nourrir l’occupant. Arrête la machine, sans toucher aux sacs.",
+    "Rangoon, 1943. The rice of a whole province leaves to feed the occupier. Stop the machine and spare the sacks."
+  ],
+  "surf": "water 0 24 44 6; wood 24 23 6 4",
+  "rooms": "factory mill | 14 7 12 8; store loft | 30 8 8 7; office counting house | 5 13 6 6",
+  "doors": "19 15 21 15; 26 10 26 11.5; 30 11 30 12.5; 33 15 34.5 15; 11 15 11 16.5",
+  "f": "silo 17 4/21 4; sacks 23 17.5/25.5 17.5/36 17; sampan 27 28 1/8 26 1/36 26 1; rickshaw 13 18; truck 38 20 1; paddy 6 4/6 8; chimney 28 5; tractor 40 12",
+  "wild": "palm*6 sacks*6 bush*6 banana-tree*6 crate*4 bamboo*4",
+  "guards": "p 13,16.8,2 40,17.5,2; s 27,21.5,0,90; p 12,3,2 12,20.5,2; p 28,7,3 28,16,3; o 16,12,4,0 24,13.5,4,180",
+  "alarms": "27.5 15.8",
+  "team": "inf 2 21; sap 3 22",
+  "obj": "destroy machine 21 10.5 | Détruire la décortiqueuse | Destroy the husking machine; ?take gold 6.5 15 | Vider le coffre du comptoir | Empty the safe of the counting house",
+  "ex": "39 2 4 4",
+  "walk": "sap charge 0"
+}

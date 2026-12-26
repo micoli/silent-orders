@@ -1,0 +1,25 @@
+{
+  "id": "pig-beach",
+  "fr": "La plage aux signaux",
+  "en": "The signal beach",
+  "era": "cold-war",
+  "g": "sand",
+  "l": "night",
+  "w": 48,
+  "h": 30,
+  "brief": [
+    "Côte sud de Cuba, 1961. Une balise doit s’éteindre à minuit, sans quoi la flottille est attendue.",
+    "Southern coast of Cuba, 1961. A beacon must go dark at midnight, or the flotilla is expected."
+  ],
+  "surf": "water 0 23 48 7; grass 0 0 48 9; wood 32 20 3 7",
+  "rooms": "radio lookout | 24 9 7 6",
+  "doors": "26 15 27.5 15; 31 11 31 12.5",
+  "f": "boat 37 25 1/29.5 26; field-gun 14 17 2/38 16 2; sandbags 14 20/38 19; tent 9 12; searchlight 21 19; jeep 34 11; hedgehog 8 21/18 21/26 21/42 21; crate-stack 20 12; antenna 33 15.5; barrels 25 17",
+  "wild": "palm*14 rock*8 bush*8 crate*4 sugar-cane*4 dead-tree*3",
+  "guards": "p 4,19,2 44,19.5,2; s 22,16,0,180; p 40,10,2 11,8,2; p 32.5,17.5,3 18,14.5,3; o 28,12,5,90 24.3,17.3,5,90",
+  "alarms": "23 13",
+  "team": "inf 2 2; sap 3.5 1.5",
+  "obj": "destroy generator 29 17.5 | Éteindre la balise | Put the beacon out; ?take codebook 25.3 10.5 | Prendre les signaux | Take the signals",
+  "ex": "43 1 4.5 4",
+  "walk": "sap charge 0"
+}

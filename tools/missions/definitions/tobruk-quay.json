@@ -1,0 +1,26 @@
+{
+  "id": "tobruk-quay",
+  "fr": "Le quai de Tobrouk",
+  "en": "The Tobruk quay",
+  "era": "1943",
+  "g": "concrete",
+  "l": "night",
+  "w": 48,
+  "h": 30,
+  "brief": [
+    "Tobrouk, 1943. Un cargo ravitaille l’Afrikakorps cette nuit. Sans la citerne du quai, ses chars resteront à sec.",
+    "Tobruk, 1943. A freighter supplies the Afrika Korps tonight. Without the tank on the quay, their armour runs dry."
+  ],
+  "surf": "water 0 0 48 9; road 0 20 48 4",
+  "rooms": "store warehouse | 8 11 10 7; office harbour master | 35 12 7 6",
+  "doors": "12 18 13.5 18; 18 13 18 14.5; 35 14 35 15.5; 38 18 39.5 18",
+  "f": "freighter 24 5.5 1; crane 30 11.5 2; crate-stack 21 11/23 15 1; fuel-drums 32 16/21.5 17.5; truck 27 22 1; tanker-truck 8 22 1; searchlight 44 11; sandbags 31 19; lamppost 20 19.3/33 24.7; boat 41 6 1; crate-long 5 17/45 17; motorcycle 43 19.5",
+  "wild": "crate*5 barrels*4 pallet*4 crate-stack*3 rock*3",
+  "guards": "p 5,19,2 20,19,2 33,19,2; p 19.5,12.5,3 33.5,12.5,3; s 44,13.5,0,180; p 30,27,2 12,27,2; o 38,14,5,90 41,20,4,180",
+  "alarms": "34 12",
+  "reinf": "47 22 x3",
+  "team": "inf 3 28; sap 4.5 28.5",
+  "obj": "destroy tank-fuel 27.5 16 | Faire sauter la citerne du quai | Blow up the tank on the quay; ?take documents 40 13.5 | Prendre le manifeste du port | Take the harbour manifest",
+  "ex": "43 26 4.5 3.5",
+  "walk": "inf take 1; sap charge 0"
+}

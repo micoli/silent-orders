@@ -1,0 +1,25 @@
+{
+  "id": "tobacco-barn",
+  "fr": "Le séchoir à tabac",
+  "en": "The tobacco barn",
+  "era": "cold-war",
+  "g": "dirt",
+  "l": "day",
+  "w": 40,
+  "h": 28,
+  "brief": [
+    "Pinar del Río, 1964. Un courrier cache ses messages dans les cigares. La boîte part à midi.",
+    "Pinar del Río, 1964. A courier hides his messages in cigars. The box leaves at noon."
+  ],
+  "rooms": "store drying barn | 14 8 12 7; home farmhouse | 28 17 7 6",
+  "doors": "18 15 20 15; 26 10 26 11.5; 28 19 28 20.5",
+  "surf": "grass 0 0 12 28; road 0 23.5 28 3",
+  "f": "hedge 3 4/3 7/3 10/3 13/7 4/7 7/7 10/7 13; tractor 22 18 1; truck 16 21 1; well 30 13; hay 28 9/12.5 17; hut 34 6; barrels 13 13.5 1; jars 31 24.5",
+  "wild": "palm*7 bush*8 hay*3 sacks*4 crate*3 rock*2",
+  "guards": "p 10,4,2 10,20,2; p 24,17,2 13,17.8,2; p 28,6,3 12,6,3; s 27,13,0,90",
+  "alarms": "21.5 16.5",
+  "team": "inf 1.5 25.5; spy 2.5 26.3",
+  "obj": "take documents 24 13 | Prendre les messages | Take the messages",
+  "ex": "35.5 1 4 3.5",
+  "walk": "inf take 0"
+}

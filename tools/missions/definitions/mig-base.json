@@ -1,0 +1,26 @@
+{
+  "id": "mig-base",
+  "fr": "Les MiG de Kép",
+  "en": "The MiGs of Kep",
+  "era": "cold-war",
+  "g": "grass",
+  "l": "dusk",
+  "w": 60,
+  "h": 36,
+  "brief": [
+    "Nord-Vietnam, 1967. Un modèle inconnu est arrivé en caisses. Il est remonté depuis ce matin.",
+    "North Vietnam, 1967. An unknown model arrived in crates. It has been assembled since this morning."
+  ],
+  "surf": "concrete 6 14 48 6; concrete 18 6 26 8",
+  "rooms": "workshop hangar shop | 45 6 9 7; radio tower | 26 23 6 5; barracks pilots | 36 23 9 5",
+  "doors": "45 9 45 11; 48 13 50 13; 28 23 29.5 23; 39 23 40.5 23",
+  "f": "jet 22 9; jet 29 9; sandbags 18.5 8 1/25.5 8 1/32.5 8 1/39.5 8 1; tanker-truck 14 11 1; fuel-drums 42 9 1; truck 20 22 1; radar 50 25; crate-stack 43 21.5; bamboo 10 25/15 6; field-gun 55 23 2; stilt-house 8 29; antenna 24 26; ammo-crate 30 12.5",
+  "wild": "bamboo*7 bush*12 banana-tree*6 jungle-tree*8 crate*5 barrels*3",
+  "guards": "p 8,13,2 43.5,14.5,2; p 53,21,2 9,21,2; s 41,5.3,0,180; p 18,4.3,3 38,4.3,3; p 34,29.5,2 34,21.8,2; o 47,10,5,90 44,12.5,5,180; p 56,6,2 56,20,2",
+  "alarms": "33.8 22",
+  "reinf": "59 17 x4",
+  "team": "inf 2 33.5; sap 3.5 34",
+  "obj": "destroy jet 36 9 | Détruire le prototype | Destroy the prototype; ?take blueprints 52.6 7.3 | Prendre sa notice | Take its manual",
+  "ex": "1 1 5 4.5",
+  "walk": "sap charge 0"
+}

@@ -1,0 +1,26 @@
+{
+  "id": "dmz",
+  "fr": "Le trente-huitième parallèle",
+  "en": "The thirty-eighth parallel",
+  "era": "cold-war",
+  "g": "grass",
+  "l": "night",
+  "w": 52,
+  "h": 38,
+  "brief": [
+    "Corée, 1968. Quatre kilomètres de silence entre deux clôtures. Un poste avancé du nord y a posé un câble : mets-toi à l’écoute.",
+    "Korea, 1968. Four kilometres of silence between two fences. A northern outpost laid a cable there: listen in."
+  ],
+  "fences": "0 28 52 28; 0 12 52 12",
+  "doors": "24 28 27 28; 24 12 27 12; 30 6 30 7.5; 12 21 13.5 21",
+  "rooms": "radio outpost | 30 4 7 6; barracks old farm | 9 16 7 5 > wood",
+  "surf": "dirt 23 0 5 38; dirt 0 29 52 2",
+  "f": "searchlight 22 11/29 11/22 29/29.5 31.5; hedgehog 20 26/31 26/20 14/31 14; sandbags 21 9/29 13.3; hut 19 8/42 9; fuse-box 40 20; tank 44 22; graves 14 24; cable-reel 42.5 19; concrete-block 25.5 20; crate-stack 38 9; big-rock 34 23",
+  "wild": "dead-tree*12 pine*12 bush*16 rock*8 big-rock*2",
+  "guards": "p 5,30,2 46,30,2; p 30,14.7,6 5,14.7,6; s 28,10.5,0,90; p 34,19,2 48,19.5,2; p 18.5,16,3 18.5,26,3; p 40,4,2 40,10,2 20,10,2",
+  "alarms": "29 9",
+  "team": "inf 2 35.5; sap 3.5 36",
+  "obj": "destroy cable-reel 42.5 16.8 | Couper le câble | Cut the cable; take tapes 35.8 5.4 | Prendre leurs enregistrements | Take their recordings",
+  "ex": "1 1 5 4.5",
+  "walk": "sap cut 38,28; sap charge 0; sap cut 47,12; inf take 1"
+}

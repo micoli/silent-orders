@@ -1,0 +1,26 @@
+{
+  "id": "mall",
+  "fr": "Le centre commercial",
+  "en": "The shopping mall",
+  "era": "2020s",
+  "g": "concrete",
+  "l": "night",
+  "w": 52,
+  "h": 36,
+  "brief": [
+    "Le centre ferme, les vigiles restent. Une boutique de téléphones vend bien autre chose sous le comptoir.",
+    "The mall closes, the watchmen stay. A phone shop sells something else under the counter."
+  ],
+  "surf": "tile 14 14 24 6",
+  "walls": "14 14 14 15; 14 18 14 20; 38 14 38 15; 38 18 38 20",
+  "rooms": "shop shoes | 14 7 8 7; shop toys | 22 7 8 7; shop phones | 30 7 8 7; bar food court | 14 20 10 7; shop books | 24 20 7 7; store stockroom | 31 20 7 7",
+  "doors": "17 14 18.5 14; 25 14 26.5 14; 33 14 34.5 14; 18 20 20 20; 27 20 28.5 20; 34 20 35.5 20; 18 27 19.5 27; 34 27 35.5 27; 33 7 34.5 7",
+  "f": "fountain 26 17; planter 18 17/34 17; vending-machine 14.7 19.2 3; parking-bay 6 7 1/6 9.6 1/6 12.2 1/6 14.8 1; car 6 9.6 1; taxi 6 14.8 1; van 46 12; truck 44.5 25; forklift 41 22; billboard 20 30.5; tree 12 30/28 30; dustbin 40 9 1; scooter 10.5 27/10.5 28.5; pallet 40.5 26",
+  "wild": "planter*5 tree*7 dustbin*2 crate*5 bench*3 hedge*4",
+  "guards": "p 16,16,2 36.5,16,2; p 11.5,4.5,2 11.5,29,2; p 40,18,2 40,4.5,2 24,4.5,2; s 22,17.5,0,0; o 27,23,5,270 30,18.8,5,0; p 13,29,2 42,29,2; s 39.5,16.5,0,0",
+  "alarms": "20 18.8",
+  "team": "inf 2 33.5; spy 3.5 34",
+  "obj": "take drive 36.8 8.2 | Prendre la carte mémoire | Take the memory card",
+  "ex": "46.5 1 5 4",
+  "walk": "inf take 0"
+}

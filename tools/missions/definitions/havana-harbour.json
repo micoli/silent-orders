@@ -1,0 +1,26 @@
+{
+  "id": "havana-harbour",
+  "fr": "Le cargo de La Havane",
+  "en": "The Havana freighter",
+  "era": "cold-war",
+  "g": "concrete",
+  "l": "dusk",
+  "w": 54,
+  "h": 36,
+  "brief": [
+    "La Havane, 1962. Le manifeste dit « machines agricoles ». Le capitaine en garde un autre dans son coffre.",
+    "Havana, 1962. The manifest says “farm machinery”. The captain keeps another one in his safe."
+  ],
+  "surf": "water 0 0 54 12; road 0 27 54 4",
+  "rooms": "store customs shed | 8 16 11 8; office shipping office | 36 17 9 6",
+  "doors": "12 24 14 24; 19 18 19 19.5; 39 23 40.5 23; 36 19 36 20.5; 11 16 12.5 16",
+  "f": "freighter 27 9 1; crane 14 14/42 14; container 26 19/26 22.5/31 16; missile 23 15.5 1; truck 30 28.5 1; forklift 21 23; crate-stack 33 21 1/21 16; barrels 46 14; boat 45 7 1; black-car 47 25 1; lamppost 24 26.3/36 26.3; tyres 6 14",
+  "wild": "crate*7 barrels*4 pallet*5 crate-stack*3 palm*4 sacks*3",
+  "guards": "p 5,12.8,2 50,12.8,2; p 5,25.5,2 34,25.3,2; s 34.5,16.5,0,90; p 22,17.5,3 22,25,3; o 38,19,5,0 41,25,5,90; p 48,16,2 48,22.5,2; p 50,32.5,2 20,32.5,2",
+  "alarms": "35 23.8",
+  "reinf": "53 29 x3",
+  "team": "inf 2 34; spy 3.5 34.5",
+  "obj": "take documents 43.5 18.5 | Voler le vrai manifeste | Steal the real manifest; ?take gold 9.3 22.5 | Vider la caisse des douanes | Empty the customs cash box",
+  "ex": "1 13.5 3.5 4",
+  "walk": "inf take 0"
+}

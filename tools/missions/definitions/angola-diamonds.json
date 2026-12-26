@@ -1,0 +1,27 @@
+{
+  "id": "angola-diamonds",
+  "fr": "Les diamants de Lunda",
+  "en": "The Lunda diamonds",
+  "era": "cold-war",
+  "g": "dirt",
+  "l": "day",
+  "w": 50,
+  "h": 34,
+  "brief": [
+    "Angola, 1975. Une poignée de pierres paie un bataillon. Le tri se fait sous clé, au bord de la rivière.",
+    "Angola, 1975. A handful of stones pays for a battalion. The sorting is done under lock, by the river."
+  ],
+  "surf": "water 0 26 50 3; dirt 14 26 5 3; dirt 38 26 4 3; sand 10 20 30 5",
+  "fences": "ring 24 6 18 13",
+  "doors": "31 19 34 19; 27 14 28.5 14; 37 9 37 10.5; 24 8 24 9.5",
+  "rooms": "lab sorting house | 26 8 7 6; store guards | 37 8 5 6",
+  "f": "excavator 16 22; dump-truck 32 22.5 1; conveyor 24 22; mine-cart 36 23; round-hut 7 8/12 5/7 14; baobab 17 10; tank-fuel 46 10; pickup 29 17 1; generator 35.5 16; crate-stack 39.5 16.5; termite-mound 13 13/45 22; helicopter 10 31 1",
+  "wild": "acacia*8 termite-mound*5 bush*10 rock*6 crate*4 baobab*1",
+  "guards": "s 32.5,20.5,0,90; p 21.5,4.5,2 21.5,19.5,2; p 25.5,16,2 35,18,2 35,7.5,2; p 12,20,2 41,20.5,2; o 29,12,5,0 34,12,5,0; p 45,17,2 45,4,2 22,4,2",
+  "alarms": "30.5 15.5",
+  "reinf": "49 24 x3",
+  "team": "inf 2 31.5; sap 3.5 32",
+  "obj": "take diamonds 31.8 9.3 | Prendre les diamants | Take the diamonds; ?destroy excavator 28 23 | Arrêter le chantier | Stop the digging",
+  "ex": "1.5 1 4.5 3",
+  "walk": "inf take 0"
+}

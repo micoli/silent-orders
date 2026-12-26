@@ -1,0 +1,34 @@
+{
+  "id": "consulate",
+  "fr": "Le consulat",
+  "en": "The consulate",
+  "era": "2020s",
+  "g": "grass",
+  "l": "day",
+  "w": 46,
+  "h": 34,
+  "brief": [
+    "Un valet du consulat a glissé une clé dans le bureau du premier étage. Il ne pourra pas la reprendre lui-même.",
+    "A servant of the consulate slipped a key into the office on the first floor. He cannot take it back himself."
+  ],
+  "walls": "ring 9 4 28 22",
+  "surf": "road 0 28 46 4; concrete 20 19 6 7",
+  "rooms": "hall reception | 15 10 8 9; salon dining room | 23 10 9 9",
+  "doors": "21 26 25 26; 19 19 21 19; 23 13 23 14.5; 27 19 28.5 19; 15 13 15 14.5; 37 8 37 9.5; 9 20 9 21.5",
+  "up": [
+    {
+      "rooms": "salon landing | 15 10 8 9; modern office | 23 10 9 5; home residence | 23 15 9 4",
+      "doors": "23 12 23 13.5; 23 16.5 23 18"
+    }
+  ],
+  "links": "stairs 0 16.2 17.5 16.2 13.5; climb 0 33 12.5 31 12.5",
+  "f": "black-car 28 23.3 1; flag 19 21.5/27.5 21; fountain 15 23; hedge 13 8/16 8/28 7.5/31 7.5; police-car 14 29.5 1; car 36 30.6 1; camera 20 26.8/26.5 26.8; tree 11 6/35 23; planter 18 24.5; meeting-table 27.5 14.5",
+  "wild": "tree*10 hedge*5 bush*8 bench*3 planter*3 statue*1",
+  "guards": "s 23,27.2,0,90; p 11,24,2 11,8.5,2; p 18,6,2 35,6,2 35,17,2; o 26,13,5,180@1 19,12,5,90@1; s 21.5,15.5,0,180; p 4,27,2 42,27,2; p 40.5,24,2 40.5,3,2",
+  "alarms": "19 25",
+  "restr": "23 10 9 5@1",
+  "team": "inf 2 2; spy 3.5 1.5",
+  "obj": "take key 30.7 11.2@1 | Reprendre la clé | Take the key back; ?take documents 24.3 16@1 | Lire le courrier du consul | Read the consul’s letters",
+  "ex": "1 28.5 4.5 4.5",
+  "walk": "inf take 0"
+}

@@ -1,0 +1,35 @@
+{
+  "id": "courthouse",
+  "fr": "Le palais de justice",
+  "en": "The courthouse",
+  "era": "2020s",
+  "g": "concrete",
+  "l": "dusk",
+  "w": 50,
+  "h": 34,
+  "brief": [
+    "La pièce à conviction n° 7 va disparaître avant l’audience. Elle est aux scellés, au premier, derrière la salle des avocats.",
+    "Exhibit 7 is about to vanish before the hearing. It is under seal on the first floor, behind the lawyers’ room."
+  ],
+  "surf": "road 0 27 50 4; tile 18 20 14 5",
+  "rooms": "hall great hall | 17 12 16 8; office registry | 11 12 6 8; empty courtroom | 33 9 9 11 > wood",
+  "doors": "23 20 27 20; 17 15 17 16.5; 33 14 33 16; 11 15 11 16.5; 37 9 38.5 9; 29 12 30.5 12",
+  "up": [
+    {
+      "floors": "17 12 16 3",
+      "rooms": "salon lawyers’ room | 17 15 16 5; archive sealed exhibits | 11 12 6 8",
+      "doors": "24 15 25.5 15; 17 13 17 14.5",
+      "wild": "planter*1"
+    }
+  ],
+  "links": "stairs 0 31.5 18.5 27.5 18.5; ladder 0 20 10.7 20 13.2",
+  "f": "column 19 21.8/22 21.8/28 21.8/31 21.8; statue 25 17; desk 37.5 18; bench 36 14/36 12/40 14/40 12; police-car 14 28.4 1; van 34 29.8 1; car 24 29.8 1; flag 17 24; tree 10 23/37 23; lamppost 20 26.2/33 26.2; camera 22.3 20.8; phone-booth 8 25",
+  "wild": "tree*8 planter*5 bench*3 hedge*4 dustbin*2",
+  "guards": "s 25,22.8,0,90; p 4,25.8,2 46,25.8,2; p 19,18.3,2 31,14,2; p 8.5,21,2 8.5,8,2 32,8,2; o 26,17.5,5,180@1 21,17.8,5,0@1; p 45,20,2 45,5,2 34,5.5,2",
+  "alarms": "28 20.9",
+  "restr": "11 12 6 8@1",
+  "team": "inf 2 32; spy 3.5 32.7",
+  "obj": "take briefcase 12.3 18.5@1 | Sauver la pièce n° 7 | Save exhibit 7",
+  "ex": "1 1 4.5 4",
+  "walk": "inf take 0"
+}

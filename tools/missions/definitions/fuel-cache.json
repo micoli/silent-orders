@@ -1,0 +1,22 @@
+{
+  "id": "fuel-cache",
+  "fr": "Le bivouac de la colonne",
+  "en": "The column’s bivouac",
+  "era": "1943",
+  "g": "sand",
+  "l": "night",
+  "w": 44,
+  "h": 30,
+  "brief": [
+    "Fezzan, 1943. Une colonne dort autour de ses citernes, à cent kilomètres de tout. Laisse-la à pied.",
+    "Fezzan, 1943. A column sleeps around its tankers, a hundred kilometres from anywhere. Leave it on foot."
+  ],
+  "f": "half-track 14 8/18 7 1/31 22; tent 24 6/30 8 1/16 21 1; stove 23 15; crate 24.5 13/21 16; motorcycle 20 11/21.5 11; jeep 32 14 1; fuel-drums 28 18; radio 27 11; big-rock 7 13/37 8/36 26; sandbags 12 14 1/34 18 1",
+  "wild": "rock*12 cactus*8 bush*4 big-rock*2 dead-tree*4 crate*3",
+  "guards": "p 10,5,2 10,24,2 22,25.5,2; p 36,22,2 35,5,2 22,3,2; s 25,17,0,180; p 16,14.5,3 30,15.5,3",
+  "alarms": "26 13.5",
+  "team": "inf 2 27; sap 3.5 27.5",
+  "obj": "destroy tanker-truck 22.5 20.5 1 | Faire sauter la première citerne | Blow up the first tanker; destroy tanker-truck 18 11 | Faire sauter la seconde citerne | Blow up the second tanker",
+  "ex": "39 1.5 4 4",
+  "walk": "sap charge 0; sap charge 1"
+}

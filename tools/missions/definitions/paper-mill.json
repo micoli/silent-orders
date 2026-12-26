@@ -1,0 +1,25 @@
+{
+  "id": "paper-mill",
+  "fr": "La papeterie",
+  "en": "The paper mill",
+  "era": "2020s",
+  "g": "concrete",
+  "l": "dusk",
+  "w": 48,
+  "h": 34,
+  "brief": [
+    "Le papier filigrané de trois banques centrales sort par la porte de derrière. Prends le rouleau témoin et les plaques.",
+    "The watermarked paper of three central banks leaves by the back door. Take the plates and the sample."
+  ],
+  "surf": "water 0 0 48 4; road 0 26 48 4",
+  "rooms": "empty roll store | 11 8 13 10; factory press room | 24 8 11 10",
+  "doors": "16 18 18.5 18; 24 12 24 14; 29 18 31 18; 35 11 35 12.5; 11 11 11 12.5; 28 8 29.5 8",
+  "f": "paper-roll 13 10/15 10/17 10/13 15.5/15 15.5/19.5 10/21.5 10/20.5 15.5/22.3 15.5 1; conveyor 30 11; machine 29 14.5; logs 7 21/10 21/8.5 23.5; tractor 14 22 1; truck 21 22 1; truck 33 22 1; chimney 38 9; vat 38 14; silo 41.5 19; pallet 26 20; forklift 27.5 22.5",
+  "wild": "paper-roll*6 logs*4 pallet*5 crate*5 tree*4 barrels*3",
+  "guards": "p 9,19.7,2 37,19.7,2; p 9,6,2 40,6,2; p 12.5,12.8,2 22.8,13,2; s 28,16.8,0,180; p 5,25,2 44,25,2; o 33,13,5,180 30.5,19.8,5,90; p 44.5,22,2 44.5,6,2",
+  "alarms": "25 18.8",
+  "team": "inf 2 32; spy 3.5 32.5",
+  "obj": "take blueprints 33.7 9.3 | Prendre les plaques | Take the plates; ?take documents 12.4 12.8 | Prendre un échantillon | Take a sample",
+  "ex": "1 5.5 4.5 4.5",
+  "walk": "inf take 0"
+}

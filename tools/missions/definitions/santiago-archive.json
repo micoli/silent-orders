@@ -1,0 +1,36 @@
+{
+  "id": "santiago-archive",
+  "fr": "Les archives de Santiago",
+  "en": "The Santiago archives",
+  "era": "cold-war",
+  "g": "concrete",
+  "l": "night",
+  "w": 48,
+  "h": 32,
+  "brief": [
+    "Santiago, 1974. Des dossiers disent où sont les disparus. Ils seront brûlés demain matin.",
+    "Santiago, 1974. Files tell where the missing are. They will be burnt tomorrow morning."
+  ],
+  "surf": "road 0 25 48 4",
+  "walls": "ring 9 4 30 19",
+  "rooms": "hall lobby | 19 14 10 6; office clerks | 12 7 9 7; archive archives | 21 7 9 7; barracks guard | 30 7 6 7",
+  "doors": "22 23 26 23; 23 20 25 20; 19.3 14 20.8 14; 24 14 25.5 14; 30 10 30 11.5; 32 14 33.5 14; 12 10 12 11.5; 9 16 9 17.5",
+  "up": [
+    {
+      "floors": "19 14 10 6",
+      "rooms": "office colonel | 21 7 9 7; tech cipher room | 12 7 9 7",
+      "doors": "24 14 25.5 14; 21 9 21 10.5",
+      "wild": "crate*2"
+    }
+  ],
+  "links": "stairs 0 28 18.8 23.5 18.8; climb 0 11.3 9 13 9",
+  "f": "flag 21 21.5/27 21.5; black-car 33 20.5 1; armoured 15 20 1; lamppost 17 24.3/31 24.3; statue 24 30.5; car 6 26 1; hedge 13 17/35 17; phone-booth 41 23.5; bench 28 30.3",
+  "wild": "tree*7 planter*4 bench*3 dustbin*3 hedge*3 crate*3",
+  "guards": "s 24,24.2,0,90; p 11,21.5,2 11,5.5,2 37,5.5,2 37,21.5,2; s 24,16,0,90; p 14,12.5,3 19.5,12.5,3; o 25,11.5,5,90@1 24,16,5,90@1; p 5,23.8,2 44,23.8,2; p 42,20,2 42,4,2",
+  "alarms": "20 21.5",
+  "restr": "21 7 9 7; 21 7 9 7@1",
+  "team": "inf 2 30; spy 3.5 30.5",
+  "obj": "take documents 28.5 9 | Sauver les dossiers | Save the files; ?take tapes 13.5 12.5@1 | Prendre les écoutes | Take the wiretaps",
+  "ex": "2 1 4.5 4",
+  "walk": "inf take 0"
+}

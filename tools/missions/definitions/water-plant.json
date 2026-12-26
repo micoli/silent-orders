@@ -1,0 +1,26 @@
+{
+  "id": "water-plant",
+  "fr": "La station d’épuration",
+  "en": "The water treatment plant",
+  "era": "2020s",
+  "g": "grass",
+  "l": "dusk",
+  "w": 50,
+  "h": 36,
+  "brief": [
+    "Quelqu’un empoisonne la rivière et falsifie les mesures. Les bassins compliquent la marche, mais l’eau ne regarde personne.",
+    "Someone poisons the river and forges the readings. The basins make walking hard, but water watches nobody."
+  ],
+  "surf": "concrete 11 5 28 22; water 13 7 7 6; water 23 7 7 6; water 13 16 7 6; water 23 16 7 6; road 0 30 50 3",
+  "fences": "ring 9 3 32 26",
+  "doors": "20 29 24 29; 32 9 32 10.5; 35 22 36.5 22",
+  "rooms": "lab readings | 32 7 7 6; tech pump room | 32 22 7 5",
+  "f": "pipes 21.5 10 1/21.5 19 1/31 16; vat 36 17; generator 33.5 20 1; tank-fuel 12 25; truck 25 25 1; crate-stack 17 25.5; barrels 30.8 14.3; camera 10 28/40 4; van 18 31.5 1",
+  "wild": "tree*10 bush*12 pipes*4 barrel*5 crate*4 rock*4",
+  "guards": "s 22,30,0,90; p 21.5,5.7,2 11.5,5.7,2 11.5,23.5,2; p 21.5,14.5,2 31.5,14.8,2; p 31.3,5.8,2 31.3,20.5,2 12.5,23.3,2; o 35.5,10.5,5,180 39.5,15,5,90; p 6,27,2 6,2,2; p 44.5,2,2 44.5,27,2",
+  "alarms": "31.2 21.7",
+  "team": "inf 2 34.5; sap 3.5 34.5",
+  "obj": "take documents 37.8 8.2 | Prendre les vraies mesures | Take the true readings; destroy console 36.5 26.3 2 | Couper le dosage | Stop the dosing",
+  "ex": "1 1 4.5 4.5",
+  "walk": "sap cut 15,29; sap charge 1; inf take 0"
+}

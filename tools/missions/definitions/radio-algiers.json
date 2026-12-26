@@ -1,0 +1,33 @@
+{
+  "id": "radio-algiers",
+  "fr": "Radio Alger",
+  "en": "Radio Algiers",
+  "era": "cold-war",
+  "g": "concrete",
+  "l": "night",
+  "w": 44,
+  "h": 30,
+  "brief": [
+    "Alger, avril 1961. Des généraux tiennent le micro. Une bande enregistrée suffirait à faire douter les casernes.",
+    "Algiers, April 1961. Generals hold the microphone. One recorded tape would be enough to make the barracks doubt."
+  ],
+  "surf": "road 0 21 44 5",
+  "rooms": "hall lobby | 14 11 8 7; radio studio | 22 5 9 7; tech control room | 22 12 9 6; archive tape library | 14 5 8 6",
+  "doors": "17 18 19 18; 22 14 22 15.5; 25 12 26.5 12; 17 11 18.5 11; 31 14 31 15.5; 22 7 22 8.5",
+  "up": [
+    {
+      "floors": "14 5 17 13",
+      "f": "hvac 18 8; crate 28 15; satellite-dish 20 14",
+      "wild": ""
+    }
+  ],
+  "links": "climb 0 13 8 15.3 8",
+  "f": "armoured 12 22.3 1; jeep 27 24.5 1; tank 34 23 1; palm 9 19/34 19; sandbags 14.5 20/21.5 20; antenna 35 8; kiosk 6 17; lamppost 11 20.4/29 20.4; adobe-house 38 14; dustbin 33 17; bench 8 8 3",
+  "wild": "palm*4 crate*5 planter*4 dustbin*2 sandbags*3 barrels*2",
+  "guards": "s 18,19.5,0,90; p 4,20,2 40,20,2; s 20.5,16.5,0,180; p 11.5,18,2 11.5,3.5,2 33,3.5,2; o 24,14,5,0 24.5,9,5,0; p 33,18,2 33,5,2; p 40,28,2 6,28,2",
+  "alarms": "16 19",
+  "team": "inf 2 28; sap 3 28.5",
+  "obj": "take tapes 29.7 16.8 | Prendre la bande | Take the tape; ?destroy radio 28 8.5 | Couper l’antenne | Take them off the air",
+  "ex": "2 1 4.5 4",
+  "walk": "inf take 0"
+}

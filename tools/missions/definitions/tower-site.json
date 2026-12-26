@@ -1,0 +1,35 @@
+{
+  "id": "tower-site",
+  "fr": "Le chantier de la tour",
+  "en": "The tower building site",
+  "era": "2020s",
+  "g": "dirt",
+  "l": "day",
+  "w": 50,
+  "h": 36,
+  "brief": [
+    "Le béton de cette tour ne tiendra pas dix ans, et le promoteur le sait. Prends le rapport caché dans l’algeco.",
+    "The concrete of this tower will not last ten years, and the developer knows. Take the report hidden in the site office."
+  ],
+  "fences": "ring 8 4 34 24",
+  "surf": "concrete 18 8 14 11; road 0 30 50 4",
+  "doors": "22 28 26 28; 34 10 34 11.5; 21 19 23 19",
+  "rooms": "modern site office | 34 9 6 6; empty tower core | 18 8 14 11",
+  "up": [
+    {
+      "floors": "18 8 14 11",
+      "rooms": "empty shaft | 27 8 5 5 > concrete",
+      "doors": "27 10 27 11.5",
+      "wild": "scaffold*1 crate*3 pallet*3 sacks*2"
+    }
+  ],
+  "links": "ladder 0 30.5 17 28 16.5; climb 0 16.8 11 19 11",
+  "f": "scaffold 25 20.5/29 20.5/20 6.8/25 6.8; crane 13 22 2; excavator 12 9; cement-mixer 34 21 1; dump-truck 14 26 1; bulldozer 38 25 1; sacks 20 13/24 16; column 22 12/26 15/28 11/22 17; builders-skip 30 25; pipes 20 24; barrier 21 29/27 29; traffic-cone 19 29.3/29 29.3; cable-reel 34 17.5",
+  "wild": "traffic-cone*6 pallet*5 pipes*3 crate*5 sacks*4 tree*3 barrels*2",
+  "guards": "s 24,29.3,0,90; p 10,18,2 10,6,2; p 16,21.5,2 39.5,18.8,2; p 33,5.5,2 14,5.8,2; p 26,13,3@1 21,16.5,3@1; o 36,13,5,180 32.8,16.3,5,90; p 45,28,2 45,3,2",
+  "alarms": "32.9 13",
+  "team": "inf 2 33; sap 3 28.8",
+  "obj": "take documents 38.8 10.3 | Prendre le vrai rapport | Take the true report; ?destroy cement-mixer 24 23.3 1 | Arrêter la coulée | Stop the pour",
+  "ex": "1 1 4.5 4.5",
+  "walk": "sap cut 9,28; inf take 0"
+}
