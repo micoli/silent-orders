@@ -56,8 +56,8 @@ export const LessonScreen = ({ json, onPlay, onQuit }: Props) => {
           button={texts.yourTurn}
           onButton={onPlay}
           others={[
-            { label: texts.watchAgain, onUse: () => setRound(round + 1) },
-            { label: texts.back, onUse: onQuit },
+            { icon: 'restart', label: texts.watchAgain, onUse: () => setRound(round + 1) },
+            { icon: 'back', label: texts.back, onUse: onQuit },
           ]}
         >
           <p className="briefing">{texts.lessonOver}</p>

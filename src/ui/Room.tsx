@@ -13,7 +13,7 @@ interface Props {
 
 export const Room = ({ code, session, onLeave }: Props) => {
   const { snapshot, error } = useSession(session)
-  const leave = [{ label: texts.back, onUse: onLeave }]
+  const leave = [{ icon: 'back' as const, label: texts.back, onUse: onLeave }]
   return (
     <>
       {snapshot && !snapshot.world && <Lobby code={code} session={session} snapshot={snapshot} onLeave={onLeave} />}

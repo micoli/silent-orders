@@ -9,6 +9,7 @@ import { ConfirmMenu } from './ConfirmMenu'
 import { Debrief } from './Debrief'
 import { IntroOverlay } from './IntroOverlay'
 import { LevelSwitch } from './LevelSwitch'
+import { MissionFile } from './MissionFile'
 import { OverlayButtons } from './OverlayButtons'
 import { Panel } from './Panel'
 import { PlanButtons } from './PlanButtons'
@@ -54,8 +55,10 @@ export const MissionScreen = ({ play, onReplay, onQuit, onShow, players, extra, 
     if (browsing?.thenResume) play.resume()
     setBrowsing(null)
   }
-  const toSaves = state.saves.saves.length > 0 ? [{ label: texts.saves, onUse: browse }] : []
-  useShortcuts(play, !browsing && !state.intro)
+  const toSaves = state.saves.saves.length > 0 ? [{ icon: 'load' as const, label: texts.saves, onUse: browse }] : []
+  const [reading, setReading] = useState(false)
+  const toFile = { icon: 'file' as const, label: texts.missionFile, onUse: () => setReading(true) }
+  useShortcuts(play, !browsing && !reading && !state.intro)
   useWakeLock()
   return (
     <>
@@ -88,7 +91,7 @@ export const MissionScreen = ({ play, onReplay, onQuit, onShow, players, extra, 
       </div>
       {state.confirming && state.armed && !state.paused && !summary && <ConfirmMenu play={play} ability={state.armed} />}
       {state.intro && <IntroOverlay play={play} subject={state.intro} />}
-      {state.paused && !state.intro && !summary && !browsing && (
+      {state.paused && !state.intro && !summary && !browsing && !reading && (
         <Panel
           kind="field"
           reference={texts.orderNumber(numberInEra(json))}
@@ -96,10 +99,11 @@ export const MissionScreen = ({ play, onReplay, onQuit, onShow, players, extra, 
           button={state.started ? texts.resume : texts.inPosition}
           onButton={() => play.resume()}
           others={[
+            toFile,
             ...toSaves,
-            ...(onShow ? [{ label: texts.showMe, onUse: onShow }] : []),
-            ...(state.started && onReplay ? [{ label: texts.restart, onUse: onReplay }] : []),
-            { label: state.started ? texts.leave : texts.back, onUse: onQuit },
+            ...(onShow ? [{ icon: 'play' as const, label: texts.showMe, onUse: onShow }] : []),
+            ...(state.started && onReplay ? [{ icon: 'restart' as const, label: texts.restart, onUse: onReplay }] : []),
+            { icon: state.started ? 'leave' : 'back', label: state.started ? texts.leave : texts.back, onUse: onQuit },
           ]}
         >
           {!state.started && json.briefing && <TextSizeButtons />}
@@ -109,19 +113,25 @@ export const MissionScreen = ({ play, onReplay, onQuit, onShow, players, extra, 
           <Rules open={state.started || json.rank === 0} />
         </Panel>
       )}
-      {menu && !summary && !browsing && (
+      {menu && !summary && !browsing && !reading && (
         <Panel
           kind="field"
           title={json.name[language]}
           button={texts.resume}
           onButton={() => setMenu(false)}
-          others={[...toSaves, ...(onReplay ? [{ label: texts.restart, onUse: onReplay }] : []), { label: texts.leave, onUse: onQuit }]}
+          others={[
+            toFile,
+            ...toSaves,
+            ...(onReplay ? [{ icon: 'restart' as const, label: texts.restart, onUse: onReplay }] : []),
+            { icon: 'leave', label: texts.leave, onUse: onQuit },
+          ]}
         >
           <p className="hint">{texts.neverPauses}</p>
           <SoundControls />
           <Rules open />
         </Panel>
       )}
+      {reading && !summary && !browsing && <MissionFile mission={json} onClose={() => setReading(false)} />}
       {summary && !browsing && (
         <Debrief
           mission={json}
