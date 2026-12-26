@@ -10,6 +10,10 @@
     "fr": "Philippines, 1943. Un garde-côte lit les signaux de la résistance dans un carnet pris aux pêcheurs. Reprends-le avant la marée.",
     "en": "Philippines, 1943. A coast guard reads the resistance signals in a notebook taken from the fishermen. Take it back before the tide."
   },
+  "context": {
+    "fr": "Parole d’Amado, pêcheur, traduite du tagalog par une institutrice.\n\n« Nos signaux sont simples. Un filet rouge à sécher : danger. Deux nasses au ponton : venez cette nuit. Mon frère notait tout, parce que mon frère note tout. Maintenant le garde-côte lit son carnet comme un almanach. »\n\n« Hier, il a regardé mon filet rouge, puis il m’a souri. À marée haute, un bateau ami viendra chercher la réponse. Je ne peux plus rien accrocher à ma fenêtre, pas même ma chemise. »",
+    "en": "The words of Amado, fisherman, translated from Tagalog by a schoolteacher.\n\n“Our signals are simple. A red net drying: danger. Two traps on the landing: come tonight. My brother wrote them all down, because my brother writes everything down. Now the coastguard reads his notebook like an almanac.”\n\n“Yesterday he looked at my red net, and then he smiled at me. At high tide a friendly boat will come for the answer. I can’t hang anything in my window any more, not even my shirt.”"
+  },
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 27.5 } },
     { "specialist": "spy", "start": { "level": 0, "x": 3.5, "y": 28 } }

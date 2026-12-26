@@ -10,6 +10,10 @@
     "fr": "La cimenterie finance une milice à la frontière. Prends les virements, puis laisse le broyeur en morceaux.",
     "en": "The cement works funds a militia at the border. Take the transfers, then leave the mill in pieces."
   },
+  "context": {
+    "fr": "Tableau de bord mensuel, commenté par une comptable.\n\n« Production de ciment : en baisse. Ventes de ciment : en baisse. Frais de “sécurité des routes” : en hausse de 300 %. J’ai appelé la société de sécurité des routes. Un homme a répondu. J’entendais des coups de feu et des chèvres. »\n\n« Le directeur appelle cela le coût du terrain. À la frontière, les gens l’appellent autrement. Le broyeur tourne jour et nuit pour couvrir le bruit des camions qui repartent à vide. Enfin, “à vide”. »",
+    "en": "Monthly dashboard, with an accountant’s comments.\n\n“Cement production: down. Cement sales: down. ‘Road security’ costs: up 300%. I rang the road security company. A man answered. I could hear gunfire and goats.”\n\n“The director calls it the cost of doing business. At the border they have another name for it. The crusher runs day and night to cover the noise of the lorries going back empty. Well, ‘empty’.”"
+  },
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 32.5 } },
     { "specialist": "sapper", "start": { "level": 0, "x": 3.5, "y": 33 } }

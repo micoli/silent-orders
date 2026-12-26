@@ -12,6 +12,10 @@
     "fr": "Le général dort au deuxième étage, son plan sous l’oreiller. La clé de la poterne ouvre la sortie, le vieux mur nord se grimpe.",
     "en": "The general sleeps on the second floor, his plan under the pillow. The postern key opens the way out, and the old north wall can be climbed."
   },
+  "context": {
+    "fr": "Confidence du sommelier du château, recueillie à la cave.\n\n« Le général a peur de trois choses : l’humidité, son état-major et les courants d’air. Il dort au deuxième étage, la tête sur son plan. Il dit qu’ainsi personne ne pourra le lire sans le réveiller. Il ronfle comme une forge. »\n\n« Le mur nord a déjà été pris une fois, en 1431, par des gens très mal équipés. Les guides le racontaient aux visiteurs. Le général n’a pas voulu faire la visite. Il a demandé si le château avait l’eau chaude. »",
+    "en": "Confided by the castle’s wine steward, down in the cellar.\n\n“The general is afraid of three things: damp, his own staff, and draughts. He sleeps on the second floor with his head on his plan. That way, he says, no one can read it without waking him. He snores like a forge.”\n\n“The north wall has been taken once before, in 1431, by people with very poor equipment. The guides used to tell visitors about it. The general didn’t want the tour. He asked whether the castle had hot water.”"
+  },
   "par": 360,
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 4, "y": 38 } },

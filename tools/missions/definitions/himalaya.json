@@ -10,6 +10,10 @@
     "fr": "Himalaya, 1965. Une sonde au plutonium surveille la vallée voisine. Un poste frontière l’a trouvée ; il ne sait pas encore ce que c’est.",
     "en": "Himalaya, 1965. A plutonium probe watches the next valley. A border post found it, and does not know yet what it is."
   },
+  "context": {
+    "fr": "Procès-verbal du poste frontière, altitude 5 100 mètres.\n\n« Objet trouvé dans la neige : une caisse métallique, des antennes, une inscription étrangère. L’objet est tiède. Le caporal propose de le garder sous la tente pour la nuit. Les hommes sont contents, c’est la première fois qu’ils ont chaud depuis octobre. »\n\n« Ajout du lendemain : trois hommes ont la nausée. Nous pensons à l’altitude. Nous appellerons la vallée par radio dès que le vent tombera, pour demander à quoi sert cet appareil. »",
+    "en": "Border post report, altitude 5,100 metres.\n\n“Item found in the snow: one metal case, aerials, foreign lettering. The item is warm. The corporal suggests keeping it in the tent overnight. The men are pleased, they haven’t been warm since October.”\n\n“Added the next day: three men feel sick. We put it down to the altitude. We shall radio the valley as soon as the wind drops, to ask what this device is for.”"
+  },
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 31.5 } },
     { "specialist": "sapper", "start": { "level": 0, "x": 3.5, "y": 32 } }

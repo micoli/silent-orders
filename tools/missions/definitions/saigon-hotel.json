@@ -10,6 +10,10 @@
     "fr": "Saïgon, 1966. Un correspondant de presse travaille pour trois agences, dont deux secrètes. Sa pellicule est chambre 12.",
     "en": "Saigon, 1966. A press correspondent works for three agencies, two of them secret. His film is in room 12."
   },
+  "context": {
+    "fr": "Télex d’une rédaction parisienne, Saïgon, 1966.\n\n« POUR CHAMBRE 12. PHOTOS MAGNIFIQUES MAIS POURQUOI TOUJOURS DES PONTS STOP LECTEURS PRÉFÈRENT VISAGES STOP NOTE DE BAR ENCORE REFUSÉE STOP AMITIÉS »\n\nCommentaire du barman : « Il vend la même pellicule trois fois. Aux journaux pour le loyer, aux Américains pour le whisky, aux autres je ne sais pas pourquoi. Il dit que c’est de l’équilibre. Dernièrement il s’assoit dos au mur, et il ne rit plus quand un bouchon saute. »",
+    "en": "Telex from a Paris newsroom, Saigon, 1966.\n\n“FOR ROOM 12. PICTURES SUPERB BUT WHY ALWAYS BRIDGES STOP READERS PREFER FACES STOP BAR BILL REFUSED AGAIN STOP REGARDS”\n\nThe barman’s comment: “He sells the same film three times. To the papers for the rent, to the Americans for the whisky, to the others I don’t know why. He calls it balance. Lately he sits with his back to the wall, and he’s stopped laughing when a cork pops.”"
+  },
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 30 } },
     { "specialist": "spy", "start": { "level": 0, "x": 3.5, "y": 30.5 } }

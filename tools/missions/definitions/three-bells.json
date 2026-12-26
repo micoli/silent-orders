@@ -13,6 +13,10 @@
     "fr": "Sfax, 1943. L’intendance garde les plans du port, et la caserne dort à côté. Trois alarmes, une porte de service, et pas un mécanicien de garde.",
     "en": "Sfax, 1943. The stores hold the plans of the harbour, and the barracks sleep next door. Three alarms, one back door, and no mechanic on duty."
   },
+  "context": {
+    "fr": "Règlement affiché à l’intendance de Sfax, article premier.\n\n« En cas d’intrusion, la sentinelle sonne. Si la première sonnerie est en panne, elle sonne la deuxième. Si la deuxième est en panne, la troisième. La panne des trois sonneries n’est pas prévue. »\n\nAnnotation de l’adjudant : « Le mécanicien est en permission jusqu’à lundi. En son absence, il est interdit aux sonneries de tomber en panne. »",
+    "en": "Regulations posted at the Sfax supply office, article one.\n\n“In case of intrusion the sentry rings the bell. If the first bell is out of order, he rings the second. If the second is out of order, the third. No provision is made for the failure of all three bells.”\n\nNote by the warrant officer: “The mechanic is on leave until Monday. In his absence the bells are forbidden to break down.”"
+  },
   "team": [
     {
       "specialist": "technician",

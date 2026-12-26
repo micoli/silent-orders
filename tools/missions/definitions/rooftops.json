@@ -10,6 +10,10 @@
     "fr": "Une soirée privée, un DJ, un disque dur dans le vestiaire du toit. Personne ne lève les yeux vers l’échelle de secours.",
     "en": "A private party, a DJ, a hard drive in the rooftop cloakroom. Nobody looks up at the fire escape."
   },
+  "context": {
+    "fr": "Invitation reçue par trois cents personnes, et refusée par aucune.\n\n« Ce soir, on monte. Tenue claire, téléphone au vestiaire, prénoms seulement. Le son sera bon, la vue sera meilleure, et rien de tout cela n’aura eu lieu. »\n\nNote de l’espionne : « Au vestiaire, un disque dur dort entre deux manteaux de fourrure, sous le ticket 58. Personne ne regarde le vestiaire. Personne ne regarde l’échelle non plus. Le DJ, lui, regarde tout le monde et ne reconnaît personne. À minuit, il passera quelque chose de très fort. »",
+    "en": "Invitation received by three hundred people, and declined by none.\n\n“Tonight, we go up. Wear something light, phones in the cloakroom, first names only. The sound will be good, the view will be better, and none of it will ever have happened.”\n\nThe spy’s note: “In the cloakroom a hard drive is asleep between two fur coats, under ticket 58. Nobody looks at the cloakroom. Nobody looks at the ladder either. The DJ looks at everyone and recognises no one. At midnight he’ll play something very loud.”"
+  },
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 30 } },
     { "specialist": "spy", "start": { "level": 0, "x": 3.5, "y": 30.5 } }

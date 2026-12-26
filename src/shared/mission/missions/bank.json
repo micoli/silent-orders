@@ -12,6 +12,10 @@
     "fr": "Cette banque blanchit l’argent d’un cartel. Le coffre 214 contient la preuve. Le toit donne sur la salle des serveurs.",
     "en": "This bank launders the money of a cartel. Box 214 holds the proof. The roof opens on the server room."
   },
+  "context": {
+    "fr": "Appel enregistré « à des fins de qualité », agence du centre.\n\n« — Je voudrais déposer neuf mille neuf cents euros.\n— Encore ? C’est la sixième fois ce matin, monsieur.\n— Je suis très économe.\n— Bien sûr. Voulez-vous un reçu ?\n— Surtout pas. »\n\nLe conseiller a été promu le mois suivant. La stagiaire qui avait posé une question a été mutée aux archives. Elle y a trouvé un numéro de coffre, 214, et assez de temps pour réfléchir.",
+    "en": "Call recorded “for quality purposes”, downtown branch.\n\n“— I’d like to deposit nine thousand nine hundred euros.\n— Again? That’s the sixth time this morning, sir.\n— I’m very thrifty.\n— Of course. Would you like a receipt?\n— Certainly not.”\n\nThe adviser was promoted the following month. The trainee who had asked a question was moved to the archives. There she found the number of a deposit box, 214, and plenty of time to think."
+  },
   "par": 150,
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 30 } },

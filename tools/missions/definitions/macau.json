@@ -10,6 +10,10 @@
     "fr": "Macao, 1966. L’or arrive par jonque et repart en lingots neufs. Le changeur garde ses comptes près de la table de jeu.",
     "en": "Macau, 1966. Gold comes by junk and leaves as new ingots. The money changer keeps his accounts near the gaming table."
   },
+  "context": {
+    "fr": "Confidence d’une croupière, Macao, 1966.\n\n« Le lingot n’a pas de mémoire, c’est ce que le changeur aime en lui. Il arrive en bracelets, en dents, en alliances. On le fond derrière la cuisine. Le lendemain il est neuf, il brille, il n’a jamais connu personne. »\n\n« Le changeur mise toujours petit et perd avec le sourire. Il garde ses comptes à portée de main, près de la table, comme un éventail. Un soir, j’ai vu passer une bague que je connaissais. Je n’ai rien dit. J’ai distribué. »",
+    "en": "Confided by a croupier, Macau, 1966.\n\n“Gold has no memory, that’s what the money changer likes about it. It comes in as bracelets, teeth, wedding rings. They melt it down behind the kitchen. Next day it’s new, it shines, it has never known anybody.”\n\n“He always bets small and loses with a smile. He keeps his accounts within reach, by the table, like a fan. One evening I saw a ring go by that I knew. I said nothing. I dealt.”"
+  },
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 32 } },
     { "specialist": "spy", "start": { "level": 0, "x": 3.5, "y": 32.5 } }

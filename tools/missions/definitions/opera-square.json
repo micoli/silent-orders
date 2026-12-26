@@ -10,6 +10,10 @@
     "fr": "Prague, 1968. Les fichiers de la police sont à l’abri dans les archives de l’opéra. La place est vide, et celui qui garde la porte y voit tout venir.",
     "en": "Prague, 1968. The police files are safe in the archives of the opera. The square is empty, and whoever guards the door sees everything coming."
   },
+  "context": {
+    "fr": "Lettre d’un souffleur de l’opéra de Prague, août 1968.\n\n« On ne joue plus. Les décors de Rusalka sont poussés contre le mur et les classeurs de la police ont pris leur place. J’ai lu une étiquette : ma rangée d’orchestre au complet, violons compris. »\n\n« Celui qui garde la porte a une vue superbe, la meilleure place de la maison. Il voit la fontaine, les trois rues, les pigeons. Mais il est éclairé comme un ténor. Et un ténor, monsieur, ne voit jamais la salle. »",
+    "en": "Letter from a prompter at the Prague opera, August 1968.\n\n“We no longer perform. The sets for Rusalka have been pushed against the wall and the police filing cabinets have taken their place. I read one label: my entire orchestra, violins included.”\n\n“The man on the door has a superb view, the best seat in the house. He sees the fountain, the three streets, the pigeons. But he is lit like a tenor. And a tenor, sir, never sees the audience.”"
+  },
   "team": [
     { "specialist": "marksman", "start": { "level": 0, "x": 4, "y": 28 } },
     { "specialist": "infiltrator", "start": { "level": 0, "x": 6.5, "y": 29 } }

@@ -117,6 +117,10 @@ _Avoid_: Forbidden area
 The short film that opens a mission: the map and its briefing, the objectives, the extraction zone, the team.
 _Avoid_: Cutscene, trailer
 
+**Context**:
+A short document of the time enclosed in the file of a mission (a letter, an intercept, a testimony), for the mood only. What the players need to know is in the briefing.
+_Avoid_: Lore, story
+
 **Debrief**:
 The summary shown at the end of a mission, with its medals.
 _Avoid_: Score, stats

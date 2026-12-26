@@ -10,6 +10,10 @@
     "fr": "À vingt heures, la chaîne diffusera un faux. Remplace-le par le silence : le car régie, puis l’original dans la salle de montage.",
     "en": "At eight the channel will air a fake. Replace it with silence: the outside broadcast van, then the original in the editing room."
   },
+  "context": {
+    "fr": "Conducteur du journal de vingt heures, annoté.\n\n« 20 h 00 : générique. 20 h 01 : document exclusif, le ministre avoue. 20 h 04 : réactions. 20 h 09 : météo. »\n\nEn marge, écriture du monteur : le ministre n’a jamais dit ça. Je le sais, j’ai passé six jours à le lui faire dire. Un cil qui tremble, un souffle avant « je regrette », c’est mon plus beau travail. L’original est en salle de montage. Si quelqu’un pouvait nous offrir trois minutes de noir à la place, je crois que je recommencerais à dormir.",
+    "en": "Running order for the eight o’clock news, annotated.\n\n“20.00: titles. 20.01: exclusive footage, the minister confesses. 20.04: reactions. 20.09: weather.”\n\nIn the margin, the editor’s handwriting: “The minister never said that. I know, I spent six days making him say it. One trembling eyelash, one breath before ‘I regret’: it’s the finest thing I’ve ever done. The original is in the edit suite. If somebody could give us three minutes of black instead, I think I’d start sleeping again.”"
+  },
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 30 } },
     { "specialist": "sapper", "start": { "level": 0, "x": 3.5, "y": 30.5 } }

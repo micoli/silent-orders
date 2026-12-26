@@ -12,6 +12,10 @@
     "fr": "Une usine d’éoliennes sert de façade à une fonderie de coques de missile. Les pales alignées valent toutes les haies du monde.",
     "en": "A wind turbine factory fronts for a foundry of missile casings. The rows of blades are worth any hedge."
   },
+  "context": {
+    "fr": "Visite guidée de l’usine, enregistrée par un écolier.\n\n« — Ici, on fabrique les pales qui feront tourner le monde de demain ! Des questions ?\n— Pourquoi celle-là n’est pas plate ?\n— C’est… un prototype.\n— Elle ressemble à une fusée.\n— La visite continue par la boutique ! »\n\nLa maîtresse a rendu l’enregistrement avec un 18 sur 20, puis elle l’a écouté une deuxième fois. C’est elle qui nous a écrit.",
+    "en": "Factory tour, recorded by a schoolboy.\n\n“— This is where we make the blades that will turn the world of tomorrow! Any questions?\n— Why isn’t that one flat?\n— It’s… a prototype.\n— It looks like a rocket.\n— And now, let’s continue to the gift shop!”\n\nThe teacher gave the recording top marks, and then she listened to it a second time. She is the one who wrote to us."
+  },
   "par": 150,
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 32.5 } },

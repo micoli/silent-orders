@@ -10,6 +10,10 @@
     "fr": "Buenos Aires, 1955. Un diplomate danse mal et parle trop. Son magnétophone est resté dans la loge.",
     "en": "Buenos Aires, 1955. A diplomat dances badly and talks too much. His tape recorder stayed in the dressing room."
   },
+  "context": {
+    "fr": "Souvenir du bandonéoniste, Buenos Aires.\n\n« Il vient tous les jeudis. Il marche sur les pieds des dames et leur raconte la politique étrangère de son pays. Elles rient, elles ont mal, elles retiennent tout. »\n\n« Ces derniers temps, il pose un magnétophone dans sa loge. Il dit que c’est pour l’orchestre. J’ai joué faux exprès pendant tout un morceau : il ne m’a rien reproché. Alors j’ai compris qu’il enregistrait les autres tables. »",
+    "en": "The bandoneon player remembers, Buenos Aires.\n\n“He comes every Thursday. He treads on the ladies’ feet and tells them all about his country’s foreign policy. They laugh, they ache, they remember everything.”\n\n“Lately he has been leaving a tape recorder in his box. For the orchestra, he says. I played out of tune on purpose for one whole number: he never complained. That’s when I understood he was recording the other tables.”"
+  },
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 28.3 } },
     { "specialist": "spy", "start": { "level": 0, "x": 3.5, "y": 28.5 } }

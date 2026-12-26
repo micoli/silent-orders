@@ -12,6 +12,10 @@
     "fr": "Mer du Nord, aujourd’hui. La salle de contrôle du terminal garde la trace de chaque cargaison fantôme. La passerelle est filmée. La mer, non.",
     "en": "North Sea, today. The control room of the terminal keeps a record of every ghost cargo. The walkway is on camera. The sea is not."
   },
+  "context": {
+    "fr": "Appel VHF, canal 16, mer du Nord.\n\n« — Pétrolier non identifié, ici le terminal. Votre transpondeur est éteint.\n— Il est en panne.\n— Comme la semaine dernière ?\n— C’est une panne régulière.\n— Reçu. Votre place habituelle est libre. »\n\nUn pêcheur écoutait. Il a noté onze pannes en deux mois, et onze navires qui flottaient plus haut en repartant. Il dit que tout est filmé là-dessus, sauf la mer. La mer, ils pensent qu’elle est à eux.",
+    "en": "VHF call, channel 16, North Sea.\n\n“— Unidentified tanker, this is the terminal. Your transponder is off.\n— It’s broken.\n— Like last week?\n— It breaks down very regularly.\n— Copy. Your usual berth is free.”\n\nA fisherman was listening. He has logged eleven breakdowns in two months, and eleven ships riding higher on their way out. He says everything out there is filmed except the sea. The sea, they think they own."
+  },
   "par": 240,
   "team": [
     { "specialist": "diver", "start": { "level": 0, "x": 4, "y": 27 } },

@@ -12,6 +12,10 @@
     "fr": "Bornéo, 1943. Les prisonniers ont besoin d’un signe et le projecteur, d’une panne. Entre, montre-toi au baraquement, coupe le courant.",
     "en": "Borneo, 1943. The prisoners need a sign, and the searchlight a failure. Get in, show yourself at the hut, cut the power."
   },
+  "context": {
+    "fr": "Mots grattés sur l’envers d’une gamelle, sortie du camp par un cuisinier.\n\n« Nous sommes encore cent douze. Nous ne savons plus le mois. Certains disent que la guerre est finie et qu’on a oublié de nous prévenir. D’autres disent qu’on nous a oubliés tout court. »\n\n« Le projecteur passe toutes les nuits sur les lits. On apprend à dormir par morceaux. Si quelqu’un lit ceci, qu’il vienne, même une minute, même sans rien. Que l’un de nous puisse dire aux autres : je les ai vus. »",
+    "en": "Words scratched on the bottom of a mess tin, smuggled out of the camp by a cook.\n\n“There are still a hundred and twelve of us. We have lost track of the month. Some say the war is over and somebody forgot to tell us. Others say we have simply been forgotten.”\n\n“The searchlight goes over the beds every night. You learn to sleep in pieces. If anyone reads this, let them come, even for a minute, even empty-handed. So that one of us can tell the others: I saw them.”"
+  },
   "par": 210,
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 34 } },

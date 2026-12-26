@@ -12,6 +12,10 @@
     "fr": "Maracaibo, 1963. Une compagnie paie des hommes pour incendier ses concurrents. Prends le contrat dans la baraque du chef.",
     "en": "Maracaibo, 1963. A company pays men to burn its competitors. Take the contract from the boss’s cabin."
   },
+  "context": {
+    "fr": "Contrat verbal, enregistré à l’insu des deux parties.\n\n« — Trois puits, trois incendies. Vous signez ici.\n— Vous voulez un contrat pour ça ?\n— La compagnie veut un contrat pour tout. Il y a même une clause en cas de pluie. »\n\n« Le chef a gardé son exemplaire dans la baraque, sous une bouteille. Il dit que c’est son assurance vie. Un foreur est mort dans le dernier feu. Il avait vingt ans et il venait de demander une avance pour un costume de mariage. »",
+    "en": "Verbal agreement, recorded without the knowledge of either party.\n\n“— Three wells, three fires. Sign here.\n— You want a contract for that?\n— The company wants a contract for everything. There’s even a clause in case of rain.”\n\n“The boss kept his copy in the hut, under a bottle. He calls it his life insurance. A driller died in the last fire. He was twenty, and he had just asked for an advance to buy a wedding suit.”"
+  },
   "par": 180,
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 29.5 } },

@@ -12,6 +12,10 @@
     "fr": "Le négociateur dort au second et son portable, jamais loin. Trois étages, un ascenseur en panne, une échelle de service.",
     "en": "The negotiator sleeps on the second floor, his laptop never far. Three floors, a broken lift, a service ladder."
   },
+  "context": {
+    "fr": "Demandes particulières de la suite 21, relevées par la réception.\n\n« Rideaux tirés. Deux oreillers fermes. Aucun ménage. Une chaise contre la porte, côté couloir et côté chambre. Réveil à six heures, sans parler. L’ascenseur est en panne : le client dit que c’est très bien comme ça. »\n\nIl négocie la paix d’un côté et vend les cartes de l’autre. La femme de chambre l’a entendu, au téléphone, promettre la même vallée à deux personnes. Il dort bien. C’est ce qui l’a le plus choquée.",
+    "en": "Special requests for suite 21, as noted by reception.\n\n“Curtains drawn. Two firm pillows. No housekeeping. A chair against the door, both sides. Wake-up knock at six, no talking. The lift is out of order: the guest says that suits him perfectly.”\n\nHe negotiates peace with one hand and sells the maps with the other. The chambermaid heard him on the phone, promising the same valley to two different people. He sleeps soundly. That was what shocked her most."
+  },
   "par": 150,
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 32 } },

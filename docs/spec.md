@@ -137,6 +137,8 @@ The training yard can be watched before it is played: **Show me** plays a perfec
 
 ## Introduction
 
+The file of a mission encloses its context: a letter, an intercept or a testimony of two to four paragraphs, for the mood only. Nothing the players need is only there.
+
 A mission that has not been started opens with a short film, made from its file: the whole map while the briefing is typed, up to three objectives that have a place (the required ones first), the extraction zone, then the team. A tap, `Enter`, `Space` or the right arrow goes to the next shot; `Escape` or the button skips it all. It is not shown again when restarting, after the demonstration, or while trying a mission from the editor. With several players everyone has their own, which is safe since nobody notices a specialist who is waiting. The camera cuts instead of moving for those who asked their device for less motion.
 
 ## Look of the interface

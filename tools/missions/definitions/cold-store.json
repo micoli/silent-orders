@@ -10,6 +10,10 @@
     "fr": "Des vaccins détournés attendent d’être revendus dix fois leur prix. Le froid garde tout, même les secrets.",
     "en": "Diverted vaccines wait to be sold at ten times their price. The cold keeps everything, secrets too."
   },
+  "context": {
+    "fr": "Conversation chiffrée, saisie sur le téléphone d’un intermédiaire.\n\n« — Combien de doses ?\n— Quarante mille.\n— Et l’hôpital qui les attendait ?\n— Il attend toujours. C’est ce qui fait monter le prix. »\n\nL’intérimaire de nuit, lui, a vu les étiquettes : un nom de clinique, un nom de pays, un dessin d’enfant collé par quelqu’un qui croyait bien faire. Il a pris une photo, les doigts gelés. Elle est floue. On lit quand même « merci ».",
+    "en": "Encrypted chat, seized from a middleman’s phone.\n\n“— How many doses?\n— Forty thousand.\n— And the hospital that was expecting them?\n— Still expecting them. That’s what pushes the price up.”\n\nThe night temp saw the labels: the name of a clinic, the name of a country, a child’s drawing stuck on by someone who meant well. He took a photo with frozen fingers. It’s blurred. You can still read “thank you”."
+  },
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 30 } },
     { "specialist": "spy", "start": { "level": 0, "x": 3.5, "y": 30.5 } }

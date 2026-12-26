@@ -10,6 +10,10 @@
     "fr": "Cuba, octobre 1962. Le monde retient son souffle et toi, ta respiration. Photographies, codes, radar, ogive : chaque preuve compte, et la dernière part à l’aube.",
     "en": "Cuba, October 1962. The world holds its breath, and so do you. Photographs, codes, radar, warhead: every piece of evidence counts, and the last one leaves at dawn."
   },
+  "context": {
+    "fr": "Quatre voix, une même nuit d’octobre 1962.\n\nUn analyste, à Washington : « J’ai agrandi la photo jusqu’à ne plus voir que du grain. Le président m’a demandé si j’étais sûr. J’ai dit oui. Je suis rentré chez moi, et j’ai regardé dormir mes enfants. »\n\nUn lieutenant, à San Cristóbal : « Les ordres de tir sont dans une enveloppe. L’enveloppe est dans un coffre. Le coffre est à deux mètres de mon lit. Je ne dors plus de ce côté-là. »\n\nNotre agent, sur sa dernière bande : « Je cache ceci et je pars vers le moulin. Si l’on m’a pris, écoutez jusqu’au bout. Le bruit de fond, ce ne sont pas des grillons. »",
+    "en": "Four voices, one night in October 1962.\n\nAn analyst, in Washington: “I enlarged the photograph until there was nothing left but grain. The president asked me if I was sure. I said yes. I went home and watched my children sleep.”\n\nA lieutenant, at San Cristóbal: “The firing orders are in an envelope. The envelope is in a safe. The safe is two metres from my bed. I’ve stopped sleeping on that side.”\n\nOur agent, on his last tape: “I’m hiding this and heading for the mill. If they have caught me, listen to the end. That noise in the background isn’t crickets.”"
+  },
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 3 } },
     { "specialist": "spy", "start": { "level": 0, "x": 3.5, "y": 2.5 } },

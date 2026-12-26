@@ -12,6 +12,10 @@
     "fr": "Une crête de béton large de trois pas, deux turbines au bout, et de l’eau des deux côtés. Il n’y a qu’un chemin, et ils le surveillent.",
     "en": "A concrete crest three steps wide, two turbines at the far end and water on both sides. There is only one way, and they watch it."
   },
+  "context": {
+    "fr": "Exposé d’un ingénieur hydraulicien, devant une maquette en plâtre.\n\n« Je l’ai dessiné. J’ai passé six ans à le rendre indestructible, et j’ai le regret de vous dire que j’ai réussi. Oubliez le mur. Les bombes lui feront des confettis. »\n\n« Mais un barrage sans turbines, messieurs, c’est un lac avec des prétentions. Elles sont deux, au bout de la crête. La crête fait trois pas de large. Je le sais, je l’ai voulue étroite, pour l’élégance. Je vous présente mes excuses. »",
+    "en": "Talk given by a hydraulic engineer beside a plaster model.\n\n“I designed it. I spent six years making it indestructible, and I regret to tell you I succeeded. Forget the wall. Bombs will only make confetti of it.”\n\n“But a dam without turbines, gentlemen, is a lake with ambitions. There are two of them, at the end of the crest. The crest is three paces wide. I know: I wanted it narrow, for elegance. You have my apologies.”"
+  },
   "par": 600,
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 3, "y": 6 } },

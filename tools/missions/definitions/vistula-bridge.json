@@ -13,6 +13,10 @@
     "fr": "Pologne, 1943. Le carnet du chiffre dort au poste, de l’autre côté du seul pont. Une sentinelle le tient sous son regard. D’ici, un bon fusil la touche.",
     "en": "Poland, 1943. The codebook sleeps in the guard post, across the only bridge. One sentry never takes his eyes off it. From here, a good rifle can reach him."
   },
+  "context": {
+    "fr": "Message d’un passeur de la Vistule, appris par cœur et récité à Varsovie.\n\n« Le pont est vieux, il parle. Chaque planche a sa note, et la sentinelle les connaît toutes. Mon cousin a voulu passer de nuit, en chaussettes. Il a fait onze pas. »\n\n« L’homme du pont ne boit pas, ne fume pas, ne s’assoit pas. Mais il ne regarde que le pont. La berge d’en face, il l’a rayée du monde. Trouvez quelqu’un qui sache tirer de loin, et qui sache attendre. »",
+    "en": "Message from a Vistula ferryman, learnt by heart and recited in Warsaw.\n\n“The bridge is old and it talks. Every plank has its own note, and the sentry knows them all. My cousin tried it one night in his socks. He got eleven steps.”\n\n“The man on the bridge doesn’t drink, doesn’t smoke, doesn’t sit. But the bridge is all he looks at. The far bank has dropped off his map of the world. Find someone who can shoot from a long way off, and who can wait.”"
+  },
   "team": [
     {
       "specialist": "marksman",

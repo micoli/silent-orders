@@ -13,6 +13,10 @@
     "fr": "Alpes, aujourd’hui. Un relais privé écoute les téléphones de la vallée. Un drone tourne au-dessus de la porte. Il ne se répare pas en vol.",
     "en": "The Alps, today. A private relay listens to the phones of the valley. A drone circles over its door. It cannot be mended in flight."
   },
+  "context": {
+    "fr": "Message vocal d’une aubergiste de la vallée, laissé à son fils.\n\n« Je t’appelle du fixe, parce que le portable, je n’ai plus confiance. Hier j’ai dit à ta tante que j’avais mal au genou. Ce matin, trois publicités pour des genouillères. Bon. Mais on m’a aussi demandé des nouvelles du maire, dont je n’avais parlé qu’à elle. »\n\n« C’est cette antenne, là-haut. Le drone tourne devant la porte toute la journée, comme un gros frelon. Les choucas l’attaquent. Pour l’instant, c’est lui qui gagne. »",
+    "en": "Voicemail from an innkeeper in the valley to her son.\n\n“I’m calling from the landline, because I don’t trust the mobile any more. Yesterday I told your aunt my knee hurt. This morning, three adverts for knee supports. Fine. But somebody also asked me about the mayor, and I’d only mentioned him to her.”\n\n“It’s that mast up there. The drone goes round in front of the door all day like a fat hornet. The jackdaws attack it. So far, it’s winning.”"
+  },
   "team": [
     {
       "specialist": "marksman",

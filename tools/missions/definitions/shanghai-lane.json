@@ -10,6 +10,10 @@
     "fr": "Shanghai, 1943. L’imprimerie clandestine est encerclée et la presse sert maintenant l’ennemi. Récupère les plaques avant l’aube.",
     "en": "Shanghai, 1943. The secret print shop is surrounded and its press now serves the enemy. Recover the plates before dawn."
   },
+  "context": {
+    "fr": "Dernier message de l’imprimerie, glissé dans un paquet de nouilles.\n\n« Ils n’ont pas cassé la presse. Nous l’espérions presque. Ils ont gardé nos plaques, notre papier, notre encre, et même nos fautes de frappe, pour que le quartier croie encore nous lire. »\n\n« Hier, notre journal a annoncé une réunion que nous n’avons jamais convoquée. Le vieux Shen y est allé. Reprenez les plaques avant l’édition de demain. Un journal qui ment avec notre voix tue mieux qu’un fusil. »",
+    "en": "Last message from the print shop, slipped into a packet of noodles.\n\n“They didn’t smash the press. We almost hoped they would. They kept our plates, our paper, our ink, even our misprints, so that the neighbourhood would think it was still reading us.”\n\n“Yesterday our paper announced a meeting we never called. Old Shen went. Take the plates back before tomorrow’s edition. A newspaper that lies in our voice kills better than a rifle.”"
+  },
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 1.5, "y": 29 } },
     { "specialist": "spy", "start": { "level": 0, "x": 2.5, "y": 30 } }

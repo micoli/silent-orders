@@ -10,6 +10,10 @@
     "fr": "Une chaîne automobile monte des drones, la nuit seulement. Prends le programme des robots dans la salle de contrôle.",
     "en": "A car assembly line builds drones, at night only. Take the program of the robots from the control room."
   },
+  "context": {
+    "fr": "Courriel d’un automaticien de la chaîne B, resté dans les brouillons.\n\n« Bonjour à tous, petite question bête. Le jour, mes robots posent quatorze mille points de soudure par véhicule. La nuit, ils en posent soixante, sur quelque chose qui ne fait pas la taille d’une voiture. Qui a chargé ce programme ? »\n\n« J’ai demandé au chef. Il m’a dit que la nuit, les robots s’entraînent. J’ai demandé à quoi. Je suis en vacances à partir de demain, apparemment. »",
+    "en": "Email from a line B automation engineer, never sent.\n\n“Hello everyone, silly little question. By day my robots make fourteen thousand welds per vehicle. By night they make sixty, on something that isn’t the size of a car. Who loaded that program?”\n\n“I asked my manager. He said the robots practise at night. I asked what for. I’m on holiday from tomorrow, apparently.”"
+  },
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 32 } },
     { "specialist": "spy", "start": { "level": 0, "x": 3.5, "y": 32.5 } }

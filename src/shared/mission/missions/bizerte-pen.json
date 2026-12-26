@@ -12,6 +12,10 @@
     "fr": "Bizerte, 1943. Un sous-marin charge ses torpilles avant l’aube. Deux grues, un quai, et très peu d’ombre.",
     "en": "Bizerte, 1943. A submarine loads its torpedoes before dawn. Two cranes, one quay and very little shade."
   },
+  "context": {
+    "fr": "Journal d’un docker réquisitionné, port de Bizerte.\n\n« On nous fait porter les torpilles en silence, comme des cercueils. Un marin a peint un nom de femme sur l’une d’elles. Il a demandé pardon à je ne sais qui avant de refermer la caisse. »\n\n« Le commandant veut appareiller avant le jour. Il regarde sa montre, puis les grues, puis encore sa montre. Il a fait allumer tout ce qui éclaire. Sur ce quai, ce soir, même les rats ont une ombre et la surveillent. »",
+    "en": "Diary of a conscripted docker, port of Bizerte.\n\n“They have us carry the torpedoes in silence, like coffins. A sailor has painted a woman’s name on one. He asked somebody’s forgiveness, I don’t know whose, before they closed the crate.”\n\n“The captain wants to sail before daylight. He looks at his watch, then the cranes, then his watch again. He’s had every lamp lit. On this quay tonight even the rats have a shadow, and they keep an eye on it.”"
+  },
   "par": 120,
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 30 } },

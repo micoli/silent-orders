@@ -12,6 +12,10 @@
     "fr": "Une microbrasserie très macro : sa comptabilité passe par onze pays. Le grand livre est au-dessus des cuves.",
     "en": "A microbrewery with macro habits: its accounts go through eleven countries. The ledger is above the vats."
   },
+  "context": {
+    "fr": "Étiquette de la cuvée spéciale, et ce qu’elle cache.\n\n« La Offshore. Blonde de caractère, passée par onze pays avant d’arriver dans votre verre. Notes d’agrumes, longue en bouche, aucune amertume fiscale. »\n\nLe brasseur trouve ça drôle. Il l’a fait imprimer. D’après la serveuse, le patron vend en un an plus de bière que la ville n’en pourrait boire en dix, et il n’a que trois tables. Le grand livre est au-dessus des cuves, là où montent la chaleur et, parfois, le chat.",
+    "en": "Label of the special brew, and what lies behind it.\n\n“The Offshore. A blonde with character, by way of eleven countries before it reaches your glass. Citrus notes, long finish, no taxing bitterness.”\n\nThe brewer thinks it’s funny. He had it printed. According to the waitress, the boss sells more beer in a year than the town could drink in ten, and he has three tables. The ledger is above the vats, where the heat goes up and, now and then, the cat."
+  },
   "par": 210,
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 30 } },

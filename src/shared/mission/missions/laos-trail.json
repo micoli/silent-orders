@@ -12,6 +12,10 @@
     "fr": "Laos, 1969. Une route que personne n’a dessinée sur les cartes. Compte les camions, détruis la réserve, ne laisse pas de traces.",
     "en": "Laos, 1969. A road nobody drew on the maps. Count the trucks, destroy the dump, leave no trace."
   },
+  "context": {
+    "fr": "Rapport d’un guide hmong, transmis par un pilote qui n’était pas là.\n\n« Tu regardes d’en haut, tu vois des arbres. Tu regardes d’en bas, tu vois une route. Ils attachent les branches ensemble au-dessus des camions. Quand une bombe fait un trou, ils mettent un nouvel arbre avant le matin. »\n\n« Mon fils a compté soixante camions en une nuit, puis il s’est endormi. À la réserve, ça sent l’essence et le riz. Compte bien, parle peu, et remets les feuilles où tu les as prises. Ils savent lire les feuilles. »",
+    "en": "Report from a Hmong guide, passed on by a pilot who was never there.\n\n“Look from above, you see trees. Look from below, you see a road. They tie the branches together over the trucks. When a bomb makes a hole, they put in a new tree before morning.”\n\n“My son counted sixty trucks in one night, and then he fell asleep. At the store it smells of petrol and rice. Count well, say little, and put the leaves back where you found them. They know how to read leaves.”"
+  },
   "par": 150,
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 29.5 } },

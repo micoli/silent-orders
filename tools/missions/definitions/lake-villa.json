@@ -13,6 +13,10 @@
     "fr": "Lac de Côme, 1961. Le banquier de l’Organisation ne quitte plus son île. On y vient en vedette, sur invitation. Ou à la nage.",
     "en": "Lake Como, 1961. The banker of the Organisation never leaves his island. Guests come by motorboat, when invited. Others can swim."
   },
+  "context": {
+    "fr": "Consignes du majordome aux nouveaux domestiques de l’île.\n\n« Monsieur ne reçoit personne sans carton. Monsieur ne descend plus au village. Monsieur fait goûter son café. Si l’on vous demande la profession de Monsieur, il est dans les chiffres. »\n\n« Les invités arrivent en vedette, par le ponton, et sont fouillés avec courtoisie. Le reste du rivage n’est pas gardé : l’eau du lac est à douze degrés, et Monsieur tient pour impossible ce qui est désagréable. »",
+    "en": "The butler’s instructions to new staff on the island.\n\n“Sir receives nobody without a card. Sir no longer goes down to the village. Sir has his coffee tasted. If you are asked what Sir does for a living, he is in figures.”\n\n“Guests come by launch, to the landing stage, and are searched with courtesy. The rest of the shore is not guarded: the lake is at twelve degrees, and Sir considers anything unpleasant to be impossible.”"
+  },
   "team": [
     {
       "specialist": "diver",

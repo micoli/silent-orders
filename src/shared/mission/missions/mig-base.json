@@ -12,6 +12,10 @@
     "fr": "Nord-Vietnam, 1967. Un modèle inconnu est arrivé en caisses. Il est remonté depuis ce matin.",
     "en": "North Vietnam, 1967. An unknown model arrived in crates. It has been assembled since this morning."
   },
+  "context": {
+    "fr": "Débriefing d’un pilote, transcription partielle, 1967.\n\n« — Décrivez l’appareil.\n— Je ne peux pas.\n— Vous l’avez vu ?\n— J’ai vu l’endroit où il venait d’être. Trois fois. »\n\n« Selon nos sources, les caisses sont arrivées par rail avec deux ingénieurs et une notice de quatre cents pages, que les mécaniciens de Kép traduisent au fur et à mesure. Ils en étaient ce matin au chapitre “premier vol”. »",
+    "en": "Pilot debriefing, partial transcript, 1967.\n\n“— Describe the aircraft.\n— I can’t.\n— Did you see it?\n— I saw the place it had just been. Three times.”\n\n“Our sources say the crates came by rail with two engineers and a four-hundred-page manual, which the mechanics at Kep are translating as they go. This morning they had reached the chapter called ‘First flight’.”"
+  },
   "par": 150,
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 33.5 } },

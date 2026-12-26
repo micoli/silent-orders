@@ -73,6 +73,7 @@ aside {
 button,
 select,
 input,
+textarea,
 .import {
   font: inherit;
   color: inherit;
@@ -109,6 +110,10 @@ aside label {
 aside label input,
 aside label select {
   width: 150px;
+}
+aside label textarea {
+  width: 100%;
+  min-width: 0;
 }
 h3,
 h4 {

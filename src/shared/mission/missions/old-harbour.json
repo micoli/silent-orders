@@ -12,6 +12,10 @@
     "fr": "Une ville portuaire achetée en une nuit : la banque, le journal, la police, l’hôtel. Remonte le fil de l’argent, d’immeuble en immeuble, jusqu’au yacht.",
     "en": "A harbour city bought in one night: the bank, the newspaper, the police, the hotel. Follow the money from building to building, up to the yacht."
   },
+  "context": {
+    "fr": "Dernier éditorial du journal local, composé puis censuré.\n\n« Lundi, un homme a acheté la banque. Mardi, il a acheté l’hôtel, avec l’argent de la banque. Mercredi, il a offert des voitures neuves à la police. Jeudi, il a acheté ce journal, et l’on m’a demandé d’écrire sur le festival de la sardine. »\n\n« Je connais bien la sardine. Elle nage en banc, elle brille, et elle croit que la lumière au-dessus d’elle est le soleil, alors que c’est un lamparo. »\n\n« Le barman du yacht-club note tout dans un carnet, les pourboires et les visages. Le comptable a perdu le sommeil et bientôt sa clé. Tirez sur le fil. Il sort de la banque et il finit sur l’eau. »",
+    "en": "The local paper’s last editorial, typeset and then censored.\n\n“On Monday a man bought the bank. On Tuesday he bought the hotel, with the bank’s money. On Wednesday he presented the police with new cars. On Thursday he bought this newspaper, and I was asked to write about the sardine festival.”\n\n“I know the sardine well. It swims in shoals, it glitters, and it takes the light above it for the sun, when it is a fisherman’s lamp.”\n\n“The barman at the yacht club writes everything down in a notebook, tips and faces. The accountant has lost his sleep and will soon lose his key. Pull on the thread. It starts at the bank and it ends on the water.”"
+  },
   "par": 630,
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 54 } },

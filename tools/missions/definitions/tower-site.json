@@ -10,6 +10,10 @@
     "fr": "Le béton de cette tour ne tiendra pas dix ans, et le promoteur le sait. Prends le rapport caché dans l’algeco.",
     "en": "The concrete of this tower will not last ten years, and the developer knows. Take the report hidden in the site office."
   },
+  "context": {
+    "fr": "Compte rendu de chantier, version non diffusée.\n\n« Point 1 : la grue est en avance. Point 2 : le béton aussi, il se fissure déjà. Le promoteur demande qu’on parle de “patine”. Point 3 : l’ingénieure qui a écrit le rapport ne fait plus partie du projet. Point 4 : les appartements témoins sont tous vendus. »\n\nGriffonné au dos par le chef de chantier : « Elle avait raison. Son rapport est dans l’algeco, je n’ai pas pu le jeter. Ma fille cherche un logement dans le quartier. »",
+    "en": "Site meeting minutes, uncirculated version.\n\n“Item 1: the crane is ahead of schedule. Item 2: so is the concrete, it’s cracking already. The developer would like us to call it ‘patina’. Item 3: the engineer who wrote the report is no longer on the project. Item 4: the show flats have all been sold.”\n\nScribbled on the back by the site manager: “She was right. Her report is in the site cabin, I couldn’t bring myself to throw it out. My daughter is looking for a flat in the area.”"
+  },
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 33 } },
     { "specialist": "sapper", "start": { "level": 0, "x": 3, "y": 28.8 } }

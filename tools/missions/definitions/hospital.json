@@ -10,6 +10,10 @@
     "fr": "Un lanceur d’alerte est soigné sous bonne garde. Passe le voir, puis prends l’échantillon que le laboratoire veut perdre.",
     "en": "A whistleblower is treated under close guard. See him, then take the sample the laboratory wants to lose."
   },
+  "context": {
+    "fr": "Mot écrit sur un plateau-repas, hôpital Saint-Luc.\n\n« Ils disent que les deux hommes devant ma chambre me protègent. Ils ne tournent jamais le dos au couloir, c’est vrai. Ils ne tournent jamais le dos à moi non plus. »\n\n« L’infirmière de nuit parle bas et change les fleurs trop souvent. Elle m’a appris que mon analyse avait été “égarée”, puis que le laboratoire n’avait jamais rien reçu. L’échantillon est toujours dans leur frigo, elle l’a vu. Venez. J’ai besoin de voir un visage qui n’a pas de badge. »",
+    "en": "Note written on a meal tray, St Luke’s hospital.\n\n“They say the two men outside my room are there to protect me. It’s true they never turn their backs on the corridor. They never turn their backs on me either.”\n\n“The night nurse speaks softly and changes the flowers too often. She told me my test had been ‘mislaid’, then that the lab had never received a thing. The sample is still in their fridge, she has seen it. Come. I need to see a face that isn’t wearing a badge.”"
+  },
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 32 } },
     { "specialist": "spy", "start": { "level": 0, "x": 3.5, "y": 32.5 } }

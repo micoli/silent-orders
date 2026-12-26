@@ -12,6 +12,10 @@
     "fr": "Sahel, 2025. Trois drones, un centre de pilotage, quatorze gardes et du sable à perte de vue. Prenez le disque avant que tout ne brûle.",
     "en": "Sahel, 2025. Three drones, one control centre, fourteen guards and sand as far as the eye can see. Take the disk before it all burns."
   },
+  "context": {
+    "fr": "Transcription d’une session de pilotage, Sahel, 2025.\n\n« — J’ai six personnes autour d’un puits.\n— Armées ?\n— Elles ont des bâtons.\n— Des bâtons ou des fusils ?\n— Elles ont aussi des chèvres.\n— Restez en observation. »\n\nVingt minutes de silence. Puis le pilote, micro ouvert sans le savoir : « Il y en a un qui nous fait signe. »\n\nLe disque contient mille deux cents heures comme celle-ci. Certaines finissent moins bien. Quelqu’un, au centre, a demandé qu’on l’efface vendredi.",
+    "en": "Transcript of a piloting session, Sahel, 2025.\n\n“— I have six people round a well.\n— Armed?\n— They’ve got sticks.\n— Sticks or rifles?\n— They’ve also got goats.\n— Maintain observation.”\n\nTwenty minutes of silence. Then the pilot, unaware his microphone was open: “One of them is waving at us.”\n\nThe disk holds twelve hundred hours like this one. Some of them end less well. Somebody at the centre has asked for it to be wiped on Friday."
+  },
   "par": 960,
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 4, "y": 44 } },

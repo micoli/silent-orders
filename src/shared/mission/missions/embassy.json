@@ -7,6 +7,10 @@
     "fr": "Vienne, 1956. Le livre de codes dort au premier étage de l’ambassade. Le lierre de la façade est monte jusqu’à une fenêtre ouverte.",
     "en": "Vienna, 1956. The codebook sleeps on the first floor of the embassy. The ivy on the east front climbs to an open window."
   },
+  "context": {
+    "fr": "Rapport du jardinier de l’ambassade, Vienne, novembre 1956.\n\n« J’avais demandé deux fois la permission de tailler le lierre. On m’a répondu que la façade était plus élégante ainsi, et que la question était close. La fenêtre du premier, elle, ne l’est pas : le chiffreur fume et son supérieur déteste l’odeur. »\n\n« Depuis Budapest, les lampes restent allumées toute la nuit. Il arrive des gens avec une valise, et des valises sans les gens. Le livre de codes ne quitte pas l’étage. Le chiffreur dit qu’il en rêve en colonnes de cinq. »",
+    "en": "The embassy gardener’s report, Vienna, November 1956.\n\n“Twice I asked permission to cut back the ivy. I was told the front was more elegant that way and the matter was closed. The first-floor window isn’t: the cipher clerk smokes, and his superior can’t stand the smell.”\n\n“Since Budapest the lamps burn all night. People arrive with a suitcase, and suitcases arrive without people. The code book never leaves that floor. The clerk says he dreams of it, in groups of five.”"
+  },
   "levels": [
     {
       "floors": [],

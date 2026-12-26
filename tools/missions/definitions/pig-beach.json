@@ -10,6 +10,10 @@
     "fr": "Côte sud de Cuba, 1961. Une balise doit s’éteindre à minuit, sans quoi la flottille est attendue.",
     "en": "Southern coast of Cuba, 1961. A beacon must go dark at midnight, or the flotilla is expected."
   },
+  "context": {
+    "fr": "Conversation radio captée au large, avril 1961.\n\n« — Tu vois la lumière ?\n— Je vois une lumière.\n— C’est la bonne ?\n— On m’a dit qu’il n’y en aurait qu’une. Si elle brille encore à minuit, on y va. Si elle est éteinte, on rentre. »\n\nLong silence, bruit de moteur, puis la même voix, plus jeune qu’on ne l’aurait cru : « Moi, j’aimerais bien qu’elle soit éteinte. »",
+    "en": "Radio conversation picked up offshore, April 1961.\n\n“— Can you see the light?\n— I can see a light.\n— Is it the right one?\n— They told me there’d only be one. If it’s still burning at midnight, we go in. If it’s out, we go home.”\n\nA long silence, engine noise, then the same voice, younger than you’d have thought: “Me, I wouldn’t mind if it was out.”"
+  },
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 2 } },
     { "specialist": "sapper", "start": { "level": 0, "x": 3.5, "y": 1.5 } }

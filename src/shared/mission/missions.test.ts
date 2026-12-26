@@ -7,6 +7,13 @@ it.each(ERAS)('numbers the missions of %s one after the other', (era) => {
   expect(numbered.map(numberInEra)).toEqual(numbered.map((_, i) => i + 1))
 })
 
+it.each(MISSIONS)('encloses a context of two to four paragraphs in $id', ({ context }) => {
+  const [fr, en] = [context?.fr, context?.en].map((text) => text?.split('\n\n').length)
+  expect(fr).toBeGreaterThanOrEqual(2)
+  expect(fr).toBeLessThanOrEqual(4)
+  expect(en).toBe(fr)
+})
+
 it('gives no number to the training yard', () => {
   expect(numberInEra(TRAINING_YARD)).toBe(0)
 })

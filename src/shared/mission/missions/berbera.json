@@ -12,6 +12,10 @@
     "fr": "Somalie, 1977. Les alliances changent cette semaine ; le radar, lui, n’a pas encore choisi. Décide pour lui.",
     "en": "Somalia, 1977. Alliances change this week; the radar has not chosen yet. Decide for it."
   },
+  "context": {
+    "fr": "Dépêche d’un attaché militaire, Berbera, 1977.\n\n« Lundi, les conseillers jouaient au volley avec les officiers. Mercredi, ils ne se saluaient plus. Aujourd’hui, ils font leurs valises, et chaque camp prétend que le radar lui appartient. »\n\n« L’opérateur continue son service. Je lui ai demandé pour qui. Il a haussé les épaules : “Pour l’écran, monsieur. L’écran ne change pas d’avis.” D’ici vendredi, quelqu’un aura les codes et la vue sur tout le golfe. J’aimerais autant que ce soit personne. »",
+    "en": "Dispatch from a military attaché, Berbera, 1977.\n\n“On Monday the advisers were playing volleyball with the officers. By Wednesday they had stopped saluting each other. Today they are packing, and each side claims the radar is theirs.”\n\n“The operator is still on duty. I asked him for whom. He shrugged: ‘For the screen, sir. The screen doesn’t change its mind.’ By Friday somebody will have the codes and a view of the whole gulf. I would just as soon it were nobody.”"
+  },
   "par": 180,
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 2 } },

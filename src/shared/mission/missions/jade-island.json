@@ -12,6 +12,10 @@
     "fr": "Mer de Java, 1943. Une île entière sert de base secrète : avions au nord, temple au centre, sous-marin au sud. Tu as jusqu’au lever du jour pour la rendre à ses pêcheurs.",
     "en": "Java Sea, 1943. A whole island serves as a secret base: planes in the north, temple in the centre, submarine in the south. You have until sunrise to give it back to its fishermen."
   },
+  "context": {
+    "fr": "Récit de Wira, doyenne des pêcheurs, recueilli sur une île voisine.\n\n« Ils nous ont donné une heure pour partir. On a pris les filets, les vieux et les poules. L’idole, on l’a laissée : elle n’avait jamais quitté le temple, nous ne savions pas si elle supporterait la mer. »\n\n« La nuit, nous voyons les lampes au sud, là où entre le bateau qui nage sous l’eau. Au nord, les avions. Les enfants jouent à les compter. Je n’aime pas ce jeu. »\n\n« Nos malades grelottent, et notre quinine est restée là-bas. Allez-y avant le soleil. Et si vous voyez l’idole, dites-lui que nous n’avons pas déménagé. Nous attendons, c’est différent. »",
+    "en": "Account of Wira, eldest of the fisherfolk, given on a neighbouring island.\n\n“They gave us an hour to leave. We took the nets, the old people and the hens. We left the idol: she had never been out of the temple, and we didn’t know how she would take to the sea.”\n\n“At night we see the lamps to the south, where the boat that swims underwater goes in. To the north, the aeroplanes. The children make a game of counting them. I don’t like that game.”\n\n“Our sick are shivering, and our quinine is over there. Go before the sun. And if you see the idol, tell her we haven’t moved away. We are waiting, which is different.”"
+  },
   "par": 630,
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 1.5, "y": 22 } },

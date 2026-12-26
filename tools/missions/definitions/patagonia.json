@@ -10,6 +10,10 @@
     "fr": "Patagonie, 1960. Un vieil homme discret élève des moutons sous un faux nom. Son album de famille prouve le vrai.",
     "en": "Patagonia, 1960. A discreet old man breeds sheep under a false name. His family album proves the real one."
   },
+  "context": {
+    "fr": "Lettre d’une institutrice de Patagonie, sans adresse d’expéditeur.\n\n« Il est poli, il paie ses achats, il apporte des pommes aux enfants. Il a dit à la classe qu’il était suisse. Un petit lui a demandé de parler suisse. Tout le monde a ri, sauf lui. »\n\n« L’autre soir, au magasin, la radio a passé une marche militaire et ses talons se sont rejoints tout seuls. Il a un album de famille qu’il ne montre pas. Ma mère, qui a un numéro sur le bras, l’a reconnu à sa voix. Personne ne la croit. Trouvez l’album. »",
+    "en": "Letter from a schoolteacher in Patagonia, no return address.\n\n“He is polite, he pays his bills, he brings apples for the children. He told the class he was Swiss. One little boy asked him to say something in Swiss. Everybody laughed but him.”\n\n“The other evening in the shop the radio played a military march, and his heels came together of their own accord. He has a family album he never shows. My mother, who has a number on her arm, knew him by his voice. Nobody believes her. Find the album.”"
+  },
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 29 } },
     { "specialist": "spy", "start": { "level": 0, "x": 3.5, "y": 29.5 } }

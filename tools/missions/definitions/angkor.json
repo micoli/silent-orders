@@ -10,6 +10,10 @@
     "fr": "Cambodge, 1943. Une station radio s’abrite au cœur des ruines. Les racines ont ouvert des brèches que les gardes ignorent.",
     "en": "Cambodia, 1943. A radio station shelters in the heart of the ruins. The roots opened gaps the guards ignore."
   },
+  "context": {
+    "fr": "Journal d’une archéologue restée sur place, malgré les ordres.\n\n« Ils ont planté leur antenne dans la galerie des danseuses. L’opérateur accroche sa gourde à la main d’une déesse. Je lui ai expliqué qu’elle avait huit cents ans. Il m’a demandé si elle captait bien. »\n\n« Les fromagers travaillent plus vite que nous. Là où j’avais noté un mur l’an dernier, il y a une racine et un passage. Les gardes suivent mon ancien relevé. Je n’ai pas jugé utile de leur donner le nouveau. »\n\n« La petite statuette est déjà emballée. Sur la caisse, ils ont écrit “souvenir”. »",
+    "en": "Diary of an archaeologist who stayed on against orders.\n\n“They have planted their aerial in the gallery of the dancers. The operator hangs his water bottle from a goddess’s hand. I explained that she was eight hundred years old. He asked whether her reception was good.”\n\n“The great trees work faster than we do. Where I noted a wall last year there is now a root and a way through. The guards go by my old survey. I saw no need to give them the new one.”\n\n“The little statue is already packed. On the crate they have written ‘souvenir’.”"
+  },
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 37 } },
     { "specialist": "sapper", "start": { "level": 0, "x": 3.5, "y": 37.5 } }

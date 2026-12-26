@@ -10,6 +10,10 @@
     "fr": "Birmanie, 1943. Le camp, le pont, le village, le dépôt : quarante kilomètres de rails tiennent à quatre endroits. Rends l’espoir aux prisonniers, puis coupe la ligne partout où elle plie.",
     "en": "Burma, 1943. The camp, the bridge, the village, the depot: forty kilometres of track hang on four places. Give the prisoners hope, then cut the line wherever it bends."
   },
+  "context": {
+    "fr": "Carnet d’un prisonnier de la voie ferrée, tenu au jus de racine.\n\n« On compte en traverses, plus en jours. Une traverse, un pas. Un pas, un homme qui n’est plus là pour le faire. Le soir, nous disons les noms à voix basse, pour que la ligne ne les garde pas tous. »\n\n« Au village, une femme laisse des bananes sur le talus et regarde ailleurs. Ils ont fait une liste des villageois qui regardent ailleurs. »\n\n« Le pont tient grâce à une grue, la locomotive grâce à nous, et nous grâce à pas grand-chose. Un signe suffirait. Une lampe, un mot, quelqu’un qui n’a pas l’air de venir d’ici. »",
+    "en": "Notebook of a prisoner on the railway, kept in root juice.\n\n“We count in sleepers now, not in days. One sleeper, one step. One step, one man who isn’t here to take it. In the evening we say the names under our breath, so the line doesn’t keep them all.”\n\n“In the village a woman leaves bananas on the embankment and looks the other way. They have drawn up a list of the villagers who look the other way.”\n\n“The bridge holds because of a crane, the locomotive because of us, and we because of very little. A sign would be enough. A lamp, a word, somebody who doesn’t look as if he belongs here.”"
+  },
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 56 } },
     { "specialist": "sapper", "start": { "level": 0, "x": 3.5, "y": 56.5 } }

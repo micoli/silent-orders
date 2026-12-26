@@ -12,6 +12,10 @@
     "fr": "Cent mille colis par nuit, un seul nous intéresse. Il est sur la mezzanine, au rayon des retours.",
     "en": "A hundred thousand parcels a night, only one matters. It is on the mezzanine, with the returns."
   },
+  "context": {
+    "fr": "Suivi du colis 88-114, tel qu’affiché au client.\n\n« 21 h 04 : pris en charge. 22 h 40 : trié. 22 h 41 : trié. 22 h 42 : trié. 23 h 10 : retour demandé par un expéditeur différent. 23 h 11 : votre colis n’a jamais existé. Merci de votre confiance. »\n\nLa préparatrice du rayon retours marche vingt kilomètres par nuit, un scanner au poignet qui lui dit où aller. Pour la première fois, il lui a dit de ne pas y aller. Alors elle a regardé. C’est une petite boîte. Elle est lourde.",
+    "en": "Tracking for parcel 88-114, as shown to the customer.\n\n“21.04: collected. 22.40: sorted. 22.41: sorted. 22.42: sorted. 23.10: return requested by a different sender. 23.11: your parcel has never existed. Thank you for your trust.”\n\nThe picker in the returns section walks twenty kilometres a night, with a scanner on her wrist telling her where to go. For the first time, it told her not to go somewhere. So she looked. It’s a small box. It’s heavy."
+  },
   "par": 180,
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 34.5 } },

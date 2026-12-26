@@ -12,6 +12,10 @@
     "fr": "Des allées, des lampions, mille odeurs. Un faussaire travaille derrière l’étal de nouilles, sous la protection d’un clan.",
     "en": "Aisles, lanterns, a thousand smells. A forger works behind the noodle stall, protected by a clan."
   },
+  "context": {
+    "fr": "Avis d’un client, cinq étoiles, publié puis supprimé.\n\n« Meilleures nouilles du marché. Bouillon profond, coriandre fraîche, service rapide. Ma tante a commandé “le menu de derrière” par erreur et est repartie avec un passeport ouzbek. Très belle photo. »\n\nRéponse de l’établissement : « Merci pour votre visite. Il n’y a pas de menu de derrière. Deux messieurs passeront chez votre tante récupérer sa commande. »",
+    "en": "Customer review, five stars, posted and then deleted.\n\n“Best noodles in the market. Deep broth, fresh coriander, quick service. My aunt ordered ‘the back menu’ by mistake and left with an Uzbek passport. Very flattering photo.”\n\nReply from the owner: “Thank you for your visit. There is no back menu. Two gentlemen will call on your aunt to collect her order.”"
+  },
   "par": 150,
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 31 } },

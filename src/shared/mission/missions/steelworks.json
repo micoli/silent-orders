@@ -12,6 +12,10 @@
     "fr": "On fond ici des armes déclarées détruites, pour en refaire d’autres. Le four ne doit plus chauffer.",
     "en": "Weapons declared destroyed are melted here to make new ones. The furnace must go cold."
   },
+  "context": {
+    "fr": "Certificat de destruction n° 2207, et ce qu’en dit le fondeur.\n\n« Nous certifions que mille deux cents fusils ont été fondus ce jour, en présence d’un représentant qui n’a pas souhaité descendre au four à cause de la chaleur. »\n\n« Moi, j’y suis toute la journée, au four. J’ai vu entrer mille deux cents crosses en bois. Le bois, ça brûle bien, ça fait de belles flammes pour la photo. Le métal, il est ressorti par l’autre porte, avec un bon de livraison. Tamponné, en plus. »",
+    "en": "Certificate of destruction no. 2207, and what the furnaceman says about it.\n\n“We hereby certify that one thousand two hundred rifles were melted down today, in the presence of a representative who preferred not to come down to the furnace on account of the heat.”\n\n“Me, I’m down at the furnace all day. I saw twelve hundred wooden stocks go in. Wood burns well, makes lovely flames for the photo. The metal went out by the other door, with a delivery note. Stamped, too.”"
+  },
   "par": 120,
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 31.5 } },

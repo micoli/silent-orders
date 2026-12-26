@@ -12,6 +12,10 @@
     "fr": "Désert de Libye, 1943. Un officier de liaison a laissé son carnet de codes sous la tente, le temps d’une sieste. Trois hommes gardent le puits.",
     "en": "Libyan desert, 1943. A liaison officer left his codebook in the tent for the length of a nap. Three men guard the well."
   },
+  "context": {
+    "fr": "Extrait d’une lettre trouvée dans la sacoche d’un motocycliste, piste de Koufra.\n\n« Ma chère Else, ici le thermomètre a renoncé avant nous. Le lieutenant fait la sieste de midi à trois heures, et rien, pas même un général, ne le tirerait de sa tente. Il dort avec ses bottes, mais plus avec son carnet : il dit que la reliure lui colle à la joue. »\n\n« Nous sommes trois à garder un puits dont personne ne veut. Karl jure qu’il a vu bouger une dune. Nous avons bien ri, puis nous avons tous regardé la dune. »",
+    "en": "From a letter found in a dispatch rider’s satchel on the Kufra track.\n\n“Dearest Else, the thermometer gave up before we did. The lieutenant naps from noon to three, and nothing, not even a general, would get him out of that tent. He sleeps with his boots on but no longer with his notebook: he says the binding sticks to his cheek.”\n\n“There are three of us guarding a well nobody wants. Karl swears he saw a dune move. We had a good laugh, and then we all sat watching the dune.”"
+  },
   "par": 120,
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 3, "y": 24 } },

@@ -12,6 +12,10 @@
     "fr": "Corée, 1968. Quatre kilomètres de silence entre deux clôtures. Un poste avancé du nord y a posé un câble : mets-toi à l’écoute.",
     "en": "Korea, 1968. Four kilometres of silence between two fences. A northern outpost laid a cable there: listen in."
   },
+  "context": {
+    "fr": "Lettre d’un soldat du 38e parallèle, 1968.\n\n« Ici, les hommes se sont tellement fait peur que les animaux sont revenus. On voit des grues à tête rouge, des cerfs, et même, dit le cuisinier, un tigre. Ils passent entre les deux clôtures sans montrer leurs papiers. »\n\n« La nuit, leurs haut-parleurs nous souhaitent bonne nuit par notre prénom. Le mien, hier. Il y a un câble quelque part, l’adjudant en est sûr. Depuis, on ne se parle plus qu’en montrant du doigt. »",
+    "en": "Letter from a soldier on the 38th parallel, 1968.\n\n“People have frightened each other so badly here that the animals have come back. We see red-crowned cranes, deer, and even, says the cook, a tiger. They walk between the two fences without showing any papers.”\n\n“At night their loudspeakers wish us good night by our first names. Mine, yesterday. There’s a cable somewhere, the warrant officer is sure of it. Since then we only talk by pointing.”"
+  },
   "par": 330,
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 35.5 } },

@@ -12,6 +12,10 @@
     "fr": "Amazonie, 1971. Un avion sans immatriculation repart à la nuit. Prends son carnet de vol, puis veille à ce qu’il reste.",
     "en": "Amazonia, 1971. An unmarked plane leaves at nightfall. Take its logbook, then make sure it stays."
   },
+  "context": {
+    "fr": "Note d’un missionnaire, confiée au bateau du courrier.\n\n« L’avion n’a pas de nom. J’ai demandé au pilote d’où il venait ; il m’a montré le ciel, ce qui, venant d’un autre, m’aurait touché. Il dépose des caisses, il en reprend de plus petites. Les plus petites le rendent nerveux. »\n\n« Il note tout dans un carnet bleu, car la compagnie le paie à la distance. C’est une grande faiblesse des malhonnêtes gens : ils veulent être remboursés de leurs frais. »",
+    "en": "Note from a missionary, entrusted to the mail boat.\n\n“The aeroplane has no name. I asked the pilot where he came from; he pointed at the sky, which from another man would have moved me. He drops off crates and takes back smaller ones. The smaller ones make him nervous.”\n\n“He writes everything down in a blue logbook, because the company pays him by the mile. It is a great weakness in dishonest people: they do like to have their expenses reimbursed.”"
+  },
   "par": 180,
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 32 } },

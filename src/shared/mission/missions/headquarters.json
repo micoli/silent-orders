@@ -7,6 +7,10 @@
     "fr": "Berlin-Est, 1986. Quatre objectifs, dix-huit gardes, trois étages. Tout ce que vous avez appris, en une nuit.",
     "en": "East Berlin, 1986. Four objectives, eighteen guards, three floors. All you have learnt, in one night."
   },
+  "context": {
+    "fr": "Note de service, Berlin-Est, 1986, affichée à chaque étage.\n\n« Il est rappelé que les dossiers rouges ne quittent pas le deuxième étage, que les bandes ne quittent pas l’armoire, et que la liste des agents n’existe pas. Quiconque perdrait la liste des agents est prié de le signaler immédiatement. »\n\nAjout au stylo, dans l’ascenseur : « Qui surveille celui qui surveille ? » Réponse, d’une autre écriture : « Nous avons relevé l’écriture. »\n\n« Votre instructeur vous fait dire qu’il n’a plus rien à vous apprendre. Il a ajouté qu’il garderait du café au chaud. »",
+    "en": "Memo, East Berlin, 1986, posted on every floor.\n\n“Staff are reminded that red files do not leave the second floor, that tapes do not leave the cabinet, and that the list of agents does not exist. Anyone losing the list of agents is asked to report it immediately.”\n\nAdded in ballpoint, in the lift: “Who watches the watcher?” Reply, in another hand: “We have taken a sample of the handwriting.”\n\n“Your instructor sends word that he has nothing left to teach you. He added that he would keep some coffee warm.”"
+  },
   "levels": [
     {
       "floors": [],

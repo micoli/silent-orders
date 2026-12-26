@@ -13,6 +13,10 @@
     "fr": "Novossibirsk, 1974. L’échantillon est dans l’aile fermée du laboratoire. Son entrée est gardée, mais une porte la relie à l’aile ouverte. Il suffit d’un tournevis.",
     "en": "Novosibirsk, 1974. The sample is in the closed wing of the laboratory. Its entrance is guarded, but a door joins it to the open wing. A screwdriver will do."
   },
+  "context": {
+    "fr": "Lettre d’une laborantine de Novossibirsk, passée par une valise à double fond.\n\n« Dans l’aile ouverte, nous étudions le blé. Dans l’aile fermée, nous n’étudions rien, on nous l’a dit deux fois. Pourtant le rien consomme quarante litres d’azote par semaine et il lui faut des gants très épais. »\n\n« Une porte relie les deux ailes. Elle est condamnée, mais la serrure vient de chez nous : nous avons la même au placard à balais, et le concierge l’ouvre avec sa lime à ongles. À l’entrée principale, en revanche, ils ont mis des hommes. Les hommes, c’est plus sérieux. »",
+    "en": "Letter from a lab assistant in Novosibirsk, sent out in a false-bottomed case.\n\n“In the open wing we study wheat. In the closed wing we study nothing, they have told us so twice. Yet the nothing gets through forty litres of nitrogen a week, and needs very thick gloves.”\n\n“A door joins the two wings. It is locked for good, but the lock is one of ours: there’s the same on the broom cupboard, and the caretaker opens it with his nail file. At the main entrance, on the other hand, they have put men. Men are more serious.”"
+  },
   "team": [
     {
       "specialist": "technician",

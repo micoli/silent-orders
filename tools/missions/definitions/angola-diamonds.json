@@ -10,6 +10,10 @@
     "fr": "Angola, 1975. Une poignée de pierres paie un bataillon. Le tri se fait sous clé, au bord de la rivière.",
     "en": "Angola, 1975. A handful of stones pays for a battalion. The sorting is done under lock, by the river."
   },
+  "context": {
+    "fr": "Récit d’un trieur de diamants, Lunda, 1975.\n\n« On travaille en chemise sans poches. On trie à la lumière du nord, sur un drap blanc. Une bonne pierre fait un petit bruit quand on la pose, comme une dent. À la fin du jour, on nous regarde sous la langue. »\n\n« Avant, les pierres partaient en Europe, au doigt des fiancées. Maintenant elles partent en jeep et reviennent en fusils. Mon frère est dans un camp, mon beau-frère dans l’autre. C’est moi qui trie les cailloux pour les deux. »",
+    "en": "Told by a diamond sorter, Lunda, 1975.\n\n“We work in shirts without pockets. We sort by north light, on a white sheet. A good stone makes a little sound when you put it down, like a tooth. At the end of the day they look under our tongues.”\n\n“The stones used to go to Europe, onto the fingers of brides. Now they leave by jeep and come back as rifles. My brother is on one side, my brother-in-law on the other. I’m the one who sorts the pebbles for both.”"
+  },
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 31.5 } },
     { "specialist": "sapper", "start": { "level": 0, "x": 3.5, "y": 32 } }

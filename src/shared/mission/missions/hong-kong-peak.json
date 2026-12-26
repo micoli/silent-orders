@@ -12,6 +12,10 @@
     "fr": "Hong Kong, 1943. L’observatoire guide les bombardiers. Fais taire l’antenne et rapporte les relevés.",
     "en": "Hong Kong, 1943. The observatory guides the bombers. Silence the antenna and bring the records back."
   },
+  "context": {
+    "fr": "Souvenir d’un ancien assistant de l’observatoire.\n\n« Nous mesurions les typhons. Chaque soir, nous hissions un signal pour que les pêcheurs rentrent. C’était un beau métier : on regardait le ciel pour que personne ne meure. »\n\n« Ils se servent des mêmes instruments, des mêmes tables, de mon propre crayon. Vent, plafond, visibilité, et les bombardiers décollent. Rapportez-moi les relevés, si vous pouvez. Je voudrais que les derniers chiffres de ce carnet servent encore à prévenir des gens. »",
+    "en": "Recollection of a former observatory assistant.\n\n“We used to measure typhoons. Every evening we hoisted a signal so the fishermen would come home. It was a fine trade: we watched the sky so that nobody would die.”\n\n“They use the same instruments, the same tables, my own pencil. Wind, ceiling, visibility, and the bombers take off. Bring me back the readings if you can. I would like the last figures in that book to be used, once more, to warn people.”"
+  },
   "par": 210,
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 33.5 } },

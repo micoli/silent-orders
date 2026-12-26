@@ -12,6 +12,10 @@
     "fr": "2025. Un laboratoire sans enseigne cultive ce qu’il ne devrait pas. Prenez l’échantillon, détruisez les serveurs, ne respirez pas trop fort.",
     "en": "2025. A lab with no name on the door grows what it should not. Take the sample, destroy the servers, and do not breathe too hard."
   },
+  "context": {
+    "fr": "Consignes affichées dans le sas, 2025.\n\n« 1. Ne courez pas. 2. Ne toussez pas. 3. Si vous avez toussé, restez où vous êtes et réfléchissez à qui prévenir. 4. Ce laboratoire n’a pas d’enseigne ; ne donnez pas l’adresse au livreur de pizzas. »\n\nMessage d’un chercheur, minuit passé : on nous avait promis un vaccin. On a commencé par la maladie, pour avoir de quoi le tester. Ça fait deux ans, et personne ne parle plus du vaccin. Le directeur, lui, parle de « clients ».",
+    "en": "Instructions posted in the airlock, 2025.\n\n“1. Do not run. 2. Do not cough. 3. If you have coughed, stay where you are and think about whom to tell. 4. This laboratory has no sign outside; do not give the address to the pizza delivery man.”\n\nMessage from a researcher, past midnight: “They promised us a vaccine. We started with the disease, so as to have something to test it on. It’s been two years, and nobody mentions the vaccine any more. The director has begun to mention ‘clients’.”"
+  },
   "par": 480,
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 56, "y": 38 } },

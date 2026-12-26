@@ -13,6 +13,10 @@
     "fr": "Genève, aujourd’hui. Un tableau volé attend son acheteur dans un entrepôt du port franc. La caméra de la porte ne cligne jamais des yeux. Son câble, lui, passe à portée de main.",
     "en": "Geneva, today. A stolen painting waits for its buyer in a freeport warehouse. The camera at the door never blinks. Its cable, though, runs within arm’s reach."
   },
+  "context": {
+    "fr": "Fiche d’entrepôt, port franc de Genève.\n\n« Lot 3318. Huile sur toile, dimensions connues, auteur connu, propriétaire inconnu. Valeur déclarée : un franc. Assurance : quarante millions. Le déposant n’a pas souhaité commenter cet écart. »\n\nRemarque du technicien de maintenance : « La caméra de la porte est le meilleur modèle du marché. Son câble a été posé par le moins cher. Je l’ai signalé en mars, en avril et en mai. En juin, on m’a prié de ne plus signaler. »",
+    "en": "Warehouse card, Geneva freeport.\n\n“Lot 3318. Oil on canvas, dimensions known, artist known, owner unknown. Declared value: one franc. Insured for: forty million. The depositor did not wish to comment on the difference.”\n\nMaintenance engineer’s remark: “The camera on the door is the best model on the market. Its cable was fitted by the lowest bidder. I reported it in March, in April and in May. In June I was asked to stop reporting it.”"
+  },
   "team": [
     {
       "specialist": "technician",

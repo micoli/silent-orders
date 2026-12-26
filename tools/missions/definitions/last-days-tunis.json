@@ -10,6 +10,10 @@
     "fr": "Tunis, mai 1943. L’ennemi embarque ce qu’il peut et brûle le reste. Traverse la vieille ville, sauve les archives et les listes, puis condamne le port, quai après quai.",
     "en": "Tunis, May 1943. The enemy ships what it can and burns the rest. Cross the old town, save the archives and the lists, then close the harbour, quay after quay."
   },
+  "context": {
+    "fr": "Journal d’un archiviste de la ville, mai 1943.\n\n« Ils brûlent des papiers dans toutes les cours. Il neige de la cendre sur Tunis, au mois de mai. Mon voisin a attrapé une page au vol : c’était l’acte de naissance de quelqu’un. »\n\n« Au port, on charge jour et nuit. L’or des douanes attend son tour entre des caisses de vin et un piano. Les soldats dorment debout. Certains demandent le chemin de la mer, comme si on la leur avait changée de place. »\n\n« Je reste avec les archives. Mille ans de mariages, de procès, de puits et d’oliviers. Si vous venez, venez vite. Et si vous ne pouvez sauver qu’une étagère, prenez celle des puits. »",
+    "en": "Diary of the city archivist, May 1943.\n\n“They are burning papers in every courtyard. It is snowing ash on Tunis, in the month of May. My neighbour caught a page out of the air: it was somebody’s birth certificate.”\n\n“Down at the harbour they are loading day and night. The customs gold waits its turn between crates of wine and a piano. The soldiers sleep standing up. Some of them ask the way to the sea, as if it had been moved.”\n\n“I am staying with the archives. A thousand years of weddings, lawsuits, wells and olive trees. If you are coming, come quickly. And if you can save only one shelf, take the one with the wells.”"
+  },
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 51 } },
     { "specialist": "spy", "start": { "level": 0, "x": 3, "y": 52.3 } },

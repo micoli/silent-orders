@@ -10,6 +10,10 @@
     "fr": "Quatre usines, un seul propriétaire, un même secret réparti entre elles. Aciérie, chimie, casse, centrale : il faut toutes les pièces pour que le procès ait lieu.",
     "en": "Four plants, one owner, one secret shared between them. Steel, chemicals, scrap, power: it takes every piece for the trial to be held."
   },
+  "context": {
+    "fr": "Réunion publique dans un gymnase, notes d’une avocate.\n\n« Le propriétaire a quatre usines et quatre avocats. À chaque question, on nous renvoie à l’usine voisine. L’aciérie accuse la chimie, la chimie accuse la casse, la casse n’a pas de registre, et la centrale “ne commente pas les nuages”. »\n\n« Une dame s’est levée. Elle a montré une carte où elle avait piqué une épingle par malade. Les épingles dessinaient le vent. Personne n’a parlé pendant un moment. »\n\n« Le juge est honnête, mais il lui faut des pièces, toutes les pièces. Séparées, ce sont des papiers. Ensemble, c’est un procès. J’ai dit à la dame de garder ses épingles. »",
+    "en": "Public meeting in a school gym, a lawyer’s notes.\n\n“The owner has four plants and four lawyers. Every question gets passed to the plant next door. The steelworks blames the chemicals, the chemicals blame the scrapyard, the scrapyard has no records, and the power station ‘does not comment on clouds’.”\n\n“A woman stood up. She held out a map with a pin in it for every person who had fallen ill. The pins drew the shape of the wind. Nobody spoke for a while.”\n\n“The judge is honest, but he needs the evidence, all of the evidence. Apart, it’s paperwork. Together, it’s a trial. I told the woman to hold on to her pins.”"
+  },
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 56 } },
     { "specialist": "sapper", "start": { "level": 0, "x": 3.5, "y": 56.5 } }

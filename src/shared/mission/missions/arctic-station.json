@@ -7,6 +7,10 @@
     "fr": "Nouvelle-Zemble, 1962. Le radar suit nos avions jusqu’au pôle. Aveuglez-le et rapportez ses enregistrements.",
     "en": "Novaya Zemlya, 1962. The radar follows our planes to the pole. Blind it and bring its recordings back."
   },
+  "context": {
+    "fr": "Journal du météorologue, Nouvelle-Zemble, 1962.\n\n« Jour 61 sans soleil. Le radar tourne, la bouilloire siffle, Oleg perd aux échecs. Nous avons suivi un avion jusqu’au pôle. Il a fait demi-tour. J’ai eu l’impression qu’un voisin éteignait sa lampe. »\n\n« Un ours a visité la réserve. La sentinelle a sonné l’alarme, puis s’est excusée auprès du commandant, puis auprès de l’ours. Depuis, quand quelque chose bouge dans la neige, tout le monde préfère croire que c’est lui. »",
+    "en": "The meteorologist’s diary, Novaya Zemlya, 1962.\n\n“Day 61 without sun. The radar turns, the kettle whistles, Oleg loses at chess. We followed an aircraft all the way to the pole. It turned back. It felt like a neighbour putting out his lamp.”\n\n“A bear came to inspect the stores. The sentry rang the alarm, then apologised to the commander, then to the bear. Ever since, when something moves in the snow, everybody prefers to think it’s him.”"
+  },
   "levels": [
     {
       "floors": [],
