@@ -4,11 +4,13 @@ import type { GuardKind, MissionJson, SpecialistKind } from '../shared/mission/s
 import type { Body } from '../shared/world/body'
 import { inEra } from './eras'
 import { loadModel, meshesOf } from './models'
-import { type Gait, HIP, JOINTS, type Joint, PACE, type Pose, poseOf, type Stance } from './pose'
+import { HIP, JOINTS, type Joint, type Motion, mix, PACE, type Pose, poseOf, type Stance } from './pose'
 
 const CARRIED = { height: 1.47, aside: 0.16 }
 const CLIMB_PACE = 5
 const BLEND_SECONDS = 0.22
+// To set off, to stop, and to go from a walk to a run.
+const GAIT_SECONDS = 0.25
 const FALL_SECONDS = 0.45
 const STRIKE_SECONDS = 0.45
 // Beyond this between two frames, someone did not walk there.
@@ -44,6 +46,8 @@ const ropeAround = ([, along, width, depth]: (typeof ROPES)[number]): THREE.Mesh
 
 const smooth = (t: number) => t * t * (3 - 2 * t)
 
+const approach = (from: number, to: number, step: number) => from + THREE.MathUtils.clamp(to - from, -step, step)
+
 export class Figure {
   readonly group = new THREE.Group()
   private readonly posture = new THREE.Group()
@@ -65,6 +69,10 @@ export class Figure {
   // The pose left behind when the stance changed, and how long ago.
   private left: { pose: Pose; age: number } | null = null
   private phase = 0
+  // How much they walk rather than stand, and run rather than walk, from 0 to 1.
+  private walking = 0
+  private running = 0
+  private rest = 0
   private time: number | null = null
   private facing = 0
   private strikeUntil = 0
@@ -73,6 +81,7 @@ export class Figure {
   constructor(
     kind: Look,
     private readonly era: MissionJson['era'],
+    private readonly seed = Math.random() * 100,
   ) {
     this.soft = !isGuard(kind)
     this.group.add(this.posture)
@@ -129,18 +138,40 @@ export class Figure {
     this.time = time
     const stance = time < this.strikeUntil && asked !== 'down' ? 'strike' : asked
     const gap = Math.hypot(x - this.group.position.x, y - this.group.position.z, z + this.lift(stance) - this.group.position.y)
-    const gait: Gait = !moving ? 'still' : running ? 'run' : 'walk'
-    if (!first && gap < JUMP) this.phase += gap * (stance === 'climb' || stance === 'crawl' ? CLIMB_PACE : PACE[gait])
+    const change = first ? 1 : seconds / GAIT_SECONDS
+    this.walking = approach(this.walking, moving ? 1 : 0, change)
+    if (moving) this.running = approach(this.running, running ? 1 : 0, change)
+    // Goes on while they set off, for a gesture to fade rather than stop short.
+    this.rest = this.walking === 1 || stance !== 'stand' || this.isMemory ? 0 : this.rest + seconds
+    const pace = THREE.MathUtils.lerp(PACE.walk, PACE.run, smooth(this.running))
+    if (!first && gap < JUMP) this.phase += gap * (stance === 'climb' || stance === 'crawl' ? CLIMB_PACE : pace)
     this.facing = first || gap >= JUMP ? facing : this.facing + angleGap(facing, this.facing) * Math.min(1, seconds * TURN_RATE)
     this.group.position.set(x, z + this.lift(stance), y)
     this.group.rotation.y = Math.PI / 2 - this.facing + (stance === 'carried' ? Math.PI : 0)
 
     if (stance !== this.stance && this.shown) this.left = { pose: this.shown, age: 0 }
     this.stance = stance
-    const pose = poseOf({ stance, gait, phase: this.phase, time, armed: this.rifle ? 'rifle' : 'pistol', soft: this.soft })
+    const pose = this.gaitPose({
+      stance,
+      phase: this.phase,
+      time: time + this.seed,
+      armed: this.rifle ? 'rifle' : 'pistol',
+      soft: this.soft,
+      rest: this.rest,
+      seed: this.seed,
+    })
     this.shown = pose
     if (this.left) this.blend(this.left, pose, seconds)
     this.show(pose)
+  }
+
+  private gaitPose(motion: Omit<Motion, 'gait'>): Pose {
+    const { walking, running } = this
+    if (walking === 0) return poseOf({ ...motion, gait: 'still' })
+    const pose = poseOf({ ...motion, gait: running === 1 ? 'run' : 'walk' })
+    if (running > 0 && running < 1) mix(pose, poseOf({ ...motion, gait: 'run' }), smooth(running))
+    if (walking < 1) mix(pose, poseOf({ ...motion, gait: 'still' }), 1 - smooth(walking))
+    return pose
   }
 
   private lift(stance: Stance): number {
@@ -154,13 +185,7 @@ export class Figure {
       this.left = null
       return
     }
-    const t = smooth(done)
-    for (const joint of JOINTS) pose.joints[joint].slerpQuaternions(left.pose.joints[joint], pose.joints[joint].clone(), t)
-    pose.height = THREE.MathUtils.lerp(left.pose.height, pose.height, t)
-    pose.pitch = THREE.MathUtils.lerp(left.pose.pitch, pose.pitch, t)
-    pose.roll = THREE.MathUtils.lerp(left.pose.roll, pose.roll, t)
-    pose.rifle.grip.lerpVectors(left.pose.rifle.grip, pose.rifle.grip.clone(), t)
-    pose.rifle.turn.slerpQuaternions(left.pose.rifle.turn, pose.rifle.turn.clone(), t)
+    mix(pose, left.pose, 1 - smooth(done))
   }
 
   private show({ joints, height, pitch, roll, rifle }: Pose): void {

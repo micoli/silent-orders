@@ -11,6 +11,8 @@ const motion = (stance: Stance, more: Partial<Motion> = {}): Motion => ({
   time: 0,
   armed: 'rifle',
   soft: false,
+  rest: 0,
+  seed: 0,
   ...more,
 })
 
@@ -40,6 +42,46 @@ it('keeps a foot or a knee on the ground at every step', () => {
         const pose = poseOf(motion(stance, { gait: 'walk', phase, soft }))
         expect(Math.min(lowestOf(pose, 'left'), lowestOf(pose, 'right')), `${stance} ${phase}`).toBeCloseTo(0, 1)
       }
+    }
+  }
+})
+
+it('walks and runs without a jerk', () => {
+  const STEP = 0.01
+  for (const gait of ['walk', 'run'] as const) {
+    for (const soft of [true, false]) {
+      const poses = Array.from({ length: Math.ceil((Math.PI * 2) / STEP) }, (_, i) =>
+        poseOf(motion('stand', { gait, soft, armed: 'pistol', phase: i * STEP })),
+      )
+      const curves: [string, number[]][] = [
+        ['height', poses.map(({ height }) => height)],
+        ...JOINTS.map((joint): [string, number[]] => [joint, poses.map(({ joints }) => 2 * Math.asin(joints[joint].x))]),
+      ]
+      for (const [name, values] of curves) {
+        const speeds = values.slice(1).map((value, i) => (value - values[i]!) / STEP)
+        const jerk = Math.max(...speeds.slice(1).map((speed, i) => Math.abs(speed - speeds[i]!)))
+        expect(jerk, `${gait} ${name}`).toBeLessThan(0.1)
+      }
+    }
+  }
+})
+
+it('fidgets at rest without a jump, a foot on the ground', () => {
+  const FRAME = 1 / 60
+  for (const armed of ['rifle', 'pistol'] as const) {
+    for (const soft of [true, false]) {
+      let before: Pose | null = null
+      let widest = 0
+      for (let time = 0; time < 120; time += FRAME) {
+        const pose = poseOf(motion('stand', { armed, soft, time, rest: time, seed: 3 }))
+        expect(Math.min(lowestOf(pose, 'left'), lowestOf(pose, 'right'))).toBeCloseTo(0, 1)
+        for (const joint of JOINTS) {
+          if (before) expect(pose.joints[joint].angleTo(before.joints[joint]), `${joint} at ${time}`).toBeLessThan(0.12)
+          widest = Math.max(widest, pose.joints[joint].angleTo(poseOf(motion('stand', { armed, soft, time, seed: 3 })).joints[joint]))
+        }
+        before = pose
+      }
+      expect(widest).toBeGreaterThan(0.2)
     }
   }
 })

@@ -24,7 +24,7 @@ const openStudio = () => {
 
 const shoot = async (kind: SpecialistKind | GuardKind, era: MissionJson['era']): Promise<string> => {
   await loadModel(modelOf(kind, era))
-  const figure = new Figure(kind, era)
+  const figure = new Figure(kind, era, 0)
   // Dressed as soon as the model is there, a step later.
   await Promise.resolve()
   await Promise.resolve()
