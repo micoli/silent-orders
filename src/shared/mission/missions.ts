@@ -9,4 +9,8 @@ export const MISSIONS: MissionJson[] = Object.values(files)
 
 export const missionById = (id: string): MissionJson | undefined => MISSIONS.find((mission) => mission.id === id)
 
+// Its place among the missions of its era, from 1; the training yard has none and gets 0.
+export const numberInEra = ({ era, rank }: MissionJson): number =>
+  MISSIONS.filter((mission) => mission.era === era && mission.rank > 0 && mission.rank <= rank).length
+
 export const TRAINING_YARD = missionById('training-yard')!

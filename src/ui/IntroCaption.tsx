@@ -1,5 +1,6 @@
 import type { ShotSubject } from '../game/intro'
 import { language, texts } from '../i18n/texts'
+import { numberInEra } from '../shared/mission/missions'
 import type { MissionJson } from '../shared/mission/schema'
 import { Face } from './Face'
 import { TypedText } from './TypedText'
@@ -11,7 +12,7 @@ export const IntroCaption = ({ subject, json }: { subject: ShotSubject; json: Mi
     return (
       <>
         <p className="reference">
-          {texts.orderNumber(json.rank)} · {texts.eras[json.era]} · {texts.lights[json.light]}
+          {texts.orderNumber(numberInEra(json))} · {texts.eras[json.era]} · {texts.lights[json.light]}
         </p>
         <h2>{json.name[language]}</h2>
         {json.briefing && <TypedText text={json.briefing[language]} />}

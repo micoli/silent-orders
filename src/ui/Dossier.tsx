@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { medalsWon } from '../game/medalBox'
 import { language, texts } from '../i18n/texts'
+import { numberInEra } from '../shared/mission/missions'
 import type { MissionJson } from '../shared/mission/schema'
 import { Danger } from './Danger'
 import { Medals } from './Medals'
@@ -16,7 +17,7 @@ export const Dossier = ({ mission, children }: { mission: MissionJson; children:
     <article className="dossier paper">
       <span className="stamp">{texts.secret}</span>
       <p className="reference">
-        {texts.orderNumber(rank)} · {texts.eras[era]}, {texts.lights[light]}
+        {texts.orderNumber(numberInEra(mission))} · {texts.eras[era]}, {texts.lights[light]}
       </p>
       <h2>{name[language]}</h2>
       <figure>

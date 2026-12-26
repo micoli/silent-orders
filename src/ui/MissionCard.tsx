@@ -1,5 +1,6 @@
 import { medalsWon } from '../game/medalBox'
 import { language, texts } from '../i18n/texts'
+import { numberInEra } from '../shared/mission/missions'
 import type { MissionJson } from '../shared/mission/schema'
 import { Danger } from './Danger'
 import { Medals } from './Medals'
@@ -13,13 +14,14 @@ interface Props {
 
 export const MissionCard = ({ mission, chosen, onChoose }: Props) => {
   const won = medalsWon(mission.id)
+  const number = numberInEra(mission)
   return (
     <button className={`mission ${chosen ? 'on' : ''}`} aria-pressed={chosen} onClick={onChoose}>
       <ReconMap mission={mission} />
       <span className="caption">
         <strong>{mission.name[language]}</strong>
         <small>
-          {mission.rank ? `${mission.rank}. ` : ''}
+          {number ? `${number}. ` : ''}
           {texts.eras[mission.era]}
         </small>
         <small className="effort">
