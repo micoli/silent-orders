@@ -1,0 +1,284 @@
+{
+  "id": "oil-terminal",
+  "name": {
+    "fr": "Le terminal pétrolier",
+    "en": "The oil terminal"
+  },
+  "era": "2020s",
+  "ground": "concrete",
+  "light": "dusk",
+  "width": 54,
+  "height": 32,
+  "briefing": {
+    "fr": "Mer du Nord, aujourd’hui. La salle de contrôle du terminal garde la trace de chaque cargaison fantôme. La passerelle est filmée. La mer, non.",
+    "en": "North Sea, today. The control room of the terminal keeps a record of every ghost cargo. The walkway is on camera. The sea is not."
+  },
+  "team": [
+    {
+      "specialist": "diver",
+      "start": {
+        "level": 0,
+        "x": 4,
+        "y": 27
+      }
+    },
+    {
+      "specialist": "sapper",
+      "start": {
+        "level": 0,
+        "x": 4,
+        "y": 29.5
+      }
+    }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        {
+          "type": "radio",
+          "name": "control room",
+          "shape": {
+            "x": 40,
+            "y": 10,
+            "width": 8,
+            "height": 6
+          }
+        }
+      ],
+      "surfaces": [
+        {
+          "kind": "water",
+          "shape": {
+            "x": 14,
+            "y": 0,
+            "width": 40,
+            "height": 32
+          }
+        },
+        {
+          "kind": "concrete",
+          "shape": {
+            "x": 14,
+            "y": 13,
+            "width": 22,
+            "height": 3
+          }
+        },
+        {
+          "kind": "metal",
+          "shape": {
+            "x": 35,
+            "y": 6,
+            "width": 16,
+            "height": 15
+          }
+        }
+      ],
+      "doors": [
+        {
+          "from": [42, 16],
+          "to": [43.5, 16]
+        },
+        {
+          "from": [40, 12],
+          "to": [40, 13.5]
+        }
+      ],
+      "furniture": [
+        {
+          "model": "pipes",
+          "x": 38,
+          "y": 8
+        },
+        {
+          "model": "silo",
+          "x": 48.5,
+          "y": 18.5
+        },
+        {
+          "model": "crane",
+          "x": 37,
+          "y": 18.5
+        },
+        {
+          "model": "barrels",
+          "x": 46,
+          "y": 17.5
+        },
+        {
+          "model": "container",
+          "x": 6,
+          "y": 10
+        },
+        {
+          "model": "container",
+          "x": 6,
+          "y": 14
+        },
+        {
+          "model": "silo",
+          "x": 10,
+          "y": 4
+        },
+        {
+          "model": "hvac",
+          "x": 50,
+          "y": 9
+        }
+      ],
+      "scatter": [
+        {
+          "model": "crate",
+          "count": 4
+        },
+        {
+          "model": "barrels",
+          "count": 4
+        },
+        {
+          "model": "lamppost",
+          "count": 3
+        },
+        {
+          "model": "traffic-cone",
+          "count": 3
+        }
+      ]
+    }
+  ],
+  "guards": [
+    {
+      "kind": "sentry",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 17,
+          "y": 14.5,
+          "wait": 0,
+          "facing": 180
+        }
+      ]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 36,
+          "y": 20.3,
+          "wait": 7
+        },
+        {
+          "level": 0,
+          "x": 46,
+          "y": 20.3,
+          "wait": 7
+        }
+      ]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 36.5,
+          "y": 7,
+          "wait": 2
+        },
+        {
+          "level": 0,
+          "x": 36.5,
+          "y": 15.5,
+          "wait": 2
+        }
+      ]
+    },
+    {
+      "kind": "sentry",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 50,
+          "y": 14,
+          "wait": 0,
+          "facing": 270
+        }
+      ]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 11,
+          "y": 8,
+          "wait": 3
+        },
+        {
+          "level": 0,
+          "x": 11,
+          "y": 24,
+          "wait": 3
+        }
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "level": 0,
+      "x": 35.3,
+      "y": 14.5,
+      "facing": 180,
+      "sweep": 40
+    }
+  ],
+  "reinforcements": {
+    "entry": {
+      "level": 0,
+      "x": 4,
+      "y": 20
+    },
+    "count": 3
+  },
+  "alarms": [
+    {
+      "level": 0,
+      "x": 39,
+      "y": 17.3
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": {
+        "fr": "Copier le registre des cargaisons",
+        "en": "Copy the cargo register"
+      },
+      "item": "laptop",
+      "at": {
+        "level": 0,
+        "x": 46.5,
+        "y": 11.5
+      }
+    }
+  ],
+  "extraction": {
+    "level": 0,
+    "shape": {
+      "x": 1.5,
+      "y": 1.5,
+      "width": 5,
+      "height": 4
+    }
+  },
+  "walkthrough": [
+    {
+      "who": "diver",
+      "drown": 1
+    },
+    {
+      "who": "diver",
+      "take": 0
+    }
+  ]
+}

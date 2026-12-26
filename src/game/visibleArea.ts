@@ -2,8 +2,8 @@ import * as THREE from 'three'
 import { insideAny } from '../shared/geometry/polygon'
 import type { Mission } from '../shared/mission/compile'
 import { canSee } from '../shared/space/sight'
-import { TEAM_SIGHT } from '../shared/world/rules'
-import { chestAt, eyeOf, type Specialist } from '../shared/world/specialist'
+import { RIFLE } from '../shared/world/rules'
+import { chestAt, eyeOf, type Specialist, sightOf } from '../shared/world/specialist'
 
 const SAMPLE = 0.5
 const SAMPLES_PER_FRAME = 700
@@ -16,10 +16,10 @@ export class VisibleArea {
   private readonly matrix = new THREE.Matrix4()
   private scan: Generator<void> | null = null
 
-  constructor(private readonly mission: Mission) {
+  constructor(public mission: Mission) {
     const geometry = new THREE.PlaneGeometry(SAMPLE * 0.8, SAMPLE * 0.8).rotateX(-Math.PI / 2)
     const material = new THREE.MeshBasicMaterial({ color: 0xffe9a0, transparent: true, opacity: 0.34, depthWrite: false })
-    this.mesh = new THREE.InstancedMesh(geometry, material, ((TEAM_SIGHT * 2) / SAMPLE + 2) ** 2 * mission.levels.length)
+    this.mesh = new THREE.InstancedMesh(geometry, material, ((RIFLE.sight * 2) / SAMPLE + 2) ** 2 * mission.levels.length)
     this.mesh.frustumCulled = false
     this.mesh.visible = false
   }
@@ -35,13 +35,14 @@ export class VisibleArea {
 
   private *sample(who: Specialist, viewed: number): Generator<void> {
     const eye = eyeOf(who)
+    const reach = sightOf(who)
     const seen: THREE.Vector3[] = []
     const { width, height, levels } = this.mission
     for (const { index, base, floors } of levels.slice(0, viewed + 1)) {
-      for (let y = Math.max(SAMPLE / 2, snap(who.y - TEAM_SIGHT)); y < Math.min(height, who.y + TEAM_SIGHT); y += SAMPLE) {
-        for (let x = Math.max(SAMPLE / 2, snap(who.x - TEAM_SIGHT)); x < Math.min(width, who.x + TEAM_SIGHT); x += SAMPLE) {
+      for (let y = Math.max(SAMPLE / 2, snap(who.y - reach)); y < Math.min(height, who.y + reach); y += SAMPLE) {
+        for (let x = Math.max(SAMPLE / 2, snap(who.x - reach)); x < Math.min(width, who.x + reach); x += SAMPLE) {
           yield
-          if (!insideAny(floors, { x, y }) || !canSee(this.mission, eye, chestAt({ level: index, x, y }), TEAM_SIGHT)) continue
+          if (!insideAny(floors, { x, y }) || !canSee(this.mission, eye, chestAt({ level: index, x, y }), reach)) continue
           seen.push(new THREE.Vector3(x, base + 0.05, y))
         }
       }

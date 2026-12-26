@@ -14,7 +14,7 @@ A mission is written as a definition in `tools/missions/definitions`, never stra
    - Lay the buildings out differently from the usual block in the middle with a road below.
    - Give each guard something to watch: a door, a crossing, an objective. Two ways in are better than one.
    - Vary what watches: cameras on doors and corridors (not in 1943), drones over open ground (2020s only), a vehicle on a road, with passengers who look aside or behind. A fixed camera or a slow drone right over an objective makes it impossible: leave a moment or a side without anyone. See "Vehicles, cameras and drones" in the README.
-   - The `walkthrough` says who does what, not how to get there. `take` and `charge` count the objectives from 0; `stun`, `knife`, `uniform` and `hide` count the guards from 0, followers included, then the crews of vehicles.
+   - The `walkthrough` says who does what, not how to get there. `take` and `charge` count the objectives from 0; `stun`, `knife`, `uniform`, `hide`, `snipe` and `drown` count the guards from 0, followers included, then the crews of vehicles.
 3. Run `npm run missions:make -- <id>`, with `--aim=<rank>` when a difficulty was asked for. It builds, plays, tunes a lost mission, plays it ten times and reviews it.
 4. Read what it says, and `.playtest/<id>.json` for the details of each game:
    - A problem of the build: fix the definition.

@@ -30,6 +30,7 @@ const supplies = z.strictObject({
   medkits: z.number().int().min(0).optional(),
   traps: z.number().int().min(0).optional(),
   grenades: z.number().int().min(0).optional(),
+  cartridges: z.number().int().min(0).optional(),
 })
 
 // A place a guard stops at, for `wait` seconds. `facing` is in degrees, 0 to the right of the plan and 90 down it; absent, the guard looks ahead.
@@ -37,15 +38,15 @@ const stop = spot.extend({ wait: z.number().min(0).default(0), facing: z.number(
 
 // A room is closed by walls along its outline and by a ceiling. A wall stands on its own; a fence stops people, not sight.
 // Furniture stands on its centre, turned clockwise by quarters; its size comes from the catalogue.
-// A door is an opening in whatever wall or fence it runs along.
+// A door is an opening in whatever wall or fence it runs along. A locked one lets nobody through, guards included, until it is unlocked.
 const level = z.strictObject({
   floors: z.array(shape).default([]),
   rooms: z.array(z.strictObject({ name: z.string().min(1), shape, floor: z.enum(SURFACES).default('concrete') })).default([]),
-  // Painted over the ground in order; nobody walks on water.
+  // Painted over the ground in order; only the diver enters water.
   surfaces: z.array(z.strictObject({ kind: z.enum(SURFACES), shape })).default([]),
   walls: z.array(z.strictObject({ from: pair, to: pair })).default([]),
   fences: z.array(z.strictObject({ from: pair, to: pair })).default([]),
-  doors: z.array(z.strictObject({ from: pair, to: pair })).default([]),
+  doors: z.array(z.strictObject({ from: pair, to: pair, locked: z.boolean().optional() })).default([]),
   furniture: z
     .array(z.strictObject({ model: z.string().min(1), x: coordinate, y: coordinate, turn: z.number().int().min(0).max(3).default(0) }))
     .default([]),

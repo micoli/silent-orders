@@ -1,0 +1,123 @@
+{
+  "format": 1,
+  "id": "three-bells",
+  "name": { "fr": "Les trois sonneries", "en": "The three bells" },
+  "era": "1943",
+  "ground": "dirt",
+  "light": "dusk",
+  "width": 48,
+  "height": 32,
+  "rank": 77,
+  "briefing": {
+    "fr": "Sfax, 1943. L’intendance garde les plans du port, et la caserne dort à côté. Trois alarmes, une porte de service, et pas un mécanicien de garde.",
+    "en": "Sfax, 1943. The stores hold the plans of the harbour, and the barracks sleep next door. Three alarms, one back door, and no mechanic on duty."
+  },
+  "par": 150,
+  "team": [
+    { "specialist": "technician", "start": { "level": 0, "x": 2.5, "y": 2.5 } },
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 2.5, "y": 5 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "name": "barracks", "shape": { "x": 13, "y": 7, "width": 9, "height": 7 }, "floor": "wood" },
+        { "name": "quartermaster", "shape": { "x": 27, "y": 7, "width": 9, "height": 7 }, "floor": "wood" }
+      ],
+      "surfaces": [{ "kind": "road", "shape": { "x": 0, "y": 18, "width": 48, "height": 3 } }],
+      "doors": [
+        { "from": [17, 14], "to": [18.5, 14] },
+        { "from": [31, 14], "to": [32.5, 14] },
+        { "from": [30, 7], "to": [31.5, 7], "locked": true }
+      ],
+      "furniture": [
+        { "model": "truck", "x": 20, "y": 23, "turn": 1 },
+        { "model": "truck", "x": 25, "y": 23, "turn": 1 },
+        { "model": "jeep", "x": 31, "y": 24, "turn": 0 },
+        { "model": "flag", "x": 25, "y": 16, "turn": 0 },
+        { "model": "crate-stack", "x": 24.5, "y": 8, "turn": 0 },
+        { "model": "barrels", "x": 24.5, "y": 11, "turn": 0 },
+        { "model": "sandbags", "x": 38, "y": 15, "turn": 0 },
+        { "model": "adobe-house", "x": 8, "y": 25, "turn": 0 },
+        { "model": "well", "x": 40, "y": 25, "turn": 0 },
+        { "model": "lockers", "x": 14.05, "y": 7.4, "turn": 0 },
+        { "model": "stove", "x": 17.05, "y": 7.55, "turn": 0 },
+        { "model": "bunk", "x": 19.45, "y": 7.6, "turn": 0 },
+        { "model": "stove", "x": 21.45, "y": 9.55, "turn": 1 },
+        { "model": "lockers", "x": 21.6, "y": 13, "turn": 1 },
+        { "model": "bunk", "x": 14.25, "y": 13.4, "turn": 2 },
+        { "model": "lockers", "x": 13.4, "y": 9.3, "turn": 3 },
+        { "model": "lockers", "x": 13.4, "y": 10.95, "turn": 3 },
+        { "model": "big-table", "x": 16.5, "y": 11.5, "turn": 3 },
+        { "model": "plant", "x": 27.55, "y": 7.4, "turn": 0 },
+        { "model": "board", "x": 35.7, "y": 8.35, "turn": 1 },
+        { "model": "cabinet", "x": 35.6, "y": 9.8, "turn": 1 },
+        { "model": "lockers", "x": 35.6, "y": 12.05, "turn": 1 },
+        { "model": "plant", "x": 35.6, "y": 13.15, "turn": 1 },
+        { "model": "shelf", "x": 28.45, "y": 13.65, "turn": 2 },
+        { "model": "cabinet", "x": 27.4, "y": 9.35, "turn": 3 },
+        { "model": "plant", "x": 27.4, "y": 11.1, "turn": 3 },
+        { "model": "desk", "x": 30.5, "y": 12, "turn": 0 },
+        { "model": "desk", "x": 32.5, "y": 9, "turn": 1 },
+        { "model": "palm", "x": 42, "y": 11.5, "turn": 3 },
+        { "model": "palm", "x": 29, "y": 16.5, "turn": 1 },
+        { "model": "palm", "x": 7.5, "y": 5, "turn": 2 },
+        { "model": "palm", "x": 17.5, "y": 3, "turn": 2 },
+        { "model": "palm", "x": 24, "y": 4, "turn": 0 },
+        { "model": "palm", "x": 26.5, "y": 16.5, "turn": 2 },
+        { "model": "palm", "x": 23.5, "y": 14, "turn": 2 },
+        { "model": "palm", "x": 6.5, "y": 11, "turn": 3 },
+        { "model": "palm", "x": 1, "y": 11.5, "turn": 1 },
+        { "model": "bush", "x": 40, "y": 28.5, "turn": 3 },
+        { "model": "bush", "x": 35.5, "y": 5, "turn": 2 },
+        { "model": "bush", "x": 19, "y": 17.5, "turn": 0 },
+        { "model": "bush", "x": 20, "y": 29.5, "turn": 3 },
+        { "model": "bush", "x": 7.5, "y": 7, "turn": 2 },
+        { "model": "bush", "x": 47, "y": 6, "turn": 2 },
+        { "model": "crate", "x": 3.5, "y": 7, "turn": 0 },
+        { "model": "crate", "x": 42, "y": 4, "turn": 0 },
+        { "model": "crate", "x": 27.5, "y": 26.5, "turn": 3 },
+        { "model": "crate", "x": 29.5, "y": 29, "turn": 1 },
+        { "model": "rock", "x": 7.5, "y": 9, "turn": 0 },
+        { "model": "rock", "x": 12, "y": 30.5, "turn": 0 },
+        { "model": "rock", "x": 46.5, "y": 28, "turn": 0 },
+        { "model": "rock", "x": 38.5, "y": 1, "turn": 2 },
+        { "model": "rock", "x": 42, "y": 30, "turn": 2 },
+        { "model": "barrels", "x": 35, "y": 25.5, "turn": 1 },
+        { "model": "barrels", "x": 23, "y": 1, "turn": 0 },
+        { "model": "barrels", "x": 40, "y": 23, "turn": 0 }
+      ]
+    }
+  ],
+  "guards": [
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 31.7, "y": 16.5, "wait": 0, "facing": 270 }], "followers": 0 },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 9, "y": 16, "wait": 2 }, { "level": 0, "x": 24, "y": 16, "wait": 2 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 40, "y": 5, "wait": 2 }, { "level": 0, "x": 40, "y": 16, "wait": 2 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 14, "y": 21.5, "wait": 3 }, { "level": 0, "x": 38, "y": 21.5, "wait": 3 }],
+      "followers": 0
+    },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 44, "y": 12, "wait": 0, "facing": 180 }], "followers": 0 }
+  ],
+  "alarms": [{ "level": 0, "x": 24.5, "y": 14.5 }, { "level": 0, "x": 37.5, "y": 10 }, { "level": 0, "x": 11.5, "y": 15 }],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre les plans du port", "en": "Take the plans of the harbour" },
+      "optional": false,
+      "item": "blueprints",
+      "at": { "level": 0, "x": 34, "y": 9 }
+    },
+    { "kind": "quiet", "name": { "fr": "Aucune alarme", "en": "No alarm" }, "optional": true }
+  ],
+  "reinforcements": { "entry": { "level": 0, "x": 47, "y": 19.5 }, "count": 4 },
+  "extraction": { "level": 0, "shape": { "x": 2, "y": 26, "width": 4, "height": 4 } }
+}

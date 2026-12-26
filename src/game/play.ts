@@ -31,7 +31,7 @@ const NOTICE_SECONDS = 2.5
 // Alone, time slows down while choosing a target.
 const AIM_PACE = 0.3
 // Shown only when there is someone or something to use them on.
-const OCCASIONAL: Ability[] = ['tie', 'take', 'heal', 'revive']
+const OCCASIONAL: Ability[] = ['tie', 'take', 'heal', 'revive', 'drown']
 
 // How fast the view goes to what a lesson shows, per second.
 const GLIDE = 3
@@ -46,6 +46,8 @@ export interface PlayState {
     health: number
     downLeft: number
     crawling: boolean
+    wet: boolean
+    air: number
     carrying: boolean
     uniform: Uniform | null
     exposure: number
@@ -581,13 +583,15 @@ export class Play {
     const { specialists, outcome, played, alerts, alarms, alarmLeft, sealed, killed, stunned, saves } = world
     const { kind: own, supplies } = this.current
     return {
-      team: specialists.map(({ kind, level, condition, health, downLeft, crawling, carrying, uniform, exposure, waiting }) => ({
+      team: specialists.map(({ kind, level, condition, health, downLeft, crawling, wet, air, carrying, uniform, exposure, waiting }) => ({
         kind,
         level,
         condition,
         health,
         downLeft: Math.ceil(downLeft),
         crawling,
+        wet,
+        air: Math.round(air * 10) / 10,
         carrying: carrying !== null,
         uniform,
         waiting,

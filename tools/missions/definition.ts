@@ -38,6 +38,12 @@ const step = z.union([
   z.strictObject({ who, knife: index }),
   z.strictObject({ who, uniform: index }),
   z.strictObject({ who, hide: index, at: place }),
+  z.strictObject({ who, snipe: index }),
+  z.strictObject({ who, drown: index }),
+  z.strictObject({
+    who,
+    disable: z.union([z.strictObject({ alarm: index }), z.strictObject({ lock: index }), z.strictObject({ camera: index })]),
+  }),
 ])
 
 // A mission without what the tools work out: the furniture of its rooms, its scenery, its rank and its fast time.

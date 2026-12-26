@@ -1,7 +1,7 @@
 import { angleGap, angleTo, radians } from '../geometry/angle'
 import { distance, insidePolygon } from '../geometry/polygon'
 import type { Spot } from '../mission/schema'
-import { nearestFree } from '../space/path'
+import { groundNear, isInWater, nearestFree } from '../space/path'
 import { canSee } from '../space/sight'
 import { advance, halt, near, sendTo, spotOf } from './body'
 import { type Guard, guardEye, TOUCHING, zoneOf } from './guard'
@@ -25,7 +25,7 @@ import {
   UNTIE,
   WEARY_SECONDS,
 } from './rules'
-import { chestOf, type Specialist } from './specialist'
+import { chestOf, isLow, isUnderWater, type Specialist } from './specialist'
 import { doorOf, stepOff } from './vehicle'
 import type { World } from './world'
 
@@ -51,7 +51,10 @@ export const startSearch = (world: World, guard: Guard, focus: Spot): void => {
   guard.errand = null
   guard.timer = SEARCH_SECONDS
   guard.focus = spotOf(focus)
-  if (!sendTo(world.mission, guard, nearestFree(world.mission, focus) ?? focus)) halt(guard)
+  const ground = groundNear(world.mission, focus)
+  // Nobody searches the water: they look around on the bank.
+  if (isInWater(world.mission, focus)) guard.focus = ground
+  if (!sendTo(world.mission, guard, ground)) halt(guard)
 }
 
 export const raise = (world: World, guard: Guard, focus: Spot): void => {
@@ -96,7 +99,7 @@ export const hear = (world: World, guard: Guard, at: Spot): void => {
 
 // Someone upright right beside a guard is heard, wherever the guard looks. A last leap to act is too quick for that.
 export const hearSteps = (world: World, who: Specialist): void => {
-  if (!who.moving || who.running || who.crawling || who.rose || who.climbed || (who.uniform && !isGivenAway(world, who))) return
+  if (!who.moving || who.running || isLow(who) || who.rose || who.climbed || (who.uniform && !isGivenAway(world, who))) return
   const heard = world.guards.filter(
     (guard) =>
       guard.condition === 'up' &&
@@ -132,14 +135,14 @@ const isFooled = (world: World, guard: Guard, who: Specialist, seconds: number):
 
 // How far a guard notices someone without looking at them.
 const feltFrom = (guard: Guard, who: Specialist): number =>
-  who.moving && !who.crawling && !who.rose && Math.abs(guard.z - who.z) < 1 ? CLOSE : TOUCHING
+  who.moving && !isLow(who) && !who.rose && Math.abs(guard.z - who.z) < 1 ? CLOSE : TOUCHING
 
 export const closestSeen = (world: World, guard: Guard, seconds: number) => {
   let seen: { target: Specialist; zone: 'near' | 'far'; gap: number } | null = null
   for (const target of world.specialists) {
-    if (target.condition !== 'up' || target.waiting) continue
-    const zone = zoneOf(world.mission, guard, target, target.crawling, feltFrom(guard, target))
-    if (!zone || (zone === 'far' && target.crawling) || isFooled(world, guard, target, seconds)) continue
+    if (target.condition !== 'up' || target.waiting || isUnderWater(target)) continue
+    const zone = zoneOf(world.mission, guard, target, isLow(target), feltFrom(guard, target))
+    if (!zone || (zone === 'far' && isLow(target)) || isFooled(world, guard, target, seconds)) continue
     const gap = distance(guard, target)
     if (!seen || gap < seen.gap) seen = { target, zone, gap }
   }
@@ -162,7 +165,7 @@ const runToAlarm = (world: World, guard: Guard): boolean => {
   if (world.alarmLeft > 0 || world.guards.some(({ errand, condition }) => errand !== null && condition === 'up')) return false
   const [closest] = world.mission.alarms
     .map((alarm, index) => ({ alarm, index, gap: distance(guard, alarm) }))
-    .filter(({ gap }) => gap <= ALARM_REACH)
+    .filter(({ gap, index }) => gap <= ALARM_REACH && !world.deadAlarms.some(({ alarm, known }) => known && alarm === index))
     .sort((a, b) => a.gap - b.gap)
   if (!closest || !(near(guard, closest.alarm, 0.1) || sendTo(world.mission, guard, closest.alarm))) return false
   guard.errand = closest.index
@@ -177,7 +180,7 @@ const fight = (world: World, guard: Guard, target: Specialist, seconds: number):
   if (close) halt(guard)
   else if (guard.repath <= 0) {
     guard.repath = REPATH_SECONDS
-    sendTo(world.mission, guard, nearestFree(world.mission, target) ?? target)
+    sendTo(world.mission, guard, groundNear(world.mission, target))
   }
   advance(guard, GUARD_SPEED.alert, seconds)
   const aimed = turnTo(guard, angleTo(guard, target), seconds) < 0.3
@@ -185,20 +188,25 @@ const fight = (world: World, guard: Guard, target: Specialist, seconds: number):
   if (!close || !aimed || guard.climbed || guard.reload > 0) return
   guard.reload = GUARD_FIRE.seconds
   world.hurt(target, GUARD_FIRE.damage)
-  world.shots.push({ from: { ...spotOf(guard), z: guard.z }, to: { ...spotOf(target), z: target.z }, age: 0 })
+  world.shots.push({ from: { ...spotOf(guard), z: guard.z }, to: { ...spotOf(target), z: target.z }, weapon: 'rifle', age: 0 })
   world.makeNoise(guard, NOISE.shot)
 }
 
 const chase = (world: World, guard: Guard, seconds: number): void => {
   if (guard.errand !== null) {
     if (!go(guard, seconds)) return
-    world.ringAlarm(guard)
+    const dead = world.deadAlarms.find(({ alarm }) => alarm === guard.errand)
+    if (dead) {
+      dead.known = true
+      guard.errand = null
+      if (runToAlarm(world, guard)) return
+    } else world.ringAlarm(guard)
     return startSearch(world, guard, guard.focus)
   }
   guard.unseen += seconds
   if (guard.unseen <= LOST_SECONDS) {
     if (!guard.legs.length && !near(guard, guard.focus, 0.5)) {
-      sendTo(world.mission, guard, nearestFree(world.mission, guard.focus) ?? guard.focus)
+      sendTo(world.mission, guard, groundNear(world.mission, guard.focus))
     }
     go(guard, seconds)
     return

@@ -1,0 +1,10 @@
+[
+  { "tick": 10, "who": "marksman", "command": { "do": "walk", "to": { "level": 0, "x": 5.35, "y": 27.51 }, "running": false } },
+  { "tick": 37, "who": "marksman", "command": { "do": "snipe", "target": { "guard": 0 } } },
+  { "tick": 75, "who": "infiltrator", "command": { "do": "walk", "to": { "level": 0, "x": 26.03, "y": 6.07 }, "running": false } },
+  { "tick": 342, "who": "infiltrator", "command": { "do": "take", "target": { "objective": 0 } } },
+  { "tick": 363, "who": "marksman", "command": { "do": "walk", "to": { "level": 0, "x": 41, "y": 30.39 }, "running": false } },
+  { "tick": 677, "who": "infiltrator", "command": { "do": "walk", "to": { "level": 0, "x": 29.94, "y": 19.91 }, "running": false } },
+  { "tick": 827, "who": "infiltrator", "command": { "do": "walk", "to": { "level": 0, "x": 30.55, "y": 21.63 }, "running": false } },
+  { "tick": 854, "who": "infiltrator", "command": { "do": "walk", "to": { "level": 0, "x": 40.47, "y": 27.89 }, "running": false } }
+]

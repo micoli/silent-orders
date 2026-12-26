@@ -1,0 +1,104 @@
+{
+  "format": 1,
+  "id": "opera-square",
+  "name": { "fr": "La place de l’opéra", "en": "Opera square" },
+  "era": "cold-war",
+  "ground": "concrete",
+  "light": "night",
+  "width": 46,
+  "height": 32,
+  "rank": 3,
+  "briefing": {
+    "fr": "Prague, 1968. Les fichiers de la police sont à l’abri dans les archives de l’opéra. La place est vide, et celui qui garde la porte y voit tout venir.",
+    "en": "Prague, 1968. The police files are safe in the archives of the opera. The square is empty, and whoever guards the door sees everything coming."
+  },
+  "par": 120,
+  "team": [
+    { "specialist": "marksman", "start": { "level": 0, "x": 4, "y": 28 } },
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 6.5, "y": 29 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "name": "opera archives", "shape": { "x": 17, "y": 3, "width": 12, "height": 7 }, "floor": "wood" },
+        { "name": "café", "shape": { "x": 3, "y": 12, "width": 7, "height": 6 }, "floor": "wood" }
+      ],
+      "surfaces": [{ "kind": "road", "shape": { "x": 0, "y": 22, "width": 46, "height": 4 } }],
+      "doors": [{ "from": [22, 10], "to": [24, 10] }, { "from": [10, 14], "to": [10, 15.5] }],
+      "furniture": [
+        { "model": "statue", "x": 23, "y": 18, "turn": 0 },
+        { "model": "fountain", "x": 33, "y": 16, "turn": 0 },
+        { "model": "bench", "x": 18, "y": 17, "turn": 0 },
+        { "model": "bench", "x": 28, "y": 20.5, "turn": 0 },
+        { "model": "cafe-table", "x": 12.5, "y": 13, "turn": 0 },
+        { "model": "cafe-table", "x": 12.5, "y": 17, "turn": 0 },
+        { "model": "phone-booth", "x": 15.5, "y": 20.5, "turn": 0 },
+        { "model": "car", "x": 8, "y": 20, "turn": 0 },
+        { "model": "planter", "x": 19, "y": 11.3, "turn": 0 },
+        { "model": "planter", "x": 27, "y": 11.3, "turn": 0 },
+        { "model": "lamppost", "x": 20, "y": 20.5, "turn": 0 },
+        { "model": "kiosk", "x": 38, "y": 20, "turn": 0 },
+        { "model": "metal-shelf", "x": 18.4, "y": 3.4, "turn": 0 },
+        { "model": "metal-shelf", "x": 21.35, "y": 3.4, "turn": 0 },
+        { "model": "lockers", "x": 24.05, "y": 3.4, "turn": 0 },
+        { "model": "lockers", "x": 25.65, "y": 3.4, "turn": 0 },
+        { "model": "shelf", "x": 28.65, "y": 4.55, "turn": 1 },
+        { "model": "shelf", "x": 28.65, "y": 7.5, "turn": 1 },
+        { "model": "shelf", "x": 18.55, "y": 9.65, "turn": 2 },
+        { "model": "metal-shelf", "x": 26.35, "y": 9.6, "turn": 2 },
+        { "model": "lockers", "x": 17.4, "y": 5.4, "turn": 3 },
+        { "model": "shelf", "x": 22.5, "y": 7, "turn": 3 },
+        { "model": "shelf", "x": 20, "y": 6.5, "turn": 2 },
+        { "model": "metal-shelf", "x": 26, "y": 8, "turn": 0 },
+        { "model": "shelf", "x": 4.3, "y": 12.35, "turn": 0 },
+        { "model": "sofa", "x": 6.3, "y": 12.55, "turn": 0 },
+        { "model": "shelf", "x": 8.35, "y": 12.35, "turn": 0 },
+        { "model": "shelf", "x": 5.15, "y": 17.65, "turn": 2 },
+        { "model": "plant", "x": 3.4, "y": 13.8, "turn": 3 },
+        { "model": "big-table", "x": 7, "y": 15, "turn": 0 },
+        { "model": "tree", "x": 24.5, "y": 1.5, "turn": 3 },
+        { "model": "tree", "x": 30, "y": 15, "turn": 0 },
+        { "model": "tree", "x": 36, "y": 29.5, "turn": 0 },
+        { "model": "tree", "x": 12.5, "y": 8.5, "turn": 0 },
+        { "model": "tree", "x": 9, "y": 29, "turn": 0 },
+        { "model": "lamppost", "x": 45, "y": 7, "turn": 0 },
+        { "model": "lamppost", "x": 43.5, "y": 9, "turn": 0 },
+        { "model": "lamppost", "x": 26.5, "y": 26.5, "turn": 2 },
+        { "model": "planter", "x": 31, "y": 5, "turn": 2 },
+        { "model": "planter", "x": 9, "y": 5, "turn": 1 },
+        { "model": "planter", "x": 45, "y": 10, "turn": 1 },
+        { "model": "planter", "x": 1.5, "y": 5.5, "turn": 1 },
+        { "model": "bench", "x": 20, "y": 29.5, "turn": 2 },
+        { "model": "bench", "x": 42, "y": 12.5, "turn": 3 },
+        { "model": "bench", "x": 21.5, "y": 14, "turn": 2 }
+      ]
+    }
+  ],
+  "guards": [
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 23, "y": 11.5, "wait": 0, "facing": 90 }], "followers": 0 },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 36, "y": 5, "wait": 2 }, { "level": 0, "x": 36, "y": 19, "wait": 2 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 33, "y": 3, "wait": 3 }, { "level": 0, "x": 42, "y": 3, "wait": 3 }],
+      "followers": 0
+    },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 41, "y": 14, "wait": 0, "facing": 180 }], "followers": 0 }
+  ],
+  "alarms": [{ "level": 0, "x": 31, "y": 9 }],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre les fichiers", "en": "Take the files" },
+      "optional": false,
+      "item": "documents",
+      "at": { "level": 0, "x": 26.5, "y": 5 }
+    },
+    { "kind": "quiet", "name": { "fr": "Aucune alarme", "en": "No alarm" }, "optional": true }
+  ],
+  "reinforcements": { "entry": { "level": 0, "x": 45, "y": 24 }, "count": 3 },
+  "extraction": { "level": 0, "shape": { "x": 39, "y": 27, "width": 5, "height": 4 } }
+}

@@ -47,4 +47,16 @@ Starts, stops, alarm boxes and ends of links move to the closest free place when
 - A vehicle drives straight from stop to stop: give one stop to each corner, on a road at least as wide as it, with half its length free around each stop. Its stops do not move by themselves, and the scenery keeps off its way. The first of the crew drives. `facing` is where each looks from the front of the vehicle: 90 to its right, -90 to its left, 180 behind. Models, eras and seats are in [vehicles.ts](../../src/shared/mission/vehicles.ts).
 - A camera drawn on a wall hangs from the side it looks at. `sweep` is how many degrees it turns in all, 0 for a fixed one. None in 1943.
 - A drone flies straight over walls and fences, and sees nothing under a roof. Only in the 2020s.
-- `stun`, `knife`, `uniform` and `hide` count the guards first, then the crews. The simulated player avoids machines, and never shoots them.
+- `stun`, `knife`, `uniform`, `hide`, `snipe` and `drown` count the guards first, then the crews, the cameras and the drones. The simulated player avoids machines, and shoots one only for a `snipe`.
+
+### Marksman, technician and diver
+
+```json
+{ "who": "marksman", "snipe": 0 }
+{ "who": "technician", "disable": { "alarm": 0 } }
+{ "who": "diver", "drown": 0 }
+```
+
+- `snipe` waits for a place that sees the guard, with no other guard within 11 cells to hear the shot.
+- `disable` also takes `{ "lock": 0 }`, counted among the doors with `"locked": true`, level after level, and `{ "camera": 0 }`. Aim a fixed camera away from the side the technician comes from.
+- `drown` needs a guard who stops within a cell of the water, 7 s or more on a patrol. The simulated player swims at the surface and never dives.

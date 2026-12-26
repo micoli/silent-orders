@@ -1,0 +1,109 @@
+{
+  "format": 1,
+  "id": "mountain-relay",
+  "name": { "fr": "Le relais d’altitude", "en": "The mountain relay" },
+  "era": "2020s",
+  "ground": "grass",
+  "light": "day",
+  "width": 48,
+  "height": 32,
+  "rank": 12,
+  "briefing": {
+    "fr": "Alpes, aujourd’hui. Un relais privé écoute les téléphones de la vallée. Un drone tourne au-dessus de la porte. Il ne se répare pas en vol.",
+    "en": "The Alps, today. A private relay listens to the phones of the valley. A drone circles over its door. It cannot be mended in flight."
+  },
+  "par": 120,
+  "team": [
+    { "specialist": "marksman", "start": { "level": 0, "x": 3, "y": 17 } },
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 3, "y": 20 } }
+  ],
+  "levels": [
+    {
+      "rooms": [{ "name": "relay", "shape": { "x": 26, "y": 12, "width": 9, "height": 7 }, "floor": "metal" }],
+      "surfaces": [{ "kind": "dirt", "shape": { "x": 36, "y": 0, "width": 4, "height": 32 } }],
+      "doors": [{ "from": [26, 15], "to": [26, 16.5] }],
+      "furniture": [
+        { "model": "antenna", "x": 31, "y": 8.5, "turn": 0 },
+        { "model": "satellite-dish", "x": 37, "y": 20, "turn": 0 },
+        { "model": "satellite-dish", "x": 33, "y": 21.5, "turn": 0 },
+        { "model": "big-rock", "x": 12, "y": 12, "turn": 0 },
+        { "model": "big-rock", "x": 15, "y": 22, "turn": 0 },
+        { "model": "hvac", "x": 28, "y": 20.2, "turn": 0 },
+        { "model": "rock", "x": 20, "y": 18, "turn": 0 },
+        { "model": "jeep", "x": 41, "y": 12, "turn": 0 },
+        { "model": "servers", "x": 29.85, "y": 12.6, "turn": 0 },
+        { "model": "fuse-box", "x": 32.6, "y": 12.4, "turn": 0 },
+        { "model": "cabinet", "x": 33.6, "y": 12.4, "turn": 0 },
+        { "model": "fuse-box", "x": 31.75, "y": 18.6, "turn": 2 },
+        { "model": "cabinet", "x": 26.4, "y": 13.15, "turn": 3 },
+        { "model": "cabinet", "x": 26.4, "y": 18.25, "turn": 3 },
+        { "model": "pine", "x": 10.5, "y": 5, "turn": 0 },
+        { "model": "pine", "x": 8.5, "y": 26.5, "turn": 0 },
+        { "model": "pine", "x": 41.5, "y": 1.5, "turn": 1 },
+        { "model": "pine", "x": 32.5, "y": 6, "turn": 1 },
+        { "model": "pine", "x": 28.5, "y": 26.5, "turn": 3 },
+        { "model": "pine", "x": 17, "y": 27, "turn": 3 },
+        { "model": "pine", "x": 1, "y": 24, "turn": 3 },
+        { "model": "pine", "x": 18, "y": 29, "turn": 0 },
+        { "model": "pine", "x": 32.5, "y": 25, "turn": 3 },
+        { "model": "pine", "x": 36.5, "y": 16, "turn": 3 },
+        { "model": "pine", "x": 20, "y": 10.5, "turn": 2 },
+        { "model": "pine", "x": 19, "y": 2, "turn": 2 },
+        { "model": "pine", "x": 25, "y": 24, "turn": 3 },
+        { "model": "pine", "x": 3, "y": 12, "turn": 2 },
+        { "model": "pine", "x": 25, "y": 22, "turn": 2 },
+        { "model": "pine", "x": 1.5, "y": 21.5, "turn": 2 },
+        { "model": "rock", "x": 8, "y": 18, "turn": 3 },
+        { "model": "rock", "x": 39, "y": 3.5, "turn": 2 },
+        { "model": "rock", "x": 20.5, "y": 4.5, "turn": 2 },
+        { "model": "rock", "x": 44, "y": 16, "turn": 1 },
+        { "model": "rock", "x": 20.5, "y": 8, "turn": 1 },
+        { "model": "rock", "x": 42.5, "y": 5, "turn": 2 },
+        { "model": "rock", "x": 4, "y": 15.5, "turn": 0 },
+        { "model": "rock", "x": 20.5, "y": 27, "turn": 0 },
+        { "model": "rock", "x": 12.5, "y": 7, "turn": 1 },
+        { "model": "bush", "x": 42.5, "y": 7.5, "turn": 1 },
+        { "model": "bush", "x": 35, "y": 27, "turn": 2 },
+        { "model": "bush", "x": 41, "y": 18.5, "turn": 2 },
+        { "model": "bush", "x": 32.5, "y": 27, "turn": 1 },
+        { "model": "bush", "x": 16, "y": 1.5, "turn": 3 },
+        { "model": "bush", "x": 11.5, "y": 24, "turn": 3 },
+        { "model": "big-rock", "x": 7.5, "y": 10.5, "turn": 2 },
+        { "model": "big-rock", "x": 4, "y": 24, "turn": 1 }
+      ]
+    }
+  ],
+  "guards": [
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 38, "y": 6, "wait": 2 }, { "level": 0, "x": 38, "y": 25, "wait": 2 }],
+      "followers": 0
+    },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 31, "y": 24, "wait": 0, "facing": 90 }], "followers": 0 },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 22, "y": 4, "wait": 3 }, { "level": 0, "x": 36, "y": 4, "wait": 3 }],
+      "followers": 0
+    },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 41, "y": 20, "wait": 0, "facing": 0 }], "followers": 0 },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 28, "y": 13.7, "wait": 5 }, { "level": 0, "x": 33.5, "y": 17.7, "wait": 5 }],
+      "followers": 0
+    }
+  ],
+  "drones": [{ "patrol": [{ "level": 0, "x": 22, "y": 11, "wait": 3 }, { "level": 0, "x": 22, "y": 21, "wait": 3 }] }],
+  "alarms": [{ "level": 0, "x": 24.5, "y": 19 }],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Récupérer le disque des écoutes", "en": "Recover the drive of recordings" },
+      "optional": false,
+      "item": "drive",
+      "at": { "level": 0, "x": 33, "y": 14 }
+    },
+    { "kind": "quiet", "name": { "fr": "Aucune alarme", "en": "No alarm" }, "optional": true }
+  ],
+  "reinforcements": { "entry": { "level": 0, "x": 38, "y": 31 }, "count": 3 },
+  "extraction": { "level": 0, "shape": { "x": 1.5, "y": 26, "width": 4, "height": 4 } }
+}

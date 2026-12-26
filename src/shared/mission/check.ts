@@ -3,7 +3,7 @@ import { distanceBetween, distanceToSegment, edgesOf, runsAlong, type Segment } 
 import { findPath } from '../space/path'
 import { canSee } from '../space/sight'
 import { ARM_REACH, TAKE_REACH } from '../world/rules'
-import { chestAt } from '../world/specialist'
+import { chestAt, waysOf } from '../world/specialist'
 import { CATALOG } from './catalog'
 import { compile, fits, footprintOf, type Mission, pointsOf, segmentOf, WALL_HALF } from './compile'
 import {
@@ -116,7 +116,7 @@ const problemsOfReach = (json: MissionJson, mission: Mission): string[] => {
   })).filter((spot) => insidePolygon(points, spot) && stands(spot))
   if (goals.length < json.team.length) return ['The extraction is too small for the team']
   const reaches = ({ specialist, start }: MissionJson['team'][number], spot: Spot) =>
-    findPath(mission, start, spot, specialist === 'infiltrator').length > 0
+    findPath(mission, start, spot, waysOf({ kind: specialist, carrying: null })).length > 0
   const someone = (spot: Spot, only?: SpecialistKind) => json.team.some((who) => (!only || who.specialist === only) && reaches(who, spot))
   return [
     ...json.team.filter((who) => !reaches(who, goals[0]!)).map(({ specialist }) => `The ${specialist} cannot reach the extraction`),
@@ -228,6 +228,11 @@ const problemsOfWatch = (json: MissionJson, mission: Mission): string[] => [
 const isInFence = ({ rooms, walls }: LevelJson, door: LevelJson['doors'][number]) =>
   !runsAlong([...rooms.flatMap(({ shape }) => edgesOf(pointsOf(shape))), ...walls.map(segmentOf)], segmentOf(door))
 
+const withLevels = (json: MissionJson, change: (level: LevelJson) => LevelJson): MissionJson => ({
+  ...json,
+  levels: json.levels.map(change),
+})
+
 // Everything that keeps a mission from being played, empty when it can be.
 export const missionProblems = (json: MissionJson): string[] => {
   const kinds = json.team.map(({ specialist }) => specialist)
@@ -249,13 +254,12 @@ export const missionProblems = (json: MissionJson): string[] => {
     ...problemsOfTargets(json),
   ]
   if (plan.length) return plan
-  // With a sapper, no fence stops the team; the guards still go around.
-  const opened = json.team.some(({ specialist }) => specialist === 'sapper')
-    ? {
-        ...json,
-        levels: json.levels.map((level) => ({ ...level, fences: [], doors: level.doors.filter((door) => !isInFence(level, door)) })),
-      }
-    : json
+  // A sapper opens every fence to the team and a technician every lock; the guards still go around.
+  const has = (kind: SpecialistKind) => json.team.some(({ specialist }) => specialist === kind)
+  const unlocked = has('technician') ? withLevels(json, (level) => ({ ...level, doors: level.doors.map(({ from, to }) => ({ from, to })) })) : json // biome-ignore format: a choice
+  const opened = has('sapper')
+    ? withLevels(unlocked, (level) => ({ ...level, fences: [], doors: level.doors.filter((door) => !isInFence(level, door)) }))
+    : unlocked
   const mission = compile(json)
   return [...problemsOfReach(json, compile(opened)), ...problemsOfGuards(json, mission), ...problemsOfWatch(json, mission)]
 }

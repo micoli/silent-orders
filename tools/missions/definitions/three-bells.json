@@ -1,0 +1,301 @@
+{
+  "id": "three-bells",
+  "name": {
+    "fr": "Les trois sonneries",
+    "en": "The three bells"
+  },
+  "era": "1943",
+  "ground": "dirt",
+  "light": "dusk",
+  "width": 48,
+  "height": 32,
+  "briefing": {
+    "fr": "Sfax, 1943. L’intendance garde les plans du port, et la caserne dort à côté. Trois alarmes, une porte de service, et pas un mécanicien de garde.",
+    "en": "Sfax, 1943. The stores hold the plans of the harbour, and the barracks sleep next door. Three alarms, one back door, and no mechanic on duty."
+  },
+  "team": [
+    {
+      "specialist": "technician",
+      "start": {
+        "level": 0,
+        "x": 2.5,
+        "y": 2.5
+      }
+    },
+    {
+      "specialist": "infiltrator",
+      "start": {
+        "level": 0,
+        "x": 2.5,
+        "y": 5
+      }
+    }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        {
+          "type": "barracks",
+          "name": "barracks",
+          "shape": {
+            "x": 13,
+            "y": 7,
+            "width": 9,
+            "height": 7
+          }
+        },
+        {
+          "type": "office",
+          "name": "quartermaster",
+          "shape": {
+            "x": 27,
+            "y": 7,
+            "width": 9,
+            "height": 7
+          }
+        }
+      ],
+      "surfaces": [
+        {
+          "kind": "road",
+          "shape": {
+            "x": 0,
+            "y": 18,
+            "width": 48,
+            "height": 3
+          }
+        }
+      ],
+      "doors": [
+        {
+          "from": [17, 14],
+          "to": [18.5, 14]
+        },
+        {
+          "from": [31, 14],
+          "to": [32.5, 14]
+        },
+        {
+          "from": [30, 7],
+          "to": [31.5, 7],
+          "locked": true
+        }
+      ],
+      "furniture": [
+        {
+          "model": "truck",
+          "x": 20,
+          "y": 23,
+          "turn": 1
+        },
+        {
+          "model": "truck",
+          "x": 25,
+          "y": 23,
+          "turn": 1
+        },
+        {
+          "model": "jeep",
+          "x": 31,
+          "y": 24
+        },
+        {
+          "model": "flag",
+          "x": 25,
+          "y": 16
+        },
+        {
+          "model": "crate-stack",
+          "x": 24.5,
+          "y": 8
+        },
+        {
+          "model": "barrels",
+          "x": 24.5,
+          "y": 11
+        },
+        {
+          "model": "sandbags",
+          "x": 38,
+          "y": 15
+        },
+        {
+          "model": "adobe-house",
+          "x": 8,
+          "y": 25
+        },
+        {
+          "model": "well",
+          "x": 40,
+          "y": 25
+        }
+      ],
+      "scatter": [
+        {
+          "model": "palm",
+          "count": 9
+        },
+        {
+          "model": "bush",
+          "count": 6
+        },
+        {
+          "model": "crate",
+          "count": 4
+        },
+        {
+          "model": "rock",
+          "count": 5
+        },
+        {
+          "model": "barrels",
+          "count": 3
+        }
+      ]
+    }
+  ],
+  "guards": [
+    {
+      "kind": "sentry",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 31.7,
+          "y": 16.5,
+          "wait": 0,
+          "facing": 270
+        }
+      ]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 9,
+          "y": 16,
+          "wait": 2
+        },
+        {
+          "level": 0,
+          "x": 24,
+          "y": 16,
+          "wait": 2
+        }
+      ]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 40,
+          "y": 5,
+          "wait": 2
+        },
+        {
+          "level": 0,
+          "x": 40,
+          "y": 16,
+          "wait": 2
+        }
+      ]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 14,
+          "y": 21.5,
+          "wait": 3
+        },
+        {
+          "level": 0,
+          "x": 38,
+          "y": 21.5,
+          "wait": 3
+        }
+      ]
+    },
+    {
+      "kind": "sentry",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 44,
+          "y": 12,
+          "wait": 0,
+          "facing": 180
+        }
+      ]
+    }
+  ],
+  "reinforcements": {
+    "entry": {
+      "level": 0,
+      "x": 47,
+      "y": 19.5
+    },
+    "count": 4
+  },
+  "alarms": [
+    {
+      "level": 0,
+      "x": 24.5,
+      "y": 14.5
+    },
+    {
+      "level": 0,
+      "x": 37.5,
+      "y": 10
+    },
+    {
+      "level": 0,
+      "x": 11.5,
+      "y": 15
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": {
+        "fr": "Prendre les plans du port",
+        "en": "Take the plans of the harbour"
+      },
+      "item": "blueprints",
+      "at": {
+        "level": 0,
+        "x": 34,
+        "y": 9
+      }
+    }
+  ],
+  "extraction": {
+    "level": 0,
+    "shape": {
+      "x": 2,
+      "y": 26,
+      "width": 4,
+      "height": 4
+    }
+  },
+  "walkthrough": [
+    {
+      "who": "technician",
+      "disable": {
+        "alarm": 2
+      }
+    },
+    {
+      "who": "technician",
+      "disable": {
+        "lock": 0
+      }
+    },
+    {
+      "who": "infiltrator",
+      "take": 0
+    }
+  ]
+}

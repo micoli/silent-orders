@@ -163,6 +163,18 @@ def explosion() -> np.ndarray:
     return np.tanh(3 * mix((0, noise(0.3, 100, 7000) * decay(0.3, 0.05, 0.001)), (0, rumble), (0, thud(42, 0.2)), (0.25, debris)))
 
 
+def swim() -> np.ndarray:
+    return mix((0, noise(0.6, 250, 1600) * bell(0.6, 2)), (0.2, grains(0.35, 12, 600, 2600, 0.012) * 0.35))
+
+
+def splash() -> np.ndarray:
+    return mix((0, noise(0.5, 200, 5000) * decay(0.5, 0.09, 0.01)), (0, thud(70, 0.06) * 0.6), (0.12, grains(0.9, 45, 500, 3200, 0.014) * 0.5))
+
+
+def unlock() -> np.ndarray:
+    return mix((0, noise(0.03, 1500, 7000) * decay(0.03, 0.004)), (0.1, ping(1300, 0.03) * 0.5), (0.22, thud(150, 0.025)), (0.22, noise(0.05, 900, 5000) * decay(0.05, 0.007)))
+
+
 def hit() -> np.ndarray:
     return mix((0, thud(95, 0.04)), (0, noise(0.12, 400, 3000) * decay(0.12, 0.02)))
 
@@ -216,6 +228,9 @@ EFFECTS: dict[str, tuple[Maker, ...]] = {
     "rifle": (gunshot(90, 1600, 80, 0.13),),
     "explosion": (explosion,),
     "hit": (hit,),
+    "swim": (swim,) * 2,
+    "splash": (splash,),
+    "unlock": (unlock,),
     "generator": (generator,),
     "radio": (radio,) * 2,
     "objective": (chime([(0, 659.3), (0.13, 880)], 0.25),),

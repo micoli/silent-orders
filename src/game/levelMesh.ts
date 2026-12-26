@@ -13,6 +13,8 @@ const COLOURS = {
   ceiling: 0x6e675c,
   wall: 0xb5ab98,
   fence: 0x59645f,
+  door: 0xa8742c,
+  lock: 0xe0b03a,
   link: 0xd9a441,
   extraction: 0x5fb3d9,
   reach: 0xd9a441,
@@ -157,8 +159,42 @@ const stairs = ({ from, to }: Link) => {
 
 const LINK_MESHES = { ladder, stairs, climb: climbable }
 
-const fencesOf = ({ barriers }: Level) => {
+const DOOR_HEIGHT = 1.1
+
+// Shut across its opening, or swung aside once unlocked.
+const lockedDoor = ({ a, b }: Segment, shut: boolean) => {
   const group = new THREE.Group()
+  const leaf = boxAlong({ a, b }, DOOR_HEIGHT, 0.05, COLOURS.door)
+  const length = distance(a, b)
+  leaf.position.set(length / 2, DOOR_HEIGHT / 2, 0)
+  leaf.rotation.y = 0
+  group.add(leaf)
+  if (shut) {
+    const lock = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.2, 0.2), material(COLOURS.lock))
+    lock.position.set(length - 0.2, 0.6, 0)
+    group.add(lock)
+  }
+  group.position.set(a.x, 0, a.y)
+  group.rotation.y = -Math.atan2(b.y - a.y, b.x - a.x) - (shut ? 0 : OPEN_ANGLE)
+  return group
+}
+const OPEN_ANGLE = (100 * Math.PI) / 180
+
+const doorsOf = (mission: Mission, { index, barriers }: Level) =>
+  mission.locks
+    .filter(({ level }) => level === index)
+    .map(({ door }) =>
+      lockedDoor(
+        door,
+        barriers.some(({ kind, a, b }) => kind === 'door' && distance(a, door.a) + distance(b, door.b) < 1e-6),
+      ),
+    )
+
+// What changes during a mission: fences are cut and doors unlocked.
+const openablesOf = (mission: Mission, level: Level) => {
+  const { barriers } = level
+  const group = new THREE.Group()
+  for (const door of doorsOf(mission, level)) group.add(door)
   for (const barrier of barriers) if (barrier.kind === 'fence') group.add(fenceAlong(barrier))
   return group
 }
@@ -167,7 +203,7 @@ export interface LevelMesh {
   group: THREE.Group
   // Shows the level as seen while `viewed` is the level in view.
   view: (viewed: number) => void
-  // Shows the fences as they are now that some were cut.
+  // Shows the fences and the doors as they are now that some were cut or unlocked.
   refence?: (level: Level) => void
 }
 
@@ -204,8 +240,8 @@ export const createLevelMesh = (level: Level, mission: Mission): LevelMesh => {
     .filter(({ kind }) => kind === 'wall')
     .map((wall) => ({ top: wall.top, mesh: boxAlong(wall, wall.top, WALL_HALF, COLOURS.wall) }))
   for (const { mesh } of walls) group.add(mesh)
-  let fences = fencesOf(level)
-  group.add(fences)
+  let openables = openablesOf(mission, level)
+  group.add(openables)
   for (const link of mission.links) {
     if (link.from.level === level.index) group.add(LINK_MESHES[link.kind](link))
   }
@@ -225,9 +261,9 @@ export const createLevelMesh = (level: Level, mission: Mission): LevelMesh => {
   return {
     group,
     refence: (cut) => {
-      group.remove(fences)
-      fences = fencesOf(cut)
-      group.add(fences)
+      group.remove(openables)
+      openables = openablesOf(mission, cut)
+      group.add(openables)
     },
     view: (viewed) => {
       opacity = level.index > viewed ? 0.16 : 1

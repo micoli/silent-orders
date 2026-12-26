@@ -1,0 +1,101 @@
+{
+  "format": 1,
+  "id": "brest-jetty",
+  "name": { "fr": "La jetée de Brest", "en": "The Brest jetty" },
+  "era": "1943",
+  "ground": "concrete",
+  "light": "night",
+  "width": 48,
+  "height": 32,
+  "rank": 10,
+  "briefing": {
+    "fr": "Brest, 1943. Le chiffre des sous-marins attend le canot de minuit, au bout de la jetée. Toutes les sentinelles regardent la terre.",
+    "en": "Brest, 1943. The submarine codes wait for the midnight launch, at the end of the jetty. Every sentry is watching the land."
+  },
+  "par": 120,
+  "team": [
+    { "specialist": "diver", "start": { "level": 0, "x": 4, "y": 5 } },
+    { "specialist": "spy", "start": { "level": 0, "x": 4, "y": 8 } }
+  ],
+  "levels": [
+    {
+      "rooms": [{ "name": "harbour office", "shape": { "x": 36, "y": 22, "width": 8, "height": 6 }, "floor": "wood" }],
+      "surfaces": [
+        { "kind": "water", "shape": { "x": 11, "y": 0, "width": 24, "height": 5 } },
+        { "kind": "water", "shape": { "x": 11, "y": 5, "width": 11, "height": 14 } },
+        { "kind": "water", "shape": { "x": 25, "y": 5, "width": 10, "height": 14 } },
+        { "kind": "concrete", "shape": { "x": 22, "y": 5, "width": 3, "height": 14 } },
+        { "kind": "road", "shape": { "x": 0, "y": 25, "width": 34, "height": 3 } }
+      ],
+      "doors": [{ "from": [36, 24], "to": [36, 25.5] }],
+      "furniture": [
+        { "model": "crate", "x": 24.2, "y": 7, "turn": 0 },
+        { "model": "crane", "x": 30, "y": 21, "turn": 0 },
+        { "model": "crate-stack", "x": 18, "y": 21, "turn": 0 },
+        { "model": "crate-stack", "x": 27.5, "y": 21.5, "turn": 0 },
+        { "model": "barrels", "x": 13, "y": 20.5, "turn": 0 },
+        { "model": "boat", "x": 16, "y": 4, "turn": 1 },
+        { "model": "boat", "x": 30, "y": 8, "turn": 1 },
+        { "model": "truck", "x": 8, "y": 23, "turn": 0 },
+        { "model": "lamppost", "x": 20.5, "y": 20, "turn": 0 },
+        { "model": "safe", "x": 36.85, "y": 22.55, "turn": 0 },
+        { "model": "safe", "x": 37.85, "y": 22.55, "turn": 0 },
+        { "model": "board", "x": 40.2, "y": 22.3, "turn": 0 },
+        { "model": "lockers", "x": 43.6, "y": 23.4, "turn": 1 },
+        { "model": "board", "x": 37.65, "y": 27.7, "turn": 2 },
+        { "model": "lockers", "x": 39.4, "y": 27.6, "turn": 2 },
+        { "model": "board", "x": 41.2, "y": 27.7, "turn": 2 },
+        { "model": "lockers", "x": 42.95, "y": 27.6, "turn": 2 },
+        { "model": "desk", "x": 40.5, "y": 24.5, "turn": 0 },
+        { "model": "desk", "x": 38, "y": 26, "turn": 2 },
+        { "model": "crate", "x": 24.5, "y": 20, "turn": 1 },
+        { "model": "crate", "x": 4, "y": 3, "turn": 3 },
+        { "model": "crate", "x": 5, "y": 12.5, "turn": 2 },
+        { "model": "crate", "x": 24.5, "y": 29, "turn": 2 },
+        { "model": "crate", "x": 46.5, "y": 25.5, "turn": 3 },
+        { "model": "barrels", "x": 36.5, "y": 6.5, "turn": 1 },
+        { "model": "barrels", "x": 46.5, "y": 22.5, "turn": 0 },
+        { "model": "barrels", "x": 2.5, "y": 12, "turn": 0 },
+        { "model": "barrels", "x": 40.5, "y": 2, "turn": 1 },
+        { "model": "sacks", "x": 8.5, "y": 30.5, "turn": 1 },
+        { "model": "sacks", "x": 44, "y": 17.5, "turn": 0 },
+        { "model": "sacks", "x": 11, "y": 29, "turn": 2 },
+        { "model": "lamppost", "x": 41, "y": 18, "turn": 3 },
+        { "model": "lamppost", "x": 37.5, "y": 2, "turn": 1 },
+        { "model": "lamppost", "x": 10, "y": 11, "turn": 1 }
+      ]
+    }
+  ],
+  "guards": [
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 22.7, "y": 13, "wait": 0, "facing": 90 }], "followers": 0 },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 14, "y": 23, "wait": 2 }, { "level": 0, "x": 33, "y": 23, "wait": 2 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 38, "y": 4, "wait": 2 }, { "level": 0, "x": 38, "y": 18, "wait": 2 }],
+      "followers": 0
+    },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 26, "y": 24, "wait": 0, "facing": 270 }], "followers": 0 },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 7, "y": 12, "wait": 3 }, { "level": 0, "x": 7, "y": 19.5, "wait": 3 }],
+      "followers": 0
+    }
+  ],
+  "alarms": [{ "level": 0, "x": 33, "y": 20.5 }],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Voler le chiffre des sous-marins", "en": "Steal the submarine codes" },
+      "optional": false,
+      "item": "briefcase",
+      "at": { "level": 0, "x": 23.3, "y": 6 }
+    },
+    { "kind": "quiet", "name": { "fr": "Aucune alarme", "en": "No alarm" }, "optional": true }
+  ],
+  "reinforcements": { "entry": { "level": 0, "x": 47, "y": 20 }, "count": 3 },
+  "extraction": { "level": 0, "shape": { "x": 2, "y": 28, "width": 5, "height": 3.5 } }
+}

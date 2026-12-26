@@ -1,10 +1,12 @@
 import type { Guard } from '../shared/world/guard'
-import type { Specialist } from '../shared/world/specialist'
+import { isLow, type Specialist } from '../shared/world/specialist'
 import type { Stance } from './pose'
 
 const AT_WORK: Partial<Record<NonNullable<Specialist['order']>['do'], Stance>> = {
   talk: 'talk',
   shoot: 'aim',
+  snipe: 'aim',
+  drown: 'crawl',
   grenade: 'throw',
   stone: 'throw',
 }
@@ -18,7 +20,7 @@ export const stanceOf = (who: Specialist): Stance => {
   if (who.carrying !== null) return 'carry'
   if (who.waiting) return 'hide'
   if (who.order && who.worked > 0) return AT_WORK[who.order.do] ?? 'work'
-  if (who.crawling && !who.climbed) return 'crawl'
+  if (isLow(who) && !who.climbed) return 'crawl'
   return who.armedFor > 0 && !who.moving ? 'aim' : 'stand'
 }
 

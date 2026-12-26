@@ -273,13 +273,17 @@ const build = (m, definition, salt = 0, thin = 1) => {
   const json = { ...d, format: 1, levels, objectives }
   return { json: m.missionSchema.parse(json), walk }
 }
-const GUARD_STEPS = ['stun', 'knife', 'uniform', 'hide']
+const GUARD_STEPS = ['stun', 'knife', 'uniform', 'hide', 'snipe', 'drown']
 
 // The steps of a walkthrough once some are left out: it names guards by their number in the game, where followers and crews count too.
 const renumbered = (definition, drop) => {
   const isLeft = watchersOf(definition).map((name) => !drop.includes(name))
   return definition.walkthrough.map((step) => {
     const kind = GUARD_STEPS.find((each) => each in step)
+    if (step.disable && 'camera' in step.disable) {
+      const before = Array.from({ length: step.disable.camera }, (_, i) => `camera ${i}`)
+      return { ...step, disable: { camera: before.filter((name) => !drop.includes(name)).length } }
+    }
     return kind ? { ...step, [kind]: isLeft.slice(0, step[kind]).filter(Boolean).length } : step
   })
 }

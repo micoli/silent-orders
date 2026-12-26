@@ -1,0 +1,123 @@
+{
+  "format": 1,
+  "id": "closed-wing",
+  "name": { "fr": "L’aile fermée", "en": "The closed wing" },
+  "era": "cold-war",
+  "ground": "snow",
+  "light": "day",
+  "width": 48,
+  "height": 34,
+  "rank": 68,
+  "briefing": {
+    "fr": "Novossibirsk, 1974. L’échantillon est dans l’aile fermée du laboratoire. Son entrée est gardée, mais une porte la relie à l’aile ouverte. Il suffit d’un tournevis.",
+    "en": "Novosibirsk, 1974. The sample is in the closed wing of the laboratory. Its entrance is guarded, but a door joins it to the open wing. A screwdriver will do."
+  },
+  "par": 150,
+  "team": [
+    { "specialist": "technician", "start": { "level": 0, "x": 2.5, "y": 30 } },
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 4.5, "y": 31.5 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "name": "open wing", "shape": { "x": 16, "y": 9, "width": 9, "height": 8 }, "floor": "tile" },
+        { "name": "closed wing", "shape": { "x": 25, "y": 9, "width": 9, "height": 8 }, "floor": "tile" }
+      ],
+      "surfaces": [{ "kind": "road", "shape": { "x": 0, "y": 22, "width": 48, "height": 3 } }],
+      "doors": [
+        { "from": [16, 12], "to": [16, 13.5] },
+        { "from": [25, 12], "to": [25, 13.5], "locked": true },
+        { "from": [34, 12], "to": [34, 13.5] }
+      ],
+      "furniture": [
+        { "model": "generator", "x": 20, "y": 18.5, "turn": 0 },
+        { "model": "fuse-box", "x": 28, "y": 18, "turn": 0 },
+        { "model": "truck", "x": 38, "y": 19.5, "turn": 0 },
+        { "model": "snowdrift", "x": 11, "y": 18, "turn": 0 },
+        { "model": "snowdrift", "x": 12, "y": 8, "turn": 0 },
+        { "model": "silo", "x": 42, "y": 8, "turn": 0 },
+        { "model": "antenna", "x": 30, "y": 6, "turn": 0 },
+        { "model": "console", "x": 18.1, "y": 9.6, "turn": 0 },
+        { "model": "gas-bottles", "x": 19.95, "y": 9.3, "turn": 0 },
+        { "model": "console", "x": 21.8, "y": 9.6, "turn": 0 },
+        { "model": "cabinet", "x": 24.6, "y": 15.15, "turn": 1 },
+        { "model": "workbench", "x": 18.7, "y": 16.45, "turn": 2 },
+        { "model": "servers", "x": 21, "y": 16.4, "turn": 2 },
+        { "model": "gas-bottles", "x": 24.35, "y": 16.7, "turn": 2 },
+        { "model": "workbench", "x": 20, "y": 14, "turn": 1 },
+        { "model": "workbench", "x": 23, "y": 14, "turn": 3 },
+        { "model": "workbench", "x": 28.45, "y": 9.55, "turn": 0 },
+        { "model": "console", "x": 32.45, "y": 9.6, "turn": 0 },
+        { "model": "console", "x": 27.7, "y": 16.4, "turn": 2 },
+        { "model": "cabinet", "x": 29.65, "y": 16.6, "turn": 2 },
+        { "model": "workbench", "x": 29.5, "y": 12.5, "turn": 0 },
+        { "model": "workbench", "x": 30, "y": 14.5, "turn": 2 },
+        { "model": "snowy-pine", "x": 41, "y": 32, "turn": 2 },
+        { "model": "snowy-pine", "x": 19.5, "y": 7.5, "turn": 2 },
+        { "model": "snowy-pine", "x": 40, "y": 30, "turn": 3 },
+        { "model": "snowy-pine", "x": 43, "y": 1.5, "turn": 2 },
+        { "model": "snowy-pine", "x": 12, "y": 1.5, "turn": 0 },
+        { "model": "snowy-pine", "x": 29.5, "y": 1, "turn": 2 },
+        { "model": "snowy-pine", "x": 15.5, "y": 26.5, "turn": 1 },
+        { "model": "snowy-pine", "x": 38, "y": 32, "turn": 1 },
+        { "model": "snowy-pine", "x": 14.5, "y": 16.5, "turn": 1 },
+        { "model": "snowy-pine", "x": 37, "y": 10, "turn": 3 },
+        { "model": "snowy-pine", "x": 47, "y": 25.5, "turn": 0 },
+        { "model": "snowy-pine", "x": 9, "y": 27.5, "turn": 0 },
+        { "model": "snowy-pine", "x": 13.5, "y": 13.5, "turn": 3 },
+        { "model": "snowy-pine", "x": 3.5, "y": 17, "turn": 0 },
+        { "model": "snowdrift", "x": 26, "y": 31, "turn": 1 },
+        { "model": "snowdrift", "x": 12.5, "y": 30, "turn": 1 },
+        { "model": "snowdrift", "x": 35.5, "y": 1.5, "turn": 1 },
+        { "model": "snowdrift", "x": 20, "y": 26, "turn": 1 },
+        { "model": "snowdrift", "x": 29.5, "y": 26.5, "turn": 1 },
+        { "model": "snowdrift", "x": 33.5, "y": 32, "turn": 3 },
+        { "model": "snowdrift", "x": 18.5, "y": 1.5, "turn": 1 },
+        { "model": "snowdrift", "x": 8, "y": 19.5, "turn": 2 },
+        { "model": "rock", "x": 44, "y": 30.5, "turn": 3 },
+        { "model": "rock", "x": 1, "y": 7, "turn": 3 },
+        { "model": "rock", "x": 40.5, "y": 16.5, "turn": 0 },
+        { "model": "rock", "x": 11.5, "y": 20.5, "turn": 2 },
+        { "model": "crate", "x": 15.5, "y": 6.5, "turn": 1 },
+        { "model": "crate", "x": 1, "y": 1, "turn": 2 },
+        { "model": "crate", "x": 7.5, "y": 31.5, "turn": 3 }
+      ]
+    }
+  ],
+  "guards": [
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 37, "y": 12.7, "wait": 0, "facing": 180 }], "followers": 0 },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 13, "y": 20, "wait": 2 }, { "level": 0, "x": 36, "y": 20, "wait": 2 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 22, "y": 5.5, "wait": 3 }, { "level": 0, "x": 38, "y": 5.5, "wait": 3 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 42, "y": 14, "wait": 2 }, { "level": 0, "x": 42, "y": 27, "wait": 2 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 9, "y": 6, "wait": 3 }, { "level": 0, "x": 9, "y": 16, "wait": 3 }],
+      "followers": 0
+    }
+  ],
+  "alarms": [{ "level": 0, "x": 35.5, "y": 17 }],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Emporter l’échantillon", "en": "Take the sample" },
+      "optional": false,
+      "item": "vial",
+      "at": { "level": 0, "x": 32, "y": 15.5 }
+    },
+    { "kind": "quiet", "name": { "fr": "Aucune alarme", "en": "No alarm" }, "optional": true }
+  ],
+  "reinforcements": { "entry": { "level": 0, "x": 47, "y": 23.5 }, "count": 4 },
+  "extraction": { "level": 0, "shape": { "x": 2, "y": 2, "width": 4, "height": 4 } }
+}

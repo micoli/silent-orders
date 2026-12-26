@@ -126,7 +126,7 @@
   "era": "cold-war",
   "ground": "concrete",
   "light": "night",
-  "rank": 83,
+  "rank": 92,
   "par": 180,
   "extraction": { "level": 0, "shape": { "x": 39.5, "y": 24, "width": 4, "height": 3.5 } }
 }

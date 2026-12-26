@@ -1,10 +1,19 @@
 # The marksman, the technician and the diver: specification
 
-Status: proposed, nothing is built. Extends [spec.md](spec.md); terms are in [GLOSSARY.md](../GLOSSARY.md). All values are starting points, to be tuned by playing.
+Status: built, except the boats of the diver (step 2) and what is listed under Later. Extends [spec.md](spec.md); terms are in [GLOSSARY.md](../GLOSSARY.md). All values are starting points, to be tuned by playing.
 
-## Where we start from
+## What changed while building
 
-All three are already in `SPECIALISTS`, with a name in both languages, an editor colour and a model for each era. None has an ability of their own: in a team today, they could only walk, take, heal, revive and fire a pistol. They have no voice either.
+- `drown` reaches 1.5 cells and takes 0.5 s: a guard passing by was already out of reach before a full second. Once in the water, the diver follows the guard without leaving it.
+- Whether the diver is in the water is kept in the state (`wet`), since a posture depends on it everywhere.
+- A drowned guard leaves the world at once, instead of staying as a hidden body.
+- A guard hearing a noise over wide water still looks at it from where they stand, as before. They go to the closest bank only for someone they saw.
+- The voices are three of the guards' ones, saying English words: the others need files that are not in the container.
+- The simulated player does not dive. Its missions can be won from the surface, more easily by diving.
+
+## Where we started from
+
+All three were already in `SPECIALISTS`, with a name in both languages, an editor colour and a model for each era. None had an ability of their own: in a team, they could only walk, take, heal, revive and fire a pistol. They had no voice either.
 
 What the 126 missions contain decides what each one needs:
 
@@ -28,7 +37,7 @@ What the 126 missions contain decides what each one needs:
 | Marksman | keen eye | none | always on | 28 | | | |
 | Technician | `disable` | `o` | alarm, camera, lock | arm | 3 s | | no |
 | Diver | swim, dive | crawl key | water | | | 15 s of air | no |
-| Diver | `drown` | `j` | guard near the bank | 1.2 | 1 s | | yes |
+| Diver | `drown` | `j` | guard near the bank | 1.5 | 0.5 s | | yes |
 | Everyone | `board` | `m` | boat | arm | 0.5 s | | no |
 
 `i`, `j`, `m` and `o` are the last free letters: any further ability needs keys that depend on the selected specialist.
@@ -143,7 +152,7 @@ Uses water as a way in, and later takes the team across. Built in two steps, eac
 - Hurt to zero in the water, they go down on the closest bank, where a teammate can revive them.
 
 **`drown`**
-- From the water, on a guard on foot within 1.2 cells, who is not in alert. Same conditions as the knife.
+- From the water, on a guard on foot within 1.5 cells, who is not in alert. Same conditions as the knife.
 - Silent, and leaves **no body**: nothing to find, carry or strip. It counts as a kill.
 - It works from under water, which is the point: approach unseen, wait for the patrol to come by, pull.
 
@@ -168,14 +177,12 @@ Uses water as a way in, and later takes the team across. Built in two steps, eac
 
 - `compile.ts`: next to `free`, a `swim` grid where water is allowed, and in step 2 a `float` grid with room for a hull.
 - `path.ts`: `findPath` takes what the walker can do, `{ climbs, swims }`, instead of the `climbs` flag. Water costs more, in proportion to its speed. A path is never straightened from land into water, since both speeds differ.
-- `body.ts`: whether a body is in the water is told from where it is, not stored.
-- `specialist.ts`: `air`, full when an older save has none. `crawling` in the water means under water.
-- `guard.ts`: `sunk` for a drowned guard, ignored by every search for bodies.
+- `specialist.ts`: `wet` and `air`, dry and full when an older save has none. `crawling` in the water means under water.
 - `guardMind.ts`: `closestSeen` ignores a diver under water; the closest bank replaces `nearestFree` for a target in water.
 - `check.ts`: reach is worked out with what each specialist can do. In step 2, a teammate can cross with a boat when the diver can reach it.
 - Rendering: swimming and diving poses, ripples at the surface, and bubbles which only the players see.
 
-The two grids deserve an ADR: until now, all walkers shared one.
+The two grids are explained in [ADR 0013](adr/0013-swimmers-have-a-grid-of-their-own.md).
 
 ### Accepted when
 
@@ -214,6 +221,8 @@ A mission ships only once it is won by the simulated player ([ADR 0010](adr/0010
 
 For each specialist, three new missions, one per era, in which they are needed. No existing mission is changed at first.
 
+Built: `vistula-bridge`, `opera-square` and `mountain-relay` for the marksman, `three-bells`, `closed-wing` and `freeport` for the technician, `brest-jetty`, `lake-villa` and `oil-terminal` for the diver.
+
 | Who | Ideas |
 |---|---|
 | Marksman | A bridge between two watchtowers; a square seen from a roof; a dam in the open |
@@ -229,9 +238,9 @@ Each step ends with its tests, its missions proved, and a game played on a phone
 3. **Diver, swimming**: changes the paths, which everything relies on.
 4. **Diver, boats**: only if swimming proves fun.
 
-## To be decided
+## Decided
 
-The document assumes the first answer to each.
+Each was built as assumed, and can still be changed.
 
 1. Is a drowned guard dead, or could they come back stunned on the bank, to keep the "no death" medal within reach? Assumed: dead.
 2. Do guards open locked doors? Assumed: no. Otherwise they need paths of their own, and doors that open and shut.

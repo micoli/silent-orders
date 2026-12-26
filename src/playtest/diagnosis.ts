@@ -3,6 +3,7 @@ import { type Mission, NODE_STEP } from '../shared/mission/compile'
 import type { Spot } from '../shared/mission/schema'
 import { type WatchName, watchersOf } from '../shared/mission/watch'
 import { CRAWL_SPEED } from '../shared/world/rules'
+import { waysOf } from '../shared/world/specialist'
 import { World } from '../shared/world/world'
 import { Forecast, HORIZON, type Look } from './forecast'
 import { type Failure, REST, STEADY } from './player'
@@ -47,8 +48,8 @@ const MOST_GOALS = 60
 
 const secondsFor = (step: Step | undefined): number => {
   if (!step || 'go' in step || 'hide' in step) return REST
-  if ('stun' in step || 'knife' in step) return 0
-  return ('charge' in step || 'cut' in step ? 4 : 1.5) + STEADY.caution
+  if ('stun' in step || 'knife' in step || 'drown' in step) return 0
+  return ('charge' in step || 'cut' in step || 'disable' in step ? 4 : 1.5) + STEADY.caution
 }
 
 const longestOf = (forecast: Forecast, spot: Spot, look: Look): number =>
@@ -82,7 +83,7 @@ export const diagnose = (mission: Mission, steps: Walkthrough, failure: Failure)
     .slice(0, MOST_GOALS)
     .map((spot) => ({ spot, opening: longestOf(forecast, spot, look) }))
     .sort((a, b) => b.opening - a.opening)
-  const ways = goals.slice(0, 5).map(({ spot }) => wayBetween(mission, at, spot, who === 'infiltrator'))
+  const ways = goals.slice(0, 5).map(({ spot }) => wayBetween(mission, at, spot, waysOf({ kind: who, carrying: null })))
   const chosen = Math.max(0, ways.findIndex((way) => way.length)) // biome-ignore format: a search
   const goal = goals[chosen]
   const way = ways[chosen] ?? []

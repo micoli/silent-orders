@@ -908,5 +908,68 @@
     "sloppy": 1,
     "time": 223.6000000000166,
     "pace": 22.808586762073443
+  },
+  "vistula-bridge": {
+    "games": 4,
+    "steady": 4,
+    "sloppy": 6,
+    "time": 44.44999999999961,
+    "pace": 8.098987626546752
+  },
+  "opera-square": {
+    "games": 4,
+    "steady": 4,
+    "sloppy": 6,
+    "time": 46.89999999999947,
+    "pace": 10.234541577825274
+  },
+  "mountain-relay": {
+    "games": 4,
+    "steady": 4,
+    "sloppy": 6,
+    "time": 51.599999999999206,
+    "pace": 16.279069767442113
+  },
+  "three-bells": {
+    "games": 4,
+    "steady": 4,
+    "sloppy": 2,
+    "time": 87.79999999999715,
+    "pace": 12.984054669704292
+  },
+  "closed-wing": {
+    "games": 4,
+    "steady": 4,
+    "sloppy": 3,
+    "time": 92.3999999999969,
+    "pace": 22.72727272727349
+  },
+  "freeport": {
+    "games": 4,
+    "steady": 3,
+    "sloppy": 6,
+    "time": 68.59999999999825,
+    "pace": 15.743440233236553
+  },
+  "brest-jetty": {
+    "games": 4,
+    "steady": 4,
+    "sloppy": 6,
+    "time": 60.64999999999869,
+    "pace": 24.73206924979443
+  },
+  "lake-villa": {
+    "games": 4,
+    "steady": 4,
+    "sloppy": 6,
+    "time": 51.449999999999214,
+    "pace": 13.994169096210127
+  },
+  "oil-terminal": {
+    "games": 4,
+    "steady": 4,
+    "sloppy": 6,
+    "time": 139.1999999999974,
+    "pace": 9.91379310344846
   }
 }

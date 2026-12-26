@@ -47,6 +47,11 @@ export const charge = () => [
   box(0, 0, 0.12, 0.2, 0.16, 0.08, 'black'),
   box(0, -0.03, 0.2, 0.08, 0.05, 0.02, 'alert'),
 ]
+// What the technician leaves of an alarm: its wires hanging out.
+export const cutWire = () => [
+  box(0, 0, 0.38, 0.22, 0.22, 0.18, 'black'),
+  ...spread([-0.12, 0, 0.12], (x) => cyl(x, -0.17, -0.3, 0.025, 0.36, x ? 'gold' : 'screen', 5)),
+]
 export const grenade = () => [cyl(0, 0, 0, 0.08, 0.16, 'olive_dark', 8), cyl(0, 0, 0.16, 0.04, 0.05, 'steel', 6)]
 export const rubble = () => [
   cyl(0, 0, 0, 0.8, 0.25, 'stone_dark', 7, 0.4),

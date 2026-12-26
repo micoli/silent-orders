@@ -2,8 +2,8 @@ import { distance } from '../shared/geometry/polygon'
 import { type Link, type Mission, NODE_STEP } from '../shared/mission/compile'
 import type { Spot } from '../shared/mission/schema'
 import { Heap } from '../shared/space/heap'
-import { canWalkStraight } from '../shared/space/path'
-import { CARRY_SPEED, CRAWL_SPEED, WALK_SPEED } from '../shared/world/rules'
+import { canWalkStraight, gridOf, type Ways } from '../shared/space/path'
+import { CARRY_SPEED, CRAWL_SPEED, SWIM_SPEED, WALK_SPEED } from '../shared/world/rules'
 import type { Uniform } from '../shared/world/specialist'
 import type { Forecast, Interval } from './forecast'
 
@@ -20,7 +20,7 @@ export interface Walker extends Spot {
   crawling: boolean
   uniform: Uniform | null
   carrying: boolean
-  climbs: boolean
+  ways: Ways
 }
 
 export interface Waypoint {
@@ -46,55 +46,57 @@ const NEIGHBOURS = [-1, 0, 1].flatMap((dy) => [-1, 0, 1].map((dx) => ({ dx, dy }
 const nodeOf = ({ columns, rows }: Mission, { level, x, y }: Spot) =>
   (level * rows + Math.round(y / NODE_STEP)) * columns + Math.round(x / NODE_STEP)
 
-const freeNodeNear = (mission: Mission, spot: Spot): Spot | null => {
+const freeNodeNear = (mission: Mission, spot: Spot, ways: Ways): Spot | null => {
   const { columns, rows, levels } = mission
   const [column, row] = [Math.round(spot.x / NODE_STEP), Math.round(spot.y / NODE_STEP)]
   const around = [-2, -1, 0, 1, 2].flatMap((dy) => [-2, -1, 0, 1, 2].map((dx) => ({ column: column + dx, row: row + dy })))
   const [closest] = around
     .filter((node) => node.column >= 0 && node.row >= 0 && node.column < columns && node.row < rows)
-    .filter((node) => levels[spot.level]!.free[node.row * columns + node.column])
+    .filter((node) => gridOf(levels[spot.level]!, ways)[node.row * columns + node.column])
     .map((node) => ({ level: spot.level, x: node.column * NODE_STEP, y: node.row * NODE_STEP }))
-    .filter((node) => canWalkStraight(mission, spot.level, spot, node))
+    .filter((node) => canWalkStraight(mission, spot.level, spot, node, ways))
     .sort((a, b) => distance(a, spot) - distance(b, spot))
   return closest ?? null
 }
 
-const linksFrom = (mission: Mission, climbs: boolean) => {
-  const ways = new Map<number, { to: Spot; link: Link }[]>()
+const linksFrom = (mission: Mission, ways: Ways) => {
+  const found = new Map<number, { to: Spot; link: Link }[]>()
   for (const link of mission.links) {
-    if (link.kind === 'climb' && !climbs) continue
-    const [bottom, top] = [freeNodeNear(mission, link.from), freeNodeNear(mission, link.to)]
+    if (link.kind === 'climb' && !ways.climbs) continue
+    const [bottom, top] = [freeNodeNear(mission, link.from, ways), freeNodeNear(mission, link.to, ways)]
     if (!bottom || !top) continue
-    for (const [from, to] of [[bottom, top], [top, bottom]] as const) ways.set(nodeOf(mission, from), [...(ways.get(nodeOf(mission, from)) ?? []), { to, link }]) // biome-ignore format: both ways
+    for (const [from, to] of [[bottom, top], [top, bottom]] as const) found.set(nodeOf(mission, from), [...(found.get(nodeOf(mission, from)) ?? []), { to, link }]) // biome-ignore format: both ways
   }
-  return ways
+  return found
 }
+
+const isWet = ({ levels }: Mission, level: number, node: number, { swims }: Ways) => !!swims && levels[level]!.wet[node] === 1
 
 const fields = new WeakMap<Mission, Map<string, Float32Array>>()
 
 // How far each node is from the surroundings of a spot, on foot and whatever the guards do.
-const fieldTo = (mission: Mission, goal: Spot, climbs: boolean): Float32Array => {
+const fieldTo = (mission: Mission, goal: Spot, ways: Ways): Float32Array => {
   const known = fields.get(mission) ?? new Map<string, Float32Array>()
   fields.set(mission, known)
-  const key = `${goal.level}/${goal.x}/${goal.y}/${climbs}`
-  const field = known.get(key) ?? measure(mission, goal, climbs)
+  const key = `${goal.level}/${goal.x}/${goal.y}/${!!ways.climbs}/${!!ways.swims}`
+  const field = known.get(key) ?? measure(mission, goal, ways)
   known.set(key, field)
   return field
 }
 
 const AROUND = 2.5
 
-const measure = (mission: Mission, goal: Spot, climbs: boolean): Float32Array => {
+const measure = (mission: Mission, goal: Spot, ways: Ways): Float32Array => {
   const { columns, rows, levels } = mission
   const costs = new Float32Array(columns * rows * levels.length).fill(Number.POSITIVE_INFINITY)
-  const links = linksFrom(mission, climbs)
+  const links = linksFrom(mission, ways)
   const open = new Heap()
   const reach = (node: number, cost: number) => {
     if (cost >= costs[node]!) return
     costs[node] = cost
     open.push(node, cost)
   }
-  levels[goal.level]!.free.forEach((free, i) => {
+  gridOf(levels[goal.level]!, ways).forEach((free, i) => {
     const gap = Math.hypot((i % columns) * NODE_STEP - goal.x, Math.floor(i / columns) * NODE_STEP - goal.y)
     if (free && gap <= AROUND) reach(goal.level * columns * rows + i, gap / 2)
   })
@@ -104,8 +106,9 @@ const measure = (mission: Mission, goal: Spot, climbs: boolean): Float32Array =>
     const [column, row] = [node % columns, Math.floor(node / columns) % rows]
     for (const { dx, dy } of NEIGHBOURS) {
       const [c, r] = [column + dx, row + dy]
-      if (c < 0 || r < 0 || c >= columns || r >= rows || !levels[level]!.free[r * columns + c]) continue
-      reach(node + dy * columns + dx, costs[node]! + Math.hypot(dx, dy) * NODE_STEP)
+      if (c < 0 || r < 0 || c >= columns || r >= rows || !gridOf(levels[level]!, ways)[r * columns + c]) continue
+      const slowness = isWet(mission, level, r * columns + c, ways) ? WALK_SPEED / SWIM_SPEED.surface : 1
+      reach(node + dy * columns + dx, costs[node]! + Math.hypot(dx, dy) * NODE_STEP * slowness)
     }
     for (const { to, link } of links.get(node) ?? []) reach(nodeOf(mission, to), costs[node]! + link.seconds * WALK_SPEED)
   }
@@ -122,16 +125,21 @@ export const planWalk = (
   phases: Phase[],
   ahead = false,
 ): Waypoint[] | null => {
-  const { uniform, carrying, climbs } = walker
-  const start = freeNodeNear(mission, walker)
+  const { uniform, carrying, ways } = walker
+  const start = freeNodeNear(mission, walker, ways)
   if (!start) return null
   const maps = phases.map((_, i) => phases.slice(0, i).findLast(({ opens }) => opens)?.opens ?? mission)
-  const links = linksFrom(mission, climbs)
+  const isSwum = ({ level, x, y }: Spot) =>
+    isWet(mission, level, Math.round(y / NODE_STEP) * mission.columns + Math.round(x / NODE_STEP), ways)
+  // In the water they stay at the surface, where only a head shows.
+  const lookAt = (spot: Spot, crawling: boolean) => ({ crawling: crawling || isSwum(spot), uniform })
+  const links = linksFrom(mission, ways)
   const best = new Map<string, number>()
   const states: State[] = []
   const open = new Heap()
-  const distances = phases.map(({ towards }, i) => towards && fieldTo(maps[i]!, towards, climbs))
-  const paceOf = (crawling: boolean) => (carrying ? CARRY_SPEED : crawling ? CRAWL_SPEED : WALK_SPEED)
+  const distances = phases.map(({ towards }, i) => towards && fieldTo(maps[i]!, towards, ways))
+  const paceAt = (spot: Spot, crawling: boolean) =>
+    carrying ? CARRY_SPEED : isSwum(spot) ? SWIM_SPEED.surface : crawling ? CRAWL_SPEED : WALK_SPEED
 
   const reach = (state: Omit<State, 'node'>) => {
     const node = nodeOf(mission, state.spot)
@@ -144,7 +152,7 @@ export const planWalk = (
   }
   // Goes to a spot in `seconds`, once it is safe there.
   const move = (parent: State, spot: Spot, crawling: boolean, seconds: number) => {
-    for (const safe of forecast.safeAt(spot, { crawling, uniform })) {
+    for (const safe of forecast.safeAt(spot, lookAt(spot, crawling))) {
       const arrival = Math.max(parent.time + seconds, safe.from)
       if (arrival - seconds > parent.safe.to) return
       if (arrival <= safe.to) reach({ spot, crawling, time: arrival, phase: parent.phase, safe, parent })
@@ -164,9 +172,10 @@ export const planWalk = (
   }
 
   const holdsNow = ({ from, to }: Interval) => time >= from && time <= to
-  const calmNow = forecast.safeAt(start, walker).find(holdsNow)
+  const look = lookAt(start, walker.crawling)
+  const calmNow = forecast.safeAt(start, look).find(holdsNow)
   if (ahead && !calmNow) return null
-  const safeNow = calmNow ?? forecast.safeAt(start, walker, true).find(holdsNow)
+  const safeNow = calmNow ?? forecast.safeAt(start, look, true).find(holdsNow)
   // Someone already in sight has a moment to leave.
   reach({ spot: start, crawling: walker.crawling, time, phase: 0, safe: safeNow ?? { from: time, to: time + 1.5 }, parent: null })
 
@@ -185,17 +194,20 @@ export const planWalk = (
       reach(next)
     }
     const { columns, rows, levels } = maps[phase]!
-    const free = levels[spot.level]!.free
+    const free = gridOf(levels[spot.level]!, ways)
+    const swum = isSwum(spot)
     const [column, row] = [Math.round(spot.x / NODE_STEP), Math.round(spot.y / NODE_STEP)]
     const isFree = (c: number, r: number) => c >= 0 && r >= 0 && c < columns && r < rows && free[r * columns + c] === 1
     for (const { dx, dy } of NEIGHBOURS) {
       if (!isFree(column + dx, row + dy)) continue
       if (dx && dy && !(isFree(column + dx, row) && isFree(column, row + dy))) continue
-      const seconds = (Math.hypot(dx, dy) * NODE_STEP) / paceOf(crawling)
-      move(state, { level: spot.level, x: (column + dx) * NODE_STEP, y: (row + dy) * NODE_STEP }, crawling, seconds)
+      const next = { level: spot.level, x: (column + dx) * NODE_STEP, y: (row + dy) * NODE_STEP }
+      // Crawling into the water is diving, which they never do.
+      if (crawling && isSwum(next)) continue
+      move(state, next, crawling, (Math.hypot(dx, dy) * NODE_STEP) / paceAt(next, crawling))
     }
     for (const { to, link } of links.get(state.node) ?? []) takeLink(state, to, link)
-    if (!carrying) move(state, spot, !crawling, POSTURE_SECONDS)
+    if (!carrying && !swum) move(state, spot, !crawling, POSTURE_SECONDS)
   }
   return null
 }

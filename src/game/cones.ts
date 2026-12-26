@@ -33,7 +33,8 @@ export class Cones {
   private age = Number.POSITIVE_INFINITY
   private drawn = ''
 
-  constructor(private readonly mission: Mission) {}
+  // As it is now, since an open door hides nothing.
+  constructor(public mission: Mission) {}
 
   get meshes(): THREE.Mesh[] {
     return [this.near.mesh, this.far.mesh]

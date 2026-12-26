@@ -57,19 +57,24 @@ const sightsIn = new WeakMap<Mission, Map<string, Pose['sight']>>()
 
 // Where guards will be if nobody disturbs them, which a player learns by watching them for a while.
 export class Forecast {
+  private readonly mission: Mission
   private readonly frames: Watcher[][] = []
   private readonly poses: Pose[]
   private readonly start: number
   private readonly charges: number[]
+  private readonly unlocked: number
   private readonly known = new Map<number, Interval[]>()
 
   constructor(
-    private readonly mission: Mission,
+    original: Mission,
     world: World,
     // In seconds, before and after a guard looks.
     private readonly caution: number,
   ) {
-    const copy = World.restore(mission, world.save())
+    const copy = World.restore(original, world.save())
+    // A cut fence hid nothing, a door did.
+    this.mission = world.unlocked.length ? world.mission : original
+    this.unlocked = world.unlocked.length
     // Only someone talking to a guard changes what the guards do.
     const speakers = copy.specialists.filter(({ order }) => order?.do === 'talk')
     copy.specialists.splice(0, copy.specialists.length, ...speakers)
@@ -89,6 +94,7 @@ export class Forecast {
       !frame ||
       index > this.frames.length / 2 ||
       frame.length !== world.guards.length ||
+      this.unlocked !== world.unlocked.length ||
       world.charges.some(({ objective }) => !this.charges.includes(objective))
     )
       return false

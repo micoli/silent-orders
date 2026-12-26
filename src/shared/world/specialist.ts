@@ -1,8 +1,9 @@
 import type { SpecialistKind, Spot, Supplies } from '../mission/schema'
+import type { Ways } from '../space/path'
 import type { Eye } from '../space/sight'
 import { type Body, bodyAt, heightOf } from './body'
 import type { Use } from './commands'
-import { CHEST, EYES, HEALTH, SUPPLIES } from './rules'
+import { AIR, CARRY_SPEED, CHEST, CRAWL_SPEED, EYES, HEALTH, RIFLE, RUN_SPEED, SUPPLIES, SWIM_SPEED, TEAM_SIGHT, WALK_SPEED } from './rules'
 
 export type Uniform = 'guard' | 'officer'
 
@@ -14,7 +15,12 @@ export interface Specialist extends Body {
   health: number
   // Seconds left to be revived.
   downLeft: number
+  // In the water, under it.
   crawling: boolean
+  // Whether they are in the water.
+  wet: boolean
+  // Seconds they can still spend under water.
+  air: number
   // Stood up only for the order under way, and lies down again after it.
   rose: boolean
   running: boolean
@@ -41,6 +47,8 @@ export const newSpecialist = (kind: SpecialistKind, start: Spot, supplies: Suppl
   health: HEALTH,
   downLeft: 0,
   crawling: false,
+  wet: false,
+  air: AIR.seconds,
   rose: false,
   running: false,
   carrying: null,
@@ -58,7 +66,28 @@ export const lieBack = (who: Specialist): void => {
   who.rose = false
 }
 
-export const eyeOf = ({ x, y, z, crawling }: Specialist): Eye => ({ x, y, z: z + (crawling ? EYES.crawling : EYES.standing) })
+type Posture = Pick<Specialist, 'crawling' | 'wet'>
+
+// Only a head shows above the water.
+export const isLow = ({ crawling, wet }: Posture): boolean => crawling || wet
+
+export const isUnderWater = ({ crawling, wet }: Posture): boolean => crawling && wet
+
+// From how far they discover guards.
+export const sightOf = ({ kind }: Pick<Specialist, 'kind'>): number => (kind === 'marksman' ? RIFLE.sight : TEAM_SIGHT)
+
+export const waysOf = ({ kind, carrying }: Pick<Specialist, 'kind' | 'carrying'>): Ways => ({
+  climbs: kind === 'infiltrator' && carrying === null,
+  swims: kind === 'diver',
+})
+
+export const paceOf = ({ carrying, crawling, wet, running }: Posture & Pick<Specialist, 'carrying' | 'running'>): number => {
+  if (carrying !== null) return CARRY_SPEED
+  if (wet) return crawling ? SWIM_SPEED.under : SWIM_SPEED.surface
+  return running ? RUN_SPEED : crawling ? CRAWL_SPEED : WALK_SPEED
+}
+
+export const eyeOf = (who: Specialist): Eye => ({ x: who.x, y: who.y, z: who.z + (isLow(who) ? EYES.crawling : EYES.standing) })
 
 export const chestOf = ({ x, y, z }: Body, low: boolean): Eye => ({ x, y, z: z + (low ? CHEST.crawling : CHEST.standing) })
 

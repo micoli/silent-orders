@@ -15,6 +15,6 @@ describe('the catalogue of sounds', () => {
   it('whispers only what can be whispered', () => {
     expect(replyOf('spy', 'accept', true)).toBe('spy-accept-low')
     expect(replyOf('spy', 'hurt', true)).toBe('spy-hurt')
-    expect(replyOf('diver', 'accept', false)).toBeNull()
+    expect(replyOf('diver', 'accept', false)).toBe('diver-accept')
   })
 })

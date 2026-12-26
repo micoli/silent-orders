@@ -240,7 +240,7 @@
   "era": "cold-war",
   "ground": "snow",
   "light": "night",
-  "rank": 85,
+  "rank": 94,
   "par": 270,
   "reinforcements": { "entry": { "level": 0, "x": 52, "y": 20 }, "count": 3 },
   "extraction": { "level": 0, "shape": { "x": 48, "y": 32, "width": 4.5, "height": 4 } }

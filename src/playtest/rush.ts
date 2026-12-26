@@ -3,11 +3,12 @@ import type { SpecialistKind } from '../shared/mission/schema'
 import type { Command } from '../shared/world/commands'
 import { TICK_SECONDS } from '../shared/world/rules'
 import { World } from '../shared/world/world'
+import { targetOf } from './devices'
 import type { Step, Walkthrough } from './walkthrough'
 
 const LIMIT = 900
 
-const commandsOf = (step: Step): Command[] => {
+const commandsOf = (mission: Mission, step: Step): Command[] => {
   if ('go' in step) return [{ do: 'walk', to: { level: step.go[2] ?? 0, x: step.go[0], y: step.go[1] }, running: false }]
   if ('cut' in step) return [{ do: 'cut', target: { at: { level: step.cut[2] ?? 0, x: step.cut[0], y: step.cut[1] } } }]
   if ('take' in step) return [{ do: 'take', target: { objective: step.take } }]
@@ -15,6 +16,9 @@ const commandsOf = (step: Step): Command[] => {
   if ('stun' in step) return [{ do: 'stun', target: { guard: step.stun } }]
   if ('knife' in step) return [{ do: 'knife', target: { guard: step.knife } }]
   if ('uniform' in step) return [{ do: 'uniform', target: { guard: step.uniform } }]
+  if ('snipe' in step) return [{ do: 'snipe', target: { guard: step.snipe } }]
+  if ('drown' in step) return [{ do: 'drown', target: { guard: step.drown } }]
+  if ('disable' in step) return [{ do: 'disable', target: targetOf(mission, step.disable) }]
   return []
 }
 
@@ -26,7 +30,7 @@ export const rushThrough = (mission: Mission, steps: Walkthrough): World => {
   }
   const isIdle = (kind: SpecialistKind) => () => world.specialists.some((who) => who.kind === kind && !who.order && !who.legs.length)
   for (const step of steps) {
-    for (const command of commandsOf(step)) world.order(step.who, command)
+    for (const command of commandsOf(mission, step)) world.order(step.who, command)
     until(isIdle(step.who))
   }
   const { level, points } = mission.extraction

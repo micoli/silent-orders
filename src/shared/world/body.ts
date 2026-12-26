@@ -2,7 +2,7 @@ import { angleTo } from '../geometry/angle'
 import { distance } from '../geometry/polygon'
 import { LEVEL_HEIGHT, type Mission } from '../mission/compile'
 import type { Spot } from '../mission/schema'
-import { findPath, type Leg } from '../space/path'
+import { findPath, type Leg, type Ways } from '../space/path'
 
 // Anyone who walks the map. Plain data, like all the state of a world, so that a host can save it and hand it over.
 export interface Body extends Spot {
@@ -38,9 +38,9 @@ export const halt = (body: Body): void => {
 }
 
 // Whether there is a way; the body keeps to what it was doing when there is none.
-export const sendTo = (mission: Mission, body: Body, goal: Spot, climbs = false): boolean => {
+export const sendTo = (mission: Mission, body: Body, goal: Spot, ways?: Ways): boolean => {
   const first = climbing(body)
-  const legs = findPath(mission, first[0]?.to ?? body, goal, climbs)
+  const legs = findPath(mission, first[0]?.to ?? body, goal, ways)
   if (!legs.length) return false
   body.legs = [...first, ...legs]
   return true

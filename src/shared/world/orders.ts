@@ -1,15 +1,30 @@
 import { angleTo } from '../geometry/angle'
 import { distance, insideAny, type Point } from '../geometry/polygon'
-import { closestOn, edgesOf, lerp } from '../geometry/segment'
-import { cutAt, footprintOf, withCut } from '../mission/compile'
+import { closestOn, edgesOf, lerp, meetingAt } from '../geometry/segment'
+import { cutAt, footprintOf, withCut, withUnlocked } from '../mission/compile'
 import type { Spot } from '../mission/schema'
-import { nearestFree } from '../space/path'
+import { nearestFree, watersAround } from '../space/path'
 import { canSee } from '../space/sight'
 import { halt, heightOf, spotOf } from './body'
 import { ABILITIES, type Ability, type Target, type Use } from './commands'
 import type { Guard } from './guard'
 import { glance, raise } from './guardMind'
-import { CHARGE, CHEST, EYES, GRENADE, HEAL, HEALTH, LUNGE, NOISE, PISTOL, REVIVED_HEALTH, STONE, TALK_SECONDS } from './rules'
+import {
+  CHARGE,
+  CHEST,
+  DROWN_REACH,
+  EYES,
+  GRENADE,
+  HEAL,
+  HEALTH,
+  LUNGE,
+  NOISE,
+  PISTOL,
+  REVIVED_HEALTH,
+  RIFLE,
+  STONE,
+  TALK_SECONDS,
+} from './rules'
 import { chestAt, eyeOf, lieBack, type Specialist } from './specialist'
 import type { World } from './world'
 
@@ -30,6 +45,8 @@ const GUARD_IS_FIT: Partial<Record<Ability, (guard: Guard) => boolean>> = {
   stun: (guard) => isOnFoot(guard) && isAwake(guard) && guard.state !== 'alert',
   tie: ({ condition, carried, tied }) => condition === 'stunned' && !carried && !tied,
   shoot: (guard) => isAwake(guard),
+  snipe: (guard) => isAwake(guard),
+  drown: (guard) => isOnFoot(guard) && isAwake(guard) && guard.state !== 'alert',
   carry: ({ condition, carried, machine }) => condition !== 'up' && !carried && !machine,
   uniform: ({ condition, carried, stripped, machine }) => condition !== 'up' && !carried && !stripped && !machine,
   talk: ({ condition, state, kind, weary, ...guard }) =>
@@ -40,19 +57,45 @@ const GUARD_IS_FIT: Partial<Record<Ability, (guard: Guard) => boolean>> = {
 export const isAble = (who: Specialist, ability: Ability): boolean => {
   const { only, supply } = ABILITIES[ability]
   if (who.condition !== 'up' || who.carrying !== null || (only && only !== who.kind)) return false
+  // From the water, one cannot aim.
+  if (who.wet && ABILITIES[ability].far) return false
   if (ability === 'talk' && !who.uniform) return false
   return !supply || who.supplies[supply] > 0
 }
+
+// Nothing that stops people stands between the water and a guard.
+const isAtBank = ({ mission }: World, guard: Spot): boolean =>
+  watersAround(mission, guard, DROWN_REACH).some((water) =>
+    mission.levels[guard.level]!.barriers.every(
+      ({ kind, ...edge }) => kind === 'water' || meetingAt({ a: water, b: guard }, edge) === null,
+    ),
+  )
+
+const devicesOf = ({ mission, guards, sightings, deadAlarms, unlocked }: World): Candidate[] => [
+  ...guards
+    .filter(({ id, kind, condition }) => kind === 'camera' && condition === 'up' && sightings.get(id)?.visible)
+    .map((camera) => ({ ...spotOf(camera), z: camera.z, target: { guard: camera.id } })),
+  ...mission.alarms.flatMap((at, alarm) =>
+    deadAlarms.some((dead) => dead.alarm === alarm) ? [] : [{ ...spotOf(at), z: heightOf(at.level), target: { alarm } }],
+  ),
+  ...mission.locks.flatMap(({ level, door }, lock) =>
+    unlocked.includes(lock) ? [] : [{ level, ...lerp(door.a, door.b, 0.5), z: heightOf(level), target: { lock } }],
+  ),
+]
 
 // What an ability can be used on now; empty for those aimed at the ground or at a fence.
 export const candidatesFor = (world: World, who: Specialist, ability: Ability): Candidate[] => {
   if (!isAble(who, ability)) return []
   const { on } = ABILITIES[ability]
   if (on === 'guard') {
-    return world.guards
+    const candidates = world.guards
       .filter((guard) => world.sightings.get(guard.id)?.visible && GUARD_IS_FIT[ability]!(guard))
+      .filter((guard) => ability !== 'drown' || isAtBank(world, guard))
       .map((guard) => ({ ...spotOf(guard), z: guard.z, target: { guard: guard.id } }))
+    // The marksman never walks to find an angle.
+    return ability === 'snipe' ? candidates.filter((aim) => isAimable(world, who, aim)) : candidates
   }
+  if (on === 'device') return devicesOf(world)
   if (on === 'teammate') {
     return world.specialists
       .filter((mate) => (ability === 'revive' ? mate.condition === 'down' : mate.condition === 'up' && mate.health < HEALTH))
@@ -82,6 +125,7 @@ export const isPossible = (world: World, who: Specialist, use: Use): boolean => 
 
 // The closest point of what stands there: the side of a large target, or its centre.
 const surfaceOf = (world: World, who: Point, { target, ...at }: Candidate): Point => {
+  if ('lock' in target) return closestOn(world.mission.locks[target.lock]!.door, who)
   const objective = 'objective' in target ? world.mission.objectives[target.objective] : undefined
   if (objective?.kind !== 'destroy') return at
   const sides = edgesOf(footprintOf(objective.target)).map((edge) => closestOn(edge, who))
@@ -92,6 +136,7 @@ const surfaceOf = (world: World, who: Point, { target, ...at }: Candidate): Poin
 const standsAt = (world: World, who: Specialist, aim: Candidate): Spot[] => {
   const { mission } = world
   const { level, target } = aim
+  if (who.order?.do === 'drown') return watersAround(mission, aim, DROWN_REACH).sort((a, b) => distance(a, who) - distance(b, who))
   const objective = 'objective' in target ? mission.objectives[target.objective] : undefined
   const around =
     objective?.kind === 'destroy'
@@ -103,7 +148,7 @@ const standsAt = (world: World, who: Specialist, aim: Candidate): Spot[] => {
       const gap = Math.max(distance(centre, point), 0.01)
       return [lerp(centre, point, 1 + STAND_OFF / gap)]
     }
-    if ('at' in target && cutAt(mission, target.at)) {
+    if ('lock' in target || ('at' in target && cutAt(mission, target.at))) {
       return [0, 1, 2, 3].map((quarter) => ({ x: point.x + Math.cos((quarter * Math.PI) / 2) / 2, y: point.y + Math.sin((quarter * Math.PI) / 2) / 2 })) // biome-ignore format: a circle
     }
     return [point]
@@ -116,11 +161,24 @@ const standsAt = (world: World, who: Specialist, aim: Candidate): Spot[] => {
 
 const isInReach = (world: World, who: Specialist, ability: Ability, aim: Candidate): boolean => {
   const { reach, far } = ABILITIES[ability]
-  if (who.climbed) return false
+  if (who.climbed || (ability === 'drown' ? !who.wet : who.wet && ability !== 'take')) return false
+  if (ability === 'disable' && 'guard' in aim.target && !canSee(world.mission, chestAt(who), aim)) return false
   if (ability === 'take' && !canSee(world.mission, chestAt(who), chestAt(aim))) return false
   if (!far) return who.level === aim.level && distance(who, surfaceOf(world, who, aim)) <= reach
   const height = 'guard' in aim.target ? CHEST.standing : CHEST.crawling
   return distance(who, aim) <= reach && canSee(world.mission, eyeOf(who), { x: aim.x, y: aim.y, z: aim.z + height })
+}
+
+const isAimable = (world: World, who: Specialist, aim: Candidate): boolean =>
+  [who, { ...who, crawling: false }].some((each) => isInReach(world, each, 'snipe', aim))
+
+const fire = (world: World, who: Specialist, aim: Candidate, weapon: 'pistol' | 'rifle'): void => {
+  const { damage, drawnSeconds } = weapon === 'rifle' ? RIFLE : PISTOL
+  const guard = guardOf(world, aim)
+  who.armedFor = drawnSeconds
+  world.shots.push({ from: { ...spotOf(who), z: who.z }, to: { ...spotOf(guard), z: guard.z }, weapon, age: 0 })
+  hurtGuard(world, guard, damage, who)
+  world.makeNoise(who, weapon === 'rifle' ? NOISE.rifle : NOISE.shot)
 }
 
 const EFFECTS: Record<Ability, (world: World, who: Specialist, aim: Candidate) => void> = {
@@ -134,12 +192,20 @@ const EFFECTS: Record<Ability, (world: World, who: Specialist, aim: Candidate) =
     guard.carried = true
     Object.assign(who, { carrying: guard.id, crawling: false })
   },
-  shoot: (world, who, aim) => {
+  shoot: (world, who, aim) => fire(world, who, aim, 'pistol'),
+  snipe: (world, who, aim) => fire(world, who, aim, 'rifle'),
+  disable: (world, _, { target }) => {
+    if ('guard' in target) return world.fell(guardOf(world, { target }), 'dead')
+    if ('alarm' in target) world.deadAlarms.push({ alarm: target.alarm, known: false })
+    if (!('lock' in target)) return
+    world.unlocked.push(target.lock)
+    world.mission = withUnlocked(world.mission, target.lock)
+  },
+  // Nobody ever finds the body.
+  drown: (world, _, aim) => {
     const guard = guardOf(world, aim)
-    who.armedFor = PISTOL.drawnSeconds
-    world.shots.push({ from: { ...spotOf(who), z: who.z }, to: { ...spotOf(guard), z: guard.z }, age: 0 })
-    hurtGuard(world, guard, PISTOL.damage, who)
-    world.makeNoise(who, NOISE.shot)
+    world.fell(guard, 'dead')
+    world.guards = world.guards.filter((each) => each !== guard)
   },
   take: (world, _, aim) => {
     world.done[(aim.target as { objective: number }).objective] = true
@@ -174,7 +240,8 @@ const EFFECTS: Record<Ability, (world: World, who: Specialist, aim: Candidate) =
   },
 }
 
-const guardOf = (world: World, { target }: Candidate) => world.guards.find(({ id }) => id === (target as { guard: number }).guard)!
+const guardOf = (world: World, { target }: Pick<Candidate, 'target'>) =>
+  world.guards.find(({ id }) => id === (target as { guard: number }).guard)!
 const mateOf = (world: World, { target }: Candidate) =>
   world.specialists.find(({ kind }) => kind === (target as { teammate: string }).teammate)!
 

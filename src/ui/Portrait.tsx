@@ -1,6 +1,7 @@
 import type { PlayState } from '../game/play'
 import { texts } from '../i18n/texts'
 import type { MissionJson } from '../shared/mission/schema'
+import { AIR } from '../shared/world/rules'
 import { Face } from './Face'
 import { Icon } from './Icon'
 import { useSpecialistNames } from './useSpecialistNames'
@@ -17,15 +18,16 @@ interface Props {
   onSelect: () => void
 }
 
-const stateOf = ({ condition, downLeft, level, waiting }: Member) => {
+const stateOf = ({ condition, downLeft, level, waiting, wet, crawling, air }: Member) => {
   if (condition === 'dead') return texts.dead
   if (condition === 'down') return texts.down(downLeft)
   if (waiting) return texts.waiting
+  if (wet) return crawling ? texts.underWater(Math.ceil(air)) : texts.swimming
   return level ? texts.level(level) : ''
 }
 
 export const Portrait = ({ member, era, selected, shortcut, player, onSelect }: Props) => {
-  const { kind, uniform, exposure, planned, condition, mine, health } = member
+  const { kind, uniform, exposure, planned, condition, mine, health, air } = member
   const names = useSpecialistNames()
   return (
     <button
@@ -50,6 +52,11 @@ export const Portrait = ({ member, era, selected, shortcut, player, onSelect }: 
         {names[kind]}
         <small>{player ?? stateOf(member)}</small>
       </span>
+      {air < AIR.seconds && (
+        <span className="air">
+          <span style={{ width: `${(air / AIR.seconds) * 100}%` }} />
+        </span>
+      )}
       <span className="health">
         <span style={{ width: `${health}%` }} />
       </span>

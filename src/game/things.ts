@@ -13,7 +13,7 @@ interface Thing {
   turn: number
 }
 
-const thingsOf = ({ mission, done, traps, charges, grenades }: World): Thing[] => [
+const thingsOf = ({ mission, done, traps, charges, grenades, deadAlarms }: World): Thing[] => [
   ...mission.objectives.flatMap((objective, i): Thing[] => {
     if (objective.kind === 'take') {
       const { level, x, y } = objective.at
@@ -34,6 +34,11 @@ const thingsOf = ({ mission, done, traps, charges, grenades }: World): Thing[] =
     z: level * LEVEL_HEIGHT + 0.9,
     turn: 0,
   })),
+  // A cut wire hangs from an alarm that no longer rings.
+  ...deadAlarms.map(({ alarm }) => {
+    const { level, x, y } = mission.alarms[alarm]!
+    return { key: `dead-alarm-${alarm}`, model: 'cut-wire', x, y, z: level * LEVEL_HEIGHT + 1.2, turn: 0 }
+  }),
   ...grenades.map(({ from, to, left }, i) => {
     const t = 1 - left
     const z = from.z + (to.level * LEVEL_HEIGHT - from.z) * t + Math.sin(Math.PI * t) * 2
