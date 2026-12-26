@@ -3,7 +3,8 @@ import { angleGap } from '../shared/geometry/angle'
 import type { GuardKind, MissionJson, SpecialistKind } from '../shared/mission/schema'
 import type { Body } from '../shared/world/body'
 import { inEra } from './eras'
-import { loadModel, meshesOf } from './models'
+import { Fading } from './fading'
+import { loadModel } from './models'
 import { HIP, JOINTS, type Joint, type Motion, mix, PACE, type Pose, poseOf, type Stance } from './pose'
 
 const CARRIED = { height: 1.47, aside: 0.16 }
@@ -57,11 +58,7 @@ export class Figure {
   private rifle: THREE.Object3D | undefined
   private pistol: THREE.Object3D | undefined
   private knife: THREE.Object3D | undefined
-  private readonly materials: THREE.Material[] = []
-  private readonly meshes: THREE.Mesh[] = []
-  // Plain, so that nobody takes a memory for a guard.
-  private readonly memory = new THREE.MeshBasicMaterial({ color: 0x2f6fff, transparent: true })
-  private opacity = 1
+  private readonly fading = new Fading()
   private isMemory = false
   private model = ''
   private stance: Stance = 'stand'
@@ -101,6 +98,7 @@ export class Figure {
   private dress(model: THREE.Object3D): void {
     this.dispose()
     this.posture.clear()
+    this.fading.dress(model)
     for (const joint of JOINTS) this.joints.set(joint, model.getObjectByName(joint)!)
     this.ropes = ROPES.map((rope) => {
       const mesh = ropeAround(rope)
@@ -108,18 +106,10 @@ export class Figure {
       this.joints.get(rope[0])!.add(mesh)
       return mesh
     })
-    for (const mesh of meshesOf(model)) {
-      const material = (mesh.material as THREE.Material).clone()
-      mesh.material = material
-      mesh.castShadow = true
-      this.materials.push(material)
-      this.meshes.push(mesh)
-    }
     this.rifle = model.getObjectByName('rifle')
     this.pistol = model.getObjectByName('pistol')
     this.knife = model.getObjectByName('knife')
     this.posture.add(model)
-    this.applyOpacity()
   }
 
   tie(tied: boolean): void {
@@ -192,7 +182,7 @@ export class Figure {
     for (const [joint, object] of this.joints) object.quaternion.copy(joints[joint])
     this.rifle?.position.copy(rifle.grip)
     this.rifle?.quaternion.copy(rifle.turn)
-    if (this.rifle) this.rifle.visible = this.stance !== 'carried'
+    if (this.rifle) this.rifle.visible = this.stance !== 'carried' && this.stance !== 'drive'
     if (this.pistol) this.pistol.visible = this.stance === 'aim'
     if (this.knife) this.knife.visible = this.stance === 'strike'
     // Turned around the hips, and centred on where they lie.
@@ -202,32 +192,13 @@ export class Figure {
 
   // A guard out of sight, drawn where the team last saw them.
   fade(opacity: number, isMemory = false): void {
-    if (opacity === this.opacity && isMemory === this.isMemory) return
-    this.opacity = opacity
     this.isMemory = isMemory
-    this.applyOpacity()
-  }
-
-  private applyOpacity(): void {
-    for (const material of this.materials) {
-      const transparent = this.opacity < 1
-      if (material.transparent !== transparent) material.needsUpdate = true
-      material.transparent = transparent
-      material.opacity = this.opacity
-    }
-    this.memory.opacity = this.opacity
-    this.meshes.forEach((mesh, i) => {
-      mesh.material = this.isMemory ? this.memory : this.materials[i]!
-      mesh.castShadow = !this.isMemory
-    })
+    this.fading.fade(opacity, isMemory)
   }
 
   dispose(): void {
-    for (const material of this.materials) material.dispose()
     for (const rope of this.ropes) rope.geometry.dispose()
     this.ropes = []
-    this.materials.length = 0
-    this.meshes.length = 0
-    this.memory.dispose()
+    this.fading.dispose()
   }
 }

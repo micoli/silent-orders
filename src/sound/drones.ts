@@ -52,7 +52,33 @@ const buildSiren = (context: AudioContext, out: AudioNode): void => {
   horn.start()
 }
 
-const BUILDERS = { wind: buildWind, siren: buildSiren }
+const buildEngine = (context: AudioContext, out: AudioNode): void => {
+  const muffled = filterOf(context, 'lowpass', 260, 2)
+  for (const frequency of [47, 71]) {
+    const cylinder = context.createOscillator()
+    cylinder.type = 'sawtooth'
+    cylinder.frequency.value = frequency
+    waver(context, cylinder.frequency, 0.4, 3)
+    cylinder.connect(muffled)
+    cylinder.start()
+  }
+  muffled.connect(out)
+}
+
+const buildRotor = (context: AudioContext, out: AudioNode): void => {
+  const band = filterOf(context, 'bandpass', 900, 1.2)
+  for (const frequency of [212, 219]) {
+    const blade = context.createOscillator()
+    blade.type = 'sawtooth'
+    blade.frequency.value = frequency
+    waver(context, blade.frequency, 0.6, 5)
+    blade.connect(band)
+    blade.start()
+  }
+  band.connect(out)
+}
+
+const BUILDERS = { wind: buildWind, siren: buildSiren, engine: buildEngine, rotor: buildRotor }
 export type DroneName = keyof typeof BUILDERS
 
 // The sounds that go on without a seam, which no compressed file does in every browser.

@@ -34,18 +34,33 @@ export interface Click {
 export interface Playthrough {
   world: World
   clicks: Click[]
-  // Why the player gave up, null when the mission went to its end.
-  stuck: string | null
+  // Why the player gave up, null when the mission was won.
+  failure: Failure | null
+}
+
+export interface Failure {
+  reason: string
+  // The step of the walkthrough they were at, past the last one when leaving.
+  step: number
+  who: SpecialistKind
+  at: Spot
 }
 
 const PATIENCE = 30
 const LIMIT = 2400
 // Leaves room for a click that lands beside its target.
 const SLACK = 0.25
-const REST = 45
+export const REST = 45
 const BLAST_SPARE = 1.5
 
-class GivenUp extends Error {}
+class GivenUp extends Error {
+  constructor(
+    reason: string,
+    readonly who?: SpecialistKind,
+  ) {
+    super(reason)
+  }
+}
 
 const seededRandom = (seed: number) => {
   let state = seed
@@ -63,7 +78,8 @@ class Player {
   private readonly random: () => number
   private forecast: Forecast
   private tick = 0
-  private step = ''
+  private step = 0
+  private busy: SpecialistKind
   private readonly deadline = Date.now() + 400_000
 
   constructor(
@@ -73,15 +89,17 @@ class Player {
     seed: number,
   ) {
     this.random = seededRandom(seed)
+    this.busy = world.specialists[0]!.kind
     this.forecast = new Forecast(mission, world, hand.caution)
   }
 
   play(steps: Walkthrough): void {
     steps.forEach((step, i) => {
-      this.step = `step ${i + 1} ${JSON.stringify(step)}`
+      this.step = i
+      this.busy = step.who
       this.follow(step)
     })
-    this.step = 'the extraction'
+    this.step = steps.length
     const { level, points } = this.mission.extraction
     const towards = { level, x: (points[0]!.x + points[2]!.x) / 2, y: (points[0]!.y + points[2]!.y) / 2 }
     const arrived = (who: Specialist) => who.level === level && insidePolygon(points, who)
@@ -95,7 +113,7 @@ class Player {
       if (next) this.walk(next.kind, [leave], () => arrived(next))
       else this.pass(1)
       const down = this.world.specialists.find(({ condition }) => condition !== 'up')
-      if (down) throw new GivenUp(`${down.kind} is down`)
+      if (down) throw new GivenUp('is down', down.kind)
       if (this.world.time > LIMIT) throw new GivenUp('the extraction stays closed')
     }
   }
@@ -212,6 +230,7 @@ class Player {
   // Walks until the first phase can start, or until `isOver`.
   private walk(kind: SpecialistKind, phases: Phase[], isOver: (() => boolean) | null): void {
     let lost = 0
+    this.busy = kind
     while (this.world.outcome === 'playing') {
       if (isOver?.() && !this.specialist(kind).moving) return
       const who = this.specialist(kind)
@@ -224,7 +243,7 @@ class Player {
       const way = this.planFor(who, now, phases)
       if (!way) {
         lost++
-        if (lost > PATIENCE) throw new GivenUp(`${kind} at ${who.level}/${who.x.toFixed(1)}/${who.y.toFixed(1)} sees no way`)
+        if (lost > PATIENCE) throw new GivenUp('sees no way', kind)
         this.mind(kind)
         if (!this.retreat(kind, 4)) this.pass(1)
         continue
@@ -393,13 +412,14 @@ class Player {
       this.tick++
     }
     const down = this.world.specialists.find(({ condition }) => condition !== 'up')
-    if (down) throw new GivenUp(`${down.kind} is down`)
-    if (this.world.time > LIMIT) throw new GivenUp(`too long, at ${this.step}`)
+    if (down) throw new GivenUp('is down', down.kind)
+    if (this.world.time > LIMIT) throw new GivenUp('takes too long')
     if (Date.now() > this.deadline) throw new GivenUp('out of time')
   }
 
-  get doing(): string {
-    return this.step
+  failed(reason: string, kind = this.busy): Failure {
+    const { level, x, y } = this.specialist(kind)
+    return { reason, step: this.step, who: kind, at: { level, x, y } }
   }
 }
 
@@ -410,10 +430,10 @@ export const playThrough = (mission: Mission, steps: Walkthrough, hand: Hand, se
   const { world, clicks } = player
   try {
     player.play(steps)
-    return { world, clicks, stuck: world.outcome === 'won' ? null : `${world.outcome} during ${player.doing}` }
+    return { world, clicks, failure: world.outcome === 'won' ? null : player.failed(world.outcome) }
   } catch (error) {
     if (!(error instanceof GivenUp)) throw error
-    return { world, clicks, stuck: `${error.message}, during ${player.doing}` }
+    return { world, clicks, failure: player.failed(error.message, error.who) }
   }
 }
 

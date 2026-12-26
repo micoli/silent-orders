@@ -1,14 +1,15 @@
-import { distance, insidePolygon, polygonProblem } from '../geometry/polygon'
-import { distanceToSegment, edgesOf, runsAlong } from '../geometry/segment'
+import { distance, insideAny, insidePolygon, polygonProblem } from '../geometry/polygon'
+import { distanceBetween, distanceToSegment, edgesOf, runsAlong, type Segment } from '../geometry/segment'
 import { findPath } from '../space/path'
 import { canSee } from '../space/sight'
 import { ARM_REACH, TAKE_REACH } from '../world/rules'
 import { chestAt } from '../world/specialist'
 import { CATALOG } from './catalog'
-import { compile, fits, footprintOf, type Mission, pointsOf, segmentOf } from './compile'
+import { compile, fits, footprintOf, type Mission, pointsOf, segmentOf, WALL_HALF } from './compile'
 import {
   type LevelJson,
   MAX_GUARDS,
+  MAX_MACHINES,
   type MissionJson,
   missionSchema,
   type ObjectiveJson,
@@ -16,6 +17,7 @@ import {
   type SpecialistKind,
   type Spot,
 } from './schema'
+import { VEHICLES } from './vehicles'
 
 const MIN_DOOR = 1
 
@@ -79,6 +81,9 @@ const problemsOfLevels = (json: MissionJson): string[] => {
       [`The top of ${kind} ${i + 1}`, to],
     ]),
     ...json.guards.flatMap(({ patrol }, i) => patrol.map((stop, k): [string, Spot] => [`Stop ${k + 1} of guard ${i + 1}`, stop])),
+    ...json.vehicles.flatMap(({ patrol }, i) => patrol.map((stop, k): [string, Spot] => [`Stop ${k + 1} of vehicle ${i + 1}`, stop])),
+    ...json.drones.flatMap(({ patrol }, i) => patrol.map((stop, k): [string, Spot] => [`Stop ${k + 1} of drone ${i + 1}`, stop])),
+    ...json.cameras.map((camera, i): [string, Spot] => [`Camera ${i + 1}`, camera]),
     ...json.alarms.map((alarm, i): [string, Spot] => [`Alarm ${i + 1}`, alarm]),
     ...(json.reinforcements ? [['The entry of the reinforcements', json.reinforcements.entry] as [string, Spot]] : []),
     ['The extraction', json.extraction],
@@ -126,7 +131,8 @@ const problemsOfReach = (json: MissionJson, mission: Mission): string[] => {
   ]
 }
 
-const spotsAround = (mission: Mission, objective: Exclude<ObjectiveJson, { kind: 'quiet' }>): Spot[] => {
+// Where someone can stand to deal with an objective.
+export const spotsAround = (mission: Mission, objective: Exclude<ObjectiveJson, { kind: 'quiet' }>): Spot[] => {
   const { level } = objective.kind === 'reach' ? objective : objective.kind === 'take' ? objective.at : objective.target
   const points = Array.from({ length: mission.columns * mission.rows }, (_, i) => i)
     .filter((i) => mission.levels[level]!.free[i])
@@ -159,6 +165,66 @@ const problemsOfGuards = (json: MissionJson, mission: Mission): string[] => {
   return [...patrols, ...alarms, ...(alarms.length ? [] : cutOff)]
 }
 
+const problemsOfEra = ({ era, cameras, drones, vehicles }: MissionJson): string[] => [
+  ...(era === '1943' && cameras.length ? ['There are no cameras in 1943'] : []),
+  ...(era !== '2020s' && drones.length ? ['There are only drones in the 2020s'] : []),
+  ...vehicles.flatMap(({ model, crew }, i) => {
+    const known = VEHICLES[model]
+    if (!known) return [`Nobody patrols in a ${model}: choose among ${Object.keys(VEHICLES).join(', ')}`]
+    if (!known.eras.includes(era)) return [`Vehicle ${i + 1}: there is no ${model} in ${era}`]
+    return crew.length > known.seats.length
+      ? [`Vehicle ${i + 1}: a ${model} has ${known.seats.length} seats for ${crew.length} people`]
+      : []
+  }),
+]
+
+const legsOf = (patrol: Spot[]): Segment[] =>
+  patrol.length < 2 ? [] : patrol.map((stop, i) => ({ a: stop, b: patrol[(i + 1) % patrol.length]! }))
+
+const isOnOneLevel = (patrol: Spot[]) => patrol.every(({ level }) => level === patrol[0]!.level)
+
+// Vehicles drive straight, and turn on the spot at their stops.
+const problemsOfVehicles = ({ vehicles }: MissionJson, mission: Mission): string[] =>
+  vehicles.flatMap(({ model, patrol }, i) => {
+    const name = `Vehicle ${i + 1}`
+    if (!isOnOneLevel(patrol)) return [`${name} must stay on one level`]
+    const { width, depth } = CATALOG.get(model)!
+    const { barriers, floors, taken } = mission.levels[patrol[0]!.level]!
+    const isClear = (segment: Segment, half: number) => barriers.every((each) => distanceBetween(each, segment) >= half + each.half)
+    const stops = patrol.flatMap((stop, k) => {
+      const fits = insideAny(floors, stop) && !insideAny(taken, stop) && isClear({ a: stop, b: stop }, depth / 2)
+      return fits ? [] : [`${name} has no room to turn at stop ${k + 1}: a ${model} needs ${depth / 2} cells all around`]
+    })
+    const legs = legsOf(patrol).flatMap((leg, k) =>
+      isClear(leg, width / 2 + 0.1) ? [] : [`Something is in the way of vehicle ${i + 1} after stop ${k + 1}`],
+    )
+    return stops.length ? stops : legs
+  })
+
+const problemsOfMachines = ({ cameras, drones }: MissionJson, { levels }: Mission): string[] => [
+  ...cameras.flatMap((camera, i) => {
+    const { barriers, floors } = levels[camera.level]!
+    if (!insideAny(floors, camera)) return [`Camera ${i + 1} is outside the map`]
+    // On the line of a wall, it would see on both sides.
+    const isInWall = barriers.some((each) => each.kind === 'wall' && distanceToSegment(each, camera) < WALL_HALF)
+    return isInWall ? [`Camera ${i + 1} is inside a wall: move it ${WALL_HALF * 2} cells to the side it watches`] : []
+  }),
+  ...drones.flatMap(({ patrol }, i) => {
+    if (!isOnOneLevel(patrol)) return [`Drone ${i + 1} must stay on one level`]
+    const above = levels.slice(patrol[0]!.level + 1).flatMap(({ floors }) => floors)
+    const legs = patrol.length < 2 ? [{ a: patrol[0]!, b: patrol[0]! }] : legsOf(patrol)
+    const isHit = legs.some(({ a, b }) =>
+      above.some((points) => insidePolygon(points, a) || edgesOf(points).some((edge) => distanceBetween(edge, { a, b }) < 0.5)),
+    )
+    return isHit ? [`Drone ${i + 1} flies into the level above`] : []
+  }),
+]
+
+const problemsOfWatch = (json: MissionJson, mission: Mission): string[] => [
+  ...problemsOfVehicles(json, mission),
+  ...problemsOfMachines(json, mission),
+]
+
 const isInFence = ({ rooms, walls }: LevelJson, door: LevelJson['doors'][number]) =>
   !runsAlong([...rooms.flatMap(({ shape }) => edgesOf(pointsOf(shape))), ...walls.map(segmentOf)], segmentOf(door))
 
@@ -166,11 +232,15 @@ const isInFence = ({ rooms, walls }: LevelJson, door: LevelJson['doors'][number]
 export const missionProblems = (json: MissionJson): string[] => {
   const kinds = json.team.map(({ specialist }) => specialist)
   const twice = new Set(kinds).size < kinds.length ? ['A specialist is in the team twice'] : []
-  const guards = json.guards.reduce((sum, { followers }) => sum + 1 + followers, json.reinforcements?.count ?? 0)
+  const crews = json.vehicles.reduce((sum, { crew }) => sum + crew.length, json.reinforcements?.count ?? 0)
+  const guards = json.guards.reduce((sum, { followers }) => sum + 1 + followers, crews)
+  const machines = json.cameras.length + json.drones.length
   const crowd = guards > MAX_GUARDS ? [`${guards} guards with the reinforcements, for at most ${MAX_GUARDS}`] : []
   const plan = [
     ...twice,
     ...crowd,
+    ...(machines > MAX_MACHINES ? [`${machines} cameras and drones, for at most ${MAX_MACHINES}`] : []),
+    ...problemsOfEra(json),
     ...problemsOfShapes(json),
     ...problemsOfFurniture(json),
     ...problemsOfLevels(json),
@@ -186,7 +256,8 @@ export const missionProblems = (json: MissionJson): string[] => {
         levels: json.levels.map((level) => ({ ...level, fences: [], doors: level.doors.filter((door) => !isInFence(level, door)) })),
       }
     : json
-  return [...problemsOfReach(json, compile(opened)), ...problemsOfGuards(json, compile(json))]
+  const mission = compile(json)
+  return [...problemsOfReach(json, compile(opened)), ...problemsOfGuards(json, mission), ...problemsOfWatch(json, mission)]
 }
 
 export const parseMission = (data: unknown): MissionJson => {

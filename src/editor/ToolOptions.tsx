@@ -1,5 +1,6 @@
 import { CATALOG, GROUPS, ITEMS } from '../shared/mission/catalog'
 import { GUARDS, SURFACES } from '../shared/mission/schema'
+import { VEHICLES } from '../shared/mission/vehicles'
 import { Choice } from './Choice'
 import { ModelPicker } from './ModelPicker'
 import type { Options, Tool } from './tools'
@@ -19,6 +20,9 @@ const HINTS: Partial<Record<Tool, string>> = {
   restricted: 'Where only an officer’s uniform is allowed.',
   destroy: 'A target the sapper destroys with a charge.',
   guard: 'Click for a new guard, then click again for each stop of the patrol. Escape ends it.',
+  camera: 'Click where it hangs, beside a wall and not on it. Not in 1943.',
+  vehicle: 'Click for a new vehicle, then for each stop. It drives straight and needs room to turn. Escape ends it.',
+  drone: 'Click for a new drone, then for each stop. It flies straight over the walls. Only in the 2020s.',
 }
 
 export const ToolOptions = ({ tool, options, onChange }: Props) => (
@@ -29,6 +33,14 @@ export const ToolOptions = ({ tool, options, onChange }: Props) => (
     )}
     {tool === 'guard' && (
       <Choice label="Kind" value={options.guard} values={GUARDS} onChange={(guard) => onChange({ ...options, guard })} />
+    )}
+    {tool === 'vehicle' && (
+      <Choice
+        label="Model"
+        value={options.vehicle}
+        values={Object.keys(VEHICLES)}
+        onChange={(vehicle) => onChange({ ...options, vehicle })}
+      />
     )}
     {tool === 'take' && <Choice label="Item" value={options.item} values={ITEMS} onChange={(item) => onChange({ ...options, item })} />}
     {(tool === 'furniture' || tool === 'destroy') && (

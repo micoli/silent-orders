@@ -7,6 +7,7 @@ import { advance, type Body, halt, heightOf, near, sendTo, spotOf } from './body
 import type { Ability, Command } from './commands'
 import { type Guard, guardsOf, newGuard } from './guard'
 import { hear, hearSteps, startSearch, stepGuard } from './guardMind'
+import { stepMachine } from './machineMind'
 import { type Candidate, candidatesFor, hurtGuard, isAble, isPossible, pursue } from './orders'
 import {
   ALARM_SECONDS,
@@ -27,6 +28,8 @@ import {
   WALK_SPEED,
 } from './rules'
 import { chestOf, eyeOf, lieBack, newSpecialist, type Specialist } from './specialist'
+import { seatCrew, stepOff, type Vehicle, vehiclesOf } from './vehicle'
+import { stepVehicle } from './vehicleMind'
 
 export type Outcome = 'playing' | 'won' | 'lost'
 
@@ -78,10 +81,16 @@ const FOOTSTEP_SECONDS = 0.3
 const aged = <T extends { age: number }>(events: T[], seconds: number, last: number) =>
   events.filter((event) => (event.age += seconds) < last)
 
+const newWatch = (mission: Mission) => {
+  const watch = { guards: guardsOf(mission), vehicles: vehiclesOf(mission.vehicles) }
+  for (const vehicle of watch.vehicles) seatCrew(vehicle, watch.guards)
+  return watch
+}
+
 const newState = (mission: Mission, seed: number) => ({
   seed,
   specialists: mission.team.map(({ specialist, start, supplies }) => newSpecialist(specialist, start, supplies)),
-  guards: guardsOf(mission.guards),
+  ...newWatch(mission),
   // One flag per objective of the mission.
   done: mission.objectives.map(() => false),
   cuts: [] as Cut[],
@@ -117,6 +126,7 @@ export type WorldState = ReturnType<typeof newState>
 export class World {
   readonly specialists!: Specialist[]
   guards!: Guard[]
+  vehicles!: Vehicle[]
   done!: boolean[]
   cuts!: Cut[]
   traps!: Spot[]
@@ -163,12 +173,16 @@ export class World {
   adopt({ sightings, ...state }: WorldState): void {
     const cuts = this.cuts?.length ?? 0
     Object.assign(this, state)
-    // Older saves know nothing of tied guards.
+    // Older saves know nothing of tied guards, vehicles and machines.
+    this.vehicles = state.vehicles ?? []
     this.guards = state.guards.map((guard) => ({
       ...guard,
       tied: guard.tied ?? false,
       cryIn: guard.cryIn ?? 0,
       untying: guard.untying ?? 0,
+      machine: guard.machine ?? false,
+      sweep: guard.sweep ?? 0,
+      ride: guard.ride ?? null,
     }))
     this.sightings.clear()
     // Older saves do not tell when guards were seen.
@@ -196,7 +210,7 @@ export class World {
 
   // The extraction stays closed while a guard is after someone.
   get sealed(): boolean {
-    return this.guards.some(({ condition, state }) => condition === 'up' && (state === 'alert' || state === 'search'))
+    return this.guards.some(({ condition, state, machine }) => !machine && condition === 'up' && (state === 'alert' || state === 'search'))
   }
 
   isDone(objective: number): boolean {
@@ -288,7 +302,8 @@ export class World {
     for (const who of this.specialists) this.stepSpecialist(who, seconds)
     this.stepNoise(seconds)
     this.stepDevices(seconds)
-    for (const guard of [...this.guards]) stepGuard(this, guard, seconds)
+    for (const vehicle of this.vehicles) stepVehicle(this, vehicle, seconds)
+    for (const guard of [...this.guards]) (guard.machine ? stepMachine : stepGuard)(this, guard, seconds)
     this.guards = this.guards.filter((guard) => !this.hasLeft(guard))
     this.look()
     this.settle()
@@ -304,8 +319,10 @@ export class World {
   }
 
   fell(guard: Guard, condition: 'stunned' | 'dead'): void {
-    if (condition === 'dead') this.killed++
+    if (guard.machine) guard.z = guard.kind === 'drone' ? heightOf(guard.level) : guard.z
+    else if (condition === 'dead') this.killed++
     else this.stunned++
+    stepOff(this, guard)
     halt(guard)
     Object.assign(guard, {
       condition,
@@ -404,7 +421,9 @@ export class World {
 
   private stepDevices(seconds: number): void {
     this.traps = this.traps.filter((trap) => {
-      const guard = this.guards.find((each) => each.condition === 'up' && !each.climbed && near(each, trap, TRAP_REACH))
+      const guard = this.guards.find(
+        (each) => each.condition === 'up' && !each.climbed && !each.machine && !each.ride?.aboard && near(each, trap, TRAP_REACH),
+      )
       if (guard) this.fell(guard, 'dead')
       return !guard
     })
@@ -459,8 +478,8 @@ export class World {
       const visible = seen || (known!.visible && lost < 0)
       if (visible) this.sightings.set(guard.id, { ...spotOf(guard), z: guard.z, facing: guard.facing, visible, since })
       else known!.visible = false
-      // A body stays where it was seen, a guard does not.
-      if (guard.condition === 'up' && lost >= MEMORY_SECONDS) this.sightings.delete(guard.id)
+      // A body or a camera stays where it was seen, a guard does not.
+      if (guard.condition === 'up' && guard.kind !== 'camera' && lost >= MEMORY_SECONDS) this.sightings.delete(guard.id)
     }
     for (const id of this.sightings.keys()) if (!this.guards.some((guard) => guard.id === id)) this.sightings.delete(id)
   }

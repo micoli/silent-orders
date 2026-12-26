@@ -1,13 +1,15 @@
 import { radians } from '../geometry/angle'
 import type { Mission } from '../mission/compile'
 import { visibleStretches } from '../space/stretches'
-import { type Guard, guardEye } from './guard'
-import { CHEST, CONE, TICK_SECONDS } from './rules'
+import { coneOf, type Guard, guardEye } from './guard'
+import { CHEST, TICK_SECONDS } from './rules'
+import type { Vehicle } from './vehicle'
 import { World } from './world'
 
 export interface PatrolFrame {
   time: number
   guards: Guard[]
+  vehicles: Vehicle[]
 }
 
 // Where the guards of a mission are while nothing disturbs them.
@@ -17,7 +19,7 @@ export const patrolFrames = (mission: Mission, seconds: number, every: number): 
   const frames: PatrolFrame[] = []
   const ticks = Math.round(every / TICK_SECONDS)
   for (let time = 0; time <= seconds; time += every) {
-    frames.push({ time, guards: world.guards.map((guard) => ({ ...guard })) })
+    frames.push({ time, guards: world.guards.map((guard) => ({ ...guard })), vehicles: world.vehicles.map((each) => ({ ...each })) })
     for (let i = 0; i < ticks; i++) world.step(TICK_SECONDS)
   }
   return frames
@@ -34,9 +36,10 @@ export const watchedShare = (mission: Mission, frames: PatrolFrame[], level: num
   const lastFrame = new Int32Array(columns * rows).fill(-1)
   frames.forEach(({ guards }, frame) => {
     for (const guard of guards) {
+      const { degrees, far } = coneOf(guard)
       for (let i = 0; i < RAYS; i++) {
-        const angle = guard.facing + radians(((i + 0.5) / RAYS - 0.5) * CONE.degrees)
-        for (const [from, to] of visibleStretches(mission, guardEye(guard), angle, level, CHEST.standing, CONE.far)) {
+        const angle = guard.facing + radians(((i + 0.5) / RAYS - 0.5) * degrees)
+        for (const [from, to] of visibleStretches(mission, guardEye(guard), angle, level, CHEST.standing, far)) {
           for (let reach = from; reach < to; reach += STEP) {
             const column = Math.floor((guard.x + Math.cos(angle) * reach) / HEAT_CELL)
             const row = Math.floor((guard.y + Math.sin(angle) * reach) / HEAT_CELL)

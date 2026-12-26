@@ -98,3 +98,16 @@ export const blueprints = () => [
   tube(0.03, 0.12, 0.06, 0.06, 0.55, 'white', 'X', 8),
   tube(0, 0.05, 0.17, 0.06, 0.58, 'blue', 'X', 8),
 ]
+// A small surveillance drone, its camera hanging in front.
+export const quadcopter = () => [
+  box(0, 0, 0.1, 0.24, 0.34, 0.12, 'black', [0.8, 0.85]),
+  box(0, -0.16, 0, 0.12, 0.12, 0.11, 'iron'),
+  box(0, -0.225, 0.03, 0.06, 0.02, 0.05, 'alert'),
+  ...spread([-0.26, 0.26], (x) =>
+    [-0.26, 0.26].flatMap((y) => [
+      box(x / 2, y / 2, 0.15, 0.3, 0.05, 0.04, 'iron'),
+      box(x, y, 0.1, 0.06, 0.06, 0.12, 'iron'),
+      cyl(x, y, 0.22, 0.19, 0.015, 'steel', 12),
+    ]),
+  ),
+]

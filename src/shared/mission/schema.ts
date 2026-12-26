@@ -9,6 +9,7 @@ export const LIGHTS = ['day', 'dusk', 'night'] as const
 // Only the infiltrator climbs a marked wall.
 export const LINKS = ['ladder', 'stairs', 'climb'] as const
 export const MAX_GUARDS = 25
+export const MAX_MACHINES = 12
 export const MAX_WIDTH = 80
 export const MAX_HEIGHT = 60
 
@@ -91,6 +92,28 @@ export const missionSchema = z.strictObject({
   guards: z
     .array(z.strictObject({ kind: z.enum(GUARDS), patrol: z.array(stop).min(1), followers: z.number().int().min(0).max(3).default(0) }))
     .default([]),
+  // Fixed high up. `facing` is where the middle of its sweep points, `sweep` how many degrees it turns in all.
+  cameras: z.array(spot.extend({ facing: z.number().min(-360).max(360), sweep: z.number().min(0).max(180).default(90) })).default([]),
+  // They fly straight from stop to stop, over walls and fences, and stay on their level.
+  drones: z.array(z.strictObject({ patrol: z.array(stop).min(1) })).default([]),
+  // They drive straight from stop to stop. The driver comes first, then the passengers; `facing` is where each looks, in degrees from
+  // the front of the vehicle, 90 to its right.
+  vehicles: z
+    .array(
+      z.strictObject({
+        model: z.string().min(1),
+        patrol: z.array(stop).min(1),
+        crew: z
+          .array(
+            z.strictObject({
+              kind: z.enum(['patroller', 'officer']).default('patroller'),
+              facing: z.number().min(-180).max(180).default(0),
+            }),
+          )
+          .min(1),
+      }),
+    )
+    .default([]),
   alarms: z.array(spot).default([]),
   // On top of the extraction, always required.
   objectives: z.array(objective).default([]),
@@ -111,5 +134,8 @@ export type SpecialistKind = (typeof SPECIALISTS)[number]
 export type SurfaceKind = (typeof SURFACES)[number]
 export type FurnitureJson = LevelJson['furniture'][number]
 export type GuardKind = (typeof GUARDS)[number]
+export type CameraJson = MissionJson['cameras'][number]
+export type DroneJson = MissionJson['drones'][number]
+export type VehicleJson = MissionJson['vehicles'][number]
 export type Stop = z.infer<typeof stop>
 export type Spot = z.infer<typeof spot>

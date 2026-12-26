@@ -3,6 +3,7 @@ import type { Command } from '../shared/world/commands'
 import type { Guard } from '../shared/world/guard'
 import type { SaveOutline } from '../shared/world/saveTree'
 import type { Specialist } from '../shared/world/specialist'
+import type { Vehicle } from '../shared/world/vehicle'
 import type { World } from '../shared/world/world'
 
 export type Request =
@@ -17,6 +18,7 @@ export type Request =
 export interface Bodies {
   specialists: Specialist[]
   guards: Map<number, Guard>
+  vehicles: Vehicle[]
 }
 
 // What makes a mission go on: this machine alone, or a game shared with others.
@@ -39,7 +41,8 @@ export interface Driver {
   abandon?: () => void
 }
 
-export const bodiesOf = ({ specialists, guards }: World): Bodies => ({
+export const bodiesOf = ({ specialists, guards, vehicles }: World): Bodies => ({
   specialists: specialists.map((who) => ({ ...who })),
   guards: new Map(guards.map((guard) => [guard.id, { ...guard }])),
+  vehicles: vehicles.map((each) => ({ ...each })),
 })

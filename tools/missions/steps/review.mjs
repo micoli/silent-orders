@@ -1,0 +1,28 @@
+import { readdirSync } from 'node:fs'
+import { repetitionsOf } from '../compare.ts'
+import { fileOf, MISSIONS, readJson, STATS, WALKTHROUGHS } from '../game.mjs'
+import { scoreOf } from '../score.mjs'
+
+const NEAR_AIM = 15
+
+const placeOf = (mission, missions, stats) => {
+  const score = scoreOf(mission, stats[mission.id])
+  return 1 + missions.filter((each) => each.id !== mission.id && each.id !== 'training-yard' && stats[each.id] && scoreOf(each, stats[each.id]) < score).length // biome-ignore format: a count
+}
+
+// What is dull or repeated in a mission, and the rank it would get. `aim` is the rank wanted.
+export const reviewMission = (game, id, aim) => {
+  const missions = readdirSync(MISSIONS).map((file) => game.missionSchema.parse(readJson(`${MISSIONS}/${file}`)))
+  const mission = missions.find((each) => each.id === id)
+  const stats = readJson(STATS)
+  const place = stats[id] ? placeOf(mission, missions, stats) : null
+  const isOff = aim !== undefined && place !== null && Math.abs(place - aim) > NEAR_AIM
+  return {
+    place,
+    remarks: [
+      ...game.weaknessesOf(mission, readJson(fileOf(WALKTHROUGHS, id))),
+      ...repetitionsOf(mission, missions),
+      ...(isOff ? [`it ranks about ${place}, ${place > aim ? 'harder' : 'easier'} than the ${aim} wanted`] : []),
+    ],
+  }
+}

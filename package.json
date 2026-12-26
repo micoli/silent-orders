@@ -13,8 +13,10 @@
     "models": "node tools/props/main.ts",
     "sounds": "docker build -t silent-orders-sounds tools/sounds && docker run --rm --network none -v \"$PWD/src/sound/lines.json:/lines.json:ro\" -v \"$PWD/public/sounds:/out\" silent-orders-sounds",
     "playtest": "node tools/missions/play.mjs",
+    "missions:make": "node tools/missions/make.mjs",
     "missions:build": "node tools/missions/build.mjs",
     "missions:tune": "node tools/missions/tune.mjs",
+    "missions:review": "node tools/missions/review.mjs",
     "missions:rank": "node tools/missions/rank.mjs",
     "prepare": "git config core.hooksPath .githooks"
   },

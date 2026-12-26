@@ -484,6 +484,7 @@ export class Play {
         world,
         specialists: world.specialists.map((who, i) => blend(before.specialists[i], who, t)),
         guards,
+        vehicles: world.vehicles.map((vehicle, i) => blend(before.vehicles[i], vehicle, t)),
         coned: guards.filter((guard) => this.hasCone(guard)),
         targets: this.targets(),
         planned: this.planned(),

@@ -23,14 +23,17 @@ const STAND_OFF = 0.45
 
 const isAwake = ({ condition, carried }: Guard) => condition === 'up' || (condition === 'crying' && !carried)
 
+const isOnFoot = ({ machine, ride }: Pick<Guard, 'machine' | 'ride'>) => !machine && !ride?.aboard
+
 const GUARD_IS_FIT: Partial<Record<Ability, (guard: Guard) => boolean>> = {
-  knife: (guard) => isAwake(guard) && guard.state !== 'alert',
-  stun: (guard) => isAwake(guard) && guard.state !== 'alert',
+  knife: (guard) => isOnFoot(guard) && isAwake(guard) && guard.state !== 'alert',
+  stun: (guard) => isOnFoot(guard) && isAwake(guard) && guard.state !== 'alert',
   tie: ({ condition, carried, tied }) => condition === 'stunned' && !carried && !tied,
   shoot: (guard) => isAwake(guard),
-  carry: ({ condition, carried }) => condition !== 'up' && !carried,
-  uniform: ({ condition, carried, stripped }) => condition !== 'up' && !carried && !stripped,
-  talk: ({ condition, state, kind, weary }) => condition === 'up' && state === 'calm' && kind !== 'officer' && weary <= 0,
+  carry: ({ condition, carried, machine }) => condition !== 'up' && !carried && !machine,
+  uniform: ({ condition, carried, stripped, machine }) => condition !== 'up' && !carried && !stripped && !machine,
+  talk: ({ condition, state, kind, weary, ...guard }) =>
+    isOnFoot(guard) && condition === 'up' && state === 'calm' && kind !== 'officer' && weary <= 0,
 }
 
 // Whether someone can use an ability at all, whatever the target.
@@ -178,7 +181,7 @@ const mateOf = (world: World, { target }: Candidate) =>
 export const hurtGuard = (world: World, guard: Guard, damage: number, from: Spot | null): void => {
   guard.health -= damage
   if (guard.health <= 0) return world.fell(guard, 'dead')
-  if (from && guard.condition === 'up') raise(world, guard, from)
+  if (from && guard.condition === 'up' && !guard.machine) raise(world, guard, from)
 }
 
 export const dropOrder = (who: Specialist): void => {

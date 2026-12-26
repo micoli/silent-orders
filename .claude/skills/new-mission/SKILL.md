@@ -1,0 +1,32 @@
+---
+name: new-mission
+description: Write new missions of the game from an idea, prove them with the simulated player and review them. Use when the user asks for new missions or scenarios, or to improve or re-prove one that has a definition.
+---
+
+# New mission
+
+A mission is written as a definition in `tools/missions/definitions`, never straight in `src/shared/mission/missions`. The format is in `tools/missions/README.md`.
+
+## Steps
+
+1. Choose what the others do not have: list the names, eras and objectives of the missions, and read two definitions of the same era and size. Every room type is in `tools/missions/rooms.ts`, every model and item in `src/shared/mission/catalog.ts`.
+2. Write the definition, with its names and briefing in French and English, each written for itself.
+   - Lay the buildings out differently from the usual block in the middle with a road below.
+   - Give each guard something to watch: a door, a crossing, an objective. Two ways in are better than one.
+   - Vary what watches: cameras on doors and corridors (not in 1943), drones over open ground (2020s only), a vehicle on a road, with passengers who look aside or behind. A fixed camera or a slow drone right over an objective makes it impossible: leave a moment or a side without anyone. See "Vehicles, cameras and drones" in the README.
+   - The `walkthrough` says who does what, not how to get there. `take` and `charge` count the objectives from 0; `stun`, `knife`, `uniform` and `hide` count the guards from 0, followers included, then the crews of vehicles.
+3. Run `npm run missions:make -- <id>`, with `--aim=<rank>` when a difficulty was asked for. It builds, plays, tunes a lost mission, plays it ten times and reviews it.
+4. Read what it says, and `.playtest/<id>.json` for the details of each game:
+   - A problem of the build: fix the definition.
+   - Never won: the lines tell the step, what is watched, by which guards, vehicles, cameras or drones, and for how long at most nobody looks. Change those, or the way in, then run it again.
+   - `tuned`: the definition was changed. Check that it still fits the idea.
+   - `to improve`: fix what is dull or repeated. Say which remarks you leave, and why.
+5. After three runs without a win, stop and tell the user what stands in the way.
+6. Once all the missions asked for are won, run `npm run missions:rank` once, then the tests: `nice npx vitest run --maxWorkers=3`.
+7. Tell the user the rank, the score and the remarks left for each, and that the simulated player proves a mission possible, not fun: they should play it.
+
+## Limits
+
+- Make missions one after the other, and leave `WORKERS` at its default: more saturates the computer of the user.
+- A short mission takes about a minute, more when it is tuned. A long one takes minutes a game: say so and ask first.
+- Never run `playtest` without a name: it plays all the missions, for hours.

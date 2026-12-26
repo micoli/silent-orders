@@ -14,5 +14,6 @@ export const lighten = (state: WorldState): WorldState =>
   rounded({
     ...state,
     guards: state.guards.map((guard) => ({ ...guard, legs: [], patrol: [] })),
+    vehicles: state.vehicles.map((vehicle) => ({ ...vehicle, patrol: [] })),
     specialists: state.specialists.map((who) => ({ ...who, legs: who.legs.slice(-1).map(({ to }) => ({ to, link: null })) })),
   })

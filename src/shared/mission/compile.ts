@@ -70,6 +70,9 @@ export interface Mission {
   links: Link[]
   team: MissionJson['team']
   guards: MissionJson['guards']
+  cameras: MissionJson['cameras']
+  drones: MissionJson['drones']
+  vehicles: MissionJson['vehicles']
   alarms: Spot[]
   reinforcements: MissionJson['reinforcements']
   objectives: ObjectiveJson[]
@@ -237,6 +240,9 @@ export const compile = (json: MissionJson): Mission => {
     links: json.links.map((link) => ({ ...link, seconds: LINK_SECONDS[link.kind] })),
     team: json.team,
     guards: json.guards,
+    cameras: json.cameras,
+    drones: json.drones,
+    vehicles: json.vehicles,
     alarms: json.alarms,
     reinforcements: json.reinforcements,
     objectives: json.objectives,

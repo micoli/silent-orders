@@ -5,24 +5,25 @@ import { LEVEL_HEIGHT, type Link, type Mission, NODE_STEP } from '../shared/miss
 import type { Spot } from '../shared/mission/schema'
 import { canSee } from '../shared/space/sight'
 import { heightOf } from '../shared/world/body'
-import { type Guard, guardEye } from '../shared/world/guard'
-import { CHEST, CONE, NOISE, OFFICER_EXPOSES, TICK_SECONDS } from '../shared/world/rules'
+import { coneOf, type Guard, guardEye } from '../shared/world/guard'
+import { CHEST, NOISE, OFFICER_EXPOSES, TICK_SECONDS } from '../shared/world/rules'
 import type { Uniform } from '../shared/world/specialist'
 import { World } from '../shared/world/world'
 
 export const FRAME = 0.25
-const HORIZON = 120
+export const HORIZON = 120
 const TICKS = Math.round(FRAME / TICK_SECONDS)
 // What a careful player leaves between them and a cone.
 const SPARE = { cells: 0.5, steps: 0.4, angle: radians(6) }
 
-type Watcher = Pick<Guard, 'id' | 'kind' | 'level' | 'x' | 'y' | 'z' | 'facing' | 'condition' | 'state'>
+type Watcher = Pick<Guard, 'id' | 'kind' | 'level' | 'x' | 'y' | 'z' | 'facing' | 'condition' | 'state' | 'machine' | 'ride'>
 
 // One position a guard holds or passes through, and all the frames in which they do.
 interface Pose {
   guard: Watcher
   ahead: { x: number; y: number }
   frames: number[]
+  cone: { near: number; far: number; cosine: number }
   // Whether they see the spots around, by spot and posture.
   sight: Map<number, boolean>
 }
@@ -43,7 +44,10 @@ const shared = (some: Interval[], others: Interval[]): Interval[] =>
     .flatMap((a) => others.map((b) => ({ from: Math.max(a.from, b.from), to: Math.min(a.to, b.to) })))
     .filter(({ from, to }) => from <= to)
 
-const CONE_COSINE = Math.cos(radians(CONE.degrees) / 2 + SPARE.angle)
+const widened = (guard: Watcher): Pose['cone'] => {
+  const { near, far, degrees } = coneOf(guard)
+  return { near, far, cosine: Math.cos(radians(degrees) / 2 + SPARE.angle) }
+}
 const EYE_GRID = 8
 // A click lands beside a spot, where a corner may no longer hide anyone.
 const AROUND = [[0, 0], [-0.25, -0.25], [0.25, -0.25], [-0.25, 0.25], [0.25, 0.25]] // biome-ignore format: offsets
@@ -72,7 +76,7 @@ export class Forecast {
     this.start = world.time
     this.charges = world.charges.map(({ objective }) => objective)
     for (let i = 0; i <= HORIZON / FRAME; i++) {
-      this.frames.push(copy.guards.map(({ id, kind, level, x, y, z, facing, condition, state }) => ({ id, kind, level, x, y, z, facing, condition, state }))) // biome-ignore format: a copy
+      this.frames.push(copy.guards.map(({ id, kind, level, x, y, z, facing, condition, state, machine, ride }) => ({ id, kind, level, x, y, z, facing, condition, state, machine, ride: ride && { ...ride } }))) // biome-ignore format: a copy
       for (let k = 0; k < TICKS; k++) copy.step(TICK_SECONDS)
     }
     this.poses = this.posesOf()
@@ -147,33 +151,47 @@ export class Forecast {
         }
         const sight = sights.get(eye) ?? new Map<number, boolean>()
         sights.set(eye, sight)
-        poses.set(key, { guard, ahead: { x: Math.cos(facing), y: Math.sin(facing) }, frames: [frame], sight })
+        poses.set(key, { guard, ahead: { x: Math.cos(facing), y: Math.sin(facing) }, frames: [frame], cone: widened(guard), sight })
       }
     })
     return [...poses.values()]
   }
 
+  // For how much of the time each guard would notice someone at a spot, by the id of the guard.
+  watchersAt(spot: Spot, look: Look): Map<number, number> {
+    const shares = new Map<number, number>()
+    for (const { guard, frames } of this.posesNoticing({ ...spot, z: heightOf(spot.level) }, look))
+      shares.set(guard.id, (shares.get(guard.id) ?? 0) + frames.length / this.frames.length)
+    return shares
+  }
+
+  // `key` names the spot and the posture, to look only once from each place.
+  private posesNoticing(spot: Spot & { z: number }, look: Look, key?: number): Pose[] {
+    const disguised = look.uniform !== null && (look.uniform === 'officer' || !this.isRestricted(spot))
+    const chest = { x: spot.x, y: spot.y, z: spot.z + (look.crawling ? CHEST.crawling : CHEST.standing) }
+    return this.poses.filter(({ guard, ahead, cone, sight }) => {
+      if (disguised && guard.kind !== 'officer') return false
+      const reach = (disguised ? OFFICER_EXPOSES.reach : look.crawling ? cone.near : cone.far) + SPARE.cells
+      const [dx, dy] = [spot.x - guard.x, spot.y - guard.y]
+      const gap = dx * dx + dy * dy
+      const onFoot = !guard.machine && !guard.ride?.aboard
+      const heard = onFoot && !look.crawling && !disguised && Math.abs(guard.z - spot.z) < 1 && gap <= (NOISE.walk + SPARE.steps) ** 2
+      if (gap > reach * reach || ((guard.machine || gap > 1) && !heard && dx * ahead.x + dy * ahead.y < cone.cosine * Math.sqrt(gap)))
+        return false
+      const known = key === undefined ? undefined : sight.get(key)
+      if (known !== undefined) return known
+      const eye = guardEye(guard as Guard)
+      const seen = AROUND.some(([x, y]) => canSee(this.mission, eye, { ...chest, x: chest.x + x!, y: chest.y + y! }))
+      if (key !== undefined) sight.set(key, seen)
+      return seen
+    })
+  }
+
   private intervalsAt(spot: Spot & { z: number }, look: Look, key: number, spare: number): Interval[] {
     const count = this.frames.length
     const watched = new Uint8Array(count)
-    const disguised = look.uniform !== null && (look.uniform === 'officer' || !this.isRestricted(spot))
-    const reach = (disguised ? OFFICER_EXPOSES.reach : look.crawling ? CONE.near : CONE.far) + SPARE.cells
-    const chest = { x: spot.x, y: spot.y, z: spot.z + (look.crawling ? CHEST.crawling : CHEST.standing) }
-    for (const { guard, ahead, frames, sight } of this.poses) {
-      if (disguised && guard.kind !== 'officer') continue
-      const [dx, dy] = [spot.x - guard.x, spot.y - guard.y]
-      const gap = dx * dx + dy * dy
-      const heard = !look.crawling && !disguised && Math.abs(guard.z - spot.z) < 1 && gap <= (NOISE.walk + SPARE.steps) ** 2
-      if (gap > reach * reach || (gap > 1 && !heard && dx * ahead.x + dy * ahead.y < CONE_COSINE * Math.sqrt(gap))) continue
-      let seen = sight.get(key)
-      if (seen === undefined) {
-        const eye = guardEye(guard as Guard)
-        seen = AROUND.some(([x, y]) => canSee(this.mission, eye, { ...chest, x: chest.x + x!, y: chest.y + y! }))
-        sight.set(key, seen)
-      }
-      if (!seen) continue
+    for (const { frames } of this.posesNoticing(spot, look, key))
       for (const frame of frames) for (let k = -spare; k <= spare; k++) watched[frame + k] = 1
-    }
     const intervals: Interval[] = []
     let from: number | null = null
     for (let i = 0; i <= count; i++) {

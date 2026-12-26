@@ -27,6 +27,7 @@ export const guardStanceOf = (guard: Guard): Stance => {
   if (guard.condition === 'crying') return 'struggle'
   if (guard.tied) return 'tied'
   if (guard.condition !== 'up') return 'down'
+  if (guard.ride?.aboard) return guard.ride.seat ? 'sit' : 'drive'
   if (climbs(guard)) return 'climb'
   if (guard.state === 'alert') return 'aim'
   return guard.state === 'calm' ? 'stand' : 'ready'

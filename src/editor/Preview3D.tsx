@@ -22,8 +22,20 @@ export const Preview3D = ({ mission, viewed }: { mission: Mission; viewed: numbe
       zoom: (factor) => stage.zoom(factor),
       rotate: (quarters) => stage.rotate(quarters),
     })
-    const { specialists, guards } = world
-    const scene = { world, specialists, guards, coned: [], targets: [], planned: [], range: null, selected: 0, sightShown: false, time: 0 }
+    const { specialists, guards, vehicles } = world
+    const scene = {
+      world,
+      specialists,
+      guards,
+      vehicles,
+      coned: [],
+      targets: [],
+      planned: [],
+      range: null,
+      selected: 0,
+      sightShown: false,
+      time: 0,
+    }
     let request = 0
     const render = () => {
       stage.render({ ...scene, viewed: level.current }, 1 / 60)
