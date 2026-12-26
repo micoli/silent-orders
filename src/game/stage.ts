@@ -173,8 +173,14 @@ export class Stage {
     this.centre.y = THREE.MathUtils.clamp(y, 0, this.mission.height)
   }
 
-  zoom(factor: number): void {
-    this.span = THREE.MathUtils.clamp(this.span * factor, SPAN.min, SPAN.max)
+  // Keeps what is shown at a point of the screen where it is; without one, the centre of the view.
+  zoom(factor: number, at?: Point): void {
+    const before = this.span
+    this.span = THREE.MathUtils.clamp(before * factor, SPAN.min, SPAN.max)
+    if (!at) return
+    const { left, top, width, height } = this.canvas.getBoundingClientRect()
+    const moved = 1 - before / this.span
+    this.pan((at.x - left - width / 2) * moved, (at.y - top - height / 2) * moved)
   }
 
   rotate(quarters: number): void {
