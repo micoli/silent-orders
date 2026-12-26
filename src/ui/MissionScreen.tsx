@@ -124,7 +124,7 @@ export const MissionScreen = ({ play, onReplay, onQuit, onShow, players, extra, 
             },
           ]}
         >
-          {!state.started && json.briefing && <TextSizeButtons />}
+          <TextSizeButtons />
           {!state.started && json.briefing && <p className="briefing">{json.briefing[language]}</p>}
           {!state.started && <p className="hint">{texts.study}</p>}
           <SoundControls />
@@ -144,6 +144,7 @@ export const MissionScreen = ({ play, onReplay, onQuit, onShow, players, extra, 
             { icon: 'leave', label: texts.leave, onUse: () => setLeaving(true) },
           ]}
         >
+          <TextSizeButtons />
           <p className="hint">{texts.neverPauses}</p>
           <SoundControls />
           <Rules open />
