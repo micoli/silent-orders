@@ -6,6 +6,7 @@ import { ABILITIES } from '../shared/world/commands'
 import { ActionBar } from './ActionBar'
 import { ConfirmMenu } from './ConfirmMenu'
 import { Debrief } from './Debrief'
+import { IntroOverlay } from './IntroOverlay'
 import { LevelSwitch } from './LevelSwitch'
 import { OverlayButtons } from './OverlayButtons'
 import { Panel } from './Panel'
@@ -52,13 +53,13 @@ export const MissionScreen = ({ play, onReplay, onQuit, onShow, players, extra, 
     setBrowsing(null)
   }
   const toSaves = state.saves.saves.length > 0 ? [{ label: texts.saves, onUse: browse }] : []
-  useShortcuts(play, !browsing)
+  useShortcuts(play, !browsing && !state.intro)
   useWakeLock()
   return (
     <>
       <StageCanvas play={play} />
       {state.alarm && <div className="alarm-edge" />}
-      <div className={`hud ${state.paused || summary ? 'resting' : ''}`}>
+      <div className={`hud ${state.paused || state.intro || summary ? 'resting' : ''}`}>
         <div className="hud-top">
           <Status alarm={state.alarm} sealed={state.sealed} objectives={state.objectives} goals={json.objectives} />
           <div className="hud-corner">
@@ -84,7 +85,8 @@ export const MissionScreen = ({ play, onReplay, onQuit, onShow, players, extra, 
         </div>
       </div>
       {state.confirming && state.armed && !state.paused && !summary && <ConfirmMenu play={play} ability={state.armed} />}
-      {state.paused && !summary && !browsing && (
+      {state.intro && <IntroOverlay play={play} subject={state.intro} />}
+      {state.paused && !state.intro && !summary && !browsing && (
         <Panel
           kind="field"
           reference={texts.orderNumber(json.rank)}
