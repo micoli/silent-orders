@@ -17,7 +17,20 @@ const TONES: Record<SurfaceKind, string> = {
   metal: '#a39d8b',
   water: '#4b4c46',
 }
-const TREES = ['tree', 'pine', 'snowy-pine', 'palm', 'bush', 'dead-tree']
+const TREES = [
+  'tree',
+  'pine',
+  'snowy-pine',
+  'palm',
+  'bush',
+  'dead-tree',
+  'baobab',
+  'acacia',
+  'jungle-tree',
+  'banana-tree',
+  'bamboo',
+  'cactus',
+]
 
 const line = (shape: ShapeJson) =>
   pointsOf(shape)

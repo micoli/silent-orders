@@ -1,0 +1,100 @@
+{
+  "id": "congo-mine",
+  "name": { "fr": "La mine du Katanga", "en": "The Katanga mine" },
+  "era": "1943",
+  "ground": "dirt",
+  "light": "day",
+  "width": 50,
+  "height": 34,
+  "briefing": {
+    "fr": "Congo, 1943. Quelqu’un détourne un minerai dont personne ne doit connaître le nom. Prends un échantillon et détruis la machine.",
+    "en": "Congo, 1943. Someone diverts an ore whose name nobody may know. Take a sample and destroy the machine."
+  },
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 32 } },
+    { "specialist": "sapper", "start": { "level": 0, "x": 3.5, "y": 32.5 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "type": "workshop", "name": "crusher", "shape": { "x": 19, "y": 7, "width": 9, "height": 6 } },
+        { "type": "lab", "name": "laboratory", "shape": { "x": 38, "y": 8, "width": 5, "height": 7 } }
+      ],
+      "surfaces": [
+        { "kind": "sand", "shape": { "x": 28, "y": 16, "width": 12, "height": 9 } },
+        { "kind": "road", "shape": { "x": 0, "y": 15, "width": 26, "height": 3.5 } }
+      ],
+      "fences": [{ "ring": { "x": 14, "y": 5, "width": 30, "height": 23 } }],
+      "doors": [
+        { "from": [14, 15], "to": [14, 18] },
+        { "from": [22, 13], "to": [23.5, 13] },
+        { "from": [38, 11], "to": [38, 12.5] },
+        { "from": [26, 28], "to": [29, 28] }
+      ],
+      "furniture": [
+        { "model": "mine-cart", "x": 24, "y": 21 },
+        { "model": "mine-cart", "x": 27, "y": 21 },
+        { "model": "mine-cart", "x": 21, "y": 21 },
+        { "model": "rails", "x": 19, "y": 24 },
+        { "model": "rails", "x": 23, "y": 24 },
+        { "model": "rails", "x": 27, "y": 24 },
+        { "model": "rails", "x": 31, "y": 24 },
+        { "model": "scrap-heap", "x": 33, "y": 20 },
+        { "model": "conveyor", "x": 32, "y": 9 },
+        { "model": "dump-truck", "x": 18, "y": 18.5, "turn": 1 },
+        { "model": "bulldozer", "x": 36, "y": 23, "turn": 1 },
+        { "model": "crate-stack", "x": 41, "y": 18, "turn": 1 },
+        { "model": "generator", "x": 31, "y": 13 },
+        { "model": "termite-mound", "x": 6, "y": 8 },
+        { "model": "termite-mound", "x": 9, "y": 26 },
+        { "model": "round-hut", "x": 5, "y": 28 },
+        { "model": "round-hut", "x": 8, "y": 4 },
+        { "model": "tent", "x": 20, "y": 26 }
+      ],
+      "scatter": [
+        { "model": "jungle-tree", "count": 10 },
+        { "model": "banana-tree", "count": 7 },
+        { "model": "bush", "count": 8 },
+        { "model": "rock", "count": 6 },
+        { "model": "termite-mound", "count": 3 },
+        { "model": "barrel", "count": 4 },
+        { "model": "crate", "count": 3 }
+      ]
+    }
+  ],
+  "guards": [
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 16.5, "y": 15, "wait": 2 }, { "level": 0, "x": 35, "y": 15, "wait": 2 }] },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 16, "y": 26, "wait": 2 },
+        { "level": 0, "x": 41, "y": 26, "wait": 2 },
+        { "level": 0, "x": 41, "y": 17, "wait": 2 }
+      ]
+    },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 30, "y": 11.5, "wait": 0, "facing": 90 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 11, "y": 6, "wait": 3 }, { "level": 0, "x": 11, "y": 28, "wait": 3 }] },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 40, "y": 16.5, "wait": 5, "facing": 90 }, { "level": 0, "x": 40, "y": 12, "wait": 5, "facing": 270 }]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 36, "y": 6.5, "wait": 2 }, { "level": 0, "x": 30, "y": 6.5, "wait": 2 }] }
+  ],
+  "alarms": [{ "level": 0, "x": 29, "y": 14.5 }],
+  "reinforcements": { "entry": { "level": 0, "x": 1, "y": 16.5 }, "count": 3 },
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre l’échantillon", "en": "Take the sample" },
+      "item": "vial",
+      "at": { "level": 0, "x": 41.5, "y": 10 }
+    },
+    {
+      "kind": "destroy",
+      "name": { "fr": "Détruire le concasseur", "en": "Destroy the crusher" },
+      "target": { "level": 0, "x": 23.5, "y": 10, "model": "machine" }
+    }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 45.5, "y": 29, "width": 4, "height": 4 } },
+  "walkthrough": [{ "who": "sapper", "charge": 1 }, { "who": "infiltrator", "take": 0 }]
+}

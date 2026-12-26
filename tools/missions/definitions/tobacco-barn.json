@@ -1,0 +1,73 @@
+{
+  "id": "tobacco-barn",
+  "name": { "fr": "Le séchoir à tabac", "en": "The tobacco barn" },
+  "era": "cold-war",
+  "ground": "dirt",
+  "light": "day",
+  "width": 40,
+  "height": 28,
+  "briefing": {
+    "fr": "Pinar del Río, 1964. Un courrier cache ses messages dans les cigares. La boîte part à midi.",
+    "en": "Pinar del Río, 1964. A courier hides his messages in cigars. The box leaves at noon."
+  },
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 1.5, "y": 25.5 } },
+    { "specialist": "spy", "start": { "level": 0, "x": 2.5, "y": 26.3 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "type": "store", "name": "drying barn", "shape": { "x": 14, "y": 8, "width": 12, "height": 7 } },
+        { "type": "home", "name": "farmhouse", "shape": { "x": 28, "y": 17, "width": 7, "height": 6 } }
+      ],
+      "surfaces": [
+        { "kind": "grass", "shape": { "x": 0, "y": 0, "width": 12, "height": 28 } },
+        { "kind": "road", "shape": { "x": 0, "y": 23.5, "width": 28, "height": 3 } }
+      ],
+      "doors": [{ "from": [18, 15], "to": [20, 15] }, { "from": [26, 10], "to": [26, 11.5] }, { "from": [28, 19], "to": [28, 20.5] }],
+      "furniture": [
+        { "model": "hedge", "x": 3, "y": 4 },
+        { "model": "hedge", "x": 3, "y": 7 },
+        { "model": "hedge", "x": 3, "y": 10 },
+        { "model": "hedge", "x": 3, "y": 13 },
+        { "model": "hedge", "x": 7, "y": 4 },
+        { "model": "hedge", "x": 7, "y": 7 },
+        { "model": "hedge", "x": 7, "y": 10 },
+        { "model": "hedge", "x": 7, "y": 13 },
+        { "model": "tractor", "x": 22, "y": 18, "turn": 1 },
+        { "model": "truck", "x": 16, "y": 21, "turn": 1 },
+        { "model": "well", "x": 30, "y": 13 },
+        { "model": "hay", "x": 28, "y": 9 },
+        { "model": "hay", "x": 12.5, "y": 17 },
+        { "model": "hut", "x": 34, "y": 6 },
+        { "model": "barrels", "x": 13, "y": 13.5, "turn": 1 },
+        { "model": "jars", "x": 31, "y": 24.5 }
+      ],
+      "scatter": [
+        { "model": "palm", "count": 7 },
+        { "model": "bush", "count": 8 },
+        { "model": "hay", "count": 3 },
+        { "model": "sacks", "count": 4 },
+        { "model": "crate", "count": 3 },
+        { "model": "rock", "count": 2 }
+      ]
+    }
+  ],
+  "guards": [
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 10, "y": 4, "wait": 2 }, { "level": 0, "x": 10, "y": 20, "wait": 2 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 24, "y": 17, "wait": 2 }, { "level": 0, "x": 13, "y": 17.8, "wait": 2 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 28, "y": 6, "wait": 3 }, { "level": 0, "x": 12, "y": 6, "wait": 3 }] },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 27, "y": 13, "wait": 0, "facing": 90 }] }
+  ],
+  "alarms": [{ "level": 0, "x": 21.5, "y": 16.5 }],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre les messages", "en": "Take the messages" },
+      "item": "documents",
+      "at": { "level": 0, "x": 24, "y": 13 }
+    }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 35.5, "y": 1, "width": 4, "height": 3.5 } },
+  "walkthrough": [{ "who": "infiltrator", "take": 0 }]
+}

@@ -1,0 +1,193 @@
+{
+  "format": 1,
+  "id": "santiago-archive",
+  "name": { "fr": "Les archives de Santiago", "en": "The Santiago archives" },
+  "era": "cold-war",
+  "ground": "concrete",
+  "light": "night",
+  "width": 48,
+  "height": 32,
+  "rank": 27,
+  "briefing": {
+    "fr": "Santiago, 1974. Des dossiers disent où sont les disparus. Ils seront brûlés demain matin.",
+    "en": "Santiago, 1974. Files tell where the missing are. They will be burnt tomorrow morning."
+  },
+  "par": 120,
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 30 } },
+    { "specialist": "spy", "start": { "level": 0, "x": 3.5, "y": 30.5 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "name": "lobby", "shape": { "x": 19, "y": 14, "width": 10, "height": 6 }, "floor": "tile" },
+        { "name": "clerks", "shape": { "x": 12, "y": 7, "width": 9, "height": 7 }, "floor": "wood" },
+        { "name": "archives", "shape": { "x": 21, "y": 7, "width": 9, "height": 7 }, "floor": "wood" },
+        { "name": "guard", "shape": { "x": 30, "y": 7, "width": 6, "height": 7 }, "floor": "wood" }
+      ],
+      "surfaces": [{ "kind": "road", "shape": { "x": 0, "y": 25, "width": 48, "height": 4 } }],
+      "walls": [
+        { "from": [9, 4], "to": [39, 4] },
+        { "from": [39, 4], "to": [39, 23] },
+        { "from": [39, 23], "to": [9, 23] },
+        { "from": [9, 23], "to": [9, 4] }
+      ],
+      "doors": [
+        { "from": [22, 23], "to": [26, 23] },
+        { "from": [23, 20], "to": [25, 20] },
+        { "from": [19.3, 14], "to": [20.8, 14] },
+        { "from": [24, 14], "to": [25.5, 14] },
+        { "from": [30, 10], "to": [30, 11.5] },
+        { "from": [32, 14], "to": [33.5, 14] },
+        { "from": [12, 10], "to": [12, 11.5] },
+        { "from": [9, 16], "to": [9, 17.5] }
+      ],
+      "furniture": [
+        { "model": "flag", "x": 21, "y": 21.5, "turn": 0 },
+        { "model": "flag", "x": 27, "y": 21.5, "turn": 0 },
+        { "model": "black-car", "x": 33, "y": 20.5, "turn": 1 },
+        { "model": "armoured", "x": 15, "y": 20, "turn": 1 },
+        { "model": "lamppost", "x": 17, "y": 24.3, "turn": 0 },
+        { "model": "lamppost", "x": 31, "y": 24.3, "turn": 0 },
+        { "model": "statue", "x": 24, "y": 30.5, "turn": 0 },
+        { "model": "car", "x": 6, "y": 26, "turn": 1 },
+        { "model": "hedge", "x": 13, "y": 17, "turn": 0 },
+        { "model": "hedge", "x": 35, "y": 17, "turn": 0 },
+        { "model": "phone-booth", "x": 41, "y": 23.5, "turn": 0 },
+        { "model": "bench", "x": 28, "y": 30.3, "turn": 0 },
+        { "model": "armchair", "x": 19.85, "y": 19.45, "turn": 2 },
+        { "model": "armchair", "x": 19.55, "y": 16.6, "turn": 3 },
+        { "model": "plant", "x": 19.4, "y": 17.35, "turn": 3 },
+        { "model": "planter", "x": 25, "y": 17.5, "turn": 0 },
+        { "model": "cabinet", "x": 12.95, "y": 7.4, "turn": 0 },
+        { "model": "plant", "x": 14.7, "y": 7.4, "turn": 0 },
+        { "model": "board", "x": 15.95, "y": 7.3, "turn": 0 },
+        { "model": "board", "x": 18.75, "y": 7.3, "turn": 0 },
+        { "model": "board", "x": 20.7, "y": 8.5, "turn": 1 },
+        { "model": "board", "x": 15.75, "y": 13.7, "turn": 2 },
+        { "model": "plant", "x": 17.05, "y": 13.6, "turn": 2 },
+        { "model": "desk", "x": 17, "y": 10.5, "turn": 2 },
+        { "model": "lockers", "x": 22.9, "y": 7.4, "turn": 0 },
+        { "model": "metal-shelf", "x": 25.65, "y": 7.4, "turn": 0 },
+        { "model": "shelf", "x": 27.65, "y": 7.35, "turn": 0 },
+        { "model": "metal-shelf", "x": 28.25, "y": 13.6, "turn": 2 },
+        { "model": "shelf", "x": 21.35, "y": 11.35, "turn": 3 },
+        { "model": "shelf", "x": 23.5, "y": 10.5, "turn": 2 },
+        { "model": "shelf", "x": 25.5, "y": 12, "turn": 2 },
+        { "model": "lockers", "x": 31, "y": 7.4, "turn": 0 },
+        { "model": "stove", "x": 33.2, "y": 7.55, "turn": 0 },
+        { "model": "stove", "x": 35, "y": 7.55, "turn": 0 },
+        { "model": "bunk", "x": 35.4, "y": 10, "turn": 1 },
+        { "model": "big-table", "x": 32.5, "y": 10.5, "turn": 3 },
+        { "model": "tree", "x": 5, "y": 6, "turn": 1 },
+        { "model": "tree", "x": 15, "y": 1.5, "turn": 0 },
+        { "model": "tree", "x": 32, "y": 30, "turn": 2 },
+        { "model": "tree", "x": 1.5, "y": 22, "turn": 0 },
+        { "model": "tree", "x": 1.5, "y": 13.5, "turn": 2 },
+        { "model": "tree", "x": 46.5, "y": 11.5, "turn": 0 },
+        { "model": "tree", "x": 43.5, "y": 30.5, "turn": 1 },
+        { "model": "planter", "x": 7.5, "y": 16.5, "turn": 1 },
+        { "model": "planter", "x": 6, "y": 10, "turn": 2 },
+        { "model": "planter", "x": 43.5, "y": 2.5, "turn": 0 },
+        { "model": "planter", "x": 4.5, "y": 20.5, "turn": 3 },
+        { "model": "bench", "x": 7, "y": 30, "turn": 1 },
+        { "model": "bench", "x": 41.5, "y": 29.5, "turn": 2 },
+        { "model": "bench", "x": 45.5, "y": 20, "turn": 2 },
+        { "model": "dustbin", "x": 3.5, "y": 11.5, "turn": 0 },
+        { "model": "dustbin", "x": 16, "y": 31, "turn": 2 },
+        { "model": "dustbin", "x": 31.5, "y": 2, "turn": 3 },
+        { "model": "hedge", "x": 9.5, "y": 30.5, "turn": 3 },
+        { "model": "hedge", "x": 29, "y": 1, "turn": 0 },
+        { "model": "hedge", "x": 5.5, "y": 17.5, "turn": 3 },
+        { "model": "crate", "x": 45.5, "y": 15, "turn": 2 },
+        { "model": "crate", "x": 1, "y": 10.5, "turn": 2 },
+        { "model": "crate", "x": 6.5, "y": 7.5, "turn": 2 }
+      ]
+    },
+    {
+      "floors": [{ "x": 19, "y": 14, "width": 10, "height": 6 }],
+      "rooms": [
+        { "name": "colonel", "shape": { "x": 21, "y": 7, "width": 9, "height": 7 }, "floor": "wood" },
+        { "name": "cipher room", "shape": { "x": 12, "y": 7, "width": 9, "height": 7 }, "floor": "metal" }
+      ],
+      "doors": [{ "from": [24, 14], "to": [25.5, 14] }, { "from": [21, 9], "to": [21, 10.5] }],
+      "furniture": [
+        { "model": "safe", "x": 23.05, "y": 7.55, "turn": 0 },
+        { "model": "safe", "x": 24.1, "y": 7.55, "turn": 0 },
+        { "model": "plant", "x": 25.8, "y": 7.4, "turn": 0 },
+        { "model": "plant", "x": 26.4, "y": 7.4, "turn": 0 },
+        { "model": "lockers", "x": 28.6, "y": 7.4, "turn": 0 },
+        { "model": "safe", "x": 29.45, "y": 11.85, "turn": 1 },
+        { "model": "shelf", "x": 28.6, "y": 13.65, "turn": 2 },
+        { "model": "safe", "x": 21.55, "y": 12.6, "turn": 3 },
+        { "model": "desk", "x": 23.5, "y": 11.5, "turn": 1 },
+        { "model": "desk", "x": 26.5, "y": 9.5, "turn": 3 },
+        { "model": "console", "x": 15.15, "y": 7.6, "turn": 0 },
+        { "model": "console", "x": 16.5, "y": 13.4, "turn": 2 },
+        { "model": "servers", "x": 17, "y": 11, "turn": 2 },
+        { "model": "crate", "x": 22, "y": 15.5, "turn": 3 }
+      ]
+    }
+  ],
+  "links": [
+    { "kind": "stairs", "from": { "level": 0, "x": 28, "y": 18.8 }, "to": { "level": 1, "x": 23.5, "y": 18.8 } },
+    { "kind": "climb", "from": { "level": 0, "x": 11.3, "y": 9 }, "to": { "level": 1, "x": 13, "y": 9 } }
+  ],
+  "guards": [
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 24, "y": 24.2, "wait": 0, "facing": 90 }], "followers": 0 },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 11, "y": 21.5, "wait": 2 },
+        { "level": 0, "x": 11, "y": 5.5, "wait": 2 },
+        { "level": 0, "x": 37, "y": 5.5, "wait": 2 },
+        { "level": 0, "x": 37, "y": 21.5, "wait": 2 }
+      ],
+      "followers": 0
+    },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 24, "y": 16, "wait": 0, "facing": 90 }], "followers": 0 },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 14, "y": 12.5, "wait": 3 }, { "level": 0, "x": 19.5, "y": 12.5, "wait": 3 }],
+      "followers": 0
+    },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 1, "x": 25, "y": 11.5, "wait": 5, "facing": 90 }, { "level": 1, "x": 24, "y": 16, "wait": 5, "facing": 90 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 5, "y": 23.8, "wait": 2 }, { "level": 0, "x": 44, "y": 23.8, "wait": 2 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 42, "y": 20, "wait": 2 }, { "level": 0, "x": 42, "y": 4, "wait": 2 }],
+      "followers": 0
+    }
+  ],
+  "alarms": [{ "level": 0, "x": 20, "y": 21.5 }],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Sauver les dossiers", "en": "Save the files" },
+      "optional": false,
+      "item": "documents",
+      "at": { "level": 0, "x": 28.5, "y": 9 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre les écoutes", "en": "Take the wiretaps" },
+      "optional": true,
+      "item": "tapes",
+      "at": { "level": 1, "x": 13.5, "y": 12.5 }
+    },
+    { "kind": "quiet", "name": { "fr": "Aucune alarme", "en": "No alarm" }, "optional": true }
+  ],
+  "restricted": [
+    { "level": 0, "shape": { "x": 21, "y": 7, "width": 9, "height": 7 } },
+    { "level": 1, "shape": { "x": 21, "y": 7, "width": 9, "height": 7 } }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 2, "y": 1, "width": 4.5, "height": 4 } }
+}

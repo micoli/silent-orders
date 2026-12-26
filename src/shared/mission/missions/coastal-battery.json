@@ -229,7 +229,7 @@
   "era": "1943",
   "ground": "grass",
   "light": "dusk",
-  "rank": 12,
+  "rank": 101,
   "par": 450,
   "reinforcements": { "entry": { "level": 0, "x": 29.5, "y": 34.5 }, "count": 4 },
   "extraction": { "level": 0, "shape": { "x": 53, "y": 29, "width": 4, "height": 5 } }

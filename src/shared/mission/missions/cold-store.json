@@ -1,0 +1,143 @@
+{
+  "format": 1,
+  "id": "cold-store",
+  "name": { "fr": "La chambre froide", "en": "The cold store" },
+  "era": "2020s",
+  "ground": "concrete",
+  "light": "night",
+  "width": 46,
+  "height": 32,
+  "rank": 10,
+  "briefing": {
+    "fr": "Des vaccins détournés attendent d’être revendus dix fois leur prix. Le froid garde tout, même les secrets.",
+    "en": "Diverted vaccines wait to be sold at ten times their price. The cold keeps everything, secrets too."
+  },
+  "par": 150,
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 30 } },
+    { "specialist": "spy", "start": { "level": 0, "x": 3.5, "y": 30.5 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "name": "cold room", "shape": { "x": 21, "y": 7, "width": 10, "height": 8 }, "floor": "metal" },
+        { "name": "packing", "shape": { "x": 11, "y": 7, "width": 10, "height": 8 }, "floor": "concrete" },
+        { "name": "dispatch office", "shape": { "x": 31, "y": 7, "width": 6, "height": 8 }, "floor": "carpet" }
+      ],
+      "surfaces": [
+        { "kind": "road", "shape": { "x": 0, "y": 24, "width": 46, "height": 4 } },
+        { "kind": "concrete", "shape": { "x": 11, "y": 15, "width": 26, "height": 7 } }
+      ],
+      "doors": [
+        { "from": [14, 15], "to": [17, 15] },
+        { "from": [21, 10], "to": [21, 12] },
+        { "from": [31, 10], "to": [31, 11.5] },
+        { "from": [33, 15], "to": [34.5, 15] },
+        { "from": [25, 15], "to": [27, 15] },
+        { "from": [11, 10], "to": [11, 11.5] }
+      ],
+      "furniture": [
+        { "model": "truck", "x": 15.5, "y": 19.5, "turn": 0 },
+        { "model": "truck", "x": 21, "y": 19.5, "turn": 0 },
+        { "model": "van", "x": 26, "y": 19.3, "turn": 0 },
+        { "model": "forklift", "x": 30, "y": 18, "turn": 0 },
+        { "model": "pallet", "x": 32.5, "y": 20, "turn": 0 },
+        { "model": "pallet", "x": 12, "y": 18, "turn": 0 },
+        { "model": "hvac", "x": 23, "y": 5, "turn": 0 },
+        { "model": "hvac", "x": 27, "y": 5, "turn": 0 },
+        { "model": "hvac", "x": 15, "y": 5, "turn": 0 },
+        { "model": "container", "x": 40, "y": 12, "turn": 1 },
+        { "model": "crate-stack", "x": 39, "y": 18.7, "turn": 0 },
+        { "model": "dustbin", "x": 9.5, "y": 14, "turn": 1 },
+        { "model": "tree", "x": 5, "y": 20, "turn": 0 },
+        { "model": "tree", "x": 42, "y": 21, "turn": 0 },
+        { "model": "camera", "x": 18.5, "y": 16, "turn": 0 },
+        { "model": "vending-machine", "x": 36, "y": 16, "turn": 0 },
+        { "model": "traffic-cone", "x": 24, "y": 22.8, "turn": 0 },
+        { "model": "sacks", "x": 22.5, "y": 7.45, "turn": 0 },
+        { "model": "barrels", "x": 25.05, "y": 7.45, "turn": 0 },
+        { "model": "barrels", "x": 30.55, "y": 13.15, "turn": 1 },
+        { "model": "metal-shelf", "x": 22.45, "y": 14.6, "turn": 2 },
+        { "model": "crate-stack", "x": 25, "y": 9.5, "turn": 2 },
+        { "model": "pallet", "x": 11.9, "y": 7.65, "turn": 0 },
+        { "model": "metal-shelf", "x": 13.45, "y": 7.4, "turn": 0 },
+        { "model": "crate-stack", "x": 15.5, "y": 7.65, "turn": 0 },
+        { "model": "pallet", "x": 18.05, "y": 7.65, "turn": 0 },
+        { "model": "pallet", "x": 11.65, "y": 13.15, "turn": 3 },
+        { "model": "crate-stack", "x": 18.5, "y": 11.5, "turn": 2 },
+        { "model": "crate-stack", "x": 14, "y": 11.5, "turn": 0 },
+        { "model": "cabinet", "x": 33.35, "y": 7.4, "turn": 0 },
+        { "model": "computer-desk", "x": 35.7, "y": 7.55, "turn": 0 },
+        { "model": "computer-desk", "x": 36.45, "y": 10, "turn": 1 },
+        { "model": "plant", "x": 36.6, "y": 13.25, "turn": 1 },
+        { "model": "computer-desk", "x": 34.5, "y": 10, "turn": 1 },
+        { "model": "pallet", "x": 31.5, "y": 29, "turn": 0 },
+        { "model": "pallet", "x": 24.5, "y": 1.5, "turn": 1 },
+        { "model": "pallet", "x": 2.5, "y": 17, "turn": 2 },
+        { "model": "pallet", "x": 9.5, "y": 6, "turn": 3 },
+        { "model": "pallet", "x": 43.5, "y": 17, "turn": 1 },
+        { "model": "pallet", "x": 1, "y": 13, "turn": 1 },
+        { "model": "crate", "x": 43, "y": 30, "turn": 2 },
+        { "model": "crate", "x": 25, "y": 30, "turn": 3 },
+        { "model": "crate", "x": 3, "y": 5.5, "turn": 0 },
+        { "model": "crate", "x": 41.5, "y": 17, "turn": 0 },
+        { "model": "crate", "x": 43, "y": 13.5, "turn": 3 },
+        { "model": "crate", "x": 4, "y": 9, "turn": 3 },
+        { "model": "tree", "x": 9.5, "y": 29.5, "turn": 3 },
+        { "model": "tree", "x": 1, "y": 7.5, "turn": 1 },
+        { "model": "tree", "x": 44.5, "y": 10, "turn": 0 },
+        { "model": "tree", "x": 10, "y": 4, "turn": 1 },
+        { "model": "planter", "x": 40.5, "y": 31, "turn": 2 },
+        { "model": "planter", "x": 36, "y": 20, "turn": 0 },
+        { "model": "planter", "x": 6.5, "y": 2, "turn": 1 },
+        { "model": "barrels", "x": 1.5, "y": 21, "turn": 3 },
+        { "model": "barrels", "x": 20, "y": 30, "turn": 0 },
+        { "model": "barrels", "x": 17, "y": 31, "turn": 3 },
+        { "model": "dustbin", "x": 12, "y": 21, "turn": 2 },
+        { "model": "dustbin", "x": 37, "y": 29.5, "turn": 2 }
+      ]
+    }
+  ],
+  "guards": [
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 9, "y": 17, "wait": 2 }, { "level": 0, "x": 37, "y": 16.7, "wait": 2 }],
+      "followers": 0
+    },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 24, "y": 13.5, "wait": 0, "facing": 270 }], "followers": 0 },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 8, "y": 21.5, "wait": 2 },
+        { "level": 0, "x": 8, "y": 3, "wait": 2 },
+        { "level": 0, "x": 38.5, "y": 3, "wait": 2 }
+      ],
+      "followers": 0
+    },
+    {
+      "kind": "officer",
+      "patrol": [
+        { "level": 0, "x": 34, "y": 12.5, "wait": 5, "facing": 180 },
+        { "level": 0, "x": 32.5, "y": 16.8, "wait": 5, "facing": 90 }
+      ],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 4, "y": 23, "wait": 2 }, { "level": 0, "x": 42, "y": 23, "wait": 2 }],
+      "followers": 0
+    }
+  ],
+  "alarms": [{ "level": 0, "x": 31.8, "y": 16 }],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Reprendre les vaccins", "en": "Take the vaccines back" },
+      "optional": false,
+      "item": "medicine",
+      "at": { "level": 0, "x": 29.7, "y": 8.2 }
+    },
+    { "kind": "quiet", "name": { "fr": "Aucune alarme", "en": "No alarm" }, "optional": true }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 41, "y": 1, "width": 4.5, "height": 4.5 } }
+}

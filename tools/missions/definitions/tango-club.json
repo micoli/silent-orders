@@ -1,0 +1,88 @@
+{
+  "id": "tango-club",
+  "name": { "fr": "Le dernier tango", "en": "The last tango" },
+  "era": "cold-war",
+  "ground": "concrete",
+  "light": "night",
+  "width": 42,
+  "height": 30,
+  "briefing": {
+    "fr": "Buenos Aires, 1955. Un diplomate danse mal et parle trop. Son magnétophone est resté dans la loge.",
+    "en": "Buenos Aires, 1955. A diplomat dances badly and talks too much. His tape recorder stayed in the dressing room."
+  },
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 28.3 } },
+    { "specialist": "spy", "start": { "level": 0, "x": 3.5, "y": 28.5 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "type": "bar", "name": "club", "shape": { "x": 11, "y": 7, "width": 14, "height": 11 } },
+        { "type": "home", "name": "dressing room", "shape": { "x": 25, "y": 7, "width": 7, "height": 5 } },
+        { "type": "kitchen", "name": "kitchen", "shape": { "x": 25, "y": 12, "width": 7, "height": 6 } }
+      ],
+      "surfaces": [
+        { "kind": "road", "shape": { "x": 0, "y": 21, "width": 42, "height": 5 } },
+        { "kind": "wood", "shape": { "x": 13, "y": 9, "width": 7, "height": 6 } }
+      ],
+      "doors": [
+        { "from": [16, 18], "to": [19, 18] },
+        { "from": [25, 9], "to": [25, 10.5] },
+        { "from": [25, 14], "to": [25, 15.5] },
+        { "from": [32, 14], "to": [32, 15.5] },
+        { "from": [28, 7], "to": [29.5, 7] }
+      ],
+      "furniture": [
+        { "model": "piano", "x": 22.5, "y": 8.8 },
+        { "model": "tram", "x": 10, "y": 24.5, "turn": 1 },
+        { "model": "black-car", "x": 30, "y": 22.3, "turn": 1 },
+        { "model": "taxi", "x": 22, "y": 24.7, "turn": 1 },
+        { "model": "lamppost", "x": 13, "y": 20.2 },
+        { "model": "lamppost", "x": 24, "y": 20.2 },
+        { "model": "cafe-table", "x": 9, "y": 19 },
+        { "model": "cafe-table", "x": 29, "y": 19.3 },
+        { "model": "kiosk", "x": 36, "y": 18.6 },
+        { "model": "dustbin", "x": 33.5, "y": 12, "turn": 1 },
+        { "model": "crate-stack", "x": 35, "y": 9, "turn": 1 },
+        { "model": "phone-booth", "x": 6, "y": 18.5 },
+        { "model": "planter", "x": 20.5, "y": 19 }
+      ],
+      "scatter": [
+        { "model": "dustbin", "count": 3 },
+        { "model": "planter", "count": 4 },
+        { "model": "crate", "count": 4 },
+        { "model": "tree", "count": 4 },
+        { "model": "barrels", "count": 2 }
+      ]
+    }
+  ],
+  "guards": [
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 17.5, "y": 19, "wait": 0, "facing": 90 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 4, "y": 20, "wait": 2 }, { "level": 0, "x": 38, "y": 20, "wait": 2 }] },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 14, "y": 12, "wait": 5, "facing": 0 }, { "level": 0, "x": 21, "y": 14, "wait": 5, "facing": 180 }]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 34, "y": 17, "wait": 2 },
+        { "level": 0, "x": 34, "y": 5, "wait": 2 },
+        { "level": 0, "x": 9, "y": 5, "wait": 2 }
+      ]
+    },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 30.5, "y": 16.5, "wait": 0, "facing": 180 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 38, "y": 27.5, "wait": 2 }, { "level": 0, "x": 5, "y": 27.8, "wait": 2 }] }
+  ],
+  "alarms": [{ "level": 0, "x": 26, "y": 19 }],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre les bandes", "en": "Take the tapes" },
+      "item": "tapes",
+      "at": { "level": 0, "x": 30.5, "y": 10.5 }
+    }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 37, "y": 1, "width": 4, "height": 4 } },
+  "walkthrough": [{ "who": "infiltrator", "take": 0 }]
+}

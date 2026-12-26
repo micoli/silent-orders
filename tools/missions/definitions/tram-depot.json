@@ -1,0 +1,115 @@
+{
+  "id": "tram-depot",
+  "name": { "fr": "Le dépôt de tramways", "en": "The tram depot" },
+  "era": "2020s",
+  "ground": "concrete",
+  "light": "dusk",
+  "width": 52,
+  "height": 32,
+  "briefing": {
+    "fr": "Un tramway transporte autre chose que des voyageurs. Il sort à cinq heures ; les autres rames font de bons paravents.",
+    "en": "One tram carries something other than passengers. It leaves at five; the other trams make fine screens."
+  },
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 31 } },
+    { "specialist": "sapper", "start": { "level": 0, "x": 3.5, "y": 31 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "type": "factory", "name": "maintenance", "shape": { "x": 34, "y": 6, "width": 11, "height": 8 } },
+        { "type": "modern", "name": "dispatch", "shape": { "x": 34, "y": 18, "width": 8, "height": 6 } }
+      ],
+      "surfaces": [{ "kind": "road", "shape": { "x": 0, "y": 26, "width": 52, "height": 4 } }],
+      "doors": [
+        { "from": [34, 9], "to": [34, 11] },
+        { "from": [34, 20], "to": [34, 21.5] },
+        { "from": [38, 14], "to": [40, 14] },
+        { "from": [37, 18], "to": [38.5, 18] }
+      ],
+      "furniture": [
+        { "model": "rails", "x": 4.5, "y": 7 },
+        { "model": "rails", "x": 8.5, "y": 7 },
+        { "model": "rails", "x": 12.5, "y": 7 },
+        { "model": "rails", "x": 16.5, "y": 7 },
+        { "model": "rails", "x": 20.5, "y": 7 },
+        { "model": "rails", "x": 24.5, "y": 7 },
+        { "model": "rails", "x": 28.5, "y": 7 },
+        { "model": "rails", "x": 4.5, "y": 11 },
+        { "model": "rails", "x": 8.5, "y": 11 },
+        { "model": "rails", "x": 12.5, "y": 11 },
+        { "model": "rails", "x": 16.5, "y": 11 },
+        { "model": "rails", "x": 20.5, "y": 11 },
+        { "model": "rails", "x": 24.5, "y": 11 },
+        { "model": "rails", "x": 28.5, "y": 11 },
+        { "model": "rails", "x": 4.5, "y": 15 },
+        { "model": "rails", "x": 8.5, "y": 15 },
+        { "model": "rails", "x": 12.5, "y": 15 },
+        { "model": "rails", "x": 16.5, "y": 15 },
+        { "model": "rails", "x": 20.5, "y": 15 },
+        { "model": "rails", "x": 24.5, "y": 15 },
+        { "model": "rails", "x": 28.5, "y": 15 },
+        { "model": "rails", "x": 4.5, "y": 19 },
+        { "model": "rails", "x": 8.5, "y": 19 },
+        { "model": "rails", "x": 12.5, "y": 19 },
+        { "model": "rails", "x": 16.5, "y": 19 },
+        { "model": "rails", "x": 20.5, "y": 19 },
+        { "model": "rails", "x": 24.5, "y": 19 },
+        { "model": "rails", "x": 28.5, "y": 19 },
+        { "model": "tram", "x": 10, "y": 7, "turn": 1 },
+        { "model": "tram", "x": 22, "y": 7, "turn": 1 },
+        { "model": "tram", "x": 10, "y": 11, "turn": 1 },
+        { "model": "tram", "x": 24, "y": 15, "turn": 1 },
+        { "model": "tram", "x": 11, "y": 19, "turn": 1 },
+        { "model": "tram", "x": 23, "y": 19, "turn": 1 },
+        { "model": "cable-reel", "x": 31.5, "y": 5 },
+        { "model": "transformer", "x": 31, "y": 23 },
+        { "model": "lamppost", "x": 6, "y": 13 },
+        { "model": "lamppost", "x": 29, "y": 13 },
+        { "model": "vending-machine", "x": 33.2, "y": 17, "turn": 3 },
+        { "model": "bus-shelter", "x": 20, "y": 24.5 },
+        { "model": "scooter", "x": 44, "y": 17 },
+        { "model": "car", "x": 47, "y": 22 },
+        { "model": "bench", "x": 26, "y": 23.8 }
+      ],
+      "scatter": [
+        { "model": "crate", "count": 5 },
+        { "model": "cable-reel", "count": 3 },
+        { "model": "pallet", "count": 4 },
+        { "model": "traffic-cone", "count": 5 },
+        { "model": "dustbin", "count": 2 },
+        { "model": "planter", "count": 3 },
+        { "model": "tree", "count": 4 }
+      ]
+    }
+  ],
+  "guards": [
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 3, "y": 9, "wait": 2 }, { "level": 0, "x": 31, "y": 9, "wait": 2 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 31, "y": 17, "wait": 2 }, { "level": 0, "x": 3, "y": 17, "wait": 2 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 17, "y": 4, "wait": 3 }, { "level": 0, "x": 17, "y": 21.5, "wait": 3 }] },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 32.5, "y": 13, "wait": 0, "facing": 180 }] },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 38, "y": 21.5, "wait": 5, "facing": 270 }, { "level": 0, "x": 38, "y": 16.3, "wait": 5, "facing": 180 }]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 5, "y": 24.8, "wait": 2 }, { "level": 0, "x": 47, "y": 25, "wait": 2 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 47.5, "y": 4, "wait": 2 }, { "level": 0, "x": 47.5, "y": 18, "wait": 2 }] }
+  ],
+  "alarms": [{ "level": 0, "x": 32.8, "y": 15.3 }],
+  "objectives": [
+    {
+      "kind": "destroy",
+      "name": { "fr": "Immobiliser la rame", "en": "Immobilise the tram" },
+      "target": { "level": 0, "x": 23.5, "y": 11, "model": "tram", "turn": 1 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre le tableau de service", "en": "Take the duty roster" },
+      "optional": true,
+      "item": "documents",
+      "at": { "level": 0, "x": 40.8, "y": 19.3 }
+    }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 1, "y": 1, "width": 4.5, "height": 4.5 } },
+  "walkthrough": [{ "who": "sapper", "charge": 0 }]
+}

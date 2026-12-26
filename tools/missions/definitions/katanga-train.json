@@ -1,0 +1,93 @@
+{
+  "id": "katanga-train",
+  "name": { "fr": "Le wagon postal", "en": "The mail car" },
+  "era": "cold-war",
+  "ground": "grass",
+  "light": "dusk",
+  "width": 56,
+  "height": 28,
+  "briefing": {
+    "fr": "Katanga, 1961. Un sac de courrier diplomatique est tombé aux mains des mercenaires. Le train repart dans dix minutes.",
+    "en": "Katanga, 1961. A bag of diplomatic mail fell into the hands of mercenaries. The train leaves in ten minutes."
+  },
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 3 } },
+    { "specialist": "spy", "start": { "level": 0, "x": 3.5, "y": 2.5 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "type": "office", "name": "station", "shape": { "x": 24, "y": 19.5, "width": 9, "height": 5 } },
+        { "type": "store", "name": "mail shed", "shape": { "x": 40, "y": 5, "width": 7, "height": 5 } }
+      ],
+      "surfaces": [{ "kind": "dirt", "shape": { "x": 4, "y": 10, "width": 48, "height": 9 } }],
+      "doors": [{ "from": [27, 19.5], "to": [29, 19.5] }, { "from": [42, 10], "to": [43.5, 10] }, { "from": [33, 21], "to": [33, 22.5] }],
+      "furniture": [
+        { "model": "rails", "x": 2, "y": 14 },
+        { "model": "rails", "x": 6, "y": 14 },
+        { "model": "rails", "x": 10, "y": 14 },
+        { "model": "rails", "x": 14, "y": 14 },
+        { "model": "rails", "x": 18, "y": 14 },
+        { "model": "rails", "x": 22, "y": 14 },
+        { "model": "rails", "x": 26, "y": 14 },
+        { "model": "rails", "x": 30, "y": 14 },
+        { "model": "rails", "x": 34, "y": 14 },
+        { "model": "rails", "x": 38, "y": 14 },
+        { "model": "rails", "x": 42, "y": 14 },
+        { "model": "rails", "x": 46, "y": 14 },
+        { "model": "rails", "x": 50, "y": 14 },
+        { "model": "rails", "x": 54, "y": 14 },
+        { "model": "locomotive", "x": 13, "y": 14 },
+        { "model": "wagon", "x": 20.5, "y": 14 },
+        { "model": "wagon", "x": 27.8, "y": 14 },
+        { "model": "wagon", "x": 35.1, "y": 14 },
+        { "model": "round-hut", "x": 6, "y": 23 },
+        { "model": "round-hut", "x": 12, "y": 24 },
+        { "model": "baobab", "x": 50, "y": 23 },
+        { "model": "jeep", "x": 38, "y": 21, "turn": 1 },
+        { "model": "signpost", "x": 34.5, "y": 18.5 },
+        { "model": "crate-stack", "x": 37, "y": 8.8 },
+        { "model": "barrels", "x": 22, "y": 18.6 },
+        { "model": "bench", "x": 31, "y": 18.9 },
+        { "model": "armoured", "x": 47, "y": 17.5, "turn": 1 }
+      ],
+      "scatter": [
+        { "model": "acacia", "count": 9 },
+        { "model": "bush", "count": 12 },
+        { "model": "termite-mound", "count": 5 },
+        { "model": "rock", "count": 5 },
+        { "model": "crate", "count": 4 },
+        { "model": "sacks", "count": 4 },
+        { "model": "baobab", "count": 1 }
+      ]
+    }
+  ],
+  "guards": [
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 9, "y": 11.8, "wait": 2 }, { "level": 0, "x": 45, "y": 11.8, "wait": 2 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 45, "y": 16.2, "wait": 2 }, { "level": 0, "x": 9, "y": 16.2, "wait": 2 }] },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 39, "y": 11.5, "wait": 0, "facing": 90 }] },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 28, "y": 22, "wait": 5, "facing": 0 }, { "level": 0, "x": 28, "y": 18.3, "wait": 5, "facing": 270 }]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 36, "y": 4, "wait": 3 },
+        { "level": 0, "x": 50, "y": 4, "wait": 3 },
+        { "level": 0, "x": 50, "y": 12, "wait": 2 }
+      ]
+    }
+  ],
+  "alarms": [{ "level": 0, "x": 36, "y": 18 }],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Reprendre la valise diplomatique", "en": "Take the diplomatic bag back" },
+      "item": "briefcase",
+      "at": { "level": 0, "x": 45.5, "y": 6.3 }
+    }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 1, "y": 20.5, "width": 3, "height": 6 } },
+  "walkthrough": [{ "who": "infiltrator", "take": 0 }]
+}

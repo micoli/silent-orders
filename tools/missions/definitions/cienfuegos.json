@@ -1,0 +1,97 @@
+{
+  "id": "cienfuegos",
+  "name": { "fr": "Les camions de Cienfuegos", "en": "The Cienfuegos trucks" },
+  "era": "cold-war",
+  "ground": "dirt",
+  "light": "night",
+  "width": 54,
+  "height": 36,
+  "briefing": {
+    "fr": "Cuba, octobre 1962. Les photographies aériennes ne suffisent pas : il faut les plans. Un convoi attend sous les palmiers.",
+    "en": "Cuba, October 1962. Aerial photographs are not enough: we need the plans. A convoy waits under the palms."
+  },
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 33 } },
+    { "specialist": "sapper", "start": { "level": 0, "x": 3.5, "y": 33.5 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "type": "tech", "name": "survey hut", "shape": { "x": 14, "y": 6, "width": 6, "height": 6 } },
+        { "type": "barracks", "name": "barracks", "shape": { "x": 35, "y": 23, "width": 9, "height": 5 } }
+      ],
+      "surfaces": [{ "kind": "road", "shape": { "x": 0, "y": 15, "width": 46, "height": 4 } }],
+      "fences": [{ "ring": { "x": 12, "y": 5, "width": 34, "height": 24 } }],
+      "doors": [
+        { "from": [12, 14.5], "to": [12, 19.5] },
+        { "from": [30, 29], "to": [33, 29] },
+        { "from": [20, 7], "to": [20, 8.5] },
+        { "from": [38, 23], "to": [39.5, 23] }
+      ],
+      "furniture": [
+        { "model": "missile", "x": 25, "y": 9 },
+        { "model": "missile", "x": 29, "y": 9 },
+        { "model": "missile", "x": 33, "y": 9 },
+        { "model": "truck", "x": 26, "y": 21, "turn": 1 },
+        { "model": "tent", "x": 18, "y": 24 },
+        { "model": "generator", "x": 38, "y": 8 },
+        { "model": "radar", "x": 42, "y": 9 },
+        { "model": "tanker-truck", "x": 36, "y": 13, "turn": 1 },
+        { "model": "sandbags", "x": 14, "y": 21 },
+        { "model": "crate-stack", "x": 23, "y": 13 },
+        { "model": "jeep", "x": 40, "y": 20.5, "turn": 1 },
+        { "model": "searchlight", "x": 44, "y": 7 },
+        { "model": "searchlight", "x": 14, "y": 27 },
+        { "model": "antenna", "x": 31, "y": 25 },
+        { "model": "barrels", "x": 28, "y": 26 }
+      ],
+      "scatter": [
+        { "model": "palm", "count": 16 },
+        { "model": "bush", "count": 8 },
+        { "model": "sugar-cane", "count": 6 },
+        { "model": "crate", "count": 5 },
+        { "model": "rock", "count": 4 }
+      ]
+    }
+  ],
+  "guards": [
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 14, "y": 13.5, "wait": 0, "facing": 180 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 15, "y": 13.8, "wait": 2 }, { "level": 0, "x": 44, "y": 16.5, "wait": 2 }] },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 22, "y": 6.5, "wait": 2 },
+        { "level": 0, "x": 22, "y": 27, "wait": 2 },
+        { "level": 0, "x": 33, "y": 27.5, "wait": 2 }
+      ]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 36, "y": 6.5, "wait": 3 }, { "level": 0, "x": 43, "y": 12.5, "wait": 3 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 9.5, "y": 31.5, "wait": 2 }, { "level": 0, "x": 9.5, "y": 3, "wait": 2 }] },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 48.5, "y": 4, "wait": 2 },
+        { "level": 0, "x": 48.5, "y": 31, "wait": 2 },
+        { "level": 0, "x": 33, "y": 31.5, "wait": 2 }
+      ]
+    }
+  ],
+  "alarms": [{ "level": 0, "x": 21.5, "y": 14 }],
+  "reinforcements": { "entry": { "level": 0, "x": 1, "y": 17 }, "count": 4 },
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Photographier les plans", "en": "Take the plans" },
+      "item": "blueprints",
+      "at": { "level": 0, "x": 15.5, "y": 10 }
+    },
+    {
+      "kind": "destroy",
+      "name": { "fr": "Aveugler le radar", "en": "Blind the radar" },
+      "optional": true,
+      "target": { "level": 0, "x": 40, "y": 26, "model": "console" }
+    }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 49.5, "y": 31.5, "width": 4, "height": 4 } },
+  "walkthrough": [{ "who": "sapper", "cut": [17, 29] }, { "who": "infiltrator", "take": 0 }]
+}

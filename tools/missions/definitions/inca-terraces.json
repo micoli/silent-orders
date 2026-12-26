@@ -1,0 +1,91 @@
+{
+  "id": "inca-terraces",
+  "name": { "fr": "Les terrasses de l’Inca", "en": "The Inca terraces" },
+  "era": "cold-war",
+  "ground": "grass",
+  "light": "day",
+  "width": 48,
+  "height": 36,
+  "briefing": {
+    "fr": "Pérou, 1965. Des pilleurs de tombes expédient un masque d’or par hélicoptère. Il quitte la vallée dans l’heure.",
+    "en": "Peru, 1965. Grave robbers ship a gold mask by helicopter. It leaves the valley within the hour."
+  },
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 33.5 } },
+    { "specialist": "sapper", "start": { "level": 0, "x": 3.5, "y": 34 } }
+  ],
+  "levels": [
+    {
+      "rooms": [{ "type": "temple", "name": "sun temple", "shape": { "x": 19, "y": 2, "width": 9, "height": 6 }, "floor": "tile" }],
+      "surfaces": [
+        { "kind": "dirt", "shape": { "x": 10, "y": 10, "width": 30, "height": 7 } },
+        { "kind": "dirt", "shape": { "x": 18, "y": 24, "width": 22, "height": 7 } }
+      ],
+      "walls": [
+        { "from": [10, 10], "to": [28, 10] },
+        { "from": [32, 10], "to": [40, 10] },
+        { "from": [10, 17], "to": [20, 17] },
+        { "from": [24, 17], "to": [40, 17] },
+        { "from": [10, 24], "to": [30, 24] },
+        { "from": [34, 24], "to": [40, 24] }
+      ],
+      "doors": [{ "from": [22, 8], "to": [24, 8] }, { "from": [28, 4], "to": [28, 5.5] }],
+      "furniture": [
+        { "model": "ruin", "x": 14, "y": 12.5 },
+        { "model": "ruin", "x": 35, "y": 12.5 },
+        { "model": "ruin", "x": 15, "y": 20 },
+        { "model": "ruin", "x": 28, "y": 20 },
+        { "model": "ruin", "x": 36, "y": 21, "turn": 1 },
+        { "model": "ruin", "x": 13, "y": 27 },
+        { "model": "idol", "x": 25, "y": 13.5 },
+        { "model": "idol", "x": 32, "y": 20.5 },
+        { "model": "llama", "x": 21, "y": 21 },
+        { "model": "llama", "x": 38, "y": 27 },
+        { "model": "llama", "x": 16, "y": 31 },
+        { "model": "tent", "x": 26, "y": 28 },
+        { "model": "crate-stack", "x": 31, "y": 27 },
+        { "model": "helipad", "x": 36, "y": 29.5 },
+        { "model": "helicopter", "x": 36, "y": 29.3 },
+        { "model": "big-rock", "x": 5, "y": 14 },
+        { "model": "big-rock", "x": 44, "y": 20 },
+        { "model": "column", "x": 18, "y": 10.8 },
+        { "model": "column", "x": 30, "y": 3.5 },
+        { "model": "statue", "x": 33, "y": 5 }
+      ],
+      "scatter": [
+        { "model": "bush", "count": 14 },
+        { "model": "rock", "count": 12 },
+        { "model": "llama", "count": 4 },
+        { "model": "cactus", "count": 4 },
+        { "model": "ruin", "count": 3 },
+        { "model": "tree", "count": 5 }
+      ]
+    }
+  ],
+  "guards": [
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 13, "y": 14.8, "wait": 2 }, { "level": 0, "x": 37, "y": 14.8, "wait": 2 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 38, "y": 19.5, "wait": 2 }, { "level": 0, "x": 12, "y": 22, "wait": 2 }] },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 23, "y": 9.2, "wait": 0, "facing": 90 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 22, "y": 30, "wait": 2 }, { "level": 0, "x": 33, "y": 25.8, "wait": 2 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 7, "y": 28, "wait": 2 }, { "level": 0, "x": 7, "y": 6, "wait": 2 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 43, "y": 6, "wait": 2 }, { "level": 0, "x": 43, "y": 30, "wait": 2 }] },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 30, "y": 32.5, "wait": 0, "facing": 270 }] }
+  ],
+  "alarms": [{ "level": 0, "x": 29, "y": 25.8 }],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Reprendre le masque d’or", "en": "Take the gold mask back" },
+      "item": "mask",
+      "at": { "level": 0, "x": 24, "y": 3.5 }
+    },
+    {
+      "kind": "destroy",
+      "name": { "fr": "Couper leur éclairage", "en": "Cut their lighting" },
+      "optional": true,
+      "target": { "level": 0, "x": 22, "y": 27, "model": "generator" }
+    }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 1, "y": 1, "width": 4.5, "height": 4.5 } },
+  "walkthrough": [{ "who": "infiltrator", "take": 0 }]
+}

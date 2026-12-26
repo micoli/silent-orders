@@ -1,0 +1,115 @@
+{
+  "id": "consulate",
+  "name": { "fr": "Le consulat", "en": "The consulate" },
+  "era": "2020s",
+  "ground": "grass",
+  "light": "day",
+  "width": 46,
+  "height": 34,
+  "briefing": {
+    "fr": "Un valet du consulat a glissé une clé dans le bureau du premier étage. Il ne pourra pas la reprendre lui-même.",
+    "en": "A servant of the consulate slipped a key into the office on the first floor. He cannot take it back himself."
+  },
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 2 } },
+    { "specialist": "spy", "start": { "level": 0, "x": 3.5, "y": 1.5 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "type": "hall", "name": "reception", "shape": { "x": 15, "y": 10, "width": 8, "height": 9 } },
+        { "type": "salon", "name": "dining room", "shape": { "x": 23, "y": 10, "width": 9, "height": 9 } }
+      ],
+      "surfaces": [
+        { "kind": "road", "shape": { "x": 0, "y": 28, "width": 46, "height": 4 } },
+        { "kind": "concrete", "shape": { "x": 20, "y": 19, "width": 6, "height": 7 } }
+      ],
+      "walls": [{ "ring": { "x": 9, "y": 4, "width": 28, "height": 22 } }],
+      "doors": [
+        { "from": [21, 26], "to": [25, 26] },
+        { "from": [19, 19], "to": [21, 19] },
+        { "from": [23, 13], "to": [23, 14.5] },
+        { "from": [27, 19], "to": [28.5, 19] },
+        { "from": [15, 13], "to": [15, 14.5] },
+        { "from": [37, 8], "to": [37, 9.5] },
+        { "from": [9, 20], "to": [9, 21.5] }
+      ],
+      "furniture": [
+        { "model": "black-car", "x": 28, "y": 23.3, "turn": 1 },
+        { "model": "flag", "x": 19, "y": 21.5 },
+        { "model": "flag", "x": 27.5, "y": 21 },
+        { "model": "fountain", "x": 15, "y": 23 },
+        { "model": "hedge", "x": 13, "y": 8 },
+        { "model": "hedge", "x": 16, "y": 8 },
+        { "model": "hedge", "x": 28, "y": 7.5 },
+        { "model": "hedge", "x": 31, "y": 7.5 },
+        { "model": "police-car", "x": 14, "y": 29.5, "turn": 1 },
+        { "model": "car", "x": 36, "y": 30.6, "turn": 1 },
+        { "model": "camera", "x": 20, "y": 26.8 },
+        { "model": "camera", "x": 26.5, "y": 26.8 },
+        { "model": "tree", "x": 11, "y": 6 },
+        { "model": "tree", "x": 35, "y": 23 },
+        { "model": "planter", "x": 18, "y": 24.5 },
+        { "model": "meeting-table", "x": 27.5, "y": 14.5 }
+      ],
+      "scatter": [
+        { "model": "tree", "count": 10 },
+        { "model": "hedge", "count": 5 },
+        { "model": "bush", "count": 8 },
+        { "model": "bench", "count": 3 },
+        { "model": "planter", "count": 3 },
+        { "model": "statue", "count": 1 }
+      ]
+    },
+    {
+      "rooms": [
+        { "type": "salon", "name": "landing", "shape": { "x": 15, "y": 10, "width": 8, "height": 9 } },
+        { "type": "modern", "name": "office", "shape": { "x": 23, "y": 10, "width": 9, "height": 5 } },
+        { "type": "home", "name": "residence", "shape": { "x": 23, "y": 15, "width": 9, "height": 4 } }
+      ],
+      "doors": [{ "from": [23, 12], "to": [23, 13.5] }, { "from": [23, 16.5], "to": [23, 18] }]
+    }
+  ],
+  "links": [
+    { "kind": "stairs", "from": { "level": 0, "x": 16.2, "y": 17.5 }, "to": { "level": 1, "x": 16.2, "y": 13.5 } },
+    { "kind": "climb", "from": { "level": 0, "x": 33, "y": 12.5 }, "to": { "level": 1, "x": 31, "y": 12.5 } }
+  ],
+  "guards": [
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 23, "y": 27.2, "wait": 0, "facing": 90 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 11, "y": 24, "wait": 2 }, { "level": 0, "x": 11, "y": 8.5, "wait": 2 }] },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 18, "y": 6, "wait": 2 },
+        { "level": 0, "x": 35, "y": 6, "wait": 2 },
+        { "level": 0, "x": 35, "y": 17, "wait": 2 }
+      ]
+    },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 1, "x": 26, "y": 13, "wait": 5, "facing": 180 }, { "level": 1, "x": 19, "y": 12, "wait": 5, "facing": 90 }]
+    },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 21.5, "y": 15.5, "wait": 0, "facing": 180 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 4, "y": 27, "wait": 2 }, { "level": 0, "x": 42, "y": 27, "wait": 2 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 40.5, "y": 24, "wait": 2 }, { "level": 0, "x": 40.5, "y": 3, "wait": 2 }] }
+  ],
+  "alarms": [{ "level": 0, "x": 19, "y": 25 }],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Reprendre la clé", "en": "Take the key back" },
+      "item": "key",
+      "at": { "level": 1, "x": 30.7, "y": 11.2 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Lire le courrier du consul", "en": "Read the consul’s letters" },
+      "optional": true,
+      "item": "documents",
+      "at": { "level": 1, "x": 24.3, "y": 16 }
+    }
+  ],
+  "restricted": [{ "level": 1, "shape": { "x": 23, "y": 10, "width": 9, "height": 5 } }],
+  "extraction": { "level": 0, "shape": { "x": 1, "y": 28.5, "width": 4.5, "height": 4.5 } },
+  "walkthrough": [{ "who": "infiltrator", "take": 0 }]
+}

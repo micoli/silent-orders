@@ -1,0 +1,176 @@
+{
+  "format": 1,
+  "id": "mall",
+  "name": { "fr": "Le centre commercial", "en": "The shopping mall" },
+  "era": "2020s",
+  "ground": "concrete",
+  "light": "night",
+  "width": 52,
+  "height": 36,
+  "rank": 46,
+  "briefing": {
+    "fr": "Le centre ferme, les vigiles restent. Une boutique de téléphones vend bien autre chose sous le comptoir.",
+    "en": "The mall closes, the watchmen stay. A phone shop sells something else under the counter."
+  },
+  "par": 180,
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 33.5 } },
+    { "specialist": "spy", "start": { "level": 0, "x": 3.5, "y": 34 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "name": "shoes", "shape": { "x": 14, "y": 7, "width": 8, "height": 7 }, "floor": "tile" },
+        { "name": "toys", "shape": { "x": 22, "y": 7, "width": 8, "height": 7 }, "floor": "tile" },
+        { "name": "phones", "shape": { "x": 30, "y": 7, "width": 8, "height": 7 }, "floor": "tile" },
+        { "name": "food court", "shape": { "x": 14, "y": 20, "width": 10, "height": 7 }, "floor": "wood" },
+        { "name": "books", "shape": { "x": 24, "y": 20, "width": 7, "height": 7 }, "floor": "tile" },
+        { "name": "stockroom", "shape": { "x": 31, "y": 20, "width": 7, "height": 7 }, "floor": "concrete" }
+      ],
+      "surfaces": [{ "kind": "tile", "shape": { "x": 14, "y": 14, "width": 24, "height": 6 } }],
+      "walls": [
+        { "from": [14, 14], "to": [14, 15] },
+        { "from": [14, 18], "to": [14, 20] },
+        { "from": [38, 14], "to": [38, 15] },
+        { "from": [38, 18], "to": [38, 20] }
+      ],
+      "doors": [
+        { "from": [17, 14], "to": [18.5, 14] },
+        { "from": [25, 14], "to": [26.5, 14] },
+        { "from": [33, 14], "to": [34.5, 14] },
+        { "from": [18, 20], "to": [20, 20] },
+        { "from": [27, 20], "to": [28.5, 20] },
+        { "from": [34, 20], "to": [35.5, 20] },
+        { "from": [18, 27], "to": [19.5, 27] },
+        { "from": [34, 27], "to": [35.5, 27] },
+        { "from": [33, 7], "to": [34.5, 7] }
+      ],
+      "furniture": [
+        { "model": "fountain", "x": 26, "y": 17, "turn": 0 },
+        { "model": "planter", "x": 18, "y": 17, "turn": 0 },
+        { "model": "planter", "x": 34, "y": 17, "turn": 0 },
+        { "model": "vending-machine", "x": 14.7, "y": 19.2, "turn": 3 },
+        { "model": "parking-bay", "x": 6, "y": 7, "turn": 1 },
+        { "model": "parking-bay", "x": 6, "y": 9.6, "turn": 1 },
+        { "model": "parking-bay", "x": 6, "y": 12.2, "turn": 1 },
+        { "model": "parking-bay", "x": 6, "y": 14.8, "turn": 1 },
+        { "model": "car", "x": 6, "y": 9.6, "turn": 1 },
+        { "model": "taxi", "x": 6, "y": 14.8, "turn": 1 },
+        { "model": "van", "x": 46, "y": 12, "turn": 0 },
+        { "model": "truck", "x": 44.5, "y": 25, "turn": 0 },
+        { "model": "forklift", "x": 41, "y": 22, "turn": 0 },
+        { "model": "billboard", "x": 20, "y": 30.5, "turn": 0 },
+        { "model": "tree", "x": 12, "y": 30, "turn": 0 },
+        { "model": "tree", "x": 28, "y": 30, "turn": 0 },
+        { "model": "dustbin", "x": 40, "y": 9, "turn": 1 },
+        { "model": "scooter", "x": 10.5, "y": 27, "turn": 0 },
+        { "model": "scooter", "x": 10.5, "y": 28.5, "turn": 0 },
+        { "model": "pallet", "x": 40.5, "y": 26, "turn": 0 },
+        { "model": "plant", "x": 14.55, "y": 7.4, "turn": 0 },
+        { "model": "counter", "x": 17.2, "y": 7.55, "turn": 0 },
+        { "model": "plant", "x": 18.95, "y": 7.4, "turn": 0 },
+        { "model": "shelf", "x": 21.65, "y": 8.25, "turn": 1 },
+        { "model": "display-case", "x": 21.45, "y": 12.5, "turn": 1 },
+        { "model": "counter", "x": 14.55, "y": 10.25, "turn": 3 },
+        { "model": "display-case", "x": 17.5, "y": 10, "turn": 0 },
+        { "model": "shelf", "x": 23.75, "y": 7.35, "turn": 0 },
+        { "model": "plant", "x": 25.05, "y": 7.4, "turn": 0 },
+        { "model": "plant", "x": 29.6, "y": 7.9, "turn": 1 },
+        { "model": "plant", "x": 29.6, "y": 11, "turn": 1 },
+        { "model": "plant", "x": 23.35, "y": 13.6, "turn": 2 },
+        { "model": "shelf", "x": 28.5, "y": 13.65, "turn": 2 },
+        { "model": "display-case", "x": 26, "y": 9.5, "turn": 3 },
+        { "model": "counter", "x": 37.45, "y": 11.6, "turn": 1 },
+        { "model": "plant", "x": 30.55, "y": 13.6, "turn": 2 },
+        { "model": "plant", "x": 31.15, "y": 13.6, "turn": 2 },
+        { "model": "display-case", "x": 35, "y": 11.5, "turn": 1 },
+        { "model": "counter", "x": 23.45, "y": 23.05, "turn": 1 },
+        { "model": "barrels", "x": 14.95, "y": 26.55, "turn": 2 },
+        { "model": "sofa", "x": 22.8, "y": 26.45, "turn": 2 },
+        { "model": "barrels", "x": 14.45, "y": 21.3, "turn": 3 },
+        { "model": "shelf", "x": 14.35, "y": 23.85, "turn": 3 },
+        { "model": "big-table", "x": 21, "y": 23.5, "turn": 3 },
+        { "model": "big-table", "x": 18.5, "y": 24, "turn": 3 },
+        { "model": "display-case", "x": 30.45, "y": 21.1, "turn": 1 },
+        { "model": "shelf", "x": 30.65, "y": 23.9, "turn": 1 },
+        { "model": "plant", "x": 24.75, "y": 26.6, "turn": 2 },
+        { "model": "display-case", "x": 28, "y": 26.45, "turn": 2 },
+        { "model": "crate", "x": 37.35, "y": 21.1, "turn": 1 },
+        { "model": "pallet", "x": 37.35, "y": 23.4, "turn": 1 },
+        { "model": "pallet", "x": 31.95, "y": 26.35, "turn": 2 },
+        { "model": "crate-long", "x": 33, "y": 23.5, "turn": 3 },
+        { "model": "planter", "x": 46, "y": 31.5, "turn": 3 },
+        { "model": "planter", "x": 50, "y": 33.5, "turn": 1 },
+        { "model": "planter", "x": 5.5, "y": 19.5, "turn": 3 },
+        { "model": "planter", "x": 50, "y": 20, "turn": 3 },
+        { "model": "planter", "x": 1.5, "y": 26.5, "turn": 1 },
+        { "model": "tree", "x": 35.5, "y": 3.5, "turn": 2 },
+        { "model": "tree", "x": 47.5, "y": 29, "turn": 3 },
+        { "model": "tree", "x": 25.5, "y": 30.5, "turn": 0 },
+        { "model": "tree", "x": 45.5, "y": 35, "turn": 1 },
+        { "model": "tree", "x": 30.5, "y": 33, "turn": 2 },
+        { "model": "tree", "x": 1, "y": 21, "turn": 1 },
+        { "model": "tree", "x": 43.5, "y": 33, "turn": 2 },
+        { "model": "dustbin", "x": 15, "y": 31, "turn": 1 },
+        { "model": "dustbin", "x": 50.5, "y": 13, "turn": 0 },
+        { "model": "crate", "x": 28, "y": 35, "turn": 0 },
+        { "model": "crate", "x": 4.5, "y": 3, "turn": 0 },
+        { "model": "crate", "x": 38.5, "y": 32.5, "turn": 2 },
+        { "model": "crate", "x": 20.5, "y": 33.5, "turn": 2 },
+        { "model": "crate", "x": 27, "y": 1.5, "turn": 3 },
+        { "model": "bench", "x": 47.5, "y": 18.5, "turn": 0 },
+        { "model": "bench", "x": 10, "y": 2.5, "turn": 0 },
+        { "model": "bench", "x": 5, "y": 30.5, "turn": 0 },
+        { "model": "hedge", "x": 48, "y": 32, "turn": 1 },
+        { "model": "hedge", "x": 5.5, "y": 17, "turn": 0 },
+        { "model": "hedge", "x": 25, "y": 33.5, "turn": 2 },
+        { "model": "hedge", "x": 22, "y": 3, "turn": 2 }
+      ]
+    }
+  ],
+  "guards": [
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 16, "y": 16, "wait": 2 }, { "level": 0, "x": 36.5, "y": 16, "wait": 2 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 11.5, "y": 4.5, "wait": 2 }, { "level": 0, "x": 11.5, "y": 29, "wait": 2 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 40, "y": 18, "wait": 2 },
+        { "level": 0, "x": 40, "y": 4.5, "wait": 2 },
+        { "level": 0, "x": 24, "y": 4.5, "wait": 2 }
+      ],
+      "followers": 0
+    },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 22, "y": 17.5, "wait": 0, "facing": 0 }], "followers": 0 },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 27, "y": 23, "wait": 5, "facing": 270 }, { "level": 0, "x": 30, "y": 18.8, "wait": 5, "facing": 0 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 13, "y": 29, "wait": 2 }, { "level": 0, "x": 42, "y": 29, "wait": 2 }],
+      "followers": 0
+    },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 39.5, "y": 16.5, "wait": 0, "facing": 0 }], "followers": 0 }
+  ],
+  "alarms": [{ "level": 0, "x": 20, "y": 18.8 }],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre la carte mémoire", "en": "Take the memory card" },
+      "optional": false,
+      "item": "drive",
+      "at": { "level": 0, "x": 36.8, "y": 8.2 }
+    },
+    { "kind": "quiet", "name": { "fr": "Aucune alarme", "en": "No alarm" }, "optional": true }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 46.5, "y": 1, "width": 5, "height": 4 } }
+}

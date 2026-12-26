@@ -1,0 +1,163 @@
+{
+  "format": 1,
+  "id": "burma-bridge",
+  "name": { "fr": "Le pont de Birmanie", "en": "The Burma bridge" },
+  "era": "1943",
+  "ground": "grass",
+  "light": "day",
+  "width": 52,
+  "height": 34,
+  "rank": 29,
+  "briefing": {
+    "fr": "Birmanie, 1943. Un train passe chaque nuit sur ce pont de bois. Place la charge sur la grue qui le consolide et file par la jungle.",
+    "en": "Burma, 1943. A train crosses this wooden bridge every night. Set the charge on the crane that shores it up and leave through the jungle."
+  },
+  "par": 120,
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 31 } },
+    { "specialist": "sapper", "start": { "level": 0, "x": 3.5, "y": 31.5 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "name": "camp", "shape": { "x": 35, "y": 21, "width": 8, "height": 6 }, "floor": "wood" },
+        { "name": "post", "shape": { "x": 34, "y": 7, "width": 6, "height": 5 }, "floor": "wood" }
+      ],
+      "surfaces": [
+        { "kind": "water", "shape": { "x": 22, "y": 0, "width": 8, "height": 13 } },
+        { "kind": "water", "shape": { "x": 22, "y": 18, "width": 8, "height": 16 } },
+        { "kind": "wood", "shape": { "x": 21, "y": 13, "width": 10, "height": 5 } },
+        { "kind": "dirt", "shape": { "x": 31, "y": 6, "width": 14, "height": 22 } }
+      ],
+      "doors": [{ "from": [38, 21], "to": [39.5, 21] }, { "from": [36, 12], "to": [37.5, 12] }],
+      "furniture": [
+        { "model": "rails", "x": 2, "y": 15.5, "turn": 0 },
+        { "model": "rails", "x": 6, "y": 15.5, "turn": 0 },
+        { "model": "rails", "x": 10, "y": 15.5, "turn": 0 },
+        { "model": "rails", "x": 14, "y": 15.5, "turn": 0 },
+        { "model": "rails", "x": 18, "y": 15.5, "turn": 0 },
+        { "model": "rails", "x": 22.9, "y": 15.5, "turn": 0 },
+        { "model": "rails", "x": 26, "y": 15.5, "turn": 0 },
+        { "model": "rails", "x": 29.1, "y": 15.5, "turn": 0 },
+        { "model": "rails", "x": 33, "y": 15.5, "turn": 0 },
+        { "model": "rails", "x": 37, "y": 15.5, "turn": 0 },
+        { "model": "rails", "x": 41, "y": 15.5, "turn": 0 },
+        { "model": "rails", "x": 45, "y": 15.5, "turn": 0 },
+        { "model": "rails", "x": 49, "y": 15.5, "turn": 0 },
+        { "model": "logs", "x": 18, "y": 11, "turn": 0 },
+        { "model": "logs", "x": 17, "y": 20, "turn": 0 },
+        { "model": "logs", "x": 33, "y": 18.7, "turn": 0 },
+        { "model": "tent", "x": 43, "y": 10, "turn": 1 },
+        { "model": "crate-stack", "x": 33, "y": 13, "turn": 0 },
+        { "model": "stilt-house", "x": 8, "y": 8, "turn": 0 },
+        { "model": "bamboo", "x": 15, "y": 6, "turn": 0 },
+        { "model": "bamboo", "x": 12, "y": 24, "turn": 0 },
+        { "model": "bamboo", "x": 46, "y": 20, "turn": 0 },
+        { "model": "sampan", "x": 20.5, "y": 24, "turn": 0 },
+        { "model": "lockers", "x": 42.6, "y": 22.4, "turn": 1 },
+        { "model": "stove", "x": 42.45, "y": 23.65, "turn": 1 },
+        { "model": "lockers", "x": 42.6, "y": 25.85, "turn": 1 },
+        { "model": "lockers", "x": 36.45, "y": 26.6, "turn": 2 },
+        { "model": "bunk", "x": 38.3, "y": 26.4, "turn": 2 },
+        { "model": "lockers", "x": 35.4, "y": 23.4, "turn": 3 },
+        { "model": "big-table", "x": 38.5, "y": 23, "turn": 0 },
+        { "model": "radio", "x": 35.25, "y": 7.5, "turn": 0 },
+        { "model": "fuse-box", "x": 39.6, "y": 9.65, "turn": 1 },
+        { "model": "fuse-box", "x": 39.15, "y": 11.6, "turn": 2 },
+        { "model": "map-table", "x": 36.5, "y": 10, "turn": 0 },
+        { "model": "jungle-tree", "x": 50, "y": 1, "turn": 0 },
+        { "model": "jungle-tree", "x": 17.5, "y": 25.5, "turn": 3 },
+        { "model": "jungle-tree", "x": 21, "y": 1.5, "turn": 1 },
+        { "model": "jungle-tree", "x": 50, "y": 19, "turn": 0 },
+        { "model": "jungle-tree", "x": 49.5, "y": 25.5, "turn": 1 },
+        { "model": "jungle-tree", "x": 9, "y": 26, "turn": 0 },
+        { "model": "jungle-tree", "x": 5, "y": 19.5, "turn": 1 },
+        { "model": "jungle-tree", "x": 33, "y": 30.5, "turn": 3 },
+        { "model": "jungle-tree", "x": 2.5, "y": 6.5, "turn": 2 },
+        { "model": "jungle-tree", "x": 46, "y": 13, "turn": 0 },
+        { "model": "jungle-tree", "x": 39.5, "y": 1.5, "turn": 3 },
+        { "model": "jungle-tree", "x": 48.5, "y": 8.5, "turn": 3 },
+        { "model": "jungle-tree", "x": 2, "y": 28, "turn": 0 },
+        { "model": "jungle-tree", "x": 37, "y": 30.5, "turn": 3 },
+        { "model": "bamboo", "x": 51, "y": 29.5, "turn": 2 },
+        { "model": "bamboo", "x": 48.5, "y": 11.5, "turn": 1 },
+        { "model": "bamboo", "x": 45.5, "y": 5.5, "turn": 2 },
+        { "model": "bamboo", "x": 12, "y": 5.5, "turn": 3 },
+        { "model": "bamboo", "x": 8, "y": 30.5, "turn": 3 },
+        { "model": "bamboo", "x": 14.5, "y": 33, "turn": 1 },
+        { "model": "bamboo", "x": 15.5, "y": 23.5, "turn": 2 },
+        { "model": "bamboo", "x": 47, "y": 2, "turn": 2 },
+        { "model": "bamboo", "x": 43, "y": 3.5, "turn": 0 },
+        { "model": "bush", "x": 21.5, "y": 30.5, "turn": 1 },
+        { "model": "bush", "x": 46.5, "y": 9.5, "turn": 3 },
+        { "model": "bush", "x": 48.5, "y": 28, "turn": 0 },
+        { "model": "bush", "x": 9.5, "y": 2, "turn": 0 },
+        { "model": "bush", "x": 20.5, "y": 5, "turn": 2 },
+        { "model": "bush", "x": 51, "y": 12.5, "turn": 2 },
+        { "model": "bush", "x": 16.5, "y": 30.5, "turn": 1 },
+        { "model": "bush", "x": 11.5, "y": 31.5, "turn": 1 },
+        { "model": "banana-tree", "x": 6.5, "y": 22, "turn": 3 },
+        { "model": "banana-tree", "x": 43.5, "y": 5.5, "turn": 0 },
+        { "model": "banana-tree", "x": 2.5, "y": 25.5, "turn": 3 },
+        { "model": "banana-tree", "x": 8.5, "y": 28, "turn": 3 },
+        { "model": "banana-tree", "x": 46, "y": 29.5, "turn": 1 },
+        { "model": "banana-tree", "x": 38.5, "y": 13.5, "turn": 1 },
+        { "model": "banana-tree", "x": 14.5, "y": 30.5, "turn": 3 },
+        { "model": "banana-tree", "x": 39, "y": 32, "turn": 1 },
+        { "model": "rock", "x": 50, "y": 4, "turn": 1 },
+        { "model": "rock", "x": 9.5, "y": 20.5, "turn": 1 },
+        { "model": "rock", "x": 13.5, "y": 9, "turn": 3 },
+        { "model": "rock", "x": 13.5, "y": 17.5, "turn": 3 },
+        { "model": "crate", "x": 50, "y": 22, "turn": 0 },
+        { "model": "crate", "x": 49.5, "y": 33, "turn": 3 },
+        { "model": "crate", "x": 15.5, "y": 27, "turn": 1 }
+      ]
+    }
+  ],
+  "guards": [
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 8, "y": 13, "wait": 2 }, { "level": 0, "x": 20, "y": 13.5, "wait": 2 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 33, "y": 20, "wait": 2 }, { "level": 0, "x": 45, "y": 18.5, "wait": 2 }],
+      "followers": 0
+    },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 32, "y": 12, "wait": 0, "facing": 180 }], "followers": 0 },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 20, "y": 17.5, "wait": 3 }, { "level": 0, "x": 32, "y": 17, "wait": 3 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 41, "y": 13, "wait": 2 }, { "level": 0, "x": 41, "y": 5, "wait": 2 }],
+      "followers": 0
+    },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 37, "y": 18.8, "wait": 5, "facing": 180 }, { "level": 0, "x": 37, "y": 13, "wait": 5, "facing": 270 }],
+      "followers": 0
+    }
+  ],
+  "alarms": [{ "level": 0, "x": 34.5, "y": 12.8 }],
+  "objectives": [
+    {
+      "kind": "destroy",
+      "name": { "fr": "Abattre la grue du pont", "en": "Bring down the crane of the bridge" },
+      "optional": false,
+      "target": { "level": 0, "x": 19, "y": 8.5, "model": "crane", "turn": 0 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Copier l’horaire des trains", "en": "Copy the train timetable" },
+      "optional": true,
+      "item": "documents",
+      "at": { "level": 0, "x": 38.5, "y": 8.5 }
+    },
+    { "kind": "quiet", "name": { "fr": "Aucune alarme", "en": "No alarm" }, "optional": true }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 2, "y": 1.5, "width": 4.5, "height": 4 } }
+}

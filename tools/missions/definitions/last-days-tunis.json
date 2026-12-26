@@ -1,0 +1,192 @@
+{
+  "id": "last-days-tunis",
+  "name": { "fr": "Les derniers jours de Tunis", "en": "The last days of Tunis" },
+  "era": "1943",
+  "ground": "dirt",
+  "light": "night",
+  "width": 80,
+  "height": 54,
+  "briefing": {
+    "fr": "Tunis, mai 1943. L’ennemi embarque ce qu’il peut et brûle le reste. Traverse la vieille ville, sauve les archives et les listes, puis condamne le port, quai après quai.",
+    "en": "Tunis, May 1943. The enemy ships what it can and burns the rest. Cross the old town, save the archives and the lists, then close the harbour, quay after quay."
+  },
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 51 } },
+    { "specialist": "spy", "start": { "level": 0, "x": 3, "y": 52.3 } },
+    { "specialist": "sapper", "start": { "level": 0, "x": 4.5, "y": 51.5 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "type": "home", "name": "weaver", "shape": { "x": 6, "y": 20, "width": 7, "height": 7 } },
+        { "type": "shop", "name": "spice shop", "shape": { "x": 18, "y": 20, "width": 8, "height": 6 } },
+        { "type": "archive", "name": "town archive", "shape": { "x": 29, "y": 20, "width": 8, "height": 7 } },
+        { "type": "office", "name": "harbour office", "shape": { "x": 48, "y": 19, "width": 9, "height": 7 } },
+        { "type": "store", "name": "customs", "shape": { "x": 62, "y": 19, "width": 11, "height": 8 } },
+        { "type": "barracks", "name": "barracks", "shape": { "x": 50, "y": 40, "width": 10, "height": 7 } },
+        { "type": "home", "name": "printer", "shape": { "x": 8, "y": 40, "width": 8, "height": 7 } },
+        { "type": "bar", "name": "café", "shape": { "x": 24, "y": 40, "width": 9, "height": 7 } },
+        { "type": "workshop", "name": "arsenal", "shape": { "x": 66, "y": 40, "width": 9, "height": 8 } }
+      ],
+      "surfaces": [
+        { "kind": "water", "shape": { "x": 0, "y": 0, "width": 80, "height": 8 } },
+        { "kind": "concrete", "shape": { "x": 0, "y": 8, "width": 80, "height": 8 } },
+        { "kind": "road", "shape": { "x": 0, "y": 32, "width": 80, "height": 4 } },
+        { "kind": "road", "shape": { "x": 40, "y": 16, "width": 4, "height": 38 } },
+        { "kind": "wood", "shape": { "x": 20, "y": 5, "width": 4, "height": 3 } },
+        { "kind": "wood", "shape": { "x": 60, "y": 5, "width": 4, "height": 3 } }
+      ],
+      "doors": [
+        { "from": [9, 27], "to": [10.5, 27] },
+        { "from": [21, 26], "to": [22.5, 26] },
+        { "from": [32, 27], "to": [33.5, 27] },
+        { "from": [29, 22], "to": [29, 23.5] },
+        { "from": [51, 26], "to": [52.5, 26] },
+        { "from": [57, 21], "to": [57, 22.5] },
+        { "from": [66, 27], "to": [68, 27] },
+        { "from": [62, 22], "to": [62, 23.5] },
+        { "from": [54, 40], "to": [55.5, 40] },
+        { "from": [11, 40], "to": [12.5, 40] },
+        { "from": [16, 43], "to": [16, 44.5] },
+        { "from": [27, 40], "to": [28.5, 40] },
+        { "from": [69, 40], "to": [71, 40] },
+        { "from": [66, 44], "to": [66, 45.5] },
+        { "from": [54, 47], "to": [55.5, 47] }
+      ],
+      "furniture": [
+        { "model": "freighter", "x": 40, "y": 4, "turn": 1 },
+        { "model": "boat", "x": 12, "y": 5, "turn": 1 },
+        { "model": "boat", "x": 72, "y": 5, "turn": 1 },
+        { "model": "crane", "x": 30, "y": 10, "turn": 2 },
+        { "model": "crane", "x": 52, "y": 10, "turn": 2 },
+        { "model": "crate-stack", "x": 14, "y": 11 },
+        { "model": "crate-stack", "x": 36, "y": 12 },
+        { "model": "crate-stack", "x": 58, "y": 12 },
+        { "model": "crate-stack", "x": 70, "y": 11 },
+        { "model": "container", "x": 24, "y": 11.5 },
+        { "model": "tank-fuel", "x": 7, "y": 12 },
+        { "model": "truck", "x": 20, "y": 33.8, "turn": 1 },
+        { "model": "truck", "x": 60, "y": 34, "turn": 1 },
+        { "model": "tank", "x": 74, "y": 34, "turn": 1 },
+        { "model": "rickshaw", "x": 34, "y": 30 },
+        { "model": "market", "x": 16, "y": 30 },
+        { "model": "market", "x": 36, "y": 38 },
+        { "model": "market", "x": 20, "y": 38 },
+        { "model": "well", "x": 20, "y": 48 },
+        { "model": "adobe-house", "x": 34, "y": 50 },
+        { "model": "adobe-house", "x": 6, "y": 33.5 },
+        { "model": "adobe-house", "x": 46, "y": 50 },
+        { "model": "carpets", "x": 26, "y": 30 },
+        { "model": "jars", "x": 14, "y": 24, "turn": 1 },
+        { "model": "palm", "x": 28, "y": 30 },
+        { "model": "palm", "x": 62, "y": 37 },
+        { "model": "searchlight", "x": 44, "y": 9.5 },
+        { "model": "searchlight", "x": 76, "y": 9.5 },
+        { "model": "sandbags", "x": 46, "y": 30 },
+        { "model": "sandbags", "x": 38, "y": 30 },
+        { "model": "black-car", "x": 48, "y": 28.5, "turn": 1 },
+        { "model": "dromedary", "x": 36, "y": 44 },
+        { "model": "hedgehog", "x": 42, "y": 30 }
+      ],
+      "scatter": [
+        { "model": "crate", "count": 14 },
+        { "model": "barrels", "count": 10 },
+        { "model": "sacks", "count": 6 },
+        { "model": "palm", "count": 12 },
+        { "model": "jars", "count": 8 },
+        { "model": "pallet", "count": 6 },
+        { "model": "rock", "count": 8 },
+        { "model": "bush", "count": 8 },
+        { "model": "crate-stack", "count": 4 },
+        { "model": "fuel-drums", "count": 2 }
+      ]
+    }
+  ],
+  "guards": [
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 4, "y": 30, "wait": 2 }, { "level": 0, "x": 38, "y": 30.5, "wait": 2 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 38, "y": 38, "wait": 2 }, { "level": 0, "x": 4, "y": 38, "wait": 2 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 15.5, "y": 28, "wait": 3 }, { "level": 0, "x": 15.5, "y": 18, "wait": 3 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 27.5, "y": 18, "wait": 2 }, { "level": 0, "x": 27.5, "y": 29, "wait": 2 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 5, "y": 9.5, "wait": 2 }, { "level": 0, "x": 34, "y": 9.5, "wait": 2 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 48, "y": 14.5, "wait": 2 }, { "level": 0, "x": 76, "y": 14, "wait": 2 }] },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 42, "y": 10, "wait": 0, "facing": 180 }] },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 53, "y": 28.7, "wait": 5, "facing": 90 }, { "level": 0, "x": 59, "y": 22, "wait": 5, "facing": 0 }]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 60, "y": 17.5, "wait": 2 },
+        { "level": 0, "x": 60, "y": 29.5, "wait": 2 },
+        { "level": 0, "x": 75, "y": 29.5, "wait": 2 }
+      ]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 46, "y": 17, "wait": 2 }, { "level": 0, "x": 46, "y": 38, "wait": 2 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 48, "y": 37.5, "wait": 2 }, { "level": 0, "x": 76, "y": 37.5, "wait": 2 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 63.5, "y": 40, "wait": 3 }, { "level": 0, "x": 63.5, "y": 51, "wait": 3 }] },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 20, "y": 42, "wait": 2 },
+        { "level": 0, "x": 20, "y": 51, "wait": 2 },
+        { "level": 0, "x": 36, "y": 48, "wait": 2 }
+      ]
+    },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 69, "y": 29, "wait": 0, "facing": 90 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 47.5, "y": 50, "wait": 3 }, { "level": 0, "x": 60, "y": 50, "wait": 3 }] },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 30, "y": 44, "wait": 0, "facing": 270 }] },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 34, "y": 24, "wait": 5, "facing": 180 }, { "level": 0, "x": 38.5, "y": 25, "wait": 5, "facing": 90 }]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 77.5, "y": 20, "wait": 2 }, { "level": 0, "x": 77.5, "y": 46, "wait": 2 }] }
+  ],
+  "alarms": [{ "level": 0, "x": 45, "y": 29 }, { "level": 0, "x": 28, "y": 28.5 }],
+  "reinforcements": { "entry": { "level": 0, "x": 79, "y": 34 }, "count": 4 },
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Sauver les plaques de l’imprimeur", "en": "Save the printer’s plates" },
+      "item": "blueprints",
+      "at": { "level": 0, "x": 9.5, "y": 45.6 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Sauver les archives de la ville", "en": "Save the town archives" },
+      "item": "documents",
+      "at": { "level": 0, "x": 30.4, "y": 25.6 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Voler le code du port", "en": "Steal the harbour code" },
+      "item": "codebook",
+      "at": { "level": 0, "x": 49.4, "y": 20.4 }
+    },
+    {
+      "kind": "destroy",
+      "name": { "fr": "Détruire l’arsenal", "en": "Destroy the arsenal" },
+      "target": { "level": 0, "x": 70.5, "y": 44.5, "model": "crate-long" }
+    },
+    {
+      "kind": "destroy",
+      "name": { "fr": "Faire sauter la cuve du quai", "en": "Blow up the quay tank" },
+      "target": { "level": 0, "x": 66, "y": 10.5, "model": "tank-fuel" }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Reprendre l’or des douanes", "en": "Take the customs gold back" },
+      "item": "gold",
+      "at": { "level": 0, "x": 71.6, "y": 25.6 }
+    }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 74.5, "y": 49, "width": 5, "height": 4.5 } },
+  "walkthrough": [
+    { "who": "sapper", "charge": 3 },
+    { "who": "sapper", "charge": 4 },
+    { "who": "infiltrator", "take": 0 },
+    { "who": "infiltrator", "take": 1 },
+    { "who": "infiltrator", "take": 2 },
+    { "who": "infiltrator", "take": 5 }
+  ]
+}

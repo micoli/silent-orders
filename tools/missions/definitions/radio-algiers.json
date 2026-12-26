@@ -1,0 +1,105 @@
+{
+  "id": "radio-algiers",
+  "name": { "fr": "Radio Alger", "en": "Radio Algiers" },
+  "era": "cold-war",
+  "ground": "concrete",
+  "light": "night",
+  "width": 44,
+  "height": 30,
+  "briefing": {
+    "fr": "Alger, avril 1961. Des généraux tiennent le micro. Une bande enregistrée suffirait à faire douter les casernes.",
+    "en": "Algiers, April 1961. Generals hold the microphone. One recorded tape would be enough to make the barracks doubt."
+  },
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 28 } },
+    { "specialist": "sapper", "start": { "level": 0, "x": 3, "y": 28.5 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "type": "hall", "name": "lobby", "shape": { "x": 14, "y": 11, "width": 8, "height": 7 } },
+        { "type": "radio", "name": "studio", "shape": { "x": 22, "y": 5, "width": 9, "height": 7 } },
+        { "type": "tech", "name": "control room", "shape": { "x": 22, "y": 12, "width": 9, "height": 6 } },
+        { "type": "archive", "name": "tape library", "shape": { "x": 14, "y": 5, "width": 8, "height": 6 } }
+      ],
+      "surfaces": [{ "kind": "road", "shape": { "x": 0, "y": 21, "width": 44, "height": 5 } }],
+      "doors": [
+        { "from": [17, 18], "to": [19, 18] },
+        { "from": [22, 14], "to": [22, 15.5] },
+        { "from": [25, 12], "to": [26.5, 12] },
+        { "from": [17, 11], "to": [18.5, 11] },
+        { "from": [31, 14], "to": [31, 15.5] },
+        { "from": [22, 7], "to": [22, 8.5] }
+      ],
+      "furniture": [
+        { "model": "armoured", "x": 12, "y": 22.3, "turn": 1 },
+        { "model": "jeep", "x": 27, "y": 24.5, "turn": 1 },
+        { "model": "tank", "x": 34, "y": 23, "turn": 1 },
+        { "model": "palm", "x": 9, "y": 19 },
+        { "model": "palm", "x": 34, "y": 19 },
+        { "model": "sandbags", "x": 14.5, "y": 20 },
+        { "model": "sandbags", "x": 21.5, "y": 20 },
+        { "model": "antenna", "x": 35, "y": 8 },
+        { "model": "kiosk", "x": 6, "y": 17 },
+        { "model": "lamppost", "x": 11, "y": 20.4 },
+        { "model": "lamppost", "x": 29, "y": 20.4 },
+        { "model": "adobe-house", "x": 38, "y": 14 },
+        { "model": "dustbin", "x": 33, "y": 17 },
+        { "model": "bench", "x": 8, "y": 8, "turn": 3 }
+      ],
+      "scatter": [
+        { "model": "palm", "count": 4 },
+        { "model": "crate", "count": 5 },
+        { "model": "planter", "count": 4 },
+        { "model": "dustbin", "count": 2 },
+        { "model": "sandbags", "count": 3 },
+        { "model": "barrels", "count": 2 }
+      ]
+    },
+    {
+      "floors": [{ "x": 14, "y": 5, "width": 17, "height": 13 }],
+      "furniture": [
+        { "model": "hvac", "x": 18, "y": 8 },
+        { "model": "crate", "x": 28, "y": 15 },
+        { "model": "satellite-dish", "x": 20, "y": 14 }
+      ]
+    }
+  ],
+  "links": [{ "kind": "climb", "from": { "level": 0, "x": 13, "y": 8 }, "to": { "level": 1, "x": 15.3, "y": 8 } }],
+  "guards": [
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 18, "y": 19.5, "wait": 0, "facing": 90 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 4, "y": 20, "wait": 2 }, { "level": 0, "x": 40, "y": 20, "wait": 2 }] },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 20.5, "y": 16.5, "wait": 0, "facing": 180 }] },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 11.5, "y": 18, "wait": 2 },
+        { "level": 0, "x": 11.5, "y": 3.5, "wait": 2 },
+        { "level": 0, "x": 33, "y": 3.5, "wait": 2 }
+      ]
+    },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 24, "y": 14, "wait": 5, "facing": 0 }, { "level": 0, "x": 24.5, "y": 9, "wait": 5, "facing": 0 }]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 33, "y": 18, "wait": 2 }, { "level": 0, "x": 33, "y": 5, "wait": 2 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 40, "y": 28, "wait": 2 }, { "level": 0, "x": 6, "y": 28, "wait": 2 }] }
+  ],
+  "alarms": [{ "level": 0, "x": 16, "y": 19 }],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre la bande", "en": "Take the tape" },
+      "item": "tapes",
+      "at": { "level": 0, "x": 29.7, "y": 16.8 }
+    },
+    {
+      "kind": "destroy",
+      "name": { "fr": "Couper l’antenne", "en": "Take them off the air" },
+      "optional": true,
+      "target": { "level": 0, "x": 28, "y": 8.5, "model": "radio" }
+    }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 2, "y": 1, "width": 4.5, "height": 4 } },
+  "walkthrough": [{ "who": "infiltrator", "take": 0 }]
+}

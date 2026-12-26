@@ -1,0 +1,90 @@
+{
+  "id": "bizerte-pen",
+  "name": { "fr": "Le sous-marin de Bizerte", "en": "The Bizerte submarine" },
+  "era": "1943",
+  "ground": "concrete",
+  "light": "night",
+  "width": 52,
+  "height": 32,
+  "briefing": {
+    "fr": "Bizerte, 1943. Un sous-marin charge ses torpilles avant l’aube. Deux grues, un quai, et très peu d’ombre.",
+    "en": "Bizerte, 1943. A submarine loads its torpedoes before dawn. Two cranes, one quay and very little shade."
+  },
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 30 } },
+    { "specialist": "sapper", "start": { "level": 0, "x": 3.5, "y": 30.5 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "type": "workshop", "name": "torpedo shop", "shape": { "x": 12, "y": 13, "width": 9, "height": 7 } },
+        { "type": "office", "name": "naval office", "shape": { "x": 36, "y": 13, "width": 8, "height": 6 } }
+      ],
+      "surfaces": [
+        { "kind": "water", "shape": { "x": 8, "y": 0, "width": 36, "height": 8 } },
+        { "kind": "road", "shape": { "x": 0, "y": 22, "width": 52, "height": 4 } }
+      ],
+      "doors": [
+        { "from": [15, 13], "to": [17, 13] },
+        { "from": [21, 16], "to": [21, 17.5] },
+        { "from": [39, 19], "to": [40.5, 19] },
+        { "from": [36, 15], "to": [36, 16.5] }
+      ],
+      "furniture": [
+        { "model": "crane", "x": 14, "y": 10 },
+        { "model": "crane", "x": 40, "y": 10, "turn": 2 },
+        { "model": "crate-stack", "x": 22, "y": 10 },
+        { "model": "crate-stack", "x": 31, "y": 11, "turn": 1 },
+        { "model": "tank-fuel", "x": 48, "y": 12 },
+        { "model": "container", "x": 28, "y": 18 },
+        { "model": "truck", "x": 24, "y": 24, "turn": 1 },
+        { "model": "searchlight", "x": 6, "y": 10 },
+        { "model": "barrels", "x": 34, "y": 10 },
+        { "model": "lamppost", "x": 22, "y": 21.4 },
+        { "model": "lamppost", "x": 36, "y": 21.4 },
+        { "model": "forklift", "x": 25, "y": 15 },
+        { "model": "pipes", "x": 32, "y": 15, "turn": 1 },
+        { "model": "boat", "x": 40, "y": 5, "turn": 1 },
+        { "model": "missile", "x": 47, "y": 18 }
+      ],
+      "scatter": [
+        { "model": "crate", "count": 6 },
+        { "model": "barrels", "count": 5 },
+        { "model": "pallet", "count": 5 },
+        { "model": "crate-stack", "count": 3 },
+        { "model": "sacks", "count": 3 },
+        { "model": "gas-bottles", "count": 2 }
+      ]
+    }
+  ],
+  "guards": [
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 10, "y": 10.5, "wait": 2 }, { "level": 0, "x": 42, "y": 11.5, "wait": 2 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 5, "y": 21, "wait": 2 }, { "level": 0, "x": 46, "y": 21, "wait": 2 }] },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 30, "y": 13, "wait": 0, "facing": 180 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 24, "y": 12, "wait": 3 }, { "level": 0, "x": 24, "y": 20, "wait": 3 }] },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 38, "y": 16, "wait": 4, "facing": 180 }, { "level": 0, "x": 34, "y": 17, "wait": 4, "facing": 90 }]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 48, "y": 28, "wait": 2 }, { "level": 0, "x": 20, "y": 28, "wait": 2 }] },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 46, "y": 9.5, "wait": 0, "facing": 180 }] }
+  ],
+  "alarms": [{ "level": 0, "x": 33, "y": 12.5 }],
+  "reinforcements": { "entry": { "level": 0, "x": 51, "y": 24 }, "count": 3 },
+  "objectives": [
+    {
+      "kind": "destroy",
+      "name": { "fr": "Couler le sous-marin", "en": "Sink the submarine" },
+      "target": { "level": 0, "x": 26, "y": 6.5, "model": "submarine", "turn": 1 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre les plans du port", "en": "Take the plans of the harbour" },
+      "optional": true,
+      "item": "blueprints",
+      "at": { "level": 0, "x": 41.5, "y": 14.5 }
+    }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 1, "y": 1.5, "width": 5, "height": 4 } },
+  "walkthrough": [{ "who": "sapper", "charge": 0 }]
+}

@@ -1,0 +1,80 @@
+{
+  "id": "amazon-strip",
+  "name": { "fr": "La piste de l’Amazone", "en": "The Amazon strip" },
+  "era": "cold-war",
+  "ground": "grass",
+  "light": "day",
+  "width": 52,
+  "height": 34,
+  "briefing": {
+    "fr": "Amazonie, 1971. Un avion sans immatriculation repart à la nuit. Prends son carnet de vol, puis veille à ce qu’il reste.",
+    "en": "Amazonia, 1971. An unmarked plane leaves at nightfall. Take its logbook, then make sure it stays."
+  },
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 32 } },
+    { "specialist": "sapper", "start": { "level": 0, "x": 3.5, "y": 32.5 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "type": "office", "name": "pilot’s hut", "shape": { "x": 32, "y": 21, "width": 6, "height": 5 } },
+        { "type": "store", "name": "shed", "shape": { "x": 12, "y": 21, "width": 7, "height": 5 } }
+      ],
+      "surfaces": [
+        { "kind": "dirt", "shape": { "x": 6, "y": 13, "width": 42, "height": 6 } },
+        { "kind": "water", "shape": { "x": 0, "y": 27, "width": 52, "height": 3 } },
+        { "kind": "wood", "shape": { "x": 24, "y": 26.5, "width": 3, "height": 4 } }
+      ],
+      "doors": [{ "from": [34, 21], "to": [35.5, 21] }, { "from": [38, 22.5], "to": [38, 24] }, { "from": [15, 21], "to": [16.5, 21] }],
+      "furniture": [
+        { "model": "stilt-house", "x": 9, "y": 7 },
+        { "model": "stilt-house", "x": 42, "y": 24 },
+        { "model": "fuel-drums", "x": 27, "y": 11 },
+        { "model": "fuel-drums", "x": 22, "y": 21 },
+        { "model": "barrels", "x": 28.5, "y": 22 },
+        { "model": "crate-stack", "x": 16, "y": 11 },
+        { "model": "crate-stack", "x": 36, "y": 11, "turn": 1 },
+        { "model": "tent", "x": 25, "y": 8 },
+        { "model": "jeep", "x": 40, "y": 11, "turn": 1 },
+        { "model": "sampan", "x": 31, "y": 28.5, "turn": 1 },
+        { "model": "banana-tree", "x": 30, "y": 24 },
+        { "model": "sacks", "x": 21, "y": 24 }
+      ],
+      "scatter": [
+        { "model": "jungle-tree", "count": 20 },
+        { "model": "banana-tree", "count": 10 },
+        { "model": "bush", "count": 10 },
+        { "model": "bamboo", "count": 4 },
+        { "model": "logs", "count": 2 },
+        { "model": "rock", "count": 3 },
+        { "model": "crate", "count": 3 }
+      ]
+    }
+  ],
+  "guards": [
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 9, "y": 12, "wait": 2 }, { "level": 0, "x": 45, "y": 12, "wait": 2 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 44, "y": 20, "wait": 2 }, { "level": 0, "x": 10, "y": 20, "wait": 2 }] },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 24.5, "y": 17, "wait": 0, "facing": 180 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 20, "y": 6, "wait": 3 }, { "level": 0, "x": 34, "y": 6, "wait": 3 }] },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 33.5, "y": 23, "wait": 5, "facing": 90 }, { "level": 0, "x": 35, "y": 19.5, "wait": 5, "facing": 270 }]
+    }
+  ],
+  "alarms": [{ "level": 0, "x": 30.8, "y": 20.3 }],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre le carnet de vol", "en": "Take the logbook" },
+      "item": "codebook",
+      "at": { "level": 0, "x": 36.8, "y": 22 }
+    },
+    {
+      "kind": "destroy",
+      "name": { "fr": "Clouer l’avion au sol", "en": "Ground the plane" },
+      "target": { "level": 0, "x": 31, "y": 15.5, "model": "cargo-plane", "turn": 1 }
+    }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 47, "y": 1.5, "width": 4.5, "height": 4.5 } },
+  "walkthrough": [{ "who": "infiltrator", "take": 0 }, { "who": "sapper", "charge": 1 }]
+}

@@ -1,0 +1,153 @@
+{
+  "format": 1,
+  "id": "patagonia",
+  "name": { "fr": "L’estancia", "en": "The estancia" },
+  "era": "cold-war",
+  "ground": "grass",
+  "light": "dusk",
+  "width": 48,
+  "height": 32,
+  "rank": 16,
+  "briefing": {
+    "fr": "Patagonie, 1960. Un vieil homme discret élève des moutons sous un faux nom. Son album de famille prouve le vrai.",
+    "en": "Patagonia, 1960. A discreet old man breeds sheep under a false name. His family album proves the real one."
+  },
+  "par": 120,
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 29 } },
+    { "specialist": "spy", "start": { "level": 0, "x": 3.5, "y": 29.5 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "name": "ranch house", "shape": { "x": 21, "y": 10, "width": 11, "height": 8 }, "floor": "wood" },
+        { "name": "barn", "shape": { "x": 35, "y": 16, "width": 8, "height": 7 }, "floor": "concrete" }
+      ],
+      "fences": [
+        { "from": [5, 7], "to": [16, 7] },
+        { "from": [16, 7], "to": [16, 15] },
+        { "from": [5, 15], "to": [16, 15] },
+        { "from": [5, 7], "to": [5, 15] }
+      ],
+      "doors": [
+        { "from": [25, 18], "to": [27, 18] },
+        { "from": [21, 13], "to": [21, 14.5] },
+        { "from": [28, 10], "to": [29.5, 10] },
+        { "from": [35, 18], "to": [35, 19.5] }
+      ],
+      "furniture": [
+        { "model": "hay", "x": 9, "y": 10, "turn": 0 },
+        { "model": "hay", "x": 12, "y": 12, "turn": 0 },
+        { "model": "hay", "x": 33.5, "y": 24, "turn": 0 },
+        { "model": "llama", "x": 8, "y": 12.5, "turn": 0 },
+        { "model": "llama", "x": 13, "y": 9, "turn": 0 },
+        { "model": "well", "x": 29, "y": 21, "turn": 0 },
+        { "model": "tractor", "x": 33, "y": 14, "turn": 0 },
+        { "model": "pickup", "x": 24, "y": 22, "turn": 1 },
+        { "model": "logs", "x": 20, "y": 20, "turn": 0 },
+        { "model": "hedge", "x": 23, "y": 8, "turn": 0 },
+        { "model": "hedge", "x": 27, "y": 8, "turn": 0 },
+        { "model": "hedge", "x": 31, "y": 8, "turn": 0 },
+        { "model": "graves", "x": 40, "y": 8, "turn": 0 },
+        { "model": "lamppost", "x": 28, "y": 19.5, "turn": 0 },
+        { "model": "statue", "x": 15, "y": 20, "turn": 0 },
+        { "model": "armchair", "x": 21.75, "y": 10.55, "turn": 0 },
+        { "model": "armchair", "x": 22.7, "y": 10.55, "turn": 0 },
+        { "model": "armchair", "x": 24.5, "y": 10.55, "turn": 0 },
+        { "model": "plant", "x": 31.6, "y": 11.35, "turn": 1 },
+        { "model": "plant", "x": 23.4, "y": 17.6, "turn": 2 },
+        { "model": "shelf", "x": 29.15, "y": 17.65, "turn": 2 },
+        { "model": "plant", "x": 21.4, "y": 16.5, "turn": 3 },
+        { "model": "big-table", "x": 23.5, "y": 14.5, "turn": 2 },
+        { "model": "big-table", "x": 27, "y": 12.5, "turn": 2 },
+        { "model": "metal-shelf", "x": 36.25, "y": 16.4, "turn": 0 },
+        { "model": "metal-shelf", "x": 39.7, "y": 16.4, "turn": 0 },
+        { "model": "pallet", "x": 42.15, "y": 16.65, "turn": 0 },
+        { "model": "crate", "x": 42.35, "y": 20.25, "turn": 1 },
+        { "model": "pallet", "x": 42.35, "y": 21.35, "turn": 1 },
+        { "model": "crate-stack", "x": 36.55, "y": 22.35, "turn": 2 },
+        { "model": "sacks", "x": 38.55, "y": 22.55, "turn": 2 },
+        { "model": "crate-stack", "x": 39, "y": 19, "turn": 1 },
+        { "model": "pine", "x": 24.5, "y": 28.5, "turn": 1 },
+        { "model": "pine", "x": 17.5, "y": 23, "turn": 1 },
+        { "model": "pine", "x": 43, "y": 28.5, "turn": 0 },
+        { "model": "pine", "x": 12.5, "y": 17, "turn": 2 },
+        { "model": "pine", "x": 21.5, "y": 28.5, "turn": 0 },
+        { "model": "pine", "x": 34, "y": 3, "turn": 0 },
+        { "model": "pine", "x": 13, "y": 27.5, "turn": 0 },
+        { "model": "pine", "x": 3.5, "y": 9, "turn": 2 },
+        { "model": "pine", "x": 46.5, "y": 17.5, "turn": 0 },
+        { "model": "pine", "x": 5, "y": 29.5, "turn": 1 },
+        { "model": "pine", "x": 27.5, "y": 6, "turn": 2 },
+        { "model": "pine", "x": 46, "y": 26.5, "turn": 2 },
+        { "model": "pine", "x": 6.5, "y": 9, "turn": 2 },
+        { "model": "pine", "x": 41, "y": 1, "turn": 2 },
+        { "model": "pine", "x": 27, "y": 1, "turn": 2 },
+        { "model": "pine", "x": 7.5, "y": 1, "turn": 1 },
+        { "model": "bush", "x": 15.5, "y": 23.5, "turn": 3 },
+        { "model": "bush", "x": 7.5, "y": 28, "turn": 1 },
+        { "model": "bush", "x": 12, "y": 2, "turn": 3 },
+        { "model": "bush", "x": 11, "y": 20.5, "turn": 0 },
+        { "model": "bush", "x": 4.5, "y": 24, "turn": 3 },
+        { "model": "bush", "x": 37, "y": 8.5, "turn": 1 },
+        { "model": "bush", "x": 32, "y": 30, "turn": 1 },
+        { "model": "bush", "x": 3.5, "y": 17.5, "turn": 3 },
+        { "model": "bush", "x": 14, "y": 4, "turn": 2 },
+        { "model": "bush", "x": 6, "y": 5, "turn": 2 },
+        { "model": "rock", "x": 42.5, "y": 9.5, "turn": 0 },
+        { "model": "rock", "x": 42.5, "y": 13, "turn": 1 },
+        { "model": "rock", "x": 1, "y": 24.5, "turn": 2 },
+        { "model": "rock", "x": 7.5, "y": 24.5, "turn": 0 },
+        { "model": "rock", "x": 18.5, "y": 2.5, "turn": 2 },
+        { "model": "rock", "x": 9.5, "y": 18.5, "turn": 2 },
+        { "model": "rock", "x": 19.5, "y": 31, "turn": 0 },
+        { "model": "hedge", "x": 37.5, "y": 25, "turn": 2 },
+        { "model": "hedge", "x": 40.5, "y": 11, "turn": 1 },
+        { "model": "hedge", "x": 10.5, "y": 27.5, "turn": 2 },
+        { "model": "hedge", "x": 6.5, "y": 18.5, "turn": 3 },
+        { "model": "hay", "x": 39.5, "y": 31, "turn": 3 },
+        { "model": "hay", "x": 9.5, "y": 30.5, "turn": 0 },
+        { "model": "hay", "x": 17.5, "y": 14, "turn": 3 }
+      ]
+    }
+  ],
+  "guards": [
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 19, "y": 7, "wait": 2 }, { "level": 0, "x": 19, "y": 23, "wait": 2 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 34, "y": 11, "wait": 2 },
+        { "level": 0, "x": 34, "y": 25.5, "wait": 2 },
+        { "level": 0, "x": 18, "y": 25.5, "wait": 2 }
+      ],
+      "followers": 0
+    },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 23, "y": 19.5, "wait": 0, "facing": 90 }], "followers": 0 },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 38, "y": 13, "wait": 3 }, { "level": 0, "x": 30, "y": 6, "wait": 3 }],
+      "followers": 0
+    },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 29, "y": 14, "wait": 5, "facing": 180 }, { "level": 0, "x": 26.5, "y": 19.8, "wait": 5, "facing": 90 }],
+      "followers": 0
+    }
+  ],
+  "alarms": [{ "level": 0, "x": 20, "y": 18.5 }],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre l’album", "en": "Take the album" },
+      "optional": false,
+      "item": "codebook",
+      "at": { "level": 0, "x": 30.7, "y": 16.5 }
+    },
+    { "kind": "quiet", "name": { "fr": "Aucune alarme", "en": "No alarm" }, "optional": true }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 43, "y": 1.5, "width": 4.5, "height": 4 } }
+}

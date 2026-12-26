@@ -1,0 +1,91 @@
+{
+  "id": "berbera",
+  "name": { "fr": "Le radar de Berbera", "en": "The Berbera radar" },
+  "era": "cold-war",
+  "ground": "sand",
+  "light": "night",
+  "width": 50,
+  "height": 32,
+  "briefing": {
+    "fr": "Somalie, 1977. Les alliances changent cette semaine ; le radar, lui, n’a pas encore choisi. Décide pour lui.",
+    "en": "Somalia, 1977. Alliances change this week; the radar has not chosen yet. Decide for it."
+  },
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 2 } },
+    { "specialist": "sapper", "start": { "level": 0, "x": 3.5, "y": 1.5 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "type": "tech", "name": "radar post", "shape": { "x": 28, "y": 7, "width": 8, "height": 6 } },
+        { "type": "barracks", "name": "quarters", "shape": { "x": 12, "y": 8, "width": 8, "height": 6 } }
+      ],
+      "surfaces": [
+        { "kind": "water", "shape": { "x": 0, "y": 27, "width": 50, "height": 5 } },
+        { "kind": "wood", "shape": { "x": 22, "y": 26, "width": 4, "height": 5 } },
+        { "kind": "road", "shape": { "x": 0, "y": 19, "width": 50, "height": 3 } }
+      ],
+      "doors": [{ "from": [28, 9], "to": [28, 10.5] }, { "from": [31, 13], "to": [32.5, 13] }, { "from": [15, 14], "to": [16.5, 14] }],
+      "furniture": [
+        { "model": "boat", "x": 28, "y": 29, "turn": 1 },
+        { "model": "tank", "x": 40, "y": 20.5, "turn": 1 },
+        { "model": "armoured", "x": 14, "y": 20.5, "turn": 1 },
+        { "model": "dromedary", "x": 8, "y": 24 },
+        { "model": "dromedary", "x": 36, "y": 24 },
+        { "model": "round-hut", "x": 6, "y": 13 },
+        { "model": "round-hut", "x": 43, "y": 24 },
+        { "model": "field-gun", "x": 40, "y": 15, "turn": 2 },
+        { "model": "antenna", "x": 25, "y": 6 },
+        { "model": "generator", "x": 38, "y": 9 },
+        { "model": "tank-fuel", "x": 44, "y": 9 },
+        { "model": "sandbags", "x": 25, "y": 15 },
+        { "model": "sandbags", "x": 36, "y": 16 },
+        { "model": "crate-stack", "x": 22, "y": 10, "turn": 1 },
+        { "model": "acacia", "x": 20, "y": 16 }
+      ],
+      "scatter": [
+        { "model": "acacia", "count": 8 },
+        { "model": "rock", "count": 9 },
+        { "model": "bush", "count": 6 },
+        { "model": "crate", "count": 5 },
+        { "model": "barrels", "count": 3 },
+        { "model": "palm", "count": 4 },
+        { "model": "cactus", "count": 3 }
+      ]
+    }
+  ],
+  "guards": [
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 5, "y": 17.5, "wait": 2 }, { "level": 0, "x": 45, "y": 17.5, "wait": 2 }] },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 26, "y": 4.5, "wait": 2 },
+        { "level": 0, "x": 41, "y": 4.5, "wait": 2 },
+        { "level": 0, "x": 41, "y": 12.5, "wait": 2 }
+      ]
+    },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 27, "y": 12, "wait": 0, "facing": 180 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 45, "y": 24.5, "wait": 2 }, { "level": 0, "x": 10, "y": 24.5, "wait": 2 }] },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 31, "y": 10, "wait": 5, "facing": 90 }, { "level": 0, "x": 33, "y": 14.8, "wait": 5, "facing": 90 }]
+    }
+  ],
+  "alarms": [{ "level": 0, "x": 26.5, "y": 14.5 }],
+  "objectives": [
+    {
+      "kind": "destroy",
+      "name": { "fr": "Détruire le radar", "en": "Destroy the radar" },
+      "target": { "level": 0, "x": 34, "y": 16.5, "model": "radar" }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre les codes", "en": "Take the codes" },
+      "optional": true,
+      "item": "codebook",
+      "at": { "level": 0, "x": 34.7, "y": 8.3 }
+    }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 45, "y": 1, "width": 4.5, "height": 4 } },
+  "walkthrough": [{ "who": "sapper", "charge": 0 }]
+}

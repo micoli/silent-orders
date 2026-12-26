@@ -1,0 +1,121 @@
+{
+  "format": 1,
+  "id": "fuel-cache",
+  "name": { "fr": "Le bivouac de la colonne", "en": "The column’s bivouac" },
+  "era": "1943",
+  "ground": "sand",
+  "light": "night",
+  "width": 44,
+  "height": 30,
+  "rank": 53,
+  "briefing": {
+    "fr": "Fezzan, 1943. Une colonne dort autour de ses citernes, à cent kilomètres de tout. Laisse-la à pied.",
+    "en": "Fezzan, 1943. A column sleeps around its tankers, a hundred kilometres from anywhere. Leave it on foot."
+  },
+  "par": 210,
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 27 } },
+    { "specialist": "sapper", "start": { "level": 0, "x": 3.5, "y": 27.5 } }
+  ],
+  "levels": [
+    {
+      "furniture": [
+        { "model": "half-track", "x": 14, "y": 8, "turn": 0 },
+        { "model": "half-track", "x": 18, "y": 7, "turn": 1 },
+        { "model": "half-track", "x": 31, "y": 22, "turn": 0 },
+        { "model": "tent", "x": 24, "y": 6, "turn": 0 },
+        { "model": "tent", "x": 30, "y": 8, "turn": 1 },
+        { "model": "tent", "x": 16, "y": 21, "turn": 1 },
+        { "model": "stove", "x": 23, "y": 15, "turn": 0 },
+        { "model": "crate", "x": 24.5, "y": 13, "turn": 0 },
+        { "model": "crate", "x": 21, "y": 16, "turn": 0 },
+        { "model": "motorcycle", "x": 20, "y": 11, "turn": 0 },
+        { "model": "motorcycle", "x": 21.5, "y": 11, "turn": 0 },
+        { "model": "jeep", "x": 32, "y": 14, "turn": 1 },
+        { "model": "fuel-drums", "x": 28, "y": 18, "turn": 0 },
+        { "model": "radio", "x": 27, "y": 11, "turn": 0 },
+        { "model": "big-rock", "x": 7, "y": 13, "turn": 0 },
+        { "model": "big-rock", "x": 37, "y": 8, "turn": 0 },
+        { "model": "big-rock", "x": 36, "y": 26, "turn": 0 },
+        { "model": "sandbags", "x": 12, "y": 14, "turn": 1 },
+        { "model": "sandbags", "x": 34, "y": 18, "turn": 1 },
+        { "model": "rock", "x": 40, "y": 23, "turn": 0 },
+        { "model": "rock", "x": 41.5, "y": 11.5, "turn": 1 },
+        { "model": "rock", "x": 21, "y": 29, "turn": 1 },
+        { "model": "rock", "x": 2, "y": 16, "turn": 3 },
+        { "model": "rock", "x": 12.5, "y": 26, "turn": 0 },
+        { "model": "rock", "x": 37.5, "y": 18.5, "turn": 0 },
+        { "model": "rock", "x": 38.5, "y": 13.5, "turn": 1 },
+        { "model": "rock", "x": 43, "y": 27.5, "turn": 0 },
+        { "model": "rock", "x": 3, "y": 21, "turn": 3 },
+        { "model": "rock", "x": 16.5, "y": 1, "turn": 1 },
+        { "model": "rock", "x": 3, "y": 2, "turn": 2 },
+        { "model": "rock", "x": 41, "y": 7, "turn": 0 },
+        { "model": "cactus", "x": 32, "y": 27.5, "turn": 1 },
+        { "model": "cactus", "x": 26, "y": 1, "turn": 1 },
+        { "model": "cactus", "x": 8.5, "y": 3.5, "turn": 2 },
+        { "model": "cactus", "x": 3, "y": 13, "turn": 1 },
+        { "model": "cactus", "x": 41, "y": 17, "turn": 3 },
+        { "model": "cactus", "x": 13.5, "y": 14.5, "turn": 1 },
+        { "model": "cactus", "x": 23.5, "y": 25, "turn": 2 },
+        { "model": "cactus", "x": 11.5, "y": 20.5, "turn": 1 },
+        { "model": "bush", "x": 2, "y": 8, "turn": 3 },
+        { "model": "bush", "x": 13, "y": 2.5, "turn": 3 },
+        { "model": "bush", "x": 10, "y": 27, "turn": 0 },
+        { "model": "bush", "x": 14.5, "y": 17, "turn": 1 },
+        { "model": "big-rock", "x": 6, "y": 8, "turn": 3 },
+        { "model": "big-rock", "x": 25.5, "y": 28, "turn": 2 },
+        { "model": "dead-tree", "x": 42.5, "y": 15.5, "turn": 3 },
+        { "model": "dead-tree", "x": 39.5, "y": 21, "turn": 1 },
+        { "model": "dead-tree", "x": 5, "y": 19.5, "turn": 3 },
+        { "model": "dead-tree", "x": 12, "y": 17.5, "turn": 2 },
+        { "model": "crate", "x": 7.5, "y": 22.5, "turn": 2 },
+        { "model": "crate", "x": 7.5, "y": 28, "turn": 2 },
+        { "model": "crate", "x": 40, "y": 9, "turn": 2 }
+      ]
+    }
+  ],
+  "guards": [
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 10, "y": 5, "wait": 2 },
+        { "level": 0, "x": 10, "y": 24, "wait": 2 },
+        { "level": 0, "x": 22, "y": 25.5, "wait": 2 }
+      ],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 36, "y": 22, "wait": 2 },
+        { "level": 0, "x": 35, "y": 5, "wait": 2 },
+        { "level": 0, "x": 22, "y": 3, "wait": 2 }
+      ],
+      "followers": 0
+    },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 25, "y": 17, "wait": 0, "facing": 180 }], "followers": 0 },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 16, "y": 14.5, "wait": 3 }, { "level": 0, "x": 30, "y": 15.5, "wait": 3 }],
+      "followers": 0
+    }
+  ],
+  "alarms": [{ "level": 0, "x": 26, "y": 13.5 }],
+  "objectives": [
+    {
+      "kind": "destroy",
+      "name": { "fr": "Faire sauter la première citerne", "en": "Blow up the first tanker" },
+      "optional": false,
+      "target": { "level": 0, "x": 22.5, "y": 20.5, "model": "tanker-truck", "turn": 1 }
+    },
+    {
+      "kind": "destroy",
+      "name": { "fr": "Faire sauter la seconde citerne", "en": "Blow up the second tanker" },
+      "optional": false,
+      "target": { "level": 0, "x": 18, "y": 11, "model": "tanker-truck", "turn": 0 }
+    },
+    { "kind": "quiet", "name": { "fr": "Aucune alarme", "en": "No alarm" }, "optional": true }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 39, "y": 1.5, "width": 4, "height": 4 } }
+}

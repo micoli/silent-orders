@@ -1,0 +1,99 @@
+{
+  "id": "borneo-camp",
+  "name": { "fr": "Le camp de Bornéo", "en": "The Borneo camp" },
+  "era": "1943",
+  "ground": "dirt",
+  "light": "night",
+  "width": 52,
+  "height": 36,
+  "briefing": {
+    "fr": "Bornéo, 1943. Les prisonniers ont besoin d’un signe et le projecteur, d’une panne. Entre, montre-toi au baraquement, coupe le courant.",
+    "en": "Borneo, 1943. The prisoners need a sign, and the searchlight a failure. Get in, show yourself at the hut, cut the power."
+  },
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 34 } },
+    { "specialist": "sapper", "start": { "level": 0, "x": 3.5, "y": 34.5 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "type": "barracks", "name": "hut A", "shape": { "x": 16, "y": 9, "width": 8, "height": 6 } },
+        { "type": "barracks", "name": "hut B", "shape": { "x": 28, "y": 9, "width": 8, "height": 6 } },
+        { "type": "office", "name": "commandant", "shape": { "x": 32, "y": 20, "width": 8, "height": 6 } }
+      ],
+      "fences": [{ "ring": { "x": 12, "y": 6, "width": 30, "height": 22 } }],
+      "doors": [
+        { "from": [24, 28], "to": [27, 28] },
+        { "from": [19, 15], "to": [20.5, 15] },
+        { "from": [31, 15], "to": [32.5, 15] },
+        { "from": [32, 22], "to": [32, 23.5] }
+      ],
+      "furniture": [
+        { "model": "searchlight", "x": 14, "y": 8 },
+        { "model": "searchlight", "x": 40, "y": 8 },
+        { "model": "searchlight", "x": 14, "y": 26 },
+        { "model": "hut", "x": 26, "y": 20 },
+        { "model": "well", "x": 21, "y": 20 },
+        { "model": "stilt-house", "x": 6, "y": 10 },
+        { "model": "stilt-house", "x": 47, "y": 30 },
+        { "model": "truck", "x": 28, "y": 31, "turn": 1 },
+        { "model": "logs", "x": 17, "y": 23 },
+        { "model": "flag", "x": 26, "y": 17.5 },
+        { "model": "sandbags", "x": 23, "y": 29.5 },
+        { "model": "sandbags", "x": 28.5, "y": 29.3 },
+        { "model": "crate-stack", "x": 39, "y": 17, "turn": 1 }
+      ],
+      "scatter": [
+        { "model": "jungle-tree", "count": 14 },
+        { "model": "bush", "count": 10 },
+        { "model": "bamboo", "count": 6 },
+        { "model": "banana-tree", "count": 6 },
+        { "model": "logs", "count": 3 },
+        { "model": "barrel", "count": 3 },
+        { "model": "crate", "count": 3 }
+      ]
+    }
+  ],
+  "guards": [
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 25.5, "y": 30, "wait": 0, "facing": 90 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 14, "y": 18, "wait": 2 }, { "level": 0, "x": 38, "y": 18, "wait": 2 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 9.5, "y": 32, "wait": 2 }, { "level": 0, "x": 9.5, "y": 4, "wait": 2 }] },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 10, "y": 4, "wait": 2 },
+        { "level": 0, "x": 45, "y": 4, "wait": 2 },
+        { "level": 0, "x": 45, "y": 31, "wait": 2 }
+      ]
+    },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 26, "y": 12, "wait": 0, "facing": 90 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 15, "y": 24.5, "wait": 3 }, { "level": 0, "x": 29, "y": 25, "wait": 3 }] },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 36, "y": 22, "wait": 5, "facing": 180 }, { "level": 0, "x": 30, "y": 21.5, "wait": 5, "facing": 270 }]
+    },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 40.5, "y": 12, "wait": 0, "facing": 180 }] }
+  ],
+  "alarms": [{ "level": 0, "x": 30.5, "y": 19 }],
+  "reinforcements": { "entry": { "level": 0, "x": 51, "y": 33 }, "count": 3 },
+  "objectives": [
+    {
+      "kind": "reach",
+      "name": { "fr": "Montrer aux prisonniers qu’on ne les oublie pas", "en": "Show the prisoners they are not forgotten" },
+      "level": 0,
+      "shape": { "x": 17, "y": 10, "width": 6, "height": 4 }
+    },
+    {
+      "kind": "destroy",
+      "name": { "fr": "Couper le courant", "en": "Cut the power" },
+      "target": { "level": 0, "x": 18, "y": 26, "model": "generator" }
+    }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 1, "y": 1, "width": 4.5, "height": 4.5 } },
+  "walkthrough": [
+    { "who": "sapper", "cut": [15, 28] },
+    { "who": "sapper", "charge": 1 },
+    { "who": "sapper", "cut": [12, 14] },
+    { "who": "infiltrator", "go": [20, 12] }
+  ]
+}

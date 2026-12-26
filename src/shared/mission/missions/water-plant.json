@@ -1,0 +1,164 @@
+{
+  "format": 1,
+  "id": "water-plant",
+  "name": { "fr": "La station d’épuration", "en": "The water treatment plant" },
+  "era": "2020s",
+  "ground": "grass",
+  "light": "dusk",
+  "width": 50,
+  "height": 36,
+  "rank": 104,
+  "briefing": {
+    "fr": "Quelqu’un empoisonne la rivière et falsifie les mesures. Les bassins compliquent la marche, mais l’eau ne regarde personne.",
+    "en": "Someone poisons the river and forges the readings. The basins make walking hard, but water watches nobody."
+  },
+  "par": 390,
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 34.5 } },
+    { "specialist": "sapper", "start": { "level": 0, "x": 3.5, "y": 34.5 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "name": "readings", "shape": { "x": 32, "y": 7, "width": 7, "height": 6 }, "floor": "tile" },
+        { "name": "pump room", "shape": { "x": 32, "y": 22, "width": 7, "height": 5 }, "floor": "metal" }
+      ],
+      "surfaces": [
+        { "kind": "concrete", "shape": { "x": 11, "y": 5, "width": 28, "height": 22 } },
+        { "kind": "water", "shape": { "x": 13, "y": 7, "width": 7, "height": 6 } },
+        { "kind": "water", "shape": { "x": 23, "y": 7, "width": 7, "height": 6 } },
+        { "kind": "water", "shape": { "x": 13, "y": 16, "width": 7, "height": 6 } },
+        { "kind": "water", "shape": { "x": 23, "y": 16, "width": 7, "height": 6 } },
+        { "kind": "road", "shape": { "x": 0, "y": 30, "width": 50, "height": 3 } }
+      ],
+      "fences": [
+        { "from": [9, 3], "to": [41, 3] },
+        { "from": [41, 3], "to": [41, 29] },
+        { "from": [41, 29], "to": [9, 29] },
+        { "from": [9, 29], "to": [9, 3] }
+      ],
+      "doors": [{ "from": [20, 29], "to": [24, 29] }, { "from": [32, 9], "to": [32, 10.5] }, { "from": [35, 22], "to": [36.5, 22] }],
+      "furniture": [
+        { "model": "pipes", "x": 21.5, "y": 10, "turn": 1 },
+        { "model": "pipes", "x": 21.5, "y": 19, "turn": 1 },
+        { "model": "pipes", "x": 31, "y": 16, "turn": 0 },
+        { "model": "vat", "x": 36, "y": 17, "turn": 0 },
+        { "model": "generator", "x": 33.5, "y": 20, "turn": 1 },
+        { "model": "tank-fuel", "x": 12, "y": 25, "turn": 0 },
+        { "model": "truck", "x": 25, "y": 25, "turn": 1 },
+        { "model": "crate-stack", "x": 17, "y": 25.5, "turn": 0 },
+        { "model": "barrels", "x": 30.8, "y": 14.3, "turn": 0 },
+        { "model": "camera", "x": 10, "y": 28, "turn": 0 },
+        { "model": "camera", "x": 40, "y": 4, "turn": 0 },
+        { "model": "van", "x": 18, "y": 31.5, "turn": 1 },
+        { "model": "gas-bottles", "x": 38.7, "y": 9.75, "turn": 1 },
+        { "model": "workbench", "x": 33.45, "y": 12.45, "turn": 2 },
+        { "model": "cabinet", "x": 35.5, "y": 12.6, "turn": 2 },
+        { "model": "fuse-box", "x": 38.6, "y": 23.4, "turn": 1 },
+        { "model": "fuse-box", "x": 33.55, "y": 26.6, "turn": 2 },
+        { "model": "fuse-box", "x": 32.4, "y": 22.85, "turn": 3 },
+        { "model": "tree", "x": 43, "y": 10, "turn": 0 },
+        { "model": "tree", "x": 34.5, "y": 5, "turn": 0 },
+        { "model": "tree", "x": 2.5, "y": 23.5, "turn": 2 },
+        { "model": "tree", "x": 39, "y": 20.5, "turn": 3 },
+        { "model": "tree", "x": 10.5, "y": 19, "turn": 3 },
+        { "model": "tree", "x": 7, "y": 8.5, "turn": 2 },
+        { "model": "tree", "x": 4.5, "y": 19, "turn": 2 },
+        { "model": "tree", "x": 6.5, "y": 28.5, "turn": 0 },
+        { "model": "tree", "x": 49, "y": 33.5, "turn": 0 },
+        { "model": "tree", "x": 1.5, "y": 25, "turn": 3 },
+        { "model": "bush", "x": 20, "y": 25, "turn": 1 },
+        { "model": "bush", "x": 25.5, "y": 1.5, "turn": 1 },
+        { "model": "bush", "x": 4, "y": 8, "turn": 1 },
+        { "model": "bush", "x": 1.5, "y": 11, "turn": 3 },
+        { "model": "bush", "x": 1.5, "y": 13, "turn": 2 },
+        { "model": "bush", "x": 46.5, "y": 8, "turn": 3 },
+        { "model": "bush", "x": 42.5, "y": 23.5, "turn": 1 },
+        { "model": "bush", "x": 46, "y": 17.5, "turn": 1 },
+        { "model": "bush", "x": 49, "y": 24.5, "turn": 2 },
+        { "model": "bush", "x": 25.5, "y": 5, "turn": 1 },
+        { "model": "bush", "x": 45.5, "y": 29, "turn": 0 },
+        { "model": "bush", "x": 42.5, "y": 21, "turn": 0 },
+        { "model": "pipes", "x": 47.5, "y": 1, "turn": 0 },
+        { "model": "pipes", "x": 48, "y": 15.5, "turn": 0 },
+        { "model": "pipes", "x": 46.5, "y": 22.5, "turn": 3 },
+        { "model": "pipes", "x": 2, "y": 15.5, "turn": 2 },
+        { "model": "barrel", "x": 19, "y": 14.5, "turn": 2 },
+        { "model": "barrel", "x": 23.5, "y": 35, "turn": 2 },
+        { "model": "barrel", "x": 29.5, "y": 23, "turn": 1 },
+        { "model": "barrel", "x": 4, "y": 28.5, "turn": 0 },
+        { "model": "barrel", "x": 16, "y": 1.5, "turn": 0 },
+        { "model": "crate", "x": 1, "y": 18, "turn": 2 },
+        { "model": "crate", "x": 37, "y": 4.5, "turn": 2 },
+        { "model": "crate", "x": 35.5, "y": 34.5, "turn": 3 },
+        { "model": "crate", "x": 6, "y": 35, "turn": 3 },
+        { "model": "rock", "x": 38, "y": 35, "turn": 0 },
+        { "model": "rock", "x": 37, "y": 1.5, "turn": 3 },
+        { "model": "rock", "x": 48, "y": 10, "turn": 1 },
+        { "model": "rock", "x": 33.5, "y": 34.5, "turn": 0 }
+      ]
+    }
+  ],
+  "guards": [
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 22, "y": 30, "wait": 0, "facing": 90 }], "followers": 0 },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 21.5, "y": 5.7, "wait": 2 },
+        { "level": 0, "x": 11.5, "y": 5.7, "wait": 2 },
+        { "level": 0, "x": 11.5, "y": 23, "wait": 2 }
+      ],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 21.5, "y": 14.5, "wait": 2 }, { "level": 0, "x": 31.5, "y": 15, "wait": 2 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 31.3, "y": 5.8, "wait": 2 },
+        { "level": 0, "x": 31.3, "y": 20.5, "wait": 2 },
+        { "level": 0, "x": 12.5, "y": 23.3, "wait": 2 }
+      ],
+      "followers": 0
+    },
+    {
+      "kind": "officer",
+      "patrol": [
+        { "level": 0, "x": 35.5, "y": 10.5, "wait": 5, "facing": 180 },
+        { "level": 0, "x": 39.5, "y": 15, "wait": 5, "facing": 90 }
+      ],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 6, "y": 27, "wait": 2 }, { "level": 0, "x": 6, "y": 2, "wait": 2 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 44.5, "y": 2, "wait": 2 }, { "level": 0, "x": 44.5, "y": 27, "wait": 2 }],
+      "followers": 0
+    }
+  ],
+  "alarms": [{ "level": 0, "x": 31.2, "y": 21.7 }],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre les vraies mesures", "en": "Take the true readings" },
+      "optional": false,
+      "item": "documents",
+      "at": { "level": 0, "x": 37.8, "y": 8.2 }
+    },
+    {
+      "kind": "destroy",
+      "name": { "fr": "Couper le dosage", "en": "Stop the dosing" },
+      "optional": false,
+      "target": { "level": 0, "x": 36.5, "y": 26.3, "model": "console", "turn": 2 }
+    },
+    { "kind": "quiet", "name": { "fr": "Aucune alarme", "en": "No alarm" }, "optional": true }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 1, "y": 1, "width": 4.5, "height": 4.5 } }
+}

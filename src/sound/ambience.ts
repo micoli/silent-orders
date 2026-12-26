@@ -1,7 +1,7 @@
 import type { Mission } from '../shared/mission/compile'
 import type { AnimalName } from './catalog'
 
-const TREES = ['tree', 'pine', 'snowy-pine']
+const TREES = ['tree', 'pine', 'snowy-pine', 'baobab', 'acacia', 'jungle-tree']
 
 export interface Ambience {
   // Heard now and then, from around the map.

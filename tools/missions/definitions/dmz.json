@@ -1,0 +1,100 @@
+{
+  "id": "dmz",
+  "name": { "fr": "Le trente-huitième parallèle", "en": "The thirty-eighth parallel" },
+  "era": "cold-war",
+  "ground": "grass",
+  "light": "night",
+  "width": 52,
+  "height": 38,
+  "briefing": {
+    "fr": "Corée, 1968. Quatre kilomètres de silence entre deux clôtures. Un poste avancé du nord y a posé un câble : mets-toi à l’écoute.",
+    "en": "Korea, 1968. Four kilometres of silence between two fences. A northern outpost laid a cable there: listen in."
+  },
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 35.5 } },
+    { "specialist": "sapper", "start": { "level": 0, "x": 3.5, "y": 36 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "type": "radio", "name": "outpost", "shape": { "x": 30, "y": 4, "width": 7, "height": 6 } },
+        { "type": "barracks", "name": "old farm", "shape": { "x": 9, "y": 16, "width": 7, "height": 5 }, "floor": "wood" }
+      ],
+      "surfaces": [
+        { "kind": "dirt", "shape": { "x": 23, "y": 0, "width": 5, "height": 38 } },
+        { "kind": "dirt", "shape": { "x": 0, "y": 29, "width": 52, "height": 2 } }
+      ],
+      "fences": [{ "from": [0, 28], "to": [52, 28] }, { "from": [0, 12], "to": [52, 12] }],
+      "doors": [
+        { "from": [24, 28], "to": [27, 28] },
+        { "from": [24, 12], "to": [27, 12] },
+        { "from": [30, 6], "to": [30, 7.5] },
+        { "from": [12, 21], "to": [13.5, 21] }
+      ],
+      "furniture": [
+        { "model": "searchlight", "x": 22, "y": 11 },
+        { "model": "searchlight", "x": 29, "y": 11 },
+        { "model": "searchlight", "x": 22, "y": 29 },
+        { "model": "searchlight", "x": 29.5, "y": 31.5 },
+        { "model": "hedgehog", "x": 20, "y": 26 },
+        { "model": "hedgehog", "x": 31, "y": 26 },
+        { "model": "hedgehog", "x": 20, "y": 14 },
+        { "model": "hedgehog", "x": 31, "y": 14 },
+        { "model": "sandbags", "x": 21, "y": 9 },
+        { "model": "sandbags", "x": 29, "y": 13.3 },
+        { "model": "hut", "x": 19, "y": 8 },
+        { "model": "hut", "x": 42, "y": 9 },
+        { "model": "fuse-box", "x": 40, "y": 20 },
+        { "model": "tank", "x": 44, "y": 22 },
+        { "model": "graves", "x": 14, "y": 24 },
+        { "model": "cable-reel", "x": 42.5, "y": 19 },
+        { "model": "concrete-block", "x": 25.5, "y": 20 },
+        { "model": "crate-stack", "x": 38, "y": 9 },
+        { "model": "big-rock", "x": 34, "y": 23 }
+      ],
+      "scatter": [
+        { "model": "dead-tree", "count": 12 },
+        { "model": "pine", "count": 12 },
+        { "model": "bush", "count": 16 },
+        { "model": "rock", "count": 8 },
+        { "model": "big-rock", "count": 2 }
+      ]
+    }
+  ],
+  "guards": [
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 5, "y": 30, "wait": 2 }, { "level": 0, "x": 46, "y": 30, "wait": 2 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 30, "y": 14.7, "wait": 6 }, { "level": 0, "x": 5, "y": 14.7, "wait": 6 }] },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 28, "y": 10.5, "wait": 0, "facing": 90 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 34, "y": 19, "wait": 2 }, { "level": 0, "x": 48, "y": 19.5, "wait": 2 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 18.5, "y": 16, "wait": 3 }, { "level": 0, "x": 18.5, "y": 26, "wait": 3 }] },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 40, "y": 4, "wait": 2 },
+        { "level": 0, "x": 40, "y": 10, "wait": 2 },
+        { "level": 0, "x": 20, "y": 10, "wait": 2 }
+      ]
+    }
+  ],
+  "alarms": [{ "level": 0, "x": 29, "y": 9 }],
+  "objectives": [
+    {
+      "kind": "destroy",
+      "name": { "fr": "Couper le câble", "en": "Cut the cable" },
+      "target": { "level": 0, "x": 42.5, "y": 16.8, "model": "cable-reel" }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre leurs enregistrements", "en": "Take their recordings" },
+      "item": "tapes",
+      "at": { "level": 0, "x": 35.8, "y": 5.4 }
+    }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 1, "y": 1, "width": 5, "height": 4.5 } },
+  "walkthrough": [
+    { "who": "sapper", "cut": [38, 28] },
+    { "who": "sapper", "charge": 0 },
+    { "who": "sapper", "cut": [47, 12] },
+    { "who": "infiltrator", "take": 1 }
+  ]
+}

@@ -1,0 +1,157 @@
+{
+  "format": 1,
+  "id": "inca-terraces",
+  "name": { "fr": "Les terrasses de l’Inca", "en": "The Inca terraces" },
+  "era": "cold-war",
+  "ground": "grass",
+  "light": "day",
+  "width": 48,
+  "height": 36,
+  "rank": 17,
+  "briefing": {
+    "fr": "Pérou, 1965. Des pilleurs de tombes expédient un masque d’or par hélicoptère. Il quitte la vallée dans l’heure.",
+    "en": "Peru, 1965. Grave robbers ship a gold mask by helicopter. It leaves the valley within the hour."
+  },
+  "par": 120,
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 33.5 } },
+    { "specialist": "sapper", "start": { "level": 0, "x": 3.5, "y": 34 } }
+  ],
+  "levels": [
+    {
+      "rooms": [{ "name": "sun temple", "shape": { "x": 19, "y": 2, "width": 9, "height": 6 }, "floor": "tile" }],
+      "surfaces": [
+        { "kind": "dirt", "shape": { "x": 10, "y": 10, "width": 30, "height": 7 } },
+        { "kind": "dirt", "shape": { "x": 18, "y": 24, "width": 22, "height": 7 } }
+      ],
+      "walls": [
+        { "from": [10, 10], "to": [28, 10] },
+        { "from": [32, 10], "to": [40, 10] },
+        { "from": [10, 17], "to": [20, 17] },
+        { "from": [24, 17], "to": [40, 17] },
+        { "from": [10, 24], "to": [30, 24] },
+        { "from": [34, 24], "to": [40, 24] }
+      ],
+      "doors": [{ "from": [22, 8], "to": [24, 8] }, { "from": [28, 4], "to": [28, 5.5] }],
+      "furniture": [
+        { "model": "ruin", "x": 14, "y": 12.5, "turn": 0 },
+        { "model": "ruin", "x": 35, "y": 12.5, "turn": 0 },
+        { "model": "ruin", "x": 15, "y": 20, "turn": 0 },
+        { "model": "ruin", "x": 28, "y": 20, "turn": 0 },
+        { "model": "ruin", "x": 36, "y": 21, "turn": 1 },
+        { "model": "ruin", "x": 13, "y": 27, "turn": 0 },
+        { "model": "idol", "x": 25, "y": 13.5, "turn": 0 },
+        { "model": "idol", "x": 32, "y": 20.5, "turn": 0 },
+        { "model": "llama", "x": 21, "y": 21, "turn": 0 },
+        { "model": "llama", "x": 38, "y": 27, "turn": 0 },
+        { "model": "llama", "x": 16, "y": 31, "turn": 0 },
+        { "model": "tent", "x": 26, "y": 28, "turn": 0 },
+        { "model": "crate-stack", "x": 31, "y": 27, "turn": 0 },
+        { "model": "helipad", "x": 36, "y": 29.5, "turn": 0 },
+        { "model": "helicopter", "x": 36, "y": 29.3, "turn": 0 },
+        { "model": "big-rock", "x": 5, "y": 14, "turn": 0 },
+        { "model": "big-rock", "x": 44, "y": 20, "turn": 0 },
+        { "model": "column", "x": 18, "y": 10.8, "turn": 0 },
+        { "model": "column", "x": 30, "y": 3.5, "turn": 0 },
+        { "model": "statue", "x": 33, "y": 5, "turn": 0 },
+        { "model": "column", "x": 20.05, "y": 2.6, "turn": 0 },
+        { "model": "jars", "x": 21.4, "y": 2.5, "turn": 0 },
+        { "model": "jars", "x": 26, "y": 2.5, "turn": 0 },
+        { "model": "column", "x": 27.4, "y": 7.2, "turn": 1 },
+        { "model": "stone-lantern", "x": 19.5, "y": 4.55, "turn": 3 },
+        { "model": "column", "x": 19.6, "y": 5.45, "turn": 3 },
+        { "model": "jars", "x": 19.5, "y": 6.8, "turn": 3 },
+        { "model": "column", "x": 22, "y": 4.5, "turn": 0 },
+        { "model": "bush", "x": 24.5, "y": 31, "turn": 2 },
+        { "model": "bush", "x": 13.5, "y": 30.5, "turn": 3 },
+        { "model": "bush", "x": 3, "y": 19, "turn": 3 },
+        { "model": "bush", "x": 6.5, "y": 32, "turn": 3 },
+        { "model": "bush", "x": 32, "y": 33, "turn": 0 },
+        { "model": "bush", "x": 15.5, "y": 34.5, "turn": 2 },
+        { "model": "bush", "x": 29, "y": 34, "turn": 2 },
+        { "model": "bush", "x": 36, "y": 5, "turn": 1 },
+        { "model": "bush", "x": 24, "y": 18.5, "turn": 1 },
+        { "model": "bush", "x": 35, "y": 3, "turn": 2 },
+        { "model": "bush", "x": 29, "y": 12.5, "turn": 0 },
+        { "model": "bush", "x": 16, "y": 26.5, "turn": 1 },
+        { "model": "bush", "x": 29.5, "y": 30, "turn": 2 },
+        { "model": "bush", "x": 10, "y": 30.5, "turn": 3 },
+        { "model": "rock", "x": 31.5, "y": 1, "turn": 0 },
+        { "model": "rock", "x": 46, "y": 16.5, "turn": 2 },
+        { "model": "rock", "x": 40, "y": 20, "turn": 3 },
+        { "model": "rock", "x": 40, "y": 2.5, "turn": 1 },
+        { "model": "rock", "x": 38.5, "y": 22, "turn": 1 },
+        { "model": "rock", "x": 4, "y": 11, "turn": 3 },
+        { "model": "rock", "x": 41, "y": 32.5, "turn": 3 },
+        { "model": "rock", "x": 2.5, "y": 27.5, "turn": 3 },
+        { "model": "rock", "x": 22, "y": 17.5, "turn": 2 },
+        { "model": "rock", "x": 46.5, "y": 32, "turn": 1 },
+        { "model": "rock", "x": 10.5, "y": 14, "turn": 0 },
+        { "model": "rock", "x": 44.5, "y": 26.5, "turn": 1 },
+        { "model": "llama", "x": 32.5, "y": 23.5, "turn": 2 },
+        { "model": "llama", "x": 30, "y": 10, "turn": 2 },
+        { "model": "llama", "x": 26.5, "y": 33, "turn": 3 },
+        { "model": "llama", "x": 47, "y": 3.5, "turn": 0 },
+        { "model": "cactus", "x": 5.5, "y": 26, "turn": 2 },
+        { "model": "cactus", "x": 39.5, "y": 30.5, "turn": 2 },
+        { "model": "cactus", "x": 13, "y": 1.5, "turn": 3 },
+        { "model": "cactus", "x": 3, "y": 22.5, "turn": 1 },
+        { "model": "ruin", "x": 21.5, "y": 34, "turn": 1 },
+        { "model": "ruin", "x": 36.5, "y": 8.5, "turn": 2 },
+        { "model": "ruin", "x": 32, "y": 12.5, "turn": 1 },
+        { "model": "tree", "x": 2, "y": 9.5, "turn": 1 },
+        { "model": "tree", "x": 44.5, "y": 11.5, "turn": 0 },
+        { "model": "tree", "x": 6.5, "y": 34, "turn": 2 },
+        { "model": "tree", "x": 12.5, "y": 4.5, "turn": 3 },
+        { "model": "tree", "x": 35.5, "y": 25.5, "turn": 1 }
+      ]
+    }
+  ],
+  "guards": [
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 13, "y": 14.8, "wait": 2 }, { "level": 0, "x": 37, "y": 14.8, "wait": 2 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 38, "y": 19.5, "wait": 2 }, { "level": 0, "x": 12, "y": 22, "wait": 2 }],
+      "followers": 0
+    },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 23, "y": 9.2, "wait": 0, "facing": 90 }], "followers": 0 },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 22, "y": 30, "wait": 2 }, { "level": 0, "x": 33, "y": 25.8, "wait": 2 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 7, "y": 28, "wait": 2 }, { "level": 0, "x": 7, "y": 6, "wait": 2 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 43, "y": 6, "wait": 2 }, { "level": 0, "x": 43, "y": 30, "wait": 2 }],
+      "followers": 0
+    },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 30, "y": 32.5, "wait": 0, "facing": 270 }], "followers": 0 }
+  ],
+  "alarms": [{ "level": 0, "x": 29, "y": 25.8 }],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Reprendre le masque d’or", "en": "Take the gold mask back" },
+      "optional": false,
+      "item": "mask",
+      "at": { "level": 0, "x": 24, "y": 3.5 }
+    },
+    {
+      "kind": "destroy",
+      "name": { "fr": "Couper leur éclairage", "en": "Cut their lighting" },
+      "optional": true,
+      "target": { "level": 0, "x": 22, "y": 27, "model": "generator", "turn": 0 }
+    },
+    { "kind": "quiet", "name": { "fr": "Aucune alarme", "en": "No alarm" }, "optional": true }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 1, "y": 1, "width": 4.5, "height": 4.5 } }
+}

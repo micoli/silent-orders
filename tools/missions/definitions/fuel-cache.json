@@ -1,0 +1,85 @@
+{
+  "id": "fuel-cache",
+  "name": { "fr": "Le bivouac de la colonne", "en": "The column’s bivouac" },
+  "era": "1943",
+  "ground": "sand",
+  "light": "night",
+  "width": 44,
+  "height": 30,
+  "briefing": {
+    "fr": "Fezzan, 1943. Une colonne dort autour de ses citernes, à cent kilomètres de tout. Laisse-la à pied.",
+    "en": "Fezzan, 1943. A column sleeps around its tankers, a hundred kilometres from anywhere. Leave it on foot."
+  },
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 27 } },
+    { "specialist": "sapper", "start": { "level": 0, "x": 3.5, "y": 27.5 } }
+  ],
+  "levels": [
+    {
+      "furniture": [
+        { "model": "half-track", "x": 14, "y": 8 },
+        { "model": "half-track", "x": 18, "y": 7, "turn": 1 },
+        { "model": "half-track", "x": 31, "y": 22 },
+        { "model": "tent", "x": 24, "y": 6 },
+        { "model": "tent", "x": 30, "y": 8, "turn": 1 },
+        { "model": "tent", "x": 16, "y": 21, "turn": 1 },
+        { "model": "stove", "x": 23, "y": 15 },
+        { "model": "crate", "x": 24.5, "y": 13 },
+        { "model": "crate", "x": 21, "y": 16 },
+        { "model": "motorcycle", "x": 20, "y": 11 },
+        { "model": "motorcycle", "x": 21.5, "y": 11 },
+        { "model": "jeep", "x": 32, "y": 14, "turn": 1 },
+        { "model": "fuel-drums", "x": 28, "y": 18 },
+        { "model": "radio", "x": 27, "y": 11 },
+        { "model": "big-rock", "x": 7, "y": 13 },
+        { "model": "big-rock", "x": 37, "y": 8 },
+        { "model": "big-rock", "x": 36, "y": 26 },
+        { "model": "sandbags", "x": 12, "y": 14, "turn": 1 },
+        { "model": "sandbags", "x": 34, "y": 18, "turn": 1 }
+      ],
+      "scatter": [
+        { "model": "rock", "count": 12 },
+        { "model": "cactus", "count": 8 },
+        { "model": "bush", "count": 4 },
+        { "model": "big-rock", "count": 2 },
+        { "model": "dead-tree", "count": 4 },
+        { "model": "crate", "count": 3 }
+      ]
+    }
+  ],
+  "guards": [
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 10, "y": 5, "wait": 2 },
+        { "level": 0, "x": 10, "y": 24, "wait": 2 },
+        { "level": 0, "x": 22, "y": 25.5, "wait": 2 }
+      ]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 36, "y": 22, "wait": 2 },
+        { "level": 0, "x": 35, "y": 5, "wait": 2 },
+        { "level": 0, "x": 22, "y": 3, "wait": 2 }
+      ]
+    },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 25, "y": 17, "wait": 0, "facing": 180 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 16, "y": 14.5, "wait": 3 }, { "level": 0, "x": 30, "y": 15.5, "wait": 3 }] }
+  ],
+  "alarms": [{ "level": 0, "x": 26, "y": 13.5 }],
+  "objectives": [
+    {
+      "kind": "destroy",
+      "name": { "fr": "Faire sauter la première citerne", "en": "Blow up the first tanker" },
+      "target": { "level": 0, "x": 22.5, "y": 20.5, "model": "tanker-truck", "turn": 1 }
+    },
+    {
+      "kind": "destroy",
+      "name": { "fr": "Faire sauter la seconde citerne", "en": "Blow up the second tanker" },
+      "target": { "level": 0, "x": 18, "y": 11, "model": "tanker-truck" }
+    }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 39, "y": 1.5, "width": 4, "height": 4 } },
+  "walkthrough": [{ "who": "sapper", "charge": 0 }, { "who": "sapper", "charge": 1 }]
+}

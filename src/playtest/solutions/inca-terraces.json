@@ -1,0 +1,13 @@
+[
+  { "tick": 12, "who": "infiltrator", "command": { "do": "walk", "to": { "level": 0, "x": 6.06, "y": 30.35 }, "running": false } },
+  { "tick": 65, "who": "infiltrator", "command": { "do": "walk", "to": { "level": 0, "x": 9.48, "y": 26.08 }, "running": false } },
+  { "tick": 124, "who": "infiltrator", "command": { "do": "walk", "to": { "level": 0, "x": 19.45, "y": 11.49 }, "running": false } },
+  { "tick": 309, "who": "infiltrator", "command": { "do": "walk", "to": { "level": 0, "x": 25.03, "y": 3.98 }, "running": false } },
+  { "tick": 463, "who": "sapper", "command": { "do": "crawl" } },
+  { "tick": 478, "who": "infiltrator", "command": { "do": "take", "target": { "objective": 0 } } },
+  { "tick": 500, "who": "infiltrator", "command": { "do": "walk", "to": { "level": 0, "x": 20.61, "y": 1.37 }, "running": false } },
+  { "tick": 632, "who": "infiltrator", "command": { "do": "walk", "to": { "level": 0, "x": 2.39, "y": 2.4 }, "running": false } },
+  { "tick": 797, "who": "sapper", "command": { "do": "crawl" } },
+  { "tick": 807, "who": "infiltrator", "command": { "do": "crawl" } },
+  { "tick": 816, "who": "sapper", "command": { "do": "walk", "to": { "level": 0, "x": 2.57, "y": 4.9 }, "running": false } }
+]

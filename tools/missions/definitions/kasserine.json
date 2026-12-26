@@ -1,0 +1,77 @@
+{
+  "id": "kasserine",
+  "name": { "fr": "La passe de Kasserine", "en": "The Kasserine pass" },
+  "era": "1943",
+  "ground": "dirt",
+  "light": "dusk",
+  "width": 50,
+  "height": 32,
+  "briefing": {
+    "fr": "Kasserine, 1943. Deux canons tiennent le défilé et la colonne alliée attend en bas. Les rochers montent presque jusqu’aux pièces.",
+    "en": "Kasserine, 1943. Two guns hold the defile while the Allied column waits below. The rocks climb almost to the pieces."
+  },
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 29 } },
+    { "specialist": "sapper", "start": { "level": 0, "x": 3.5, "y": 29.5 } }
+  ],
+  "levels": [
+    {
+      "surfaces": [{ "kind": "road", "shape": { "x": 0, "y": 14, "width": 50, "height": 4 } }],
+      "furniture": [
+        { "model": "big-rock", "x": 10, "y": 6 },
+        { "model": "big-rock", "x": 14, "y": 5, "turn": 1 },
+        { "model": "big-rock", "x": 22, "y": 4 },
+        { "model": "big-rock", "x": 29, "y": 5 },
+        { "model": "big-rock", "x": 37, "y": 4, "turn": 1 },
+        { "model": "big-rock", "x": 9, "y": 25 },
+        { "model": "big-rock", "x": 17, "y": 27, "turn": 1 },
+        { "model": "big-rock", "x": 24, "y": 25 },
+        { "model": "big-rock", "x": 33, "y": 26 },
+        { "model": "big-rock", "x": 41, "y": 27, "turn": 1 },
+        { "model": "sandbags", "x": 28, "y": 11 },
+        { "model": "sandbags", "x": 36, "y": 11 },
+        { "model": "sandbags", "x": 28, "y": 21 },
+        { "model": "sandbags", "x": 36, "y": 21 },
+        { "model": "half-track", "x": 43, "y": 10, "turn": 1 },
+        { "model": "tent", "x": 42, "y": 21 },
+        { "model": "ammo-crate", "x": 30, "y": 8 },
+        { "model": "ammo-crate", "x": 35, "y": 24 },
+        { "model": "hedgehog", "x": 20, "y": 13 },
+        { "model": "hedgehog", "x": 21, "y": 19 },
+        { "model": "truck", "x": 45, "y": 16, "turn": 1 },
+        { "model": "tank", "x": 26, "y": 16, "turn": 1 }
+      ],
+      "scatter": [
+        { "model": "rock", "count": 14 },
+        { "model": "cactus", "count": 8 },
+        { "model": "big-rock", "count": 4 },
+        { "model": "dead-tree", "count": 6 },
+        { "model": "bush", "count": 6 },
+        { "model": "crate", "count": 3 }
+      ]
+    }
+  ],
+  "guards": [
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 6, "y": 16, "wait": 2 }, { "level": 0, "x": 40, "y": 16.5, "wait": 3 }] },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 28, "y": 9.5, "wait": 0, "facing": 180 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 38, "y": 8, "wait": 3 }, { "level": 0, "x": 24, "y": 8, "wait": 3 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 39, "y": 23, "wait": 2 }, { "level": 0, "x": 25, "y": 23, "wait": 2 }] },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 46, "y": 20, "wait": 0, "facing": 180 }] }
+  ],
+  "alarms": [{ "level": 0, "x": 40, "y": 12.5 }],
+  "reinforcements": { "entry": { "level": 0, "x": 49, "y": 16 }, "count": 3 },
+  "objectives": [
+    {
+      "kind": "destroy",
+      "name": { "fr": "Détruire le canon nord", "en": "Destroy the northern gun" },
+      "target": { "level": 0, "x": 32, "y": 9, "model": "field-gun" }
+    },
+    {
+      "kind": "destroy",
+      "name": { "fr": "Détruire le canon sud", "en": "Destroy the southern gun" },
+      "target": { "level": 0, "x": 32, "y": 22.5, "model": "field-gun" }
+    }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 1, "y": 2, "width": 4, "height": 4 } },
+  "walkthrough": [{ "who": "sapper", "charge": 1 }, { "who": "sapper", "charge": 0 }]
+}

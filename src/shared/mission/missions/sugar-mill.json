@@ -1,0 +1,164 @@
+{
+  "format": 1,
+  "id": "sugar-mill",
+  "name": { "fr": "La sucrerie", "en": "The sugar mill" },
+  "era": "cold-war",
+  "ground": "grass",
+  "light": "dusk",
+  "width": 50,
+  "height": 34,
+  "rank": 31,
+  "briefing": {
+    "fr": "Matanzas, 1960. Un saboteur a caché son émetteur parmi les cannes. Trouve la cache avant que les coupeurs ne reviennent.",
+    "en": "Matanzas, 1960. A saboteur hid his transmitter among the canes. Find the cache before the cutters return."
+  },
+  "par": 180,
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 1.5, "y": 32 } },
+    { "specialist": "sapper", "start": { "level": 0, "x": 3, "y": 32.5 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "name": "mill", "shape": { "x": 27, "y": 5, "width": 12, "height": 8 }, "floor": "concrete" },
+        { "name": "weigh house", "shape": { "x": 41, "y": 22, "width": 6, "height": 6 }, "floor": "wood" }
+      ],
+      "surfaces": [
+        { "kind": "road", "shape": { "x": 0, "y": 17, "width": 50, "height": 3 } },
+        { "kind": "dirt", "shape": { "x": 24, "y": 4, "width": 22, "height": 12 } }
+      ],
+      "doors": [{ "from": [31, 13], "to": [33, 13] }, { "from": [39, 8], "to": [39, 9.5] }, { "from": [41, 24], "to": [41, 25.5] }],
+      "furniture": [
+        { "model": "sugar-cane", "x": 3, "y": 3, "turn": 0 },
+        { "model": "sugar-cane", "x": 3, "y": 6, "turn": 0 },
+        { "model": "sugar-cane", "x": 3, "y": 9, "turn": 0 },
+        { "model": "sugar-cane", "x": 3, "y": 12, "turn": 0 },
+        { "model": "sugar-cane", "x": 11, "y": 23, "turn": 0 },
+        { "model": "sugar-cane", "x": 11, "y": 26, "turn": 0 },
+        { "model": "sugar-cane", "x": 11, "y": 29, "turn": 0 },
+        { "model": "sugar-cane", "x": 7, "y": 3, "turn": 0 },
+        { "model": "sugar-cane", "x": 7, "y": 6, "turn": 0 },
+        { "model": "sugar-cane", "x": 7, "y": 9, "turn": 0 },
+        { "model": "sugar-cane", "x": 7, "y": 12, "turn": 0 },
+        { "model": "sugar-cane", "x": 15, "y": 23, "turn": 0 },
+        { "model": "sugar-cane", "x": 15, "y": 26, "turn": 0 },
+        { "model": "sugar-cane", "x": 15, "y": 29, "turn": 0 },
+        { "model": "sugar-cane", "x": 11, "y": 3, "turn": 0 },
+        { "model": "sugar-cane", "x": 11, "y": 6, "turn": 0 },
+        { "model": "sugar-cane", "x": 11, "y": 9, "turn": 0 },
+        { "model": "sugar-cane", "x": 11, "y": 12, "turn": 0 },
+        { "model": "sugar-cane", "x": 19, "y": 23, "turn": 0 },
+        { "model": "sugar-cane", "x": 19, "y": 26, "turn": 0 },
+        { "model": "sugar-cane", "x": 19, "y": 29, "turn": 0 },
+        { "model": "sugar-cane", "x": 15, "y": 3, "turn": 0 },
+        { "model": "sugar-cane", "x": 15, "y": 6, "turn": 0 },
+        { "model": "sugar-cane", "x": 15, "y": 9, "turn": 0 },
+        { "model": "sugar-cane", "x": 15, "y": 12, "turn": 0 },
+        { "model": "sugar-cane", "x": 23, "y": 23, "turn": 0 },
+        { "model": "sugar-cane", "x": 23, "y": 26, "turn": 0 },
+        { "model": "sugar-cane", "x": 23, "y": 29, "turn": 0 },
+        { "model": "sugar-cane", "x": 19, "y": 3, "turn": 0 },
+        { "model": "sugar-cane", "x": 19, "y": 6, "turn": 0 },
+        { "model": "sugar-cane", "x": 19, "y": 9, "turn": 0 },
+        { "model": "sugar-cane", "x": 19, "y": 12, "turn": 0 },
+        { "model": "sugar-cane", "x": 27, "y": 23, "turn": 0 },
+        { "model": "sugar-cane", "x": 27, "y": 26, "turn": 0 },
+        { "model": "sugar-cane", "x": 27, "y": 29, "turn": 0 },
+        { "model": "silo", "x": 43, "y": 6.5, "turn": 0 },
+        { "model": "chimney", "x": 24.5, "y": 7, "turn": 0 },
+        { "model": "tractor", "x": 20, "y": 21, "turn": 1 },
+        { "model": "truck", "x": 34, "y": 18.5, "turn": 1 },
+        { "model": "wagon", "x": 33, "y": 23, "turn": 0 },
+        { "model": "vat", "x": 36, "y": 10.5, "turn": 0 },
+        { "model": "sacks", "x": 26, "y": 15, "turn": 0 },
+        { "model": "barrels", "x": 40, "y": 15, "turn": 0 },
+        { "model": "pipes", "x": 29.8, "y": 5.55, "turn": 0 },
+        { "model": "pipes", "x": 35.5, "y": 5.55, "turn": 0 },
+        { "model": "cable-reel", "x": 37.85, "y": 5.65, "turn": 0 },
+        { "model": "gas-bottles", "x": 27.3, "y": 6.15, "turn": 3 },
+        { "model": "workbench", "x": 27.55, "y": 8.5, "turn": 3 },
+        { "model": "machine", "x": 30, "y": 8.5, "turn": 0 },
+        { "model": "pallet", "x": 32.5, "y": 10.5, "turn": 1 },
+        { "model": "machine", "x": 32.5, "y": 8, "turn": 1 },
+        { "model": "lockers", "x": 46.6, "y": 26.1, "turn": 1 },
+        { "model": "board", "x": 42.5, "y": 27.7, "turn": 2 },
+        { "model": "plant", "x": 45.2, "y": 27.6, "turn": 2 },
+        { "model": "desk", "x": 44, "y": 24.5, "turn": 0 },
+        { "model": "palm", "x": 40.5, "y": 13, "turn": 3 },
+        { "model": "palm", "x": 38.5, "y": 1, "turn": 0 },
+        { "model": "palm", "x": 2.5, "y": 26.5, "turn": 3 },
+        { "model": "palm", "x": 11.5, "y": 14, "turn": 1 },
+        { "model": "palm", "x": 42, "y": 33, "turn": 3 },
+        { "model": "palm", "x": 48.5, "y": 24.5, "turn": 0 },
+        { "model": "palm", "x": 4.5, "y": 14, "turn": 3 },
+        { "model": "palm", "x": 37, "y": 26, "turn": 2 },
+        { "model": "bush", "x": 49, "y": 22.5, "turn": 0 },
+        { "model": "bush", "x": 27, "y": 32.5, "turn": 2 },
+        { "model": "bush", "x": 2.5, "y": 15.5, "turn": 0 },
+        { "model": "bush", "x": 34, "y": 33, "turn": 3 },
+        { "model": "bush", "x": 41, "y": 1, "turn": 0 },
+        { "model": "bush", "x": 48.5, "y": 7.5, "turn": 0 },
+        { "model": "crate", "x": 4, "y": 25, "turn": 0 },
+        { "model": "crate", "x": 37.5, "y": 14.5, "turn": 2 },
+        { "model": "crate", "x": 6.5, "y": 30.5, "turn": 1 },
+        { "model": "crate", "x": 48.5, "y": 1.5, "turn": 1 },
+        { "model": "sacks", "x": 32.5, "y": 31, "turn": 3 },
+        { "model": "sacks", "x": 39, "y": 32.5, "turn": 1 },
+        { "model": "sacks", "x": 37.5, "y": 28.5, "turn": 0 },
+        { "model": "sacks", "x": 30.5, "y": 26, "turn": 3 },
+        { "model": "hay", "x": 34.5, "y": 27.5, "turn": 3 },
+        { "model": "hay", "x": 48.5, "y": 11, "turn": 1 },
+        { "model": "hay", "x": 39.5, "y": 3, "turn": 0 },
+        { "model": "rock", "x": 24, "y": 12.5, "turn": 2 },
+        { "model": "rock", "x": 5.5, "y": 33, "turn": 3 },
+        { "model": "rock", "x": 43, "y": 13.5, "turn": 3 }
+      ]
+    }
+  ],
+  "guards": [
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 5, "y": 16, "wait": 2 }, { "level": 0, "x": 45, "y": 16, "wait": 2 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 22.5, "y": 3, "wait": 2 }, { "level": 0, "x": 22.5, "y": 15, "wait": 2 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 45, "y": 20.8, "wait": 2 }, { "level": 0, "x": 8, "y": 20.8, "wait": 2 }],
+      "followers": 0
+    },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 30, "y": 15, "wait": 0, "facing": 180 }], "followers": 0 },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 29, "y": 31, "wait": 3 }, { "level": 0, "x": 9, "y": 31, "wait": 3 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 41.5, "y": 12, "wait": 3 }, { "level": 0, "x": 41.5, "y": 4, "wait": 3 }],
+      "followers": 0
+    }
+  ],
+  "alarms": [{ "level": 0, "x": 34.5, "y": 14.3 }],
+  "objectives": [
+    {
+      "kind": "destroy",
+      "name": { "fr": "Détruire l’émetteur", "en": "Destroy the transmitter" },
+      "optional": false,
+      "target": { "level": 0, "x": 29.5, "y": 11, "model": "radio", "turn": 0 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre le registre des pesées", "en": "Take the weighing ledger" },
+      "optional": true,
+      "item": "documents",
+      "at": { "level": 0, "x": 45.8, "y": 23 }
+    },
+    { "kind": "quiet", "name": { "fr": "Aucune alarme", "en": "No alarm" }, "optional": true }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 45.5, "y": 29.5, "width": 4, "height": 4 } }
+}

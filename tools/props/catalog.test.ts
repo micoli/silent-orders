@@ -17,7 +17,7 @@ const extent = (name: string, axis: 0 | 1 | 2) => {
   return [Math.min(...values), Math.max(...values)] as const
 }
 // Those whose arms, blades, leaves or roof reach over people.
-const OVERHANGING = ['crane', 'flag', 'missile', 'radar', 'helicopter', 'drone', 'tank', 'field-gun', 'satellite-dish', 'tree', 'pine', 'snowy-pine', 'dead-tree', 'palm', 'lamppost', 'camera', 'signpost', 'antenna', 'hut', 'cottage', 'market', 'rails', 'graves'] // biome-ignore format: a list
+const OVERHANGING = ['crane', 'flag', 'missile', 'radar', 'helicopter', 'drone', 'tank', 'field-gun', 'satellite-dish', 'tree', 'pine', 'snowy-pine', 'dead-tree', 'palm', 'lamppost', 'camera', 'signpost', 'antenna', 'hut', 'cottage', 'market', 'rails', 'graves', 'fighter', 'jet', 'cargo-plane', 'excavator', 'robot-arm', 'baobab', 'acacia', 'jungle-tree', 'banana-tree', 'bamboo', 'round-hut', 'cafe-table'] // biome-ignore format: a list
 
 describe('the catalogue', () => {
   it('lists every furniture model, and no other', () => {

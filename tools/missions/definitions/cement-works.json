@@ -1,0 +1,100 @@
+{
+  "id": "cement-works",
+  "name": { "fr": "La cimenterie", "en": "The cement works" },
+  "era": "2020s",
+  "ground": "dirt",
+  "light": "day",
+  "width": 52,
+  "height": 34,
+  "briefing": {
+    "fr": "La cimenterie finance une milice à la frontière. Prends les virements, puis laisse le broyeur en morceaux.",
+    "en": "The cement works funds a militia at the border. Take the transfers, then leave the mill in pieces."
+  },
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 32.5 } },
+    { "specialist": "sapper", "start": { "level": 0, "x": 3.5, "y": 33 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "type": "factory", "name": "mill house", "shape": { "x": 14, "y": 9, "width": 10, "height": 7 } },
+        { "type": "modern", "name": "accounts", "shape": { "x": 33, "y": 18, "width": 8, "height": 6 } }
+      ],
+      "surfaces": [
+        { "kind": "road", "shape": { "x": 0, "y": 27, "width": 52, "height": 4 } },
+        { "kind": "concrete", "shape": { "x": 12, "y": 7, "width": 32, "height": 18 } }
+      ],
+      "doors": [
+        { "from": [18, 16], "to": [20, 16] },
+        { "from": [24, 12], "to": [24, 13.5] },
+        { "from": [36, 18], "to": [37.5, 18] },
+        { "from": [33, 20], "to": [33, 21.5] },
+        { "from": [14, 11], "to": [14, 12.5] }
+      ],
+      "furniture": [
+        { "model": "silo", "x": 28, "y": 9 },
+        { "model": "silo", "x": 32, "y": 9 },
+        { "model": "silo", "x": 36, "y": 9 },
+        { "model": "silo", "x": 40, "y": 9 },
+        { "model": "conveyor", "x": 28, "y": 13.5 },
+        { "model": "conveyor", "x": 33.5, "y": 13.5 },
+        { "model": "cement-mixer", "x": 17, "y": 21, "turn": 1 },
+        { "model": "cement-mixer", "x": 26, "y": 21.5, "turn": 1 },
+        { "model": "dump-truck", "x": 40, "y": 14.5, "turn": 1 },
+        { "model": "chimney", "x": 11, "y": 6 },
+        { "model": "scrap-heap", "x": 8, "y": 14 },
+        { "model": "bulldozer", "x": 8, "y": 20 },
+        { "model": "sacks", "x": 25, "y": 17.5 },
+        { "model": "sacks", "x": 27, "y": 17.5 },
+        { "model": "pallet", "x": 29, "y": 24 },
+        { "model": "big-rock", "x": 5, "y": 9 },
+        { "model": "big-rock", "x": 47, "y": 12 },
+        { "model": "excavator", "x": 47, "y": 20 }
+      ],
+      "scatter": [
+        { "model": "sacks", "count": 7 },
+        { "model": "rock", "count": 7 },
+        { "model": "pallet", "count": 5 },
+        { "model": "crate", "count": 4 },
+        { "model": "traffic-cone", "count": 4 },
+        { "model": "bush", "count": 5 },
+        { "model": "barrels", "count": 3 }
+      ]
+    }
+  ],
+  "guards": [
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 13, "y": 18.5, "wait": 2 }, { "level": 0, "x": 42.5, "y": 16.3, "wait": 2 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 5, "y": 25.7, "wait": 2 }, { "level": 0, "x": 48, "y": 25.7, "wait": 2 }] },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 31.5, "y": 19, "wait": 0, "facing": 180 }] },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 26, "y": 7, "wait": 2 },
+        { "level": 0, "x": 43.5, "y": 6.5, "wait": 2 },
+        { "level": 0, "x": 43.5, "y": 13, "wait": 2 }
+      ]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 21.5, "y": 14.5, "wait": 3 }, { "level": 0, "x": 16, "y": 11, "wait": 3 }] },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 38, "y": 21, "wait": 5, "facing": 180 }, { "level": 0, "x": 38.5, "y": 17, "wait": 5, "facing": 270 }]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 9.5, "y": 23, "wait": 2 }, { "level": 0, "x": 9.5, "y": 3.5, "wait": 2 }] }
+  ],
+  "alarms": [{ "level": 0, "x": 32, "y": 17.3 }],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre les virements", "en": "Take the transfers" },
+      "item": "documents",
+      "at": { "level": 0, "x": 39.8, "y": 19.2 }
+    },
+    {
+      "kind": "destroy",
+      "name": { "fr": "Détruire le broyeur", "en": "Destroy the mill" },
+      "target": { "level": 0, "x": 19, "y": 11.8, "model": "machine" }
+    }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 1, "y": 1, "width": 4.5, "height": 4.5 } },
+  "walkthrough": [{ "who": "infiltrator", "take": 0 }, { "who": "sapper", "charge": 1 }]
+}

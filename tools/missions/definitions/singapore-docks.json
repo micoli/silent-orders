@@ -1,0 +1,86 @@
+{
+  "id": "singapore-docks",
+  "name": { "fr": "Les docks de Singapour", "en": "The Singapore docks" },
+  "era": "1943",
+  "ground": "concrete",
+  "light": "night",
+  "width": 52,
+  "height": 34,
+  "briefing": {
+    "fr": "Singapour, 1943. Des médicaments saisis dorment dans le hangar 3. À l’hôpital du camp, chaque caisse compte.",
+    "en": "Singapore, 1943. Seized medicine lies in shed 3. At the camp hospital, every box counts."
+  },
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 1.5 } },
+    { "specialist": "spy", "start": { "level": 0, "x": 3.5, "y": 1.5 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "type": "store", "name": "shed 1", "shape": { "x": 5, "y": 12, "width": 10, "height": 8 } },
+        { "type": "store", "name": "shed 2", "shape": { "x": 20, "y": 12, "width": 10, "height": 8 } },
+        { "type": "store", "name": "shed 3", "shape": { "x": 35, "y": 12, "width": 10, "height": 8 } }
+      ],
+      "surfaces": [
+        { "kind": "water", "shape": { "x": 0, "y": 26, "width": 52, "height": 8 } },
+        { "kind": "road", "shape": { "x": 0, "y": 3, "width": 52, "height": 4 } }
+      ],
+      "doors": [
+        { "from": [9, 12], "to": [11, 12] },
+        { "from": [24, 20], "to": [26, 20] },
+        { "from": [35, 15], "to": [35, 16.5] },
+        { "from": [40, 20], "to": [41.5, 20] },
+        { "from": [20, 15], "to": [20, 16.5] }
+      ],
+      "furniture": [
+        { "model": "freighter", "x": 30, "y": 29.5, "turn": 1 },
+        { "model": "crane", "x": 18, "y": 23, "turn": 2 },
+        { "model": "crane", "x": 42, "y": 23, "turn": 2 },
+        { "model": "crate-stack", "x": 33, "y": 10, "turn": 1 },
+        { "model": "crate-stack", "x": 17.5, "y": 11 },
+        { "model": "pallet", "x": 32, "y": 22 },
+        { "model": "pallet", "x": 28, "y": 22.5 },
+        { "model": "truck", "x": 13, "y": 5, "turn": 1 },
+        { "model": "rickshaw", "x": 26, "y": 9 },
+        { "model": "bus", "x": 40, "y": 5, "turn": 1 },
+        { "model": "lamppost", "x": 17, "y": 8 },
+        { "model": "lamppost", "x": 33, "y": 8 },
+        { "model": "lamppost", "x": 47, "y": 22 },
+        { "model": "sampan", "x": 10, "y": 28, "turn": 1 },
+        { "model": "sacks", "x": 47, "y": 14, "turn": 1 },
+        { "model": "barrels", "x": 8, "y": 22 }
+      ],
+      "scatter": [
+        { "model": "crate", "count": 8 },
+        { "model": "pallet", "count": 5 },
+        { "model": "barrels", "count": 4 },
+        { "model": "crate-stack", "count": 3 },
+        { "model": "palm", "count": 4 },
+        { "model": "sacks", "count": 4 }
+      ]
+    }
+  ],
+  "guards": [
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 4, "y": 22.5, "wait": 2 }, { "level": 0, "x": 48, "y": 22, "wait": 2 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 48, "y": 10, "wait": 2 }, { "level": 0, "x": 5, "y": 10, "wait": 2 }] },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 32.5, "y": 13, "wait": 0, "facing": 90 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 17.5, "y": 13.5, "wait": 3 }, { "level": 0, "x": 17.5, "y": 20, "wait": 3 }] },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 38, "y": 14, "wait": 4, "facing": 90 }, { "level": 0, "x": 43, "y": 18, "wait": 4, "facing": 270 }]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 47, "y": 12, "wait": 2 }, { "level": 0, "x": 47, "y": 24, "wait": 2 }] }
+  ],
+  "alarms": [{ "level": 0, "x": 31.5, "y": 21 }],
+  "reinforcements": { "entry": { "level": 0, "x": 1, "y": 8 }, "count": 3 },
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre les médicaments", "en": "Take the medicine" },
+      "item": "medicine",
+      "at": { "level": 0, "x": 43, "y": 13.8 }
+    }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 1, "y": 21, "width": 3, "height": 4 } },
+  "walkthrough": [{ "who": "infiltrator", "take": 0 }]
+}

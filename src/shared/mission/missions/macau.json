@@ -1,0 +1,160 @@
+{
+  "format": 1,
+  "id": "macau",
+  "name": { "fr": "La nuit de Macao", "en": "The Macau night" },
+  "era": "cold-war",
+  "ground": "concrete",
+  "light": "night",
+  "width": 46,
+  "height": 34,
+  "rank": 35,
+  "briefing": {
+    "fr": "Macao, 1966. L’or arrive par jonque et repart en lingots neufs. Le changeur garde ses comptes près de la table de jeu.",
+    "en": "Macau, 1966. Gold comes by junk and leaves as new ingots. The money changer keeps his accounts near the gaming table."
+  },
+  "par": 120,
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 32 } },
+    { "specialist": "spy", "start": { "level": 0, "x": 3.5, "y": 32.5 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "name": "gaming house", "shape": { "x": 13, "y": 11, "width": 11, "height": 9 }, "floor": "carpet" },
+        { "name": "money changer", "shape": { "x": 24, "y": 11, "width": 8, "height": 9 }, "floor": "tile" },
+        { "name": "tavern", "shape": { "x": 36, "y": 14, "width": 7, "height": 7 }, "floor": "wood" }
+      ],
+      "surfaces": [
+        { "kind": "water", "shape": { "x": 0, "y": 0, "width": 46, "height": 5 } },
+        { "kind": "water", "shape": { "x": 0, "y": 5, "width": 31, "height": 1 } },
+        { "kind": "water", "shape": { "x": 34, "y": 5, "width": 12, "height": 1 } },
+        { "kind": "wood", "shape": { "x": 31, "y": 5, "width": 3, "height": 3 } },
+        { "kind": "road", "shape": { "x": 0, "y": 25, "width": 46, "height": 4 } }
+      ],
+      "doors": [
+        { "from": [17, 20], "to": [19, 20] },
+        { "from": [24, 14], "to": [24, 15.5] },
+        { "from": [27, 11], "to": [28.5, 11] },
+        { "from": [32, 16], "to": [32, 17.5] },
+        { "from": [36, 17], "to": [36, 18.5] },
+        { "from": [13, 13], "to": [13, 14.5] }
+      ],
+      "furniture": [
+        { "model": "sampan", "x": 27, "y": 3, "turn": 1 },
+        { "model": "sampan", "x": 36, "y": 2.5, "turn": 1 },
+        { "model": "sampan", "x": 10, "y": 3, "turn": 1 },
+        { "model": "rickshaw", "x": 12, "y": 23, "turn": 0 },
+        { "model": "rickshaw", "x": 21, "y": 23.3, "turn": 0 },
+        { "model": "taxi", "x": 28, "y": 26, "turn": 1 },
+        { "model": "pagoda", "x": 6, "y": 17, "turn": 0 },
+        { "model": "stone-lantern", "x": 15.5, "y": 21.8, "turn": 0 },
+        { "model": "stone-lantern", "x": 20.5, "y": 21.8, "turn": 0 },
+        { "model": "market", "x": 29, "y": 22.5, "turn": 0 },
+        { "model": "market", "x": 33.5, "y": 22.8, "turn": 0 },
+        { "model": "lamppost", "x": 24, "y": 24.3, "turn": 0 },
+        { "model": "lamppost", "x": 9, "y": 24.3, "turn": 0 },
+        { "model": "crate-stack", "x": 34, "y": 9, "turn": 0 },
+        { "model": "roulette-table", "x": 17, "y": 16, "turn": 0 },
+        { "model": "jars", "x": 25.5, "y": 9, "turn": 0 },
+        { "model": "bamboo", "x": 41, "y": 10, "turn": 0 },
+        { "model": "armchair", "x": 14.05, "y": 11.55, "turn": 0 },
+        { "model": "armchair", "x": 14.95, "y": 11.55, "turn": 0 },
+        { "model": "plant", "x": 16.6, "y": 11.4, "turn": 0 },
+        { "model": "sofa", "x": 17.95, "y": 11.55, "turn": 0 },
+        { "model": "sofa", "x": 19.95, "y": 11.55, "turn": 0 },
+        { "model": "armchair", "x": 22.35, "y": 11.55, "turn": 0 },
+        { "model": "armchair", "x": 23.45, "y": 18, "turn": 1 },
+        { "model": "armchair", "x": 13.9, "y": 19.45, "turn": 2 },
+        { "model": "armchair", "x": 14.85, "y": 19.45, "turn": 2 },
+        { "model": "plant", "x": 13.4, "y": 17.1, "turn": 3 },
+        { "model": "plant", "x": 24.5, "y": 19.6, "turn": 2 },
+        { "model": "shelf", "x": 25.8, "y": 19.65, "turn": 2 },
+        { "model": "shelf", "x": 27.85, "y": 19.65, "turn": 2 },
+        { "model": "display-case", "x": 28.5, "y": 17.5, "turn": 2 },
+        { "model": "display-case", "x": 26.5, "y": 13, "turn": 3 },
+        { "model": "display-case", "x": 29, "y": 15, "turn": 3 },
+        { "model": "plant", "x": 36.75, "y": 14.4, "turn": 0 },
+        { "model": "plant", "x": 38.25, "y": 14.4, "turn": 0 },
+        { "model": "sofa", "x": 40.8, "y": 14.55, "turn": 0 },
+        { "model": "plant", "x": 42.6, "y": 16.75, "turn": 1 },
+        { "model": "plant", "x": 42.6, "y": 18.3, "turn": 1 },
+        { "model": "barrels", "x": 37.9, "y": 20.55, "turn": 2 },
+        { "model": "sofa", "x": 39.6, "y": 20.45, "turn": 2 },
+        { "model": "shelf", "x": 41.6, "y": 20.65, "turn": 2 },
+        { "model": "big-table", "x": 39.5, "y": 18, "turn": 1 },
+        { "model": "crate", "x": 4, "y": 30, "turn": 1 },
+        { "model": "crate", "x": 24.5, "y": 21.5, "turn": 3 },
+        { "model": "crate", "x": 6.5, "y": 32.5, "turn": 0 },
+        { "model": "crate", "x": 8, "y": 30, "turn": 0 },
+        { "model": "crate", "x": 16, "y": 9.5, "turn": 1 },
+        { "model": "stone-lantern", "x": 41.5, "y": 31, "turn": 2 },
+        { "model": "stone-lantern", "x": 37.5, "y": 12, "turn": 0 },
+        { "model": "stone-lantern", "x": 18.5, "y": 29.5, "turn": 0 },
+        { "model": "jars", "x": 32, "y": 5.5, "turn": 0 },
+        { "model": "jars", "x": 34, "y": 30, "turn": 0 },
+        { "model": "jars", "x": 9, "y": 18.5, "turn": 3 },
+        { "model": "dustbin", "x": 35.5, "y": 6.5, "turn": 0 },
+        { "model": "dustbin", "x": 2, "y": 7, "turn": 1 },
+        { "model": "dustbin", "x": 1.5, "y": 23.5, "turn": 0 },
+        { "model": "palm", "x": 35, "y": 32.5, "turn": 1 },
+        { "model": "palm", "x": 4.5, "y": 14, "turn": 3 },
+        { "model": "palm", "x": 9, "y": 7, "turn": 3 },
+        { "model": "palm", "x": 29, "y": 29.5, "turn": 1 },
+        { "model": "bamboo", "x": 2.5, "y": 19, "turn": 2 },
+        { "model": "bamboo", "x": 12.5, "y": 30, "turn": 2 },
+        { "model": "bamboo", "x": 44, "y": 7, "turn": 2 }
+      ]
+    }
+  ],
+  "guards": [
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 4, "y": 23.5, "wait": 2 }, { "level": 0, "x": 42, "y": 23.9, "wait": 2 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 6, "y": 8, "wait": 2 }, { "level": 0, "x": 42, "y": 8, "wait": 2 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 34, "y": 21, "wait": 3 }, { "level": 0, "x": 34, "y": 11, "wait": 3 }],
+      "followers": 0
+    },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 16, "y": 13, "wait": 5, "facing": 90 }, { "level": 0, "x": 26.5, "y": 16, "wait": 5, "facing": 0 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 11, "y": 21, "wait": 2 }, { "level": 0, "x": 11, "y": 9.5, "wait": 2 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 40, "y": 31.5, "wait": 2 }, { "level": 0, "x": 8, "y": 31.5, "wait": 2 }],
+      "followers": 0
+    }
+  ],
+  "alarms": [{ "level": 0, "x": 22.5, "y": 21.5 }],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre les lingots", "en": "Take the ingots" },
+      "optional": false,
+      "item": "gold",
+      "at": { "level": 0, "x": 30.7, "y": 12.5 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Copier les comptes", "en": "Copy the accounts" },
+      "optional": true,
+      "item": "codebook",
+      "at": { "level": 0, "x": 30.5, "y": 18.7 }
+    },
+    { "kind": "quiet", "name": { "fr": "Aucune alarme", "en": "No alarm" }, "optional": true }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 1, "y": 9.5, "width": 3.5, "height": 4 } }
+}

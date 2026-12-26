@@ -1,0 +1,238 @@
+{
+  "id": "island-crisis",
+  "name": { "fr": "Treize jours", "en": "Thirteen days" },
+  "era": "cold-war",
+  "ground": "grass",
+  "light": "night",
+  "width": 80,
+  "height": 58,
+  "briefing": {
+    "fr": "Cuba, octobre 1962. Le monde retient son souffle et toi, ta respiration. Photographies, codes, radar, ogive : chaque preuve compte, et la dernière part à l’aube.",
+    "en": "Cuba, October 1962. The world holds its breath, and so do you. Photographs, codes, radar, warhead: every piece of evidence counts, and the last one leaves at dawn."
+  },
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 3 } },
+    { "specialist": "spy", "start": { "level": 0, "x": 3.5, "y": 2.5 } },
+    { "specialist": "sapper", "start": { "level": 0, "x": 5, "y": 3 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "type": "tech", "name": "control bunker", "shape": { "x": 63, "y": 7, "width": 9, "height": 7 }, "floor": "concrete" },
+        { "type": "office", "name": "political officer", "shape": { "x": 48, "y": 7, "width": 8, "height": 6 } },
+        { "type": "barracks", "name": "north barracks", "shape": { "x": 8, "y": 7, "width": 10, "height": 7 } },
+        { "type": "radio", "name": "signals", "shape": { "x": 24, "y": 8, "width": 7, "height": 6 } },
+        { "type": "store", "name": "warhead store", "shape": { "x": 62, "y": 38, "width": 10, "height": 7 } },
+        { "type": "home", "name": "farm", "shape": { "x": 10, "y": 42, "width": 8, "height": 6 } },
+        { "type": "factory", "name": "sugar mill", "shape": { "x": 36, "y": 38, "width": 11, "height": 8 } },
+        { "type": "workshop", "name": "motor pool", "shape": { "x": 24, "y": 18, "width": 9, "height": 6 } }
+      ],
+      "surfaces": [
+        { "kind": "road", "shape": { "x": 0, "y": 28, "width": 80, "height": 4 } },
+        { "kind": "concrete", "shape": { "x": 46, "y": 6, "width": 26, "height": 16 } },
+        { "kind": "dirt", "shape": { "x": 6, "y": 38, "width": 26, "height": 14 } },
+        { "kind": "water", "shape": { "x": 0, "y": 54, "width": 80, "height": 4 } }
+      ],
+      "fences": [{ "ring": { "x": 42, "y": 3, "width": 34, "height": 22 } }],
+      "doors": [
+        { "from": [42, 14], "to": [42, 17] },
+        { "from": [56, 25], "to": [60, 25] },
+        { "from": [66, 14], "to": [67.5, 14] },
+        { "from": [63, 10], "to": [63, 11.5] },
+        { "from": [51, 13], "to": [52.5, 13] },
+        { "from": [12, 14], "to": [13.5, 14] },
+        { "from": [27, 14], "to": [28.5, 14] },
+        { "from": [65, 38], "to": [67.5, 38] },
+        { "from": [62, 41], "to": [62, 42.5] },
+        { "from": [13, 42], "to": [14.5, 42] },
+        { "from": [18, 44], "to": [18, 45.5] },
+        { "from": [40, 38], "to": [42, 38] },
+        { "from": [47, 41], "to": [47, 42.5] },
+        { "from": [27, 24], "to": [29.5, 24] }
+      ],
+      "furniture": [
+        { "model": "missile", "x": 48, "y": 18.5 },
+        { "model": "missile", "x": 52.5, "y": 18.5 },
+        { "model": "missile", "x": 57, "y": 18.5 },
+        { "model": "radar", "x": 72.5, "y": 20 },
+        { "model": "truck", "x": 36, "y": 29, "turn": 1 },
+        { "model": "truck", "x": 12, "y": 29, "turn": 1 },
+        { "model": "tanker-truck", "x": 66, "y": 30.8, "turn": 1 },
+        { "model": "armoured", "x": 50, "y": 29, "turn": 1 },
+        { "model": "tent", "x": 36, "y": 8 },
+        { "model": "tent", "x": 36, "y": 14 },
+        { "model": "antenna", "x": 34, "y": 20 },
+        { "model": "crate-stack", "x": 60, "y": 9, "turn": 1 },
+        { "model": "crate-stack", "x": 58, "y": 40, "turn": 1 },
+        { "model": "generator", "x": 60, "y": 6 },
+        { "model": "sugar-cane", "x": 8, "y": 35 },
+        { "model": "sugar-cane", "x": 11, "y": 35 },
+        { "model": "sugar-cane", "x": 14, "y": 35 },
+        { "model": "sugar-cane", "x": 17, "y": 35 },
+        { "model": "sugar-cane", "x": 20, "y": 35 },
+        { "model": "sugar-cane", "x": 23, "y": 35 },
+        { "model": "sugar-cane", "x": 8, "y": 50 },
+        { "model": "sugar-cane", "x": 11, "y": 50 },
+        { "model": "sugar-cane", "x": 14, "y": 50 },
+        { "model": "sugar-cane", "x": 17, "y": 50 },
+        { "model": "sugar-cane", "x": 22, "y": 46 },
+        { "model": "sugar-cane", "x": 22, "y": 42 },
+        { "model": "sugar-cane", "x": 25, "y": 42 },
+        { "model": "sugar-cane", "x": 25, "y": 46 },
+        { "model": "tractor", "x": 28, "y": 38 },
+        { "model": "silo", "x": 51, "y": 42 },
+        { "model": "chimney", "x": 34, "y": 48 },
+        { "model": "boat", "x": 60, "y": 53.9, "turn": 1 },
+        { "model": "palm", "x": 40, "y": 27 },
+        { "model": "palm", "x": 58, "y": 27 },
+        { "model": "searchlight", "x": 44, "y": 5 },
+        { "model": "searchlight", "x": 74, "y": 5 },
+        { "model": "jeep", "x": 20, "y": 17, "turn": 1 },
+        { "model": "cottage", "x": 72, "y": 50 },
+        { "model": "sandbags", "x": 40, "y": 13, "turn": 1 },
+        { "model": "sandbags", "x": 40, "y": 18, "turn": 1 },
+        { "model": "barrels", "x": 34, "y": 25 },
+        { "model": "bus", "x": 26, "y": 33.5, "turn": 1 }
+      ],
+      "scatter": [
+        { "model": "palm", "count": 34 },
+        { "model": "bush", "count": 24 },
+        { "model": "sugar-cane", "count": 10 },
+        { "model": "crate", "count": 12 },
+        { "model": "barrels", "count": 7 },
+        { "model": "rock", "count": 10 },
+        { "model": "sacks", "count": 3 },
+        { "model": "jungle-tree", "count": 6 }
+      ]
+    }
+  ],
+  "guards": [
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 40.5, "y": 15.5, "wait": 0, "facing": 180 }] },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 58, "y": 26.5, "wait": 0, "facing": 90 }] },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 45, "y": 16, "wait": 2 },
+        { "level": 0, "x": 60, "y": 15.5, "wait": 2 },
+        { "level": 0, "x": 60, "y": 22.8, "wait": 2 }
+      ]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 44, "y": 23.5, "wait": 2 }, { "level": 0, "x": 74.5, "y": 23.5, "wait": 2 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 74.5, "y": 5, "wait": 2 }, { "level": 0, "x": 58, "y": 5, "wait": 2 }] },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 67, "y": 12.5, "wait": 5, "facing": 90 }, { "level": 0, "x": 65, "y": 16.5, "wait": 5, "facing": 90 }]
+    },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 52, "y": 10, "wait": 5, "facing": 180 }, { "level": 0, "x": 54, "y": 15, "wait": 5, "facing": 90 }]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 5, "y": 16.5, "wait": 2 },
+        { "level": 0, "x": 22, "y": 16, "wait": 2 },
+        { "level": 0, "x": 22, "y": 5, "wait": 2 }
+      ]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 33, "y": 16, "wait": 2 }, { "level": 0, "x": 33, "y": 6, "wait": 2 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 4, "y": 26.5, "wait": 2 }, { "level": 0, "x": 38, "y": 26.5, "wait": 2 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 38, "y": 33.5, "wait": 2 }, { "level": 0, "x": 5, "y": 33, "wait": 2 }] },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 77.5, "y": 27, "wait": 2 },
+        { "level": 0, "x": 77.5, "y": 34, "wait": 2 },
+        { "level": 0, "x": 46, "y": 34, "wait": 2 }
+      ]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 60, "y": 36.5, "wait": 2 },
+        { "level": 0, "x": 75, "y": 36.5, "wait": 2 },
+        { "level": 0, "x": 75, "y": 47, "wait": 2 }
+      ]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 34, "y": 36.3, "wait": 2 },
+        { "level": 0, "x": 49, "y": 36.3, "wait": 2 },
+        { "level": 0, "x": 49, "y": 48.5, "wait": 2 }
+      ]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 20, "y": 40, "wait": 2 },
+        { "level": 0, "x": 20, "y": 49, "wait": 2 },
+        { "level": 0, "x": 6.5, "y": 49, "wait": 2 }
+      ]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 54, "y": 37, "wait": 2 }, { "level": 0, "x": 54, "y": 51, "wait": 2 }] },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 66.5, "y": 36.5, "wait": 0, "facing": 270 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 34, "y": 51.5, "wait": 2 }, { "level": 0, "x": 70, "y": 51.8, "wait": 2 }] }
+  ],
+  "alarms": [{ "level": 0, "x": 44, "y": 19.5 }, { "level": 0, "x": 52, "y": 35.5 }],
+  "reinforcements": { "entry": { "level": 0, "x": 79, "y": 30 }, "count": 4 },
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre les photographies", "en": "Take the photographs" },
+      "item": "film",
+      "at": { "level": 0, "x": 16.5, "y": 8.4 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre les codes", "en": "Take the codes" },
+      "item": "codebook",
+      "at": { "level": 0, "x": 25.4, "y": 9.4 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre les ordres de tir", "en": "Take the firing orders" },
+      "item": "documents",
+      "at": { "level": 0, "x": 49.4, "y": 8.4 }
+    },
+    {
+      "kind": "destroy",
+      "name": { "fr": "Détruire la salle de tir", "en": "Destroy the firing room" },
+      "target": { "level": 0, "x": 69, "y": 11.6, "model": "console" }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Prélever l’échantillon de l’ogive", "en": "Take the sample of the warhead" },
+      "item": "vial",
+      "at": { "level": 0, "x": 70.6, "y": 43.6 }
+    },
+    {
+      "kind": "destroy",
+      "name": { "fr": "Détruire l’atelier du moulin", "en": "Destroy the workshop in the mill" },
+      "target": { "level": 0, "x": 44, "y": 42, "model": "machine" }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Retrouver les bandes de l’agent", "en": "Find the agent’s tapes" },
+      "item": "tapes",
+      "at": { "level": 0, "x": 11.4, "y": 46.6 }
+    },
+    {
+      "kind": "destroy",
+      "name": { "fr": "Détruire le parc automobile", "en": "Destroy the motor pool" },
+      "target": { "level": 0, "x": 28.5, "y": 20.5, "model": "workbench" }
+    }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 2, "y": 49.8, "width": 4, "height": 3.8 } },
+  "walkthrough": [
+    { "who": "infiltrator", "take": 0 },
+    { "who": "infiltrator", "take": 1 },
+    { "who": "sapper", "charge": 7 },
+    { "who": "sapper", "cut": [42, 8] },
+    { "who": "infiltrator", "take": 2 },
+    { "who": "sapper", "charge": 3 },
+    { "who": "infiltrator", "take": 4 },
+    { "who": "sapper", "charge": 5 },
+    { "who": "infiltrator", "take": 6 }
+  ]
+}

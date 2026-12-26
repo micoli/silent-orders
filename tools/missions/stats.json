@@ -1,0 +1,905 @@
+{
+  "training-yard": {
+    "order": 0,
+    "games": 4,
+    "steady": 4,
+    "sloppy": 6,
+    "time": 98,
+    "pace": 19.6
+  },
+  "orchard": {
+    "order": 1,
+    "games": 4,
+    "steady": 4,
+    "sloppy": 5,
+    "time": 42,
+    "pace": 21.4
+  },
+  "mill": {
+    "order": 2,
+    "games": 4,
+    "steady": 4,
+    "sloppy": 6,
+    "time": 69,
+    "pace": 18.2
+  },
+  "embassy": {
+    "order": 3,
+    "games": 4,
+    "steady": 4,
+    "sloppy": 6,
+    "time": 85,
+    "pace": 7.8
+  },
+  "listening-post": {
+    "order": 4,
+    "games": 4,
+    "steady": 4,
+    "sloppy": 6,
+    "time": 143,
+    "pace": 15.5
+  },
+  "rail-yard": {
+    "order": 5,
+    "games": 4,
+    "steady": 3,
+    "sloppy": 6,
+    "time": 160,
+    "pace": 26.3
+  },
+  "checkpoint": {
+    "order": 6,
+    "games": 4,
+    "steady": 3,
+    "sloppy": 5,
+    "time": 96,
+    "pace": 23.2
+  },
+  "desert-depot": {
+    "order": 7,
+    "games": 4,
+    "steady": 4,
+    "sloppy": 6,
+    "time": 173,
+    "pace": 18.4
+  },
+  "arctic-station": {
+    "order": 8,
+    "games": 4,
+    "steady": 4,
+    "sloppy": 6,
+    "time": 165,
+    "pace": 16.4
+  },
+  "solar-farm": {
+    "order": 9,
+    "games": 4,
+    "steady": 4,
+    "sloppy": 6,
+    "time": 205,
+    "pace": 14.6
+  },
+  "airfield": {
+    "order": 10,
+    "games": 4,
+    "steady": 4,
+    "sloppy": 6,
+    "time": 214,
+    "pace": 14.9
+  },
+  "missile-silo": {
+    "order": 11,
+    "games": 4,
+    "steady": 4,
+    "sloppy": 6,
+    "time": 274,
+    "pace": 19.9
+  },
+  "coastal-battery": {
+    "order": 12,
+    "games": 4,
+    "steady": 4,
+    "sloppy": 4,
+    "time": 269,
+    "pace": 16.5
+  },
+  "container-port": {
+    "order": 13,
+    "games": 4,
+    "steady": 4,
+    "sloppy": 4,
+    "time": 219,
+    "pace": 21.4
+  },
+  "villa": {
+    "order": 14,
+    "games": 4,
+    "steady": 4,
+    "sloppy": 2,
+    "time": 100,
+    "pace": 21.6
+  },
+  "research-lab": {
+    "order": 15,
+    "games": 4,
+    "steady": 4,
+    "sloppy": 2,
+    "time": 285,
+    "pace": 14.1
+  },
+  "castle": {
+    "order": 16,
+    "games": 4,
+    "steady": 4,
+    "sloppy": 2,
+    "time": 215,
+    "pace": 17.5
+  },
+  "reactor": {
+    "order": 17,
+    "games": 4,
+    "steady": 3,
+    "sloppy": 3,
+    "time": 325,
+    "pace": 17.5
+  },
+  "dam": {
+    "order": 18,
+    "games": 4,
+    "steady": 3,
+    "sloppy": 2,
+    "time": 357,
+    "pace": 16.5
+  },
+  "headquarters": {
+    "order": 19,
+    "games": 4,
+    "steady": 4,
+    "sloppy": 2,
+    "time": 341,
+    "pace": 17.6
+  },
+  "drone-base": {
+    "order": 20,
+    "games": 4,
+    "steady": 4,
+    "sloppy": 1,
+    "time": 593,
+    "pace": 18.1
+  },
+  "kasserine": {
+    "games": 4,
+    "steady": 4,
+    "sloppy": 4,
+    "time": 121.59999999999523,
+    "pace": 10.855263157895163
+  },
+  "nile-steamer": {
+    "games": 4,
+    "steady": 4,
+    "sloppy": 2,
+    "time": 89.49999999999706,
+    "pace": 26.145251396648902
+  },
+  "atlas-train": {
+    "games": 4,
+    "steady": 4,
+    "sloppy": 3,
+    "time": 75.89999999999783,
+    "pace": 15.810276679842348
+  },
+  "timbuktu": {
+    "games": 4,
+    "steady": 3,
+    "sloppy": 3,
+    "time": 98.14999999999657,
+    "pace": 21.39582272032678
+  },
+  "fuel-cache": {
+    "games": 4,
+    "steady": 3,
+    "sloppy": 5,
+    "time": 120.79999999999528,
+    "pace": 14.900662251656211
+  },
+  "bizerte-pen": {
+    "games": 4,
+    "steady": 4,
+    "sloppy": 6,
+    "time": 63.899999999998506,
+    "pace": 12.206572769953338
+  },
+  "ksar": {
+    "games": 4,
+    "steady": 3,
+    "sloppy": 1,
+    "time": 124.19999999999509,
+    "pace": 22.2222222222231
+  },
+  "congo-mine": {
+    "games": 4,
+    "steady": 3,
+    "sloppy": 4,
+    "time": 181.50000000000702,
+    "pace": 16.859504132230754
+  },
+  "mareth": {
+    "games": 4,
+    "steady": 4,
+    "sloppy": 6,
+    "time": 99.79999999999647,
+    "pace": 22.84569138276634
+  },
+  "rangoon-mill": {
+    "games": 4,
+    "steady": 3,
+    "sloppy": 5,
+    "time": 111.19999999999582,
+    "pace": 19.964028776979166
+  },
+  "burma-bridge": {
+    "games": 4,
+    "steady": 4,
+    "sloppy": 5,
+    "time": 60.249999999998714,
+    "pace": 14.937759336099903
+  },
+  "dakar-fort": {
+    "games": 4,
+    "steady": 4,
+    "sloppy": 5,
+    "time": 74.7499999999979,
+    "pace": 22.474916387960498
+  },
+  "rubber-plantation": {
+    "games": 4,
+    "steady": 4,
+    "sloppy": 5,
+    "time": 70.44999999999814,
+    "pace": 19.588360539390155
+  },
+  "singapore-docks": {
+    "games": 4,
+    "steady": 4,
+    "sloppy": 2,
+    "time": 137.24999999999696,
+    "pace": 16.612021857923867
+  },
+  "hanoi-villa": {
+    "games": 4,
+    "steady": 4,
+    "sloppy": 6,
+    "time": 100.39999999999644,
+    "pace": 14.940239043825231
+  },
+  "shanghai-lane": {
+    "games": 4,
+    "steady": 4,
+    "sloppy": 6,
+    "time": 92.89999999999687,
+    "pace": 18.083961248655076
+  },
+  "angkor": {
+    "games": 4,
+    "steady": 4,
+    "sloppy": 5,
+    "time": 98.34999999999656,
+    "pace": 17.691916624301584
+  },
+  "java-refinery": {
+    "games": 4,
+    "steady": 4,
+    "sloppy": 4,
+    "time": 151.5000000000002,
+    "pace": 20.594059405940566
+  },
+  "stilt-village": {
+    "games": 4,
+    "steady": 3,
+    "sloppy": 6,
+    "time": 68.84999999999823,
+    "pace": 23.529411764706484
+  },
+  "jungle-airstrip": {
+    "games": 4,
+    "steady": 4,
+    "sloppy": 6,
+    "time": 95.99999999999669,
+    "pace": 13.125000000000453
+  },
+  "hong-kong-peak": {
+    "games": 4,
+    "steady": 3,
+    "sloppy": 4,
+    "time": 123.44999999999513,
+    "pace": 16.03888213851825
+  },
+  "paddies": {
+    "games": 4,
+    "steady": 3,
+    "sloppy": 2,
+    "time": 73.44999999999797,
+    "pace": 25.323349217155226
+  },
+  "saigon-warehouse": {
+    "games": 4,
+    "steady": 4,
+    "sloppy": 6,
+    "time": 98.14999999999657,
+    "pace": 15.282730514519129
+  },
+  "mandalay": {
+    "games": 4,
+    "steady": 4,
+    "sloppy": 4,
+    "time": 128.1499999999949,
+    "pace": 19.1962543893882
+  },
+  "borneo-camp": {
+    "games": 4,
+    "steady": 3,
+    "sloppy": 6,
+    "time": 131.14999999999557,
+    "pace": 23.789553945864316
+  },
+  "rooftops": {
+    "games": 4,
+    "steady": 4,
+    "sloppy": 3,
+    "time": 148.79999999999959,
+    "pace": 18.14516129032263
+  },
+  "metro-station": {
+    "games": 4,
+    "steady": 4,
+    "sloppy": 4,
+    "time": 103.94999999999624,
+    "pace": 17.89321789321854
+  },
+  "bank": {
+    "games": 4,
+    "steady": 4,
+    "sloppy": 6,
+    "time": 78.2999999999977,
+    "pace": 19.157088122605927
+  },
+  "hospital": {
+    "games": 4,
+    "steady": 4,
+    "sloppy": 6,
+    "time": 85.2999999999973,
+    "pace": 18.288393903869277
+  },
+  "mall": {
+    "games": 4,
+    "steady": 4,
+    "sloppy": 6,
+    "time": 100.89999999999641,
+    "pace": 22.001982160555787
+  },
+  "car-park": {
+    "games": 4,
+    "steady": 4,
+    "sloppy": 6,
+    "time": 63.69999999999852,
+    "pace": 16.012558869702097
+  },
+  "tower-site": {
+    "games": 4,
+    "steady": 4,
+    "sloppy": 6,
+    "time": 114.74999999999562,
+    "pace": 15.68627450980452
+  },
+  "tv-studio": {
+    "games": 4,
+    "steady": 4,
+    "sloppy": 6,
+    "time": 118.09999999999543,
+    "pace": 17.27349703641049
+  },
+  "night-market": {
+    "games": 4,
+    "steady": 4,
+    "sloppy": 6,
+    "time": 93.14999999999685,
+    "pace": 23.832528180355073
+  },
+  "consulate": {
+    "games": 4,
+    "steady": 4,
+    "sloppy": 5,
+    "time": 76.79999999999778,
+    "pace": 14.843750000000428
+  },
+  "tram-depot": {
+    "games": 4,
+    "steady": 4,
+    "sloppy": 6,
+    "time": 82.74999999999744,
+    "pace": 8.700906344411145
+  },
+  "impound": {
+    "games": 4,
+    "steady": 4,
+    "sloppy": 5,
+    "time": 146.39999999999904,
+    "pace": 23.770491803278844
+  },
+  "courthouse": {
+    "games": 4,
+    "steady": 4,
+    "sloppy": 6,
+    "time": 69.19999999999821,
+    "pace": 24.27745664739947
+  },
+  "hotel-suite": {
+    "games": 4,
+    "steady": 2,
+    "sloppy": 6,
+    "time": 87.39999999999718,
+    "pace": 17.16247139588156
+  },
+  "havana-casino": {
+    "games": 4,
+    "steady": 4,
+    "sloppy": 6,
+    "time": 90.84999999999698,
+    "pace": 19.152449091910377
+  },
+  "sugar-mill": {
+    "games": 4,
+    "steady": 4,
+    "sloppy": 6,
+    "time": 97.69999999999659,
+    "pace": 17.195496417605515
+  },
+  "cienfuegos": {
+    "games": 4,
+    "steady": 4,
+    "sloppy": 3,
+    "time": 85.44999999999729,
+    "pace": 19.660620245758377
+  },
+  "pig-beach": {
+    "games": 4,
+    "steady": 4,
+    "sloppy": 6,
+    "time": 107.49999999999604,
+    "pace": 20.093023255814696
+  },
+  "tobacco-barn": {
+    "games": 4,
+    "steady": 4,
+    "sloppy": 6,
+    "time": 65.7999999999984,
+    "pace": 20.060790273556716
+  },
+  "tin-mine": {
+    "games": 4,
+    "steady": 4,
+    "sloppy": 6,
+    "time": 58.54999999999881,
+    "pace": 19.470538001708338
+  },
+  "havana-harbour": {
+    "games": 4,
+    "steady": 3,
+    "sloppy": 6,
+    "time": 139.74999999999753,
+    "pace": 14.168157423971628
+  },
+  "amazon-strip": {
+    "games": 4,
+    "steady": 4,
+    "sloppy": 6,
+    "time": 105.29999999999616,
+    "pace": 15.384615384615946
+  },
+  "santiago-archive": {
+    "games": 4,
+    "steady": 4,
+    "sloppy": 6,
+    "time": 67.39999999999831,
+    "pace": 20.474777448071727
+  },
+  "tango-club": {
+    "games": 4,
+    "steady": 4,
+    "sloppy": 6,
+    "time": 53.549999999999095,
+    "pace": 17.92717086834764
+  },
+  "inca-terraces": {
+    "games": 4,
+    "steady": 4,
+    "sloppy": 6,
+    "time": 52.89999999999913,
+    "pace": 12.47637051039718
+  },
+  "maracaibo": {
+    "games": 4,
+    "steady": 4,
+    "sloppy": 5,
+    "time": 103.69999999999625,
+    "pace": 21.40790742526596
+  },
+  "atacama": {
+    "games": 4,
+    "steady": 4,
+    "sloppy": 2,
+    "time": 113.4499999999957,
+    "pace": 22.212428382548218
+  },
+  "rio-hill": {
+    "games": 4,
+    "steady": 4,
+    "sloppy": 5,
+    "time": 100.94999999999641,
+    "pace": 20.802377414562404
+  },
+  "patagonia": {
+    "games": 4,
+    "steady": 4,
+    "sloppy": 5,
+    "time": 64.79999999999846,
+    "pace": 18.518518518518956
+  },
+  "katanga-train": {
+    "games": 4,
+    "steady": 4,
+    "sloppy": 6,
+    "time": 72.54999999999802,
+    "pace": 13.232253618194708
+  },
+  "safari-lodge": {
+    "games": 4,
+    "steady": 4,
+    "sloppy": 6,
+    "time": 68.44999999999825,
+    "pace": 25.420014609204447
+  },
+  "angola-diamonds": {
+    "games": 4,
+    "steady": 4,
+    "sloppy": 0,
+    "time": 115.39999999999559,
+    "pace": 20.797227036395945
+  },
+  "aswan": {
+    "games": 4,
+    "steady": 4,
+    "sloppy": 2,
+    "time": 106.49999999999609,
+    "pace": 24.225352112676944
+  },
+  "radio-algiers": {
+    "games": 4,
+    "steady": 4,
+    "sloppy": 3,
+    "time": 105.74999999999613,
+    "pace": 21.56028368794405
+  },
+  "berbera": {
+    "games": 4,
+    "steady": 4,
+    "sloppy": 4,
+    "time": 97.34999999999661,
+    "pace": 20.338983050848167
+  },
+  "hammaguir": {
+    "games": 4,
+    "steady": 4,
+    "sloppy": 0,
+    "time": 127.79999999999488,
+    "pace": 20.187793427230854
+  },
+  "laos-trail": {
+    "games": 4,
+    "steady": 4,
+    "sloppy": 6,
+    "time": 76.3499999999978,
+    "pace": 14.145383104126143
+  },
+  "saigon-hotel": {
+    "games": 4,
+    "steady": 4,
+    "sloppy": 3,
+    "time": 85.49999999999729,
+    "pace": 23.859649122807774
+  },
+  "dmz": {
+    "games": 4,
+    "steady": 4,
+    "sloppy": 2,
+    "time": 199.9000000000112,
+    "pace": 21.010505252625137
+  },
+  "mig-base": {
+    "games": 4,
+    "steady": 4,
+    "sloppy": 6,
+    "time": 92.2999999999969,
+    "pace": 16.251354279523838
+  },
+  "macau": {
+    "games": 4,
+    "steady": 4,
+    "sloppy": 5,
+    "time": 69.54999999999819,
+    "pace": 24.155283968368707
+  },
+  "kabul-depot": {
+    "games": 4,
+    "steady": 4,
+    "sloppy": 6,
+    "time": 76.29999999999781,
+    "pace": 16.513761467890383
+  },
+  "hong-kong-tailor": {
+    "games": 4,
+    "steady": 4,
+    "sloppy": 6,
+    "time": 85.09999999999731,
+    "pace": 19.036427732080508
+  },
+  "himalaya": {
+    "games": 4,
+    "steady": 4,
+    "sloppy": 6,
+    "time": 83.3999999999974,
+    "pace": 18.705035971223605
+  },
+  "steelworks": {
+    "games": 4,
+    "steady": 4,
+    "sloppy": 6,
+    "time": 61.39999999999865,
+    "pace": 9.771986970684255
+  },
+  "car-factory": {
+    "games": 4,
+    "steady": 4,
+    "sloppy": 6,
+    "time": 94.19999999999679,
+    "pace": 19.74522292993698
+  },
+  "scrapyard": {
+    "games": 4,
+    "steady": 4,
+    "sloppy": 3,
+    "time": 148.19999999999945,
+    "pace": 25.910931174089168
+  },
+  "chemical-plant": {
+    "games": 4,
+    "steady": 4,
+    "sloppy": 6,
+    "time": 162.65000000000273,
+    "pace": 21.395634798647045
+  },
+  "cold-store": {
+    "games": 4,
+    "steady": 4,
+    "sloppy": 6,
+    "time": 82.04999999999748,
+    "pace": 16.087751371115665
+  },
+  "cement-works": {
+    "games": 4,
+    "steady": 4,
+    "sloppy": 5,
+    "time": 126.19999999999497,
+    "pace": 21.870047543582487
+  },
+  "water-plant": {
+    "games": 4,
+    "steady": 2,
+    "sloppy": 2,
+    "time": 226.50000000001725,
+    "pace": 21.45695364238247
+  },
+  "wind-blades": {
+    "games": 4,
+    "steady": 4,
+    "sloppy": 4,
+    "time": 88.24999999999713,
+    "pace": 19.71671388102047
+  },
+  "paper-mill": {
+    "games": 4,
+    "steady": 4,
+    "sloppy": 6,
+    "time": 75.14999999999787,
+    "pace": 24.750499001996708
+  },
+  "gigafactory": {
+    "games": 4,
+    "steady": 4,
+    "sloppy": 4,
+    "time": 146.44999999999905,
+    "pace": 24.172072379651915
+  },
+  "substation": {
+    "games": 4,
+    "steady": 2,
+    "sloppy": 6,
+    "time": 138.2499999999972,
+    "pace": 24.303797468354926
+  },
+  "brewery": {
+    "games": 4,
+    "steady": 4,
+    "sloppy": 4,
+    "time": 129.29999999999515,
+    "pace": 24.593967517402316
+  },
+  "shipyard": {
+    "games": 4,
+    "steady": 4,
+    "sloppy": 5,
+    "time": 134.89999999999642,
+    "pace": 21.34914751667959
+  },
+  "logistics-hub": {
+    "games": 4,
+    "steady": 3,
+    "sloppy": 5,
+    "time": 102.8999999999963,
+    "pace": 22.15743440233316
+  },
+  "oasis": {
+    "games": 4,
+    "steady": 4,
+    "sloppy": 6,
+    "time": 49.149999999999345,
+    "pace": 25.635808748728724
+  },
+  "incinerator": {
+    "games": 4,
+    "steady": 4,
+    "sloppy": 4,
+    "time": 114.59999999999563,
+    "pace": 23.56020942408467
+  },
+  "tobruk-quay": {
+    "games": 4,
+    "steady": 4,
+    "sloppy": 6,
+    "time": 146.79999999999913,
+    "pace": 20.844686648501487
+  },
+  "casbah": {
+    "games": 4,
+    "steady": 4,
+    "sloppy": 6,
+    "time": 77.34999999999775,
+    "pace": 17.84098254686542
+  },
+  "desert-airstrip": {
+    "games": 4,
+    "steady": 4,
+    "sloppy": 6,
+    "time": 112.59999999999575,
+    "pace": 17.584369449378993
+  },
+  "casablanca": {
+    "games": 4,
+    "steady": 4,
+    "sloppy": 6,
+    "time": 80.69999999999756,
+    "pace": 22.30483271375532
+  },
+  "desert-headquarters": {
+    "games": 4,
+    "steady": 2,
+    "sloppy": 4,
+    "time": 339.60000000004294,
+    "pace": 19.434628975262562
+  },
+  "last-days-tunis": {
+    "games": 4,
+    "steady": 2,
+    "sloppy": 4,
+    "time": 393.9500000000553,
+    "pace": 21.474806447515707
+  },
+  "museum": {
+    "games": 4,
+    "steady": 4,
+    "sloppy": 3,
+    "time": 101.89999999999635,
+    "pace": 18.84200196270921
+  },
+  "jade-island": {
+    "games": 4,
+    "steady": 4,
+    "sloppy": 6,
+    "time": 385.0500000000533,
+    "pace": 23.52941176470263
+  },
+  "rangoon-express": {
+    "games": 4,
+    "steady": 3,
+    "sloppy": 1,
+    "time": 418.00000000006077,
+    "pace": 21.67464114832221
+  },
+  "island-crisis": {
+    "games": 4,
+    "steady": 3,
+    "sloppy": 0,
+    "time": 375.000000000051,
+    "pace": 17.439999999997628
+  },
+  "congo-river": {
+    "games": 4,
+    "steady": 2,
+    "sloppy": 2,
+    "time": 371.1500000000501,
+    "pace": 22.147379765590436
+  },
+  "mekong-delta": {
+    "games": 4,
+    "steady": 3,
+    "sloppy": 1,
+    "time": 550.9000000000467,
+    "pace": 21.89145035396438
+  },
+  "winter-palace": {
+    "games": 4,
+    "steady": 1,
+    "sloppy": 1,
+    "time": 550.8500000000467,
+    "pace": 18.734682763001043
+  },
+  "old-harbour": {
+    "games": 4,
+    "steady": 3,
+    "sloppy": 2,
+    "time": 381.6500000000525,
+    "pace": 20.594785798503654
+  },
+  "burma-line": {
+    "games": 2,
+    "steady": 2,
+    "sloppy": null,
+    "time": 461.2500000000706,
+    "pace": 21.203252032517078
+  },
+  "condor": {
+    "games": 2,
+    "steady": 2,
+    "sloppy": null,
+    "time": 452.4500000000686,
+    "pace": 20.289534755218497
+  },
+  "glass-towers": {
+    "games": 2,
+    "steady": 2,
+    "sloppy": null,
+    "time": 372.0500000000503,
+    "pace": 19.029700309095666
+  },
+  "megaport": {
+    "games": 2,
+    "steady": 2,
+    "sloppy": null,
+    "time": 404.5000000000577,
+    "pace": 22.54635352286452
+  },
+  "terminal-three": {
+    "games": 2,
+    "steady": 2,
+    "sloppy": null,
+    "time": 392.85000000005505,
+    "pace": 20.771286750665283
+  },
+  "rust-belt": {
+    "games": 2,
+    "steady": 1,
+    "sloppy": null,
+    "time": 527.7000000000678,
+    "pace": 15.008527572482436
+  }
+}

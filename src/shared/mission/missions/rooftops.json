@@ -1,0 +1,148 @@
+{
+  "format": 1,
+  "id": "rooftops",
+  "name": { "fr": "La fête sur le toit", "en": "The rooftop party" },
+  "era": "2020s",
+  "ground": "concrete",
+  "light": "night",
+  "width": 44,
+  "height": 32,
+  "rank": 91,
+  "briefing": {
+    "fr": "Une soirée privée, un DJ, un disque dur dans le vestiaire du toit. Personne ne lève les yeux vers l’échelle de secours.",
+    "en": "A private party, a DJ, a hard drive in the rooftop cloakroom. Nobody looks up at the fire escape."
+  },
+  "par": 240,
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 30 } },
+    { "specialist": "spy", "start": { "level": 0, "x": 3.5, "y": 30.5 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "name": "lobby", "shape": { "x": 13, "y": 10, "width": 16, "height": 10 }, "floor": "tile" },
+        { "name": "basement", "shape": { "x": 29, "y": 12, "width": 6, "height": 6 }, "floor": "concrete" }
+      ],
+      "surfaces": [{ "kind": "road", "shape": { "x": 0, "y": 24, "width": 44, "height": 4 } }],
+      "doors": [
+        { "from": [19, 20], "to": [22, 20] },
+        { "from": [29, 14], "to": [29, 15.5] },
+        { "from": [35, 14], "to": [35, 15.5] },
+        { "from": [13, 13], "to": [13, 14.5] }
+      ],
+      "furniture": [
+        { "model": "taxi", "x": 16, "y": 25.3, "turn": 1 },
+        { "model": "black-car", "x": 26, "y": 25.3, "turn": 1 },
+        { "model": "police-car", "x": 38, "y": 26.7, "turn": 1 },
+        { "model": "bus-shelter", "x": 8, "y": 22.6, "turn": 0 },
+        { "model": "traffic-light", "x": 31, "y": 23.5, "turn": 0 },
+        { "model": "crosswalk", "x": 33, "y": 26, "turn": 0 },
+        { "model": "tree", "x": 11, "y": 22, "turn": 0 },
+        { "model": "tree", "x": 31, "y": 22, "turn": 0 },
+        { "model": "scooter", "x": 24, "y": 22.5, "turn": 0 },
+        { "model": "scooter", "x": 25.2, "y": 22.5, "turn": 0 },
+        { "model": "vending-machine", "x": 37, "y": 13, "turn": 0 },
+        { "model": "dustbin", "x": 37.5, "y": 16, "turn": 0 },
+        { "model": "dustbin", "x": 11, "y": 12, "turn": 1 },
+        { "model": "kiosk", "x": 5, "y": 19, "turn": 0 },
+        { "model": "bench", "x": 15.25, "y": 10.4, "turn": 0 },
+        { "model": "bench", "x": 17.1, "y": 10.4, "turn": 0 },
+        { "model": "sofa", "x": 20.55, "y": 10.55, "turn": 0 },
+        { "model": "armchair", "x": 24.35, "y": 10.55, "turn": 0 },
+        { "model": "bench", "x": 28.6, "y": 11.2, "turn": 1 },
+        { "model": "plant", "x": 28.6, "y": 17.15, "turn": 1 },
+        { "model": "plant", "x": 28.6, "y": 19.2, "turn": 1 },
+        { "model": "sofa", "x": 14.4, "y": 19.45, "turn": 2 },
+        { "model": "bench", "x": 16.3, "y": 19.6, "turn": 2 },
+        { "model": "planter", "x": 18, "y": 13.5, "turn": 0 },
+        { "model": "planter", "x": 21, "y": 17.5, "turn": 0 },
+        { "model": "planter", "x": 25, "y": 13.5, "turn": 2 },
+        { "model": "planter", "x": 18, "y": 17.5, "turn": 3 },
+        { "model": "planter", "x": 25.5, "y": 16, "turn": 1 },
+        { "model": "metal-shelf", "x": 30.95, "y": 12.4, "turn": 0 },
+        { "model": "pallet", "x": 33.45, "y": 12.65, "turn": 0 },
+        { "model": "crate-stack", "x": 31.2, "y": 17.35, "turn": 2 },
+        { "model": "planter", "x": 3, "y": 6.5, "turn": 0 },
+        { "model": "planter", "x": 41.5, "y": 11.5, "turn": 0 },
+        { "model": "planter", "x": 1, "y": 18, "turn": 3 },
+        { "model": "planter", "x": 8, "y": 20.5, "turn": 2 },
+        { "model": "planter", "x": 28, "y": 29, "turn": 0 },
+        { "model": "tree", "x": 35, "y": 20, "turn": 1 },
+        { "model": "tree", "x": 17.5, "y": 6, "turn": 1 },
+        { "model": "tree", "x": 38, "y": 6, "turn": 0 },
+        { "model": "tree", "x": 34.5, "y": 10, "turn": 1 },
+        { "model": "tree", "x": 12, "y": 2.5, "turn": 2 },
+        { "model": "tree", "x": 22, "y": 6.5, "turn": 0 },
+        { "model": "dustbin", "x": 42.5, "y": 22, "turn": 2 },
+        { "model": "dustbin", "x": 8, "y": 4, "turn": 0 },
+        { "model": "bench", "x": 39, "y": 30, "turn": 3 },
+        { "model": "bench", "x": 8, "y": 18, "turn": 0 },
+        { "model": "bench", "x": 34, "y": 3.5, "turn": 0 },
+        { "model": "traffic-cone", "x": 23, "y": 2, "turn": 3 },
+        { "model": "traffic-cone", "x": 35.5, "y": 1, "turn": 3 },
+        { "model": "traffic-cone", "x": 36.5, "y": 29.5, "turn": 2 },
+        { "model": "traffic-cone", "x": 22.5, "y": 23.5, "turn": 1 },
+        { "model": "crate", "x": 6, "y": 11.5, "turn": 2 },
+        { "model": "crate", "x": 14, "y": 7.5, "turn": 0 },
+        { "model": "crate", "x": 41, "y": 17.5, "turn": 1 },
+        { "model": "crate", "x": 2.5, "y": 15, "turn": 1 }
+      ]
+    },
+    {
+      "floors": [{ "x": 13, "y": 10, "width": 16, "height": 10 }],
+      "rooms": [{ "name": "cloakroom", "shape": { "x": 23, "y": 10, "width": 6, "height": 5 }, "floor": "concrete" }],
+      "doors": [{ "from": [23, 12], "to": [23, 13.5] }],
+      "furniture": [
+        { "model": "hvac", "x": 14.5, "y": 11.5, "turn": 0 },
+        { "model": "counter", "x": 18, "y": 11, "turn": 0 },
+        { "model": "piano", "x": 14.8, "y": 18.3, "turn": 0 },
+        { "model": "cafe-table", "x": 20, "y": 17.3, "turn": 0 },
+        { "model": "crate", "x": 28.35, "y": 12.9, "turn": 1 }
+      ]
+    }
+  ],
+  "links": [
+    { "kind": "ladder", "from": { "level": 0, "x": 12, "y": 17 }, "to": { "level": 1, "x": 14.5, "y": 16 } },
+    { "kind": "stairs", "from": { "level": 0, "x": 27.3, "y": 18.8 }, "to": { "level": 1, "x": 22.8, "y": 18.8 } }
+  ],
+  "guards": [
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 20.5, "y": 21.5, "wait": 0, "facing": 90 }], "followers": 0 },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 4, "y": 22, "wait": 2 }, { "level": 0, "x": 40, "y": 22.3, "wait": 2 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 10, "y": 20, "wait": 2 },
+        { "level": 0, "x": 10, "y": 5, "wait": 2 },
+        { "level": 0, "x": 37, "y": 5, "wait": 2 }
+      ],
+      "followers": 0
+    },
+    { "kind": "sentry", "patrol": [{ "level": 1, "x": 21.5, "y": 14, "wait": 0, "facing": 90 }], "followers": 0 },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 1, "x": 16, "y": 14, "wait": 3 }, { "level": 1, "x": 26, "y": 17, "wait": 3 }],
+      "followers": 0
+    },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 24, "y": 16, "wait": 5, "facing": 180 }, { "level": 0, "x": 20, "y": 22.5, "wait": 5, "facing": 90 }],
+      "followers": 0
+    }
+  ],
+  "alarms": [{ "level": 0, "x": 23.8, "y": 21 }],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre le disque dur", "en": "Take the hard drive" },
+      "optional": false,
+      "item": "drive",
+      "at": { "level": 1, "x": 27.8, "y": 11.3 }
+    },
+    { "kind": "quiet", "name": { "fr": "Aucune alarme", "en": "No alarm" }, "optional": true }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 38, "y": 1, "width": 4.5, "height": 4 } }
+}

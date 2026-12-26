@@ -1,0 +1,82 @@
+{
+  "id": "laos-trail",
+  "name": { "fr": "La piste sous les arbres", "en": "The trail under the trees" },
+  "era": "cold-war",
+  "ground": "grass",
+  "light": "day",
+  "width": 58,
+  "height": 32,
+  "briefing": {
+    "fr": "Laos, 1969. Une route que personne n’a dessinée sur les cartes. Compte les camions, détruis la réserve, ne laisse pas de traces.",
+    "en": "Laos, 1969. A road nobody drew on the maps. Count the trucks, destroy the dump, leave no trace."
+  },
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 29.5 } },
+    { "specialist": "sapper", "start": { "level": 0, "x": 3, "y": 30.5 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "type": "store", "name": "dump", "shape": { "x": 27, "y": 21, "width": 7, "height": 5 } },
+        { "type": "radio", "name": "relay", "shape": { "x": 46, "y": 8, "width": 6, "height": 5 } }
+      ],
+      "surfaces": [
+        { "kind": "dirt", "shape": { "x": 0, "y": 14, "width": 58, "height": 4 } },
+        { "kind": "water", "shape": { "x": 38, "y": 0, "width": 4, "height": 14 } },
+        { "kind": "water", "shape": { "x": 38, "y": 18, "width": 4, "height": 14 } },
+        { "kind": "dirt", "shape": { "x": 26, "y": 19, "width": 10, "height": 8 } }
+      ],
+      "doors": [{ "from": [29, 21], "to": [30.5, 21] }, { "from": [48, 13], "to": [49.5, 13] }],
+      "furniture": [
+        { "model": "truck", "x": 14, "y": 15.5, "turn": 1 },
+        { "model": "truck", "x": 24, "y": 16.5, "turn": 1 },
+        { "model": "truck", "x": 48, "y": 16.3, "turn": 1 },
+        { "model": "bamboo", "x": 8, "y": 12 },
+        { "model": "bamboo", "x": 19, "y": 12 },
+        { "model": "bamboo", "x": 33, "y": 12 },
+        { "model": "bamboo", "x": 44, "y": 21 },
+        { "model": "tent", "x": 10, "y": 23 },
+        { "model": "stilt-house", "x": 20, "y": 6 },
+        { "model": "fuel-drums", "x": 24.5, "y": 22 },
+        { "model": "sandbags", "x": 36.5, "y": 13, "turn": 1 },
+        { "model": "sandbags", "x": 43.5, "y": 19, "turn": 1 },
+        { "model": "hut", "x": 51, "y": 24 },
+        { "model": "generator", "x": 45, "y": 14.5 },
+        { "model": "scooter", "x": 33, "y": 19 }
+      ],
+      "scatter": [
+        { "model": "jungle-tree", "count": 22 },
+        { "model": "bamboo", "count": 12 },
+        { "model": "bush", "count": 14 },
+        { "model": "banana-tree", "count": 6 },
+        { "model": "rock", "count": 4 },
+        { "model": "logs", "count": 3 }
+      ]
+    }
+  ],
+  "guards": [
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 36, "y": 18.8, "wait": 2 }, { "level": 0, "x": 6, "y": 18.8, "wait": 2 }] },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 44, "y": 15.5, "wait": 0, "facing": 180 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 53, "y": 18.8, "wait": 3 }, { "level": 0, "x": 45, "y": 18.8, "wait": 3 }] },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 49, "y": 11, "wait": 5, "facing": 90 }, { "level": 0, "x": 45, "y": 12, "wait": 5, "facing": 180 }]
+    }
+  ],
+  "alarms": [{ "level": 0, "x": 35.2, "y": 19.6 }],
+  "objectives": [
+    {
+      "kind": "reach",
+      "name": { "fr": "Compter les camions", "en": "Count the trucks" },
+      "level": 0,
+      "shape": { "x": 13, "y": 9.5, "width": 5, "height": 3 }
+    },
+    {
+      "kind": "destroy",
+      "name": { "fr": "Détruire la réserve", "en": "Destroy the dump" },
+      "target": { "level": 0, "x": 31.5, "y": 24.2, "model": "ammo-crate" }
+    }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 1, "y": 1, "width": 4.5, "height": 4.5 } },
+  "walkthrough": [{ "who": "infiltrator", "go": [15.5, 11] }, { "who": "sapper", "charge": 1 }]
+}

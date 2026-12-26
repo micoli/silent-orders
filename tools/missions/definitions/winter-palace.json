@@ -1,0 +1,207 @@
+{
+  "id": "winter-palace",
+  "name": { "fr": "Le palais de Kaboul", "en": "The Kabul palace" },
+  "era": "cold-war",
+  "ground": "dirt",
+  "light": "night",
+  "width": 80,
+  "height": 56,
+  "briefing": {
+    "fr": "Kaboul, 1979. Trois murailles, deux armées et un président qui ne sait plus qui le garde. Avant l’assaut, sors tout ce que chacun voudrait voir brûler.",
+    "en": "Kabul, 1979. Three walls, two armies and a president who no longer knows who guards him. Before the assault, bring out everything each side would like to see burn."
+  },
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 49.5 } },
+    { "specialist": "spy", "start": { "level": 0, "x": 3, "y": 48.5 } },
+    { "specialist": "sapper", "start": { "level": 0, "x": 1.5, "y": 47.5 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "type": "hall", "name": "great hall", "shape": { "x": 32, "y": 14, "width": 14, "height": 9 } },
+        { "type": "office", "name": "president", "shape": { "x": 46, "y": 14, "width": 10, "height": 8 } },
+        { "type": "archive", "name": "secret archive", "shape": { "x": 22, "y": 14, "width": 10, "height": 8 } },
+        { "type": "barracks", "name": "inner guard", "shape": { "x": 21, "y": 27, "width": 8, "height": 7 } },
+        { "type": "radio", "name": "signals", "shape": { "x": 50, "y": 27, "width": 8, "height": 7 } },
+        { "type": "store", "name": "treasury", "shape": { "x": 62, "y": 8, "width": 8, "height": 7 } },
+        { "type": "workshop", "name": "garage", "shape": { "x": 62, "y": 28, "width": 8, "height": 9 } },
+        { "type": "ward", "name": "clinic", "shape": { "x": 9, "y": 9, "width": 7, "height": 7 } },
+        { "type": "barracks", "name": "outer guard", "shape": { "x": 9, "y": 28, "width": 7, "height": 8 } }
+      ],
+      "surfaces": [
+        { "kind": "road", "shape": { "x": 36, "y": 42, "width": 6, "height": 14 } },
+        { "kind": "concrete", "shape": { "x": 18, "y": 10, "width": 42, "height": 28 } },
+        { "kind": "grass", "shape": { "x": 26, "y": 28, "width": 26, "height": 8 } },
+        { "kind": "road", "shape": { "x": 0, "y": 44, "width": 80, "height": 4 } }
+      ],
+      "walls": [{ "ring": { "x": 8, "y": 5, "width": 64, "height": 37 } }, { "ring": { "x": 18, "y": 10, "width": 42, "height": 28 } }],
+      "doors": [
+        { "from": [37, 42], "to": [41, 42] },
+        { "from": [37, 38], "to": [41, 38] },
+        { "from": [8, 20], "to": [8, 22] },
+        { "from": [72, 20], "to": [72, 22] },
+        { "from": [18, 23], "to": [18, 25] },
+        { "from": [60, 23], "to": [60, 25] },
+        { "from": [38, 23], "to": [40, 23] },
+        { "from": [50, 22], "to": [51.5, 22] },
+        { "from": [46, 17], "to": [46, 18.5] },
+        { "from": [26, 22], "to": [27.5, 22] },
+        { "from": [32, 17], "to": [32, 18.5] },
+        { "from": [24, 27], "to": [25.5, 27] },
+        { "from": [53, 27], "to": [54.5, 27] },
+        { "from": [65, 15], "to": [66.5, 15] },
+        { "from": [65, 28], "to": [68, 28] },
+        { "from": [12, 16], "to": [13.5, 16] },
+        { "from": [12, 28], "to": [13.5, 28] }
+      ],
+      "furniture": [
+        { "model": "fountain", "x": 39, "y": 32 },
+        { "model": "hedge", "x": 32, "y": 30 },
+        { "model": "hedge", "x": 46, "y": 30 },
+        { "model": "hedge", "x": 32, "y": 34 },
+        { "model": "hedge", "x": 46, "y": 34 },
+        { "model": "statue", "x": 39, "y": 26 },
+        { "model": "column", "x": 34, "y": 24.5 },
+        { "model": "column", "x": 44, "y": 24.5 },
+        { "model": "tank", "x": 26, "y": 46, "turn": 1 },
+        { "model": "tank", "x": 54, "y": 46, "turn": 1 },
+        { "model": "armoured", "x": 66, "y": 24, "turn": 1 },
+        { "model": "truck", "x": 14, "y": 45.5, "turn": 1 },
+        { "model": "jeep", "x": 64, "y": 40, "turn": 1 },
+        { "model": "flag", "x": 35, "y": 40 },
+        { "model": "flag", "x": 43, "y": 40 },
+        { "model": "sandbags", "x": 33, "y": 43.2 },
+        { "model": "sandbags", "x": 45, "y": 43.2 },
+        { "model": "searchlight", "x": 10, "y": 40 },
+        { "model": "searchlight", "x": 70, "y": 6.5 },
+        { "model": "searchlight", "x": 10, "y": 6.8 },
+        { "model": "adobe-house", "x": 6, "y": 52 },
+        { "model": "adobe-house", "x": 18, "y": 52 },
+        { "model": "adobe-house", "x": 60, "y": 52 },
+        { "model": "adobe-house", "x": 72, "y": 51 },
+        { "model": "adobe-house", "x": 28, "y": 52 },
+        { "model": "crate-stack", "x": 58, "y": 12, "turn": 1 },
+        { "model": "crate-stack", "x": 20, "y": 12, "turn": 1 },
+        { "model": "generator", "x": 48, "y": 11.8 },
+        { "model": "black-car", "x": 30, "y": 36.2, "turn": 1 },
+        { "model": "helipad", "x": 52, "y": 34 },
+        { "model": "tent", "x": 74, "y": 32, "turn": 1 },
+        { "model": "dead-tree", "x": 14, "y": 22 }
+      ],
+      "scatter": [
+        { "model": "pine", "count": 12 },
+        { "model": "rock", "count": 22 },
+        { "model": "bush", "count": 20 },
+        { "model": "dead-tree", "count": 8 },
+        { "model": "crate", "count": 11 },
+        { "model": "barrels", "count": 8 },
+        { "model": "hedge", "count": 8 },
+        { "model": "big-rock", "count": 3 },
+        { "model": "sandbags", "count": 4 },
+        { "model": "tree", "count": 6 }
+      ]
+    },
+    {
+      "floors": [{ "x": 32, "y": 14, "width": 14, "height": 9 }],
+      "rooms": [
+        { "type": "home", "name": "private rooms", "shape": { "x": 46, "y": 14, "width": 10, "height": 8 } },
+        { "type": "salon", "name": "council room", "shape": { "x": 32, "y": 14, "width": 14, "height": 4 } }
+      ],
+      "doors": [{ "from": [46, 15.5], "to": [46, 17] }, { "from": [38, 18], "to": [39.5, 18] }],
+      "scatter": [{ "model": "planter", "count": 1 }, { "model": "jars", "count": 1 }]
+    }
+  ],
+  "links": [
+    { "kind": "stairs", "from": { "level": 0, "x": 44.5, "y": 21.5 }, "to": { "level": 1, "x": 40.5, "y": 21.5 } },
+    { "kind": "climb", "from": { "level": 0, "x": 57.5, "y": 16 }, "to": { "level": 1, "x": 55, "y": 16 } }
+  ],
+  "guards": [
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 39, "y": 43.5, "wait": 0, "facing": 90 }] },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 10, "y": 18, "wait": 2 },
+        { "level": 0, "x": 10, "y": 26, "wait": 2 },
+        { "level": 0, "x": 16.5, "y": 26, "wait": 2 }
+      ]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 16.8, "y": 36, "wait": 2 }, { "level": 0, "x": 16.8, "y": 8, "wait": 2 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 20, "y": 7.5, "wait": 2 }, { "level": 0, "x": 60, "y": 7.5, "wait": 2 }] },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 61, "y": 17, "wait": 2 },
+        { "level": 0, "x": 71, "y": 17, "wait": 2 },
+        { "level": 0, "x": 71, "y": 26, "wait": 2 }
+      ]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 61, "y": 38.5, "wait": 2 }, { "level": 0, "x": 61, "y": 26, "wait": 2 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 34, "y": 40, "wait": 2 }, { "level": 0, "x": 11, "y": 39.5, "wait": 2 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 44, "y": 40, "wait": 2 }, { "level": 0, "x": 68, "y": 40, "wait": 2 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 20, "y": 24.5, "wait": 2 }, { "level": 0, "x": 34, "y": 25.5, "wait": 2 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 58.5, "y": 24.5, "wait": 2 }, { "level": 0, "x": 46, "y": 25.5, "wait": 2 }] },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 39, "y": 36.8, "wait": 0, "facing": 90 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 30, "y": 36.5, "wait": 3 }, { "level": 0, "x": 50, "y": 36.5, "wait": 3 }] },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 28, "y": 18, "wait": 5, "facing": 90 }, { "level": 0, "x": 30, "y": 23.8, "wait": 5, "facing": 180 }]
+    },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 52, "y": 18, "wait": 5, "facing": 180 }, { "level": 0, "x": 54, "y": 23.8, "wait": 5, "facing": 0 }]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 34, "y": 16, "wait": 3 }, { "level": 0, "x": 43, "y": 16.5, "wait": 3 }] },
+    { "kind": "patroller", "patrol": [{ "level": 1, "x": 34, "y": 21.5, "wait": 3 }, { "level": 1, "x": 44.5, "y": 19.5, "wait": 3 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 4, "y": 42.7, "wait": 2 }, { "level": 0, "x": 4, "y": 3, "wait": 2 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 76, "y": 3, "wait": 2 }, { "level": 0, "x": 76, "y": 42.7, "wait": 2 }] },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 66, "y": 16.5, "wait": 0, "facing": 90 }] }
+  ],
+  "alarms": [{ "level": 0, "x": 35.5, "y": 36.5 }, { "level": 0, "x": 61, "y": 19.5 }],
+  "reinforcements": { "entry": { "level": 0, "x": 79, "y": 46 }, "count": 3 },
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre le poison de la clinique", "en": "Take the poison from the clinic" },
+      "item": "vial",
+      "at": { "level": 0, "x": 10.4, "y": 10.4 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre les codes de la garde", "en": "Take the codes of the guard" },
+      "item": "codebook",
+      "at": { "level": 0, "x": 22.4, "y": 32.6 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Sortir les archives secrètes", "en": "Bring the secret archives out" },
+      "item": "documents",
+      "at": { "level": 0, "x": 23.4, "y": 15.4 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre la mallette du président", "en": "Take the president’s briefcase" },
+      "item": "briefcase",
+      "at": { "level": 1, "x": 54.6, "y": 20.6 }
+    },
+    {
+      "kind": "destroy",
+      "name": { "fr": "Couper les transmissions", "en": "Cut the communications" },
+      "target": { "level": 0, "x": 54, "y": 31.5, "model": "radio" }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre l’or des deux camps", "en": "Take the gold of both sides" },
+      "item": "gold",
+      "at": { "level": 0, "x": 68.6, "y": 9.4 }
+    }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 66, "y": 49.5, "width": 5.5, "height": 4 } },
+  "walkthrough": [
+    { "who": "infiltrator", "take": 0 },
+    { "who": "infiltrator", "take": 1 },
+    { "who": "infiltrator", "take": 2 },
+    { "who": "infiltrator", "take": 3 },
+    { "who": "sapper", "charge": 4 },
+    { "who": "infiltrator", "take": 5 }
+  ]
+}

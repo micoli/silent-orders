@@ -179,6 +179,12 @@
   font: 13px / 1.4 var(--typed);
   color: #5d543f;
 }
+.caption .effort {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 4px;
+}
 .mission .medals {
   position: absolute;
   top: 12px;

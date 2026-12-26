@@ -1,0 +1,90 @@
+{
+  "id": "wind-blades",
+  "name": { "fr": "Les pales géantes", "en": "The giant blades" },
+  "era": "2020s",
+  "ground": "grass",
+  "light": "day",
+  "width": 56,
+  "height": 34,
+  "briefing": {
+    "fr": "Une usine d’éoliennes sert de façade à une fonderie de coques de missile. Les pales alignées valent toutes les haies du monde.",
+    "en": "A wind turbine factory fronts for a foundry of missile casings. The rows of blades are worth any hedge."
+  },
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 32.5 } },
+    { "specialist": "sapper", "start": { "level": 0, "x": 3.5, "y": 33 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "type": "factory", "name": "moulding shop", "shape": { "x": 35, "y": 8, "width": 11, "height": 9 } },
+        { "type": "modern", "name": "design office", "shape": { "x": 35, "y": 17, "width": 8, "height": 6 } }
+      ],
+      "surfaces": [
+        { "kind": "concrete", "shape": { "x": 8, "y": 5, "width": 42, "height": 19 } },
+        { "kind": "road", "shape": { "x": 0, "y": 27, "width": 56, "height": 4 } }
+      ],
+      "doors": [
+        { "from": [35, 11], "to": [35, 13] },
+        { "from": [46, 12], "to": [46, 14] },
+        { "from": [38, 23], "to": [39.5, 23] },
+        { "from": [35, 19], "to": [35, 20.5] },
+        { "from": [40, 17], "to": [41.5, 17] }
+      ],
+      "furniture": [
+        { "model": "wind-blade", "x": 17, "y": 8, "turn": 1 },
+        { "model": "wind-blade", "x": 17, "y": 12, "turn": 1 },
+        { "model": "wind-blade", "x": 17, "y": 16, "turn": 1 },
+        { "model": "wind-blade", "x": 17, "y": 20, "turn": 1 },
+        { "model": "wind-blade", "x": 29.5, "y": 10, "turn": 1 },
+        { "model": "crane", "x": 28, "y": 15 },
+        { "model": "truck", "x": 29, "y": 21.5, "turn": 1 },
+        { "model": "forklift", "x": 26, "y": 18 },
+        { "model": "cable-reel", "x": 32, "y": 13.5 },
+        { "model": "press", "x": 38, "y": 10.3 },
+        { "model": "solar-panel", "x": 48, "y": 21 },
+        { "model": "solar-panel", "x": 48, "y": 23.5 },
+        { "model": "pallet", "x": 33, "y": 17.5 },
+        { "model": "container", "x": 48, "y": 9, "turn": 1 },
+        { "model": "vending-machine", "x": 34, "y": 21.8, "turn": 3 }
+      ],
+      "scatter": [
+        { "model": "tree", "count": 9 },
+        { "model": "bush", "count": 10 },
+        { "model": "pallet", "count": 5 },
+        { "model": "crate", "count": 5 },
+        { "model": "cable-reel", "count": 4 },
+        { "model": "traffic-cone", "count": 3 }
+      ]
+    }
+  ],
+  "guards": [
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 24.5, "y": 18, "wait": 2 }, { "level": 0, "x": 10, "y": 18, "wait": 2 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 25, "y": 6, "wait": 2 }, { "level": 0, "x": 25, "y": 22.5, "wait": 2 }] },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 33.5, "y": 15, "wait": 0, "facing": 180 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 5, "y": 25.5, "wait": 2 }, { "level": 0, "x": 51, "y": 25.5, "wait": 2 }] },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 39.5, "y": 20, "wait": 5, "facing": 180 }, { "level": 0, "x": 33.5, "y": 19, "wait": 5, "facing": 180 }]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 40, "y": 15, "wait": 3 }, { "level": 0, "x": 44, "y": 11, "wait": 3 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 51.5, "y": 5, "wait": 2 }, { "level": 0, "x": 51.5, "y": 20, "wait": 2 }] }
+  ],
+  "alarms": [{ "level": 0, "x": 33.7, "y": 9.8 }],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre les plans des coques", "en": "Take the plans of the casings" },
+      "item": "blueprints",
+      "at": { "level": 0, "x": 41.8, "y": 18.2 }
+    },
+    {
+      "kind": "destroy",
+      "name": { "fr": "Détruire la presse", "en": "Destroy the press" },
+      "optional": true,
+      "target": { "level": 0, "x": 42.5, "y": 11.5, "model": "press" }
+    }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 1, "y": 1, "width": 4.5, "height": 4.5 } },
+  "walkthrough": [{ "who": "infiltrator", "take": 0 }]
+}

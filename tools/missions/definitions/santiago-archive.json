@@ -1,0 +1,116 @@
+{
+  "id": "santiago-archive",
+  "name": { "fr": "Les archives de Santiago", "en": "The Santiago archives" },
+  "era": "cold-war",
+  "ground": "concrete",
+  "light": "night",
+  "width": 48,
+  "height": 32,
+  "briefing": {
+    "fr": "Santiago, 1974. Des dossiers disent où sont les disparus. Ils seront brûlés demain matin.",
+    "en": "Santiago, 1974. Files tell where the missing are. They will be burnt tomorrow morning."
+  },
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 30 } },
+    { "specialist": "spy", "start": { "level": 0, "x": 3.5, "y": 30.5 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "type": "hall", "name": "lobby", "shape": { "x": 19, "y": 14, "width": 10, "height": 6 } },
+        { "type": "office", "name": "clerks", "shape": { "x": 12, "y": 7, "width": 9, "height": 7 } },
+        { "type": "archive", "name": "archives", "shape": { "x": 21, "y": 7, "width": 9, "height": 7 } },
+        { "type": "barracks", "name": "guard", "shape": { "x": 30, "y": 7, "width": 6, "height": 7 } }
+      ],
+      "surfaces": [{ "kind": "road", "shape": { "x": 0, "y": 25, "width": 48, "height": 4 } }],
+      "walls": [{ "ring": { "x": 9, "y": 4, "width": 30, "height": 19 } }],
+      "doors": [
+        { "from": [22, 23], "to": [26, 23] },
+        { "from": [23, 20], "to": [25, 20] },
+        { "from": [19.3, 14], "to": [20.8, 14] },
+        { "from": [24, 14], "to": [25.5, 14] },
+        { "from": [30, 10], "to": [30, 11.5] },
+        { "from": [32, 14], "to": [33.5, 14] },
+        { "from": [12, 10], "to": [12, 11.5] },
+        { "from": [9, 16], "to": [9, 17.5] }
+      ],
+      "furniture": [
+        { "model": "flag", "x": 21, "y": 21.5 },
+        { "model": "flag", "x": 27, "y": 21.5 },
+        { "model": "black-car", "x": 33, "y": 20.5, "turn": 1 },
+        { "model": "armoured", "x": 15, "y": 20, "turn": 1 },
+        { "model": "lamppost", "x": 17, "y": 24.3 },
+        { "model": "lamppost", "x": 31, "y": 24.3 },
+        { "model": "statue", "x": 24, "y": 30.5 },
+        { "model": "car", "x": 6, "y": 26, "turn": 1 },
+        { "model": "hedge", "x": 13, "y": 17 },
+        { "model": "hedge", "x": 35, "y": 17 },
+        { "model": "phone-booth", "x": 41, "y": 23.5 },
+        { "model": "bench", "x": 28, "y": 30.3 }
+      ],
+      "scatter": [
+        { "model": "tree", "count": 7 },
+        { "model": "planter", "count": 4 },
+        { "model": "bench", "count": 3 },
+        { "model": "dustbin", "count": 3 },
+        { "model": "hedge", "count": 3 },
+        { "model": "crate", "count": 3 }
+      ]
+    },
+    {
+      "floors": [{ "x": 19, "y": 14, "width": 10, "height": 6 }],
+      "rooms": [
+        { "type": "office", "name": "colonel", "shape": { "x": 21, "y": 7, "width": 9, "height": 7 } },
+        { "type": "tech", "name": "cipher room", "shape": { "x": 12, "y": 7, "width": 9, "height": 7 } }
+      ],
+      "doors": [{ "from": [24, 14], "to": [25.5, 14] }, { "from": [21, 9], "to": [21, 10.5] }],
+      "scatter": [{ "model": "crate", "count": 2 }]
+    }
+  ],
+  "links": [
+    { "kind": "stairs", "from": { "level": 0, "x": 28, "y": 18.8 }, "to": { "level": 1, "x": 23.5, "y": 18.8 } },
+    { "kind": "climb", "from": { "level": 0, "x": 11.3, "y": 9 }, "to": { "level": 1, "x": 13, "y": 9 } }
+  ],
+  "guards": [
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 24, "y": 24.2, "wait": 0, "facing": 90 }] },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 11, "y": 21.5, "wait": 2 },
+        { "level": 0, "x": 11, "y": 5.5, "wait": 2 },
+        { "level": 0, "x": 37, "y": 5.5, "wait": 2 },
+        { "level": 0, "x": 37, "y": 21.5, "wait": 2 }
+      ]
+    },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 24, "y": 16, "wait": 0, "facing": 90 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 14, "y": 12.5, "wait": 3 }, { "level": 0, "x": 19.5, "y": 12.5, "wait": 3 }] },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 1, "x": 25, "y": 11.5, "wait": 5, "facing": 90 }, { "level": 1, "x": 24, "y": 16, "wait": 5, "facing": 90 }]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 5, "y": 23.8, "wait": 2 }, { "level": 0, "x": 44, "y": 23.8, "wait": 2 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 42, "y": 20, "wait": 2 }, { "level": 0, "x": 42, "y": 4, "wait": 2 }] }
+  ],
+  "alarms": [{ "level": 0, "x": 20, "y": 21.5 }],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Sauver les dossiers", "en": "Save the files" },
+      "item": "documents",
+      "at": { "level": 0, "x": 28.5, "y": 9 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre les écoutes", "en": "Take the wiretaps" },
+      "optional": true,
+      "item": "tapes",
+      "at": { "level": 1, "x": 13.5, "y": 12.5 }
+    }
+  ],
+  "restricted": [
+    { "level": 0, "shape": { "x": 21, "y": 7, "width": 9, "height": 7 } },
+    { "level": 1, "shape": { "x": 21, "y": 7, "width": 9, "height": 7 } }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 2, "y": 1, "width": 4.5, "height": 4 } },
+  "walkthrough": [{ "who": "infiltrator", "take": 0 }]
+}

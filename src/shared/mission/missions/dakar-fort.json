@@ -1,0 +1,157 @@
+{
+  "format": 1,
+  "id": "dakar-fort",
+  "name": { "fr": "Le fort de Dakar", "en": "The fort of Dakar" },
+  "era": "1943",
+  "ground": "grass",
+  "light": "dusk",
+  "width": 46,
+  "height": 36,
+  "rank": 37,
+  "briefing": {
+    "fr": "Dakar, 1943. L’or d’une banque européenne dort au fond du vieux fort. La grande porte est surveillée ; le mur nord, beaucoup moins.",
+    "en": "Dakar, 1943. The gold of a European bank sleeps deep in the old fort. The main gate is watched; the north wall, much less."
+  },
+  "par": 120,
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 13 } },
+    { "specialist": "sapper", "start": { "level": 0, "x": 2, "y": 15 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "name": "vault", "shape": { "x": 19, "y": 10, "width": 7, "height": 6 }, "floor": "tile" },
+        { "name": "quarters", "shape": { "x": 26, "y": 18, "width": 7, "height": 6 }, "floor": "wood" },
+        { "name": "post", "shape": { "x": 13, "y": 18, "width": 7, "height": 6 }, "floor": "wood" }
+      ],
+      "surfaces": [
+        { "kind": "sand", "shape": { "x": 0, "y": 28, "width": 46, "height": 8 } },
+        { "kind": "water", "shape": { "x": 0, "y": 33, "width": 46, "height": 3 } },
+        { "kind": "dirt", "shape": { "x": 12, "y": 8, "width": 22, "height": 18 } }
+      ],
+      "walls": [
+        { "from": [12, 8], "to": [34, 8] },
+        { "from": [34, 8], "to": [37, 17] },
+        { "from": [37, 17], "to": [34, 26] },
+        { "from": [34, 26], "to": [12, 26] },
+        { "from": [12, 26], "to": [9, 17] },
+        { "from": [9, 17], "to": [12, 8] }
+      ],
+      "doors": [
+        { "from": [22, 26], "to": [24, 26] },
+        { "from": [26, 12], "to": [26, 13.5] },
+        { "from": [28, 18], "to": [29.5, 18] },
+        { "from": [20, 20], "to": [20, 21.5] },
+        { "from": [14, 8], "to": [15.5, 8] }
+      ],
+      "furniture": [
+        { "model": "field-gun", "x": 30.5, "y": 11, "turn": 0 },
+        { "model": "field-gun", "x": 14.5, "y": 14, "turn": 2 },
+        { "model": "well", "x": 23, "y": 20, "turn": 0 },
+        { "model": "flag", "x": 23, "y": 17.5, "turn": 0 },
+        { "model": "crate-stack", "x": 30, "y": 15, "turn": 1 },
+        { "model": "barrels", "x": 16, "y": 11, "turn": 0 },
+        { "model": "boat", "x": 8, "y": 30, "turn": 1 },
+        { "model": "baobab", "x": 5, "y": 5, "turn": 0 },
+        { "model": "baobab", "x": 40, "y": 7, "turn": 0 },
+        { "model": "round-hut", "x": 41, "y": 28, "turn": 0 },
+        { "model": "palm", "x": 6, "y": 26, "turn": 0 },
+        { "model": "palm", "x": 40, "y": 23, "turn": 0 },
+        { "model": "sandbags", "x": 20, "y": 27.5, "turn": 0 },
+        { "model": "sandbags", "x": 26, "y": 27.5, "turn": 0 },
+        { "model": "sacks", "x": 22.05, "y": 10.45, "turn": 0 },
+        { "model": "pallet", "x": 24.45, "y": 10.65, "turn": 0 },
+        { "model": "crate", "x": 19.8, "y": 15.35, "turn": 2 },
+        { "model": "pallet", "x": 21.8, "y": 15.35, "turn": 2 },
+        { "model": "crate-stack", "x": 24.35, "y": 15.35, "turn": 2 },
+        { "model": "lockers", "x": 32.6, "y": 19.4, "turn": 1 },
+        { "model": "stove", "x": 32.45, "y": 21.55, "turn": 1 },
+        { "model": "lockers", "x": 27.3, "y": 23.6, "turn": 2 },
+        { "model": "stove", "x": 28.55, "y": 23.45, "turn": 2 },
+        { "model": "stove", "x": 30.65, "y": 23.45, "turn": 2 },
+        { "model": "stove", "x": 26.55, "y": 19.25, "turn": 3 },
+        { "model": "stove", "x": 26.55, "y": 20.15, "turn": 3 },
+        { "model": "big-table", "x": 30, "y": 21.5, "turn": 2 },
+        { "model": "cabinet", "x": 17.9, "y": 18.4, "turn": 0 },
+        { "model": "board", "x": 14.4, "y": 23.7, "turn": 2 },
+        { "model": "board", "x": 16.3, "y": 23.7, "turn": 2 },
+        { "model": "plant", "x": 13.4, "y": 18.75, "turn": 3 },
+        { "model": "cabinet", "x": 13.4, "y": 19.55, "turn": 3 },
+        { "model": "palm", "x": 44, "y": 18, "turn": 1 },
+        { "model": "palm", "x": 38.5, "y": 1.5, "turn": 0 },
+        { "model": "palm", "x": 32.5, "y": 1.5, "turn": 3 },
+        { "model": "palm", "x": 2, "y": 8, "turn": 3 },
+        { "model": "palm", "x": 33, "y": 11.5, "turn": 3 },
+        { "model": "palm", "x": 7.5, "y": 8.5, "turn": 1 },
+        { "model": "palm", "x": 14, "y": 31.5, "turn": 0 },
+        { "model": "palm", "x": 40.5, "y": 24.5, "turn": 2 },
+        { "model": "palm", "x": 23, "y": 1.5, "turn": 0 },
+        { "model": "palm", "x": 27.5, "y": 10.5, "turn": 0 },
+        { "model": "bush", "x": 7, "y": 12, "turn": 0 },
+        { "model": "bush", "x": 2.5, "y": 21.5, "turn": 1 },
+        { "model": "bush", "x": 14.5, "y": 2, "turn": 0 },
+        { "model": "bush", "x": 43.5, "y": 5.5, "turn": 2 },
+        { "model": "bush", "x": 6, "y": 1.5, "turn": 1 },
+        { "model": "bush", "x": 4.5, "y": 10.5, "turn": 0 },
+        { "model": "bush", "x": 1.5, "y": 30, "turn": 0 },
+        { "model": "bush", "x": 10.5, "y": 5, "turn": 2 },
+        { "model": "bush", "x": 44, "y": 14, "turn": 2 },
+        { "model": "bush", "x": 1, "y": 18.5, "turn": 3 },
+        { "model": "baobab", "x": 19, "y": 2, "turn": 2 },
+        { "model": "baobab", "x": 4.5, "y": 16, "turn": 0 },
+        { "model": "rock", "x": 42.5, "y": 22, "turn": 3 },
+        { "model": "rock", "x": 42.5, "y": 9.5, "turn": 2 },
+        { "model": "rock", "x": 7.5, "y": 15, "turn": 0 },
+        { "model": "rock", "x": 23.5, "y": 22.5, "turn": 2 },
+        { "model": "rock", "x": 6.5, "y": 22, "turn": 2 },
+        { "model": "crate", "x": 6, "y": 19, "turn": 1 },
+        { "model": "crate", "x": 4.5, "y": 28, "turn": 0 },
+        { "model": "crate", "x": 34, "y": 32, "turn": 0 }
+      ]
+    }
+  ],
+  "guards": [
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 23, "y": 28, "wait": 0, "facing": 90 }], "followers": 0 },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 7, "y": 28.5, "wait": 2 }, { "level": 0, "x": 38, "y": 28.5, "wait": 2 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 11.5, "y": 17, "wait": 2 },
+        { "level": 0, "x": 23, "y": 17, "wait": 2 },
+        { "level": 0, "x": 33, "y": 16, "wait": 2 }
+      ],
+      "followers": 0
+    },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 28, "y": 13, "wait": 0, "facing": 0 }], "followers": 0 },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 40, "y": 20, "wait": 2 },
+        { "level": 0, "x": 38, "y": 8, "wait": 2 },
+        { "level": 0, "x": 24, "y": 5.5, "wait": 2 }
+      ],
+      "followers": 0
+    },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 17, "y": 21, "wait": 5, "facing": 0 }, { "level": 0, "x": 22, "y": 23, "wait": 4, "facing": 270 }],
+      "followers": 0
+    }
+  ],
+  "alarms": [{ "level": 0, "x": 18, "y": 17.2 }],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Reprendre l’or", "en": "Take the gold back" },
+      "optional": false,
+      "item": "gold",
+      "at": { "level": 0, "x": 20.5, "y": 12.5 }
+    },
+    { "kind": "quiet", "name": { "fr": "Aucune alarme", "en": "No alarm" }, "optional": true }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 40, "y": 30, "width": 5, "height": 2.5 } }
+}

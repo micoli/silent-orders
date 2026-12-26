@@ -4,7 +4,7 @@ export interface Gestures {
   tap(at: Point, touch: boolean, double: boolean): void
   hold(at: Point): void
   drag(dx: number, dy: number): void
-  zoom(factor: number): void
+  zoom(factor: number, at?: Point): void
   rotate(quarters: number): void
 }
 
@@ -107,7 +107,7 @@ export const listenGestures = (element: HTMLElement, on: Gestures): (() => void)
     'wheel',
     (event) => {
       event.preventDefault()
-      on.zoom(Math.exp(Math.max(-60, Math.min(60, event.deltaY)) * 0.004))
+      on.zoom(Math.exp(Math.max(-60, Math.min(60, event.deltaY)) * 0.004), { x: event.clientX, y: event.clientY })
     },
     { passive: false, signal },
   )

@@ -1,0 +1,107 @@
+{
+  "id": "bank",
+  "name": { "fr": "L’agence du centre", "en": "The downtown branch" },
+  "era": "2020s",
+  "ground": "concrete",
+  "light": "night",
+  "width": 44,
+  "height": 32,
+  "briefing": {
+    "fr": "Cette banque blanchit l’argent d’un cartel. Le coffre 214 contient la preuve. Le toit donne sur la salle des serveurs.",
+    "en": "This bank launders the money of a cartel. Box 214 holds the proof. The roof opens on the server room."
+  },
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 30 } },
+    { "specialist": "spy", "start": { "level": 0, "x": 3, "y": 30.7 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "type": "hall", "name": "banking hall", "shape": { "x": 12, "y": 11, "width": 11, "height": 8 } },
+        { "type": "modern", "name": "offices", "shape": { "x": 23, "y": 11, "width": 8, "height": 8 } },
+        { "type": "store", "name": "vault", "shape": { "x": 17, "y": 5, "width": 8, "height": 6 }, "floor": "metal" },
+        { "type": "tech", "name": "servers", "shape": { "x": 25, "y": 5, "width": 6, "height": 6 } }
+      ],
+      "surfaces": [
+        { "kind": "road", "shape": { "x": 0, "y": 23, "width": 44, "height": 5 } },
+        { "kind": "road", "shape": { "x": 36, "y": 0, "width": 5, "height": 23 } }
+      ],
+      "doors": [
+        { "from": [16, 19], "to": [19, 19] },
+        { "from": [23, 14], "to": [23, 15.5] },
+        { "from": [21, 11], "to": [22.5, 11] },
+        { "from": [27, 11], "to": [28.5, 11] },
+        { "from": [25, 7], "to": [25, 8.5] },
+        { "from": [31, 15], "to": [31, 16.5] }
+      ],
+      "furniture": [
+        { "model": "cash-machine", "x": 13.5, "y": 19.7, "turn": 2 },
+        { "model": "cash-machine", "x": 21, "y": 19.7, "turn": 2 },
+        { "model": "police-car", "x": 8, "y": 24.3, "turn": 1 },
+        { "model": "car", "x": 26, "y": 26.5, "turn": 1 },
+        { "model": "taxi", "x": 38, "y": 10 },
+        { "model": "ambulance", "x": 39.5, "y": 17 },
+        { "model": "bus-shelter", "x": 28, "y": 21.8 },
+        { "model": "traffic-light", "x": 34.8, "y": 22 },
+        { "model": "traffic-light", "x": 42, "y": 22 },
+        { "model": "crosswalk", "x": 38.5, "y": 21 },
+        { "model": "crosswalk", "x": 33.5, "y": 25.5, "turn": 1 },
+        { "model": "tree", "x": 10, "y": 21 },
+        { "model": "tree", "x": 24, "y": 21 },
+        { "model": "safe", "x": 24.2, "y": 6.5, "turn": 1 },
+        { "model": "safe", "x": 19, "y": 5.7 },
+        { "model": "counter", "x": 19, "y": 13.5 },
+        { "model": "counter", "x": 15, "y": 13.5 },
+        { "model": "hedge", "x": 9.5, "y": 15, "turn": 1 },
+        { "model": "dustbin", "x": 33, "y": 9, "turn": 1 }
+      ],
+      "scatter": [
+        { "model": "planter", "count": 5 },
+        { "model": "tree", "count": 5 },
+        { "model": "dustbin", "count": 2 },
+        { "model": "bench", "count": 3 },
+        { "model": "scooter", "count": 3 },
+        { "model": "hedge", "count": 3 },
+        { "model": "crate", "count": 3 }
+      ]
+    }
+  ],
+  "guards": [
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 17.5, "y": 20.5, "wait": 0, "facing": 90 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 4, "y": 21.3, "wait": 2 }, { "level": 0, "x": 33, "y": 21, "wait": 2 }] },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 33.5, "y": 19, "wait": 2 },
+        { "level": 0, "x": 33.5, "y": 3, "wait": 2 },
+        { "level": 0, "x": 10, "y": 3, "wait": 2 },
+        { "level": 0, "x": 10, "y": 19, "wait": 2 }
+      ]
+    },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 26, "y": 14, "wait": 5, "facing": 180 }, { "level": 0, "x": 20, "y": 16.5, "wait": 5, "facing": 180 }]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 28, "y": 17, "wait": 3 }, { "level": 0, "x": 28, "y": 8, "wait": 3 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 6, "y": 29.5, "wait": 2 }, { "level": 0, "x": 40, "y": 29.5, "wait": 2 }] }
+  ],
+  "alarms": [{ "level": 0, "x": 11, "y": 20 }],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Vider le coffre 214", "en": "Empty box 214" },
+      "item": "briefcase",
+      "at": { "level": 0, "x": 18.3, "y": 8.5 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Copier les serveurs", "en": "Copy the servers" },
+      "optional": true,
+      "item": "drive",
+      "at": { "level": 0, "x": 30, "y": 6 }
+    }
+  ],
+  "restricted": [{ "level": 0, "shape": { "x": 17, "y": 5, "width": 8, "height": 6 } }],
+  "extraction": { "level": 0, "shape": { "x": 1, "y": 1, "width": 4.5, "height": 4 } },
+  "walkthrough": [{ "who": "infiltrator", "take": 0 }]
+}

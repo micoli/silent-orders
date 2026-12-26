@@ -1,0 +1,150 @@
+{
+  "format": 1,
+  "id": "paper-mill",
+  "name": { "fr": "La papeterie", "en": "The paper mill" },
+  "era": "2020s",
+  "ground": "concrete",
+  "light": "dusk",
+  "width": 48,
+  "height": 34,
+  "rank": 33,
+  "briefing": {
+    "fr": "Le papier filigrané de trois banques centrales sort par la porte de derrière. Prends le rouleau témoin et les plaques.",
+    "en": "The watermarked paper of three central banks leaves by the back door. Take the plates and the sample."
+  },
+  "par": 150,
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 32 } },
+    { "specialist": "spy", "start": { "level": 0, "x": 3.5, "y": 32.5 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "name": "roll store", "shape": { "x": 11, "y": 8, "width": 13, "height": 10 }, "floor": "concrete" },
+        { "name": "press room", "shape": { "x": 24, "y": 8, "width": 11, "height": 10 }, "floor": "concrete" }
+      ],
+      "surfaces": [
+        { "kind": "water", "shape": { "x": 0, "y": 0, "width": 48, "height": 4 } },
+        { "kind": "road", "shape": { "x": 0, "y": 26, "width": 48, "height": 4 } }
+      ],
+      "doors": [
+        { "from": [16, 18], "to": [18.5, 18] },
+        { "from": [24, 12], "to": [24, 14] },
+        { "from": [29, 18], "to": [31, 18] },
+        { "from": [35, 11], "to": [35, 12.5] },
+        { "from": [11, 11], "to": [11, 12.5] },
+        { "from": [28, 8], "to": [29.5, 8] }
+      ],
+      "furniture": [
+        { "model": "paper-roll", "x": 13, "y": 10, "turn": 0 },
+        { "model": "paper-roll", "x": 15, "y": 10, "turn": 0 },
+        { "model": "paper-roll", "x": 17, "y": 10, "turn": 0 },
+        { "model": "paper-roll", "x": 13, "y": 15.5, "turn": 0 },
+        { "model": "paper-roll", "x": 15, "y": 15.5, "turn": 0 },
+        { "model": "paper-roll", "x": 19.5, "y": 10, "turn": 0 },
+        { "model": "paper-roll", "x": 21.5, "y": 10, "turn": 0 },
+        { "model": "paper-roll", "x": 20.5, "y": 15.5, "turn": 0 },
+        { "model": "paper-roll", "x": 22.3, "y": 15.5, "turn": 1 },
+        { "model": "conveyor", "x": 30, "y": 11, "turn": 0 },
+        { "model": "machine", "x": 29, "y": 14.5, "turn": 0 },
+        { "model": "logs", "x": 7, "y": 21, "turn": 0 },
+        { "model": "logs", "x": 10, "y": 21, "turn": 0 },
+        { "model": "logs", "x": 8.5, "y": 23.5, "turn": 0 },
+        { "model": "tractor", "x": 14, "y": 22, "turn": 1 },
+        { "model": "truck", "x": 21, "y": 22, "turn": 1 },
+        { "model": "truck", "x": 33, "y": 22, "turn": 1 },
+        { "model": "chimney", "x": 38, "y": 9, "turn": 0 },
+        { "model": "vat", "x": 38, "y": 14, "turn": 0 },
+        { "model": "silo", "x": 41.5, "y": 19, "turn": 0 },
+        { "model": "pallet", "x": 26, "y": 20, "turn": 0 },
+        { "model": "forklift", "x": 27.5, "y": 22.5, "turn": 0 },
+        { "model": "fuse-box", "x": 26.25, "y": 8.4, "turn": 0 },
+        { "model": "cable-reel", "x": 31.75, "y": 8.65, "turn": 0 },
+        { "model": "workbench", "x": 34.45, "y": 14.75, "turn": 1 },
+        { "model": "metal-shelf", "x": 34.6, "y": 16.75, "turn": 1 },
+        { "model": "fuse-box", "x": 24.9, "y": 17.6, "turn": 2 },
+        { "model": "fuse-box", "x": 25.9, "y": 17.6, "turn": 2 },
+        { "model": "pallet", "x": 26, "y": 14, "turn": 3 },
+        { "model": "paper-roll", "x": 2.5, "y": 13.5, "turn": 0 },
+        { "model": "paper-roll", "x": 22, "y": 31, "turn": 3 },
+        { "model": "paper-roll", "x": 6.5, "y": 32, "turn": 1 },
+        { "model": "paper-roll", "x": 40.5, "y": 31.5, "turn": 1 },
+        { "model": "paper-roll", "x": 6.5, "y": 16, "turn": 3 },
+        { "model": "paper-roll", "x": 1, "y": 23.5, "turn": 2 },
+        { "model": "logs", "x": 42, "y": 6.5, "turn": 1 },
+        { "model": "logs", "x": 3.5, "y": 18, "turn": 1 },
+        { "model": "logs", "x": 5.5, "y": 12.5, "turn": 1 },
+        { "model": "logs", "x": 14, "y": 32.5, "turn": 1 },
+        { "model": "pallet", "x": 19, "y": 31, "turn": 3 },
+        { "model": "pallet", "x": 16.5, "y": 31, "turn": 1 },
+        { "model": "pallet", "x": 40.5, "y": 10, "turn": 0 },
+        { "model": "pallet", "x": 9.5, "y": 15.5, "turn": 2 },
+        { "model": "pallet", "x": 3.5, "y": 23.5, "turn": 1 },
+        { "model": "crate", "x": 46, "y": 19.5, "turn": 0 },
+        { "model": "crate", "x": 46, "y": 14.5, "turn": 1 },
+        { "model": "crate", "x": 27.5, "y": 32.5, "turn": 2 },
+        { "model": "crate", "x": 43, "y": 32.5, "turn": 0 },
+        { "model": "crate", "x": 41, "y": 13.5, "turn": 1 },
+        { "model": "tree", "x": 1, "y": 33, "turn": 3 },
+        { "model": "tree", "x": 11, "y": 23, "turn": 2 },
+        { "model": "tree", "x": 35.5, "y": 5, "turn": 1 },
+        { "model": "tree", "x": 25.5, "y": 22, "turn": 3 },
+        { "model": "barrels", "x": 24.5, "y": 32.5, "turn": 0 },
+        { "model": "barrels", "x": 4.5, "y": 20.5, "turn": 2 },
+        { "model": "barrels", "x": 11, "y": 32, "turn": 2 }
+      ]
+    }
+  ],
+  "guards": [
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 9, "y": 19.7, "wait": 2 }, { "level": 0, "x": 37, "y": 19.7, "wait": 2 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 9, "y": 6, "wait": 2 }, { "level": 0, "x": 40, "y": 6, "wait": 2 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 12.5, "y": 12.8, "wait": 2 }, { "level": 0, "x": 22.8, "y": 13, "wait": 2 }],
+      "followers": 0
+    },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 28, "y": 16.8, "wait": 0, "facing": 180 }], "followers": 0 },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 5, "y": 25, "wait": 2 }, { "level": 0, "x": 44, "y": 25, "wait": 2 }],
+      "followers": 0
+    },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 33, "y": 13, "wait": 5, "facing": 180 }, { "level": 0, "x": 30.5, "y": 19.8, "wait": 5, "facing": 90 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 44.5, "y": 22, "wait": 2 }, { "level": 0, "x": 44.5, "y": 6, "wait": 2 }],
+      "followers": 0
+    }
+  ],
+  "alarms": [{ "level": 0, "x": 25, "y": 18.8 }],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre les plaques", "en": "Take the plates" },
+      "optional": false,
+      "item": "blueprints",
+      "at": { "level": 0, "x": 33.7, "y": 9.3 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre un échantillon", "en": "Take a sample" },
+      "optional": true,
+      "item": "documents",
+      "at": { "level": 0, "x": 12.4, "y": 12.8 }
+    },
+    { "kind": "quiet", "name": { "fr": "Aucune alarme", "en": "No alarm" }, "optional": true }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 1, "y": 5.5, "width": 4.5, "height": 4.5 } }
+}

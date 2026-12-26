@@ -1,0 +1,93 @@
+{
+  "id": "burma-bridge",
+  "name": { "fr": "Le pont de Birmanie", "en": "The Burma bridge" },
+  "era": "1943",
+  "ground": "grass",
+  "light": "day",
+  "width": 52,
+  "height": 34,
+  "briefing": {
+    "fr": "Birmanie, 1943. Un train passe chaque nuit sur ce pont de bois. Place la charge sur la grue qui le consolide et file par la jungle.",
+    "en": "Burma, 1943. A train crosses this wooden bridge every night. Set the charge on the crane that shores it up and leave through the jungle."
+  },
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 31 } },
+    { "specialist": "sapper", "start": { "level": 0, "x": 3.5, "y": 31.5 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "type": "barracks", "name": "camp", "shape": { "x": 35, "y": 21, "width": 8, "height": 6 } },
+        { "type": "radio", "name": "post", "shape": { "x": 34, "y": 7, "width": 6, "height": 5 } }
+      ],
+      "surfaces": [
+        { "kind": "water", "shape": { "x": 22, "y": 0, "width": 8, "height": 13 } },
+        { "kind": "water", "shape": { "x": 22, "y": 18, "width": 8, "height": 16 } },
+        { "kind": "wood", "shape": { "x": 21, "y": 13, "width": 10, "height": 5 } },
+        { "kind": "dirt", "shape": { "x": 31, "y": 6, "width": 14, "height": 22 } }
+      ],
+      "doors": [{ "from": [38, 21], "to": [39.5, 21] }, { "from": [36, 12], "to": [37.5, 12] }],
+      "furniture": [
+        { "model": "rails", "x": 2, "y": 15.5 },
+        { "model": "rails", "x": 6, "y": 15.5 },
+        { "model": "rails", "x": 10, "y": 15.5 },
+        { "model": "rails", "x": 14, "y": 15.5 },
+        { "model": "rails", "x": 18, "y": 15.5 },
+        { "model": "rails", "x": 22.9, "y": 15.5 },
+        { "model": "rails", "x": 26, "y": 15.5 },
+        { "model": "rails", "x": 29.1, "y": 15.5 },
+        { "model": "rails", "x": 33, "y": 15.5 },
+        { "model": "rails", "x": 37, "y": 15.5 },
+        { "model": "rails", "x": 41, "y": 15.5 },
+        { "model": "rails", "x": 45, "y": 15.5 },
+        { "model": "rails", "x": 49, "y": 15.5 },
+        { "model": "logs", "x": 18, "y": 11 },
+        { "model": "logs", "x": 17, "y": 20 },
+        { "model": "logs", "x": 33, "y": 18.7 },
+        { "model": "tent", "x": 43, "y": 10, "turn": 1 },
+        { "model": "crate-stack", "x": 33, "y": 13 },
+        { "model": "stilt-house", "x": 8, "y": 8 },
+        { "model": "bamboo", "x": 15, "y": 6 },
+        { "model": "bamboo", "x": 12, "y": 24 },
+        { "model": "bamboo", "x": 46, "y": 20 },
+        { "model": "sampan", "x": 20.5, "y": 24 }
+      ],
+      "scatter": [
+        { "model": "jungle-tree", "count": 14 },
+        { "model": "bamboo", "count": 9 },
+        { "model": "bush", "count": 8 },
+        { "model": "banana-tree", "count": 8 },
+        { "model": "rock", "count": 4 },
+        { "model": "crate", "count": 3 }
+      ]
+    }
+  ],
+  "guards": [
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 8, "y": 13, "wait": 2 }, { "level": 0, "x": 20, "y": 13.5, "wait": 2 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 33, "y": 19.5, "wait": 2 }, { "level": 0, "x": 45, "y": 18.5, "wait": 2 }] },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 32, "y": 12, "wait": 0, "facing": 180 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 20, "y": 17.5, "wait": 3 }, { "level": 0, "x": 32, "y": 17, "wait": 3 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 41, "y": 13, "wait": 2 }, { "level": 0, "x": 41, "y": 5, "wait": 2 }] },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 37, "y": 18.8, "wait": 5, "facing": 180 }, { "level": 0, "x": 37, "y": 13, "wait": 5, "facing": 270 }]
+    }
+  ],
+  "alarms": [{ "level": 0, "x": 34.5, "y": 12.8 }],
+  "objectives": [
+    {
+      "kind": "destroy",
+      "name": { "fr": "Abattre la grue du pont", "en": "Bring down the crane of the bridge" },
+      "target": { "level": 0, "x": 19, "y": 8.5, "model": "crane" }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Copier l’horaire des trains", "en": "Copy the train timetable" },
+      "optional": true,
+      "item": "documents",
+      "at": { "level": 0, "x": 38.5, "y": 8.5 }
+    }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 2, "y": 1.5, "width": 4.5, "height": 4 } },
+  "walkthrough": [{ "who": "sapper", "charge": 0 }]
+}

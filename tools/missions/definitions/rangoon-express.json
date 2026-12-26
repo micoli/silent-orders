@@ -1,0 +1,224 @@
+{
+  "id": "rangoon-express",
+  "name": { "fr": "La forteresse de Mandalay", "en": "The fortress of Mandalay" },
+  "era": "1943",
+  "ground": "grass",
+  "light": "dusk",
+  "width": 78,
+  "height": 58,
+  "briefing": {
+    "fr": "Mandalay, 1943. Les douves, les remparts, puis le palais, où se préparent toutes les attaques de la frontière. Aucune porte n’est facile, aucune n’est seule.",
+    "en": "Mandalay, 1943. The moat, the ramparts, then the palace, where every attack on the border is prepared. No gate is easy, none is the only one."
+  },
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 55 } },
+    { "specialist": "sapper", "start": { "level": 0, "x": 3.5, "y": 55.5 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "type": "temple", "name": "throne hall", "shape": { "x": 33, "y": 22, "width": 12, "height": 8 } },
+        { "type": "office", "name": "war room", "shape": { "x": 21, "y": 16, "width": 9, "height": 7 } },
+        { "type": "radio", "name": "signals", "shape": { "x": 48, "y": 16, "width": 9, "height": 6 } },
+        { "type": "barracks", "name": "east quarters", "shape": { "x": 49, "y": 31, "width": 9, "height": 7 } },
+        { "type": "store", "name": "armoury", "shape": { "x": 20, "y": 31, "width": 10, "height": 7 } },
+        { "type": "kitchen", "name": "kitchens", "shape": { "x": 35, "y": 33, "width": 8, "height": 5 } },
+        { "type": "archive", "name": "map room", "shape": { "x": 36, "y": 14, "width": 8, "height": 6 } }
+      ],
+      "surfaces": [
+        { "kind": "water", "shape": { "x": 10, "y": 8, "width": 58, "height": 3 } },
+        { "kind": "water", "shape": { "x": 10, "y": 44, "width": 26, "height": 3 } },
+        { "kind": "water", "shape": { "x": 40, "y": 44, "width": 28, "height": 3 } },
+        { "kind": "water", "shape": { "x": 10, "y": 11, "width": 3, "height": 14 } },
+        { "kind": "water", "shape": { "x": 10, "y": 29, "width": 3, "height": 15 } },
+        { "kind": "water", "shape": { "x": 65, "y": 11, "width": 3, "height": 13 } },
+        { "kind": "water", "shape": { "x": 65, "y": 28, "width": 3, "height": 16 } },
+        { "kind": "dirt", "shape": { "x": 13, "y": 11, "width": 52, "height": 33 } },
+        { "kind": "road", "shape": { "x": 36, "y": 44, "width": 4, "height": 14 } },
+        { "kind": "road", "shape": { "x": 0, "y": 25, "width": 13, "height": 4 } },
+        { "kind": "road", "shape": { "x": 65, "y": 24, "width": 13, "height": 4 } }
+      ],
+      "walls": [{ "ring": { "x": 16, "y": 13, "width": 46, "height": 28 } }],
+      "doors": [
+        { "from": [36, 41], "to": [40, 41] },
+        { "from": [16, 25], "to": [16, 28] },
+        { "from": [62, 24], "to": [62, 27] },
+        { "from": [38, 30], "to": [40, 30] },
+        { "from": [33, 25], "to": [33, 26.5] },
+        { "from": [45, 25], "to": [45, 26.5] },
+        { "from": [24, 23], "to": [25.5, 23] },
+        { "from": [30, 18], "to": [30, 19.5] },
+        { "from": [52, 22], "to": [53.5, 22] },
+        { "from": [52, 31], "to": [53.5, 31] },
+        { "from": [24, 31], "to": [26, 31] },
+        { "from": [30, 34], "to": [30, 35.5] },
+        { "from": [38, 33], "to": [39.5, 33] },
+        { "from": [39, 20], "to": [40.5, 20] }
+      ],
+      "furniture": [
+        { "model": "pagoda", "x": 27, "y": 27 },
+        { "model": "pagoda", "x": 51, "y": 27 },
+        { "model": "buddha", "x": 39, "y": 23.6 },
+        { "model": "stone-lantern", "x": 35.5, "y": 31.5 },
+        { "model": "stone-lantern", "x": 42.5, "y": 31.5 },
+        { "model": "stone-lantern", "x": 34, "y": 43 },
+        { "model": "stone-lantern", "x": 42, "y": 43 },
+        { "model": "field-gun", "x": 45, "y": 38, "turn": 2 },
+        { "model": "field-gun", "x": 32, "y": 38.5, "turn": 2 },
+        { "model": "tank", "x": 56, "y": 26, "turn": 1 },
+        { "model": "statue", "x": 20, "y": 26 },
+        { "model": "tent", "x": 6, "y": 14 },
+        { "model": "stilt-house", "x": 6, "y": 36 },
+        { "model": "stilt-house", "x": 72, "y": 36 },
+        { "model": "stilt-house", "x": 72, "y": 14 },
+        { "model": "paddy", "x": 6, "y": 50 },
+        { "model": "paddy", "x": 12, "y": 50 },
+        { "model": "paddy", "x": 18, "y": 50 },
+        { "model": "paddy", "x": 50, "y": 52 },
+        { "model": "paddy", "x": 56, "y": 52 },
+        { "model": "paddy", "x": 62, "y": 52 },
+        { "model": "bamboo", "x": 14.5, "y": 36, "turn": 1 },
+        { "model": "bamboo", "x": 63.5, "y": 17, "turn": 1 },
+        { "model": "jeep", "x": 38, "y": 52 },
+        { "model": "rickshaw", "x": 34, "y": 49 },
+        { "model": "crate-stack", "x": 46, "y": 35, "turn": 1 },
+        { "model": "crate-stack", "x": 19, "y": 20, "turn": 1 },
+        { "model": "well", "x": 47, "y": 29 },
+        { "model": "market", "x": 30, "y": 49 },
+        { "model": "market", "x": 44, "y": 50 },
+        { "model": "fuel-drums", "x": 58, "y": 20, "turn": 1 }
+      ],
+      "scatter": [
+        { "model": "tree", "count": 14 },
+        { "model": "palm", "count": 14 },
+        { "model": "bamboo", "count": 12 },
+        { "model": "bush", "count": 26 },
+        { "model": "banana-tree", "count": 10 },
+        { "model": "stone-lantern", "count": 8 },
+        { "model": "crate", "count": 9 },
+        { "model": "barrels", "count": 6 },
+        { "model": "jars", "count": 6 },
+        { "model": "rock", "count": 8 }
+      ]
+    },
+    {
+      "floors": [{ "x": 33, "y": 22, "width": 12, "height": 8 }],
+      "rooms": [{ "type": "salon", "name": "governor’s room", "shape": { "x": 33, "y": 22, "width": 12, "height": 5 } }],
+      "doors": [{ "from": [38, 27], "to": [39.5, 27] }],
+      "scatter": [{ "model": "jars", "count": 2 }, { "model": "stone-lantern", "count": 2 }]
+    }
+  ],
+  "links": [
+    { "kind": "ladder", "from": { "level": 0, "x": 46.3, "y": 28.5 }, "to": { "level": 1, "x": 43.5, "y": 28.5 } },
+    { "kind": "climb", "from": { "level": 0, "x": 31.6, "y": 28.5 }, "to": { "level": 1, "x": 34.5, "y": 28.5 } }
+  ],
+  "guards": [
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 33, "y": 42.7, "wait": 7 }, { "level": 0, "x": 43.5, "y": 42.7, "wait": 7 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 14.5, "y": 19, "wait": 7 }, { "level": 0, "x": 14.5, "y": 30, "wait": 4 }] },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 63.5, "y": 25.5, "wait": 0, "facing": 0 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 18, "y": 24.5, "wait": 2 }, { "level": 0, "x": 31.5, "y": 24.5, "wait": 2 }] },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 32, "y": 15, "wait": 2 },
+        { "level": 0, "x": 32, "y": 20.5, "wait": 2 },
+        { "level": 0, "x": 18, "y": 14.5, "wait": 2 }
+      ]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 18, "y": 29, "wait": 2 },
+        { "level": 0, "x": 18, "y": 39.5, "wait": 2 },
+        { "level": 0, "x": 34, "y": 39.7, "wait": 2 }
+      ]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 47, "y": 30, "wait": 2 },
+        { "level": 0, "x": 60, "y": 29.8, "wait": 2 },
+        { "level": 0, "x": 60, "y": 39.8, "wait": 2 }
+      ]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 33, "y": 31.7, "wait": 2 }, { "level": 0, "x": 44, "y": 31.7, "wait": 2 }] },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 25, "y": 20, "wait": 5, "facing": 90 }, { "level": 0, "x": 27, "y": 25, "wait": 5, "facing": 0 }]
+    },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 1, "x": 39, "y": 24.5, "wait": 5, "facing": 180 }, { "level": 1, "x": 42, "y": 28.5, "wait": 5, "facing": 90 }]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 52, "y": 19, "wait": 3 }, { "level": 0, "x": 58.5, "y": 23, "wait": 3 }] },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 8, "y": 30, "wait": 2 },
+        { "level": 0, "x": 8, "y": 6, "wait": 2 },
+        { "level": 0, "x": 36, "y": 6, "wait": 2 }
+      ]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 70, "y": 30, "wait": 2 },
+        { "level": 0, "x": 70, "y": 6, "wait": 2 },
+        { "level": 0, "x": 42, "y": 6, "wait": 2 }
+      ]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 8, "y": 48.5, "wait": 2 }, { "level": 0, "x": 33, "y": 48.5, "wait": 2 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 70, "y": 49, "wait": 2 }, { "level": 0, "x": 43, "y": 48.5, "wait": 2 }] },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 40, "y": 17, "wait": 5, "facing": 180 }, { "level": 0, "x": 45, "y": 20.8, "wait": 5, "facing": 90 }]
+    }
+  ],
+  "alarms": [{ "level": 0, "x": 31.5, "y": 21.8 }, { "level": 0, "x": 47.5, "y": 24.5 }],
+  "reinforcements": { "entry": { "level": 0, "x": 38, "y": 57 }, "count": 4 },
+  "objectives": [
+    {
+      "kind": "destroy",
+      "name": { "fr": "Détruire l’armurerie", "en": "Destroy the armoury" },
+      "target": { "level": 0, "x": 22.5, "y": 36.5, "model": "ammo-crate" }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Voler le plan d’attaque", "en": "Steal the plan of attack" },
+      "item": "documents",
+      "at": { "level": 0, "x": 22.4, "y": 17.4 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre les cartes de la frontière", "en": "Take the maps of the border" },
+      "item": "blueprints",
+      "at": { "level": 0, "x": 42.6, "y": 15.4 }
+    },
+    {
+      "kind": "destroy",
+      "name": { "fr": "Détruire la radio", "en": "Destroy the radio" },
+      "target": { "level": 0, "x": 55, "y": 18, "model": "radio" }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Reprendre le trésor du palais", "en": "Take back the treasure of the palace" },
+      "item": "gold",
+      "at": { "level": 1, "x": 34.4, "y": 23.4 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre la pharmacie de campagne", "en": "Take the field dispensary" },
+      "item": "medicine",
+      "at": { "level": 0, "x": 56.6, "y": 36.6 }
+    }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 72.5, "y": 53, "width": 5, "height": 4.5 } },
+  "walkthrough": [
+    { "who": "sapper", "charge": 0 },
+    { "who": "infiltrator", "take": 1 },
+    { "who": "infiltrator", "take": 2 },
+    { "who": "infiltrator", "take": 4 },
+    { "who": "sapper", "charge": 3 },
+    { "who": "infiltrator", "take": 5 }
+  ]
+}

@@ -1,0 +1,216 @@
+{
+  "id": "condor",
+  "name": { "fr": "Le nid du condor", "en": "The condor’s nest" },
+  "era": "cold-war",
+  "ground": "dirt",
+  "light": "dusk",
+  "width": 80,
+  "height": 56,
+  "briefing": {
+    "fr": "Andes, 1976. Une colonie fermée entraîne les polices secrètes d’un continent. Village modèle, piste clandestine, archives : rassemble les preuves une à une, puis cloue le dernier avion.",
+    "en": "Andes, 1976. A closed colony trains the secret police of a continent. Model village, hidden strip, archives: gather the evidence piece by piece, then ground the last plane."
+  },
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 53 } },
+    { "specialist": "spy", "start": { "level": 0, "x": 3.5, "y": 53.5 } },
+    { "specialist": "sapper", "start": { "level": 0, "x": 5, "y": 53 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "type": "home", "name": "founder’s house", "shape": { "x": 9, "y": 9, "width": 10, "height": 7 } },
+        { "type": "hall", "name": "school", "shape": { "x": 22, "y": 9, "width": 10, "height": 7 } },
+        { "type": "bar", "name": "canteen", "shape": { "x": 9, "y": 23, "width": 9, "height": 7 } },
+        { "type": "ward", "name": "clinic", "shape": { "x": 23, "y": 23, "width": 9, "height": 7 } },
+        { "type": "archive", "name": "archives", "shape": { "x": 49, "y": 9, "width": 9, "height": 7 } },
+        { "type": "barracks", "name": "trainers", "shape": { "x": 63, "y": 9, "width": 8, "height": 7 } },
+        { "type": "radio", "name": "monitoring", "shape": { "x": 49, "y": 24, "width": 8, "height": 7 } },
+        { "type": "store", "name": "armoury", "shape": { "x": 62, "y": 24, "width": 9, "height": 7 } }
+      ],
+      "surfaces": [
+        { "kind": "road", "shape": { "x": 0, "y": 40, "width": 80, "height": 4 } },
+        { "kind": "concrete", "shape": { "x": 8, "y": 46, "width": 60, "height": 6 } },
+        { "kind": "grass", "shape": { "x": 6, "y": 6, "width": 30, "height": 28 } },
+        { "kind": "road", "shape": { "x": 38, "y": 0, "width": 4, "height": 40 } }
+      ],
+      "fences": [{ "ring": { "x": 46, "y": 6, "width": 28, "height": 28 } }],
+      "doors": [
+        { "from": [13, 16], "to": [14.5, 16] },
+        { "from": [19, 11], "to": [19, 12.5] },
+        { "from": [26, 16], "to": [27.5, 16] },
+        { "from": [12, 23], "to": [13.5, 23] },
+        { "from": [18, 25], "to": [18, 26.5] },
+        { "from": [26, 23], "to": [27.5, 23] },
+        { "from": [32, 25], "to": [32, 26.5] },
+        { "from": [46, 19], "to": [46, 22] },
+        { "from": [56, 34], "to": [60, 34] },
+        { "from": [52, 16], "to": [53.5, 16] },
+        { "from": [58, 11], "to": [58, 12.5] },
+        { "from": [66, 16], "to": [67.5, 16] },
+        { "from": [52, 24], "to": [53.5, 24] },
+        { "from": [57, 27], "to": [57, 28.5] },
+        { "from": [65, 24], "to": [66.5, 24] }
+      ],
+      "furniture": [
+        { "model": "fountain", "x": 21, "y": 19.5 },
+        { "model": "bench", "x": 17, "y": 19 },
+        { "model": "bench", "x": 25, "y": 19.5 },
+        { "model": "statue", "x": 30, "y": 20 },
+        { "model": "hedge", "x": 20, "y": 7 },
+        { "model": "hedge", "x": 8, "y": 19 },
+        { "model": "hedge", "x": 34, "y": 12, "turn": 1 },
+        { "model": "llama", "x": 12, "y": 34 },
+        { "model": "llama", "x": 16, "y": 35 },
+        { "model": "llama", "x": 22, "y": 34 },
+        { "model": "tractor", "x": 33, "y": 36, "turn": 1 },
+        { "model": "hay", "x": 27, "y": 34 },
+        { "model": "hay", "x": 30, "y": 34 },
+        { "model": "flag", "x": 44, "y": 20 },
+        { "model": "truck", "x": 54, "y": 41.5, "turn": 1 },
+        { "model": "bus", "x": 20, "y": 41.5, "turn": 1 },
+        { "model": "jeep", "x": 60, "y": 20, "turn": 1 },
+        { "model": "sandbags", "x": 54, "y": 20 },
+        { "model": "sandbags", "x": 64, "y": 20 },
+        { "model": "antenna", "x": 60, "y": 29 },
+        { "model": "helicopter", "x": 14, "y": 49 },
+        { "model": "helipad", "x": 14, "y": 49 },
+        { "model": "fuel-drums", "x": 30, "y": 45 },
+        { "model": "fuel-drums", "x": 34, "y": 45 },
+        { "model": "tent", "x": 72, "y": 47, "turn": 1 },
+        { "model": "crate-stack", "x": 40, "y": 45.5 },
+        { "model": "crate-stack", "x": 60, "y": 8, "turn": 1 },
+        { "model": "big-rock", "x": 77, "y": 10 },
+        { "model": "big-rock", "x": 77, "y": 22 },
+        { "model": "big-rock", "x": 4, "y": 20 },
+        { "model": "big-rock", "x": 4, "y": 8 },
+        { "model": "searchlight", "x": 48, "y": 32.5 },
+        { "model": "searchlight", "x": 72, "y": 7.5 },
+        { "model": "generator", "x": 60, "y": 32 },
+        { "model": "tanker-truck", "x": 44, "y": 53.7, "turn": 1 },
+        { "model": "graves", "x": 40, "y": 3, "turn": 1 }
+      ],
+      "scatter": [
+        { "model": "pine", "count": 20 },
+        { "model": "rock", "count": 22 },
+        { "model": "bush", "count": 22 },
+        { "model": "cactus", "count": 8 },
+        { "model": "big-rock", "count": 5 },
+        { "model": "llama", "count": 4 },
+        { "model": "hay", "count": 4 },
+        { "model": "crate", "count": 9 },
+        { "model": "barrels", "count": 6 },
+        { "model": "tree", "count": 8 },
+        { "model": "sacks", "count": 3 }
+      ]
+    }
+  ],
+  "guards": [
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 6, "y": 17.8, "wait": 2 }, { "level": 0, "x": 34, "y": 17.8, "wait": 2 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 20.5, "y": 8, "wait": 2 }, { "level": 0, "x": 20.5, "y": 30, "wait": 2 }] },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 34, "y": 21, "wait": 2 },
+        { "level": 0, "x": 34, "y": 32, "wait": 2 },
+        { "level": 0, "x": 7, "y": 32, "wait": 2 }
+      ]
+    },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 14, "y": 12.5, "wait": 5, "facing": 90 }, { "level": 0, "x": 16, "y": 18.8, "wait": 5, "facing": 0 }]
+    },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 28, "y": 21.5, "wait": 0, "facing": 270 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 36, "y": 4, "wait": 2 }, { "level": 0, "x": 36, "y": 37, "wait": 2 }] },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 44.5, "y": 18, "wait": 0, "facing": 180 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 48, "y": 18, "wait": 2 }, { "level": 0, "x": 72, "y": 18.5, "wait": 2 }] },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 60.5, "y": 19, "wait": 3 },
+        { "level": 0, "x": 60.5, "y": 22.5, "wait": 3 },
+        { "level": 0, "x": 48, "y": 22.5, "wait": 3 }
+      ]
+    },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 56, "y": 18, "wait": 5, "facing": 90 }, { "level": 0, "x": 60.5, "y": 12, "wait": 5, "facing": 0 }]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 73, "y": 32.5, "wait": 2 },
+        { "level": 0, "x": 61, "y": 32.5, "wait": 2 },
+        { "level": 0, "x": 73, "y": 22.5, "wait": 2 }
+      ]
+    },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 58, "y": 35.5, "wait": 0, "facing": 90 }] },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 43.5, "y": 4, "wait": 2 },
+        { "level": 0, "x": 76, "y": 4, "wait": 2 },
+        { "level": 0, "x": 76, "y": 36, "wait": 2 }
+      ]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 5, "y": 38.5, "wait": 2 }, { "level": 0, "x": 74, "y": 38.5, "wait": 2 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 74, "y": 45, "wait": 2 }, { "level": 0, "x": 6, "y": 45, "wait": 2 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 24, "y": 53.8, "wait": 2 }, { "level": 0, "x": 66, "y": 53.8, "wait": 2 }] },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 67, "y": 18, "wait": 0, "facing": 0 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 28, "y": 19.5, "wait": 3 }, { "level": 0, "x": 34, "y": 8, "wait": 3 }] }
+  ],
+  "alarms": [{ "level": 0, "x": 48, "y": 20 }, { "level": 0, "x": 36.8, "y": 20 }],
+  "reinforcements": { "entry": { "level": 0, "x": 79, "y": 42 }, "count": 4 },
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre les noms des élèves", "en": "Take the names of the pupils" },
+      "item": "documents",
+      "at": { "level": 0, "x": 16.6, "y": 24.4 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre les registres de la clinique", "en": "Take the clinic’s registers" },
+      "item": "medicine",
+      "at": { "level": 0, "x": 24.4, "y": 28.6 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre le vrai portrait du fondateur", "en": "Take the founder’s real portrait" },
+      "item": "painting",
+      "at": { "level": 0, "x": 10.4, "y": 10.4 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre les écoutes", "en": "Take the wiretaps" },
+      "item": "tapes",
+      "at": { "level": 0, "x": 50.4, "y": 25.4 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre les archives", "en": "Take the archives" },
+      "item": "codebook",
+      "at": { "level": 0, "x": 50.4, "y": 14.6 }
+    },
+    {
+      "kind": "destroy",
+      "name": { "fr": "Détruire l’armurerie", "en": "Destroy the armoury" },
+      "target": { "level": 0, "x": 68, "y": 28.5, "model": "crate-long" }
+    },
+    {
+      "kind": "destroy",
+      "name": { "fr": "Clouer l’avion au sol", "en": "Ground the plane" },
+      "target": { "level": 0, "x": 50, "y": 49, "model": "cargo-plane", "turn": 1 }
+    }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 74.5, "y": 50.5, "width": 5, "height": 4.5 } },
+  "walkthrough": [
+    { "who": "infiltrator", "take": 0 },
+    { "who": "infiltrator", "take": 1 },
+    { "who": "infiltrator", "take": 2 },
+    { "who": "sapper", "cut": [46, 13] },
+    { "who": "infiltrator", "take": 4 },
+    { "who": "infiltrator", "take": 3 },
+    { "who": "sapper", "charge": 5 },
+    { "who": "sapper", "charge": 6 }
+  ]
+}

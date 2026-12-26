@@ -1,0 +1,85 @@
+{
+  "id": "impound",
+  "name": { "fr": "La fourrière", "en": "The police pound" },
+  "era": "2020s",
+  "ground": "concrete",
+  "light": "night",
+  "width": 46,
+  "height": 32,
+  "briefing": {
+    "fr": "Une voiture saisie part demain à la casse, avec ce qui est cousu dans son siège. Le registre dit où ; le gardien dit non.",
+    "en": "A seized car goes to the scrapyard tomorrow, with what is sewn in its seat. The register says where; the guard says no."
+  },
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 30 } },
+    { "specialist": "sapper", "start": { "level": 0, "x": 3.5, "y": 30.5 } }
+  ],
+  "levels": [
+    {
+      "rooms": [{ "type": "office", "name": "guardroom", "shape": { "x": 26, "y": 19, "width": 7, "height": 5 } }],
+      "surfaces": [{ "kind": "road", "shape": { "x": 0, "y": 26, "width": 46, "height": 4 } }],
+      "fences": [{ "ring": { "x": 9, "y": 5, "width": 28, "height": 19 } }],
+      "doors": [{ "from": [20, 24], "to": [24, 24] }, { "from": [27, 19], "to": [28.5, 19] }],
+      "furniture": [
+        { "model": "car", "x": 12, "y": 8.3 },
+        { "model": "pickup", "x": 12.6, "y": 14.6 },
+        { "model": "black-car", "x": 15.2, "y": 8.3 },
+        { "model": "car", "x": 15.799999999999999, "y": 14.6 },
+        { "model": "taxi", "x": 18.4, "y": 8.3 },
+        { "model": "black-car", "x": 19, "y": 14.6 },
+        { "model": "car", "x": 24, "y": 8.3 },
+        { "model": "taxi", "x": 24.6, "y": 14.6 },
+        { "model": "van", "x": 27.2, "y": 8.3 },
+        { "model": "car", "x": 27.8, "y": 14.6 },
+        { "model": "black-car", "x": 30.4, "y": 8.3 },
+        { "model": "car", "x": 31, "y": 14.6 },
+        { "model": "police-car", "x": 14, "y": 21.5, "turn": 1 },
+        { "model": "police-car", "x": 18.8, "y": 27.2, "turn": 1 },
+        { "model": "scrap-heap", "x": 12, "y": 18.4 },
+        { "model": "tyres", "x": 34.5, "y": 17 },
+        { "model": "tyres", "x": 34.5, "y": 12, "turn": 1 },
+        { "model": "camera", "x": 10, "y": 23 },
+        { "model": "camera", "x": 36, "y": 6 },
+        { "model": "barrier", "x": 22, "y": 25.2 },
+        { "model": "lamppost", "x": 25.5, "y": 25.3 },
+        { "model": "tree", "x": 6, "y": 10 },
+        { "model": "tree", "x": 40, "y": 14 },
+        { "model": "container", "x": 40, "y": 20, "turn": 1 },
+        { "model": "dustbin", "x": 24.5, "y": 22.5 }
+      ],
+      "scatter": [
+        { "model": "traffic-cone", "count": 6 },
+        { "model": "tyres", "count": 4 },
+        { "model": "tree", "count": 5 },
+        { "model": "planter", "count": 2 },
+        { "model": "crate", "count": 4 },
+        { "model": "barrels", "count": 3 }
+      ]
+    }
+  ],
+  "guards": [
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 10.7, "y": 11.5, "wait": 2 }, { "level": 0, "x": 35.3, "y": 11.5, "wait": 2 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 21.3, "y": 22, "wait": 2 }, { "level": 0, "x": 21.3, "y": 7, "wait": 2 }] },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 25, "y": 17.8, "wait": 0, "facing": 180 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 6.5, "y": 24.5, "wait": 2 }, { "level": 0, "x": 6.5, "y": 3, "wait": 2 }] },
+    {
+      "kind": "officer",
+      "patrol": [
+        { "level": 0, "x": 29.5, "y": 21.5, "wait": 5, "facing": 270 },
+        { "level": 0, "x": 27.5, "y": 17.5, "wait": 5, "facing": 270 }
+      ]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 4, "y": 25, "wait": 2 }, { "level": 0, "x": 42, "y": 25, "wait": 2 }] }
+  ],
+  "alarms": [{ "level": 0, "x": 25, "y": 19.3 }],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Fouiller la voiture saisie", "en": "Search the seized car" },
+      "item": "drive",
+      "at": { "level": 0, "x": 33, "y": 14.5 }
+    }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 40.5, "y": 1, "width": 4.5, "height": 4 } },
+  "walkthrough": [{ "who": "sapper", "cut": [12, 24] }, { "who": "infiltrator", "take": 0 }]
+}

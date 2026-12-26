@@ -64,7 +64,7 @@ class Player {
   private forecast: Forecast
   private tick = 0
   private step = ''
-  private readonly deadline = Date.now() + 100_000
+  private readonly deadline = Date.now() + 400_000
 
   constructor(
     private readonly mission: Mission,

@@ -1,0 +1,60 @@
+{
+  "id": "oasis",
+  "name": { "fr": "L’oasis", "en": "The oasis" },
+  "era": "1943",
+  "ground": "sand",
+  "light": "day",
+  "width": 36,
+  "height": 28,
+  "briefing": {
+    "fr": "Désert de Libye, 1943. Un officier de liaison a laissé son carnet de codes sous la tente, le temps d’une sieste. Trois hommes gardent le puits.",
+    "en": "Libyan desert, 1943. A liaison officer left his codebook in the tent for the length of a nap. Three men guard the well."
+  },
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 3, "y": 24 } },
+    { "specialist": "spy", "start": { "level": 0, "x": 4.5, "y": 25 } }
+  ],
+  "levels": [
+    {
+      "surfaces": [
+        { "kind": "grass", "shape": { "x": 13, "y": 9, "width": 11, "height": 10 } },
+        { "kind": "water", "shape": { "x": 16, "y": 11, "width": 5, "height": 4 } }
+      ],
+      "furniture": [
+        { "model": "tent", "x": 27, "y": 9 },
+        { "model": "big-table", "x": 27, "y": 12 },
+        { "model": "well", "x": 11, "y": 14 },
+        { "model": "jeep", "x": 30.5, "y": 15 },
+        { "model": "dromedary", "x": 9, "y": 18, "turn": 1 },
+        { "model": "dromedary", "x": 11.5, "y": 19.5, "turn": 1 },
+        { "model": "jars", "x": 24.5, "y": 17 },
+        { "model": "crate-stack", "x": 24, "y": 7, "turn": 1 },
+        { "model": "carpets", "x": 27, "y": 14 },
+        { "model": "half-track", "x": 32, "y": 21 },
+        { "model": "adobe-house", "x": 19, "y": 22.5 }
+      ],
+      "scatter": [
+        { "model": "palm", "count": 14 },
+        { "model": "rock", "count": 7 },
+        { "model": "bush", "count": 5 },
+        { "model": "cactus", "count": 4 }
+      ]
+    }
+  ],
+  "guards": [
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 12, "y": 7, "wait": 2 }, { "level": 0, "x": 25, "y": 6, "wait": 2 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 23, "y": 20, "wait": 3 }, { "level": 0, "x": 23, "y": 10, "wait": 3 }] },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 31, "y": 18, "wait": 0, "facing": 90 }] }
+  ],
+  "alarms": [{ "level": 0, "x": 29, "y": 8.5 }],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Voler le carnet de codes", "en": "Steal the codebook" },
+      "item": "codebook",
+      "at": { "level": 0, "x": 27, "y": 12 }
+    }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 1.5, "y": 3, "width": 4, "height": 4 } },
+  "walkthrough": [{ "who": "infiltrator", "take": 0 }]
+}

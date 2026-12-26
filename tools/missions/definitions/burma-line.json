@@ -1,0 +1,201 @@
+{
+  "id": "burma-line",
+  "name": { "fr": "La voie ferrée de Birmanie", "en": "The Burma line" },
+  "era": "1943",
+  "ground": "grass",
+  "light": "day",
+  "width": 80,
+  "height": 58,
+  "briefing": {
+    "fr": "Birmanie, 1943. Le camp, le pont, le village, le dépôt : quarante kilomètres de rails tiennent à quatre endroits. Rends l’espoir aux prisonniers, puis coupe la ligne partout où elle plie.",
+    "en": "Burma, 1943. The camp, the bridge, the village, the depot: forty kilometres of track hang on four places. Give the prisoners hope, then cut the line wherever it bends."
+  },
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 56 } },
+    { "specialist": "sapper", "start": { "level": 0, "x": 3.5, "y": 56.5 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "type": "barracks", "name": "hut one", "shape": { "x": 9, "y": 8, "width": 8, "height": 6 } },
+        { "type": "barracks", "name": "hut two", "shape": { "x": 19, "y": 8, "width": 8, "height": 6 } },
+        { "type": "office", "name": "commandant", "shape": { "x": 50, "y": 8, "width": 8, "height": 6 } },
+        { "type": "radio", "name": "signals", "shape": { "x": 62, "y": 8, "width": 7, "height": 6 } },
+        { "type": "store", "name": "depot", "shape": { "x": 52, "y": 36, "width": 10, "height": 7 } },
+        { "type": "workshop", "name": "engine shed", "shape": { "x": 64, "y": 36, "width": 9, "height": 8 } },
+        { "type": "home", "name": "village hall", "shape": { "x": 8, "y": 38, "width": 8, "height": 6 } },
+        { "type": "kitchen", "name": "cookhouse", "shape": { "x": 20, "y": 36, "width": 6, "height": 5 } }
+      ],
+      "surfaces": [
+        { "kind": "water", "shape": { "x": 36, "y": 0, "width": 7, "height": 24 } },
+        { "kind": "water", "shape": { "x": 36, "y": 30, "width": 7, "height": 28 } },
+        { "kind": "dirt", "shape": { "x": 6, "y": 6, "width": 24, "height": 16 } },
+        { "kind": "dirt", "shape": { "x": 48, "y": 34, "width": 26, "height": 18 } },
+        { "kind": "road", "shape": { "x": 0, "y": 25, "width": 80, "height": 4 } }
+      ],
+      "fences": [{ "ring": { "x": 6, "y": 6, "width": 24, "height": 15 } }],
+      "doors": [
+        { "from": [16, 21], "to": [19, 21] },
+        { "from": [12, 14], "to": [13.5, 14] },
+        { "from": [22, 14], "to": [23.5, 14] },
+        { "from": [53, 14], "to": [54.5, 14] },
+        { "from": [65, 14], "to": [66.5, 14] },
+        { "from": [58, 10], "to": [58, 11.5] },
+        { "from": [56, 36], "to": [58, 36] },
+        { "from": [52, 39], "to": [52, 40.5] },
+        { "from": [67, 36], "to": [69.5, 36] },
+        { "from": [11, 38], "to": [12.5, 38] },
+        { "from": [16, 40], "to": [16, 41.5] },
+        { "from": [22, 36], "to": [23.5, 36] }
+      ],
+      "furniture": [
+        { "model": "rails", "x": 2, "y": 27 },
+        { "model": "rails", "x": 6, "y": 27 },
+        { "model": "rails", "x": 10, "y": 27 },
+        { "model": "rails", "x": 14, "y": 27 },
+        { "model": "rails", "x": 18, "y": 27 },
+        { "model": "rails", "x": 22, "y": 27 },
+        { "model": "rails", "x": 26, "y": 27 },
+        { "model": "rails", "x": 30, "y": 27 },
+        { "model": "rails", "x": 34, "y": 27 },
+        { "model": "rails", "x": 38, "y": 27 },
+        { "model": "rails", "x": 42, "y": 27 },
+        { "model": "rails", "x": 46, "y": 27 },
+        { "model": "rails", "x": 50, "y": 27 },
+        { "model": "rails", "x": 54, "y": 27 },
+        { "model": "rails", "x": 58, "y": 27 },
+        { "model": "rails", "x": 62, "y": 27 },
+        { "model": "rails", "x": 66, "y": 27 },
+        { "model": "rails", "x": 70, "y": 27 },
+        { "model": "rails", "x": 74, "y": 27 },
+        { "model": "rails", "x": 78, "y": 27 },
+        { "model": "stilt-house", "x": 10, "y": 49 },
+        { "model": "stilt-house", "x": 18, "y": 50 },
+        { "model": "stilt-house", "x": 27, "y": 46 },
+        { "model": "pagoda", "x": 28, "y": 39 },
+        { "model": "paddy", "x": 6, "y": 53 },
+        { "model": "paddy", "x": 11, "y": 54 },
+        { "model": "bamboo", "x": 32, "y": 10 },
+        { "model": "bamboo", "x": 32, "y": 34 },
+        { "model": "bamboo", "x": 46, "y": 8 },
+        { "model": "bamboo", "x": 46, "y": 40 },
+        { "model": "bamboo", "x": 60, "y": 20 },
+        { "model": "tent", "x": 70, "y": 20 },
+        { "model": "crate-stack", "x": 50, "y": 47 },
+        { "model": "crate-stack", "x": 60, "y": 47 },
+        { "model": "logs", "x": 46, "y": 20 },
+        { "model": "logs", "x": 72, "y": 31 },
+        { "model": "searchlight", "x": 7.5, "y": 19 },
+        { "model": "searchlight", "x": 28.5, "y": 7.5 },
+        { "model": "wagon", "x": 60, "y": 27 },
+        { "model": "truck", "x": 55, "y": 31.5, "turn": 1 },
+        { "model": "fuel-drums", "x": 68, "y": 48 },
+        { "model": "stone-lantern", "x": 24, "y": 44 },
+        { "model": "tractor", "x": 20, "y": 32, "turn": 1 },
+        { "model": "sampan", "x": 39.5, "y": 12 },
+        { "model": "sampan", "x": 39, "y": 40 },
+        { "model": "generator", "x": 60, "y": 17 },
+        { "model": "sandbags", "x": 33, "y": 23 },
+        { "model": "sandbags", "x": 45, "y": 23 },
+        { "model": "banana-tree", "x": 4, "y": 34 },
+        { "model": "banana-tree", "x": 30, "y": 50 }
+      ],
+      "scatter": [
+        { "model": "jungle-tree", "count": 34 },
+        { "model": "bamboo", "count": 18 },
+        { "model": "bush", "count": 24 },
+        { "model": "banana-tree", "count": 18 },
+        { "model": "rock", "count": 8 },
+        { "model": "crate", "count": 9 },
+        { "model": "barrels", "count": 5 },
+        { "model": "logs", "count": 4 },
+        { "model": "sacks", "count": 3 }
+      ]
+    }
+  ],
+  "guards": [
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 17.5, "y": 22.5, "wait": 0, "facing": 90 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 8, "y": 17.5, "wait": 7 }, { "level": 0, "x": 28, "y": 17.5, "wait": 7 }] },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 3.5, "y": 4, "wait": 2 },
+        { "level": 0, "x": 33, "y": 4, "wait": 2 },
+        { "level": 0, "x": 33, "y": 19, "wait": 2 }
+      ]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 4, "y": 23.6, "wait": 2 }, { "level": 0, "x": 33.5, "y": 23.6, "wait": 2 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 33, "y": 31, "wait": 2 }, { "level": 0, "x": 5, "y": 31, "wait": 2 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 46, "y": 25, "wait": 2 }, { "level": 0, "x": 76, "y": 24, "wait": 2 }] },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 56, "y": 16.8, "wait": 6, "facing": 90 }, { "level": 0, "x": 48.7, "y": 12, "wait": 6, "facing": 180 }]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 48, "y": 17.5, "wait": 2 },
+        { "level": 0, "x": 74, "y": 17.5, "wait": 2 },
+        { "level": 0, "x": 74, "y": 6, "wait": 2 }
+      ]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 60, "y": 6, "wait": 3 }, { "level": 0, "x": 60, "y": 15, "wait": 3 }] },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 57, "y": 34, "wait": 0, "facing": 270 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 50, "y": 45, "wait": 2 }, { "level": 0, "x": 74, "y": 46, "wait": 2 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 63, "y": 34, "wait": 3 }, { "level": 0, "x": 63, "y": 45, "wait": 3 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 46, "y": 54, "wait": 2 }, { "level": 0, "x": 76, "y": 54, "wait": 2 }] },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 12, "y": 41, "wait": 5, "facing": 0 }, { "level": 0, "x": 18, "y": 36.5, "wait": 5, "facing": 0 }]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 24, "y": 47, "wait": 2 }, { "level": 0, "x": 6, "y": 46, "wait": 2 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 34.3, "y": 26, "wait": 5 }, { "level": 0, "x": 45, "y": 26, "wait": 8 }] }
+  ],
+  "alarms": [{ "level": 0, "x": 48, "y": 32 }, { "level": 0, "x": 14, "y": 23 }],
+  "reinforcements": { "entry": { "level": 0, "x": 79, "y": 25 }, "count": 4 },
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Reprendre la liste des villageois", "en": "Take back the list of villagers" },
+      "item": "codebook",
+      "at": { "level": 0, "x": 9.4, "y": 42.6 }
+    },
+    {
+      "kind": "reach",
+      "name": { "fr": "Montrer aux prisonniers qu’on ne les oublie pas", "en": "Show the prisoners they are not forgotten" },
+      "level": 0,
+      "shape": { "x": 20, "y": 9.5, "width": 6, "height": 4 }
+    },
+    {
+      "kind": "destroy",
+      "name": { "fr": "Abattre la grue du pont", "en": "Bring down the crane of the bridge" },
+      "target": { "level": 0, "x": 34, "y": 21, "model": "crane" }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Voler les horaires des trains", "en": "Steal the train timetables" },
+      "item": "documents",
+      "at": { "level": 0, "x": 56.6, "y": 9.4 }
+    },
+    {
+      "kind": "destroy",
+      "name": { "fr": "Détruire la radio", "en": "Destroy the radio" },
+      "target": { "level": 0, "x": 66.5, "y": 10.8, "model": "radio" }
+    },
+    {
+      "kind": "destroy",
+      "name": { "fr": "Détruire la locomotive", "en": "Destroy the locomotive" },
+      "target": { "level": 0, "x": 70, "y": 27, "model": "locomotive" }
+    }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 74, "y": 49.5, "width": 5.5, "height": 4 } },
+  "walkthrough": [
+    { "who": "infiltrator", "take": 0 },
+    { "who": "sapper", "cut": [9, 21] },
+    { "who": "infiltrator", "go": [23, 11.5] },
+    { "who": "sapper", "charge": 2 },
+    { "who": "sapper", "charge": 4 },
+    { "who": "sapper", "charge": 5 },
+    { "who": "infiltrator", "take": 3 }
+  ]
+}

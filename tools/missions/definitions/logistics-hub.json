@@ -1,0 +1,109 @@
+{
+  "id": "logistics-hub",
+  "name": { "fr": "Le colis 88-114", "en": "Parcel 88-114" },
+  "era": "2020s",
+  "ground": "concrete",
+  "light": "night",
+  "width": 56,
+  "height": 36,
+  "briefing": {
+    "fr": "Cent mille colis par nuit, un seul nous intéresse. Il est sur la mezzanine, au rayon des retours.",
+    "en": "A hundred thousand parcels a night, only one matters. It is on the mezzanine, with the returns."
+  },
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 34.5 } },
+    { "specialist": "spy", "start": { "level": 0, "x": 3.5, "y": 35 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "type": "empty", "name": "sorting hall", "shape": { "x": 12, "y": 7, "width": 24, "height": 13 } },
+        { "type": "modern", "name": "supervision", "shape": { "x": 36, "y": 9, "width": 8, "height": 8 } }
+      ],
+      "surfaces": [{ "kind": "road", "shape": { "x": 0, "y": 28, "width": 56, "height": 5 } }],
+      "doors": [
+        { "from": [16, 20], "to": [18.5, 20] },
+        { "from": [22, 20], "to": [24.5, 20] },
+        { "from": [28, 20], "to": [30.5, 20] },
+        { "from": [36, 12], "to": [36, 13.5] },
+        { "from": [12, 10], "to": [12, 11.5] },
+        { "from": [39, 17], "to": [40.5, 17] },
+        { "from": [26, 7], "to": [27.5, 7] }
+      ],
+      "furniture": [
+        { "model": "conveyor", "x": 17, "y": 10 },
+        { "model": "conveyor", "x": 22.5, "y": 10 },
+        { "model": "conveyor", "x": 17, "y": 14 },
+        { "model": "conveyor", "x": 22.5, "y": 14 },
+        { "model": "conveyor", "x": 28.5, "y": 14 },
+        { "model": "crate-stack", "x": 14, "y": 17.5 },
+        { "model": "crate-stack", "x": 20, "y": 17.3 },
+        { "model": "crate-stack", "x": 31, "y": 9.5 },
+        { "model": "pallet", "x": 26, "y": 17 },
+        { "model": "pallet", "x": 31, "y": 11.5 },
+        { "model": "forklift", "x": 26, "y": 11.5 },
+        { "model": "truck", "x": 17, "y": 24 },
+        { "model": "truck", "x": 23, "y": 24 },
+        { "model": "truck", "x": 29, "y": 24 },
+        { "model": "van", "x": 35, "y": 23.7 },
+        { "model": "container", "x": 44, "y": 23, "turn": 1 },
+        { "model": "drone", "x": 46, "y": 12 },
+        { "model": "parking-bay", "x": 50, "y": 14 },
+        { "model": "car", "x": 50, "y": 14 },
+        { "model": "camera", "x": 20.5, "y": 21 },
+        { "model": "traffic-cone", "x": 20, "y": 27 },
+        { "model": "traffic-cone", "x": 26, "y": 27 },
+        { "model": "vending-machine", "x": 45, "y": 18.7 }
+      ],
+      "scatter": [
+        { "model": "pallet", "count": 6 },
+        { "model": "crate", "count": 7 },
+        { "model": "tree", "count": 4 },
+        { "model": "traffic-cone", "count": 4 },
+        { "model": "planter", "count": 3 },
+        { "model": "crate-stack", "count": 2 }
+      ]
+    },
+    {
+      "floors": [{ "x": 12, "y": 13, "width": 24, "height": 7 }],
+      "rooms": [{ "type": "store", "name": "returns", "shape": { "x": 28, "y": 7, "width": 8, "height": 6 } }],
+      "doors": [{ "from": [31, 13], "to": [32.5, 13] }],
+      "scatter": [{ "model": "pallet", "count": 4 }, { "model": "crate", "count": 5 }, { "model": "crate-stack", "count": 2 }]
+    }
+  ],
+  "links": [
+    { "kind": "stairs", "from": { "level": 0, "x": 34.5, "y": 18.5 }, "to": { "level": 1, "x": 30.5, "y": 18.5 } },
+    { "kind": "ladder", "from": { "level": 0, "x": 10.8, "y": 16 }, "to": { "level": 1, "x": 13.3, "y": 16 } }
+  ],
+  "guards": [
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 13.5, "y": 12, "wait": 2 }, { "level": 0, "x": 34, "y": 12, "wait": 2 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 10, "y": 21.8, "wait": 2 }, { "level": 0, "x": 40, "y": 21.8, "wait": 2 }] },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 10, "y": 24.5, "wait": 2 },
+        { "level": 0, "x": 10, "y": 4.7, "wait": 2 },
+        { "level": 0, "x": 37.5, "y": 4.7, "wait": 2 }
+      ]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 1, "x": 15, "y": 16, "wait": 3 }, { "level": 1, "x": 33.5, "y": 15, "wait": 3 }] },
+    { "kind": "sentry", "patrol": [{ "level": 1, "x": 30, "y": 14.8, "wait": 0, "facing": 90 }] },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 40, "y": 13, "wait": 5, "facing": 180 }, { "level": 0, "x": 37.5, "y": 18.8, "wait": 5, "facing": 180 }]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 5, "y": 27, "wait": 2 }, { "level": 0, "x": 52, "y": 27, "wait": 2 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 48.5, "y": 8, "wait": 2 }, { "level": 0, "x": 48.5, "y": 24.5, "wait": 2 }] }
+  ],
+  "alarms": [{ "level": 0, "x": 32, "y": 20.9 }],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre le colis", "en": "Take the parcel" },
+      "item": "briefcase",
+      "at": { "level": 1, "x": 34.7, "y": 8.2 }
+    }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 1, "y": 1, "width": 4.5, "height": 4.5 } },
+  "walkthrough": [{ "who": "infiltrator", "take": 0 }]
+}

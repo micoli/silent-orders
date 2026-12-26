@@ -1,0 +1,185 @@
+{
+  "format": 1,
+  "id": "angkor",
+  "name": { "fr": "Le temple dans la jungle", "en": "The temple in the jungle" },
+  "era": "1943",
+  "ground": "grass",
+  "light": "day",
+  "width": 52,
+  "height": 40,
+  "rank": 47,
+  "briefing": {
+    "fr": "Cambodge, 1943. Une station radio s’abrite au cœur des ruines. Les racines ont ouvert des brèches que les gardes ignorent.",
+    "en": "Cambodia, 1943. A radio station shelters in the heart of the ruins. The roots opened gaps the guards ignore."
+  },
+  "par": 180,
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 37 } },
+    { "specialist": "sapper", "start": { "level": 0, "x": 3.5, "y": 37.5 } }
+  ],
+  "levels": [
+    {
+      "rooms": [{ "name": "sanctuary", "shape": { "x": 22, "y": 16, "width": 8, "height": 6 }, "floor": "tile" }],
+      "surfaces": [
+        { "kind": "water", "shape": { "x": 6, "y": 5, "width": 40, "height": 3 } },
+        { "kind": "water", "shape": { "x": 6, "y": 32, "width": 18, "height": 3 } },
+        { "kind": "water", "shape": { "x": 28, "y": 32, "width": 18, "height": 3 } },
+        { "kind": "dirt", "shape": { "x": 12, "y": 12, "width": 28, "height": 16 } }
+      ],
+      "walls": [
+        { "from": [10, 10], "to": [42, 10] },
+        { "from": [42, 10], "to": [42, 30] },
+        { "from": [42, 30], "to": [10, 30] },
+        { "from": [10, 30], "to": [10, 10] },
+        { "from": [17, 14], "to": [35, 14] },
+        { "from": [35, 14], "to": [35, 26] },
+        { "from": [35, 26], "to": [17, 26] },
+        { "from": [17, 26], "to": [17, 14] }
+      ],
+      "doors": [
+        { "from": [24, 30], "to": [28, 30] },
+        { "from": [10, 14], "to": [10, 15.5] },
+        { "from": [42, 24], "to": [42, 25.5] },
+        { "from": [25, 26], "to": [27, 26] },
+        { "from": [17, 16], "to": [17, 17.5] },
+        { "from": [35, 21], "to": [35, 22.5] },
+        { "from": [25, 22], "to": [26.5, 22] }
+      ],
+      "furniture": [
+        { "model": "ruin", "x": 13, "y": 13, "turn": 0 },
+        { "model": "ruin", "x": 13, "y": 22, "turn": 1 },
+        { "model": "ruin", "x": 38, "y": 13, "turn": 0 },
+        { "model": "ruin", "x": 38, "y": 27, "turn": 0 },
+        { "model": "ruin", "x": 20, "y": 28, "turn": 0 },
+        { "model": "ruin", "x": 33, "y": 28, "turn": 0 },
+        { "model": "ruin", "x": 22, "y": 12, "turn": 0 },
+        { "model": "idol", "x": 20, "y": 24, "turn": 0 },
+        { "model": "idol", "x": 32, "y": 24, "turn": 0 },
+        { "model": "idol", "x": 14, "y": 19, "turn": 0 },
+        { "model": "idol", "x": 38, "y": 18, "turn": 1 },
+        { "model": "column", "x": 19, "y": 19, "turn": 0 },
+        { "model": "column", "x": 19, "y": 22, "turn": 0 },
+        { "model": "column", "x": 33, "y": 16, "turn": 0 },
+        { "model": "column", "x": 33, "y": 19, "turn": 0 },
+        { "model": "pagoda", "x": 5, "y": 17, "turn": 0 },
+        { "model": "pagoda", "x": 47, "y": 13, "turn": 0 },
+        { "model": "generator", "x": 31.5, "y": 21.5, "turn": 1 },
+        { "model": "buddha", "x": 26, "y": 38, "turn": 0 },
+        { "model": "bamboo", "x": 45, "y": 21, "turn": 0 },
+        { "model": "bamboo", "x": 6, "y": 24, "turn": 0 },
+        { "model": "crate-stack", "x": 37, "y": 22, "turn": 1 },
+        { "model": "jars", "x": 25.05, "y": 16.5, "turn": 0 },
+        { "model": "column", "x": 27.3, "y": 16.6, "turn": 0 },
+        { "model": "column", "x": 28.3, "y": 16.6, "turn": 0 },
+        { "model": "stone-lantern", "x": 29.5, "y": 20.75, "turn": 1 },
+        { "model": "column", "x": 27.5, "y": 18.5, "turn": 2 },
+        { "model": "jungle-tree", "x": 18.5, "y": 12.5, "turn": 1 },
+        { "model": "jungle-tree", "x": 10, "y": 2, "turn": 3 },
+        { "model": "jungle-tree", "x": 42.5, "y": 1, "turn": 1 },
+        { "model": "jungle-tree", "x": 1, "y": 25, "turn": 2 },
+        { "model": "jungle-tree", "x": 4.5, "y": 7, "turn": 2 },
+        { "model": "jungle-tree", "x": 49.5, "y": 18.5, "turn": 3 },
+        { "model": "jungle-tree", "x": 23.5, "y": 37.5, "turn": 0 },
+        { "model": "jungle-tree", "x": 47, "y": 34.5, "turn": 3 },
+        { "model": "jungle-tree", "x": 4, "y": 29, "turn": 1 },
+        { "model": "jungle-tree", "x": 21, "y": 37, "turn": 1 },
+        { "model": "jungle-tree", "x": 23, "y": 1.5, "turn": 0 },
+        { "model": "jungle-tree", "x": 36, "y": 36.5, "turn": 3 },
+        { "model": "jungle-tree", "x": 45, "y": 17.5, "turn": 0 },
+        { "model": "jungle-tree", "x": 42.5, "y": 37, "turn": 3 },
+        { "model": "bamboo", "x": 11.5, "y": 17, "turn": 3 },
+        { "model": "bamboo", "x": 5.5, "y": 9.5, "turn": 0 },
+        { "model": "bamboo", "x": 38, "y": 1, "turn": 0 },
+        { "model": "bamboo", "x": 45.5, "y": 30, "turn": 3 },
+        { "model": "bamboo", "x": 18, "y": 39, "turn": 2 },
+        { "model": "bamboo", "x": 27, "y": 2, "turn": 3 },
+        { "model": "bush", "x": 5.5, "y": 36.5, "turn": 1 },
+        { "model": "bush", "x": 47, "y": 16.5, "turn": 3 },
+        { "model": "bush", "x": 24, "y": 4, "turn": 0 },
+        { "model": "bush", "x": 47.5, "y": 7.5, "turn": 3 },
+        { "model": "bush", "x": 2, "y": 10, "turn": 0 },
+        { "model": "bush", "x": 8, "y": 4.5, "turn": 0 },
+        { "model": "bush", "x": 15.5, "y": 24, "turn": 0 },
+        { "model": "bush", "x": 49, "y": 32.5, "turn": 1 },
+        { "model": "bush", "x": 5.5, "y": 31, "turn": 2 },
+        { "model": "bush", "x": 4, "y": 13.5, "turn": 1 },
+        { "model": "rock", "x": 40, "y": 36.5, "turn": 1 },
+        { "model": "rock", "x": 15, "y": 26, "turn": 2 },
+        { "model": "rock", "x": 16.5, "y": 36.5, "turn": 2 },
+        { "model": "rock", "x": 31, "y": 4, "turn": 0 },
+        { "model": "rock", "x": 36, "y": 4, "turn": 1 },
+        { "model": "rock", "x": 9, "y": 37.5, "turn": 2 },
+        { "model": "banana-tree", "x": 16, "y": 2, "turn": 2 },
+        { "model": "banana-tree", "x": 45.5, "y": 25.5, "turn": 3 },
+        { "model": "banana-tree", "x": 37, "y": 25, "turn": 1 },
+        { "model": "banana-tree", "x": 24.5, "y": 35, "turn": 0 },
+        { "model": "banana-tree", "x": 16, "y": 4, "turn": 1 },
+        { "model": "banana-tree", "x": 6.5, "y": 38.5, "turn": 2 },
+        { "model": "banana-tree", "x": 1, "y": 17, "turn": 2 },
+        { "model": "banana-tree", "x": 46.5, "y": 19, "turn": 2 },
+        { "model": "ruin", "x": 48, "y": 23, "turn": 1 },
+        { "model": "ruin", "x": 43.5, "y": 13.5, "turn": 3 },
+        { "model": "ruin", "x": 50, "y": 7.5, "turn": 3 },
+        { "model": "stone-lantern", "x": 11.5, "y": 27.5, "turn": 1 },
+        { "model": "stone-lantern", "x": 39.5, "y": 25, "turn": 1 },
+        { "model": "stone-lantern", "x": 24, "y": 24, "turn": 2 },
+        { "model": "stone-lantern", "x": 1.5, "y": 33.5, "turn": 3 }
+      ]
+    }
+  ],
+  "guards": [
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 26, "y": 31, "wait": 0, "facing": 90 }], "followers": 0 },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 13, "y": 16, "wait": 2 },
+        { "level": 0, "x": 13, "y": 28, "wait": 2 },
+        { "level": 0, "x": 26, "y": 28.5, "wait": 2 },
+        { "level": 0, "x": 38.5, "y": 28.5, "wait": 2 }
+      ],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 40, "y": 20, "wait": 2 },
+        { "level": 0, "x": 40, "y": 12, "wait": 2 },
+        { "level": 0, "x": 24, "y": 11.8, "wait": 2 }
+      ],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 19, "y": 15, "wait": 2 }, { "level": 0, "x": 33.5, "y": 15, "wait": 2 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 8, "y": 30.5, "wait": 3 }, { "level": 0, "x": 8, "y": 9.5, "wait": 3 }],
+      "followers": 0
+    },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 28, "y": 20, "wait": 5, "facing": 180 }, { "level": 0, "x": 20, "y": 20.5, "wait": 5, "facing": 180 }],
+      "followers": 0
+    }
+  ],
+  "alarms": [{ "level": 0, "x": 30.8, "y": 24.5 }],
+  "objectives": [
+    {
+      "kind": "destroy",
+      "name": { "fr": "Détruire la radio", "en": "Destroy the radio" },
+      "optional": false,
+      "target": { "level": 0, "x": 24.5, "y": 18.5, "model": "radio", "turn": 0 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Emporter la statuette menacée", "en": "Save the threatened figurine" },
+      "optional": true,
+      "item": "mask",
+      "at": { "level": 0, "x": 33.8, "y": 24.8 }
+    },
+    { "kind": "quiet", "name": { "fr": "Aucune alarme", "en": "No alarm" }, "optional": true }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 46.5, "y": 35.5, "width": 4.5, "height": 4 } }
+}

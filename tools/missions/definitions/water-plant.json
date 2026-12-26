@@ -1,0 +1,102 @@
+{
+  "id": "water-plant",
+  "name": { "fr": "La station d’épuration", "en": "The water treatment plant" },
+  "era": "2020s",
+  "ground": "grass",
+  "light": "dusk",
+  "width": 50,
+  "height": 36,
+  "briefing": {
+    "fr": "Quelqu’un empoisonne la rivière et falsifie les mesures. Les bassins compliquent la marche, mais l’eau ne regarde personne.",
+    "en": "Someone poisons the river and forges the readings. The basins make walking hard, but water watches nobody."
+  },
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 34.5 } },
+    { "specialist": "sapper", "start": { "level": 0, "x": 3.5, "y": 34.5 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "type": "lab", "name": "readings", "shape": { "x": 32, "y": 7, "width": 7, "height": 6 } },
+        { "type": "tech", "name": "pump room", "shape": { "x": 32, "y": 22, "width": 7, "height": 5 } }
+      ],
+      "surfaces": [
+        { "kind": "concrete", "shape": { "x": 11, "y": 5, "width": 28, "height": 22 } },
+        { "kind": "water", "shape": { "x": 13, "y": 7, "width": 7, "height": 6 } },
+        { "kind": "water", "shape": { "x": 23, "y": 7, "width": 7, "height": 6 } },
+        { "kind": "water", "shape": { "x": 13, "y": 16, "width": 7, "height": 6 } },
+        { "kind": "water", "shape": { "x": 23, "y": 16, "width": 7, "height": 6 } },
+        { "kind": "road", "shape": { "x": 0, "y": 30, "width": 50, "height": 3 } }
+      ],
+      "fences": [{ "ring": { "x": 9, "y": 3, "width": 32, "height": 26 } }],
+      "doors": [{ "from": [20, 29], "to": [24, 29] }, { "from": [32, 9], "to": [32, 10.5] }, { "from": [35, 22], "to": [36.5, 22] }],
+      "furniture": [
+        { "model": "pipes", "x": 21.5, "y": 10, "turn": 1 },
+        { "model": "pipes", "x": 21.5, "y": 19, "turn": 1 },
+        { "model": "pipes", "x": 31, "y": 16 },
+        { "model": "vat", "x": 36, "y": 17 },
+        { "model": "generator", "x": 33.5, "y": 20, "turn": 1 },
+        { "model": "tank-fuel", "x": 12, "y": 25 },
+        { "model": "truck", "x": 25, "y": 25, "turn": 1 },
+        { "model": "crate-stack", "x": 17, "y": 25.5 },
+        { "model": "barrels", "x": 30.8, "y": 14.3 },
+        { "model": "camera", "x": 10, "y": 28 },
+        { "model": "camera", "x": 40, "y": 4 },
+        { "model": "van", "x": 18, "y": 31.5, "turn": 1 }
+      ],
+      "scatter": [
+        { "model": "tree", "count": 10 },
+        { "model": "bush", "count": 12 },
+        { "model": "pipes", "count": 4 },
+        { "model": "barrel", "count": 5 },
+        { "model": "crate", "count": 4 },
+        { "model": "rock", "count": 4 }
+      ]
+    }
+  ],
+  "guards": [
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 22, "y": 30, "wait": 0, "facing": 90 }] },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 21.5, "y": 5.7, "wait": 2 },
+        { "level": 0, "x": 11.5, "y": 5.7, "wait": 2 },
+        { "level": 0, "x": 11.5, "y": 23.5, "wait": 2 }
+      ]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 21.5, "y": 14.5, "wait": 2 }, { "level": 0, "x": 31.5, "y": 14.8, "wait": 2 }] },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 31.3, "y": 5.8, "wait": 2 },
+        { "level": 0, "x": 31.3, "y": 20.5, "wait": 2 },
+        { "level": 0, "x": 12.5, "y": 23.3, "wait": 2 }
+      ]
+    },
+    {
+      "kind": "officer",
+      "patrol": [
+        { "level": 0, "x": 35.5, "y": 10.5, "wait": 5, "facing": 180 },
+        { "level": 0, "x": 39.5, "y": 15, "wait": 5, "facing": 90 }
+      ]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 6, "y": 27, "wait": 2 }, { "level": 0, "x": 6, "y": 2, "wait": 2 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 44.5, "y": 2, "wait": 2 }, { "level": 0, "x": 44.5, "y": 27, "wait": 2 }] }
+  ],
+  "alarms": [{ "level": 0, "x": 31.2, "y": 21.7 }],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre les vraies mesures", "en": "Take the true readings" },
+      "item": "documents",
+      "at": { "level": 0, "x": 37.8, "y": 8.2 }
+    },
+    {
+      "kind": "destroy",
+      "name": { "fr": "Couper le dosage", "en": "Stop the dosing" },
+      "target": { "level": 0, "x": 36.5, "y": 26.3, "model": "console", "turn": 2 }
+    }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 1, "y": 1, "width": 4.5, "height": 4.5 } },
+  "walkthrough": [{ "who": "sapper", "cut": [15, 29] }, { "who": "sapper", "charge": 1 }, { "who": "infiltrator", "take": 0 }]
+}

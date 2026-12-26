@@ -1,0 +1,170 @@
+{
+  "format": 1,
+  "id": "rio-hill",
+  "name": { "fr": "La colline de Rio", "en": "The hill of Rio" },
+  "era": "cold-war",
+  "ground": "dirt",
+  "light": "dusk",
+  "width": 44,
+  "height": 36,
+  "rank": 49,
+  "briefing": {
+    "fr": "Rio de Janeiro, 1968. La radio étudiante émet depuis les hauteurs. La police monte ; arrive avant elle et sors le matériel.",
+    "en": "Rio de Janeiro, 1968. The student radio transmits from the heights. The police are climbing; get there first and bring the tapes out."
+  },
+  "par": 180,
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 33.5 } },
+    { "specialist": "spy", "start": { "level": 0, "x": 3, "y": 34.5 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "name": "blue house", "shape": { "x": 5, "y": 24, "width": 7, "height": 6 }, "floor": "wood" },
+        { "name": "yellow house", "shape": { "x": 16, "y": 22, "width": 7, "height": 6 }, "floor": "wood" },
+        { "name": "corner bar", "shape": { "x": 27, "y": 25, "width": 8, "height": 6 }, "floor": "wood" },
+        { "name": "studio", "shape": { "x": 22, "y": 7, "width": 8, "height": 6 }, "floor": "wood" },
+        { "name": "green house", "shape": { "x": 8, "y": 10, "width": 7, "height": 6 }, "floor": "wood" },
+        { "name": "roof shed", "shape": { "x": 34, "y": 12, "width": 6, "height": 6 }, "floor": "concrete" }
+      ],
+      "doors": [
+        { "from": [8, 24], "to": [9.5, 24] },
+        { "from": [19, 22], "to": [20.5, 22] },
+        { "from": [27, 27], "to": [27, 28.5] },
+        { "from": [31, 25], "to": [32.5, 25] },
+        { "from": [25, 13], "to": [26.5, 13] },
+        { "from": [30, 9], "to": [30, 10.5] },
+        { "from": [11, 16], "to": [12.5, 16] },
+        { "from": [34, 14], "to": [34, 15.5] },
+        { "from": [23, 24], "to": [23, 25.5] }
+      ],
+      "furniture": [
+        { "model": "police-car", "x": 38, "y": 30, "turn": 0 },
+        { "model": "police-car", "x": 20, "y": 32.5, "turn": 1 },
+        { "model": "car", "x": 30, "y": 33.5, "turn": 1 },
+        { "model": "adobe-house", "x": 18, "y": 5, "turn": 0 },
+        { "model": "adobe-house", "x": 36, "y": 5, "turn": 0 },
+        { "model": "market", "x": 25, "y": 20, "turn": 0 },
+        { "model": "crate-stack", "x": 14, "y": 19, "turn": 0 },
+        { "model": "hvac", "x": 32, "y": 20, "turn": 0 },
+        { "model": "well", "x": 20, "y": 17, "turn": 0 },
+        { "model": "dustbin", "x": 13, "y": 28, "turn": 1 },
+        { "model": "barrels", "x": 28, "y": 16, "turn": 0 },
+        { "model": "banana-tree", "x": 6, "y": 20, "turn": 0 },
+        { "model": "banana-tree", "x": 31, "y": 22, "turn": 0 },
+        { "model": "scooter", "x": 24.5, "y": 22, "turn": 0 },
+        { "model": "armchair", "x": 6.15, "y": 24.55, "turn": 0 },
+        { "model": "armchair", "x": 11.35, "y": 24.55, "turn": 0 },
+        { "model": "bed", "x": 11.4, "y": 27.9, "turn": 1 },
+        { "model": "plant", "x": 11.6, "y": 29.2, "turn": 1 },
+        { "model": "bed", "x": 6.7, "y": 29.4, "turn": 2 },
+        { "model": "shelf", "x": 5.35, "y": 26.85, "turn": 3 },
+        { "model": "sofa", "x": 17.25, "y": 27.45, "turn": 2 },
+        { "model": "cabinet", "x": 18.75, "y": 27.6, "turn": 2 },
+        { "model": "cabinet", "x": 20.65, "y": 27.6, "turn": 2 },
+        { "model": "kitchen", "x": 16.5, "y": 23.95, "turn": 3 },
+        { "model": "plant", "x": 29.55, "y": 25.4, "turn": 0 },
+        { "model": "plant", "x": 34.4, "y": 25.4, "turn": 0 },
+        { "model": "sofa", "x": 34.45, "y": 27.9, "turn": 1 },
+        { "model": "sofa", "x": 28.55, "y": 30.45, "turn": 2 },
+        { "model": "barrels", "x": 31.15, "y": 30.55, "turn": 2 },
+        { "model": "barrels", "x": 33.9, "y": 30.55, "turn": 2 },
+        { "model": "big-table", "x": 31, "y": 27.5, "turn": 1 },
+        { "model": "radio", "x": 26.15, "y": 7.5, "turn": 0 },
+        { "model": "cabinet", "x": 22.4, "y": 10.2, "turn": 3 },
+        { "model": "shelf", "x": 9.4, "y": 10.35, "turn": 0 },
+        { "model": "armchair", "x": 10.9, "y": 10.55, "turn": 0 },
+        { "model": "armchair", "x": 12.65, "y": 10.55, "turn": 0 },
+        { "model": "plant", "x": 9.15, "y": 15.6, "turn": 2 },
+        { "model": "armchair", "x": 8.55, "y": 12.85, "turn": 3 },
+        { "model": "big-table", "x": 12, "y": 14, "turn": 0 },
+        { "model": "sacks", "x": 36.85, "y": 12.45, "turn": 0 },
+        { "model": "metal-shelf", "x": 39.6, "y": 13.5, "turn": 1 },
+        { "model": "barrels", "x": 39.55, "y": 16.1, "turn": 1 },
+        { "model": "crate", "x": 35.15, "y": 17.35, "turn": 2 },
+        { "model": "barrels", "x": 36.35, "y": 17.55, "turn": 2 },
+        { "model": "crate-long", "x": 36.5, "y": 15, "turn": 0 },
+        { "model": "palm", "x": 42.5, "y": 24.5, "turn": 1 },
+        { "model": "palm", "x": 34.5, "y": 1.5, "turn": 1 },
+        { "model": "palm", "x": 5.5, "y": 31.5, "turn": 2 },
+        { "model": "palm", "x": 14, "y": 6, "turn": 3 },
+        { "model": "palm", "x": 2, "y": 17, "turn": 3 },
+        { "model": "palm", "x": 23.5, "y": 1, "turn": 2 },
+        { "model": "crate", "x": 41, "y": 7.5, "turn": 1 },
+        { "model": "crate", "x": 23.5, "y": 5, "turn": 3 },
+        { "model": "crate", "x": 34, "y": 33.5, "turn": 0 },
+        { "model": "crate", "x": 3, "y": 27, "turn": 3 },
+        { "model": "crate", "x": 40, "y": 23, "turn": 3 },
+        { "model": "crate", "x": 7, "y": 6.5, "turn": 3 },
+        { "model": "banana-tree", "x": 29, "y": 4, "turn": 3 },
+        { "model": "banana-tree", "x": 3.5, "y": 16, "turn": 0 },
+        { "model": "banana-tree", "x": 2.5, "y": 7.5, "turn": 2 },
+        { "model": "banana-tree", "x": 6.5, "y": 3.5, "turn": 3 },
+        { "model": "banana-tree", "x": 35, "y": 9, "turn": 0 },
+        { "model": "banana-tree", "x": 38, "y": 24.5, "turn": 3 },
+        { "model": "banana-tree", "x": 41, "y": 27, "turn": 3 },
+        { "model": "bush", "x": 22.5, "y": 19.5, "turn": 0 },
+        { "model": "bush", "x": 18.5, "y": 35, "turn": 0 },
+        { "model": "bush", "x": 4.5, "y": 21.5, "turn": 3 },
+        { "model": "bush", "x": 2, "y": 12.5, "turn": 0 },
+        { "model": "bush", "x": 5.5, "y": 10, "turn": 3 },
+        { "model": "bush", "x": 21.5, "y": 3.5, "turn": 1 },
+        { "model": "bush", "x": 1.5, "y": 32, "turn": 2 },
+        { "model": "dustbin", "x": 23.5, "y": 15.5, "turn": 3 },
+        { "model": "dustbin", "x": 14, "y": 34.5, "turn": 0 },
+        { "model": "dustbin", "x": 10, "y": 18, "turn": 1 },
+        { "model": "barrel", "x": 13, "y": 2.5, "turn": 2 },
+        { "model": "barrel", "x": 7.5, "y": 17.5, "turn": 1 },
+        { "model": "barrel", "x": 2, "y": 4.5, "turn": 3 },
+        { "model": "barrel", "x": 17.5, "y": 11.5, "turn": 0 },
+        { "model": "tyres", "x": 23.5, "y": 30.5, "turn": 0 },
+        { "model": "tyres", "x": 37.5, "y": 20.5, "turn": 2 },
+        { "model": "tyres", "x": 11.5, "y": 33, "turn": 2 }
+      ]
+    }
+  ],
+  "guards": [
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 14, "y": 31, "wait": 2 }, { "level": 0, "x": 14, "y": 8, "wait": 2 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 36.5, "y": 23, "wait": 2 }, { "level": 0, "x": 6, "y": 21.5, "wait": 2 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 25, "y": 31.5, "wait": 2 }, { "level": 0, "x": 25, "y": 15, "wait": 2 }],
+      "followers": 0
+    },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 21.5, "y": 14.5, "wait": 0, "facing": 90 }], "followers": 0 },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 32, "y": 18.5, "wait": 2 },
+        { "level": 0, "x": 32, "y": 6, "wait": 2 },
+        { "level": 0, "x": 16, "y": 7.5, "wait": 2 }
+      ],
+      "followers": 0
+    },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 26, "y": 11, "wait": 5, "facing": 90 }, { "level": 0, "x": 28, "y": 14.5, "wait": 4, "facing": 0 }],
+      "followers": 0
+    }
+  ],
+  "alarms": [{ "level": 0, "x": 21, "y": 11 }],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Sauver les bandes", "en": "Save the tapes" },
+      "optional": false,
+      "item": "tapes",
+      "at": { "level": 0, "x": 23.5, "y": 9 }
+    },
+    { "kind": "quiet", "name": { "fr": "Aucune alarme", "en": "No alarm" }, "optional": true }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 39.5, "y": 1, "width": 4, "height": 4 } }
+}

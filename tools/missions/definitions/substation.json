@@ -1,0 +1,91 @@
+{
+  "id": "substation",
+  "name": { "fr": "Le poste électrique", "en": "The substation" },
+  "era": "2020s",
+  "ground": "dirt",
+  "light": "night",
+  "width": 44,
+  "height": 32,
+  "briefing": {
+    "fr": "Un quartier général privé a sa propre ligne à haute tension. Deux transformateurs, et la nuit devient ta complice.",
+    "en": "A private headquarters has its own high voltage line. Two transformers, and the night is on your side."
+  },
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 30.5 } },
+    { "specialist": "sapper", "start": { "level": 0, "x": 3.5, "y": 31 } }
+  ],
+  "levels": [
+    {
+      "rooms": [{ "type": "tech", "name": "relay room", "shape": { "x": 28, "y": 18, "width": 6, "height": 5 } }],
+      "surfaces": [
+        { "kind": "concrete", "shape": { "x": 12, "y": 7, "width": 22, "height": 15 } },
+        { "kind": "road", "shape": { "x": 0, "y": 27, "width": 44, "height": 3 } }
+      ],
+      "fences": [{ "ring": { "x": 10, "y": 5, "width": 26, "height": 19 } }],
+      "doors": [{ "from": [20, 24], "to": [24, 24] }, { "from": [28, 19], "to": [28, 20.5] }],
+      "furniture": [
+        { "model": "transformer", "x": 20, "y": 10 },
+        { "model": "transformer", "x": 25, "y": 10 },
+        { "model": "transformer", "x": 15, "y": 15 },
+        { "model": "fuse-box", "x": 23, "y": 14 },
+        { "model": "fuse-box", "x": 25, "y": 14 },
+        { "model": "cable-reel", "x": 13, "y": 20 },
+        { "model": "cable-reel", "x": 31, "y": 15 },
+        { "model": "antenna", "x": 32, "y": 9 },
+        { "model": "hvac", "x": 26, "y": 16.5 },
+        { "model": "van", "x": 16, "y": 21, "turn": 1 },
+        { "model": "pipes", "x": 19, "y": 13.3 },
+        { "model": "camera", "x": 11, "y": 23 },
+        { "model": "camera", "x": 35, "y": 6 },
+        { "model": "generator", "x": 31, "y": 12 },
+        { "model": "barrier", "x": 22, "y": 25.3 },
+        { "model": "satellite-dish", "x": 38, "y": 12 }
+      ],
+      "scatter": [
+        { "model": "tree", "count": 8 },
+        { "model": "bush", "count": 12 },
+        { "model": "rock", "count": 6 },
+        { "model": "cable-reel", "count": 4 },
+        { "model": "crate", "count": 4 },
+        { "model": "fuse-box", "count": 2 }
+      ]
+    }
+  ],
+  "guards": [
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 22, "y": 25.7, "wait": 0, "facing": 90 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 11.5, "y": 12.5, "wait": 2 }, { "level": 0, "x": 34.3, "y": 13.3, "wait": 2 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 22, "y": 21, "wait": 2 }, { "level": 0, "x": 22, "y": 16.3, "wait": 2 }] },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 7.5, "y": 24.5, "wait": 2 },
+        { "level": 0, "x": 7.5, "y": 3, "wait": 2 },
+        { "level": 0, "x": 39, "y": 3, "wait": 2 }
+      ]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 34.5, "y": 16.8, "wait": 2 },
+        { "level": 0, "x": 34.5, "y": 7, "wait": 2 },
+        { "level": 0, "x": 12, "y": 7, "wait": 2 }
+      ]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 40.5, "y": 8, "wait": 2 }, { "level": 0, "x": 40.5, "y": 25.5, "wait": 2 }] }
+  ],
+  "alarms": [{ "level": 0, "x": 27, "y": 22 }],
+  "objectives": [
+    {
+      "kind": "destroy",
+      "name": { "fr": "Détruire le transformateur ouest", "en": "Destroy the western transformer" },
+      "target": { "level": 0, "x": 15, "y": 10, "model": "transformer" }
+    },
+    {
+      "kind": "destroy",
+      "name": { "fr": "Détruire le transformateur est", "en": "Destroy the eastern transformer" },
+      "target": { "level": 0, "x": 29, "y": 9.8, "model": "transformer", "turn": 1 }
+    }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 1, "y": 1, "width": 4.5, "height": 4.5 } },
+  "walkthrough": [{ "who": "sapper", "cut": [10, 13] }, { "who": "sapper", "charge": 0 }, { "who": "sapper", "charge": 1 }]
+}

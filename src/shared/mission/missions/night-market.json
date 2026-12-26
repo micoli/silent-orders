@@ -1,0 +1,151 @@
+{
+  "format": 1,
+  "id": "night-market",
+  "name": { "fr": "Le marché de nuit", "en": "The night market" },
+  "era": "2020s",
+  "ground": "concrete",
+  "light": "night",
+  "width": 44,
+  "height": 34,
+  "rank": 42,
+  "briefing": {
+    "fr": "Des allées, des lampions, mille odeurs. Un faussaire travaille derrière l’étal de nouilles, sous la protection d’un clan.",
+    "en": "Aisles, lanterns, a thousand smells. A forger works behind the noodle stall, protected by a clan."
+  },
+  "par": 150,
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 31 } },
+    { "specialist": "spy", "start": { "level": 0, "x": 2.5, "y": 32.5 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "name": "forger’s den", "shape": { "x": 31, "y": 12, "width": 7, "height": 7 }, "floor": "concrete" },
+        { "name": "tea room", "shape": { "x": 6, "y": 8, "width": 7, "height": 6 }, "floor": "wood" }
+      ],
+      "surfaces": [{ "kind": "road", "shape": { "x": 0, "y": 0, "width": 44, "height": 4 } }],
+      "doors": [{ "from": [31, 15], "to": [31, 16.5] }, { "from": [34, 19], "to": [35.5, 19] }, { "from": [9, 14], "to": [10.5, 14] }],
+      "furniture": [
+        { "model": "market", "x": 16, "y": 11.5, "turn": 0 },
+        { "model": "market", "x": 19, "y": 11.5, "turn": 0 },
+        { "model": "market", "x": 22, "y": 11.5, "turn": 0 },
+        { "model": "market", "x": 25.5, "y": 11.5, "turn": 0 },
+        { "model": "market", "x": 16, "y": 15.5, "turn": 2 },
+        { "model": "market", "x": 19, "y": 15.5, "turn": 2 },
+        { "model": "market", "x": 22, "y": 15.5, "turn": 2 },
+        { "model": "market", "x": 25.5, "y": 15.5, "turn": 2 },
+        { "model": "market", "x": 16, "y": 19.5, "turn": 0 },
+        { "model": "market", "x": 19, "y": 19.5, "turn": 0 },
+        { "model": "market", "x": 22, "y": 19.5, "turn": 0 },
+        { "model": "market", "x": 25.5, "y": 19.5, "turn": 0 },
+        { "model": "market", "x": 16, "y": 23.5, "turn": 2 },
+        { "model": "market", "x": 19, "y": 23.5, "turn": 2 },
+        { "model": "market", "x": 22, "y": 23.5, "turn": 2 },
+        { "model": "market", "x": 25.5, "y": 23.5, "turn": 2 },
+        { "model": "stone-lantern", "x": 14, "y": 9, "turn": 0 },
+        { "model": "stone-lantern", "x": 28, "y": 9, "turn": 0 },
+        { "model": "stone-lantern", "x": 14, "y": 25, "turn": 0 },
+        { "model": "stone-lantern", "x": 28, "y": 25, "turn": 0 },
+        { "model": "pagoda", "x": 8, "y": 21, "turn": 0 },
+        { "model": "scooter", "x": 30, "y": 21.5, "turn": 0 },
+        { "model": "scooter", "x": 31.5, "y": 21.5, "turn": 0 },
+        { "model": "scooter", "x": 33, "y": 21.5, "turn": 0 },
+        { "model": "vending-machine", "x": 14, "y": 15.2, "turn": 3 },
+        { "model": "kiosk", "x": 38, "y": 24, "turn": 0 },
+        { "model": "taxi", "x": 10, "y": 2, "turn": 1 },
+        { "model": "car", "x": 30, "y": 1.2, "turn": 1 },
+        { "model": "bamboo", "x": 40, "y": 9, "turn": 0 },
+        { "model": "cafe-table", "x": 22, "y": 28, "turn": 0 },
+        { "model": "cafe-table", "x": 26, "y": 28, "turn": 0 },
+        { "model": "crate-stack", "x": 39.5, "y": 13, "turn": 1 },
+        { "model": "gas-bottles", "x": 33.55, "y": 12.3, "turn": 0 },
+        { "model": "gas-bottles", "x": 37.7, "y": 17.1, "turn": 1 },
+        { "model": "gas-bottles", "x": 37.7, "y": 18, "turn": 1 },
+        { "model": "workbench", "x": 33.5, "y": 14.5, "turn": 2 },
+        { "model": "sofa", "x": 7.25, "y": 8.55, "turn": 0 },
+        { "model": "plant", "x": 12.6, "y": 10.25, "turn": 1 },
+        { "model": "sofa", "x": 12.45, "y": 11.55, "turn": 1 },
+        { "model": "plant", "x": 6.4, "y": 10.25, "turn": 3 },
+        { "model": "sofa", "x": 6.55, "y": 12.45, "turn": 3 },
+        { "model": "big-table", "x": 8.5, "y": 11.5, "turn": 1 },
+        { "model": "crate", "x": 10, "y": 16.5, "turn": 3 },
+        { "model": "crate", "x": 27.5, "y": 32.5, "turn": 1 },
+        { "model": "crate", "x": 33, "y": 24.5, "turn": 0 },
+        { "model": "crate", "x": 21, "y": 32, "turn": 2 },
+        { "model": "crate", "x": 43, "y": 25, "turn": 1 },
+        { "model": "crate", "x": 1.5, "y": 22, "turn": 0 },
+        { "model": "stone-lantern", "x": 25, "y": 9, "turn": 2 },
+        { "model": "stone-lantern", "x": 16, "y": 28, "turn": 1 },
+        { "model": "stone-lantern", "x": 12, "y": 4.5, "turn": 3 },
+        { "model": "stone-lantern", "x": 3, "y": 26, "turn": 0 },
+        { "model": "bamboo", "x": 3.5, "y": 19.5, "turn": 1 },
+        { "model": "bamboo", "x": 12, "y": 19, "turn": 3 },
+        { "model": "bamboo", "x": 6.5, "y": 31, "turn": 1 },
+        { "model": "bamboo", "x": 3, "y": 8.5, "turn": 3 },
+        { "model": "jars", "x": 34.5, "y": 29, "turn": 1 },
+        { "model": "jars", "x": 42.5, "y": 20, "turn": 0 },
+        { "model": "jars", "x": 36.5, "y": 9, "turn": 2 },
+        { "model": "jars", "x": 40.5, "y": 33, "turn": 1 },
+        { "model": "dustbin", "x": 34, "y": 6, "turn": 1 },
+        { "model": "dustbin", "x": 2, "y": 15, "turn": 1 },
+        { "model": "dustbin", "x": 34, "y": 8.5, "turn": 3 },
+        { "model": "planter", "x": 12, "y": 33, "turn": 2 },
+        { "model": "planter", "x": 39.5, "y": 30.5, "turn": 2 },
+        { "model": "planter", "x": 4.5, "y": 16, "turn": 1 },
+        { "model": "planter", "x": 24.5, "y": 32, "turn": 2 },
+        { "model": "sacks", "x": 31, "y": 29, "turn": 0 },
+        { "model": "sacks", "x": 39.5, "y": 16.5, "turn": 1 },
+        { "model": "sacks", "x": 3.5, "y": 12, "turn": 2 },
+        { "model": "sacks", "x": 8, "y": 28.5, "turn": 0 }
+      ]
+    }
+  ],
+  "guards": [
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 14.5, "y": 13.3, "wait": 2 }, { "level": 0, "x": 28, "y": 13.3, "wait": 2 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 28.5, "y": 21, "wait": 2 }, { "level": 0, "x": 14.5, "y": 21, "wait": 2 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 29, "y": 6, "wait": 2 }, { "level": 0, "x": 29, "y": 28, "wait": 2 }],
+      "followers": 0
+    },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 30, "y": 18, "wait": 0, "facing": 180 }], "followers": 0 },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 4, "y": 6, "wait": 2 }, { "level": 0, "x": 26, "y": 6.5, "wait": 2 }],
+      "followers": 0
+    },
+    {
+      "kind": "officer",
+      "patrol": [
+        { "level": 0, "x": 34, "y": 16, "wait": 5, "facing": 180 },
+        { "level": 0, "x": 29.7, "y": 14.3, "wait": 5, "facing": 180 }
+      ],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 8, "y": 30.5, "wait": 2 }, { "level": 0, "x": 36, "y": 30.5, "wait": 2 }],
+      "followers": 0
+    }
+  ],
+  "alarms": [{ "level": 0, "x": 30, "y": 11.3 }],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre le sceau du faussaire", "en": "Take the forger’s seal" },
+      "optional": false,
+      "item": "key",
+      "at": { "level": 0, "x": 36.7, "y": 13.3 }
+    },
+    { "kind": "quiet", "name": { "fr": "Aucune alarme", "en": "No alarm" }, "optional": true }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 39, "y": 5, "width": 4, "height": 4 } }
+}

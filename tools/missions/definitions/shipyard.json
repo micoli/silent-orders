@@ -1,0 +1,103 @@
+{
+  "id": "shipyard",
+  "name": { "fr": "Le chantier naval", "en": "The shipyard" },
+  "era": "2020s",
+  "ground": "concrete",
+  "light": "night",
+  "width": 56,
+  "height": 36,
+  "briefing": {
+    "fr": "Sous sa bâche, ce yacht a des tubes lance-torpilles. Il ne prendra pas la mer.",
+    "en": "Under its cover this yacht has torpedo tubes. It will not go to sea."
+  },
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 33.5 } },
+    { "specialist": "sapper", "start": { "level": 0, "x": 3.5, "y": 34 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "type": "workshop", "name": "hull shop", "shape": { "x": 8, "y": 13, "width": 10, "height": 8 } },
+        { "type": "modern", "name": "design office", "shape": { "x": 38, "y": 12, "width": 8, "height": 7 } }
+      ],
+      "surfaces": [
+        { "kind": "water", "shape": { "x": 0, "y": 0, "width": 56, "height": 7 } },
+        { "kind": "water", "shape": { "x": 22, "y": 7, "width": 9, "height": 12 } }
+      ],
+      "doors": [
+        { "from": [11, 21], "to": [13.5, 21] },
+        { "from": [18, 16], "to": [18, 17.5] },
+        { "from": [38, 14], "to": [38, 15.5] },
+        { "from": [41, 19], "to": [42.5, 19] }
+      ],
+      "furniture": [
+        { "model": "freighter", "x": 26.5, "y": 9 },
+        { "model": "crane", "x": 19.5, "y": 10, "turn": 1 },
+        { "model": "crane", "x": 34, "y": 10, "turn": 3 },
+        { "model": "scaffold", "x": 20.4, "y": 20.6 },
+        { "model": "scaffold", "x": 33, "y": 20.5 },
+        { "model": "crate-stack", "x": 35, "y": 15, "turn": 1 },
+        { "model": "crate-stack", "x": 20.5, "y": 24 },
+        { "model": "container", "x": 31, "y": 25 },
+        { "model": "container", "x": 31, "y": 28 },
+        { "model": "container", "x": 14, "y": 25 },
+        { "model": "cable-reel", "x": 36, "y": 18 },
+        { "model": "cable-reel", "x": 24, "y": 25 },
+        { "model": "pipes", "x": 25, "y": 21.5 },
+        { "model": "forklift", "x": 37, "y": 23 },
+        { "model": "truck", "x": 45, "y": 23, "turn": 1 },
+        { "model": "pallet", "x": 27, "y": 23 },
+        { "model": "boat", "x": 45, "y": 4, "turn": 1 },
+        { "model": "gas-bottles", "x": 19.2, "y": 13 },
+        { "model": "lamppost", "x": 21, "y": 19.7 },
+        { "model": "lamppost", "x": 32.5, "y": 19.7 }
+      ],
+      "scatter": [
+        { "model": "crate", "count": 7 },
+        { "model": "pallet", "count": 5 },
+        { "model": "cable-reel", "count": 4 },
+        { "model": "pipes", "count": 4 },
+        { "model": "barrels", "count": 4 },
+        { "model": "crate-stack", "count": 2 }
+      ]
+    }
+  ],
+  "guards": [
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 5, "y": 22.8, "wait": 2 }, { "level": 0, "x": 48, "y": 21, "wait": 2 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 20.8, "y": 8.5, "wait": 2 }, { "level": 0, "x": 20.8, "y": 18.5, "wait": 2 }] },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 32.5, "y": 18.5, "wait": 2 },
+        { "level": 0, "x": 32.5, "y": 8.5, "wait": 2 },
+        { "level": 0, "x": 50, "y": 8.8, "wait": 2 }
+      ]
+    },
+    {
+      "kind": "officer",
+      "patrol": [
+        { "level": 0, "x": 42, "y": 15.5, "wait": 5, "facing": 180 },
+        { "level": 0, "x": 40.5, "y": 20.8, "wait": 5, "facing": 180 }
+      ]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 24, "y": 30.8, "wait": 2 }, { "level": 0, "x": 48, "y": 30.5, "wait": 2 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 5, "y": 10, "wait": 2 }, { "level": 0, "x": 18, "y": 10, "wait": 2 }] }
+  ],
+  "alarms": [{ "level": 0, "x": 37, "y": 20 }],
+  "reinforcements": { "entry": { "level": 0, "x": 55, "y": 25 }, "count": 3 },
+  "objectives": [
+    {
+      "kind": "destroy",
+      "name": { "fr": "Détruire l’alimentation du yacht", "en": "Destroy the yacht’s power supply" },
+      "target": { "level": 0, "x": 28.5, "y": 24.8, "model": "generator" }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre les plans cachés", "en": "Take the hidden plans" },
+      "item": "blueprints",
+      "at": { "level": 0, "x": 44.8, "y": 13.2 }
+    }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 50.5, "y": 31, "width": 4.5, "height": 4 } },
+  "walkthrough": [{ "who": "sapper", "charge": 0 }, { "who": "infiltrator", "take": 1 }]
+}

@@ -1,0 +1,240 @@
+{
+  "id": "mekong-delta",
+  "name": { "fr": "Les neuf bras du Mékong", "en": "The nine arms of the Mekong" },
+  "era": "cold-war",
+  "ground": "grass",
+  "light": "dusk",
+  "width": 80,
+  "height": 56,
+  "briefing": {
+    "fr": "Delta du Mékong, 1970. Une base flottante écoute tout le Sud-Est asiatique. On l’atteint d’îlot en îlot, et chacun a son poste, ses codes, ses habitudes.",
+    "en": "Mekong delta, 1970. A floating base listens to all of South-East Asia. It is reached islet by islet, and each has its post, its codes, its habits."
+  },
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 47 } },
+    { "specialist": "sapper", "start": { "level": 0, "x": 2, "y": 49 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "type": "home", "name": "fishermen", "shape": { "x": 5, "y": 36, "width": 7, "height": 6 } },
+        { "type": "radio", "name": "relay one", "shape": { "x": 12, "y": 44, "width": 8, "height": 6 } },
+        { "type": "barracks", "name": "river patrol", "shape": { "x": 33, "y": 8, "width": 8, "height": 7 } },
+        { "type": "office", "name": "intelligence", "shape": { "x": 42, "y": 15, "width": 7, "height": 7 } },
+        { "type": "tech", "name": "listening room", "shape": { "x": 62, "y": 8, "width": 9, "height": 7 } },
+        { "type": "archive", "name": "codes", "shape": { "x": 67, "y": 17, "width": 8, "height": 6 } },
+        { "type": "workshop", "name": "repair shop", "shape": { "x": 62, "y": 36, "width": 10, "height": 7 } },
+        { "type": "store", "name": "munitions", "shape": { "x": 34, "y": 38, "width": 9, "height": 7 } },
+        { "type": "ward", "name": "dispensary", "shape": { "x": 6, "y": 8, "width": 8, "height": 6 } }
+      ],
+      "surfaces": [
+        { "kind": "water", "shape": { "x": 24, "y": 0, "width": 5, "height": 24 } },
+        { "kind": "water", "shape": { "x": 24, "y": 28, "width": 5, "height": 28 } },
+        { "kind": "water", "shape": { "x": 52, "y": 0, "width": 5, "height": 14 } },
+        { "kind": "water", "shape": { "x": 52, "y": 18, "width": 5, "height": 22 } },
+        { "kind": "water", "shape": { "x": 52, "y": 44, "width": 5, "height": 12 } },
+        { "kind": "water", "shape": { "x": 0, "y": 26, "width": 10, "height": 4 } },
+        { "kind": "water", "shape": { "x": 14, "y": 26, "width": 10, "height": 4 } },
+        { "kind": "water", "shape": { "x": 29, "y": 28, "width": 10, "height": 4 } },
+        { "kind": "water", "shape": { "x": 43, "y": 28, "width": 9, "height": 4 } },
+        { "kind": "water", "shape": { "x": 57, "y": 27, "width": 10, "height": 4 } },
+        { "kind": "water", "shape": { "x": 71, "y": 27, "width": 9, "height": 4 } },
+        { "kind": "dirt", "shape": { "x": 32, "y": 6, "width": 17, "height": 18 } },
+        { "kind": "dirt", "shape": { "x": 60, "y": 6, "width": 16, "height": 17 } },
+        { "kind": "dirt", "shape": { "x": 60, "y": 34, "width": 16, "height": 18 } },
+        { "kind": "dirt", "shape": { "x": 4, "y": 34, "width": 17, "height": 17 } }
+      ],
+      "doors": [
+        { "from": [8, 42], "to": [9.5, 42] },
+        { "from": [15, 44], "to": [16.5, 44] },
+        { "from": [36, 15], "to": [37.5, 15] },
+        { "from": [45, 22], "to": [46.5, 22] },
+        { "from": [42, 17], "to": [42, 18.5] },
+        { "from": [65, 15], "to": [66.5, 15] },
+        { "from": [62, 11], "to": [62, 12.5] },
+        { "from": [67, 19], "to": [67, 20.5] },
+        { "from": [71, 23], "to": [72.5, 23] },
+        { "from": [65, 36], "to": [67.5, 36] },
+        { "from": [72, 39], "to": [72, 40.5] },
+        { "from": [37, 38], "to": [39, 38] },
+        { "from": [43, 41], "to": [43, 42.5] },
+        { "from": [9, 14], "to": [10.5, 14] },
+        { "from": [14, 10], "to": [14, 11.5] }
+      ],
+      "furniture": [
+        { "model": "stilt-house", "x": 18, "y": 10 },
+        { "model": "stilt-house", "x": 17, "y": 36 },
+        { "model": "stilt-house", "x": 48, "y": 48 },
+        { "model": "stilt-house", "x": 6, "y": 20 },
+        { "model": "stilt-house", "x": 74, "y": 48 },
+        { "model": "paddy", "x": 8, "y": 53 },
+        { "model": "paddy", "x": 14, "y": 53 },
+        { "model": "paddy", "x": 34, "y": 50 },
+        { "model": "paddy", "x": 40, "y": 50 },
+        { "model": "paddy", "x": 36, "y": 34 },
+        { "model": "paddy", "x": 45, "y": 36 },
+        { "model": "paddy", "x": 18, "y": 20 },
+        { "model": "paddy", "x": 12, "y": 20 },
+        { "model": "sampan", "x": 26.5, "y": 10 },
+        { "model": "sampan", "x": 26.5, "y": 40 },
+        { "model": "sampan", "x": 54.5, "y": 8 },
+        { "model": "sampan", "x": 54.5, "y": 32 },
+        { "model": "sampan", "x": 62, "y": 29, "turn": 1 },
+        { "model": "sampan", "x": 34, "y": 30, "turn": 1 },
+        { "model": "boat", "x": 54.5, "y": 50 },
+        { "model": "helipad", "x": 64, "y": 48 },
+        { "model": "helicopter", "x": 64, "y": 48 },
+        { "model": "antenna", "x": 73, "y": 12 },
+        { "model": "satellite-dish", "x": 73, "y": 8 },
+        { "model": "satellite-dish", "x": 60.5, "y": 20 },
+        { "model": "bamboo", "x": 20, "y": 22 },
+        { "model": "bamboo", "x": 31, "y": 26 },
+        { "model": "bamboo", "x": 49, "y": 26 },
+        { "model": "bamboo", "x": 59, "y": 32 },
+        { "model": "sandbags", "x": 30.5, "y": 24.5, "turn": 1 },
+        { "model": "sandbags", "x": 50.5, "y": 14.5, "turn": 1 },
+        { "model": "sandbags", "x": 58.5, "y": 41, "turn": 1 },
+        { "model": "generator", "x": 46, "y": 9 },
+        { "model": "pagoda", "x": 45, "y": 5 },
+        { "model": "crate-stack", "x": 44, "y": 43, "turn": 1 },
+        { "model": "crate-stack", "x": 60, "y": 25 },
+        { "model": "barrels", "x": 32, "y": 20 },
+        { "model": "tractor", "x": 20, "y": 16 },
+        { "model": "jeep", "x": 38, "y": 20, "turn": 1 },
+        { "model": "market", "x": 14, "y": 33 }
+      ],
+      "scatter": [
+        { "model": "palm", "count": 20 },
+        { "model": "bamboo", "count": 16 },
+        { "model": "banana-tree", "count": 18 },
+        { "model": "bush", "count": 26 },
+        { "model": "jungle-tree", "count": 14 },
+        { "model": "crate", "count": 9 },
+        { "model": "barrels", "count": 5 },
+        { "model": "sacks", "count": 4 },
+        { "model": "rock", "count": 4 },
+        { "model": "hay", "count": 3 }
+      ]
+    }
+  ],
+  "guards": [
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 4, "y": 32, "wait": 2 }, { "level": 0, "x": 22, "y": 32.3, "wait": 2 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 11, "y": 40, "wait": 2 }, { "level": 0, "x": 21.5, "y": 42.5, "wait": 2 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 4, "y": 16.5, "wait": 2 }, { "level": 0, "x": 22, "y": 17, "wait": 2 }] },
+    {
+      "kind": "officer",
+      "patrol": [
+        { "level": 0, "x": 17, "y": 46.5, "wait": 5, "facing": 180 },
+        { "level": 0, "x": 13.5, "y": 42.5, "wait": 5, "facing": 90 }
+      ]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 16, "y": 7, "wait": 3 }, { "level": 0, "x": 16, "y": 15, "wait": 3 }] },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 33.5, "y": 26.5, "wait": 0, "facing": 0 }] },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 32, "y": 17, "wait": 2 },
+        { "level": 0, "x": 40.5, "y": 17, "wait": 2 },
+        { "level": 0, "x": 40.5, "y": 24.5, "wait": 2 }
+      ]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 42, "y": 6.5, "wait": 2 },
+        { "level": 0, "x": 42, "y": 13.5, "wait": 2 },
+        { "level": 0, "x": 50, "y": 13, "wait": 2 }
+      ]
+    },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 46, "y": 18.5, "wait": 5, "facing": 90 }, { "level": 0, "x": 48, "y": 24.5, "wait": 5, "facing": 0 }]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 31, "y": 36, "wait": 2 },
+        { "level": 0, "x": 47, "y": 36, "wait": 2 },
+        { "level": 0, "x": 46, "y": 46, "wait": 2 }
+      ]
+    },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 41, "y": 33.5, "wait": 0, "facing": 90 }] },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 59.5, "y": 19.5, "wait": 0, "facing": 0 }] },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 60, "y": 17, "wait": 2 },
+        { "level": 0, "x": 65.5, "y": 17, "wait": 2 },
+        { "level": 0, "x": 65.5, "y": 24.8, "wait": 2 }
+      ]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 74.5, "y": 15.5, "wait": 2 }, { "level": 0, "x": 60, "y": 5, "wait": 2 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 77, "y": 25, "wait": 2 }, { "level": 0, "x": 58.5, "y": 25.3, "wait": 2 }] },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 60, "y": 34, "wait": 2 },
+        { "level": 0, "x": 74.5, "y": 34, "wait": 2 },
+        { "level": 0, "x": 74.5, "y": 45, "wait": 2 }
+      ]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 58.5, "y": 45, "wait": 3 }, { "level": 0, "x": 71, "y": 45, "wait": 3 }] },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 65, "y": 12, "wait": 5, "facing": 90 }, { "level": 0, "x": 68.5, "y": 16, "wait": 5, "facing": 0 }]
+    }
+  ],
+  "alarms": [{ "level": 0, "x": 31.5, "y": 22 }, { "level": 0, "x": 59.5, "y": 23 }],
+  "reinforcements": { "entry": { "level": 0, "x": 79, "y": 24.5 }, "count": 4 },
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre le premier code", "en": "Take the first code" },
+      "item": "codebook",
+      "at": { "level": 0, "x": 13.4, "y": 48.6 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre les médicaments", "en": "Take the medicine" },
+      "item": "medicine",
+      "at": { "level": 0, "x": 7.4, "y": 9.4 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre l’organigramme", "en": "Take the organisation chart" },
+      "item": "documents",
+      "at": { "level": 0, "x": 47.6, "y": 16.4 }
+    },
+    {
+      "kind": "destroy",
+      "name": { "fr": "Détruire les munitions", "en": "Destroy the munitions" },
+      "target": { "level": 0, "x": 36, "y": 42, "model": "ammo-crate" }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre les enregistrements", "en": "Take the recordings" },
+      "item": "tapes",
+      "at": { "level": 0, "x": 68.4, "y": 18.4 }
+    },
+    {
+      "kind": "destroy",
+      "name": { "fr": "Détruire la salle d’écoute", "en": "Destroy the listening room" },
+      "target": { "level": 0, "x": 66.5, "y": 11.5, "model": "console" }
+    },
+    {
+      "kind": "destroy",
+      "name": { "fr": "Détruire l’atelier", "en": "Destroy the repair shop" },
+      "target": { "level": 0, "x": 67, "y": 39.5, "model": "machine" }
+    }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 74.5, "y": 51.5, "width": 5, "height": 4 } },
+  "walkthrough": [
+    { "who": "sapper", "charge": 3 },
+    { "who": "sapper", "charge": 5 },
+    { "who": "sapper", "charge": 6 },
+    { "who": "infiltrator", "take": 0 },
+    { "who": "infiltrator", "take": 1 },
+    { "who": "infiltrator", "take": 2 },
+    { "who": "infiltrator", "take": 4 }
+  ]
+}

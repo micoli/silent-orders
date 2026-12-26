@@ -1,0 +1,89 @@
+{
+  "id": "patagonia",
+  "name": { "fr": "L’estancia", "en": "The estancia" },
+  "era": "cold-war",
+  "ground": "grass",
+  "light": "dusk",
+  "width": 48,
+  "height": 32,
+  "briefing": {
+    "fr": "Patagonie, 1960. Un vieil homme discret élève des moutons sous un faux nom. Son album de famille prouve le vrai.",
+    "en": "Patagonia, 1960. A discreet old man breeds sheep under a false name. His family album proves the real one."
+  },
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 29 } },
+    { "specialist": "spy", "start": { "level": 0, "x": 3.5, "y": 29.5 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "type": "home", "name": "ranch house", "shape": { "x": 21, "y": 10, "width": 11, "height": 8 } },
+        { "type": "store", "name": "barn", "shape": { "x": 35, "y": 16, "width": 8, "height": 7 } }
+      ],
+      "fences": [
+        { "from": [5, 7], "to": [16, 7] },
+        { "from": [16, 7], "to": [16, 15] },
+        { "from": [5, 15], "to": [16, 15] },
+        { "from": [5, 7], "to": [5, 15] }
+      ],
+      "doors": [
+        { "from": [25, 18], "to": [27, 18] },
+        { "from": [21, 13], "to": [21, 14.5] },
+        { "from": [28, 10], "to": [29.5, 10] },
+        { "from": [35, 18], "to": [35, 19.5] }
+      ],
+      "furniture": [
+        { "model": "hay", "x": 9, "y": 10 },
+        { "model": "hay", "x": 12, "y": 12 },
+        { "model": "hay", "x": 33.5, "y": 24 },
+        { "model": "llama", "x": 8, "y": 12.5 },
+        { "model": "llama", "x": 13, "y": 9 },
+        { "model": "well", "x": 29, "y": 21 },
+        { "model": "tractor", "x": 33, "y": 14 },
+        { "model": "pickup", "x": 24, "y": 22, "turn": 1 },
+        { "model": "logs", "x": 20, "y": 20 },
+        { "model": "hedge", "x": 23, "y": 8 },
+        { "model": "hedge", "x": 27, "y": 8 },
+        { "model": "hedge", "x": 31, "y": 8 },
+        { "model": "graves", "x": 40, "y": 8 },
+        { "model": "lamppost", "x": 28, "y": 19.5 },
+        { "model": "statue", "x": 15, "y": 20 }
+      ],
+      "scatter": [
+        { "model": "pine", "count": 16 },
+        { "model": "bush", "count": 10 },
+        { "model": "rock", "count": 7 },
+        { "model": "hedge", "count": 4 },
+        { "model": "hay", "count": 3 }
+      ]
+    }
+  ],
+  "guards": [
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 19, "y": 7, "wait": 2 }, { "level": 0, "x": 19, "y": 23, "wait": 2 }] },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 34, "y": 11, "wait": 2 },
+        { "level": 0, "x": 34, "y": 25.5, "wait": 2 },
+        { "level": 0, "x": 18, "y": 25.5, "wait": 2 }
+      ]
+    },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 23, "y": 19.5, "wait": 0, "facing": 90 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 38, "y": 13, "wait": 3 }, { "level": 0, "x": 30, "y": 6, "wait": 3 }] },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 29, "y": 14, "wait": 5, "facing": 180 }, { "level": 0, "x": 26.5, "y": 19.8, "wait": 5, "facing": 90 }]
+    }
+  ],
+  "alarms": [{ "level": 0, "x": 20, "y": 19 }],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre l’album", "en": "Take the album" },
+      "item": "codebook",
+      "at": { "level": 0, "x": 30.7, "y": 16.5 }
+    }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 43, "y": 1.5, "width": 4.5, "height": 4 } },
+  "walkthrough": [{ "who": "infiltrator", "take": 0 }]
+}

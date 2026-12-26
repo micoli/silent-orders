@@ -1,5 +1,5 @@
 import { insideAny, type Point } from '../geometry/polygon'
-import { closestOn, distanceToSegment, edgesOf, lerp, outlineOf, type Segment, withoutOpenings } from '../geometry/segment'
+import { areFurther, closestOn, distanceToSegment, edgesOf, lerp, outlineOf, type Segment, withoutOpenings } from '../geometry/segment'
 import { CATALOG } from './catalog'
 import type { FurnitureJson, LevelJson, LinkKind, MissionJson, ObjectiveJson, ShapeJson, Spot, SurfaceKind } from './schema'
 
@@ -144,7 +144,10 @@ const stairsAt = (links: MissionJson['links'], index: number): Barrier[] =>
 export const fits = ({ floors, barriers, taken }: Pick<Level, 'floors' | 'barriers' | 'taken'>, point: Point): boolean =>
   insideAny(floors, point) &&
   !insideAny(taken, point) &&
-  barriers.every((barrier) => distanceToSegment(barrier, point) >= barrier.half + BODY_RADIUS - 1e-6)
+  barriers.every((barrier) => {
+    const gap = barrier.half + BODY_RADIUS
+    return areFurther(barrier, point, point, gap) || distanceToSegment(barrier, point) >= gap - 1e-6
+  })
 
 const levelOf = (json: LevelJson, index: number, mission: MissionJson, columns: number, rows: number): Level => {
   const outdoors = pointsOf({ x: 0, y: 0, width: mission.width, height: mission.height })

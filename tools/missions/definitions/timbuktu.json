@@ -1,0 +1,97 @@
+{
+  "id": "timbuktu",
+  "name": { "fr": "Les manuscrits de Tombouctou", "en": "The Timbuktu manuscripts" },
+  "era": "1943",
+  "ground": "sand",
+  "light": "day",
+  "width": 42,
+  "height": 32,
+  "briefing": {
+    "fr": "Tombouctou, 1943. Un pilleur a rassemblé des manuscrits dans la bibliothèque. Rends-les à la famille qui les garde depuis cinq siècles.",
+    "en": "Timbuktu, 1943. A looter gathered manuscripts in the library. Return them to the family that has kept them for five centuries."
+  },
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 29.5 } },
+    { "specialist": "spy", "start": { "level": 0, "x": 3.5, "y": 30 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "type": "archive", "name": "library", "shape": { "x": 16, "y": 11, "width": 11, "height": 8 } },
+        { "type": "home", "name": "house", "shape": { "x": 30, "y": 6, "width": 7, "height": 7 } }
+      ],
+      "walls": [
+        { "from": [12, 7], "to": [27, 7] },
+        { "from": [12, 7], "to": [12, 22] },
+        { "from": [12, 22], "to": [20, 22] },
+        { "from": [24, 22], "to": [30, 22] },
+        { "from": [30, 22], "to": [30, 16] }
+      ],
+      "doors": [{ "from": [21, 19], "to": [22.5, 19] }, { "from": [16, 13], "to": [16, 14.5] }, { "from": [30, 9], "to": [30, 10.5] }],
+      "furniture": [
+        { "model": "adobe-house", "x": 6, "y": 6 },
+        { "model": "adobe-house", "x": 6, "y": 24 },
+        { "model": "adobe-house", "x": 36, "y": 20 },
+        { "model": "adobe-house", "x": 35, "y": 28 },
+        { "model": "adobe-house", "x": 20, "y": 27 },
+        { "model": "market", "x": 26, "y": 27 },
+        { "model": "market", "x": 29, "y": 27 },
+        { "model": "dromedary", "x": 24, "y": 9, "turn": 1 },
+        { "model": "dromedary", "x": 14, "y": 26 },
+        { "model": "dromedary", "x": 32, "y": 24.5 },
+        { "model": "well", "x": 25, "y": 24.5 },
+        { "model": "jars", "x": 14, "y": 10, "turn": 1 },
+        { "model": "jars", "x": 28.5, "y": 13 },
+        { "model": "carpets", "x": 21, "y": 21 },
+        { "model": "truck", "x": 5, "y": 15 },
+        { "model": "crate-stack", "x": 29, "y": 19, "turn": 1 },
+        { "model": "palm", "x": 13.5, "y": 20.5 },
+        { "model": "palm", "x": 28.5, "y": 9 }
+      ],
+      "scatter": [
+        { "model": "palm", "count": 6 },
+        { "model": "jars", "count": 5 },
+        { "model": "rock", "count": 6 },
+        { "model": "cactus", "count": 3 },
+        { "model": "crate", "count": 3 },
+        { "model": "acacia", "count": 4 },
+        { "model": "dromedary", "count": 2 }
+      ]
+    }
+  ],
+  "guards": [
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 14, "y": 9, "wait": 2 },
+        { "level": 0, "x": 14, "y": 20.5, "wait": 2 },
+        { "level": 0, "x": 28.5, "y": 20.5, "wait": 2 }
+      ]
+    },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 22, "y": 23.5, "wait": 0, "facing": 90 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 9.5, "y": 28.5, "wait": 2 }, { "level": 0, "x": 10, "y": 3.5, "wait": 2 }] },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 24, "y": 13, "wait": 5, "facing": 90 }, { "level": 0, "x": 19, "y": 17, "wait": 5, "facing": 90 }]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 28.7, "y": 5, "wait": 2 }, { "level": 0, "x": 33, "y": 16, "wait": 2 }] }
+  ],
+  "alarms": [{ "level": 0, "x": 27.8, "y": 18 }],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Reprendre les manuscrits", "en": "Take the manuscripts back" },
+      "item": "codebook",
+      "at": { "level": 0, "x": 25, "y": 16.5 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Sauver le masque ancien", "en": "Save the ancient mask" },
+      "optional": true,
+      "item": "mask",
+      "at": { "level": 0, "x": 34.5, "y": 8 }
+    }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 36.5, "y": 26.5, "width": 5, "height": 4.5 } },
+  "walkthrough": [{ "who": "infiltrator", "take": 0 }]
+}

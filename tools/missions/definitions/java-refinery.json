@@ -1,0 +1,83 @@
+{
+  "id": "java-refinery",
+  "name": { "fr": "La raffinerie de Java", "en": "The Java refinery" },
+  "era": "1943",
+  "ground": "dirt",
+  "light": "dusk",
+  "width": 54,
+  "height": 34,
+  "briefing": {
+    "fr": "Java, 1943. Le pétrole de l’île alimente toute une flotte. Une cuve, un derrick, puis cours.",
+    "en": "Java, 1943. The oil of the island feeds a whole fleet. One tank, one derrick, then run."
+  },
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 32 } },
+    { "specialist": "sapper", "start": { "level": 0, "x": 3.5, "y": 32.5 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "type": "factory", "name": "boiler house", "shape": { "x": 16, "y": 7, "width": 9, "height": 6 } },
+        { "type": "office", "name": "laboratory", "shape": { "x": 38, "y": 21, "width": 8, "height": 6 } }
+      ],
+      "surfaces": [{ "kind": "road", "shape": { "x": 0, "y": 16, "width": 48, "height": 3 } }],
+      "fences": [{ "ring": { "x": 12, "y": 5, "width": 36, "height": 24 } }],
+      "doors": [
+        { "from": [12, 15.5], "to": [12, 19] },
+        { "from": [48, 15], "to": [48, 19] },
+        { "from": [19, 13], "to": [21, 13] },
+        { "from": [41, 21], "to": [42.5, 21] },
+        { "from": [28, 29], "to": [31, 29] }
+      ],
+      "furniture": [
+        { "model": "tank-fuel", "x": 29, "y": 9 },
+        { "model": "tank-fuel", "x": 33.5, "y": 9 },
+        { "model": "pump-jack", "x": 18, "y": 23 },
+        { "model": "pump-jack", "x": 22.5, "y": 23.5 },
+        { "model": "pipes", "x": 27, "y": 13 },
+        { "model": "pipes", "x": 36, "y": 13 },
+        { "model": "chimney", "x": 26.5, "y": 7 },
+        { "model": "tanker-truck", "x": 33, "y": 17.5, "turn": 1 },
+        { "model": "fuel-drums", "x": 37, "y": 20, "turn": 1 },
+        { "model": "derrick", "x": 27, "y": 23.5 },
+        { "model": "vat", "x": 42, "y": 9 },
+        { "model": "jeep", "x": 7, "y": 12 },
+        { "model": "stilt-house", "x": 5, "y": 28 }
+      ],
+      "scatter": [
+        { "model": "palm", "count": 8 },
+        { "model": "barrels", "count": 6 },
+        { "model": "crate", "count": 5 },
+        { "model": "bush", "count": 6 },
+        { "model": "jungle-tree", "count": 4 },
+        { "model": "gas-bottles", "count": 4 },
+        { "model": "pipes", "count": 3 }
+      ]
+    }
+  ],
+  "guards": [
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 13.5, "y": 14, "wait": 0, "facing": 180 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 15, "y": 15, "wait": 2 }, { "level": 0, "x": 45, "y": 15, "wait": 2 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 14, "y": 27, "wait": 2 }, { "level": 0, "x": 45.5, "y": 28, "wait": 2 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 46, "y": 7, "wait": 2 }, { "level": 0, "x": 28, "y": 6, "wait": 2 }] },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 35, "y": 25, "wait": 0, "facing": 180 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 24.5, "y": 20, "wait": 3 }, { "level": 0, "x": 40, "y": 19.8, "wait": 3 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 9.5, "y": 30, "wait": 3 }, { "level": 0, "x": 9.5, "y": 4, "wait": 3 }] }
+  ],
+  "alarms": [{ "level": 0, "x": 37, "y": 15 }],
+  "reinforcements": { "entry": { "level": 0, "x": 53, "y": 17 }, "count": 4 },
+  "objectives": [
+    {
+      "kind": "destroy",
+      "name": { "fr": "Faire sauter la cuve", "en": "Blow up the tank" },
+      "target": { "level": 0, "x": 38, "y": 9, "model": "tank-fuel" }
+    },
+    {
+      "kind": "destroy",
+      "name": { "fr": "Abattre le derrick", "en": "Bring down the derrick" },
+      "target": { "level": 0, "x": 32, "y": 24, "model": "derrick" }
+    }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 49, "y": 1.5, "width": 4.5, "height": 5 } },
+  "walkthrough": [{ "who": "sapper", "cut": [20, 29] }, { "who": "sapper", "charge": 1 }, { "who": "sapper", "charge": 0 }]
+}

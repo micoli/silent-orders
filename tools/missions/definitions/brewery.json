@@ -1,0 +1,109 @@
+{
+  "id": "brewery",
+  "name": { "fr": "La brasserie", "en": "The brewery" },
+  "era": "2020s",
+  "ground": "concrete",
+  "light": "dusk",
+  "width": 46,
+  "height": 32,
+  "briefing": {
+    "fr": "Une microbrasserie très macro : sa comptabilité passe par onze pays. Le grand livre est au-dessus des cuves.",
+    "en": "A microbrewery with macro habits: its accounts go through eleven countries. The ledger is above the vats."
+  },
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 30 } },
+    { "specialist": "spy", "start": { "level": 0, "x": 3.5, "y": 30.5 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "type": "empty", "name": "brewhouse", "shape": { "x": 12, "y": 7, "width": 14, "height": 10 }, "floor": "tile" },
+        { "type": "bar", "name": "taproom", "shape": { "x": 26, "y": 7, "width": 8, "height": 10 } }
+      ],
+      "surfaces": [{ "kind": "road", "shape": { "x": 0, "y": 24, "width": 46, "height": 4 } }],
+      "doors": [
+        { "from": [17, 17], "to": [19.5, 17] },
+        { "from": [26, 10], "to": [26, 11.5] },
+        { "from": [29, 17], "to": [31, 17] },
+        { "from": [34, 10], "to": [34, 11.5] },
+        { "from": [12, 10], "to": [12, 11.5] }
+      ],
+      "furniture": [
+        { "model": "vat", "x": 14.5, "y": 9.2 },
+        { "model": "vat", "x": 18.5, "y": 9.2 },
+        { "model": "vat", "x": 22.5, "y": 9.2 },
+        { "model": "pipes", "x": 18, "y": 12 },
+        { "model": "barrels", "x": 21, "y": 13.5 },
+        { "model": "silo", "x": 37.5, "y": 8 },
+        { "model": "silo", "x": 37.5, "y": 12 },
+        { "model": "truck", "x": 22, "y": 21, "turn": 1 },
+        { "model": "forklift", "x": 28, "y": 21 },
+        { "model": "cafe-table", "x": 32, "y": 19.8 },
+        { "model": "cafe-table", "x": 35.5, "y": 19.8 },
+        { "model": "planter", "x": 26, "y": 19 },
+        { "model": "barrels", "x": 14, "y": 19 },
+        { "model": "barrels", "x": 16, "y": 19 },
+        { "model": "scooter", "x": 38, "y": 21 },
+        { "model": "tree", "x": 9, "y": 20 },
+        { "model": "tree", "x": 40, "y": 19 },
+        { "model": "car", "x": 12, "y": 25.3, "turn": 1 },
+        { "model": "bus-shelter", "x": 6, "y": 22.7 },
+        { "model": "billboard", "x": 38, "y": 23 }
+      ],
+      "scatter": [
+        { "model": "barrels", "count": 6 },
+        { "model": "crate", "count": 5 },
+        { "model": "planter", "count": 4 },
+        { "model": "tree", "count": 5 },
+        { "model": "pallet", "count": 4 },
+        { "model": "dustbin", "count": 2 }
+      ]
+    },
+    {
+      "floors": [{ "x": 12, "y": 13, "width": 14, "height": 4 }],
+      "rooms": [
+        { "type": "modern", "name": "accounts", "shape": { "x": 12, "y": 7, "width": 14, "height": 6 } },
+        { "type": "store", "name": "malt loft", "shape": { "x": 26, "y": 7, "width": 8, "height": 10 } }
+      ],
+      "doors": [{ "from": [18, 13], "to": [19.5, 13] }, { "from": [26, 14], "to": [26, 15.5] }],
+      "furniture": [{ "model": "sacks", "x": 14, "y": 16 }]
+    }
+  ],
+  "links": [
+    { "kind": "stairs", "from": { "level": 0, "x": 24.8, "y": 15.8 }, "to": { "level": 1, "x": 20.8, "y": 15.8 } },
+    { "kind": "ladder", "from": { "level": 0, "x": 11, "y": 14.8 }, "to": { "level": 1, "x": 13.3, "y": 14.8 } }
+  ],
+  "guards": [
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 9.5, "y": 18.5, "wait": 2 }, { "level": 0, "x": 38.5, "y": 18, "wait": 2 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 16, "y": 14.3, "wait": 3 }, { "level": 0, "x": 23.5, "y": 12, "wait": 3 }] },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 9.5, "y": 16, "wait": 2 },
+        { "level": 0, "x": 9.5, "y": 4.5, "wait": 2 },
+        { "level": 0, "x": 35.5, "y": 4.5, "wait": 2 }
+      ]
+    },
+    {
+      "kind": "officer",
+      "patrol": [
+        { "level": 1, "x": 23.5, "y": 10.5, "wait": 5, "facing": 180 },
+        { "level": 1, "x": 20, "y": 14.6, "wait": 5, "facing": 90 }
+      ]
+    },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 28, "y": 15.5, "wait": 0, "facing": 0 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 4, "y": 23, "wait": 2 }, { "level": 0, "x": 42, "y": 23, "wait": 2 }] }
+  ],
+  "alarms": [{ "level": 0, "x": 24.5, "y": 18 }],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre le grand livre", "en": "Take the ledger" },
+      "item": "codebook",
+      "at": { "level": 1, "x": 13.3, "y": 8.3 }
+    }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 41, "y": 1, "width": 4.5, "height": 4.5 } },
+  "walkthrough": [{ "who": "infiltrator", "take": 0 }],
+  "salt": 40
+}

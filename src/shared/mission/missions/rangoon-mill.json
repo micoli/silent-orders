@@ -1,0 +1,153 @@
+{
+  "format": 1,
+  "id": "rangoon-mill",
+  "name": { "fr": "La rizerie de Rangoun", "en": "The Rangoon rice mill" },
+  "era": "1943",
+  "ground": "dirt",
+  "light": "dusk",
+  "width": 44,
+  "height": 30,
+  "rank": 57,
+  "briefing": {
+    "fr": "Rangoun, 1943. Le riz de toute une province part nourrir l’occupant. Arrête la machine, sans toucher aux sacs.",
+    "en": "Rangoon, 1943. The rice of a whole province leaves to feed the occupier. Stop the machine and spare the sacks."
+  },
+  "par": 180,
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 21 } },
+    { "specialist": "sapper", "start": { "level": 0, "x": 3, "y": 22 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "name": "mill", "shape": { "x": 14, "y": 7, "width": 12, "height": 8 }, "floor": "concrete" },
+        { "name": "loft", "shape": { "x": 30, "y": 8, "width": 8, "height": 7 }, "floor": "concrete" },
+        { "name": "counting house", "shape": { "x": 5, "y": 13, "width": 6, "height": 6 }, "floor": "wood" }
+      ],
+      "surfaces": [
+        { "kind": "water", "shape": { "x": 0, "y": 27, "width": 44, "height": 3 } },
+        { "kind": "water", "shape": { "x": 0, "y": 24, "width": 24, "height": 3 } },
+        { "kind": "water", "shape": { "x": 30, "y": 24, "width": 14, "height": 3 } },
+        { "kind": "wood", "shape": { "x": 24, "y": 23, "width": 6, "height": 4 } }
+      ],
+      "doors": [
+        { "from": [19, 15], "to": [21, 15] },
+        { "from": [26, 10], "to": [26, 11.5] },
+        { "from": [30, 11], "to": [30, 12.5] },
+        { "from": [33, 15], "to": [34.5, 15] },
+        { "from": [11, 15], "to": [11, 16.5] }
+      ],
+      "furniture": [
+        { "model": "silo", "x": 17, "y": 4, "turn": 0 },
+        { "model": "silo", "x": 21, "y": 4, "turn": 0 },
+        { "model": "sacks", "x": 23, "y": 17.5, "turn": 0 },
+        { "model": "sacks", "x": 25.5, "y": 17.5, "turn": 0 },
+        { "model": "sacks", "x": 36, "y": 17, "turn": 0 },
+        { "model": "sampan", "x": 27, "y": 28, "turn": 1 },
+        { "model": "sampan", "x": 8, "y": 26, "turn": 1 },
+        { "model": "sampan", "x": 36, "y": 26, "turn": 1 },
+        { "model": "rickshaw", "x": 13, "y": 18, "turn": 0 },
+        { "model": "truck", "x": 38, "y": 20, "turn": 1 },
+        { "model": "paddy", "x": 6, "y": 4, "turn": 0 },
+        { "model": "paddy", "x": 6, "y": 8, "turn": 0 },
+        { "model": "chimney", "x": 28, "y": 5, "turn": 0 },
+        { "model": "tractor", "x": 40, "y": 12, "turn": 0 },
+        { "model": "pipes", "x": 19.15, "y": 7.55, "turn": 0 },
+        { "model": "pipes", "x": 23.15, "y": 7.55, "turn": 0 },
+        { "model": "fuse-box", "x": 25.6, "y": 14.1, "turn": 1 },
+        { "model": "gas-bottles", "x": 16.6, "y": 14.7, "turn": 2 },
+        { "model": "gas-bottles", "x": 23.3, "y": 14.7, "turn": 2 },
+        { "model": "pipes", "x": 14.55, "y": 9.25, "turn": 3 },
+        { "model": "cable-reel", "x": 14.65, "y": 11.6, "turn": 3 },
+        { "model": "gas-bottles", "x": 14.3, "y": 14.4, "turn": 3 },
+        { "model": "crate-stack", "x": 33.45, "y": 8.65, "turn": 0 },
+        { "model": "barrels", "x": 37.55, "y": 9.05, "turn": 1 },
+        { "model": "crate-stack", "x": 37.35, "y": 10.8, "turn": 1 },
+        { "model": "pallet", "x": 37.35, "y": 13.3, "turn": 1 },
+        { "model": "crate", "x": 30.65, "y": 8.85, "turn": 3 },
+        { "model": "crate-stack", "x": 34.5, "y": 11, "turn": 2 },
+        { "model": "cabinet", "x": 6.1, "y": 13.4, "turn": 0 },
+        { "model": "lockers", "x": 8.3, "y": 13.4, "turn": 0 },
+        { "model": "safe", "x": 9.65, "y": 13.55, "turn": 0 },
+        { "model": "shelf", "x": 6.3, "y": 18.65, "turn": 2 },
+        { "model": "plant", "x": 8.5, "y": 18.6, "turn": 2 },
+        { "model": "board", "x": 9.75, "y": 18.7, "turn": 2 },
+        { "model": "lockers", "x": 5.4, "y": 16.5, "turn": 3 },
+        { "model": "desk", "x": 8.5, "y": 15.5, "turn": 0 },
+        { "model": "palm", "x": 22.5, "y": 22, "turn": 0 },
+        { "model": "palm", "x": 11, "y": 2, "turn": 0 },
+        { "model": "palm", "x": 3, "y": 6, "turn": 1 },
+        { "model": "palm", "x": 2.5, "y": 11, "turn": 2 },
+        { "model": "palm", "x": 32, "y": 6, "turn": 3 },
+        { "model": "palm", "x": 29, "y": 16, "turn": 2 },
+        { "model": "sacks", "x": 30.5, "y": 23, "turn": 2 },
+        { "model": "sacks", "x": 3.5, "y": 14.5, "turn": 3 },
+        { "model": "sacks", "x": 37, "y": 5, "turn": 3 },
+        { "model": "sacks", "x": 1, "y": 19, "turn": 1 },
+        { "model": "sacks", "x": 18, "y": 1, "turn": 2 },
+        { "model": "sacks", "x": 4, "y": 1, "turn": 0 },
+        { "model": "bush", "x": 13, "y": 1, "turn": 3 },
+        { "model": "bush", "x": 19, "y": 21, "turn": 0 },
+        { "model": "bush", "x": 9.5, "y": 6.5, "turn": 1 },
+        { "model": "bush", "x": 1, "y": 7, "turn": 3 },
+        { "model": "bush", "x": 26, "y": 23, "turn": 3 },
+        { "model": "bush", "x": 7, "y": 6, "turn": 0 },
+        { "model": "banana-tree", "x": 42, "y": 14.5, "turn": 1 },
+        { "model": "banana-tree", "x": 27, "y": 2.5, "turn": 2 },
+        { "model": "banana-tree", "x": 10, "y": 11.5, "turn": 2 },
+        { "model": "banana-tree", "x": 8.5, "y": 22.5, "turn": 0 },
+        { "model": "banana-tree", "x": 43, "y": 12, "turn": 1 },
+        { "model": "banana-tree", "x": 31.5, "y": 20.5, "turn": 1 },
+        { "model": "crate", "x": 6.5, "y": 21, "turn": 0 },
+        { "model": "crate", "x": 32.5, "y": 2, "turn": 3 },
+        { "model": "crate", "x": 36.5, "y": 2.5, "turn": 3 },
+        { "model": "crate", "x": 27.5, "y": 25.5, "turn": 0 },
+        { "model": "bamboo", "x": 15.5, "y": 18.5, "turn": 2 },
+        { "model": "bamboo", "x": 41, "y": 23, "turn": 0 },
+        { "model": "bamboo", "x": 8, "y": 1, "turn": 2 },
+        { "model": "bamboo", "x": 42, "y": 7.5, "turn": 0 }
+      ]
+    }
+  ],
+  "guards": [
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 13, "y": 16.5, "wait": 2 }, { "level": 0, "x": 40, "y": 17.5, "wait": 2 }],
+      "followers": 0
+    },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 27, "y": 21.5, "wait": 0, "facing": 90 }], "followers": 0 },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 12, "y": 3, "wait": 2 }, { "level": 0, "x": 12, "y": 20.5, "wait": 2 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 28, "y": 7, "wait": 3 }, { "level": 0, "x": 28, "y": 16, "wait": 3 }],
+      "followers": 0
+    },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 16, "y": 12, "wait": 4, "facing": 0 }, { "level": 0, "x": 24, "y": 13.5, "wait": 4, "facing": 180 }],
+      "followers": 0
+    }
+  ],
+  "alarms": [{ "level": 0, "x": 27.5, "y": 15.8 }],
+  "objectives": [
+    {
+      "kind": "destroy",
+      "name": { "fr": "Détruire la décortiqueuse", "en": "Destroy the husking machine" },
+      "optional": false,
+      "target": { "level": 0, "x": 21, "y": 10.5, "model": "machine", "turn": 0 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Vider le coffre du comptoir", "en": "Empty the safe of the counting house" },
+      "optional": true,
+      "item": "gold",
+      "at": { "level": 0, "x": 6.5, "y": 15 }
+    },
+    { "kind": "quiet", "name": { "fr": "Aucune alarme", "en": "No alarm" }, "optional": true }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 39, "y": 2, "width": 4, "height": 4 } }
+}

@@ -1,0 +1,152 @@
+{
+  "format": 1,
+  "id": "scrapyard",
+  "name": { "fr": "La casse", "en": "The scrapyard" },
+  "era": "2020s",
+  "ground": "dirt",
+  "light": "dusk",
+  "width": 48,
+  "height": 34,
+  "rank": 89,
+  "briefing": {
+    "fr": "Tout disparaît dans cette casse, même les gens. Le patron garde un souvenir de chacun dans sa caravane.",
+    "en": "Everything vanishes in this scrapyard, people included. The boss keeps a souvenir of each in his cabin."
+  },
+  "par": 240,
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 1.5, "y": 29 } },
+    { "specialist": "sapper", "start": { "level": 0, "x": 3.5, "y": 31.8 } }
+  ],
+  "levels": [
+    {
+      "rooms": [{ "name": "cabin", "shape": { "x": 30, "y": 10, "width": 7, "height": 6 }, "floor": "wood" }],
+      "surfaces": [
+        { "kind": "road", "shape": { "x": 0, "y": 30, "width": 48, "height": 3 } },
+        { "kind": "dirt", "shape": { "x": 9, "y": 6, "width": 20, "height": 20 } }
+      ],
+      "fences": [
+        { "from": [7, 4], "to": [41, 4] },
+        { "from": [41, 4], "to": [41, 28] },
+        { "from": [41, 28], "to": [7, 28] },
+        { "from": [7, 28], "to": [7, 4] }
+      ],
+      "doors": [{ "from": [20, 28], "to": [24, 28] }, { "from": [32, 16], "to": [33.5, 16] }],
+      "furniture": [
+        { "model": "scrap-heap", "x": 12, "y": 8, "turn": 0 },
+        { "model": "scrap-heap", "x": 17, "y": 8.5, "turn": 0 },
+        { "model": "scrap-heap", "x": 12, "y": 13, "turn": 0 },
+        { "model": "scrap-heap", "x": 13, "y": 21, "turn": 1 },
+        { "model": "scrap-heap", "x": 18, "y": 18, "turn": 0 },
+        { "model": "scrap-heap", "x": 25, "y": 8, "turn": 0 },
+        { "model": "scrap-heap", "x": 26, "y": 20, "turn": 0 },
+        { "model": "scrap-heap", "x": 34, "y": 23, "turn": 0 },
+        { "model": "crane", "x": 21, "y": 13, "turn": 1 },
+        { "model": "press", "x": 26, "y": 14, "turn": 0 },
+        { "model": "excavator", "x": 21, "y": 22, "turn": 0 },
+        { "model": "car", "x": 17, "y": 13.5, "turn": 0 },
+        { "model": "car", "x": 29, "y": 24.6, "turn": 1 },
+        { "model": "tyres", "x": 9.3, "y": 17, "turn": 1 },
+        { "model": "tyres", "x": 37.5, "y": 19, "turn": 1 },
+        { "model": "tyres", "x": 23, "y": 17.7, "turn": 0 },
+        { "model": "bus", "x": 38, "y": 9, "turn": 0 },
+        { "model": "container", "x": 17, "y": 25.7, "turn": 0 },
+        { "model": "barrels", "x": 28, "y": 11.5, "turn": 1 },
+        { "model": "pickup", "x": 33, "y": 19.3, "turn": 1 },
+        { "model": "dead-tree", "x": 5, "y": 8, "turn": 0 },
+        { "model": "shelf", "x": 33.85, "y": 10.35, "turn": 0 },
+        { "model": "lockers", "x": 35.45, "y": 15.6, "turn": 2 },
+        { "model": "safe", "x": 30.55, "y": 13.9, "turn": 3 },
+        { "model": "desk", "x": 32, "y": 12, "turn": 2 },
+        { "model": "tyres", "x": 38.5, "y": 23, "turn": 2 },
+        { "model": "tyres", "x": 44.5, "y": 10, "turn": 3 },
+        { "model": "tyres", "x": 6, "y": 29.5, "turn": 0 },
+        { "model": "tyres", "x": 46.5, "y": 6, "turn": 2 },
+        { "model": "tyres", "x": 18.5, "y": 1, "turn": 2 },
+        { "model": "tyres", "x": 44.5, "y": 19, "turn": 1 },
+        { "model": "tyres", "x": 30.5, "y": 6, "turn": 1 },
+        { "model": "scrap-heap", "x": 44.5, "y": 13.5, "turn": 2 },
+        { "model": "scrap-heap", "x": 2, "y": 14.5, "turn": 2 },
+        { "model": "scrap-heap", "x": 2, "y": 24, "turn": 3 },
+        { "model": "barrel", "x": 47, "y": 22.5, "turn": 3 },
+        { "model": "barrel", "x": 38.5, "y": 29.5, "turn": 2 },
+        { "model": "barrel", "x": 42.5, "y": 23.5, "turn": 2 },
+        { "model": "barrel", "x": 3, "y": 1.5, "turn": 3 },
+        { "model": "barrel", "x": 34.5, "y": 1, "turn": 2 },
+        { "model": "barrel", "x": 1, "y": 19, "turn": 1 },
+        { "model": "dead-tree", "x": 17.5, "y": 23, "turn": 1 },
+        { "model": "dead-tree", "x": 16.5, "y": 6, "turn": 1 },
+        { "model": "dead-tree", "x": 9, "y": 20, "turn": 1 },
+        { "model": "dead-tree", "x": 9, "y": 8, "turn": 2 },
+        { "model": "dead-tree", "x": 25.5, "y": 29.5, "turn": 0 },
+        { "model": "crate", "x": 44, "y": 16.5, "turn": 0 },
+        { "model": "crate", "x": 39.5, "y": 20.5, "turn": 2 },
+        { "model": "crate", "x": 37.5, "y": 25, "turn": 1 },
+        { "model": "crate", "x": 46.5, "y": 18.5, "turn": 2 },
+        { "model": "bush", "x": 10, "y": 1, "turn": 0 },
+        { "model": "bush", "x": 43.5, "y": 6.5, "turn": 0 },
+        { "model": "bush", "x": 14, "y": 17.5, "turn": 1 },
+        { "model": "bush", "x": 8.5, "y": 14.5, "turn": 3 },
+        { "model": "bush", "x": 46.5, "y": 10, "turn": 0 },
+        { "model": "cable-reel", "x": 29, "y": 1, "turn": 1 },
+        { "model": "cable-reel", "x": 1, "y": 4, "turn": 1 }
+      ]
+    }
+  ],
+  "guards": [
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 22, "y": 29, "wait": 0, "facing": 90 }], "followers": 0 },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 9, "y": 10.5, "wait": 2 }, { "level": 0, "x": 28, "y": 10.5, "wait": 2 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 15.5, "y": 16, "wait": 2 },
+        { "level": 0, "x": 28.5, "y": 17.3, "wait": 2 },
+        { "level": 0, "x": 28.5, "y": 26, "wait": 2 }
+      ],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 24, "y": 24.5, "wait": 2 }, { "level": 0, "x": 9, "y": 24, "wait": 2 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 4.5, "y": 28.5, "wait": 2 },
+        { "level": 0, "x": 4.5, "y": 3, "wait": 2 },
+        { "level": 0, "x": 43, "y": 2.6, "wait": 2 }
+      ],
+      "followers": 0
+    },
+    {
+      "kind": "officer",
+      "patrol": [
+        { "level": 0, "x": 34, "y": 13.5, "wait": 5, "facing": 180 },
+        { "level": 0, "x": 34.5, "y": 17.4, "wait": 5, "facing": 90 }
+      ],
+      "followers": 0
+    }
+  ],
+  "alarms": [{ "level": 0, "x": 29.7, "y": 17.5 }],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre la boîte à souvenirs", "en": "Take the box of souvenirs" },
+      "optional": false,
+      "item": "key",
+      "at": { "level": 0, "x": 35.7, "y": 11.3 }
+    },
+    {
+      "kind": "destroy",
+      "name": { "fr": "Détruire la presse", "en": "Destroy the press" },
+      "optional": true,
+      "target": { "level": 0, "x": 23, "y": 7, "model": "press", "turn": 0 }
+    },
+    { "kind": "quiet", "name": { "fr": "Aucune alarme", "en": "No alarm" }, "optional": true }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 42.5, "y": 24.5, "width": 4.5, "height": 4.5 } }
+}

@@ -1,0 +1,141 @@
+{
+  "format": 1,
+  "id": "desert-airstrip",
+  "name": { "fr": "La piste d’El Agheila", "en": "The El Agheila strip" },
+  "era": "1943",
+  "ground": "sand",
+  "light": "day",
+  "width": 56,
+  "height": 34,
+  "rank": 39,
+  "briefing": {
+    "fr": "El Agheila, 1943. Deux chasseurs protègent les convois qui remontent la côte. Cloue-les au sol.",
+    "en": "El Agheila, 1943. Two fighters protect the convoys along the coast. Ground them."
+  },
+  "par": 210,
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 3, "y": 31 } },
+    { "specialist": "sapper", "start": { "level": 0, "x": 4.5, "y": 32 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "name": "control", "shape": { "x": 40, "y": 21, "width": 7, "height": 6 }, "floor": "wood" },
+        { "name": "pilots", "shape": { "x": 28, "y": 22, "width": 8, "height": 6 }, "floor": "wood" }
+      ],
+      "surfaces": [{ "kind": "road", "shape": { "x": 4, "y": 13, "width": 48, "height": 5 } }],
+      "doors": [{ "from": [43, 21], "to": [44.5, 21] }, { "from": [32, 22], "to": [33.5, 22] }],
+      "furniture": [
+        { "model": "fighter", "x": 14, "y": 7.5, "turn": 0 },
+        { "model": "tent", "x": 46, "y": 8, "turn": 1 },
+        { "model": "fuel-drums", "x": 30, "y": 5, "turn": 0 },
+        { "model": "fuel-drums", "x": 18, "y": 21, "turn": 0 },
+        { "model": "truck", "x": 23, "y": 22.5, "turn": 1 },
+        { "model": "sandbags", "x": 10, "y": 11, "turn": 0 },
+        { "model": "sandbags", "x": 20, "y": 11, "turn": 0 },
+        { "model": "sandbags", "x": 37, "y": 11, "turn": 0 },
+        { "model": "antenna", "x": 50, "y": 23, "turn": 0 },
+        { "model": "crate-stack", "x": 25, "y": 8, "turn": 0 },
+        { "model": "crate-stack", "x": 33, "y": 8, "turn": 1 },
+        { "model": "jeep", "x": 38.5, "y": 29, "turn": 1 },
+        { "model": "ammo-crate", "x": 23, "y": 5, "turn": 0 },
+        { "model": "tanker-truck", "x": 41, "y": 7, "turn": 1 },
+        { "model": "searchlight", "x": 52, "y": 11, "turn": 0 },
+        { "model": "flag", "x": 38.5, "y": 20, "turn": 0 },
+        { "model": "field-gun", "x": 6, "y": 22, "turn": 0 },
+        { "model": "fuse-box", "x": 41.05, "y": 21.4, "turn": 0 },
+        { "model": "radio", "x": 46.5, "y": 22.2, "turn": 1 },
+        { "model": "cabinet", "x": 46.6, "y": 23.45, "turn": 1 },
+        { "model": "fuse-box", "x": 40.75, "y": 26.6, "turn": 2 },
+        { "model": "board", "x": 43.15, "y": 26.7, "turn": 2 },
+        { "model": "board", "x": 45.05, "y": 26.7, "turn": 2 },
+        { "model": "map-table", "x": 43.5, "y": 23.5, "turn": 0 },
+        { "model": "lockers", "x": 30.15, "y": 22.4, "turn": 0 },
+        { "model": "bunk", "x": 35.4, "y": 24.1, "turn": 1 },
+        { "model": "bunk", "x": 35.4, "y": 26.1, "turn": 1 },
+        { "model": "lockers", "x": 29.25, "y": 27.6, "turn": 2 },
+        { "model": "stove", "x": 30.55, "y": 27.45, "turn": 2 },
+        { "model": "bunk", "x": 32.9, "y": 27.4, "turn": 2 },
+        { "model": "bunk", "x": 28.6, "y": 24.65, "turn": 3 },
+        { "model": "big-table", "x": 31.5, "y": 25, "turn": 2 },
+        { "model": "rock", "x": 49.5, "y": 33, "turn": 0 },
+        { "model": "rock", "x": 52, "y": 2.5, "turn": 2 },
+        { "model": "rock", "x": 3.5, "y": 27, "turn": 2 },
+        { "model": "rock", "x": 8, "y": 32.5, "turn": 2 },
+        { "model": "rock", "x": 22, "y": 30.5, "turn": 3 },
+        { "model": "rock", "x": 27.5, "y": 1, "turn": 2 },
+        { "model": "rock", "x": 16, "y": 1, "turn": 2 },
+        { "model": "rock", "x": 6, "y": 6.5, "turn": 2 },
+        { "model": "rock", "x": 39, "y": 3.5, "turn": 0 },
+        { "model": "cactus", "x": 6, "y": 11.5, "turn": 0 },
+        { "model": "cactus", "x": 8, "y": 27, "turn": 0 },
+        { "model": "cactus", "x": 14, "y": 27, "turn": 0 },
+        { "model": "cactus", "x": 46.5, "y": 1.5, "turn": 3 },
+        { "model": "cactus", "x": 22, "y": 25, "turn": 1 },
+        { "model": "cactus", "x": 15, "y": 32.5, "turn": 1 },
+        { "model": "cactus", "x": 34.5, "y": 29.5, "turn": 2 },
+        { "model": "bush", "x": 51.5, "y": 28.5, "turn": 1 },
+        { "model": "bush", "x": 27, "y": 31.5, "turn": 0 },
+        { "model": "bush", "x": 33.5, "y": 1.5, "turn": 2 },
+        { "model": "bush", "x": 35, "y": 6.5, "turn": 1 },
+        { "model": "bush", "x": 1.5, "y": 16.5, "turn": 3 },
+        { "model": "bush", "x": 52, "y": 20.5, "turn": 0 },
+        { "model": "bush", "x": 54, "y": 18, "turn": 0 },
+        { "model": "crate", "x": 3.5, "y": 11, "turn": 1 },
+        { "model": "crate", "x": 49, "y": 29.5, "turn": 1 },
+        { "model": "crate", "x": 18, "y": 25.5, "turn": 0 },
+        { "model": "crate", "x": 6, "y": 32, "turn": 2 },
+        { "model": "barrels", "x": 7, "y": 30, "turn": 2 },
+        { "model": "barrels", "x": 12.5, "y": 19.5, "turn": 1 },
+        { "model": "barrels", "x": 44, "y": 32.5, "turn": 3 },
+        { "model": "barrels", "x": 11.5, "y": 1, "turn": 2 },
+        { "model": "palm", "x": 3.5, "y": 14.5, "turn": 1 },
+        { "model": "palm", "x": 30, "y": 1.5, "turn": 3 },
+        { "model": "palm", "x": 30.5, "y": 32.5, "turn": 2 },
+        { "model": "palm", "x": 55, "y": 9.5, "turn": 1 }
+      ]
+    }
+  ],
+  "guards": [
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 9, "y": 11.8, "wait": 2 }, { "level": 0, "x": 34, "y": 11.8, "wait": 2 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 36, "y": 4, "wait": 3 }, { "level": 0, "x": 11, "y": 3, "wait": 3 }],
+      "followers": 0
+    },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 38, "y": 9, "wait": 0, "facing": 180 }], "followers": 0 },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 26, "y": 20, "wait": 2 }, { "level": 0, "x": 48, "y": 19.5, "wait": 2 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 50, "y": 28, "wait": 2 }, { "level": 0, "x": 50, "y": 14, "wait": 2 }],
+      "followers": 0
+    },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 21.5, "y": 20, "wait": 0, "facing": 270 }], "followers": 0 }
+  ],
+  "alarms": [{ "level": 0, "x": 39, "y": 20 }],
+  "objectives": [
+    {
+      "kind": "destroy",
+      "name": { "fr": "Détruire le premier chasseur", "en": "Destroy the first fighter" },
+      "optional": false,
+      "target": { "level": 0, "x": 21, "y": 7.5, "model": "fighter", "turn": 0 }
+    },
+    {
+      "kind": "destroy",
+      "name": { "fr": "Détruire le second chasseur", "en": "Destroy the second fighter" },
+      "optional": false,
+      "target": { "level": 0, "x": 29.5, "y": 9.5, "model": "fighter", "turn": 0 }
+    },
+    { "kind": "quiet", "name": { "fr": "Aucune alarme", "en": "No alarm" }, "optional": true }
+  ],
+  "reinforcements": { "entry": { "level": 0, "x": 55, "y": 15 }, "count": 3 },
+  "extraction": { "level": 0, "shape": { "x": 1, "y": 1.5, "width": 4, "height": 4 } }
+}

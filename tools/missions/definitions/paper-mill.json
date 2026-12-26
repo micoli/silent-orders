@@ -1,0 +1,99 @@
+{
+  "id": "paper-mill",
+  "name": { "fr": "La papeterie", "en": "The paper mill" },
+  "era": "2020s",
+  "ground": "concrete",
+  "light": "dusk",
+  "width": 48,
+  "height": 34,
+  "briefing": {
+    "fr": "Le papier filigrané de trois banques centrales sort par la porte de derrière. Prends le rouleau témoin et les plaques.",
+    "en": "The watermarked paper of three central banks leaves by the back door. Take the plates and the sample."
+  },
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 32 } },
+    { "specialist": "spy", "start": { "level": 0, "x": 3.5, "y": 32.5 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "type": "empty", "name": "roll store", "shape": { "x": 11, "y": 8, "width": 13, "height": 10 } },
+        { "type": "factory", "name": "press room", "shape": { "x": 24, "y": 8, "width": 11, "height": 10 } }
+      ],
+      "surfaces": [
+        { "kind": "water", "shape": { "x": 0, "y": 0, "width": 48, "height": 4 } },
+        { "kind": "road", "shape": { "x": 0, "y": 26, "width": 48, "height": 4 } }
+      ],
+      "doors": [
+        { "from": [16, 18], "to": [18.5, 18] },
+        { "from": [24, 12], "to": [24, 14] },
+        { "from": [29, 18], "to": [31, 18] },
+        { "from": [35, 11], "to": [35, 12.5] },
+        { "from": [11, 11], "to": [11, 12.5] },
+        { "from": [28, 8], "to": [29.5, 8] }
+      ],
+      "furniture": [
+        { "model": "paper-roll", "x": 13, "y": 10 },
+        { "model": "paper-roll", "x": 15, "y": 10 },
+        { "model": "paper-roll", "x": 17, "y": 10 },
+        { "model": "paper-roll", "x": 13, "y": 15.5 },
+        { "model": "paper-roll", "x": 15, "y": 15.5 },
+        { "model": "paper-roll", "x": 19.5, "y": 10 },
+        { "model": "paper-roll", "x": 21.5, "y": 10 },
+        { "model": "paper-roll", "x": 20.5, "y": 15.5 },
+        { "model": "paper-roll", "x": 22.3, "y": 15.5, "turn": 1 },
+        { "model": "conveyor", "x": 30, "y": 11 },
+        { "model": "machine", "x": 29, "y": 14.5 },
+        { "model": "logs", "x": 7, "y": 21 },
+        { "model": "logs", "x": 10, "y": 21 },
+        { "model": "logs", "x": 8.5, "y": 23.5 },
+        { "model": "tractor", "x": 14, "y": 22, "turn": 1 },
+        { "model": "truck", "x": 21, "y": 22, "turn": 1 },
+        { "model": "truck", "x": 33, "y": 22, "turn": 1 },
+        { "model": "chimney", "x": 38, "y": 9 },
+        { "model": "vat", "x": 38, "y": 14 },
+        { "model": "silo", "x": 41.5, "y": 19 },
+        { "model": "pallet", "x": 26, "y": 20 },
+        { "model": "forklift", "x": 27.5, "y": 22.5 }
+      ],
+      "scatter": [
+        { "model": "paper-roll", "count": 6 },
+        { "model": "logs", "count": 4 },
+        { "model": "pallet", "count": 5 },
+        { "model": "crate", "count": 5 },
+        { "model": "tree", "count": 4 },
+        { "model": "barrels", "count": 3 }
+      ]
+    }
+  ],
+  "guards": [
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 9, "y": 19.7, "wait": 2 }, { "level": 0, "x": 37, "y": 19.7, "wait": 2 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 9, "y": 6, "wait": 2 }, { "level": 0, "x": 40, "y": 6, "wait": 2 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 12.5, "y": 12.8, "wait": 2 }, { "level": 0, "x": 22.8, "y": 13, "wait": 2 }] },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 28, "y": 16.8, "wait": 0, "facing": 180 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 5, "y": 25, "wait": 2 }, { "level": 0, "x": 44, "y": 25, "wait": 2 }] },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 33, "y": 13, "wait": 5, "facing": 180 }, { "level": 0, "x": 30.5, "y": 19.8, "wait": 5, "facing": 90 }]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 44.5, "y": 22, "wait": 2 }, { "level": 0, "x": 44.5, "y": 6, "wait": 2 }] }
+  ],
+  "alarms": [{ "level": 0, "x": 25, "y": 18.8 }],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre les plaques", "en": "Take the plates" },
+      "item": "blueprints",
+      "at": { "level": 0, "x": 33.7, "y": 9.3 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre un échantillon", "en": "Take a sample" },
+      "optional": true,
+      "item": "documents",
+      "at": { "level": 0, "x": 12.4, "y": 12.8 }
+    }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 1, "y": 5.5, "width": 4.5, "height": 4.5 } },
+  "walkthrough": [{ "who": "infiltrator", "take": 0 }]
+}

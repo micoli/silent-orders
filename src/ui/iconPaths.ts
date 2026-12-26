@@ -3,6 +3,9 @@ import type { Medal } from '../shared/world/medals'
 
 const circle = (x: number, y: number, r: number) => `M${x - r} ${y}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0`
 
+// Turned like the map: seen from above, its far side goes the way of the arrow.
+const CUBE = 'M12 9l5.500 3v6L12 21l-5.500-3v-6zM6.500 12l5.500 3 5.500-3M12 15v6'
+
 type Tool =
   | 'crawl'
   | 'walk'
@@ -57,8 +60,8 @@ export const ICON_PATHS: Record<IconName, string> = {
     'M12 21.500c-3.500 0-5.800-2.700-5.800-6S8.500 10.500 12 10.500s5.800 1.700 5.800 5-2.300 6-5.800 6zM10 10.500V5.500h4v5M14 5.500h3.500L19.500 11M10 5.500L8 4',
   save: 'M4 4h13l3 3v13H4zM8 4v5h7V4M7.500 20v-7h9v7',
   load: 'M4 4v6h6M4.500 10a8 8 0 1 1 .5 5.500M12 8v4.500l3 2',
-  rotateLeft: 'M8 4.500L4 8.500l4 4M4 8.500h10.500a5.500 5.500 0 0 1 0 11H9',
-  rotateRight: 'M16 4.500l4 4-4 4M20 8.500H9.500a5.500 5.500 0 0 0 0 11H15',
+  rotateLeft: `${CUBE}M21 9.500C19.500 2 4.500 2 3 8.500M2 4.500l1 4.300 4-1.800`,
+  rotateRight: `${CUBE}M3 9.500C4.500 2 19.500 2 21 8.500M22 4.500l-1 4.300-4-1.800`,
   pause: 'M8.500 5v14M15.500 5v14',
   play: 'M7 4.500l12 7.500-12 7.500z',
   up: 'M5 15l7-7 7 7',

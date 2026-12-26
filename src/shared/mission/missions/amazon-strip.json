@@ -1,0 +1,153 @@
+{
+  "format": 1,
+  "id": "amazon-strip",
+  "name": { "fr": "La piste de l’Amazone", "en": "The Amazon strip" },
+  "era": "cold-war",
+  "ground": "grass",
+  "light": "day",
+  "width": 52,
+  "height": 34,
+  "rank": 22,
+  "briefing": {
+    "fr": "Amazonie, 1971. Un avion sans immatriculation repart à la nuit. Prends son carnet de vol, puis veille à ce qu’il reste.",
+    "en": "Amazonia, 1971. An unmarked plane leaves at nightfall. Take its logbook, then make sure it stays."
+  },
+  "par": 180,
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 32 } },
+    { "specialist": "sapper", "start": { "level": 0, "x": 3.5, "y": 32.5 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "name": "pilot’s hut", "shape": { "x": 32, "y": 21, "width": 6, "height": 5 }, "floor": "wood" },
+        { "name": "shed", "shape": { "x": 12, "y": 21, "width": 7, "height": 5 }, "floor": "concrete" }
+      ],
+      "surfaces": [
+        { "kind": "dirt", "shape": { "x": 6, "y": 13, "width": 42, "height": 6 } },
+        { "kind": "water", "shape": { "x": 0, "y": 27, "width": 24, "height": 3 } },
+        { "kind": "water", "shape": { "x": 27, "y": 27, "width": 25, "height": 3 } },
+        { "kind": "wood", "shape": { "x": 24, "y": 26.5, "width": 3, "height": 4 } }
+      ],
+      "doors": [{ "from": [34, 21], "to": [35.5, 21] }, { "from": [38, 22.5], "to": [38, 24] }, { "from": [15, 21], "to": [16.5, 21] }],
+      "furniture": [
+        { "model": "stilt-house", "x": 9, "y": 7, "turn": 0 },
+        { "model": "stilt-house", "x": 42, "y": 24, "turn": 0 },
+        { "model": "fuel-drums", "x": 27, "y": 11, "turn": 0 },
+        { "model": "fuel-drums", "x": 22, "y": 21, "turn": 0 },
+        { "model": "barrels", "x": 28.5, "y": 22, "turn": 0 },
+        { "model": "crate-stack", "x": 16, "y": 11, "turn": 0 },
+        { "model": "crate-stack", "x": 36, "y": 11, "turn": 1 },
+        { "model": "tent", "x": 25, "y": 8, "turn": 0 },
+        { "model": "jeep", "x": 40, "y": 11, "turn": 1 },
+        { "model": "sampan", "x": 31, "y": 28.5, "turn": 1 },
+        { "model": "banana-tree", "x": 30, "y": 24, "turn": 0 },
+        { "model": "sacks", "x": 21, "y": 24, "turn": 0 },
+        { "model": "plant", "x": 34.25, "y": 25.6, "turn": 2 },
+        { "model": "cabinet", "x": 35.1, "y": 25.6, "turn": 2 },
+        { "model": "plant", "x": 35.9, "y": 25.6, "turn": 2 },
+        { "model": "safe", "x": 36.7, "y": 25.45, "turn": 2 },
+        { "model": "board", "x": 32.3, "y": 22.25, "turn": 3 },
+        { "model": "board", "x": 32.3, "y": 24.15, "turn": 3 },
+        { "model": "desk", "x": 35, "y": 23.5, "turn": 1 },
+        { "model": "crate", "x": 18.35, "y": 22.2, "turn": 1 },
+        { "model": "pallet", "x": 18.35, "y": 23.3, "turn": 1 },
+        { "model": "sacks", "x": 16.1, "y": 25.55, "turn": 2 },
+        { "model": "barrels", "x": 17.7, "y": 25.55, "turn": 2 },
+        { "model": "jungle-tree", "x": 5.5, "y": 6, "turn": 0 },
+        { "model": "jungle-tree", "x": 49.5, "y": 10, "turn": 1 },
+        { "model": "jungle-tree", "x": 9, "y": 33, "turn": 0 },
+        { "model": "jungle-tree", "x": 27.5, "y": 32, "turn": 3 },
+        { "model": "jungle-tree", "x": 28, "y": 25.5, "turn": 3 },
+        { "model": "jungle-tree", "x": 5, "y": 2.5, "turn": 3 },
+        { "model": "jungle-tree", "x": 24, "y": 1, "turn": 1 },
+        { "model": "jungle-tree", "x": 14.5, "y": 4.5, "turn": 0 },
+        { "model": "jungle-tree", "x": 17.5, "y": 5.5, "turn": 2 },
+        { "model": "jungle-tree", "x": 28, "y": 18.5, "turn": 2 },
+        { "model": "jungle-tree", "x": 22.5, "y": 26, "turn": 2 },
+        { "model": "jungle-tree", "x": 50, "y": 32, "turn": 3 },
+        { "model": "jungle-tree", "x": 20, "y": 8, "turn": 1 },
+        { "model": "jungle-tree", "x": 8.5, "y": 13.5, "turn": 2 },
+        { "model": "jungle-tree", "x": 43.5, "y": 9, "turn": 1 },
+        { "model": "jungle-tree", "x": 39, "y": 7, "turn": 2 },
+        { "model": "jungle-tree", "x": 47.5, "y": 32, "turn": 1 },
+        { "model": "jungle-tree", "x": 20.5, "y": 2.5, "turn": 3 },
+        { "model": "jungle-tree", "x": 12.5, "y": 1.5, "turn": 2 },
+        { "model": "jungle-tree", "x": 47, "y": 13, "turn": 3 },
+        { "model": "banana-tree", "x": 36.5, "y": 18.5, "turn": 0 },
+        { "model": "banana-tree", "x": 5, "y": 12, "turn": 2 },
+        { "model": "banana-tree", "x": 42, "y": 17.5, "turn": 0 },
+        { "model": "banana-tree", "x": 33, "y": 31.5, "turn": 3 },
+        { "model": "banana-tree", "x": 42, "y": 31, "turn": 3 },
+        { "model": "banana-tree", "x": 13, "y": 18, "turn": 0 },
+        { "model": "banana-tree", "x": 6, "y": 31.5, "turn": 3 },
+        { "model": "banana-tree", "x": 1.5, "y": 25, "turn": 0 },
+        { "model": "banana-tree", "x": 24.5, "y": 23.5, "turn": 3 },
+        { "model": "banana-tree", "x": 49, "y": 24.5, "turn": 1 },
+        { "model": "bush", "x": 47, "y": 15.5, "turn": 1 },
+        { "model": "bush", "x": 19.5, "y": 18, "turn": 2 },
+        { "model": "bush", "x": 3, "y": 19, "turn": 2 },
+        { "model": "bush", "x": 9.5, "y": 1, "turn": 2 },
+        { "model": "bush", "x": 48.5, "y": 18.5, "turn": 1 },
+        { "model": "bush", "x": 1, "y": 15, "turn": 2 },
+        { "model": "bush", "x": 40.5, "y": 3.5, "turn": 2 },
+        { "model": "bush", "x": 31, "y": 3.5, "turn": 0 },
+        { "model": "bush", "x": 14.5, "y": 16, "turn": 1 },
+        { "model": "bush", "x": 22, "y": 17, "turn": 3 },
+        { "model": "bamboo", "x": 43, "y": 4, "turn": 1 },
+        { "model": "bamboo", "x": 16.5, "y": 8, "turn": 0 },
+        { "model": "bamboo", "x": 13, "y": 10, "turn": 1 },
+        { "model": "bamboo", "x": 39.5, "y": 16, "turn": 2 },
+        { "model": "logs", "x": 46, "y": 22, "turn": 1 },
+        { "model": "logs", "x": 38.5, "y": 32.5, "turn": 3 },
+        { "model": "rock", "x": 49.5, "y": 13.5, "turn": 1 },
+        { "model": "rock", "x": 15, "y": 31.5, "turn": 2 },
+        { "model": "rock", "x": 2.5, "y": 12, "turn": 2 },
+        { "model": "crate", "x": 1.5, "y": 5, "turn": 0 },
+        { "model": "crate", "x": 16, "y": 1, "turn": 0 },
+        { "model": "crate", "x": 24.5, "y": 4, "turn": 1 }
+      ]
+    }
+  ],
+  "guards": [
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 9, "y": 12, "wait": 2 }, { "level": 0, "x": 45, "y": 12, "wait": 2 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 44, "y": 20, "wait": 2 }, { "level": 0, "x": 10, "y": 20, "wait": 2 }],
+      "followers": 0
+    },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 24.5, "y": 17, "wait": 0, "facing": 180 }], "followers": 0 },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 20, "y": 6, "wait": 3 }, { "level": 0, "x": 34, "y": 6, "wait": 3 }],
+      "followers": 0
+    },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 33.5, "y": 23, "wait": 5, "facing": 90 }, { "level": 0, "x": 35, "y": 19.5, "wait": 5, "facing": 270 }],
+      "followers": 0
+    }
+  ],
+  "alarms": [{ "level": 0, "x": 30.8, "y": 20.3 }],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre le carnet de vol", "en": "Take the logbook" },
+      "optional": false,
+      "item": "codebook",
+      "at": { "level": 0, "x": 36.8, "y": 22 }
+    },
+    {
+      "kind": "destroy",
+      "name": { "fr": "Clouer l’avion au sol", "en": "Ground the plane" },
+      "optional": false,
+      "target": { "level": 0, "x": 31, "y": 15.5, "model": "cargo-plane", "turn": 1 }
+    },
+    { "kind": "quiet", "name": { "fr": "Aucune alarme", "en": "No alarm" }, "optional": true }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 47, "y": 1.5, "width": 4.5, "height": 4.5 } }
+}

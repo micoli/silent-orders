@@ -1,0 +1,102 @@
+{
+  "id": "hong-kong-tailor",
+  "name": { "fr": "Le tailleur de Kowloon", "en": "The Kowloon tailor" },
+  "era": "cold-war",
+  "ground": "concrete",
+  "light": "dusk",
+  "width": 42,
+  "height": 30,
+  "briefing": {
+    "fr": "Hong Kong, 1972. Le tailleur coud les messages dans les doublures. Le bon veston est à l’étage, au milieu de cent autres.",
+    "en": "Hong Kong, 1972. The tailor sews messages into linings. The right jacket is upstairs, among a hundred others."
+  },
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 26 } },
+    { "specialist": "spy", "start": { "level": 0, "x": 3, "y": 27.5 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "type": "shop", "name": "tailor", "shape": { "x": 11, "y": 9, "width": 8, "height": 7 } },
+        { "type": "shop", "name": "jeweller", "shape": { "x": 19, "y": 9, "width": 7, "height": 7 } },
+        { "type": "bar", "name": "noodle bar", "shape": { "x": 26, "y": 9, "width": 8, "height": 7 } }
+      ],
+      "surfaces": [{ "kind": "road", "shape": { "x": 0, "y": 19, "width": 42, "height": 5 } }],
+      "doors": [
+        { "from": [14, 16], "to": [15.5, 16] },
+        { "from": [22, 16], "to": [23.5, 16] },
+        { "from": [29, 16], "to": [30.5, 16] },
+        { "from": [11, 11], "to": [11, 12.5] },
+        { "from": [34, 11], "to": [34, 12.5] },
+        { "from": [29, 9], "to": [30.5, 9] }
+      ],
+      "furniture": [
+        { "model": "bus", "x": 12, "y": 20.5, "turn": 1 },
+        { "model": "taxi", "x": 25, "y": 22.7, "turn": 1 },
+        { "model": "car", "x": 33, "y": 20.3, "turn": 1 },
+        { "model": "market", "x": 6, "y": 17 },
+        { "model": "market", "x": 20, "y": 25.7 },
+        { "model": "market", "x": 24, "y": 25.7 },
+        { "model": "market", "x": 28, "y": 25.7 },
+        { "model": "billboard", "x": 17, "y": 17.6 },
+        { "model": "vending-machine", "x": 25, "y": 17 },
+        { "model": "scooter", "x": 36, "y": 17.5 },
+        { "model": "dustbin", "x": 9.3, "y": 10.5, "turn": 1 },
+        { "model": "phone-booth", "x": 38, "y": 17 },
+        { "model": "lamppost", "x": 8, "y": 18.4 },
+        { "model": "lamppost", "x": 27, "y": 18.3 },
+        { "model": "crate-stack", "x": 14, "y": 6.5 },
+        { "model": "bamboo", "x": 5, "y": 6 }
+      ],
+      "scatter": [
+        { "model": "crate", "count": 6 },
+        { "model": "dustbin", "count": 3 },
+        { "model": "planter", "count": 3 },
+        { "model": "market", "count": 2 },
+        { "model": "barrels", "count": 3 }
+      ]
+    },
+    {
+      "floors": [{ "x": 26, "y": 9, "width": 8, "height": 7 }],
+      "rooms": [
+        { "type": "workshop", "name": "workroom", "shape": { "x": 11, "y": 9, "width": 8, "height": 7 }, "floor": "wood" },
+        { "type": "home", "name": "flat", "shape": { "x": 19, "y": 9, "width": 7, "height": 7 } }
+      ],
+      "doors": [{ "from": [19, 11], "to": [19, 12.5] }, { "from": [26, 12], "to": [26, 13.5] }],
+      "scatter": [{ "model": "hvac", "count": 1 }, { "model": "crate", "count": 2 }]
+    }
+  ],
+  "links": [
+    { "kind": "ladder", "from": { "level": 0, "x": 9.8, "y": 14.5 }, "to": { "level": 1, "x": 12.2, "y": 14.5 } },
+    { "kind": "climb", "from": { "level": 0, "x": 35, "y": 14.5 }, "to": { "level": 1, "x": 32.8, "y": 14.5 } }
+  ],
+  "guards": [
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 4, "y": 17.9, "wait": 2 }, { "level": 0, "x": 39, "y": 18.2, "wait": 2 }] },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 37, "y": 6.5, "wait": 2 },
+        { "level": 0, "x": 7.5, "y": 6, "wait": 2 },
+        { "level": 0, "x": 7.5, "y": 15.5, "wait": 2 }
+      ]
+    },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 24.5, "y": 17.7, "wait": 0, "facing": 0 }] },
+    { "kind": "patroller", "patrol": [{ "level": 1, "x": 21, "y": 13.5, "wait": 3 }, { "level": 1, "x": 24.5, "y": 11, "wait": 3 }] },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 1, "x": 28, "y": 13.5, "wait": 4, "facing": 180 }, { "level": 1, "x": 16, "y": 13, "wait": 5, "facing": 180 }]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 38, "y": 27.5, "wait": 2 }, { "level": 0, "x": 5, "y": 27.8, "wait": 2 }] }
+  ],
+  "alarms": [{ "level": 0, "x": 10, "y": 17.5 }],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Trouver le microfilm", "en": "Find the microfilm" },
+      "item": "film",
+      "at": { "level": 1, "x": 17.6, "y": 10.3 }
+    }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 37, "y": 1, "width": 4, "height": 4 } },
+  "walkthrough": [{ "who": "infiltrator", "take": 0 }]
+}

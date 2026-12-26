@@ -1,0 +1,155 @@
+{
+  "format": 1,
+  "id": "wind-blades",
+  "name": { "fr": "Les pales géantes", "en": "The giant blades" },
+  "era": "2020s",
+  "ground": "grass",
+  "light": "day",
+  "width": 56,
+  "height": 34,
+  "rank": 62,
+  "briefing": {
+    "fr": "Une usine d’éoliennes sert de façade à une fonderie de coques de missile. Les pales alignées valent toutes les haies du monde.",
+    "en": "A wind turbine factory fronts for a foundry of missile casings. The rows of blades are worth any hedge."
+  },
+  "par": 150,
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 32.5 } },
+    { "specialist": "sapper", "start": { "level": 0, "x": 3.5, "y": 33 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "name": "moulding shop", "shape": { "x": 35, "y": 8, "width": 11, "height": 9 }, "floor": "concrete" },
+        { "name": "design office", "shape": { "x": 35, "y": 17, "width": 8, "height": 6 }, "floor": "carpet" }
+      ],
+      "surfaces": [
+        { "kind": "concrete", "shape": { "x": 8, "y": 5, "width": 42, "height": 19 } },
+        { "kind": "road", "shape": { "x": 0, "y": 27, "width": 56, "height": 4 } }
+      ],
+      "doors": [
+        { "from": [35, 11], "to": [35, 13] },
+        { "from": [46, 12], "to": [46, 14] },
+        { "from": [38, 23], "to": [39.5, 23] },
+        { "from": [35, 19], "to": [35, 20.5] },
+        { "from": [40, 17], "to": [41.5, 17] }
+      ],
+      "furniture": [
+        { "model": "wind-blade", "x": 17, "y": 8, "turn": 1 },
+        { "model": "wind-blade", "x": 17, "y": 12, "turn": 1 },
+        { "model": "wind-blade", "x": 17, "y": 16, "turn": 1 },
+        { "model": "wind-blade", "x": 17, "y": 20, "turn": 1 },
+        { "model": "wind-blade", "x": 29.5, "y": 10, "turn": 1 },
+        { "model": "crane", "x": 28, "y": 15, "turn": 0 },
+        { "model": "truck", "x": 29, "y": 21.5, "turn": 1 },
+        { "model": "forklift", "x": 26, "y": 18, "turn": 0 },
+        { "model": "cable-reel", "x": 32, "y": 13.5, "turn": 0 },
+        { "model": "press", "x": 38, "y": 10.3, "turn": 0 },
+        { "model": "solar-panel", "x": 48, "y": 21, "turn": 0 },
+        { "model": "solar-panel", "x": 48, "y": 23.5, "turn": 0 },
+        { "model": "pallet", "x": 33, "y": 17.5, "turn": 0 },
+        { "model": "container", "x": 48, "y": 9, "turn": 1 },
+        { "model": "vending-machine", "x": 34, "y": 21.8, "turn": 3 },
+        { "model": "metal-shelf", "x": 37.4, "y": 8.4, "turn": 0 },
+        { "model": "pipes", "x": 39.95, "y": 8.55, "turn": 0 },
+        { "model": "pipes", "x": 43.1, "y": 8.55, "turn": 0 },
+        { "model": "gas-bottles", "x": 45.7, "y": 10, "turn": 1 },
+        { "model": "metal-shelf", "x": 36.65, "y": 16.6, "turn": 2 },
+        { "model": "fuse-box", "x": 44.15, "y": 16.6, "turn": 2 },
+        { "model": "fuse-box", "x": 35.4, "y": 14.6, "turn": 3 },
+        { "model": "board", "x": 42.7, "y": 21.65, "turn": 1 },
+        { "model": "computer-desk", "x": 37.5, "y": 21.5, "turn": 0 },
+        { "model": "tree", "x": 29.5, "y": 2.5, "turn": 0 },
+        { "model": "tree", "x": 10, "y": 5, "turn": 3 },
+        { "model": "tree", "x": 33.5, "y": 8, "turn": 2 },
+        { "model": "tree", "x": 9.5, "y": 12.5, "turn": 3 },
+        { "model": "tree", "x": 4.5, "y": 22, "turn": 3 },
+        { "model": "tree", "x": 27, "y": 32, "turn": 1 },
+        { "model": "tree", "x": 3.5, "y": 13, "turn": 1 },
+        { "model": "tree", "x": 2.5, "y": 20, "turn": 3 },
+        { "model": "tree", "x": 7.5, "y": 3.5, "turn": 2 },
+        { "model": "bush", "x": 45, "y": 21.5, "turn": 1 },
+        { "model": "bush", "x": 6, "y": 24, "turn": 1 },
+        { "model": "bush", "x": 44, "y": 6.5, "turn": 2 },
+        { "model": "bush", "x": 39.5, "y": 3.5, "turn": 3 },
+        { "model": "bush", "x": 2.5, "y": 7, "turn": 3 },
+        { "model": "bush", "x": 4, "y": 24, "turn": 2 },
+        { "model": "bush", "x": 6, "y": 7.5, "turn": 2 },
+        { "model": "bush", "x": 7, "y": 19.5, "turn": 0 },
+        { "model": "bush", "x": 54, "y": 7, "turn": 1 },
+        { "model": "bush", "x": 29, "y": 6.5, "turn": 1 },
+        { "model": "pallet", "x": 53, "y": 15, "turn": 2 },
+        { "model": "pallet", "x": 21.5, "y": 3.5, "turn": 1 },
+        { "model": "pallet", "x": 30, "y": 18.5, "turn": 0 },
+        { "model": "pallet", "x": 5.5, "y": 32.5, "turn": 0 },
+        { "model": "pallet", "x": 34.5, "y": 5.5, "turn": 0 },
+        { "model": "crate", "x": 50, "y": 18, "turn": 1 },
+        { "model": "crate", "x": 53.5, "y": 2, "turn": 3 },
+        { "model": "crate", "x": 8.5, "y": 22, "turn": 1 },
+        { "model": "crate", "x": 49.5, "y": 2, "turn": 2 },
+        { "model": "crate", "x": 16, "y": 3.5, "turn": 3 },
+        { "model": "cable-reel", "x": 49, "y": 15, "turn": 1 },
+        { "model": "cable-reel", "x": 6, "y": 9.5, "turn": 2 },
+        { "model": "cable-reel", "x": 53.5, "y": 11.5, "turn": 2 },
+        { "model": "cable-reel", "x": 46, "y": 1.5, "turn": 0 },
+        { "model": "traffic-cone", "x": 13.5, "y": 31.5, "turn": 1 },
+        { "model": "traffic-cone", "x": 54, "y": 25, "turn": 3 },
+        { "model": "traffic-cone", "x": 11, "y": 3.5, "turn": 1 }
+      ]
+    }
+  ],
+  "guards": [
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 24.5, "y": 18, "wait": 2 }, { "level": 0, "x": 10, "y": 18, "wait": 2 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 25, "y": 6, "wait": 2 }, { "level": 0, "x": 25, "y": 22.5, "wait": 2 }],
+      "followers": 0
+    },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 33.5, "y": 15, "wait": 0, "facing": 180 }], "followers": 0 },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 5, "y": 25.5, "wait": 2 }, { "level": 0, "x": 51, "y": 25.5, "wait": 2 }],
+      "followers": 0
+    },
+    {
+      "kind": "officer",
+      "patrol": [
+        { "level": 0, "x": 39.5, "y": 20, "wait": 5, "facing": 180 },
+        { "level": 0, "x": 33.5, "y": 19, "wait": 5, "facing": 180 }
+      ],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 40, "y": 15, "wait": 3 }, { "level": 0, "x": 44, "y": 11, "wait": 3 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 51.5, "y": 5, "wait": 2 }, { "level": 0, "x": 51.5, "y": 20, "wait": 2 }],
+      "followers": 0
+    }
+  ],
+  "alarms": [{ "level": 0, "x": 33.5, "y": 9 }],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre les plans des coques", "en": "Take the plans of the casings" },
+      "optional": false,
+      "item": "blueprints",
+      "at": { "level": 0, "x": 41.8, "y": 18.2 }
+    },
+    {
+      "kind": "destroy",
+      "name": { "fr": "Détruire la presse", "en": "Destroy the press" },
+      "optional": true,
+      "target": { "level": 0, "x": 42.5, "y": 11.5, "model": "press", "turn": 0 }
+    },
+    { "kind": "quiet", "name": { "fr": "Aucune alarme", "en": "No alarm" }, "optional": true }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 1, "y": 1, "width": 4.5, "height": 4.5 } }
+}

@@ -1,0 +1,140 @@
+{
+  "format": 1,
+  "id": "bizerte-pen",
+  "name": { "fr": "Le sous-marin de Bizerte", "en": "The Bizerte submarine" },
+  "era": "1943",
+  "ground": "concrete",
+  "light": "night",
+  "width": 52,
+  "height": 32,
+  "rank": 26,
+  "briefing": {
+    "fr": "Bizerte, 1943. Un sous-marin charge ses torpilles avant l’aube. Deux grues, un quai, et très peu d’ombre.",
+    "en": "Bizerte, 1943. A submarine loads its torpedoes before dawn. Two cranes, one quay and very little shade."
+  },
+  "par": 120,
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 30 } },
+    { "specialist": "sapper", "start": { "level": 0, "x": 3.5, "y": 30.5 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "name": "torpedo shop", "shape": { "x": 12, "y": 13, "width": 9, "height": 7 }, "floor": "concrete" },
+        { "name": "naval office", "shape": { "x": 36, "y": 13, "width": 8, "height": 6 }, "floor": "wood" }
+      ],
+      "surfaces": [
+        { "kind": "water", "shape": { "x": 8, "y": 0, "width": 36, "height": 8 } },
+        { "kind": "road", "shape": { "x": 0, "y": 22, "width": 52, "height": 4 } }
+      ],
+      "doors": [
+        { "from": [15, 13], "to": [17, 13] },
+        { "from": [21, 16], "to": [21, 17.5] },
+        { "from": [39, 19], "to": [40.5, 19] },
+        { "from": [36, 15], "to": [36, 16.5] }
+      ],
+      "furniture": [
+        { "model": "crane", "x": 14, "y": 10, "turn": 0 },
+        { "model": "crane", "x": 40, "y": 10, "turn": 2 },
+        { "model": "crate-stack", "x": 22, "y": 10, "turn": 0 },
+        { "model": "crate-stack", "x": 31, "y": 11, "turn": 1 },
+        { "model": "tank-fuel", "x": 48, "y": 12, "turn": 0 },
+        { "model": "container", "x": 28, "y": 18, "turn": 0 },
+        { "model": "truck", "x": 24, "y": 24, "turn": 1 },
+        { "model": "searchlight", "x": 6, "y": 10, "turn": 0 },
+        { "model": "barrels", "x": 34, "y": 10, "turn": 0 },
+        { "model": "lamppost", "x": 22, "y": 21.4, "turn": 0 },
+        { "model": "lamppost", "x": 36, "y": 21.4, "turn": 0 },
+        { "model": "forklift", "x": 25, "y": 15, "turn": 0 },
+        { "model": "pipes", "x": 32, "y": 15, "turn": 1 },
+        { "model": "boat", "x": 40, "y": 5, "turn": 1 },
+        { "model": "missile", "x": 47, "y": 18, "turn": 0 },
+        { "model": "fuse-box", "x": 20.6, "y": 14.15, "turn": 1 },
+        { "model": "workbench", "x": 13.45, "y": 19.45, "turn": 2 },
+        { "model": "workbench", "x": 16.35, "y": 19.45, "turn": 2 },
+        { "model": "machine", "x": 19.25, "y": 19.3, "turn": 2 },
+        { "model": "metal-shelf", "x": 12.4, "y": 17.1, "turn": 3 },
+        { "model": "machine", "x": 15.5, "y": 17.5, "turn": 2 },
+        { "model": "lockers", "x": 37.5, "y": 13.4, "turn": 0 },
+        { "model": "safe", "x": 38.8, "y": 13.55, "turn": 0 },
+        { "model": "lockers", "x": 43.6, "y": 14.15, "turn": 1 },
+        { "model": "safe", "x": 43.45, "y": 15.5, "turn": 1 },
+        { "model": "board", "x": 42.85, "y": 18.7, "turn": 2 },
+        { "model": "plant", "x": 36.4, "y": 17.9, "turn": 3 },
+        { "model": "desk", "x": 40.5, "y": 16.5, "turn": 3 },
+        { "model": "crate", "x": 4, "y": 19.5, "turn": 2 },
+        { "model": "crate", "x": 9.5, "y": 17.5, "turn": 0 },
+        { "model": "crate", "x": 4, "y": 14.5, "turn": 2 },
+        { "model": "crate", "x": 1, "y": 9, "turn": 1 },
+        { "model": "crate", "x": 47, "y": 7, "turn": 0 },
+        { "model": "crate", "x": 8, "y": 12.5, "turn": 1 },
+        { "model": "barrels", "x": 50, "y": 9, "turn": 1 },
+        { "model": "barrels", "x": 5, "y": 30.5, "turn": 3 },
+        { "model": "barrels", "x": 8, "y": 9, "turn": 2 },
+        { "model": "barrels", "x": 45, "y": 3.5, "turn": 1 },
+        { "model": "barrels", "x": 28.5, "y": 13.5, "turn": 1 },
+        { "model": "pallet", "x": 1, "y": 11.5, "turn": 3 },
+        { "model": "pallet", "x": 3.5, "y": 8, "turn": 3 },
+        { "model": "pallet", "x": 21.5, "y": 30.5, "turn": 2 },
+        { "model": "pallet", "x": 22.5, "y": 14.5, "turn": 0 },
+        { "model": "pallet", "x": 14.5, "y": 29, "turn": 3 },
+        { "model": "crate-stack", "x": 19.5, "y": 30, "turn": 3 },
+        { "model": "crate-stack", "x": 44.5, "y": 9.5, "turn": 1 },
+        { "model": "crate-stack", "x": 44.5, "y": 29.5, "turn": 2 },
+        { "model": "sacks", "x": 29, "y": 15.5, "turn": 2 },
+        { "model": "sacks", "x": 50, "y": 27, "turn": 0 },
+        { "model": "sacks", "x": 31.5, "y": 30, "turn": 1 },
+        { "model": "gas-bottles", "x": 1.5, "y": 17, "turn": 0 },
+        { "model": "gas-bottles", "x": 50.5, "y": 1.5, "turn": 0 }
+      ]
+    }
+  ],
+  "guards": [
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 10, "y": 10.5, "wait": 2 }, { "level": 0, "x": 42, "y": 11.5, "wait": 2 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 5, "y": 21, "wait": 2 }, { "level": 0, "x": 46, "y": 21, "wait": 2 }],
+      "followers": 0
+    },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 30, "y": 13, "wait": 0, "facing": 180 }], "followers": 0 },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 24, "y": 12, "wait": 3 }, { "level": 0, "x": 24, "y": 20, "wait": 3 }],
+      "followers": 0
+    },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 38, "y": 16, "wait": 4, "facing": 180 }, { "level": 0, "x": 34, "y": 17, "wait": 4, "facing": 90 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 48, "y": 28, "wait": 2 }, { "level": 0, "x": 20, "y": 28, "wait": 2 }],
+      "followers": 0
+    },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 46, "y": 9.5, "wait": 0, "facing": 180 }], "followers": 0 }
+  ],
+  "alarms": [{ "level": 0, "x": 33, "y": 12.5 }],
+  "objectives": [
+    {
+      "kind": "destroy",
+      "name": { "fr": "Couler le sous-marin", "en": "Sink the submarine" },
+      "optional": false,
+      "target": { "level": 0, "x": 26, "y": 6.5, "model": "submarine", "turn": 1 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre les plans du port", "en": "Take the plans of the harbour" },
+      "optional": true,
+      "item": "blueprints",
+      "at": { "level": 0, "x": 41.5, "y": 14.5 }
+    },
+    { "kind": "quiet", "name": { "fr": "Aucune alarme", "en": "No alarm" }, "optional": true }
+  ],
+  "reinforcements": { "entry": { "level": 0, "x": 51, "y": 24 }, "count": 3 },
+  "extraction": { "level": 0, "shape": { "x": 1, "y": 1.5, "width": 5, "height": 4 } }
+}

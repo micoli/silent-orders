@@ -151,7 +151,7 @@ export class Play {
       tap: (at, touch, double) => this.tap(at, touch ? 'touch' : 'mouse', double),
       hold: (at) => this.watch(at),
       drag: (dx, dy) => stage.pan(dx, dy),
-      zoom: (factor) => stage.zoom(factor),
+      zoom: (factor, at) => stage.zoom(factor, at),
       rotate: (quarters) => stage.rotate(quarters),
     })
     const hide = () => {

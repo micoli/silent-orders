@@ -1,0 +1,101 @@
+{
+  "id": "rooftops",
+  "name": { "fr": "La fête sur le toit", "en": "The rooftop party" },
+  "era": "2020s",
+  "ground": "concrete",
+  "light": "night",
+  "width": 44,
+  "height": 32,
+  "briefing": {
+    "fr": "Une soirée privée, un DJ, un disque dur dans le vestiaire du toit. Personne ne lève les yeux vers l’échelle de secours.",
+    "en": "A private party, a DJ, a hard drive in the rooftop cloakroom. Nobody looks up at the fire escape."
+  },
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 30 } },
+    { "specialist": "spy", "start": { "level": 0, "x": 3.5, "y": 30.5 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "type": "hall", "name": "lobby", "shape": { "x": 13, "y": 10, "width": 16, "height": 10 } },
+        { "type": "store", "name": "basement", "shape": { "x": 29, "y": 12, "width": 6, "height": 6 } }
+      ],
+      "surfaces": [{ "kind": "road", "shape": { "x": 0, "y": 24, "width": 44, "height": 4 } }],
+      "doors": [
+        { "from": [19, 20], "to": [22, 20] },
+        { "from": [29, 14], "to": [29, 15.5] },
+        { "from": [35, 14], "to": [35, 15.5] },
+        { "from": [13, 13], "to": [13, 14.5] }
+      ],
+      "furniture": [
+        { "model": "taxi", "x": 16, "y": 25.3, "turn": 1 },
+        { "model": "black-car", "x": 26, "y": 25.3, "turn": 1 },
+        { "model": "police-car", "x": 38, "y": 26.7, "turn": 1 },
+        { "model": "bus-shelter", "x": 8, "y": 22.6 },
+        { "model": "traffic-light", "x": 31, "y": 23.5 },
+        { "model": "crosswalk", "x": 33, "y": 26 },
+        { "model": "tree", "x": 11, "y": 22 },
+        { "model": "tree", "x": 31, "y": 22 },
+        { "model": "scooter", "x": 24, "y": 22.5 },
+        { "model": "scooter", "x": 25.2, "y": 22.5 },
+        { "model": "vending-machine", "x": 37, "y": 13 },
+        { "model": "dustbin", "x": 37.5, "y": 16 },
+        { "model": "dustbin", "x": 11, "y": 12, "turn": 1 },
+        { "model": "kiosk", "x": 5, "y": 19 }
+      ],
+      "scatter": [
+        { "model": "planter", "count": 5 },
+        { "model": "tree", "count": 6 },
+        { "model": "dustbin", "count": 2 },
+        { "model": "bench", "count": 3 },
+        { "model": "traffic-cone", "count": 4 },
+        { "model": "crate", "count": 4 }
+      ]
+    },
+    {
+      "floors": [{ "x": 13, "y": 10, "width": 16, "height": 10 }],
+      "rooms": [{ "type": "store", "name": "cloakroom", "shape": { "x": 23, "y": 10, "width": 6, "height": 5 } }],
+      "doors": [{ "from": [23, 12], "to": [23, 13.5] }],
+      "furniture": [
+        { "model": "hvac", "x": 14.5, "y": 11.5 },
+        { "model": "counter", "x": 18, "y": 11 },
+        { "model": "piano", "x": 14.8, "y": 18.3 },
+        { "model": "cafe-table", "x": 20, "y": 17.3 }
+      ],
+      "scatter": [{ "model": "planter", "count": 3 }, { "model": "cafe-table", "count": 1 }]
+    }
+  ],
+  "links": [
+    { "kind": "ladder", "from": { "level": 0, "x": 12, "y": 17 }, "to": { "level": 1, "x": 14.5, "y": 16 } },
+    { "kind": "stairs", "from": { "level": 0, "x": 27.3, "y": 18.8 }, "to": { "level": 1, "x": 22.8, "y": 18.8 } }
+  ],
+  "guards": [
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 20.5, "y": 21.5, "wait": 0, "facing": 90 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 4, "y": 22, "wait": 2 }, { "level": 0, "x": 40, "y": 22.3, "wait": 2 }] },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 10, "y": 20, "wait": 2 },
+        { "level": 0, "x": 10, "y": 5, "wait": 2 },
+        { "level": 0, "x": 37, "y": 5, "wait": 2 }
+      ]
+    },
+    { "kind": "sentry", "patrol": [{ "level": 1, "x": 21.5, "y": 14, "wait": 0, "facing": 90 }] },
+    { "kind": "patroller", "patrol": [{ "level": 1, "x": 16, "y": 14, "wait": 3 }, { "level": 1, "x": 26, "y": 17, "wait": 3 }] },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 24, "y": 16, "wait": 5, "facing": 180 }, { "level": 0, "x": 20, "y": 22.5, "wait": 5, "facing": 90 }]
+    }
+  ],
+  "alarms": [{ "level": 0, "x": 23.8, "y": 21 }],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre le disque dur", "en": "Take the hard drive" },
+      "item": "drive",
+      "at": { "level": 1, "x": 27.8, "y": 11.3 }
+    }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 38, "y": 1, "width": 4.5, "height": 4 } },
+  "walkthrough": [{ "who": "infiltrator", "take": 0 }]
+}

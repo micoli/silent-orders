@@ -1,0 +1,152 @@
+{
+  "format": 1,
+  "id": "havana-harbour",
+  "name": { "fr": "Le cargo de La Havane", "en": "The Havana freighter" },
+  "era": "cold-war",
+  "ground": "concrete",
+  "light": "dusk",
+  "width": 54,
+  "height": 36,
+  "rank": 68,
+  "briefing": {
+    "fr": "La Havane, 1962. Le manifeste dit « machines agricoles ». Le capitaine en garde un autre dans son coffre.",
+    "en": "Havana, 1962. The manifest says “farm machinery”. The captain keeps another one in his safe."
+  },
+  "par": 240,
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 34 } },
+    { "specialist": "spy", "start": { "level": 0, "x": 3.5, "y": 34.5 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "name": "customs shed", "shape": { "x": 8, "y": 16, "width": 11, "height": 8 }, "floor": "concrete" },
+        { "name": "shipping office", "shape": { "x": 36, "y": 17, "width": 9, "height": 6 }, "floor": "wood" }
+      ],
+      "surfaces": [
+        { "kind": "water", "shape": { "x": 0, "y": 0, "width": 54, "height": 12 } },
+        { "kind": "road", "shape": { "x": 0, "y": 27, "width": 54, "height": 4 } }
+      ],
+      "doors": [
+        { "from": [12, 24], "to": [14, 24] },
+        { "from": [19, 18], "to": [19, 19.5] },
+        { "from": [39, 23], "to": [40.5, 23] },
+        { "from": [36, 19], "to": [36, 20.5] },
+        { "from": [11, 16], "to": [12.5, 16] }
+      ],
+      "furniture": [
+        { "model": "freighter", "x": 27, "y": 9, "turn": 1 },
+        { "model": "crane", "x": 14, "y": 14, "turn": 0 },
+        { "model": "crane", "x": 42, "y": 14, "turn": 0 },
+        { "model": "container", "x": 26, "y": 19, "turn": 0 },
+        { "model": "container", "x": 26, "y": 22.5, "turn": 0 },
+        { "model": "container", "x": 31, "y": 16, "turn": 0 },
+        { "model": "missile", "x": 23, "y": 15.5, "turn": 1 },
+        { "model": "truck", "x": 30, "y": 28.5, "turn": 1 },
+        { "model": "forklift", "x": 21, "y": 23, "turn": 0 },
+        { "model": "crate-stack", "x": 33, "y": 21, "turn": 1 },
+        { "model": "crate-stack", "x": 21, "y": 16, "turn": 0 },
+        { "model": "barrels", "x": 46, "y": 14, "turn": 0 },
+        { "model": "boat", "x": 45, "y": 7, "turn": 1 },
+        { "model": "black-car", "x": 47, "y": 25, "turn": 1 },
+        { "model": "lamppost", "x": 24, "y": 26.3, "turn": 0 },
+        { "model": "lamppost", "x": 36, "y": 26.3, "turn": 0 },
+        { "model": "tyres", "x": 6, "y": 14, "turn": 0 },
+        { "model": "sacks", "x": 14.55, "y": 16.45, "turn": 0 },
+        { "model": "barrels", "x": 16.15, "y": 16.45, "turn": 0 },
+        { "model": "sacks", "x": 18.55, "y": 21.45, "turn": 1 },
+        { "model": "sacks", "x": 8.45, "y": 19.8, "turn": 3 },
+        { "model": "crate-stack", "x": 15.5, "y": 20, "turn": 1 },
+        { "model": "crate-stack", "x": 12.5, "y": 19, "turn": 2 },
+        { "model": "crate-stack", "x": 12, "y": 21, "turn": 2 },
+        { "model": "safe", "x": 36.95, "y": 17.55, "turn": 0 },
+        { "model": "lockers", "x": 39.15, "y": 17.4, "turn": 0 },
+        { "model": "cabinet", "x": 40.45, "y": 17.4, "turn": 0 },
+        { "model": "cabinet", "x": 44.6, "y": 19.95, "turn": 1 },
+        { "model": "lockers", "x": 44.6, "y": 21.25, "turn": 1 },
+        { "model": "plant", "x": 42.1, "y": 22.6, "turn": 2 },
+        { "model": "plant", "x": 36.4, "y": 21.95, "turn": 3 },
+        { "model": "desk", "x": 40.5, "y": 19, "turn": 0 },
+        { "model": "crate", "x": 17.5, "y": 32, "turn": 0 },
+        { "model": "crate", "x": 5.5, "y": 20.5, "turn": 2 },
+        { "model": "crate", "x": 11, "y": 32, "turn": 3 },
+        { "model": "crate", "x": 34, "y": 35, "turn": 1 },
+        { "model": "crate", "x": 8, "y": 34.5, "turn": 0 },
+        { "model": "crate", "x": 13.5, "y": 32, "turn": 2 },
+        { "model": "crate", "x": 7.5, "y": 32.5, "turn": 1 },
+        { "model": "barrels", "x": 51, "y": 19, "turn": 3 },
+        { "model": "barrels", "x": 45, "y": 34.5, "turn": 3 },
+        { "model": "barrels", "x": 5.5, "y": 35, "turn": 0 },
+        { "model": "barrels", "x": 41.5, "y": 35, "turn": 1 },
+        { "model": "pallet", "x": 32, "y": 34.5, "turn": 1 },
+        { "model": "pallet", "x": 53, "y": 26, "turn": 1 },
+        { "model": "pallet", "x": 31, "y": 21.5, "turn": 2 },
+        { "model": "pallet", "x": 22, "y": 34, "turn": 3 },
+        { "model": "pallet", "x": 4.5, "y": 23, "turn": 0 },
+        { "model": "crate-stack", "x": 16.5, "y": 34, "turn": 2 },
+        { "model": "crate-stack", "x": 50.5, "y": 25, "turn": 3 },
+        { "model": "crate-stack", "x": 52.5, "y": 23.5, "turn": 3 },
+        { "model": "palm", "x": 49.5, "y": 17, "turn": 3 },
+        { "model": "palm", "x": 2, "y": 25, "turn": 1 },
+        { "model": "palm", "x": 17.5, "y": 14, "turn": 3 },
+        { "model": "palm", "x": 38.5, "y": 14, "turn": 1 },
+        { "model": "sacks", "x": 49.5, "y": 14, "turn": 0 },
+        { "model": "sacks", "x": 39.5, "y": 26.5, "turn": 0 },
+        { "model": "sacks", "x": 20.5, "y": 19, "turn": 1 }
+      ]
+    }
+  ],
+  "guards": [
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 5, "y": 12.8, "wait": 2 }, { "level": 0, "x": 50, "y": 12.8, "wait": 2 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 5, "y": 25.5, "wait": 2 }, { "level": 0, "x": 34, "y": 25.3, "wait": 2 }],
+      "followers": 0
+    },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 34.5, "y": 16.5, "wait": 0, "facing": 90 }], "followers": 0 },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 22, "y": 17.5, "wait": 3 }, { "level": 0, "x": 22, "y": 25, "wait": 3 }],
+      "followers": 0
+    },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 38, "y": 19, "wait": 5, "facing": 0 }, { "level": 0, "x": 41, "y": 25, "wait": 5, "facing": 90 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 48, "y": 16, "wait": 2 }, { "level": 0, "x": 48, "y": 22.5, "wait": 2 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 50, "y": 32.5, "wait": 2 }, { "level": 0, "x": 20, "y": 32.5, "wait": 2 }],
+      "followers": 0
+    }
+  ],
+  "alarms": [{ "level": 0, "x": 35, "y": 23.8 }],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Voler le vrai manifeste", "en": "Steal the real manifest" },
+      "optional": false,
+      "item": "documents",
+      "at": { "level": 0, "x": 43.5, "y": 18.5 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Vider la caisse des douanes", "en": "Empty the customs cash box" },
+      "optional": true,
+      "item": "gold",
+      "at": { "level": 0, "x": 9.3, "y": 22.5 }
+    },
+    { "kind": "quiet", "name": { "fr": "Aucune alarme", "en": "No alarm" }, "optional": true }
+  ],
+  "reinforcements": { "entry": { "level": 0, "x": 53, "y": 29 }, "count": 3 },
+  "extraction": { "level": 0, "shape": { "x": 1, "y": 13.5, "width": 3.5, "height": 4 } }
+}

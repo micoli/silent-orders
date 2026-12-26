@@ -1,0 +1,96 @@
+{
+  "id": "cold-store",
+  "name": { "fr": "La chambre froide", "en": "The cold store" },
+  "era": "2020s",
+  "ground": "concrete",
+  "light": "night",
+  "width": 46,
+  "height": 32,
+  "briefing": {
+    "fr": "Des vaccins détournés attendent d’être revendus dix fois leur prix. Le froid garde tout, même les secrets.",
+    "en": "Diverted vaccines wait to be sold at ten times their price. The cold keeps everything, secrets too."
+  },
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 30 } },
+    { "specialist": "spy", "start": { "level": 0, "x": 3.5, "y": 30.5 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "type": "store", "name": "cold room", "shape": { "x": 21, "y": 7, "width": 10, "height": 8 }, "floor": "metal" },
+        { "type": "store", "name": "packing", "shape": { "x": 11, "y": 7, "width": 10, "height": 8 } },
+        { "type": "modern", "name": "dispatch office", "shape": { "x": 31, "y": 7, "width": 6, "height": 8 } }
+      ],
+      "surfaces": [
+        { "kind": "road", "shape": { "x": 0, "y": 24, "width": 46, "height": 4 } },
+        { "kind": "concrete", "shape": { "x": 11, "y": 15, "width": 26, "height": 7 } }
+      ],
+      "doors": [
+        { "from": [14, 15], "to": [17, 15] },
+        { "from": [21, 10], "to": [21, 12] },
+        { "from": [31, 10], "to": [31, 11.5] },
+        { "from": [33, 15], "to": [34.5, 15] },
+        { "from": [25, 15], "to": [27, 15] },
+        { "from": [11, 10], "to": [11, 11.5] }
+      ],
+      "furniture": [
+        { "model": "truck", "x": 15.5, "y": 19.5 },
+        { "model": "truck", "x": 21, "y": 19.5 },
+        { "model": "van", "x": 26, "y": 19.3 },
+        { "model": "forklift", "x": 30, "y": 18 },
+        { "model": "pallet", "x": 32.5, "y": 20 },
+        { "model": "pallet", "x": 12, "y": 18 },
+        { "model": "hvac", "x": 23, "y": 5 },
+        { "model": "hvac", "x": 27, "y": 5 },
+        { "model": "hvac", "x": 15, "y": 5 },
+        { "model": "container", "x": 40, "y": 12, "turn": 1 },
+        { "model": "crate-stack", "x": 39, "y": 18.7 },
+        { "model": "dustbin", "x": 9.5, "y": 14, "turn": 1 },
+        { "model": "tree", "x": 5, "y": 20 },
+        { "model": "tree", "x": 42, "y": 21 },
+        { "model": "camera", "x": 18.5, "y": 16 },
+        { "model": "vending-machine", "x": 36, "y": 16 },
+        { "model": "traffic-cone", "x": 24, "y": 22.8 }
+      ],
+      "scatter": [
+        { "model": "pallet", "count": 6 },
+        { "model": "crate", "count": 6 },
+        { "model": "tree", "count": 4 },
+        { "model": "planter", "count": 3 },
+        { "model": "barrels", "count": 3 },
+        { "model": "dustbin", "count": 2 }
+      ]
+    }
+  ],
+  "guards": [
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 9, "y": 17, "wait": 2 }, { "level": 0, "x": 37, "y": 16.7, "wait": 2 }] },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 24, "y": 13.5, "wait": 0, "facing": 270 }] },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 8, "y": 21.5, "wait": 2 },
+        { "level": 0, "x": 8, "y": 3, "wait": 2 },
+        { "level": 0, "x": 38.5, "y": 3, "wait": 2 }
+      ]
+    },
+    {
+      "kind": "officer",
+      "patrol": [
+        { "level": 0, "x": 34, "y": 12.5, "wait": 5, "facing": 180 },
+        { "level": 0, "x": 32.5, "y": 16.8, "wait": 5, "facing": 90 }
+      ]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 4, "y": 23, "wait": 2 }, { "level": 0, "x": 42, "y": 23, "wait": 2 }] }
+  ],
+  "alarms": [{ "level": 0, "x": 31.8, "y": 16 }],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Reprendre les vaccins", "en": "Take the vaccines back" },
+      "item": "medicine",
+      "at": { "level": 0, "x": 29.7, "y": 8.2 }
+    }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 41, "y": 1, "width": 4.5, "height": 4.5 } },
+  "walkthrough": [{ "who": "infiltrator", "take": 0 }]
+}

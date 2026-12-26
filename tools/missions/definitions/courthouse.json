@@ -1,0 +1,117 @@
+{
+  "id": "courthouse",
+  "name": { "fr": "Le palais de justice", "en": "The courthouse" },
+  "era": "2020s",
+  "ground": "concrete",
+  "light": "dusk",
+  "width": 50,
+  "height": 34,
+  "briefing": {
+    "fr": "La pièce à conviction n° 7 va disparaître avant l’audience. Elle est aux scellés, au premier, derrière la salle des avocats.",
+    "en": "Exhibit 7 is about to vanish before the hearing. It is under seal on the first floor, behind the lawyers’ room."
+  },
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 32 } },
+    { "specialist": "spy", "start": { "level": 0, "x": 3.5, "y": 32.7 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "type": "hall", "name": "great hall", "shape": { "x": 17, "y": 12, "width": 16, "height": 8 } },
+        { "type": "office", "name": "registry", "shape": { "x": 11, "y": 12, "width": 6, "height": 8 } },
+        { "type": "empty", "name": "courtroom", "shape": { "x": 33, "y": 9, "width": 9, "height": 11 }, "floor": "wood" }
+      ],
+      "surfaces": [
+        { "kind": "road", "shape": { "x": 0, "y": 27, "width": 50, "height": 4 } },
+        { "kind": "tile", "shape": { "x": 18, "y": 20, "width": 14, "height": 5 } }
+      ],
+      "doors": [
+        { "from": [23, 20], "to": [27, 20] },
+        { "from": [17, 15], "to": [17, 16.5] },
+        { "from": [33, 14], "to": [33, 16] },
+        { "from": [11, 15], "to": [11, 16.5] },
+        { "from": [37, 9], "to": [38.5, 9] },
+        { "from": [29, 12], "to": [30.5, 12] }
+      ],
+      "furniture": [
+        { "model": "column", "x": 19, "y": 21.8 },
+        { "model": "column", "x": 22, "y": 21.8 },
+        { "model": "column", "x": 28, "y": 21.8 },
+        { "model": "column", "x": 31, "y": 21.8 },
+        { "model": "statue", "x": 25, "y": 17 },
+        { "model": "desk", "x": 37.5, "y": 18 },
+        { "model": "bench", "x": 36, "y": 14 },
+        { "model": "bench", "x": 36, "y": 12 },
+        { "model": "bench", "x": 40, "y": 14 },
+        { "model": "bench", "x": 40, "y": 12 },
+        { "model": "police-car", "x": 14, "y": 28.4, "turn": 1 },
+        { "model": "van", "x": 34, "y": 29.8, "turn": 1 },
+        { "model": "car", "x": 24, "y": 29.8, "turn": 1 },
+        { "model": "flag", "x": 17, "y": 24 },
+        { "model": "tree", "x": 10, "y": 23 },
+        { "model": "tree", "x": 37, "y": 23 },
+        { "model": "lamppost", "x": 20, "y": 26.2 },
+        { "model": "lamppost", "x": 33, "y": 26.2 },
+        { "model": "camera", "x": 22.3, "y": 20.8 },
+        { "model": "phone-booth", "x": 8, "y": 25 }
+      ],
+      "scatter": [
+        { "model": "tree", "count": 8 },
+        { "model": "planter", "count": 5 },
+        { "model": "bench", "count": 3 },
+        { "model": "hedge", "count": 4 },
+        { "model": "dustbin", "count": 2 }
+      ]
+    },
+    {
+      "floors": [{ "x": 17, "y": 12, "width": 16, "height": 3 }],
+      "rooms": [
+        { "type": "salon", "name": "lawyers’ room", "shape": { "x": 17, "y": 15, "width": 16, "height": 5 } },
+        { "type": "archive", "name": "sealed exhibits", "shape": { "x": 11, "y": 12, "width": 6, "height": 8 } }
+      ],
+      "doors": [{ "from": [24, 15], "to": [25.5, 15] }, { "from": [17, 13], "to": [17, 14.5] }],
+      "scatter": [{ "model": "planter", "count": 1 }]
+    }
+  ],
+  "links": [
+    { "kind": "stairs", "from": { "level": 0, "x": 31.5, "y": 18.5 }, "to": { "level": 1, "x": 27.5, "y": 18.5 } },
+    { "kind": "ladder", "from": { "level": 0, "x": 20, "y": 10.7 }, "to": { "level": 1, "x": 20, "y": 13.2 } }
+  ],
+  "guards": [
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 25, "y": 22.8, "wait": 0, "facing": 90 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 4, "y": 25.8, "wait": 2 }, { "level": 0, "x": 46, "y": 25.8, "wait": 2 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 19, "y": 18.3, "wait": 2 }, { "level": 0, "x": 31, "y": 14, "wait": 2 }] },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 8.5, "y": 21, "wait": 2 },
+        { "level": 0, "x": 8.5, "y": 8, "wait": 2 },
+        { "level": 0, "x": 32, "y": 8, "wait": 2 }
+      ]
+    },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 1, "x": 26, "y": 17.5, "wait": 5, "facing": 180 }, { "level": 1, "x": 21, "y": 17.8, "wait": 5, "facing": 0 }]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 45, "y": 20, "wait": 2 },
+        { "level": 0, "x": 45, "y": 5, "wait": 2 },
+        { "level": 0, "x": 34, "y": 5.5, "wait": 2 }
+      ]
+    }
+  ],
+  "alarms": [{ "level": 0, "x": 28, "y": 20.9 }],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Sauver la pièce n° 7", "en": "Save exhibit 7" },
+      "item": "briefcase",
+      "at": { "level": 1, "x": 12.3, "y": 18.5 }
+    }
+  ],
+  "restricted": [{ "level": 1, "shape": { "x": 11, "y": 12, "width": 6, "height": 8 } }],
+  "extraction": { "level": 0, "shape": { "x": 1, "y": 1, "width": 4.5, "height": 4 } },
+  "walkthrough": [{ "who": "infiltrator", "take": 0 }]
+}

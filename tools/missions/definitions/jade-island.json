@@ -1,0 +1,214 @@
+{
+  "id": "jade-island",
+  "name": { "fr": "L’île de jade", "en": "The jade island" },
+  "era": "1943",
+  "ground": "sand",
+  "light": "night",
+  "width": 80,
+  "height": 56,
+  "briefing": {
+    "fr": "Mer de Java, 1943. Une île entière sert de base secrète : avions au nord, temple au centre, sous-marin au sud. Tu as jusqu’au lever du jour pour la rendre à ses pêcheurs.",
+    "en": "Java Sea, 1943. A whole island serves as a secret base: planes in the north, temple in the centre, submarine in the south. You have until sunrise to give it back to its fishermen."
+  },
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 1.5, "y": 22 } },
+    { "specialist": "spy", "start": { "level": 0, "x": 2, "y": 24 } },
+    { "specialist": "sapper", "start": { "level": 0, "x": 3, "y": 26 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "type": "temple", "name": "shrine", "shape": { "x": 34, "y": 22, "width": 9, "height": 7 }, "floor": "tile" },
+        { "type": "radio", "name": "watch post", "shape": { "x": 6, "y": 8, "width": 7, "height": 6 } },
+        { "type": "barracks", "name": "crews", "shape": { "x": 20, "y": 7, "width": 9, "height": 6 } },
+        { "type": "workshop", "name": "hangar", "shape": { "x": 58, "y": 7, "width": 11, "height": 7 } },
+        { "type": "office", "name": "commander", "shape": { "x": 66, "y": 22, "width": 8, "height": 7 } },
+        { "type": "store", "name": "torpedoes", "shape": { "x": 54, "y": 38, "width": 9, "height": 6 } },
+        { "type": "home", "name": "fishermen", "shape": { "x": 8, "y": 40, "width": 8, "height": 6 } },
+        { "type": "tech", "name": "decoding room", "shape": { "x": 66, "y": 33, "width": 7, "height": 6 } }
+      ],
+      "surfaces": [
+        { "kind": "water", "shape": { "x": 0, "y": 0, "width": 80, "height": 4 } },
+        { "kind": "water", "shape": { "x": 0, "y": 52, "width": 48, "height": 4 } },
+        { "kind": "water", "shape": { "x": 48, "y": 46, "width": 32, "height": 10 } },
+        { "kind": "grass", "shape": { "x": 14, "y": 16, "width": 50, "height": 22 } },
+        { "kind": "dirt", "shape": { "x": 28, "y": 19, "width": 22, "height": 16 } }
+      ],
+      "walls": [{ "ring": { "x": 28, "y": 19, "width": 22, "height": 16 } }],
+      "doors": [
+        { "from": [37, 35], "to": [40, 35] },
+        { "from": [28, 25], "to": [28, 26.5] },
+        { "from": [50, 28], "to": [50, 30] },
+        { "from": [37, 29], "to": [39, 29] },
+        { "from": [9, 14], "to": [10.5, 14] },
+        { "from": [23, 13], "to": [24.5, 13] },
+        { "from": [62, 14], "to": [64.5, 14] },
+        { "from": [58, 9], "to": [58, 10.5] },
+        { "from": [69, 29], "to": [70.5, 29] },
+        { "from": [66, 25], "to": [66, 26.5] },
+        { "from": [57, 38], "to": [59, 38] },
+        { "from": [63, 40], "to": [63, 41.5] },
+        { "from": [11, 40], "to": [12.5, 40] },
+        { "from": [66, 35], "to": [66, 36.5] },
+        { "from": [69, 39], "to": [70.5, 39] }
+      ],
+      "furniture": [
+        { "model": "fighter", "x": 36, "y": 9 },
+        { "model": "fighter", "x": 44, "y": 9 },
+        { "model": "submarine", "x": 68, "y": 49, "turn": 1 },
+        { "model": "pagoda", "x": 32, "y": 32 },
+        { "model": "buddha", "x": 46, "y": 23 },
+        { "model": "stone-lantern", "x": 36, "y": 36.5 },
+        { "model": "stone-lantern", "x": 41, "y": 36.5 },
+        { "model": "stone-lantern", "x": 36, "y": 31 },
+        { "model": "stone-lantern", "x": 41, "y": 31 },
+        { "model": "column", "x": 31, "y": 22 },
+        { "model": "column", "x": 47, "y": 32 },
+        { "model": "stilt-house", "x": 6, "y": 48 },
+        { "model": "stilt-house", "x": 16, "y": 47.5 },
+        { "model": "stilt-house", "x": 24, "y": 47 },
+        { "model": "sampan", "x": 20, "y": 53.5, "turn": 1 },
+        { "model": "sampan", "x": 34, "y": 53.5, "turn": 1 },
+        { "model": "crane", "x": 56, "y": 44 },
+        { "model": "crate-stack", "x": 52, "y": 9, "turn": 1 },
+        { "model": "crate-stack", "x": 50, "y": 42 },
+        { "model": "crate-stack", "x": 30, "y": 44 },
+        { "model": "fuel-drums", "x": 32, "y": 6 },
+        { "model": "fuel-drums", "x": 70, "y": 43 },
+        { "model": "idol", "x": 20, "y": 26 },
+        { "model": "ruin", "x": 16, "y": 20 },
+        { "model": "ruin", "x": 22, "y": 32 },
+        { "model": "ruin", "x": 56, "y": 18 },
+        { "model": "ruin", "x": 60, "y": 32 },
+        { "model": "tent", "x": 52, "y": 5 },
+        { "model": "searchlight", "x": 76, "y": 44 },
+        { "model": "searchlight", "x": 4, "y": 6 },
+        { "model": "sandbags", "x": 30, "y": 15 },
+        { "model": "sandbags", "x": 46, "y": 15 },
+        { "model": "bamboo", "x": 26, "y": 24 },
+        { "model": "bamboo", "x": 52, "y": 24 },
+        { "model": "bamboo", "x": 56, "y": 28 },
+        { "model": "field-gun", "x": 74, "y": 17, "turn": 1 }
+      ],
+      "scatter": [
+        { "model": "palm", "count": 30 },
+        { "model": "jungle-tree", "count": 14 },
+        { "model": "bamboo", "count": 12 },
+        { "model": "bush", "count": 18 },
+        { "model": "rock", "count": 16 },
+        { "model": "crate", "count": 9 },
+        { "model": "barrels", "count": 7 },
+        { "model": "banana-tree", "count": 8 },
+        { "model": "ruin", "count": 3 }
+      ]
+    }
+  ],
+  "guards": [
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 4, "y": 16.5, "wait": 2 }, { "level": 0, "x": 30, "y": 16.8, "wait": 2 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 16, "y": 5, "wait": 2 }, { "level": 0, "x": 48, "y": 5, "wait": 2 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 32, "y": 14, "wait": 2 }, { "level": 0, "x": 56, "y": 15, "wait": 2 }] },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 63, "y": 10, "wait": 5, "facing": 180 }, { "level": 0, "x": 60, "y": 16.5, "wait": 5, "facing": 90 }]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 72, "y": 6, "wait": 2 },
+        { "level": 0, "x": 72, "y": 18.5, "wait": 2 },
+        { "level": 0, "x": 55, "y": 20, "wait": 2 }
+      ]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 30, "y": 30.5, "wait": 2 },
+        { "level": 0, "x": 30, "y": 21, "wait": 2 },
+        { "level": 0, "x": 48, "y": 21, "wait": 2 }
+      ]
+    },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 38.5, "y": 37, "wait": 0, "facing": 90 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 44.5, "y": 31, "wait": 3 }, { "level": 0, "x": 34, "y": 33, "wait": 3 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 18, "y": 37, "wait": 2 }, { "level": 0, "x": 52, "y": 37, "wait": 2 }] },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 70, "y": 25.5, "wait": 5, "facing": 180 }, { "level": 0, "x": 63.5, "y": 27, "wait": 5, "facing": 180 }]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 63.5, "y": 20.5, "wait": 2 }, { "level": 0, "x": 63.5, "y": 35.5, "wait": 2 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 76.5, "y": 20, "wait": 2 }, { "level": 0, "x": 76.5, "y": 42, "wait": 2 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 48, "y": 44.8, "wait": 2 }, { "level": 0, "x": 65, "y": 45, "wait": 2 }] },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 61, "y": 37, "wait": 0, "facing": 180 }] },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 4, "y": 37, "wait": 2 },
+        { "level": 0, "x": 4, "y": 50, "wait": 2 },
+        { "level": 0, "x": 28, "y": 50, "wait": 2 }
+      ]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 46, "y": 49.5, "wait": 2 }, { "level": 0, "x": 20, "y": 43.5, "wait": 2 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 25.8, "y": 20, "wait": 2 }, { "level": 0, "x": 25.8, "y": 34, "wait": 2 }] },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 69.5, "y": 40.5, "wait": 0, "facing": 90 }] }
+  ],
+  "alarms": [{ "level": 0, "x": 51.5, "y": 31 }, { "level": 0, "x": 57, "y": 16 }],
+  "reinforcements": { "entry": { "level": 0, "x": 78, "y": 21 }, "count": 4 },
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre les signaux du guet", "en": "Take the lookout’s signals" },
+      "item": "codebook",
+      "at": { "level": 0, "x": 11.8, "y": 9.4 }
+    },
+    {
+      "kind": "destroy",
+      "name": { "fr": "Saboter le hangar", "en": "Sabotage the hangar" },
+      "target": { "level": 0, "x": 66, "y": 9.5, "model": "machine" }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Voler les plans de la base", "en": "Steal the plans of the base" },
+      "item": "blueprints",
+      "at": { "level": 0, "x": 72.6, "y": 23.4 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre les messages déchiffrés", "en": "Take the decoded messages" },
+      "item": "tapes",
+      "at": { "level": 0, "x": 71.6, "y": 37.4 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Rendre l’idole de jade", "en": "Give back the jade idol" },
+      "item": "mask",
+      "at": { "level": 0, "x": 41.6, "y": 23.4 }
+    },
+    {
+      "kind": "destroy",
+      "name": { "fr": "Couper le courant du port", "en": "Cut the power of the harbour" },
+      "target": { "level": 0, "x": 53, "y": 45, "model": "generator" }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre les photos des équipages", "en": "Take the crews’ photographs" },
+      "item": "film",
+      "at": { "level": 0, "x": 21.4, "y": 8.4 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Trouver la quinine des pêcheurs", "en": "Find the fishermen’s quinine" },
+      "item": "medicine",
+      "at": { "level": 0, "x": 14.6, "y": 41.4 }
+    }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 3, "y": 31, "width": 5, "height": 5 } },
+  "walkthrough": [
+    { "who": "infiltrator", "take": 0 },
+    { "who": "infiltrator", "take": 6 },
+    { "who": "sapper", "charge": 1 },
+    { "who": "infiltrator", "take": 2 },
+    { "who": "infiltrator", "take": 3 },
+    { "who": "sapper", "charge": 5 },
+    { "who": "infiltrator", "take": 4 },
+    { "who": "infiltrator", "take": 7 }
+  ]
+}

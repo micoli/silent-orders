@@ -1,0 +1,105 @@
+{
+  "id": "scrapyard",
+  "name": { "fr": "La casse", "en": "The scrapyard" },
+  "era": "2020s",
+  "ground": "dirt",
+  "light": "dusk",
+  "width": 48,
+  "height": 34,
+  "briefing": {
+    "fr": "Tout disparaît dans cette casse, même les gens. Le patron garde un souvenir de chacun dans sa caravane.",
+    "en": "Everything vanishes in this scrapyard, people included. The boss keeps a souvenir of each in his cabin."
+  },
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 1.5, "y": 29 } },
+    { "specialist": "sapper", "start": { "level": 0, "x": 3.5, "y": 31.8 } }
+  ],
+  "levels": [
+    {
+      "rooms": [{ "type": "office", "name": "cabin", "shape": { "x": 30, "y": 10, "width": 7, "height": 6 } }],
+      "surfaces": [
+        { "kind": "road", "shape": { "x": 0, "y": 30, "width": 48, "height": 3 } },
+        { "kind": "dirt", "shape": { "x": 9, "y": 6, "width": 20, "height": 20 } }
+      ],
+      "fences": [{ "ring": { "x": 7, "y": 4, "width": 34, "height": 24 } }],
+      "doors": [{ "from": [20, 28], "to": [24, 28] }, { "from": [32, 16], "to": [33.5, 16] }],
+      "furniture": [
+        { "model": "scrap-heap", "x": 12, "y": 8 },
+        { "model": "scrap-heap", "x": 17, "y": 8.5 },
+        { "model": "scrap-heap", "x": 12, "y": 13 },
+        { "model": "scrap-heap", "x": 13, "y": 21, "turn": 1 },
+        { "model": "scrap-heap", "x": 18, "y": 18 },
+        { "model": "scrap-heap", "x": 25, "y": 8 },
+        { "model": "scrap-heap", "x": 26, "y": 20 },
+        { "model": "scrap-heap", "x": 34, "y": 23 },
+        { "model": "crane", "x": 21, "y": 13, "turn": 1 },
+        { "model": "press", "x": 26, "y": 14 },
+        { "model": "excavator", "x": 21, "y": 22 },
+        { "model": "car", "x": 17, "y": 13.5 },
+        { "model": "car", "x": 29, "y": 24.6, "turn": 1 },
+        { "model": "tyres", "x": 9.3, "y": 17, "turn": 1 },
+        { "model": "tyres", "x": 37.5, "y": 19, "turn": 1 },
+        { "model": "tyres", "x": 23, "y": 17.7 },
+        { "model": "bus", "x": 38, "y": 9 },
+        { "model": "container", "x": 17, "y": 25.7 },
+        { "model": "barrels", "x": 28, "y": 11.5, "turn": 1 },
+        { "model": "pickup", "x": 33, "y": 19.3, "turn": 1 },
+        { "model": "dead-tree", "x": 5, "y": 8 }
+      ],
+      "scatter": [
+        { "model": "tyres", "count": 7 },
+        { "model": "scrap-heap", "count": 3 },
+        { "model": "barrel", "count": 6 },
+        { "model": "dead-tree", "count": 5 },
+        { "model": "crate", "count": 4 },
+        { "model": "bush", "count": 5 },
+        { "model": "cable-reel", "count": 2 }
+      ]
+    }
+  ],
+  "guards": [
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 22, "y": 29, "wait": 0, "facing": 90 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 9, "y": 10.5, "wait": 2 }, { "level": 0, "x": 28, "y": 10.8, "wait": 2 }] },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 15.5, "y": 16, "wait": 2 },
+        { "level": 0, "x": 28.5, "y": 17.3, "wait": 2 },
+        { "level": 0, "x": 28.5, "y": 26, "wait": 2 }
+      ]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 24, "y": 24.5, "wait": 2 }, { "level": 0, "x": 9, "y": 24, "wait": 2 }] },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 4.5, "y": 28.5, "wait": 2 },
+        { "level": 0, "x": 4.5, "y": 3, "wait": 2 },
+        { "level": 0, "x": 43, "y": 2.6, "wait": 2 }
+      ]
+    },
+    {
+      "kind": "officer",
+      "patrol": [
+        { "level": 0, "x": 34, "y": 13.5, "wait": 5, "facing": 180 },
+        { "level": 0, "x": 34.5, "y": 17.4, "wait": 5, "facing": 90 }
+      ]
+    }
+  ],
+  "alarms": [{ "level": 0, "x": 29.7, "y": 17.5 }],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre la boîte à souvenirs", "en": "Take the box of souvenirs" },
+      "item": "key",
+      "at": { "level": 0, "x": 35.7, "y": 11.3 }
+    },
+    {
+      "kind": "destroy",
+      "name": { "fr": "Détruire la presse", "en": "Destroy the press" },
+      "optional": true,
+      "target": { "level": 0, "x": 23, "y": 7, "model": "press" }
+    }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 42.5, "y": 24.5, "width": 4.5, "height": 4.5 } },
+  "walkthrough": [{ "who": "sapper", "cut": [9, 28] }, { "who": "infiltrator", "take": 0 }]
+}

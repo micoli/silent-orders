@@ -1,0 +1,107 @@
+{
+  "id": "museum",
+  "name": { "fr": "La nuit au musée", "en": "A night at the museum" },
+  "era": "2020s",
+  "ground": "grass",
+  "light": "night",
+  "width": 50,
+  "height": 36,
+  "briefing": {
+    "fr": "Le tableau exposé est volé, le musée le sait et l’expose quand même. Rends-le à ses propriétaires.",
+    "en": "The painting on display is stolen, the museum knows it and shows it all the same. Give it back to its owners."
+  },
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 2 } },
+    { "specialist": "spy", "start": { "level": 0, "x": 3.5, "y": 1.5 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "type": "museum", "name": "west gallery", "shape": { "x": 9, "y": 9, "width": 10, "height": 9 } },
+        { "type": "hall", "name": "atrium", "shape": { "x": 19, "y": 13, "width": 12, "height": 11 } },
+        { "type": "museum", "name": "east gallery", "shape": { "x": 31, "y": 9, "width": 10, "height": 9 } },
+        { "type": "museum", "name": "rotunda", "shape": { "x": 20, "y": 5, "width": 10, "height": 8 } }
+      ],
+      "surfaces": [
+        { "kind": "road", "shape": { "x": 0, "y": 30, "width": 50, "height": 4 } },
+        { "kind": "tile", "shape": { "x": 18, "y": 24, "width": 14, "height": 6 } }
+      ],
+      "doors": [
+        { "from": [23, 24], "to": [27, 24] },
+        { "from": [19, 15], "to": [19, 17] },
+        { "from": [31, 15], "to": [31, 17] },
+        { "from": [23, 13], "to": [27, 13] },
+        { "from": [35, 18], "to": [36.5, 18] },
+        { "from": [12, 9], "to": [13.5, 9] }
+      ],
+      "furniture": [
+        { "model": "statue", "x": 25, "y": 18 },
+        { "model": "column", "x": 21, "y": 25.5 },
+        { "model": "column", "x": 29, "y": 25.5 },
+        { "model": "column", "x": 21, "y": 28.5 },
+        { "model": "column", "x": 29, "y": 28.5 },
+        { "model": "fountain", "x": 11, "y": 25 },
+        { "model": "hedge", "x": 14, "y": 22 },
+        { "model": "hedge", "x": 36, "y": 22 },
+        { "model": "hedge", "x": 8, "y": 21 },
+        { "model": "hedge", "x": 42, "y": 22 },
+        { "model": "bus", "x": 12, "y": 31.3, "turn": 1 },
+        { "model": "bench", "x": 15, "y": 28 },
+        { "model": "bench", "x": 35, "y": 28 },
+        { "model": "lamppost", "x": 18, "y": 29.5 },
+        { "model": "lamppost", "x": 33, "y": 29.5 },
+        { "model": "buddha", "x": 25, "y": 7 },
+        { "model": "idol", "x": 34, "y": 11 },
+        { "model": "camera", "x": 32, "y": 24.5 },
+        { "model": "camera", "x": 17.5, "y": 24.5 },
+        { "model": "planter", "x": 22, "y": 20 },
+        { "model": "planter", "x": 28, "y": 20 }
+      ],
+      "scatter": [
+        { "model": "tree", "count": 12 },
+        { "model": "hedge", "count": 6 },
+        { "model": "bush", "count": 8 },
+        { "model": "bench", "count": 3 },
+        { "model": "statue", "count": 2 }
+      ]
+    }
+  ],
+  "guards": [
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 25, "y": 26, "wait": 0, "facing": 90 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 22, "y": 22, "wait": 3 }, { "level": 0, "x": 22, "y": 15, "wait": 3 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 12, "y": 16, "wait": 3 }, { "level": 0, "x": 28, "y": 16, "wait": 3 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 34, "y": 16.5, "wait": 2 }, { "level": 0, "x": 39, "y": 12, "wait": 2 }] },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 6.5, "y": 26, "wait": 2 },
+        { "level": 0, "x": 6.5, "y": 5, "wait": 2 },
+        { "level": 0, "x": 17, "y": 3.5, "wait": 2 }
+      ]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 44, "y": 5, "wait": 2 }, { "level": 0, "x": 44, "y": 26, "wait": 2 }] },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 27, "y": 11, "wait": 5, "facing": 270 }, { "level": 0, "x": 27, "y": 21, "wait": 5, "facing": 90 }]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 33.5, "y": 3, "wait": 3 }, { "level": 0, "x": 33.5, "y": 6.5, "wait": 3 }] }
+  ],
+  "alarms": [{ "level": 0, "x": 29.8, "y": 21.8 }],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Décrocher le tableau", "en": "Take the painting down" },
+      "item": "painting",
+      "at": { "level": 0, "x": 21.5, "y": 6.5 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Rendre aussi le masque", "en": "Give the mask back too" },
+      "optional": true,
+      "item": "mask",
+      "at": { "level": 0, "x": 40, "y": 10.2 }
+    }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 44.5, "y": 30.5, "width": 4.5, "height": 4.5 } },
+  "walkthrough": [{ "who": "infiltrator", "take": 0 }]
+}

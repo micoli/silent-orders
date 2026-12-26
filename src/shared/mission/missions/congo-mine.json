@@ -1,0 +1,169 @@
+{
+  "format": 1,
+  "id": "congo-mine",
+  "name": { "fr": "La mine du Katanga", "en": "The Katanga mine" },
+  "era": "1943",
+  "ground": "dirt",
+  "light": "day",
+  "width": 50,
+  "height": 34,
+  "rank": 94,
+  "briefing": {
+    "fr": "Congo, 1943. Quelqu’un détourne un minerai dont personne ne doit connaître le nom. Prends un échantillon et détruis la machine.",
+    "en": "Congo, 1943. Someone diverts an ore whose name nobody may know. Take a sample and destroy the machine."
+  },
+  "par": 300,
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 32 } },
+    { "specialist": "sapper", "start": { "level": 0, "x": 3.5, "y": 32.5 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "name": "crusher", "shape": { "x": 19, "y": 7, "width": 9, "height": 6 }, "floor": "concrete" },
+        { "name": "laboratory", "shape": { "x": 38, "y": 8, "width": 5, "height": 7 }, "floor": "tile" }
+      ],
+      "surfaces": [
+        { "kind": "sand", "shape": { "x": 28, "y": 16, "width": 12, "height": 9 } },
+        { "kind": "road", "shape": { "x": 0, "y": 15, "width": 26, "height": 3.5 } }
+      ],
+      "fences": [
+        { "from": [14, 5], "to": [44, 5] },
+        { "from": [44, 5], "to": [44, 28] },
+        { "from": [44, 28], "to": [14, 28] },
+        { "from": [14, 28], "to": [14, 5] }
+      ],
+      "doors": [
+        { "from": [14, 15], "to": [14, 18] },
+        { "from": [22, 13], "to": [23.5, 13] },
+        { "from": [38, 11], "to": [38, 12.5] },
+        { "from": [26, 28], "to": [29, 28] }
+      ],
+      "furniture": [
+        { "model": "mine-cart", "x": 24, "y": 21, "turn": 0 },
+        { "model": "mine-cart", "x": 27, "y": 21, "turn": 0 },
+        { "model": "mine-cart", "x": 21, "y": 21, "turn": 0 },
+        { "model": "rails", "x": 19, "y": 24, "turn": 0 },
+        { "model": "rails", "x": 23, "y": 24, "turn": 0 },
+        { "model": "rails", "x": 27, "y": 24, "turn": 0 },
+        { "model": "rails", "x": 31, "y": 24, "turn": 0 },
+        { "model": "scrap-heap", "x": 33, "y": 20, "turn": 0 },
+        { "model": "conveyor", "x": 32, "y": 9, "turn": 0 },
+        { "model": "dump-truck", "x": 18, "y": 18.5, "turn": 1 },
+        { "model": "bulldozer", "x": 36, "y": 23, "turn": 1 },
+        { "model": "crate-stack", "x": 41, "y": 18, "turn": 1 },
+        { "model": "generator", "x": 31, "y": 13, "turn": 0 },
+        { "model": "termite-mound", "x": 6, "y": 8, "turn": 0 },
+        { "model": "termite-mound", "x": 9, "y": 26, "turn": 0 },
+        { "model": "round-hut", "x": 5, "y": 28, "turn": 0 },
+        { "model": "round-hut", "x": 8, "y": 4, "turn": 0 },
+        { "model": "tent", "x": 20, "y": 26, "turn": 0 },
+        { "model": "fuse-box", "x": 20.2, "y": 7.4, "turn": 0 },
+        { "model": "fuse-box", "x": 22.1, "y": 7.4, "turn": 0 },
+        { "model": "machine", "x": 25.2, "y": 7.7, "turn": 0 },
+        { "model": "gas-bottles", "x": 26.7, "y": 7.3, "turn": 0 },
+        { "model": "machine", "x": 27.3, "y": 10.15, "turn": 1 },
+        { "model": "fuse-box", "x": 25.4, "y": 12.6, "turn": 2 },
+        { "model": "fuse-box", "x": 26.4, "y": 12.6, "turn": 2 },
+        { "model": "gas-bottles", "x": 19.3, "y": 8.85, "turn": 3 },
+        { "model": "gas-bottles", "x": 19.3, "y": 11.4, "turn": 3 },
+        { "model": "workbench", "x": 39.65, "y": 8.55, "turn": 0 },
+        { "model": "cabinet", "x": 41.15, "y": 8.4, "turn": 0 },
+        { "model": "gas-bottles", "x": 42.7, "y": 11.55, "turn": 1 },
+        { "model": "cabinet", "x": 38.8, "y": 14.6, "turn": 2 },
+        { "model": "jungle-tree", "x": 2, "y": 14, "turn": 2 },
+        { "model": "jungle-tree", "x": 39.5, "y": 20.5, "turn": 2 },
+        { "model": "jungle-tree", "x": 32, "y": 3, "turn": 3 },
+        { "model": "jungle-tree", "x": 45.5, "y": 27.5, "turn": 0 },
+        { "model": "jungle-tree", "x": 4.5, "y": 23, "turn": 3 },
+        { "model": "jungle-tree", "x": 3.5, "y": 9, "turn": 2 },
+        { "model": "jungle-tree", "x": 1.5, "y": 3, "turn": 0 },
+        { "model": "jungle-tree", "x": 27, "y": 1.5, "turn": 1 },
+        { "model": "jungle-tree", "x": 12.5, "y": 22, "turn": 1 },
+        { "model": "jungle-tree", "x": 19.5, "y": 30.5, "turn": 3 },
+        { "model": "banana-tree", "x": 48, "y": 22.5, "turn": 2 },
+        { "model": "banana-tree", "x": 16.5, "y": 3, "turn": 1 },
+        { "model": "banana-tree", "x": 39, "y": 3, "turn": 1 },
+        { "model": "banana-tree", "x": 32.5, "y": 1, "turn": 0 },
+        { "model": "banana-tree", "x": 29.5, "y": 31.5, "turn": 2 },
+        { "model": "banana-tree", "x": 17, "y": 30.5, "turn": 1 },
+        { "model": "banana-tree", "x": 7, "y": 33, "turn": 1 },
+        { "model": "bush", "x": 16, "y": 7.5, "turn": 3 },
+        { "model": "bush", "x": 47.5, "y": 3.5, "turn": 2 },
+        { "model": "bush", "x": 47.5, "y": 15, "turn": 1 },
+        { "model": "bush", "x": 36, "y": 31.5, "turn": 0 },
+        { "model": "bush", "x": 47, "y": 6, "turn": 1 },
+        { "model": "bush", "x": 4, "y": 2, "turn": 0 },
+        { "model": "bush", "x": 29, "y": 17.5, "turn": 1 },
+        { "model": "bush", "x": 24, "y": 31, "turn": 1 },
+        { "model": "rock", "x": 48, "y": 19, "turn": 2 },
+        { "model": "rock", "x": 26.5, "y": 33, "turn": 1 },
+        { "model": "rock", "x": 18.5, "y": 22, "turn": 1 },
+        { "model": "rock", "x": 12.5, "y": 28.5, "turn": 3 },
+        { "model": "rock", "x": 33.5, "y": 29.5, "turn": 0 },
+        { "model": "rock", "x": 17.5, "y": 10.5, "turn": 1 },
+        { "model": "termite-mound", "x": 27, "y": 18.5, "turn": 0 },
+        { "model": "termite-mound", "x": 47.5, "y": 25.5, "turn": 3 },
+        { "model": "termite-mound", "x": 10.5, "y": 30, "turn": 3 },
+        { "model": "barrel", "x": 12, "y": 4.5, "turn": 1 },
+        { "model": "barrel", "x": 44, "y": 29.5, "turn": 1 },
+        { "model": "barrel", "x": 25.5, "y": 29.5, "turn": 0 },
+        { "model": "barrel", "x": 8.5, "y": 28.5, "turn": 2 },
+        { "model": "crate", "x": 8.5, "y": 12.5, "turn": 0 },
+        { "model": "crate", "x": 36.5, "y": 9, "turn": 1 },
+        { "model": "crate", "x": 3, "y": 19.5, "turn": 2 }
+      ]
+    }
+  ],
+  "guards": [
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 16.5, "y": 15, "wait": 2 }, { "level": 0, "x": 35, "y": 15, "wait": 2 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 16, "y": 26, "wait": 2 },
+        { "level": 0, "x": 41, "y": 26, "wait": 2 },
+        { "level": 0, "x": 41, "y": 16.5, "wait": 2 }
+      ],
+      "followers": 0
+    },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 30, "y": 11.5, "wait": 0, "facing": 90 }], "followers": 0 },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 11, "y": 6, "wait": 3 }, { "level": 0, "x": 11, "y": 28, "wait": 3 }],
+      "followers": 0
+    },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 40, "y": 16.5, "wait": 5, "facing": 90 }, { "level": 0, "x": 40, "y": 12, "wait": 5, "facing": 270 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 36, "y": 6.5, "wait": 2 }, { "level": 0, "x": 30, "y": 6.5, "wait": 2 }],
+      "followers": 0
+    }
+  ],
+  "alarms": [{ "level": 0, "x": 29, "y": 14.5 }],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre l’échantillon", "en": "Take the sample" },
+      "optional": false,
+      "item": "vial",
+      "at": { "level": 0, "x": 41.5, "y": 10 }
+    },
+    {
+      "kind": "destroy",
+      "name": { "fr": "Détruire le concasseur", "en": "Destroy the crusher" },
+      "optional": false,
+      "target": { "level": 0, "x": 23.5, "y": 10, "model": "machine", "turn": 0 }
+    },
+    { "kind": "quiet", "name": { "fr": "Aucune alarme", "en": "No alarm" }, "optional": true }
+  ],
+  "reinforcements": { "entry": { "level": 0, "x": 1, "y": 16.5 }, "count": 3 },
+  "extraction": { "level": 0, "shape": { "x": 45.5, "y": 29, "width": 4, "height": 4 } }
+}

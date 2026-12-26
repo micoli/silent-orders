@@ -1,0 +1,14 @@
+[
+  { "tick": 12, "who": "sapper", "command": { "do": "walk", "to": { "level": 0, "x": 2.35, "y": 25.99 }, "running": false } },
+  { "tick": 69, "who": "sapper", "command": { "do": "walk", "to": { "level": 0, "x": 11.35, "y": 9.42 }, "running": false } },
+  { "tick": 279, "who": "sapper", "command": { "do": "walk", "to": { "level": 0, "x": 24.58, "y": 5.4 }, "running": false } },
+  { "tick": 426, "who": "sapper", "command": { "do": "walk", "to": { "level": 0, "x": 30.46, "y": 6.55 }, "running": false } },
+  { "tick": 493, "who": "sapper", "command": { "do": "walk", "to": { "level": 0, "x": 30.57, "y": 6.96 }, "running": false } },
+  { "tick": 510, "who": "sapper", "command": { "do": "walk", "to": { "level": 0, "x": 29.86, "y": 7.62 }, "running": false } },
+  { "tick": 530, "who": "sapper", "command": { "do": "walk", "to": { "level": 0, "x": 29.02, "y": 9.48 }, "running": false } },
+  { "tick": 559, "who": "sapper", "command": { "do": "charge", "target": { "objective": 0 } } },
+  { "tick": 629, "who": "sapper", "command": { "do": "walk", "to": { "level": 0, "x": 34.63, "y": 8.65 }, "running": false } },
+  { "tick": 1034, "who": "infiltrator", "command": { "do": "walk", "to": { "level": 0, "x": 2.62, "y": 4.99 }, "running": false } },
+  { "tick": 1184, "who": "infiltrator", "command": { "do": "walk", "to": { "level": 0, "x": 2.47, "y": 5.1 }, "running": false } },
+  { "tick": 1393, "who": "sapper", "command": { "do": "walk", "to": { "level": 0, "x": 5.02, "y": 3.87 }, "running": false } }
+]

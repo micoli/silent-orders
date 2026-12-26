@@ -24,6 +24,7 @@
   "include": [
     "src",
     "tools/dev",
+    "tools/missions",
     "tools/pwa",
     "tools/release",
     "vite.config.ts"

@@ -1,0 +1,108 @@
+{
+  "id": "hotel-suite",
+  "name": { "fr": "Suite 21", "en": "Suite 21" },
+  "era": "2020s",
+  "ground": "concrete",
+  "light": "night",
+  "width": 46,
+  "height": 34,
+  "briefing": {
+    "fr": "Le négociateur dort au second et son portable, jamais loin. Trois étages, un ascenseur en panne, une échelle de service.",
+    "en": "The negotiator sleeps on the second floor, his laptop never far. Three floors, a broken lift, a service ladder."
+  },
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 32 } },
+    { "specialist": "spy", "start": { "level": 0, "x": 3.5, "y": 32.5 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "type": "hall", "name": "lobby", "shape": { "x": 14, "y": 12, "width": 11, "height": 9 } },
+        { "type": "bar", "name": "restaurant", "shape": { "x": 25, "y": 12, "width": 9, "height": 9 } },
+        { "type": "kitchen", "name": "kitchen", "shape": { "x": 25, "y": 6, "width": 9, "height": 6 } }
+      ],
+      "surfaces": [{ "kind": "road", "shape": { "x": 0, "y": 26, "width": 46, "height": 4 } }],
+      "doors": [
+        { "from": [18, 21], "to": [21, 21] },
+        { "from": [25, 15], "to": [25, 17] },
+        { "from": [29, 12], "to": [30.5, 12] },
+        { "from": [34, 8], "to": [34, 9.5] },
+        { "from": [14, 14], "to": [14, 15.5] }
+      ],
+      "furniture": [
+        { "model": "black-car", "x": 20, "y": 24, "turn": 1 },
+        { "model": "taxi", "x": 13, "y": 27.3, "turn": 1 },
+        { "model": "car", "x": 32, "y": 28.7, "turn": 1 },
+        { "model": "bus-shelter", "x": 38, "y": 24.7 },
+        { "model": "fountain", "x": 8, "y": 21 },
+        { "model": "planter", "x": 16, "y": 22.8 },
+        { "model": "planter", "x": 24, "y": 22.8 },
+        { "model": "tree", "x": 12, "y": 24 },
+        { "model": "tree", "x": 28, "y": 23 },
+        { "model": "lamppost", "x": 26, "y": 25.4 },
+        { "model": "piano", "x": 32, "y": 19.5 },
+        { "model": "dustbin", "x": 36, "y": 7, "turn": 1 },
+        { "model": "dustbin", "x": 36, "y": 9.5, "turn": 1 },
+        { "model": "traffic-light", "x": 42, "y": 25.4 },
+        { "model": "crosswalk", "x": 40, "y": 28 }
+      ],
+      "scatter": [
+        { "model": "tree", "count": 7 },
+        { "model": "planter", "count": 5 },
+        { "model": "hedge", "count": 4 },
+        { "model": "dustbin", "count": 2 },
+        { "model": "crate", "count": 4 },
+        { "model": "bench", "count": 2 }
+      ]
+    },
+    {
+      "rooms": [
+        { "type": "hall", "name": "first floor", "shape": { "x": 14, "y": 12, "width": 11, "height": 9 }, "floor": "carpet" },
+        { "type": "home", "name": "room 11", "shape": { "x": 25, "y": 12, "width": 9, "height": 4 } },
+        { "type": "home", "name": "room 12", "shape": { "x": 25, "y": 16, "width": 9, "height": 5 } }
+      ],
+      "doors": [{ "from": [25, 13.5], "to": [25, 15] }, { "from": [25, 18], "to": [25, 19.5] }]
+    },
+    {
+      "rooms": [
+        { "type": "salon", "name": "second floor", "shape": { "x": 14, "y": 12, "width": 11, "height": 9 }, "floor": "carpet" },
+        { "type": "salon", "name": "suite 21", "shape": { "x": 25, "y": 12, "width": 9, "height": 9 } }
+      ],
+      "doors": [{ "from": [25, 15], "to": [25, 16.5] }]
+    }
+  ],
+  "links": [
+    { "kind": "stairs", "from": { "level": 0, "x": 15.3, "y": 19.5 }, "to": { "level": 1, "x": 15.3, "y": 15.5 } },
+    { "kind": "stairs", "from": { "level": 1, "x": 17.5, "y": 13.3 }, "to": { "level": 2, "x": 21.5, "y": 13.3 } }
+  ],
+  "guards": [
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 19.5, "y": 22.8, "wait": 0, "facing": 90 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 4, "y": 25, "wait": 2 }, { "level": 0, "x": 43, "y": 25, "wait": 2 }] },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 11.5, "y": 20, "wait": 2 },
+        { "level": 0, "x": 11.5, "y": 4, "wait": 2 },
+        { "level": 0, "x": 36.5, "y": 4, "wait": 2 }
+      ]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 1, "x": 17, "y": 18.5, "wait": 3 }, { "level": 1, "x": 23.5, "y": 14, "wait": 3 }] },
+    { "kind": "sentry", "patrol": [{ "level": 1, "x": 23.8, "y": 19.5, "wait": 0, "facing": 180 }] },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 2, "x": 23, "y": 14.5, "wait": 5, "facing": 180 }, { "level": 2, "x": 23.3, "y": 19, "wait": 5, "facing": 180 }]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 37, "y": 12, "wait": 2 }, { "level": 0, "x": 37, "y": 22, "wait": 2 }] }
+  ],
+  "alarms": [{ "level": 0, "x": 22.5, "y": 21.8 }],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre le portable", "en": "Take the laptop" },
+      "item": "laptop",
+      "at": { "level": 2, "x": 32.8, "y": 13.3 }
+    }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 1, "y": 1, "width": 4.5, "height": 4 } },
+  "walkthrough": [{ "who": "infiltrator", "take": 0 }]
+}

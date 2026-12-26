@@ -1,0 +1,136 @@
+{
+  "format": 1,
+  "id": "impound",
+  "name": { "fr": "La fourrière", "en": "The police pound" },
+  "era": "2020s",
+  "ground": "concrete",
+  "light": "night",
+  "width": 46,
+  "height": 32,
+  "rank": 63,
+  "briefing": {
+    "fr": "Une voiture saisie part demain à la casse, avec ce qui est cousu dans son siège. Le registre dit où ; le gardien dit non.",
+    "en": "A seized car goes to the scrapyard tomorrow, with what is sewn in its seat. The register says where; the guard says no."
+  },
+  "par": 240,
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 30 } },
+    { "specialist": "sapper", "start": { "level": 0, "x": 3.5, "y": 30.5 } }
+  ],
+  "levels": [
+    {
+      "rooms": [{ "name": "guardroom", "shape": { "x": 26, "y": 19, "width": 7, "height": 5 }, "floor": "wood" }],
+      "surfaces": [{ "kind": "road", "shape": { "x": 0, "y": 26, "width": 46, "height": 4 } }],
+      "fences": [
+        { "from": [9, 5], "to": [37, 5] },
+        { "from": [37, 5], "to": [37, 24] },
+        { "from": [37, 24], "to": [9, 24] },
+        { "from": [9, 24], "to": [9, 5] }
+      ],
+      "doors": [{ "from": [20, 24], "to": [24, 24] }, { "from": [27, 19], "to": [28.5, 19] }],
+      "furniture": [
+        { "model": "car", "x": 12, "y": 8.3, "turn": 0 },
+        { "model": "pickup", "x": 12.6, "y": 14.6, "turn": 0 },
+        { "model": "black-car", "x": 15.2, "y": 8.3, "turn": 0 },
+        { "model": "car", "x": 15.799999999999999, "y": 14.6, "turn": 0 },
+        { "model": "taxi", "x": 18.4, "y": 8.3, "turn": 0 },
+        { "model": "black-car", "x": 19, "y": 14.6, "turn": 0 },
+        { "model": "car", "x": 24, "y": 8.3, "turn": 0 },
+        { "model": "taxi", "x": 24.6, "y": 14.6, "turn": 0 },
+        { "model": "van", "x": 27.2, "y": 8.3, "turn": 0 },
+        { "model": "car", "x": 27.8, "y": 14.6, "turn": 0 },
+        { "model": "black-car", "x": 30.4, "y": 8.3, "turn": 0 },
+        { "model": "car", "x": 31, "y": 14.6, "turn": 0 },
+        { "model": "police-car", "x": 14, "y": 21.5, "turn": 1 },
+        { "model": "police-car", "x": 18.8, "y": 27.2, "turn": 1 },
+        { "model": "scrap-heap", "x": 12, "y": 18.4, "turn": 0 },
+        { "model": "tyres", "x": 34.5, "y": 17, "turn": 0 },
+        { "model": "tyres", "x": 34.5, "y": 12, "turn": 1 },
+        { "model": "camera", "x": 10, "y": 23, "turn": 0 },
+        { "model": "camera", "x": 36, "y": 6, "turn": 0 },
+        { "model": "barrier", "x": 22, "y": 25.2, "turn": 0 },
+        { "model": "lamppost", "x": 25.5, "y": 25.3, "turn": 0 },
+        { "model": "tree", "x": 6, "y": 10, "turn": 0 },
+        { "model": "tree", "x": 40, "y": 14, "turn": 0 },
+        { "model": "container", "x": 40, "y": 20, "turn": 1 },
+        { "model": "dustbin", "x": 24.5, "y": 22.5, "turn": 0 },
+        { "model": "board", "x": 30.9, "y": 19.3, "turn": 0 },
+        { "model": "shelf", "x": 32.65, "y": 21.15, "turn": 1 },
+        { "model": "board", "x": 28.75, "y": 23.7, "turn": 2 },
+        { "model": "plant", "x": 30.05, "y": 23.6, "turn": 2 },
+        { "model": "plant", "x": 30.65, "y": 23.6, "turn": 2 },
+        { "model": "plant", "x": 32.2, "y": 23.6, "turn": 2 },
+        { "model": "safe", "x": 26.55, "y": 20.5, "turn": 3 },
+        { "model": "plant", "x": 26.4, "y": 21.35, "turn": 3 },
+        { "model": "board", "x": 26.3, "y": 22.6, "turn": 3 },
+        { "model": "traffic-cone", "x": 34.5, "y": 8.5, "turn": 2 },
+        { "model": "traffic-cone", "x": 2, "y": 13.5, "turn": 0 },
+        { "model": "traffic-cone", "x": 38, "y": 31, "turn": 3 },
+        { "model": "traffic-cone", "x": 4.5, "y": 10.5, "turn": 3 },
+        { "model": "traffic-cone", "x": 41.5, "y": 11, "turn": 1 },
+        { "model": "traffic-cone", "x": 38.5, "y": 4.5, "turn": 2 },
+        { "model": "tyres", "x": 44, "y": 6, "turn": 0 },
+        { "model": "tyres", "x": 1.5, "y": 19.5, "turn": 3 },
+        { "model": "tyres", "x": 43.5, "y": 23.5, "turn": 0 },
+        { "model": "tyres", "x": 45, "y": 10, "turn": 1 },
+        { "model": "tree", "x": 34, "y": 30.5, "turn": 1 },
+        { "model": "tree", "x": 31.5, "y": 3, "turn": 0 },
+        { "model": "tree", "x": 34, "y": 10, "turn": 2 },
+        { "model": "tree", "x": 1, "y": 24.5, "turn": 2 },
+        { "model": "tree", "x": 45, "y": 31, "turn": 3 },
+        { "model": "planter", "x": 3, "y": 2, "turn": 1 },
+        { "model": "planter", "x": 44.5, "y": 17.5, "turn": 1 },
+        { "model": "crate", "x": 20.5, "y": 2.5, "turn": 2 },
+        { "model": "crate", "x": 2.5, "y": 16.5, "turn": 0 },
+        { "model": "crate", "x": 35.5, "y": 19.5, "turn": 0 },
+        { "model": "crate", "x": 38, "y": 2.5, "turn": 2 },
+        { "model": "barrels", "x": 2.5, "y": 8.5, "turn": 0 },
+        { "model": "barrels", "x": 42.5, "y": 9.5, "turn": 0 },
+        { "model": "barrels", "x": 45, "y": 20.5, "turn": 1 }
+      ]
+    }
+  ],
+  "guards": [
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 10.7, "y": 11.5, "wait": 2 }, { "level": 0, "x": 35.3, "y": 11.5, "wait": 2 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 21.3, "y": 22, "wait": 2 }, { "level": 0, "x": 21.3, "y": 7, "wait": 2 }],
+      "followers": 0
+    },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 25, "y": 17.8, "wait": 0, "facing": 180 }], "followers": 0 },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 6.5, "y": 24.5, "wait": 2 }, { "level": 0, "x": 6.5, "y": 3, "wait": 2 }],
+      "followers": 0
+    },
+    {
+      "kind": "officer",
+      "patrol": [
+        { "level": 0, "x": 29.5, "y": 21.5, "wait": 5, "facing": 270 },
+        { "level": 0, "x": 27.5, "y": 17.5, "wait": 5, "facing": 270 }
+      ],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 4, "y": 25, "wait": 2 }, { "level": 0, "x": 42, "y": 25, "wait": 2 }],
+      "followers": 0
+    }
+  ],
+  "alarms": [{ "level": 0, "x": 25, "y": 19.3 }],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Fouiller la voiture saisie", "en": "Search the seized car" },
+      "optional": false,
+      "item": "drive",
+      "at": { "level": 0, "x": 33, "y": 14.5 }
+    },
+    { "kind": "quiet", "name": { "fr": "Aucune alarme", "en": "No alarm" }, "optional": true }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 40.5, "y": 1, "width": 4.5, "height": 4 } }
+}

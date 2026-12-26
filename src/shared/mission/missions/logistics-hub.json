@@ -1,0 +1,176 @@
+{
+  "format": 1,
+  "id": "logistics-hub",
+  "name": { "fr": "Le colis 88-114", "en": "Parcel 88-114" },
+  "era": "2020s",
+  "ground": "concrete",
+  "light": "night",
+  "width": 56,
+  "height": 36,
+  "rank": 76,
+  "briefing": {
+    "fr": "Cent mille colis par nuit, un seul nous intéresse. Il est sur la mezzanine, au rayon des retours.",
+    "en": "A hundred thousand parcels a night, only one matters. It is on the mezzanine, with the returns."
+  },
+  "par": 180,
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 34.5 } },
+    { "specialist": "spy", "start": { "level": 0, "x": 3.5, "y": 35 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "name": "sorting hall", "shape": { "x": 12, "y": 7, "width": 24, "height": 13 }, "floor": "concrete" },
+        { "name": "supervision", "shape": { "x": 36, "y": 9, "width": 8, "height": 8 }, "floor": "carpet" }
+      ],
+      "surfaces": [{ "kind": "road", "shape": { "x": 0, "y": 28, "width": 56, "height": 5 } }],
+      "doors": [
+        { "from": [16, 20], "to": [18.5, 20] },
+        { "from": [22, 20], "to": [24.5, 20] },
+        { "from": [28, 20], "to": [30.5, 20] },
+        { "from": [36, 12], "to": [36, 13.5] },
+        { "from": [12, 10], "to": [12, 11.5] },
+        { "from": [39, 17], "to": [40.5, 17] },
+        { "from": [26, 7], "to": [27.5, 7] }
+      ],
+      "furniture": [
+        { "model": "conveyor", "x": 17, "y": 10, "turn": 0 },
+        { "model": "conveyor", "x": 22.5, "y": 10, "turn": 0 },
+        { "model": "conveyor", "x": 17, "y": 14, "turn": 0 },
+        { "model": "conveyor", "x": 22.5, "y": 14, "turn": 0 },
+        { "model": "conveyor", "x": 28.5, "y": 14, "turn": 0 },
+        { "model": "crate-stack", "x": 14, "y": 17.5, "turn": 0 },
+        { "model": "crate-stack", "x": 20, "y": 17.3, "turn": 0 },
+        { "model": "crate-stack", "x": 31, "y": 9.5, "turn": 0 },
+        { "model": "pallet", "x": 26, "y": 17, "turn": 0 },
+        { "model": "pallet", "x": 31, "y": 11.5, "turn": 0 },
+        { "model": "forklift", "x": 26, "y": 11.5, "turn": 0 },
+        { "model": "truck", "x": 17, "y": 24, "turn": 0 },
+        { "model": "truck", "x": 23, "y": 24, "turn": 0 },
+        { "model": "truck", "x": 29, "y": 24, "turn": 0 },
+        { "model": "van", "x": 35, "y": 23.7, "turn": 0 },
+        { "model": "container", "x": 44, "y": 23, "turn": 1 },
+        { "model": "drone", "x": 46, "y": 12, "turn": 0 },
+        { "model": "parking-bay", "x": 50, "y": 14, "turn": 0 },
+        { "model": "car", "x": 50, "y": 14, "turn": 0 },
+        { "model": "camera", "x": 20.5, "y": 21, "turn": 0 },
+        { "model": "traffic-cone", "x": 20, "y": 27, "turn": 0 },
+        { "model": "traffic-cone", "x": 26, "y": 27, "turn": 0 },
+        { "model": "vending-machine", "x": 45, "y": 18.7, "turn": 0 },
+        { "model": "cabinet", "x": 37, "y": 9.4, "turn": 0 },
+        { "model": "computer-desk", "x": 39.35, "y": 9.55, "turn": 0 },
+        { "model": "shelf", "x": 41.25, "y": 9.35, "turn": 0 },
+        { "model": "cabinet", "x": 43.6, "y": 9.8, "turn": 1 },
+        { "model": "cabinet", "x": 43.6, "y": 14.05, "turn": 1 },
+        { "model": "shelf", "x": 36.35, "y": 15.85, "turn": 3 },
+        { "model": "computer-desk", "x": 38, "y": 13.5, "turn": 3 },
+        { "model": "computer-desk", "x": 40.5, "y": 11.5, "turn": 0 },
+        { "model": "pallet", "x": 4.5, "y": 21.5, "turn": 0 },
+        { "model": "pallet", "x": 49, "y": 34.5, "turn": 1 },
+        { "model": "pallet", "x": 2, "y": 13.5, "turn": 3 },
+        { "model": "pallet", "x": 45.5, "y": 16.5, "turn": 1 },
+        { "model": "pallet", "x": 28, "y": 34, "turn": 3 },
+        { "model": "pallet", "x": 13, "y": 2, "turn": 3 },
+        { "model": "crate", "x": 23, "y": 3, "turn": 1 },
+        { "model": "crate", "x": 21, "y": 3, "turn": 2 },
+        { "model": "crate", "x": 28.5, "y": 1, "turn": 0 },
+        { "model": "crate", "x": 45, "y": 6, "turn": 3 },
+        { "model": "crate", "x": 2, "y": 10.5, "turn": 3 },
+        { "model": "crate", "x": 41.5, "y": 4.5, "turn": 2 },
+        { "model": "crate", "x": 7.5, "y": 14, "turn": 0 },
+        { "model": "tree", "x": 47.5, "y": 6.5, "turn": 3 },
+        { "model": "tree", "x": 9, "y": 20.5, "turn": 0 },
+        { "model": "tree", "x": 53.5, "y": 15.5, "turn": 0 },
+        { "model": "tree", "x": 31.5, "y": 2, "turn": 3 },
+        { "model": "traffic-cone", "x": 43, "y": 35, "turn": 1 },
+        { "model": "traffic-cone", "x": 49.5, "y": 25.5, "turn": 2 },
+        { "model": "traffic-cone", "x": 32.5, "y": 26, "turn": 3 },
+        { "model": "traffic-cone", "x": 55, "y": 27.5, "turn": 0 },
+        { "model": "planter", "x": 44, "y": 2, "turn": 3 },
+        { "model": "planter", "x": 6, "y": 25, "turn": 0 },
+        { "model": "planter", "x": 6, "y": 35, "turn": 0 },
+        { "model": "crate-stack", "x": 9, "y": 3, "turn": 0 },
+        { "model": "crate-stack", "x": 2, "y": 23, "turn": 1 }
+      ]
+    },
+    {
+      "floors": [{ "x": 12, "y": 13, "width": 24, "height": 7 }],
+      "rooms": [{ "name": "returns", "shape": { "x": 28, "y": 7, "width": 8, "height": 6 }, "floor": "concrete" }],
+      "doors": [{ "from": [31, 13], "to": [32.5, 13] }],
+      "furniture": [
+        { "model": "barrels", "x": 29.2, "y": 7.45, "turn": 0 },
+        { "model": "pallet", "x": 35.35, "y": 11.9, "turn": 1 },
+        { "model": "barrels", "x": 28.9, "y": 12.55, "turn": 2 },
+        { "model": "metal-shelf", "x": 28.4, "y": 9.6, "turn": 3 },
+        { "model": "crate-stack", "x": 31, "y": 10.5, "turn": 3 },
+        { "model": "pallet", "x": 15.5, "y": 14.5, "turn": 0 },
+        { "model": "pallet", "x": 15, "y": 17.5, "turn": 1 },
+        { "model": "pallet", "x": 19.5, "y": 14, "turn": 1 },
+        { "model": "pallet", "x": 18.5, "y": 19, "turn": 0 },
+        { "model": "crate", "x": 23.5, "y": 17.5, "turn": 0 },
+        { "model": "crate", "x": 32.5, "y": 16.5, "turn": 2 }
+      ]
+    }
+  ],
+  "links": [
+    { "kind": "stairs", "from": { "level": 0, "x": 34.5, "y": 18.5 }, "to": { "level": 1, "x": 30.5, "y": 18.5 } },
+    { "kind": "ladder", "from": { "level": 0, "x": 10.8, "y": 16 }, "to": { "level": 1, "x": 13.3, "y": 16 } }
+  ],
+  "guards": [
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 13.5, "y": 12, "wait": 2 }, { "level": 0, "x": 34, "y": 12, "wait": 2 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 10, "y": 21.8, "wait": 2 }, { "level": 0, "x": 40, "y": 21.8, "wait": 2 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 10, "y": 24.5, "wait": 2 },
+        { "level": 0, "x": 10, "y": 4.7, "wait": 2 },
+        { "level": 0, "x": 37.5, "y": 4.7, "wait": 2 }
+      ],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 1, "x": 15, "y": 16, "wait": 3 }, { "level": 1, "x": 33.5, "y": 15, "wait": 3 }],
+      "followers": 0
+    },
+    { "kind": "sentry", "patrol": [{ "level": 1, "x": 30, "y": 14.8, "wait": 0, "facing": 90 }], "followers": 0 },
+    {
+      "kind": "officer",
+      "patrol": [
+        { "level": 0, "x": 40, "y": 13, "wait": 5, "facing": 180 },
+        { "level": 0, "x": 37.5, "y": 18.8, "wait": 5, "facing": 180 }
+      ],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 5, "y": 27, "wait": 2 }, { "level": 0, "x": 52, "y": 27, "wait": 2 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 48.5, "y": 8, "wait": 2 }, { "level": 0, "x": 48.5, "y": 24.5, "wait": 2 }],
+      "followers": 0
+    }
+  ],
+  "alarms": [{ "level": 0, "x": 32, "y": 20.9 }],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre le colis", "en": "Take the parcel" },
+      "optional": false,
+      "item": "briefcase",
+      "at": { "level": 1, "x": 34.7, "y": 8.2 }
+    },
+    { "kind": "quiet", "name": { "fr": "Aucune alarme", "en": "No alarm" }, "optional": true }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 1, "y": 1, "width": 4.5, "height": 4.5 } }
+}

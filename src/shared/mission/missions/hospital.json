@@ -1,0 +1,169 @@
+{
+  "format": 1,
+  "id": "hospital",
+  "name": { "fr": "L’hôpital Saint-Luc", "en": "St Luke’s hospital" },
+  "era": "2020s",
+  "ground": "concrete",
+  "light": "dusk",
+  "width": 48,
+  "height": 34,
+  "rank": 38,
+  "briefing": {
+    "fr": "Un lanceur d’alerte est soigné sous bonne garde. Passe le voir, puis prends l’échantillon que le laboratoire veut perdre.",
+    "en": "A whistleblower is treated under close guard. See him, then take the sample the laboratory wants to lose."
+  },
+  "par": 150,
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 32 } },
+    { "specialist": "spy", "start": { "level": 0, "x": 3.5, "y": 32.5 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "name": "emergency", "shape": { "x": 16, "y": 12, "width": 12, "height": 8 }, "floor": "tile" },
+        { "name": "ward", "shape": { "x": 28, "y": 12, "width": 10, "height": 8 }, "floor": "tile" },
+        { "name": "laboratory", "shape": { "x": 28, "y": 5, "width": 10, "height": 7 }, "floor": "tile" },
+        { "name": "intensive care", "shape": { "x": 16, "y": 5, "width": 12, "height": 7 }, "floor": "tile" }
+      ],
+      "surfaces": [
+        { "kind": "road", "shape": { "x": 0, "y": 26, "width": 48, "height": 4 } },
+        { "kind": "tile", "shape": { "x": 17, "y": 20, "width": 10, "height": 6 } }
+      ],
+      "doors": [
+        { "from": [20, 20], "to": [23, 20] },
+        { "from": [28, 15], "to": [28, 16.5] },
+        { "from": [28, 8], "to": [28, 9.5] },
+        { "from": [24, 12], "to": [25.5, 12] },
+        { "from": [33, 12], "to": [34.5, 12] },
+        { "from": [38, 15], "to": [38, 16.5] },
+        { "from": [16, 8], "to": [16, 9.5] }
+      ],
+      "furniture": [
+        { "model": "ambulance", "x": 13, "y": 22, "turn": 1 },
+        { "model": "ambulance", "x": 34, "y": 23, "turn": 0 },
+        { "model": "fire-truck", "x": 40, "y": 27.4, "turn": 1 },
+        { "model": "helipad", "x": 8, "y": 12, "turn": 0 },
+        { "model": "helicopter", "x": 8, "y": 11.8, "turn": 0 },
+        { "model": "bus-shelter", "x": 6, "y": 24.7, "turn": 0 },
+        { "model": "vending-machine", "x": 27.4, "y": 13.2, "turn": 1 },
+        { "model": "hospital-bed", "x": 20, "y": 14.5, "turn": 0 },
+        { "model": "planter", "x": 18, "y": 24, "turn": 0 },
+        { "model": "planter", "x": 26, "y": 24, "turn": 0 },
+        { "model": "traffic-light", "x": 30, "y": 25.5, "turn": 0 },
+        { "model": "crosswalk", "x": 32, "y": 28, "turn": 0 },
+        { "model": "hedge", "x": 41, "y": 10, "turn": 1 },
+        { "model": "hedge", "x": 41, "y": 14, "turn": 1 },
+        { "model": "camera", "x": 27.5, "y": 21, "turn": 0 },
+        { "model": "bench", "x": 17.25, "y": 12.4, "turn": 0 },
+        { "model": "sofa", "x": 19.2, "y": 12.55, "turn": 0 },
+        { "model": "armchair", "x": 20.65, "y": 12.55, "turn": 0 },
+        { "model": "sofa", "x": 17.3, "y": 19.45, "turn": 2 },
+        { "model": "armchair", "x": 26.4, "y": 19.45, "turn": 2 },
+        { "model": "armchair", "x": 16.55, "y": 14.95, "turn": 3 },
+        { "model": "planter", "x": 23, "y": 15.5, "turn": 3 },
+        { "model": "planter", "x": 20.5, "y": 17, "turn": 0 },
+        { "model": "lockers", "x": 29.7, "y": 12.4, "turn": 0 },
+        { "model": "plant", "x": 37.45, "y": 12.4, "turn": 0 },
+        { "model": "lockers", "x": 29.45, "y": 19.6, "turn": 2 },
+        { "model": "cabinet", "x": 30.75, "y": 19.6, "turn": 2 },
+        { "model": "plant", "x": 31.55, "y": 19.6, "turn": 2 },
+        { "model": "plant", "x": 32.2, "y": 19.6, "turn": 2 },
+        { "model": "lockers", "x": 36.25, "y": 19.6, "turn": 2 },
+        { "model": "hospital-bed", "x": 32.5, "y": 16, "turn": 1 },
+        { "model": "hospital-bed", "x": 30, "y": 16, "turn": 3 },
+        { "model": "gas-bottles", "x": 28.95, "y": 5.3, "turn": 0 },
+        { "model": "gas-bottles", "x": 29.85, "y": 5.3, "turn": 0 },
+        { "model": "cabinet", "x": 30.85, "y": 5.4, "turn": 0 },
+        { "model": "servers", "x": 32.65, "y": 5.6, "turn": 0 },
+        { "model": "gas-bottles", "x": 37.7, "y": 8.6, "turn": 1 },
+        { "model": "workbench", "x": 34.5, "y": 8, "turn": 1 },
+        { "model": "lockers", "x": 17.3, "y": 5.4, "turn": 0 },
+        { "model": "hospital-bed", "x": 20.15, "y": 5.6, "turn": 0 },
+        { "model": "cabinet", "x": 21.75, "y": 5.4, "turn": 0 },
+        { "model": "plant", "x": 23.45, "y": 5.4, "turn": 0 },
+        { "model": "lockers", "x": 24.6, "y": 5.4, "turn": 0 },
+        { "model": "hospital-bed", "x": 20, "y": 10, "turn": 0 },
+        { "model": "hospital-bed", "x": 22.5, "y": 8, "turn": 2 },
+        { "model": "planter", "x": 29.5, "y": 22, "turn": 0 },
+        { "model": "planter", "x": 39, "y": 31.5, "turn": 1 },
+        { "model": "planter", "x": 1.5, "y": 17.5, "turn": 3 },
+        { "model": "planter", "x": 2.5, "y": 21, "turn": 3 },
+        { "model": "planter", "x": 44, "y": 15.5, "turn": 3 },
+        { "model": "planter", "x": 19.5, "y": 33, "turn": 2 },
+        { "model": "tree", "x": 38, "y": 22.5, "turn": 1 },
+        { "model": "tree", "x": 9.5, "y": 8.5, "turn": 0 },
+        { "model": "tree", "x": 10.5, "y": 5, "turn": 3 },
+        { "model": "tree", "x": 9.5, "y": 16, "turn": 2 },
+        { "model": "tree", "x": 7.5, "y": 22.5, "turn": 3 },
+        { "model": "tree", "x": 47, "y": 22.5, "turn": 3 },
+        { "model": "tree", "x": 46, "y": 16, "turn": 3 },
+        { "model": "bench", "x": 46.5, "y": 13, "turn": 2 },
+        { "model": "bench", "x": 8.5, "y": 19, "turn": 1 },
+        { "model": "bench", "x": 9, "y": 1.5, "turn": 1 },
+        { "model": "hedge", "x": 25.5, "y": 1.5, "turn": 0 },
+        { "model": "hedge", "x": 13.5, "y": 33, "turn": 0 },
+        { "model": "hedge", "x": 44.5, "y": 6, "turn": 3 },
+        { "model": "crate", "x": 7.5, "y": 31, "turn": 2 },
+        { "model": "crate", "x": 42, "y": 1.5, "turn": 0 },
+        { "model": "crate", "x": 46.5, "y": 2.5, "turn": 1 },
+        { "model": "dustbin", "x": 1.5, "y": 5, "turn": 1 },
+        { "model": "dustbin", "x": 34.5, "y": 31, "turn": 2 }
+      ]
+    }
+  ],
+  "guards": [
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 21.5, "y": 21.5, "wait": 0, "facing": 90 }], "followers": 0 },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 3.5, "y": 25, "wait": 2 }, { "level": 0, "x": 44, "y": 25, "wait": 2 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 13.5, "y": 18.5, "wait": 2 },
+        { "level": 0, "x": 13.5, "y": 3, "wait": 2 },
+        { "level": 0, "x": 40, "y": 3, "wait": 2 }
+      ],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 18, "y": 17.8, "wait": 2 }, { "level": 0, "x": 26.5, "y": 17.8, "wait": 2 }],
+      "followers": 0
+    },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 26, "y": 10.5, "wait": 0, "facing": 90 }], "followers": 0 },
+    {
+      "kind": "officer",
+      "patrol": [
+        { "level": 0, "x": 36, "y": 17.8, "wait": 5, "facing": 180 },
+        { "level": 0, "x": 33.5, "y": 10, "wait": 5, "facing": 180 }
+      ],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 40.5, "y": 20, "wait": 2 }, { "level": 0, "x": 40.5, "y": 5, "wait": 2 }],
+      "followers": 0
+    }
+  ],
+  "alarms": [{ "level": 0, "x": 24.5, "y": 21 }],
+  "objectives": [
+    {
+      "kind": "reach",
+      "name": { "fr": "Voir le témoin", "en": "See the witness" },
+      "optional": false,
+      "level": 0,
+      "shape": { "x": 16.5, "y": 5.5, "width": 5, "height": 3 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre l’échantillon", "en": "Take the sample" },
+      "optional": false,
+      "item": "vial",
+      "at": { "level": 0, "x": 36.7, "y": 6.2 }
+    },
+    { "kind": "quiet", "name": { "fr": "Aucune alarme", "en": "No alarm" }, "optional": true }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 43, "y": 30.3, "width": 4.5, "height": 3.2 } }
+}
