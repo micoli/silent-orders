@@ -1,5 +1,6 @@
+import { chosenExtra } from '../game/extraChoice'
 import { medalsWon } from '../game/medalBox'
-import { readTree } from '../game/saves'
+import { gameOf, readTree } from '../game/saves'
 import { language, texts } from '../i18n/texts'
 import { currentRelease, operationOf } from '../releases/release'
 import { MISSIONS } from '../shared/mission/missions'
@@ -16,7 +17,7 @@ interface Props {
 }
 
 export const Title = ({ onPlay, onOperations, onTogether, onNews, onInstall }: Props) => {
-  const kept = MISSIONS.findLast(({ id }) => readTree(id).current !== null)
+  const kept = MISSIONS.findLast((json) => readTree(gameOf(json.id, chosenExtra(json))).current !== null)
   const next = kept ?? MISSIONS.find(({ id }) => !medalsWon(id)) ?? MISSIONS[0]!
   return (
     <div className="title">

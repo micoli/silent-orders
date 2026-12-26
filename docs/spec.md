@@ -78,6 +78,10 @@ Kept in a single rules file and tuned by playing.
 | Noise, walk / run / cry of a tied guard / rifle of the marksman / pistol | 2 (nothing in between) / 5 / 10 / 10 / 15 cells |
 | Officer exposing the spy | 4 cells, 2 s |
 
+## Extra specialist
+
+Before a mission, the players may take along one specialist it does not call for, and only one. They start beside the team, with the usual supplies, and must be extracted like everyone else. Missions, medals and recorded games are designed for the team alone. Alone, the choice is made in the file of the mission and remembered on the device, and each team has a tree of saves of its own; together, the host chooses in the lobby. The demonstration always shows the team of the mission.
+
 ## Playing together
 
 - The team shares everything it sees. The map is known from the start; guards are discovered within 16 cells, then stay in sight at any distance while nothing hides them; guards out of sight are still followed for 20 s, then show only their last known position, a plain blue figure which fades away in 4 s; bodies stay.

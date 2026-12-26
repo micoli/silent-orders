@@ -2,12 +2,12 @@ import { useState } from 'react'
 import { keepTree, readTree } from '../game/saves'
 import { outlineOf, removeSave, renameSave, type SaveTree } from '../shared/world/saveTree'
 
-// The saves of a mission that is not being played.
-export const useKeptSaves = (mission: string) => {
+// The saves of a game that is not being played.
+export const useKeptSaves = (game: string) => {
   const [, setChanges] = useState(0)
-  const tree = readTree(mission)
+  const tree = readTree(game)
   const keep = (next: SaveTree) => {
-    keepTree(mission, next)
+    keepTree(game, next)
     setChanges((changes) => changes + 1)
   }
   return {

@@ -4,6 +4,8 @@ A mission always has the same team whatever the number of players: alone, a play
 
 Movement is by clicking, unlike the direct keyboard control of Masquerader, because one player must lead several specialists.
 
+Since then, players may add one specialist of their choice. The mission is still designed and proved for its own team, so they are never needed.
+
 ## Considered Options
 
 - One specialist per player, even alone: every mission would have to be winnable by each of the six.

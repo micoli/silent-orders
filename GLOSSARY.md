@@ -19,8 +19,12 @@ One of the six members of the team, each with abilities no other has. A speciali
 _Avoid_: Commando, class, hero, unit
 
 **Team**:
-The two to six specialists a mission calls for, shared among its players.
+The two to six specialists a mission calls for, and the extra one if any, shared among its players.
 _Avoid_: Squad, party
+
+**Extra specialist**:
+One specialist the players may add to the team, among those the mission does not call for. The mission can be won without them.
+_Avoid_: Reinforcement, bonus, seventh
 
 **Guard**:
 An enemy driven by the game.

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { chosenExtra } from '../game/extraChoice'
 import { newCode, showCode } from '../net/identity'
 import type { Arrival } from '../net/protocol'
 import type { OpenRoom } from '../net/rooms'
@@ -53,7 +54,16 @@ export const App = () => {
     setMission(missionById(id) ?? null)
   }
 
-  if (mission) return <SoloGame json={mission} shown={shown} introduced={!isTrying} onQuit={() => setMission(null)} />
+  if (mission)
+    return (
+      <SoloGame
+        json={mission}
+        extra={isTrying ? null : chosenExtra(mission)}
+        shown={shown}
+        introduced={!isTrying}
+        onQuit={() => setMission(null)}
+      />
+    )
   return (
     <Home
       onAlone={(id) => open(id, false)}

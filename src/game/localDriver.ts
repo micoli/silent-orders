@@ -25,8 +25,12 @@ export class LocalDriver implements Driver {
   private owed = 0
   private tree: SaveTree
 
-  constructor(private readonly mission: Mission) {
-    this.tree = readTree(mission.id)
+  constructor(
+    mission: Mission,
+    // What its saves are kept under.
+    private readonly game = mission.id,
+  ) {
+    this.tree = readTree(game)
     const saved = stateToResume(this.tree)
     this.world = saved ? World.restore(mission, saved) : new World(mission)
     this.before = bodiesOf(this.world)
@@ -105,6 +109,6 @@ export class LocalDriver implements Driver {
   // Goes on with the tree even when this device cannot store it.
   private keep(tree: SaveTree): boolean {
     this.tree = tree
-    return keepTree(this.mission.id, tree)
+    return keepTree(this.game, tree)
   }
 }

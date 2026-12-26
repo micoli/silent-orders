@@ -1,6 +1,8 @@
 import { useState } from 'react'
+import { chosenExtra, keepExtra } from '../game/extraChoice'
 import { LESSONS } from '../game/lesson'
 import { medalsWon } from '../game/medalBox'
+import { gameOf } from '../game/saves'
 import { texts } from '../i18n/texts'
 import { MISSIONS, missionById } from '../shared/mission/missions'
 import { BackButton } from './BackButton'
@@ -19,8 +21,11 @@ export const Operations = ({ onPlay, onShow, onBack }: Props) => {
   const [chosen, setChosen] = useState(() => (MISSIONS.find(({ id }) => !medalsWon(id)) ?? MISSIONS[0]!).id)
   // On a small screen, the file covers the list once a mission is picked.
   const [open, setOpen] = useState(false)
+  const mission = missionById(chosen)!
+  const [, setExtras] = useState(0)
+  const extra = chosenExtra(mission)
   const [browsing, setBrowsing] = useState(false)
-  const { saves, choose, rename, remove } = useKeptSaves(chosen)
+  const { saves, choose, rename, remove } = useKeptSaves(gameOf(chosen, extra))
   return (
     <div className={`screen operations ${open ? 'open' : ''}`}>
       <header>
@@ -34,7 +39,15 @@ export const Operations = ({ onPlay, onShow, onBack }: Props) => {
           setOpen(true)
         }}
       />
-      <Dossier key={chosen} mission={missionById(chosen)!}>
+      <Dossier
+        key={chosen}
+        mission={mission}
+        extra={extra}
+        onExtra={(kind) => {
+          keepExtra(chosen, kind)
+          setExtras((changes) => changes + 1)
+        }}
+      >
         <button className="main" onClick={() => onPlay(chosen)}>
           {saves.current !== null ? texts.resumeMission : texts.launchMission}
         </button>
@@ -43,7 +56,7 @@ export const Operations = ({ onPlay, onShow, onBack }: Props) => {
       </Dossier>
       {browsing && (
         <SavesPanel
-          mission={missionById(chosen)!}
+          mission={mission}
           saves={saves}
           onLoad={(save) => {
             choose(save)
