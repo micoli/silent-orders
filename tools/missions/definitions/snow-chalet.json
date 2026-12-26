@@ -1,0 +1,122 @@
+{
+  "id": "snow-chalet",
+  "name": { "fr": "Le chalet sous la neige", "en": "The snowbound chalet" },
+  "era": "2020s",
+  "ground": "snow",
+  "light": "night",
+  "width": 52,
+  "height": 36,
+  "briefing": {
+    "fr": "Un milliard en monnaie virtuelle tient dans un carnet : vingt-quatre mots, écrits à la main. Son propriétaire se méfie de tout, sauf de ses caméras. Coupez-lui la parabole avant de partir : il mettra des heures à prévenir quelqu’un.",
+    "en": "A billion in virtual money fits in one notebook: twenty-four words, written by hand. Its owner trusts nobody, only his cameras. Blow up his dish before you go, and he will need hours to tell anyone."
+  },
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 3 } },
+    { "specialist": "sapper", "start": { "level": 0, "x": 2, "y": 5 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "type": "salon", "name": "living room", "shape": { "x": 24, "y": 5, "width": 10, "height": 10 } },
+        { "type": "office", "name": "study", "shape": { "x": 34, "y": 5, "width": 8, "height": 6 } },
+        { "type": "kitchen", "name": "kitchen", "shape": { "x": 34, "y": 11, "width": 8, "height": 4 } },
+        { "type": "workshop", "name": "garage", "shape": { "x": 16, "y": 18, "width": 7, "height": 6 } }
+      ],
+      "surfaces": [
+        { "kind": "road", "shape": { "x": 8, "y": 0, "width": 5, "height": 31 } },
+        { "kind": "road", "shape": { "x": 13, "y": 26, "width": 39, "height": 5 } }
+      ],
+      "fences": [{ "ring": { "x": 33, "y": 18, "width": 12, "height": 6.5 } }],
+      "doors": [
+        { "from": [28, 15], "to": [30, 15] },
+        { "from": [34, 7], "to": [34, 8.5] },
+        { "from": [34, 12], "to": [34, 13.5] },
+        { "from": [42, 7.5], "to": [42, 9] },
+        { "from": [16, 20], "to": [16, 22] },
+        { "from": [23, 20], "to": [23, 21.5] },
+        { "from": [33, 20.5], "to": [33, 22] }
+      ],
+      "furniture": [
+        { "model": "helipad", "x": 18, "y": 9 },
+        { "model": "helicopter", "x": 18, "y": 9 },
+        { "model": "logs", "x": 26, "y": 17.5 },
+        { "model": "generator", "x": 43, "y": 23.3 },
+        { "model": "black-car", "x": 26, "y": 21.5 }
+      ],
+      "scatter": [
+        { "model": "snowy-pine", "count": 26 },
+        { "model": "snowdrift", "count": 10 },
+        { "model": "logs", "count": 4 },
+        { "model": "big-rock", "count": 3 },
+        { "model": "lamppost", "count": 3 }
+      ]
+    }
+  ],
+  "guards": [
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 29, "y": 16.3, "facing": 0 }] },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 22.5, "y": 3, "wait": 3 },
+        { "level": 0, "x": 22.5, "y": 16.5, "wait": 2 },
+        { "level": 0, "x": 46.5, "y": 16.5, "wait": 3 },
+        { "level": 0, "x": 46.5, "y": 3, "wait": 2 }
+      ]
+    },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 28, "y": 10, "wait": 9, "facing": 90 }, { "level": 0, "x": 37, "y": 8, "wait": 5, "facing": 0 }]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 31.5, "y": 24.5, "wait": 4, "facing": 0 },
+        { "level": 0, "x": 31.5, "y": 18.5, "wait": 4, "facing": 180 }
+      ]
+    }
+  ],
+  "vehicles": [
+    {
+      "model": "jeep",
+      "patrol": [
+        { "level": 0, "x": 10.5, "y": 4, "wait": 5 },
+        { "level": 0, "x": 10.5, "y": 28.5 },
+        { "level": 0, "x": 48, "y": 28.5, "wait": 5 },
+        { "level": 0, "x": 10.5, "y": 28.5 }
+      ],
+      "crew": [{}, { "facing": 80 }, { "facing": -140 }]
+    }
+  ],
+  "cameras": [
+    { "level": 0, "x": 24, "y": 9, "facing": 180, "sweep": 110 },
+    { "level": 0, "x": 42, "y": 10.5, "facing": 0, "sweep": 120 },
+    { "level": 0, "x": 44.3, "y": 18.7, "facing": 135, "sweep": 90 }
+  ],
+  "drones": [
+    {
+      "patrol": [
+        { "level": 0, "x": 17, "y": 14, "wait": 7 },
+        { "level": 0, "x": 26, "y": 27, "wait": 2 },
+        { "level": 0, "x": 49, "y": 21, "wait": 3 },
+        { "level": 0, "x": 28, "y": 23, "wait": 2 }
+      ]
+    }
+  ],
+  "alarms": [{ "level": 0, "x": 31.5, "y": 16 }],
+  "reinforcements": { "count": 3, "entry": { "level": 0, "x": 50, "y": 28.5 } },
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre le carnet dans le bureau", "en": "Take the notebook from the study" },
+      "item": "codebook",
+      "at": { "level": 0, "x": 40.5, "y": 6.5 }
+    },
+    {
+      "kind": "destroy",
+      "name": { "fr": "Détruire la parabole", "en": "Destroy the satellite dish" },
+      "target": { "level": 0, "x": 39, "y": 21, "model": "satellite-dish", "turn": 0 }
+    }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 46.5, "y": 31.5, "width": 5, "height": 4 } },
+  "walkthrough": [{ "who": "infiltrator", "take": 0 }, { "who": "sapper", "charge": 1 }]
+}

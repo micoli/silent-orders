@@ -1,0 +1,203 @@
+{
+  "format": 1,
+  "id": "snow-chalet",
+  "name": { "fr": "Le chalet sous la neige", "en": "The snowbound chalet" },
+  "era": "2020s",
+  "ground": "snow",
+  "light": "night",
+  "width": 52,
+  "height": 36,
+  "rank": 107,
+  "briefing": {
+    "fr": "Un milliard en monnaie virtuelle tient dans un carnet : vingt-quatre mots, écrits à la main. Son propriétaire se méfie de tout, sauf de ses caméras. Coupez-lui la parabole avant de partir : il mettra des heures à prévenir quelqu’un.",
+    "en": "A billion in virtual money fits in one notebook: twenty-four words, written by hand. Its owner trusts nobody, only his cameras. Blow up his dish before you go, and he will need hours to tell anyone."
+  },
+  "par": 360,
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 3 } },
+    { "specialist": "sapper", "start": { "level": 0, "x": 2, "y": 5 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "name": "living room", "shape": { "x": 24, "y": 5, "width": 10, "height": 10 }, "floor": "carpet" },
+        { "name": "study", "shape": { "x": 34, "y": 5, "width": 8, "height": 6 }, "floor": "wood" },
+        { "name": "kitchen", "shape": { "x": 34, "y": 11, "width": 8, "height": 4 }, "floor": "tile" },
+        { "name": "garage", "shape": { "x": 16, "y": 18, "width": 7, "height": 6 }, "floor": "concrete" }
+      ],
+      "surfaces": [
+        { "kind": "road", "shape": { "x": 8, "y": 0, "width": 5, "height": 31 } },
+        { "kind": "road", "shape": { "x": 13, "y": 26, "width": 39, "height": 5 } }
+      ],
+      "fences": [
+        { "from": [33, 18], "to": [45, 18] },
+        { "from": [45, 18], "to": [45, 24.5] },
+        { "from": [45, 24.5], "to": [33, 24.5] },
+        { "from": [33, 24.5], "to": [33, 18] }
+      ],
+      "doors": [
+        { "from": [28, 15], "to": [30, 15] },
+        { "from": [34, 7], "to": [34, 8.5] },
+        { "from": [34, 12], "to": [34, 13.5] },
+        { "from": [42, 7.5], "to": [42, 9] },
+        { "from": [16, 20], "to": [16, 22] },
+        { "from": [23, 20], "to": [23, 21.5] },
+        { "from": [33, 20.5], "to": [33, 22] }
+      ],
+      "furniture": [
+        { "model": "helipad", "x": 18, "y": 9, "turn": 0 },
+        { "model": "helicopter", "x": 18, "y": 9, "turn": 0 },
+        { "model": "logs", "x": 26, "y": 17.5, "turn": 0 },
+        { "model": "generator", "x": 43, "y": 23.3, "turn": 0 },
+        { "model": "black-car", "x": 26, "y": 21.5, "turn": 0 },
+        { "model": "shelf", "x": 25.35, "y": 5.35, "turn": 0 },
+        { "model": "sofa", "x": 27.35, "y": 5.55, "turn": 0 },
+        { "model": "cabinet", "x": 28.9, "y": 5.4, "turn": 0 },
+        { "model": "armchair", "x": 29.85, "y": 5.55, "turn": 0 },
+        { "model": "sofa", "x": 32.2, "y": 5.55, "turn": 0 },
+        { "model": "plant", "x": 33.55, "y": 5.4, "turn": 0 },
+        { "model": "plant", "x": 24.85, "y": 14.6, "turn": 2 },
+        { "model": "armchair", "x": 26.15, "y": 14.45, "turn": 2 },
+        { "model": "plant", "x": 31.3, "y": 14.6, "turn": 2 },
+        { "model": "cabinet", "x": 24.4, "y": 9.75, "turn": 3 },
+        { "model": "shelf", "x": 24.35, "y": 11.25, "turn": 3 },
+        { "model": "plant", "x": 24.4, "y": 12.6, "turn": 3 },
+        { "model": "armchair", "x": 29, "y": 12, "turn": 2 },
+        { "model": "armchair", "x": 31, "y": 8, "turn": 1 },
+        { "model": "armchair", "x": 26.5, "y": 12.5, "turn": 3 },
+        { "model": "armchair", "x": 27, "y": 8, "turn": 1 },
+        { "model": "safe", "x": 35.85, "y": 5.55, "turn": 0 },
+        { "model": "lockers", "x": 37.15, "y": 5.4, "turn": 0 },
+        { "model": "lockers", "x": 36.65, "y": 10.6, "turn": 2 },
+        { "model": "cabinet", "x": 38.9, "y": 10.6, "turn": 2 },
+        { "model": "barrels", "x": 41.55, "y": 12.15, "turn": 1 },
+        { "model": "metal-shelf", "x": 41.6, "y": 13.85, "turn": 1 },
+        { "model": "metal-shelf", "x": 35.65, "y": 14.6, "turn": 2 },
+        { "model": "barrels", "x": 38.2, "y": 14.55, "turn": 2 },
+        { "model": "machine", "x": 20.25, "y": 18.7, "turn": 0 },
+        { "model": "gas-bottles", "x": 17.3, "y": 23.7, "turn": 2 },
+        { "model": "metal-shelf", "x": 19.65, "y": 23.6, "turn": 2 },
+        { "model": "gas-bottles", "x": 21.15, "y": 23.7, "turn": 2 },
+        { "model": "workbench", "x": 19.5, "y": 21, "turn": 2 },
+        { "model": "snowy-pine", "x": 47.5, "y": 23.5, "turn": 1 },
+        { "model": "snowy-pine", "x": 2, "y": 24.5, "turn": 2 },
+        { "model": "snowy-pine", "x": 14, "y": 17, "turn": 3 },
+        { "model": "snowy-pine", "x": 50.5, "y": 19.5, "turn": 1 },
+        { "model": "snowy-pine", "x": 48, "y": 15.5, "turn": 2 },
+        { "model": "snowy-pine", "x": 8.5, "y": 33.5, "turn": 0 },
+        { "model": "snowy-pine", "x": 19, "y": 13.5, "turn": 0 },
+        { "model": "snowy-pine", "x": 4, "y": 4.5, "turn": 1 },
+        { "model": "snowy-pine", "x": 17, "y": 4, "turn": 0 },
+        { "model": "snowy-pine", "x": 14, "y": 25, "turn": 2 },
+        { "model": "snowy-pine", "x": 51, "y": 17.5, "turn": 0 },
+        { "model": "snowy-pine", "x": 1.5, "y": 1.5, "turn": 3 },
+        { "model": "snowy-pine", "x": 43.5, "y": 20, "turn": 3 },
+        { "model": "snowy-pine", "x": 2, "y": 32.5, "turn": 0 },
+        { "model": "snowy-pine", "x": 15, "y": 34.5, "turn": 2 },
+        { "model": "snowy-pine", "x": 44.5, "y": 13.5, "turn": 0 },
+        { "model": "snowy-pine", "x": 4.5, "y": 1, "turn": 2 },
+        { "model": "snowy-pine", "x": 6, "y": 28, "turn": 2 },
+        { "model": "snowy-pine", "x": 5.5, "y": 16.5, "turn": 3 },
+        { "model": "snowy-pine", "x": 6, "y": 33, "turn": 3 },
+        { "model": "snowy-pine", "x": 3.5, "y": 35, "turn": 2 },
+        { "model": "snowy-pine", "x": 51, "y": 15.5, "turn": 1 },
+        { "model": "snowy-pine", "x": 3, "y": 17, "turn": 0 },
+        { "model": "snowy-pine", "x": 15, "y": 12, "turn": 0 },
+        { "model": "snowy-pine", "x": 50, "y": 23, "turn": 2 },
+        { "model": "snowy-pine", "x": 15.5, "y": 14, "turn": 3 },
+        { "model": "snowdrift", "x": 20.5, "y": 32.5, "turn": 1 },
+        { "model": "snowdrift", "x": 35, "y": 33.5, "turn": 2 },
+        { "model": "snowdrift", "x": 11.5, "y": 32.5, "turn": 2 },
+        { "model": "snowdrift", "x": 27.5, "y": 32, "turn": 2 },
+        { "model": "snowdrift", "x": 5.5, "y": 12, "turn": 1 },
+        { "model": "snowdrift", "x": 50, "y": 4.5, "turn": 0 },
+        { "model": "snowdrift", "x": 2, "y": 22, "turn": 2 },
+        { "model": "snowdrift", "x": 43, "y": 33.5, "turn": 1 },
+        { "model": "snowdrift", "x": 21, "y": 2.5, "turn": 3 },
+        { "model": "snowdrift", "x": 6.5, "y": 24.5, "turn": 1 },
+        { "model": "logs", "x": 15.5, "y": 32, "turn": 1 },
+        { "model": "logs", "x": 39.5, "y": 1, "turn": 0 },
+        { "model": "logs", "x": 5, "y": 7.5, "turn": 1 },
+        { "model": "logs", "x": 25.5, "y": 34.5, "turn": 2 },
+        { "model": "big-rock", "x": 50.5, "y": 7.5, "turn": 1 },
+        { "model": "big-rock", "x": 39, "y": 34, "turn": 2 },
+        { "model": "big-rock", "x": 6.5, "y": 20.5, "turn": 2 },
+        { "model": "lamppost", "x": 45.5, "y": 15.5, "turn": 3 },
+        { "model": "lamppost", "x": 50, "y": 2.5, "turn": 3 },
+        { "model": "lamppost", "x": 22.5, "y": 33.5, "turn": 3 }
+      ]
+    }
+  ],
+  "guards": [
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 29, "y": 16.3, "wait": 0, "facing": 0 }], "followers": 0 },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 22.5, "y": 3, "wait": 3 },
+        { "level": 0, "x": 22.5, "y": 16.5, "wait": 2 },
+        { "level": 0, "x": 46.5, "y": 16.5, "wait": 3 },
+        { "level": 0, "x": 46.5, "y": 3, "wait": 2 }
+      ],
+      "followers": 0
+    },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 28, "y": 10, "wait": 9, "facing": 90 }, { "level": 0, "x": 37, "y": 8, "wait": 5, "facing": 0 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 31.5, "y": 24.5, "wait": 4, "facing": 0 },
+        { "level": 0, "x": 31.5, "y": 18.5, "wait": 4, "facing": 180 }
+      ],
+      "followers": 0
+    }
+  ],
+  "cameras": [
+    { "level": 0, "x": 23.8, "y": 9, "facing": 180, "sweep": 110 },
+    { "level": 0, "x": 42.2, "y": 10.5, "facing": 0, "sweep": 120 },
+    { "level": 0, "x": 44.3, "y": 18.7, "facing": 135, "sweep": 90 }
+  ],
+  "drones": [
+    {
+      "patrol": [
+        { "level": 0, "x": 17, "y": 14, "wait": 7 },
+        { "level": 0, "x": 26, "y": 27, "wait": 2 },
+        { "level": 0, "x": 49, "y": 21, "wait": 3 },
+        { "level": 0, "x": 28, "y": 23, "wait": 2 }
+      ]
+    }
+  ],
+  "vehicles": [
+    {
+      "model": "jeep",
+      "patrol": [
+        { "level": 0, "x": 10.5, "y": 4, "wait": 5 },
+        { "level": 0, "x": 10.5, "y": 28.5, "wait": 0 },
+        { "level": 0, "x": 48, "y": 28.5, "wait": 5 },
+        { "level": 0, "x": 10.5, "y": 28.5, "wait": 0 }
+      ],
+      "crew": [{ "kind": "patroller", "facing": 0 }, { "kind": "patroller", "facing": 80 }, { "kind": "patroller", "facing": -140 }]
+    }
+  ],
+  "alarms": [{ "level": 0, "x": 31.5, "y": 16 }],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre le carnet dans le bureau", "en": "Take the notebook from the study" },
+      "optional": false,
+      "item": "codebook",
+      "at": { "level": 0, "x": 40.5, "y": 6.5 }
+    },
+    {
+      "kind": "destroy",
+      "name": { "fr": "Détruire la parabole", "en": "Destroy the satellite dish" },
+      "optional": false,
+      "target": { "level": 0, "x": 39, "y": 21, "model": "satellite-dish", "turn": 0 }
+    },
+    { "kind": "quiet", "name": { "fr": "Aucune alarme", "en": "No alarm" }, "optional": true }
+  ],
+  "reinforcements": { "entry": { "level": 0, "x": 50, "y": 28.5 }, "count": 3 },
+  "extraction": { "level": 0, "shape": { "x": 46.5, "y": 31.5, "width": 5, "height": 4 } }
+}

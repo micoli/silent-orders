@@ -115,24 +115,25 @@ What the simulated player of [ADR 0010](adr/0010-missions-are-proved-by-a-simula
 | 104 | The water treatment plant | 2020s | 7 | 3 | 2/4 | 2/6 | 3:47 | 21.5 |
 | 105 | The laboratory | 2020s | 11 | 4 | 4/4 | 2/6 | 4:45 | 14.1 |
 | 106 | The castle | 1943 | 11 | 3 | 4/4 | 2/6 | 3:35 | 17.5 |
-| 107 | The reactor | cold-war | 14 | 4 | 3/4 | 3/6 | 5:25 | 17.5 |
-| 108 | The dam | 1943 | 12 | 4 | 3/4 | 2/6 | 5:57 | 16.5 |
-| 109 | The jade island | 1943 | 18 | 9 | 4/4 | 6/6 | 6:25 | 23.5 |
-| 110 | The desert headquarters | 1943 | 17 | 9 | 2/4 | 4/6 | 5:40 | 19.4 |
-| 111 | The headquarters | cold-war | 18 | 5 | 4/4 | 2/6 | 5:41 | 17.6 |
-| 112 | The glass towers | 2020s | 18 | 7 | 2/2 | – | 6:12 | 19.0 |
-| 113 | The last days of Tunis | 1943 | 18 | 7 | 2/4 | 4/6 | 6:34 | 21.5 |
-| 114 | The Burma line | 1943 | 16 | 7 | 2/2 | – | 7:41 | 21.2 |
-| 115 | The river | cold-war | 18 | 9 | 2/4 | 2/6 | 6:11 | 22.1 |
-| 116 | The fortress of Mandalay | 1943 | 16 | 7 | 3/4 | 1/6 | 6:58 | 21.7 |
-| 117 | Terminal three | 2020s | 20 | 8 | 2/2 | – | 6:33 | 20.8 |
-| 118 | The megaport | 2020s | 20 | 10 | 2/2 | – | 6:45 | 22.5 |
-| 119 | The condor’s nest | cold-war | 18 | 8 | 2/2 | – | 7:32 | 20.3 |
-| 120 | The old harbour | 2020s | 20 | 10 | 3/4 | 2/6 | 6:22 | 20.6 |
-| 121 | Thirteen days | cold-war | 18 | 9 | 3/4 | 0/6 | 6:15 | 17.4 |
-| 122 | The drone base | 2020s | 14 | 5 | 4/4 | 1/6 | 9:53 | 18.1 |
-| 123 | The nine arms of the Mekong | cold-war | 18 | 8 | 3/4 | 1/6 | 9:11 | 21.9 |
-| 124 | The rust belt | 2020s | 20 | 8 | 1/2 | – | 8:48 | 15.0 |
-| 125 | The Kabul palace | cold-war | 19 | 7 | 1/4 | 1/6 | 9:11 | 18.7 |
+| 107 | The snowbound chalet | 2020s | 11 | 3 | 3/4 | 1/6 | 3:44 | 22.8 |
+| 108 | The reactor | cold-war | 14 | 4 | 3/4 | 3/6 | 5:25 | 17.5 |
+| 109 | The dam | 1943 | 12 | 4 | 3/4 | 2/6 | 5:57 | 16.5 |
+| 110 | The jade island | 1943 | 18 | 9 | 4/4 | 6/6 | 6:25 | 23.5 |
+| 111 | The desert headquarters | 1943 | 17 | 9 | 2/4 | 4/6 | 5:40 | 19.4 |
+| 112 | The headquarters | cold-war | 18 | 5 | 4/4 | 2/6 | 5:41 | 17.6 |
+| 113 | The glass towers | 2020s | 18 | 7 | 2/2 | – | 6:12 | 19.0 |
+| 114 | The last days of Tunis | 1943 | 18 | 7 | 2/4 | 4/6 | 6:34 | 21.5 |
+| 115 | The Burma line | 1943 | 16 | 7 | 2/2 | – | 7:41 | 21.2 |
+| 116 | The river | cold-war | 18 | 9 | 2/4 | 2/6 | 6:11 | 22.1 |
+| 117 | The fortress of Mandalay | 1943 | 16 | 7 | 3/4 | 1/6 | 6:58 | 21.7 |
+| 118 | Terminal three | 2020s | 20 | 8 | 2/2 | – | 6:33 | 20.8 |
+| 119 | The megaport | 2020s | 20 | 10 | 2/2 | – | 6:45 | 22.5 |
+| 120 | The condor’s nest | cold-war | 18 | 8 | 2/2 | – | 7:32 | 20.3 |
+| 121 | The old harbour | 2020s | 20 | 10 | 3/4 | 2/6 | 6:22 | 20.6 |
+| 122 | Thirteen days | cold-war | 18 | 9 | 3/4 | 0/6 | 6:15 | 17.4 |
+| 123 | The drone base | 2020s | 14 | 5 | 4/4 | 1/6 | 9:53 | 18.1 |
+| 124 | The nine arms of the Mekong | cold-war | 18 | 8 | 3/4 | 1/6 | 9:11 | 21.9 |
+| 125 | The rust belt | 2020s | 20 | 8 | 1/2 | – | 8:48 | 15.0 |
+| 126 | The Kabul palace | cold-war | 19 | 7 | 1/4 | 1/6 | 9:11 | 18.7 |
 
 Ranks follow these results together with the size of the mission and its number of guards; ten games are too few to separate neighbours. The simulated player foresees the patrols without having to watch them first, so a person takes longer, and a mission it loses often is not proved hard for a person, nor the other way round. It mostly sneaks: stealing uniforms, talking, traps and grenades are left for people to find.

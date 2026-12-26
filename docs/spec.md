@@ -11,7 +11,7 @@ Real-time infiltration in the browser, in the spirit of the Commandos series, wi
 
 ## First version
 
-A hundred and twenty-five missions and a training yard, over the three eras, with three specialists (infiltrator, spy, sapper), up to three levels, one to three players. It was first planned with the Cold War pilot mission alone.
+A hundred and twenty-six missions and a training yard, over the three eras, with three specialists (infiltrator, spy, sapper), up to three levels, one to three players. It was first planned with the Cold War pilot mission alone.
 
 Out of scope: the marksman, the diver and the technician (specified in [specialists.md](specialists.md)), swimming, driving by the team, dogs, sweeping searchlights, microphones, escorting, progression, sharing missions between players.
 
@@ -144,7 +144,7 @@ Every mission is proved winnable by one person before it is accepted: a simulate
 
 The debrief shows time, alarms, guards taken down and named saves, with three medals: fast, ghost, no death. Nothing is unlocked.
 
-### The hundred and twenty-five missions
+### The hundred and twenty-six missions
 
 They are numbered by growing difficulty over all eras, and listed era by era. How forgiving each one was to the simulated player is in [the playtest report](playtest.md).
 
@@ -192,7 +192,7 @@ Each step is playable and checked on a phone.
 5. The three specialists, plans, saves.
 6. Playing together: sharing specialists, host migration.
 7. Pilot mission with editor point 5, debrief, medals.
-8. Missions of growing difficulty, each proved winnable alone: twenty at first, a hundred and twenty-five now.
+8. Missions of growing difficulty, each proved winnable alone: twenty at first, a hundred and twenty-six now.
 
 Step 1 is done: the prototype, kept on the branch `prototype/stealth-touch`, was approved on 2026-12-25, which settles the controls above. Two of its answers changed this document: cones shown for all guards, and the sealed extraction.
 
