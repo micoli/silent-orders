@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { LESSONS } from '../game/lesson'
 import { LocalDriver } from '../game/localDriver'
 import { Play } from '../game/play'
@@ -14,22 +14,29 @@ interface Props {
   json: MissionJson
   // Who comes along on top of the team of the mission.
   extra?: SpecialistKind | null
-  // Whether to start with the lesson.
+  // Whether the lesson is being watched instead.
   shown?: boolean
+  onShow?: () => void
+  onLessonEnd?: () => void
   // Whether to open with the introduction.
   introduced?: boolean
   onQuit: () => void
 }
 
-export const SoloGame = ({ json, extra = null, shown = false, introduced = true, onQuit }: Props) => {
-  const [showing, setShowing] = useState(shown)
+export const SoloGame = ({ json, extra = null, shown = false, onShow, onLessonEnd, introduced = true, onQuit }: Props) => {
+  // A game reached through its lesson opens without the introduction.
+  const [lessonFirst] = useState(shown)
   const [{ round, plan }, setAttempt] = useState<{ round: number; plan: PlanItem[] }>({ round: 0, plan: [] })
   const play = useMemo(() => {
     const joined = withExtra(json, extra)
-    return new Play(joined, new LocalDriver(compile(joined), gameOf(json.id, extra), plan), introduced && !shown && round === 0)
+    return new Play(joined, new LocalDriver(compile(joined), gameOf(json.id, extra), plan), introduced && !lessonFirst && round === 0)
   }, [json, extra, round, plan])
   if (import.meta.env.DEV) Object.assign(window, { play })
-  if (showing) return <LessonScreen json={json} onPlay={() => setShowing(false)} onQuit={onQuit} />
+  const showing = shown && !!LESSONS[json.id]
+  useEffect(() => {
+    if (showing) play.pause()
+  }, [showing, play])
+  if (showing) return <LessonScreen json={json} onPlay={() => onLessonEnd?.()} onQuit={onQuit} />
   return (
     <MissionScreen
       key={round}
@@ -38,13 +45,7 @@ export const SoloGame = ({ json, extra = null, shown = false, introduced = true,
         play.abandon()
         setAttempt({ round: round + 1, plan: keepPlan ? play.world.wholePlan : [] })
       }}
-      onShow={
-        LESSONS[json.id] &&
-        (() => {
-          play.pause()
-          setShowing(true)
-        })
-      }
+      onShow={LESSONS[json.id] && onShow}
       onQuit={onQuit}
     />
   )

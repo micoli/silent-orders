@@ -6,9 +6,12 @@ import { ERAS, type MissionJson } from '../shared/mission/schema'
 interface Props {
   era: MissionJson['era']
   onChange: (era: MissionJson['era']) => void
+  unfinished?: boolean
+  // Absent where the list cannot be narrowed to what is left to win.
+  onUnfinished?: (unfinished: boolean) => void
 }
 
-export const EraTabs = ({ era, onChange }: Props) => (
+export const EraTabs = ({ era, onChange, unfinished = false, onUnfinished }: Props) => (
   <nav className="eras">
     {ERAS.map((each) => {
       const missions = MISSIONS.filter((mission) => mission.era === each)
@@ -22,5 +25,10 @@ export const EraTabs = ({ era, onChange }: Props) => (
         </button>
       )
     })}
+    {onUnfinished && (
+      <button className="unfinished" aria-pressed={unfinished} onClick={() => onUnfinished(!unfinished)}>
+        {texts.unfinished}
+      </button>
+    )}
   </nav>
 )

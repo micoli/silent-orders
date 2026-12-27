@@ -9,7 +9,7 @@ import { type Body, heightOf } from '../shared/world/body'
 import { ABILITIES, type Ability, abilitiesOf, type Command, type Target, type Use } from '../shared/world/commands'
 import type { Guard } from '../shared/world/guard'
 import { type Medal, medalsOf } from '../shared/world/medals'
-import type { Candidate } from '../shared/world/orders'
+import { type Candidate, isProspect } from '../shared/world/orders'
 import { isAhead, isFinished, isStep, type Step, stepsOf } from '../shared/world/plan'
 import { isFull, lastNamed, type SaveOutline } from '../shared/world/saveTree'
 import type { Specialist, Uniform } from '../shared/world/specialist'
@@ -38,8 +38,13 @@ const AIM_PACE = 0.3
 // Shown only when there is someone or something to use them on.
 const OCCASIONAL: Ability[] = ['tie', 'take', 'heal', 'revive', 'drown']
 
+// The pointer is not worked out at each frame, since it may look for a way.
+const POINTER_PERIOD = 0.1
+
 // How fast the view goes to what a lesson shows, per second.
 const GLIDE = 3
+
+export type Cursor = 'default' | 'pointer' | 'crosshair' | 'not-allowed'
 
 export type Notice =
   'unreachable' | 'noTarget' | 'missed' | 'gone' | 'planFull' | 'notYours' | 'saved' | 'savesFull' | 'notSaved' | 'loaded'
@@ -146,6 +151,8 @@ export class Play {
   private selected = 0
   private viewed = 0
   private followed = 0
+  private hovered: Point | null = null
+  private cursor: { shape: Cursor; at: number } = { shape: 'default', at: -Infinity }
   private conesShown = true
   private sightShown = false
   // The only guard whose cone is shown, after a long press on them.
@@ -206,6 +213,10 @@ export class Play {
     const release = listenGestures(canvas, {
       tap: (at, touch, double) => this.tap(at, touch ? 'touch' : 'mouse', double),
       hold: (at) => this.watch(at),
+      hover: (at) => {
+        this.hovered = at
+        this.cursor.at = -Infinity
+      },
       drag: (dx, dy) => stage.pan(dx, dy),
       zoom: (factor, at) => stage.zoom(factor, at),
       rotate: (quarters) => stage.rotate(quarters),
@@ -216,18 +227,23 @@ export class Play {
       this.keep()
     }
     document.addEventListener('visibilitychange', hide)
+    // A page hidden beforehand gets no visibility change when it is reloaded.
+    const unload = () => this.keep()
+    addEventListener('pagehide', unload)
     let last = performance.now()
     let request = 0
     const draw = (now: number) => {
       // The first frame may be dated from before the stage was built.
       this.frame(stage, Math.max(0, Math.min(LONGEST_FRAME, (now - last) / 1000)))
       last = now
+      canvas.style.cursor = this.pointerShape()
       request = requestAnimationFrame(draw)
     }
     request = requestAnimationFrame(draw)
     return () => {
       cancelAnimationFrame(request)
       document.removeEventListener('visibilitychange', hide)
+      removeEventListener('pagehide', unload)
       this.keep()
       release()
       stage.dispose()
@@ -560,16 +576,13 @@ export class Play {
     this.closedByTap = !!this.onTapAside
     if (this.onTapAside) return this.onTapAside()
     if (isEcho) return
-    if (this.guide || this.paused || this.world.outcome !== 'playing' || !this.stage) return
+    if (!this.takesOrders) return
     if (this.armed !== null) return this.aim(at, AIM_REACH[pointer])
     const marked = this.planning && !double && !this.retargeting && this.stepAt(at, SELECT_REACH[pointer])
     if (marked) return this.chooseItem(marked.id)
-    const mates = this.world.specialists
-      .map((body, id) => ({ id, body }))
-      .filter(({ id, body }) => id !== this.selected && body.level <= this.viewed)
-    const mate = this.closest(at, mates, Math.min(SELECT_REACH[pointer], REACH_IN_CELLS / this.stage.unitsPerPixel))
+    const mate = this.mateAt(at, SELECT_REACH[pointer])
     if (mate && !double && !this.retargeting) return this.select(mate.id)
-    const spot = this.stage.spotAt(at, this.viewed)
+    const spot = this.stage!.spotAt(at, this.viewed)
     if (!spot || this.current.condition !== 'up') return
     if (!this.driver.owns(this.current.kind)) {
       this.say('notYours')
@@ -591,14 +604,65 @@ export class Play {
       const spot = this.stage?.spotAt(at, this.viewed)
       if (spot) this.choose({ do: ability, target: { at: spot } })
     } else {
-      const targets = this.candidatesFor(ability).map((body) => ({ body, target: body.target }))
-      const chosen = this.closest(at, targets, reach)
+      const chosen = this.targetAt(at, ability, reach)
       if (chosen) this.choose({ do: ability, target: chosen.target })
       // Tapping beside closes the menu around a target.
       else if (this.pending) this.disarm()
       else this.say('missed')
     }
     this.refresh()
+  }
+
+  private get takesOrders(): boolean {
+    return !this.guide && !this.paused && this.world.outcome === 'playing' && !!this.stage
+  }
+
+  private mateAt(at: Point, reach: number): { id: number } | undefined {
+    const mates = this.world.specialists
+      .map((body, id) => ({ id, body }))
+      .filter(({ id, body }) => id !== this.selected && body.level <= this.viewed)
+    return this.closest(at, mates, Math.min(reach, REACH_IN_CELLS / this.stage!.unitsPerPixel))
+  }
+
+  private targetAt(at: Point, ability: Ability, reach: number): Candidate | undefined {
+    const targets = this.candidatesFor(ability).map((body) => ({ body }))
+    return this.closest(at, targets, reach)?.body
+  }
+
+  private pointerShape(): Cursor {
+    if (this.clock - this.cursor.at >= POINTER_PERIOD) {
+      this.cursor = { shape: this.hovered ? this.shapeAt(this.hovered) : 'default', at: this.clock }
+    }
+    return this.cursor.shape
+  }
+
+  // What a click there would do, in the order `tap` decides it.
+  private shapeAt(at: Point): Cursor {
+    if (this.onTapAside || !this.takesOrders) return 'default'
+    if (this.armed !== null) return this.aimShape(at, this.armed)
+    if (this.planning && !this.retargeting && this.stepAt(at, SELECT_REACH.mouse)) return 'pointer'
+    if (!this.retargeting && this.mateAt(at, SELECT_REACH.mouse)) return 'pointer'
+    return this.canWalkAt(at) ? 'default' : 'not-allowed'
+  }
+
+  private aimShape(at: Point, ability: Ability): Cursor {
+    if (this.isAimedAtGround(ability)) {
+      const spot = this.stage!.spotAt(at, this.viewed)
+      return spot && isProspect(this.world, { do: ability, target: { at: spot } }) ? 'crosshair' : 'not-allowed'
+    }
+    if (this.targetAt(at, ability, AIM_REACH.mouse)) return 'pointer'
+    // Clicking beside closes the menu around a target.
+    return this.pending ? 'default' : 'not-allowed'
+  }
+
+  private canWalkAt(at: Point): boolean {
+    const spot = this.stage!.spotAt(at, this.viewed)
+    const { kind, condition } = this.current
+    if (!spot || condition !== 'up' || !this.driver.owns(kind)) return false
+    const to = this.throughLink(spot)
+    if (!this.planning) return this.world.canWalkTo(kind, to)
+    const room = this.retargeting || this.world.canPlan(kind, 'walk', this.chosen)
+    return room && this.world.canPlanWalkTo(kind, to)
   }
 
   private watch(at: Point): void {

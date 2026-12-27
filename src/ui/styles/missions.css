@@ -27,6 +27,9 @@
   color: var(--paper);
   border-color: var(--red);
 }
+.eras .unfinished {
+  margin-left: auto;
+}
 .eras small {
   font: 13px var(--typed);
 }

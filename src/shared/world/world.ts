@@ -390,6 +390,18 @@ export class World {
     return goal
   }
 
+  // Whether `walkTo` would succeed, without moving anyone.
+  canWalkTo(kind: SpecialistKind, spot: Spot): boolean {
+    const who = this.ready(kind)
+    const goal = who && nearestFree(this.mission, spot, waysOf(who))
+    return !!who && !!goal && sendTo(this.mission, { ...who }, goal, waysOf(who))
+  }
+
+  // Whether a walk to this spot can be a step of a plan.
+  canPlanWalkTo(kind: SpecialistKind, spot: Spot): boolean {
+    return nearestFree(this.mission, spot, waysOf({ kind, carrying: null })) !== null
+  }
+
   send(who: Specialist, goal: Spot): boolean {
     // Whoever is after a guard on the bank does not show themself there.
     if (who.wet && who.order?.do === 'drown' && sendTo(this.mission, who, goal, { ...waysOf(who), afloat: true })) return true
@@ -546,7 +558,7 @@ export class World {
     const before = ahead.slice(0, ahead.indexOf(step)).map(({ command }) => command.do)
     const { command } = step
     if (!canFollow(who, before, command.do)) return false
-    if (command.do === 'walk') return nearestFree(this.mission, command.to, waysOf({ kind: who.kind, carrying: null })) !== null
+    if (command.do === 'walk') return this.canPlanWalkTo(who.kind, command.to)
     return !('target' in command) || isProspect(this, command)
   }
 

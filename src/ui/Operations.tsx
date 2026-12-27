@@ -5,6 +5,7 @@ import { medalsWon } from '../game/medalBox'
 import { gameOf } from '../game/saves'
 import { texts } from '../i18n/texts'
 import { MISSIONS, missionById } from '../shared/mission/missions'
+import type { MissionJson } from '../shared/mission/schema'
 import { BackButton } from './BackButton'
 import { Dossier } from './Dossier'
 import { MissionList } from './MissionList'
@@ -12,33 +13,36 @@ import { SavesPanel } from './SavesPanel'
 import { useKeptSaves } from './useKeptSaves'
 
 interface Props {
+  // The mission of the address, whose file is open.
+  picked?: string
+  era: MissionJson['era']
+  onEra: (era: MissionJson['era']) => void
+  // Whether the list is narrowed to what is left to win.
+  unfinished?: boolean
+  onUnfinished: (unfinished: boolean) => void
+  onPick: (mission: string) => void
+  onUnpick: () => void
   onPlay: (mission: string) => void
   onShow: (mission: string) => void
   onBack: () => void
 }
 
-export const Operations = ({ onPlay, onShow, onBack }: Props) => {
-  const [chosen, setChosen] = useState(() => (MISSIONS.find(({ id }) => !medalsWon(id)) ?? MISSIONS[0]!).id)
-  // On a small screen, the file covers the list once a mission is picked.
-  const [open, setOpen] = useState(false)
+export const Operations = ({ picked, era, onEra, unfinished, onUnfinished, onPick, onUnpick, onPlay, onShow, onBack }: Props) => {
+  const ofEra = MISSIONS.filter((mission) => mission.era === era)
+  const chosen = picked ?? (ofEra.find(({ id }) => !medalsWon(id)) ?? ofEra[0]!).id
   const mission = missionById(chosen)!
   const [, setExtras] = useState(0)
   const extra = chosenExtra(mission)
   const [browsing, setBrowsing] = useState(false)
   const { saves, choose, rename, remove } = useKeptSaves(gameOf(chosen, extra))
+  // On a small screen, the file covers the list once a mission is picked.
   return (
-    <div className={`screen operations ${open ? 'open' : ''}`}>
+    <div className={`screen operations ${picked ? 'open' : ''}`}>
       <header>
-        <BackButton onUse={() => (open ? setOpen(false) : onBack())} />
+        <BackButton onUse={picked ? onUnpick : onBack} />
         <h1>{texts.operations}</h1>
       </header>
-      <MissionList
-        chosen={chosen}
-        onChoose={(id) => {
-          setChosen(id)
-          setOpen(true)
-        }}
-      />
+      <MissionList chosen={chosen} era={era} onEra={onEra} unfinished={unfinished} onUnfinished={onUnfinished} onChoose={onPick} />
       <Dossier
         key={chosen}
         mission={mission}

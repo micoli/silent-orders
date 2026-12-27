@@ -2,6 +2,7 @@ import { texts } from '../i18n/texts'
 import type { GameSession } from '../net/gameSession'
 import type { Snapshot } from '../net/protocol'
 import { missionById } from '../shared/mission/missions'
+import type { MissionJson } from '../shared/mission/schema'
 import { BackButton } from './BackButton'
 import { ExtraPicker } from './ExtraPicker'
 import { Invite } from './Invite'
@@ -13,10 +14,13 @@ interface Props {
   code: string
   session: GameSession
   snapshot: Snapshot
+  // The era filtering the list, when it is not the one of the mission.
+  era?: MissionJson['era']
+  onEra: (era: MissionJson['era']) => void
   onLeave: () => void
 }
 
-export const Lobby = ({ code, session, snapshot, onLeave }: Props) => {
+export const Lobby = ({ code, session, snapshot, era, onEra, onLeave }: Props) => {
   const { players, host, selfId, owners, extra } = snapshot
   const mission = missionById(snapshot.mission)!
   const hosting = host === selfId
@@ -62,7 +66,12 @@ export const Lobby = ({ code, session, snapshot, onLeave }: Props) => {
           </button>
           <h2>{texts.chooseMission}</h2>
           {hosting ? (
-            <MissionList chosen={mission.id} onChoose={(id) => session.act({ do: 'choose', mission: id })} />
+            <MissionList
+              chosen={mission.id}
+              era={era ?? mission.era}
+              onEra={onEra}
+              onChoose={(id) => session.act({ do: 'choose', mission: id })}
+            />
           ) : (
             <MissionCard mission={mission} chosen onChoose={() => {}} />
           )}

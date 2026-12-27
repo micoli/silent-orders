@@ -1,65 +1,84 @@
-import { useEffect, useState } from 'react'
+import { useEffect } from 'react'
+import { medalsWon } from '../game/medalBox'
 import { texts } from '../i18n/texts'
 import { arrivalOf, invitedTo, knownName } from '../net/identity'
 import type { Arrival } from '../net/protocol'
+import { MISSIONS } from '../shared/mission/missions'
 import { playTitleAmbience } from '../sound/titleAmbience'
 import { BackButton } from './BackButton'
 import { Backdrop } from './Backdrop'
 import { InstallHelp } from './InstallHelp'
 import { NewReleaseBanner } from './NewReleaseBanner'
+import { close, open, swap } from './navigation'
 import { Operations } from './Operations'
 import { ProgressPanel } from './ProgressPanel'
 import { ReleaseNotesPanel } from './ReleaseNotesPanel'
+import type { Route } from './route'
 import { Title } from './Title'
 import { TogetherForm } from './TogetherForm'
 import { useInstall } from './useInstall'
 import type { NewRelease } from './useNewRelease'
 import type { ReleaseNotes } from './useReleaseNotes'
 
+const nextEra = () => (MISSIONS.find(({ id }) => !medalsWon(id)) ?? MISSIONS[0]!).era
+
 interface Props {
-  onAlone: (mission: string) => void
-  onShow: (mission: string) => void
+  route: Route
   onHost: (arrival: Arrival) => void
   onJoin: (code: string, arrival: Arrival) => void
   newRelease: NewRelease | null
   releaseNotes: ReleaseNotes
 }
 
-export const Home = ({ onAlone, onShow, onHost, onJoin, newRelease, releaseNotes }: Props) => {
-  const [screen, setScreen] = useState<'title' | 'operations' | 'together'>(invitedTo() ? 'together' : 'title')
-  const [asked, setAsked] = useState(false)
-  const [carrying, setCarrying] = useState(false)
+export const Home = ({ route, onHost, onJoin, newRelease, releaseNotes }: Props) => {
+  const { screen } = route
   const install = useInstall()
-  const reading = screen === 'title' && (asked || releaseNotes.unseen)
+  const atTitle = screen === 'title' || screen === 'news' || screen === 'progress'
+  const carrying = screen === 'progress'
+  const reading = screen === 'news' || (screen === 'title' && releaseNotes.unseen)
   const covered = reading || carrying || install.helping
   const read = () => {
     if (releaseNotes.notes?.length === 0) releaseNotes.onRetry()
-    setAsked(true)
+    open({ screen: 'news' })
   }
   const closeNotes = () => {
     releaseNotes.onSeen()
-    setAsked(false)
+    if (screen === 'news') back()
   }
-  const back = () => setScreen('title')
+  const back = () => close({ screen: 'title' })
+  const play = (mission: string) => open({ screen: 'play', mission })
   useEffect(playTitleAmbience, [])
   return (
     <>
-      <Backdrop dimmed={screen !== 'title' || covered} />
-      {screen === 'title' && !covered && newRelease && <NewReleaseBanner {...newRelease} />}
+      <Backdrop dimmed={!atTitle || covered} />
+      {atTitle && !covered && newRelease && <NewReleaseBanner {...newRelease} />}
       {reading && <ReleaseNotesPanel notes={releaseNotes.notes} onClose={closeNotes} />}
-      {carrying && <ProgressPanel onClose={() => setCarrying(false)} />}
+      {carrying && <ProgressPanel onClose={back} />}
       {install.helping && <InstallHelp onClose={install.onCloseHelp} />}
-      {screen === 'title' && !covered && (
+      {atTitle && !covered && (
         <Title
-          onPlay={onAlone}
-          onOperations={() => setScreen('operations')}
-          onTogether={() => setScreen('together')}
+          onPlay={play}
+          onOperations={() => open({ screen: 'operations', era: nextEra() })}
+          onTogether={() => open({ screen: 'together' })}
           onNews={read}
-          onProgress={() => setCarrying(true)}
+          onProgress={() => open({ screen: 'progress' })}
           onInstall={install.onInstall}
         />
       )}
-      {screen === 'operations' && <Operations onPlay={onAlone} onShow={onShow} onBack={back} />}
+      {route.screen === 'operations' && (
+        <Operations
+          picked={route.mission}
+          era={route.era}
+          unfinished={route.unfinished}
+          onEra={(era) => swap({ ...route, era })}
+          onUnfinished={(unfinished) => swap({ ...route, unfinished })}
+          onPick={(mission) => (route.mission ? swap : open)({ ...route, mission })}
+          onPlay={play}
+          onShow={(mission) => open({ screen: 'lesson', mission })}
+          onUnpick={() => close({ ...route, mission: undefined })}
+          onBack={back}
+        />
+      )}
       {screen === 'together' && (
         <div className="screen narrow">
           <header>
