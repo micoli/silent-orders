@@ -25,6 +25,10 @@ MANIFEST = ROOT / "src/sound/narrations.json"
 PARTS = ("briefing", "context")
 GENDER = "female"
 ATTEMPTS = 4
+SAMPLE_RATE = 24000
+# Texts given to the model at once, then files made before the next ones are looked at.
+BATCH = 5
+WINDOW = 20
 # Outside of these, in characters per second, the model skipped words or rambled on.
 PACE = (8, 24)
 # In LUFS, then the highest sample allowed, from 0 to 1.
@@ -116,31 +120,72 @@ def trimmed(samples):
     return samples[loud[0]:loud[-1] + 1]
 
 
-def read(cut, lang):
+def speak(chunks):
+    """The samples of each (text, language, instruction), None when the model failed. Texts of like lengths go together."""
+    from mlx_audio.tts.utils import load_model
+
+    import batch
+
+    by_model = {}
+    for i, (text, lang, instruct) in enumerate(chunks):
+        language = tts.LANGUAGE_ALIASES[lang]
+        model, voice = tts.resolve_voice(language, GENDER, instruct)
+        by_model.setdefault(model, []).append((i, {"text": text, "language": language, **voice}))
+    spoken = [None] * len(chunks)
+    for name, requests in by_model.items():
+        model = load_model(tts.MODELS_DIR / name)
+        requests.sort(key=lambda request: len(request[1]["text"]))
+        for start in range(0, len(requests), BATCH):
+            indexes, together = zip(*requests[start:start + BATCH])
+            for i, samples in zip(indexes, batch.synthesize(model, together, tts.TEMPERATURE)):
+                spoken[i] = samples
+    return spoken
+
+
+def join(pieces):
     """The voices are brought to the same loudness before they are joined."""
     import numpy as np
 
-    pieces = []
-    for instruct, words in cut:
-        samples, sample_rate = tts.synthesize(words, tts.LANGUAGE_ALIASES[lang], GENDER, instruct)
-        if len(cut) == 1:
-            return samples, sample_rate
-        samples = trimmed(samples)
-        gain = 10 ** ((LOUDNESS - loudness(samples, sample_rate)) / 20)
-        pieces += [samples * gain, np.zeros(int(PAUSE * sample_rate), dtype=np.float32)]
-    return np.concatenate(pieces[:-1]), sample_rate
+    if len(pieces) == 1:
+        return pieces[0]
+    joined = []
+    for samples in map(trimmed, pieces):
+        gain = 10 ** ((LOUDNESS - loudness(samples, SAMPLE_RATE)) / 20)
+        joined += [samples * gain, np.zeros(int(PAUSE * SAMPLE_RATE), dtype=np.float32)]
+    return np.concatenate(joined[:-1])
 
 
-def narrate(text, lang):
-    cut = passages(text)
-    text = " ".join(words for _, words in cut)
+def narrate(jobs):
+    """Yields (name, samples, pace) for each job, without samples when every attempt went wrong."""
+    import numpy as np
+
+    left = {name: (passages(text), lang) for name, text, lang in jobs}
     for _ in range(ATTEMPTS):
-        samples, sample_rate = read(cut, lang)
-        pace = len(text) / (len(samples) / sample_rate - PAUSE * (len(cut) - 1))
-        if PACE[0] <= pace <= PACE[1]:
-            return samples, sample_rate, pace
-        print(f"  again, {pace:.1f} characters per second", flush=True)
-    return None
+        chunks = [
+            (name, i, (chunk, lang, instruct))
+            for name, (cut, lang) in left.items()
+            for i, (instruct, words) in enumerate(cut)
+            for chunk in tts.split_text(words)
+        ]
+        spoken = {}
+        for (name, i, _), samples in zip(chunks, speak([chunk for _, _, chunk in chunks])):
+            spoken.setdefault(name, {}).setdefault(i, []).append(samples)
+        for name, pieces in spoken.items():
+            cut, _ = left[name]
+            if any(samples is None for piece in pieces.values() for samples in piece):
+                print(f"  {name} again, nothing was said", flush=True)
+                continue
+            samples = join([np.concatenate(piece) for piece in pieces.values()])
+            pace = len(" ".join(words for _, words in cut)) / (len(samples) / SAMPLE_RATE - PAUSE * (len(cut) - 1))
+            if not PACE[0] <= pace <= PACE[1]:
+                print(f"  {name} again, {pace:.1f} characters per second", flush=True)
+                continue
+            del left[name]
+            yield name, samples, pace
+        if not left:
+            return
+    for name in left:
+        yield name, None, 0
 
 
 def load_once():
@@ -183,21 +228,25 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     load_once()
     failed = []
-    for i, (name, text, lang) in enumerate(jobs, 1):
-        start = time.monotonic()
-        made = narrate(text, lang)
-        if not made:
-            failed.append(name)
-            continue
-        samples, sample_rate, pace = made
-        former = manifest.get(name)
-        encode(samples, sample_rate, file_of(name, hashes[name]))
-        manifest[name] = hashes[name]
-        save(manifest)
-        if former and former != hashes[name]:
-            file_of(name, former).unlink(missing_ok=True)
-        print(f"[{i}/{len(jobs)}] {name}: {len(samples) / sample_rate:.0f} s of speech, "
-              f"{pace:.1f} characters per second, made in {time.monotonic() - start:.0f} s", flush=True)
+    done = 0
+    for start in range(0, len(jobs), WINDOW):
+        began = time.monotonic()
+        seconds = 0
+        for name, samples, pace in narrate(jobs[start:start + WINDOW]):
+            done += 1
+            if samples is None:
+                failed.append(name)
+                continue
+            former = manifest.get(name)
+            encode(samples, SAMPLE_RATE, file_of(name, hashes[name]))
+            manifest[name] = hashes[name]
+            save(manifest)
+            if former and former != hashes[name]:
+                file_of(name, former).unlink(missing_ok=True)
+            seconds += len(samples) / SAMPLE_RATE
+            print(f"[{done}/{len(jobs)}] {name}: {len(samples) / SAMPLE_RATE:.0f} s of speech, "
+                  f"{pace:.1f} characters per second", flush=True)
+        print(f"  {seconds:.0f} s of speech made in {time.monotonic() - began:.0f} s", flush=True)
     if failed:
         sys.exit(f"Not made: {', '.join(failed)}")
 
