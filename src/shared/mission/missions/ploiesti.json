@@ -16,6 +16,18 @@
     "fr": "Message d’un guetteur roumain à sa cousine de la campagne.\n\n« Les avions sont passés si bas que les poules de madame Ionescu ne pondent plus. Un aviateur a saigné du nez dans notre cuisine. Il a dit merci en italien, c’était gentil d’essayer. »\n\n« Tout brûle encore. On lit le journal dehors à minuit. Le journal dit que rien ne brûle. »",
     "en": "Message from a Romanian lookout to a cousin in the country.\n\n“The planes flew so low that Mrs Ionescu’s hens have stopped laying. An airman had a nosebleed in our kitchen. He said thank you in Italian, it was nice of him to try.”\n\n“It is all still burning. You can read the paper outdoors at midnight. The paper says nothing is burning.”"
   },
+  "references": [
+    {
+      "article": {
+        "fr": "Opération Tidal Wave",
+        "en": "Operation Tidal Wave"
+      },
+      "note": {
+        "fr": "A inspiré la mission : le raid américain du 1er août 1943 sur les raffineries.",
+        "en": "Inspired the mission: the American raid on the refineries of 1 August 1943."
+      }
+    }
+  ],
   "par": 420,
   "team": [
     { "specialist": "diver", "start": { "level": 0, "x": 2.5, "y": 21.5 } },

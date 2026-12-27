@@ -14,6 +14,28 @@
     "fr": "Conversation au guichet de la gare, rapportée par le guichetier.\n\n« — [Nervous, trying to sound casual.] Un aller simple pour Gilleleje.\n— [Surprised, gently amused.] Encore ? C’est le quarantième ce soir. Vous aimez tous la pêche ?\n— [Tense.] Énormément.\n— [Warm and low.] Alors ne prenez pas le train de huit heures : il y a trop de monde pour pêcher. Prenez celui de neuf heures. Et la petite voyage gratuitement, elle n’a pas l’air d’exister. »",
     "en": "Conversation at the station ticket window, as told by the clerk.\n\n“— [Nervous, trying to sound casual.] One single to Gilleleje.\n— [Surprised, gently amused.] Another one? That makes forty tonight. Are you all fond of fishing?\n— [Tense.] Very.\n— [Warm and low.] Then don’t take the eight o’clock, there are too many people on it for fishing. Take the nine o’clock. And the little girl travels free, she doesn’t look as though she exists.”"
   },
+  "references": [
+    {
+      "article": {
+        "fr": "Sauvetage des Juifs du Danemark",
+        "en": "Rescue of the Danish Jews"
+      },
+      "note": {
+        "fr": "A inspiré la mission : l’évacuation par la mer de plus de sept mille personnes vers la Suède.",
+        "en": "Inspired the mission: the evacuation of more than seven thousand people by sea to Sweden."
+      }
+    },
+    {
+      "article": {
+        "fr": "Gilleleje",
+        "en": "Gilleleje"
+      },
+      "note": {
+        "fr": "Le port où des familles se cachèrent dans le grenier de l’église, en octobre 1943.",
+        "en": "The harbour where families hid in the loft of the church, in October 1943."
+      }
+    }
+  ],
   "team": [
     { "specialist": "diver", "start": { "level": 0, "x": 3, "y": 42 } },
     { "specialist": "spy", "start": { "level": 0, "x": 5, "y": 43 } },

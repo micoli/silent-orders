@@ -14,6 +14,28 @@
     "fr": "Lettre d’un pompier à son frère, jamais postée.\n\n« Nous avons mis vingt-cinq minutes à trouver le tuyau. Il était dans le camion. Nous avons ensuite arrosé avec soin tout ce qui ne brûlait pas encore, surtout les fiches. »\n\n« Le capitaine nous a reproché d’avoir noyé les archives. Nous avons promis de faire moins bien la prochaine fois. »",
     "en": "Letter from a fireman to his brother, never posted.\n\n“It took us twenty-five minutes to find the hose. It was on the engine. Then we carefully soaked everything that wasn’t burning yet, the index cards above all.”\n\n“The captain blamed us for drowning the archives. We promised to do worse next time.”"
   },
+  "references": [
+    {
+      "article": {
+        "fr": "Attaque contre le registre de la population d'Amsterdam",
+        "en": "1943 Amsterdam civil registry office bombing"
+      },
+      "note": {
+        "fr": "A inspiré la mission : la résistance néerlandaise voulait détruire les fiches qui servaient à identifier les Juifs.",
+        "en": "Inspired the mission: the Dutch resistance set out to destroy the records used to identify Jews."
+      }
+    },
+    {
+      "article": {
+        "fr": "Willem Arondeus",
+        "en": "Willem Arondeus"
+      },
+      "note": {
+        "fr": "L’artiste qui mena l’attaque du registre, mort le 1er juillet 1943.",
+        "en": "The artist who led the attack on the registry, and died on 1 July 1943."
+      }
+    }
+  ],
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 2.5, "y": 2.5 } },
     { "specialist": "spy", "start": { "level": 0, "x": 4.5, "y": 2.5 } },

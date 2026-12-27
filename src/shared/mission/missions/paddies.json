@@ -16,6 +16,28 @@
     "fr": "Plainte adressée au percepteur, restée sans réponse.\n\n« Honorable monsieur, la crue a pris la récolte, vos hommes ont pris le buffle, et vous demandez maintenant l’impôt sur le buffle. Nous vous prions de bien vouloir le réclamer à la crue. »\n\nAu dos, d’une autre main : « Il compte les pièces chaque après-midi, à voix haute, pour que le village entende. Il en est à la douzième jarre. Les buveurs de thé ne disent rien. Les bambous non plus, mais ils bougent quand il n’y a pas de vent. »",
     "en": "Complaint to the tax collector, never answered.\n\n“Honourable sir, the flood took the harvest, your men took the buffalo, and now you ask for the tax on the buffalo. We humbly beg you to claim it from the flood.”\n\nOn the back, in another hand: “He counts the coins every afternoon, out loud, so the village can hear. He is on his twelfth jar. The tea drinkers say nothing. Nor does the bamboo, but it moves when there is no wind.”"
   },
+  "references": [
+    {
+      "article": {
+        "fr": "Indochine française",
+        "en": "French Indochina in World War II"
+      },
+      "note": {
+        "fr": "La colonie dont le Tonkin faisait partie, et son administration.",
+        "en": "The background of the mission: the colony during the war."
+      }
+    },
+    {
+      "article": {
+        "fr": "Famine de 1944-1945 au Vietnam",
+        "en": "Vietnamese famine of 1944–1945"
+      },
+      "note": {
+        "fr": "La famine qui frappe la région peu après. Le percepteur est inventé.",
+        "en": "The famine that struck the region soon after. The tax collector is made up."
+      }
+    }
+  ],
   "par": 120,
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 29.5 } },

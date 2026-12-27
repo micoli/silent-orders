@@ -16,6 +16,27 @@
     "fr": "Journal d’un archiviste de la ville, mai 1943.\n\n« Ils brûlent des papiers dans toutes les cours. Il neige de la cendre sur Tunis, au mois de mai. Mon voisin a attrapé une page au vol : c’était l’acte de naissance de quelqu’un. »\n\n« Au port, on charge jour et nuit. L’or des douanes attend son tour entre des caisses de vin et un piano. Les soldats dorment debout. Certains demandent le chemin de la mer, comme si on la leur avait changée de place. »\n\n« Je reste avec les archives. Mille ans de mariages, de procès, de puits et d’oliviers. Si vous venez, venez vite. Et si vous ne pouvez sauver qu’une étagère, prenez celle des puits. »",
     "en": "Diary of the city archivist, May 1943.\n\n“They are burning papers in every courtyard. It is snowing ash on Tunis, in the month of May. My neighbour caught a page out of the air: it was somebody’s birth certificate.”\n\n“Down at the harbour they are loading day and night. The customs gold waits its turn between crates of wine and a piano. The soldiers sleep standing up. Some of them ask the way to the sea, as if it had been moved.”\n\n“I am staying with the archives. A thousand years of weddings, lawsuits, wells and olive trees. If you are coming, come quickly. And if you can save only one shelf, take the one with the wells.”"
   },
+  "references": [
+    {
+      "article": {
+        "fr": "Campagne de Tunisie",
+        "en": "Tunisian campaign"
+      },
+      "note": {
+        "fr": "A inspiré la mission : la campagne prend fin le 13 mai 1943.",
+        "en": "Inspired the mission: the campaign ended on 13 May 1943."
+      }
+    },
+    {
+      "article": {
+        "en": "Operation Strike"
+      },
+      "note": {
+        "fr": "La dernière offensive alliée, vers Tunis et Bizerte, en mai 1943.",
+        "en": "The last Allied offensive, towards Tunis and Bizerte, in May 1943."
+      }
+    }
+  ],
   "par": 660,
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 51 } },

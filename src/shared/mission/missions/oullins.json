@@ -16,6 +16,27 @@
     "fr": "Tableau d’entretien de l’atelier, tel qu’affiché.\n\n« Loco 14 : grippée, cause inconnue. Loco 22 : grippée, cause inconnue. Loco 31 : grippée, sable. Loco 32 : grippée, cause inconnue (voir loco 31). »\n\nL’ingénieur envoyé de Berlin a conclu à une fatalité régionale. Le chef d’atelier a trouvé le mot si beau qu’il l’a fait graver sur sa gamelle.",
     "en": "Workshop maintenance board, as displayed.\n\n“Engine 14: seized, cause unknown. Engine 22: seized, cause unknown. Engine 31: seized, sand. Engine 32: seized, cause unknown (see engine 31).”\n\nThe engineer sent from Berlin put it down to regional misfortune. The foreman liked the phrase so much that he had it engraved on his lunch tin."
   },
+  "references": [
+    {
+      "article": {
+        "fr": "Technicentre industriel d'Oullins"
+      },
+      "note": {
+        "fr": "Les vrais ateliers ferroviaires, ouverts dans les années 1840 et fermés en 2019.",
+        "en": "The real railway workshops, opened in the 1840s and closed in 2019."
+      }
+    },
+    {
+      "article": {
+        "fr": "Résistance-Fer",
+        "en": "Résistance-Fer"
+      },
+      "note": {
+        "fr": "Le mouvement de résistance des cheminots français.",
+        "en": "The resistance movement of the French railway workers."
+      }
+    }
+  ],
   "par": 450,
   "team": [
     { "specialist": "sapper", "start": { "level": 0, "x": 3, "y": 3 } },

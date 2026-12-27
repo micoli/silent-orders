@@ -16,6 +16,18 @@
     "fr": "Notes d’une infirmière des partisans, sur des feuilles d’ordonnance.\n\n« Reste : neuf ampoules, un litre d’eau-de-vie, deux scies. L’eau-de-vie sert à tout. »\n\n« Un blessé m’a offert sa cuillère. Un autre, sa place près du feu. Le commandant dit que nous détruirons le pont pour pouvoir le traverser. J’ai relu l’ordre trois fois. C’est la fatigue ou c’est du génie. »",
     "en": "Notes of a partisan nurse, on prescription forms.\n\n“Left: nine ampoules, one litre of plum brandy, two saws. The brandy does for everything.”\n\n“One of the wounded gave me his spoon. Another, his place by the fire. The commander says we shall destroy the bridge in order to cross it. I read the order three times. It is either exhaustion or genius.”"
   },
+  "references": [
+    {
+      "article": {
+        "fr": "Bataille de la Neretva",
+        "en": "Operation Weiss"
+      },
+      "note": {
+        "fr": "A inspiré la mission : les partisans protègent environ quatre mille malades et blessés, et détruisent les ponts de la Neretva.",
+        "en": "Inspired the mission: the partisans protected some four thousand sick and wounded, and destroyed the bridges of the Neretva."
+      }
+    }
+  ],
   "par": 540,
   "team": [
     { "specialist": "sapper", "start": { "level": 0, "x": 3, "y": 3 } },

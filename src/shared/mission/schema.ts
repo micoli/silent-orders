@@ -25,6 +25,13 @@ const spot = z.strictObject({ level: z.number().int().min(0), x: coordinate, y: 
 
 const text = z.strictObject({ fr: z.string().min(1), en: z.string().min(1) })
 
+// A Wikipedia article on a real event the mission recalls, by its exact title in each language that has one.
+const reference = z.strictObject({
+  article: z.union([text, text.pick({ fr: true }), text.pick({ en: true })]),
+  // How the article relates to the mission.
+  note: text,
+})
+
 // How many of each a specialist brings; absent, the usual number.
 const supplies = z.strictObject({
   bullets: z.number().int().min(0).optional(),
@@ -83,6 +90,8 @@ export const missionSchema = z.strictObject({
   briefing: text.optional(),
   // A document of the time, for the mood only. An empty line separates its paragraphs.
   context: text.optional(),
+  // Shown under the context, never read aloud.
+  references: z.array(reference).min(1).max(3).optional(),
   // The languages both are read aloud in; absent, all of them.
   narration: z.array(z.enum(LANGUAGES)).min(1).optional(),
   // The time to beat for the fast medal, in seconds.
@@ -132,6 +141,7 @@ export const missionSchema = z.strictObject({
 
 export type MissionJson = z.infer<typeof missionSchema>
 export type ObjectiveJson = MissionJson['objectives'][number]
+export type ReferenceJson = z.infer<typeof reference>
 export type Supplies = z.infer<typeof supplies>
 export type LinkKind = (typeof LINKS)[number]
 export type LevelJson = MissionJson['levels'][number]

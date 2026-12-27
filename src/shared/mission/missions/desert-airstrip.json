@@ -16,6 +16,28 @@
     "fr": "Carnet d’un conducteur de convoi, route côtière.\n\n« On ne les entend pas venir, c’est ça le pire. Il y a le soleil, puis il y a deux ombres sur la route, et tout le monde plonge dans le fossé. Hier, le fossé était déjà plein. »\n\n« Toujours les deux mêmes. L’un a le nez jaune, l’autre une croix refaite à la main. Ils rentrent à El Agheila pour le déjeuner. Si quelqu’un pouvait leur gâcher le dessert, trois cents chauffeurs lui paieraient à boire. »",
     "en": "Notebook of a convoy driver, coast road.\n\n“You don’t hear them coming, that’s the worst of it. There’s the sun, then there are two shadows on the road, and everybody dives for the ditch. Yesterday the ditch was already full.”\n\n“Always the same two. One has a yellow nose, the other a cross repainted by hand. They go home to El Agheila for lunch. If somebody could spoil their pudding, three hundred drivers would stand him a drink.”"
   },
+  "references": [
+    {
+      "article": {
+        "fr": "Seconde bataille d'El Agheila",
+        "en": "Battle of El Agheila"
+      },
+      "note": {
+        "fr": "Les combats de décembre 1942 au même endroit.",
+        "en": "The fighting of December 1942 at the same place."
+      }
+    },
+    {
+      "article": {
+        "fr": "Raid sur l'aérodrome de Sidi Haneish",
+        "en": "Raid on Sidi Haneish Airfield"
+      },
+      "note": {
+        "fr": "Un vrai raid du SAS contre un aérodrome du désert, en juillet 1942.",
+        "en": "A real SAS raid on a desert airfield, in July 1942."
+      }
+    }
+  ],
   "par": 210,
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 3, "y": 31 } },

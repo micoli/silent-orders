@@ -1,9 +1,10 @@
 import { language, texts } from '../i18n/texts'
 import { withoutIntonation } from '../shared/mission/intonation'
 import type { MissionJson } from '../shared/mission/schema'
+import { HistoricalReferences } from './HistoricalReferences'
 import { Narration } from './Narration'
 
-export const ContextDocument = ({ mission: { id, context } }: { mission: MissionJson }) =>
+export const ContextDocument = ({ mission: { id, context, references } }: { mission: MissionJson }) =>
   context && (
     <section className="context-document">
       <h3>{texts.attachedDocument}</h3>
@@ -13,5 +14,6 @@ export const ContextDocument = ({ mission: { id, context } }: { mission: Mission
         .map((paragraph) => (
           <p key={paragraph}>{paragraph}</p>
         ))}
+      {references && <HistoricalReferences references={references} />}
     </section>
   )

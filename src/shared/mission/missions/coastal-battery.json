@@ -11,6 +11,38 @@
     "fr": "Dernier signal du dragueur de mines « Marigold », avant son remplacement.\n\n« Deux coups au but en quatre minutes. Le premier canon encadre, le second frappe. Ils se parlent, ces deux-là. Avons quitté la baie en marche arrière, ce qui est peu glorieux mais très efficace. »\n\nRéponse de l’amiral : « La flotte se présentera à l’heure prévue. Elle n’entrera pas en marche arrière. Que quelqu’un, d’ici là, ait l’obligeance de faire taire ces messieurs. »",
     "en": "Last signal from the minesweeper Marigold before she was relieved.\n\n“Two hits in four minutes. The first gun brackets, the second one strikes. They talk to each other, those two. Left the bay in reverse, which is hardly glorious but most effective.”\n\nReply from the admiral: “The fleet will arrive at the hour stated. It will not be entering in reverse. Would somebody kindly silence those gentlemen in the meantime.”"
   },
+  "references": [
+    {
+      "article": {
+        "fr": "Mur de l'Atlantique",
+        "en": "Atlantic Wall"
+      },
+      "note": {
+        "fr": "La chaîne de fortifications côtières à laquelle une telle batterie appartiendrait.",
+        "en": "The chain of coastal defences such a battery would belong to."
+      }
+    },
+    {
+      "article": {
+        "fr": "Batterie d'artillerie de Longues-sur-Mer",
+        "en": "Longues-sur-Mer battery"
+      },
+      "note": {
+        "fr": "Une vraie batterie côtière, en Normandie.",
+        "en": "A real coastal battery, in Normandy."
+      }
+    },
+    {
+      "article": {
+        "fr": "Les Canons de Navarone (roman)",
+        "en": "The Guns of Navarone (novel)"
+      },
+      "note": {
+        "fr": "Le roman du genre : une équipe envoyée réduire des canons au silence.",
+        "en": "The classic novel of the kind: a team sent to silence the guns."
+      }
+    }
+  ],
   "levels": [
     {
       "floors": [],

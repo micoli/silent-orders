@@ -14,6 +14,28 @@
     "fr": "Feuille de service du 14 octobre.\n\n« 8 h : reprise de la scène de liesse. Les figurants sont priés de manger AVANT, on voit les joues. 10 h : la neige de l’acte II a été réquisitionnée comme plâtre. Tourner en été. »\n\n« 16 h : le figurant n° 40 a souri avec dix secondes de retard. À remplacer. » D’une autre main : « C’est mon frère. Il pensait à quelque chose. »",
     "en": "Call sheet for 14 October.\n\n“08:00: retake of the rejoicing scene. Extras are requested to eat BEFOREHAND, their cheeks show. 10:00: the snow for Act II has been requisitioned as plaster. Shoot it as summer.”\n\n“16:00: extra no. 40 smiled ten seconds late. To be replaced.” In another hand: “That is my brother. He was thinking of something.”"
   },
+  "references": [
+    {
+      "article": {
+        "fr": "Studios de Babelsberg",
+        "en": "Babelsberg Studio"
+      },
+      "note": {
+        "fr": "Le vrai studio, au service de la propagande de Goebbels pendant la guerre.",
+        "en": "The real studio, which served the propaganda of Goebbels during the war."
+      }
+    },
+    {
+      "article": {
+        "fr": "Kolberg (film)",
+        "en": "Kolberg (film)"
+      },
+      "note": {
+        "fr": "Une superproduction de propagande sortie en 1945, proche du « prochain mensonge » de la mission.",
+        "en": "A lavish propaganda film released in 1945, close to the “next lie” of the mission."
+      }
+    }
+  ],
   "team": [
     { "specialist": "spy", "start": { "level": 0, "x": 3, "y": 41 } },
     { "specialist": "technician", "start": { "level": 0, "x": 5, "y": 41.5 } }

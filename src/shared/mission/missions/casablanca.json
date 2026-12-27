@@ -16,6 +16,28 @@
     "fr": "Rapport de l’espionne, griffonné au dos d’une carte des vins.\n\n« Il joue bien, c’est agaçant. Du Chopin pour les officiers, du jazz pour les autres, et toujours le même morceau quand un client important entre. Depuis ma table, j’ai compté trois clients importants ce soir. »\n\n« Il ne quitte pas le clavier avant deux heures. Sa mallette, elle, monte dès son arrivée, portée par un garçon qui a peur d’elle. Le patron dit qu’il ne se mêle de rien. C’est ce que disent tous les gens ici, avec beaucoup de détails. »",
     "en": "The spy’s report, scribbled on the back of a wine list.\n\n“He plays well, which is irritating. Chopin for the officers, jazz for everyone else, and always the same tune when somebody important walks in. From my table I counted three somebodies tonight.”\n\n“He never leaves the keyboard before two. His briefcase goes upstairs the moment he arrives, carried by a waiter who is afraid of it. The owner says he keeps out of everything. Everybody here says that, and at great length.”"
   },
+  "references": [
+    {
+      "article": {
+        "fr": "Casablanca (film)",
+        "en": "Casablanca (film)"
+      },
+      "note": {
+        "fr": "Le clin d’œil de la mission : un café, un piano et des agents de tous bords.",
+        "en": "What the mission winks at: a café, a piano and agents of every side."
+      }
+    },
+    {
+      "article": {
+        "fr": "Conférence de Casablanca",
+        "en": "Casablanca Conference"
+      },
+      "note": {
+        "fr": "En janvier 1943, Roosevelt et Churchill se réunissent dans la ville pour préparer la suite de la guerre.",
+        "en": "In January 1943 Roosevelt and Churchill met in the city to plan the rest of the war."
+      }
+    }
+  ],
   "par": 150,
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 3, "y": 28 } },

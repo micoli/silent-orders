@@ -16,6 +16,38 @@
     "fr": "Récit d’un saigneur d’hévéas, recueilli près d’Ipoh.\n\n« On commence avant l’aube, quand le latex coule bien. Une entaille, un bol, l’arbre suivant. Le contremaître compte les bols, puis les hommes. Quand il manque un bol, il manque un homme le lendemain. »\n\n« Tout est dans son registre : les tonnes, les départs, et les noms de ceux qu’il a dénoncés, avec la somme en face. Il l’essuie avec son mouchoir. Il n’essuie rien d’autre. »",
     "en": "Account of a rubber tapper, taken down near Ipoh.\n\n“We start before dawn, when the latex runs well. One cut, one bowl, next tree. The overseer counts the bowls, then the men. When a bowl is missing, a man is missing the day after.”\n\n“It’s all in his register: the tons, the shipments, and the names of those he informed on, with the price beside each. He wipes the cover with his handkerchief. It’s the only thing he ever wipes.”"
   },
+  "references": [
+    {
+      "article": {
+        "fr": "Occupation japonaise de la Malaisie",
+        "en": "Japanese occupation of Malaya"
+      },
+      "note": {
+        "fr": "Le contexte de la mission. La plantation est inventée.",
+        "en": "The background of the mission. The plantation is made up."
+      }
+    },
+    {
+      "article": {
+        "fr": "Malayan Peoples' Anti-Japanese Army",
+        "en": "Malayan Peoples' Anti-Japanese Army"
+      },
+      "note": {
+        "fr": "La principale guérilla du pays contre l’occupant.",
+        "en": "The largest guerrilla army of the country against the occupier."
+      }
+    },
+    {
+      "article": {
+        "fr": "Force 136",
+        "en": "Force 136"
+      },
+      "note": {
+        "fr": "La branche du SOE active en Asie du Sud-Est, Malaisie comprise.",
+        "en": "The branch of SOE at work in South-East Asia, Malaya included."
+      }
+    }
+  ],
   "par": 120,
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 1.5, "y": 32 } },

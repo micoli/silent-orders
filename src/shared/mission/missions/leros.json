@@ -16,6 +16,28 @@
     "fr": "Lettre d’un instituteur de l’île à l’inspection scolaire.\n\n« Monsieur l’inspecteur, l’école compte désormais trois drapeaux dans son placard. Les enfants ont appris bonjour dans la langue de chacun. Ils ont décidé eux-mêmes de ne pas apprendre la suite. »\n\n« Il manque onze craies, une mappemonde et le mur nord. Je demande des craies. »",
     "en": "Letter from the island’s schoolteacher to the inspector of schools.\n\n“Sir, the school now has three flags in its cupboard. The children have learnt ‘good morning’ in the language of each. They decided by themselves not to learn the rest.”\n\n“We are short of eleven pieces of chalk, a globe and the north wall. I am asking for chalk.”"
   },
+  "references": [
+    {
+      "article": {
+        "fr": "Bataille de Léros",
+        "en": "Battle of Leros"
+      },
+      "note": {
+        "fr": "A inspiré la mission : la bataille pour l’île, de septembre à novembre 1943.",
+        "en": "Inspired the mission: the battle for the island, from September to November 1943."
+      }
+    },
+    {
+      "article": {
+        "fr": "Les Canons de Navarone (roman)",
+        "en": "The Guns of Navarone (novel)"
+      },
+      "note": {
+        "fr": "Le roman d’Alistair MacLean, inspiré de cette bataille et des canons de l’île.",
+        "en": "The novel by Alistair MacLean, inspired by this battle and the guns of the island."
+      }
+    }
+  ],
   "par": 390,
   "team": [
     { "specialist": "diver", "start": { "level": 0, "x": 3, "y": 3 } },

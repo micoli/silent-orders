@@ -16,6 +16,28 @@
     "fr": "Propos d’un trafiquant de Cholon, notés par son propre comptable.\n\n« La quinine, je la vends aux uns le matin et aux autres le soir. Les malades sont les mêmes, seule la casquette change. On me dit que c’est immoral. Je réponds que c’est de la symétrie. »\n\n« Le mois dernier, il a coupé la moitié du stock avec de la farine. Il a trouvé cela très drôle. J’ai un neveu à l’hôpital. J’ai laissé la liste des clients là où quelqu’un saura la trouver, et je suis parti sans mon chapeau. »",
     "en": "Words of a Cholon trafficker, noted down by his own bookkeeper.\n\n“Quinine: I sell it to one side in the morning and the other in the evening. Same patients, different caps. People tell me it’s immoral. I tell them it’s symmetry.”\n\n“Last month he cut half the stock with flour. He found that very funny. I have a nephew in hospital. I have left the list of clients where someone will know how to find it, and I walked out without my hat.”"
   },
+  "references": [
+    {
+      "article": {
+        "fr": "Cholon",
+        "en": "Chợ Lớn"
+      },
+      "note": {
+        "fr": "Le quartier de la mission, connu pour son commerce du riz et sa communauté chinoise.",
+        "en": "The district of the mission."
+      }
+    },
+    {
+      "article": {
+        "fr": "Indochine française",
+        "en": "French Indochina in World War II"
+      },
+      "note": {
+        "fr": "La colonie dont dépendait la ville. Le trafiquant est inventé.",
+        "en": "The colony during the war. The trafficker is made up."
+      }
+    }
+  ],
   "par": 180,
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 29.5 } },

@@ -14,6 +14,28 @@
     "fr": "Billet roulé dans une cartouche de cigarettes, Tunis.\n\n« L’imprimeur est sauf, sa maison ne l’est pas. Ils ont mis un planton là où sa femme servait le thé. Les listes sont restées à l’intérieur : quarante noms, quarante familles, et une écriture que tout le quartier reconnaîtrait. »\n\n« Les enfants de la rue passent d’une terrasse à l’autre pour voler des figues. Demande-leur le chemin. Ils ne parlent pas aux soldats, seulement aux gens qui marchent doucement. »",
     "en": "Note rolled up inside a packet of cigarettes, Tunis.\n\n“The printer is safe; his house is not. They’ve posted an orderly where his wife used to pour the tea. The lists are still inside: forty names, forty families, in a hand the whole quarter would recognise.”\n\n“The street children go from terrace to terrace stealing figs. Ask them the way. They don’t talk to soldiers, only to people who walk softly.”"
   },
+  "references": [
+    {
+      "article": {
+        "fr": "Médina de Tunis",
+        "en": "Medina of Tunis"
+      },
+      "note": {
+        "fr": "Le décor de la mission : la vieille ville de Tunis.",
+        "en": "The setting of the mission: the old city of Tunis."
+      }
+    },
+    {
+      "article": {
+        "fr": "Campagne de Tunisie",
+        "en": "Tunisian campaign"
+      },
+      "note": {
+        "fr": "Les combats autour de la ville jusqu’en mai 1943. L’imprimeur est inventé.",
+        "en": "The fighting around the city until May 1943. The printer is made up."
+      }
+    }
+  ],
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 31 } },
     { "specialist": "spy", "start": { "level": 0, "x": 3.5, "y": 31.5 } }

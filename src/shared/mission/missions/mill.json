@@ -11,6 +11,28 @@
     "fr": "Carnet du meunier, retrouvé sous une meule.\n\n« 14 octobre. Ils ont retiré la roue et mis leur turbine à la place. Le moulin ne moud plus rien, il ronronne. Mon grand-père reconnaissait le blé à l’oreille ; moi, je n’entends plus que leur courant qui s’en va par les fils. »\n\n« 15 octobre. Un gradé m’a félicité pour la solidité des murs. J’ai répondu qu’ils avaient vu passer deux guerres et une crue. Il a dit que rien ne pouvait plus leur arriver. J’ai trouvé qu’il parlait vite. »",
     "en": "The miller’s notebook, found beneath a millstone.\n\n“14 October. They took out the wheel and put their turbine in its place. The mill grinds nothing now, it purrs. My grandfather could tell a wheat by its sound; all I hear is their current running off down the wires.”\n\n“15 October. One of their officers complimented me on the walls. I told him they had seen two wars and a flood. He said nothing more could happen to them. I thought he spoke too soon.”"
   },
+  "references": [
+    {
+      "article": {
+        "fr": "Special Operations Executive",
+        "en": "Special Operations Executive"
+      },
+      "note": {
+        "fr": "Le service britannique chargé de sabotages comme celui-ci. Le moulin est inventé.",
+        "en": "The British service in charge of sabotage such as this. The mill is made up."
+      }
+    },
+    {
+      "article": {
+        "fr": "Résistance intérieure française",
+        "en": "French Resistance"
+      },
+      "note": {
+        "fr": "Les réseaux qui menaient ces actions en France.",
+        "en": "The networks behind such actions in France."
+      }
+    }
+  ],
   "levels": [
     {
       "floors": [],

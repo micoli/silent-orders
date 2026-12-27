@@ -11,6 +11,27 @@
     "fr": "Déposition de Mme Lecœur, fermière, recueillie à la lampe par le réseau.\n\n« Il est arrivé sur sa moto, tout blanc de poussière, et il a demandé du cidre. J’ai donné du calvados. Il a dit que c’était du bon cidre. Il en a repris quatre fois. »\n\n« Il est reparti en chantant, sans sa sacoche. Depuis, ils sont trois à tourner autour de ma maison comme si elle allait s’envoler. Ils ferment bien la porte de devant. Celle de derrière, elle n’a jamais fermé, même du temps de ma mère. »\n\n« Si vous passez par les pommiers, ne marchez pas sur mes paniers. »",
     "en": "Statement of Mme Lecœur, farmer, taken down by lamplight for the network.\n\n“He turned up on his motorcycle, white with dust, and asked for cider. I gave him calvados. He said it was very good cider. He had it four times.”\n\n“He rode off singing, without his satchel. Since then there’s three of them circling my house as if it might fly away. They’re careful about the front door. The back one has never shut, not even in my mother’s day.”\n\n“If you come through the apple trees, mind my baskets.”"
   },
+  "references": [
+    {
+      "article": {
+        "fr": "René Duchez",
+        "en": "René Duchez"
+      },
+      "note": {
+        "fr": "Une vraie histoire de papiers volés en Normandie : ce peintre de Caen dérobe des plans du mur de l’Atlantique.",
+        "en": "A true story of stolen papers in Normandy: this decorator made off with plans of the Atlantic Wall."
+      }
+    },
+    {
+      "article": {
+        "fr": "Réseau Centurie"
+      },
+      "note": {
+        "fr": "Un réseau de renseignement français fondé en 1940, de ceux qui recueillaient de tels papiers.",
+        "en": "A French intelligence network founded in 1940, of the kind that gathered such papers."
+      }
+    }
+  ],
   "levels": [
     {
       "floors": [],

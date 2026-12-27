@@ -14,6 +14,28 @@
     "fr": "Transmission radio, réception faible, frontière birmane.\n\n« [Tired, dry, over a weak radio.] Le train est passé à 2 h 10. Hier, 2 h 10. Avant-hier, 2 h 10. Le pont est en bois vert et en mauvaise conscience : il plie, il grince, et chaque matin ils le redressent avec leur grue. »\n\n« [Calm and factual.] Sans la grue, il tiendra une semaine. Peut-être moins, s’il pleut. »\n\n« [Grim and brief.] Il va pleuvoir. Terminé. »",
     "en": "Radio transmission, poor reception, Burmese border.\n\n“[Tired, dry, over a weak radio.] The train went over at 2.10. Yesterday, 2.10. The day before, 2.10. The bridge is made of green timber and bad conscience: it bends, it groans, and every morning they straighten it with that crane.”\n\n“[Calm and factual.] Without the crane it will last a week. Less, perhaps, if it rains.”\n\n“[Grim and brief.] It is going to rain. Out.”"
   },
+  "references": [
+    {
+      "article": {
+        "fr": "Ligne Siam-Birmanie",
+        "en": "Burma Railway"
+      },
+      "note": {
+        "fr": "La ligne construite de force par des prisonniers et des travailleurs asiatiques, à laquelle la mission fait écho.",
+        "en": "The line built by the forced labour of prisoners and Asian workers, which the mission echoes."
+      }
+    },
+    {
+      "article": {
+        "fr": "Le Pont de la rivière Kwaï (roman)",
+        "en": "The Bridge over the River Kwai"
+      },
+      "note": {
+        "fr": "Le roman de Pierre Boulle sur le sabotage d’un pont de cette ligne.",
+        "en": "The novel by Pierre Boulle about the sabotage of a bridge on that line."
+      }
+    }
+  ],
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 31 } },
     { "specialist": "sapper", "start": { "level": 0, "x": 3.5, "y": 31.5 } }

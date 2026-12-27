@@ -16,6 +16,37 @@
     "fr": "Brouillon d’un ingénieur, retrouvé dans une corbeille.\n\n« Essai 17 : tourne à gauche. Essai 18 : tourne à gauche. Essai 19 : tourne à droite, applaudissements. »\n\n« On me demande la portée exacte. Je réponds toujours : la mer Baltique. Un jour la mer ne suffira plus, et je chercherai une autre réponse. J’aimerais que quelqu’un nous retarde avant. »",
     "en": "An engineer’s draft, found in a waste-paper basket.\n\n“Test 17: veers left. Test 18: veers left. Test 19: veers right, applause.”\n\n“They ask me for the exact range. I always answer: the Baltic Sea. One day the sea will not be enough and I shall need another answer. I wish someone would delay us before that.”"
   },
+  "references": [
+    {
+      "article": {
+        "fr": "Peenemünde",
+        "en": "Peenemünde Army Research Center"
+      },
+      "note": {
+        "fr": "Le lieu même de la mission, où l’Allemagne mettait au point ses fusées.",
+        "en": "The very place of the mission, where Germany developed its rockets."
+      }
+    },
+    {
+      "article": {
+        "fr": "V2 (missile)",
+        "en": "V-2 rocket"
+      },
+      "note": {
+        "fr": "La fusée qui n’avait « encore de nom dans aucune langue ».",
+        "en": "The rocket that had “no name yet in any language”."
+      }
+    },
+    {
+      "article": {
+        "en": "Operation Hydra (1943)"
+      },
+      "note": {
+        "fr": "Le bombardement britannique du centre, dans la nuit du 17 au 18 août 1943.",
+        "en": "The British bombing of the centre, on the night of 17 to 18 August 1943."
+      }
+    }
+  ],
   "par": 540,
   "team": [
     { "specialist": "marksman", "start": { "level": 0, "x": 2.5, "y": 3 } },

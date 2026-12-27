@@ -16,6 +16,28 @@
     "fr": "Notes d’un officier de liaison, retrouvées dans une boîte à biscuits.\n\n« Tout le monde ici dépend de quelqu’un. Le fort attend les ordres, les ordres attendent le chiffre, le chiffre attend la radio, et la radio attend que l’intendant retrouve sa clé. Il la porte autour du cou depuis qu’on s’est moqué de lui. »\n\n« Les ouvriers n’ont pas été payés depuis deux mois. La solde est arrivée, pourtant ; je l’ai vue passer, elle allait dans la mauvaise direction. »\n\n« Ce soir, le vent tombe. L’oasis est pleine de lampes, on dirait une petite ville. Je me demande souvent ce qu’il en resterait si l’on tirait sur le bon fil. »",
     "en": "A liaison officer’s notes, found in a biscuit tin.\n\n“Everyone here depends on somebody. The fort waits for orders, the orders wait for the cipher, the cipher waits for the radio, and the radio waits for the quartermaster to find his key. He has worn it round his neck ever since we laughed at him.”\n\n“The labourers haven’t been paid in two months. Their wages did arrive, though; I saw them go by, headed the wrong way.”\n\n“The wind is dropping tonight. The oasis is full of lamps, like a small town. I often wonder what would be left of it if somebody pulled the right thread.”"
   },
+  "references": [
+    {
+      "article": {
+        "fr": "Opération Flipper",
+        "en": "Operation Flipper"
+      },
+      "note": {
+        "fr": "Le plus proche dans les faits : un raid de commandos contre le quartier général de Rommel, en 1941.",
+        "en": "The closest real event: a commando raid on the headquarters of Rommel, in 1941."
+      }
+    },
+    {
+      "article": {
+        "fr": "Long Range Desert Group",
+        "en": "Long Range Desert Group"
+      },
+      "note": {
+        "fr": "L’unité de reconnaissance et de raid du désert libyen.",
+        "en": "The reconnaissance and raiding unit of the Libyan desert."
+      }
+    }
+  ],
   "par": 570,
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 53 } },

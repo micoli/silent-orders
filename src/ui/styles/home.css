@@ -287,6 +287,19 @@
 .context-document h3 + p {
   color: #5d543f;
 }
+.historical-references {
+  display: grid;
+  gap: 8px;
+  max-width: 68ch;
+  margin: 6px 0 0;
+  padding: 10px 0 0;
+  border-top: 1px dashed #28241b40;
+  list-style: none;
+}
+.historical-references a {
+  color: inherit;
+  font-weight: bold;
+}
 .facts {
   grid-row: 3;
   align-self: end;

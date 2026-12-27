@@ -16,6 +16,28 @@
     "fr": "Dernières émissions du guetteur, relevées par un opérateur de Guadalcanal.\n\n« [Urgent, whispering over the radio.] Vingt-quatre bombardiers, cap sur vous. Quarante chasseurs, cap sur vous. Un perroquet, cap inconnu. »\n\n« [Weary, darkly amused, whispering.] Ils ont des chiens, et moi j’ai des sangsues. Match nul. Si je me tais mardi, c’est la pile. Si je me tais mercredi, ce n’est plus la pile. »",
     "en": "The coastwatcher’s last broadcasts, taken down by an operator on Guadalcanal.\n\n“[Urgent, whispering over the radio.] Twenty-four bombers, heading your way. Forty fighters, heading your way. One parrot, heading unknown.”\n\n“[Weary, darkly amused, whispering.] They have dogs and I have leeches. Call it a draw. If I go quiet on Tuesday, it is the battery. If I go quiet on Wednesday, it is not the battery.”"
   },
+  "references": [
+    {
+      "article": {
+        "fr": "Coastwatchers",
+        "en": "Coastwatchers"
+      },
+      "note": {
+        "fr": "A inspiré la mission : ces guetteurs restés sur les îles du Pacifique signalaient par radio les mouvements japonais.",
+        "en": "Inspired the mission: these observers stayed on Pacific islands to report enemy movements."
+      }
+    },
+    {
+      "article": {
+        "fr": "Campagne des îles Salomon",
+        "en": "Solomon Islands campaign"
+      },
+      "note": {
+        "fr": "La campagne que leurs alertes ont servie.",
+        "en": "The campaign their warnings served."
+      }
+    }
+  ],
   "par": 930,
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 3, "y": 46 } },

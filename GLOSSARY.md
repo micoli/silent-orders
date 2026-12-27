@@ -121,6 +121,10 @@ _Avoid_: Cutscene, trailer
 A short document of the time enclosed in the file of a mission (a letter, an intercept, a testimony), for the mood only. What the players need to know is in the briefing.
 _Avoid_: Lore, story
 
+**Historical reference**:
+An article about a real event, place or practice that a mission draws on or stands close to, listed under its context. Nothing in it helps to play.
+_Avoid_: Source, link, attachment
+
 **Debrief**:
 The summary shown at the end of a mission, with its medals.
 _Avoid_: Score, stats

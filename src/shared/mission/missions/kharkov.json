@@ -16,6 +16,27 @@
     "fr": "Consignes écrites à la craie sur une porte d’atelier.\n\n« Boulons : serrer à fond. » Barré. « Boulons : serrer. » Barré. « Boulons : faire semblant. »\n\nUne ouvrière de seize ans, interrogée en 1982 : « Nous étions très lentes, et ils disaient que les femmes sont lentes. Nous étions maladroites, et ils disaient que les femmes sont maladroites. C’était la meilleure couverture du monde. »",
     "en": "Instructions chalked on a workshop door.\n\n“Bolts: tighten fully.” Crossed out. “Bolts: tighten.” Crossed out. “Bolts: pretend.”\n\nA worker who was sixteen at the time, interviewed in 1982: “We were very slow, and they said women are slow. We were clumsy, and they said women are clumsy. It was the best cover in the world.”"
   },
+  "references": [
+    {
+      "article": {
+        "fr": "Troisième bataille de Kharkov",
+        "en": "Third Battle of Kharkov"
+      },
+      "note": {
+        "fr": "La bataille qui rend la ville aux Allemands en mars 1943.",
+        "en": "The battle that gave the city back to the Germans in March 1943."
+      }
+    },
+    {
+      "article": {
+        "en": "Kharkiv Tractor Plant"
+      },
+      "note": {
+        "fr": "La vraie usine de tracteurs, dont l’équipement avait été évacué vers l’est.",
+        "en": "The real tractor plant, whose equipment had been evacuated to the east."
+      }
+    }
+  ],
   "par": 660,
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 3, "y": 3 } },

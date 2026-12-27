@@ -33,6 +33,7 @@ A definition is plain JSON, checked by [definition.ts](definition.ts). It has th
 | `walkthrough`              | The idea of the simulated player, as in [walkthrough.ts](../../src/playtest/walkthrough.ts): `{ "who": "sapper", "charge": 1 }` |
 | `quiet`                    | `false` leaves out the optional objective of ringing no alarm                                                                   |
 | `narration`                | `["fr"]` to read the briefing and the context aloud in French only; both languages without it                                   |
+| `references`               | `[{ "article": { "fr": "…", "en": "…" }, "note": { "fr": "…", "en": "…" } }]`, exact Wikipedia titles, one language at least    |
 | `salt`                     | Another number, another scattering                                                                                              |
 
 Starts, stops, alarm boxes and ends of links move to the closest free place when something is in the way.

@@ -14,6 +14,18 @@
     "fr": "Carnet de l’éclusier, page tachée de graisse.\n\n« L’eau n’a pas de drapeau. Elle monte, elle descend, elle attend qu’on lui ouvre. C’est la seule ici à qui on demande la permission. »\n\n« L’officier veut savoir pourquoi la vanne grince. Je lui ai répondu qu’elle avait le mal du pays. Il a noté le mot “pays” et il est parti chercher de l’huile. »",
     "en": "Notebook of the lock keeper, on a page stained with grease.\n\n“Water has no flag. It rises, it falls, it waits to be let through. It is the only one here whose permission anybody asks.”\n\n“The officer wants to know why the sluice squeals. I told him it was homesick. He wrote down the word ‘home’ and went to look for oil.”"
   },
+  "references": [
+    {
+      "article": {
+        "fr": "Opération Chariot",
+        "en": "St Nazaire Raid"
+      },
+      "note": {
+        "fr": "A inspiré la mission : le raid britannique contre la grande cale sèche du port, en mars 1942.",
+        "en": "Inspired the mission: the British raid on the great dry dock of the port, in March 1942."
+      }
+    }
+  ],
   "team": [
     { "specialist": "diver", "start": { "level": 0, "x": 2.5, "y": 41 } },
     { "specialist": "sapper", "start": { "level": 0, "x": 4.5, "y": 41 } },

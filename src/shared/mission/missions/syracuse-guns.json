@@ -16,6 +16,38 @@
     "fr": "Registre du phare, dernière page.\n\n« 9 juillet. Vent fort. Interdit d’allumer. J’ai ciré la lampe quand même, on ne sait jamais qui rentre. »\n\n« Vu à 23 h un homme sortir de la mer et s’essuyer les pieds avant de monter mon escalier. Je n’ai rien inscrit. Je l’inscris ici parce que cette page, je vais la manger. »",
     "en": "Lighthouse log, last page.\n\n“9 July. Strong wind. Forbidden to light up. Polished the lamp anyway, you never know who is coming home.”\n\n“At 23:00 saw a man come out of the sea and wipe his feet before climbing my stairs. I recorded nothing. I am recording it here because I am going to eat this page.”"
   },
+  "references": [
+    {
+      "article": {
+        "fr": "Paddy Mayne",
+        "en": "Paddy Mayne"
+      },
+      "note": {
+        "fr": "A inspiré la mission : le 10 juillet 1943, son unité prend des batteries côtières avant le débarquement.",
+        "en": "Inspired the mission: on 10 July 1943 his unit captured batteries to make the landings safe."
+      }
+    },
+    {
+      "article": {
+        "fr": "Opération Husky",
+        "en": "Allied invasion of Sicily"
+      },
+      "note": {
+        "fr": "Le débarquement allié en Sicile.",
+        "en": "The Allied landings in Sicily."
+      }
+    },
+    {
+      "article": {
+        "fr": "Opération Ladbroke",
+        "en": "Operation Ladbroke"
+      },
+      "note": {
+        "fr": "L’assaut des planeurs britanniques, le 9 juillet 1943.",
+        "en": "The British glider assault, on 9 July 1943."
+      }
+    }
+  ],
   "par": 420,
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 3, "y": 41 } },

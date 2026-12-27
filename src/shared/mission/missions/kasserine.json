@@ -16,6 +16,18 @@
     "fr": "Lettre d’un soldat du Kansas à son père.\n\n« Papa, tu m’as toujours dit de regarder les collines avant de traverser un champ. Ici il n’y a que des collines, et elles nous regardent les premières. Deux canons, un de chaque côté. On les appelle Matin et Soir. »\n\n« Ce matin, Matin a tiré quatre fois. On attend en bas, à l’ombre des camions, et chacun fait semblant de dormir. Le sergent dit que des types vont monter là-haut cette nuit, à la main. J’aimerais bien leur serrer la leur. »",
     "en": "Letter from a Kansas soldier to his father.\n\n“Dad, you always told me to look at the hills before crossing a field. Here there’s nothing but hills, and they look at us first. Two guns, one on each side. We call them Morning and Evening.”\n\n“This morning, Morning fired four times. We’re waiting down below in the shade of the trucks, everybody pretending to sleep. Sarge says some fellows are going up there tonight, hand over hand. I’d sure like to shake one.”"
   },
+  "references": [
+    {
+      "article": {
+        "fr": "Bataille de Kasserine",
+        "en": "Battle of Kasserine Pass"
+      },
+      "note": {
+        "fr": "A inspiré la mission : les combats de février 1943 autour de la passe.",
+        "en": "Inspired the mission: the fighting around the pass in February 1943."
+      }
+    }
+  ],
   "par": 210,
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 29 } },
