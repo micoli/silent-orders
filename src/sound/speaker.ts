@@ -146,6 +146,7 @@ export class Speaker {
     }
     howl.on('loaderror', () => {
       this.playing = this.playing.filter((each) => each.howl !== howl)
+      this.howls.delete(src)
     })
     this.howls.set(src, howl)
     return howl
