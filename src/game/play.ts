@@ -3,6 +3,7 @@ import { countStarted, countWon } from '../monitoring/missionMetrics'
 import { angleGap } from '../shared/geometry/angle'
 import { distance, type Point } from '../shared/geometry/polygon'
 import { compile, type Mission } from '../shared/mission/compile'
+import { withoutIntonation } from '../shared/mission/intonation'
 import type { MissionJson, SpecialistKind, Spot } from '../shared/mission/schema'
 import { type Body, heightOf } from '../shared/world/body'
 import { ABILITIES, type Ability, abilitiesOf, type Command, type Use } from '../shared/world/commands'
@@ -141,7 +142,7 @@ export class Play {
     this.follow()
     const untouched = this.world.specialists.every(({ waiting }) => waiting)
     if (introduced && untouched && (this.driver.shared || !this.started)) {
-      this.intro = new Intro(shotsOf(json, json.briefing?.[language].length ?? 0))
+      this.intro = new Intro(shotsOf(json, withoutIntonation(json.briefing?.[language] ?? '').length))
     }
     this.state = this.describe()
   }

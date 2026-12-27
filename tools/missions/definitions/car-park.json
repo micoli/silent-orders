@@ -11,8 +11,8 @@
     "en": "A trade is due on the first deck of the car park. You will be there before the buyer, and the briefcase will not wait for him."
   },
   "context": {
-    "fr": "Messages échangés la veille, reconstitués par nos soins.\n\n« — Niveau 1, 23 h 30. Comment je vous reconnais ?\n— J’aurai une mallette.\n— Et moi ?\n— Vous aurez l’air de quelqu’un qui cherche sa voiture. »\n\nLe gardien du parking, consulté, affirme que tout le monde ici a l’air de chercher sa voiture. Il ajoute que la cage d’escalier sent mauvais et que les gens importants ne la prennent jamais.",
-    "en": "Messages exchanged the day before, pieced together by our people.\n\n“— Level 1, 11.30 pm. How will I know you?\n— I’ll have a briefcase.\n— And me?\n— You’ll look like somebody trying to find his car.”\n\nThe car park attendant, when consulted, says that everyone in there looks as if they’re trying to find their car. He adds that the stairwell smells, and that important people never use it."
+    "fr": "Messages échangés la veille, reconstitués par nos soins.\n\n« — [Low and wary.] Niveau 1, 23 h 30. Comment je vous reconnais ?\n— [Curt.] J’aurai une mallette.\n— [Nervous.] Et moi ?\n— [Dry and mocking.] Vous aurez l’air de quelqu’un qui cherche sa voiture. »\n\nLe gardien du parking, consulté, affirme que tout le monde ici a l’air de chercher sa voiture. Il ajoute que la cage d’escalier sent mauvais et que les gens importants ne la prennent jamais.",
+    "en": "Messages exchanged the day before, pieced together by our people.\n\n“— [Low and wary.] Level 1, 11.30 pm. How will I know you?\n— [Curt.] I’ll have a briefcase.\n— [Nervous.] And me?\n— [Dry and mocking.] You’ll look like somebody trying to find his car.”\n\nThe car park attendant, when consulted, says that everyone in there looks as if they’re trying to find their car. He adds that the stairwell smells, and that important people never use it."
   },
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 30 } },

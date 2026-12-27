@@ -11,8 +11,8 @@
     "en": "Denmark, October 1943. A round-up is coming and families are waiting in the harbour church. Steal the patrol boat’s timetable, warn the church and clear the jetty: Sweden is just across the water."
   },
   "context": {
-    "fr": "Conversation au guichet de la gare, rapportée par le guichetier.\n\n« — Un aller simple pour Gilleleje.\n— Encore ? C’est le quarantième ce soir. Vous aimez tous la pêche ?\n— Énormément.\n— Alors ne prenez pas le train de huit heures : il y a trop de monde pour pêcher. Prenez celui de neuf heures. Et la petite voyage gratuitement, elle n’a pas l’air d’exister. »",
-    "en": "Conversation at the station ticket window, as told by the clerk.\n\n“— One single to Gilleleje.\n— Another one? That makes forty tonight. Are you all fond of fishing?\n— Very.\n— Then don’t take the eight o’clock, there are too many people on it for fishing. Take the nine o’clock. And the little girl travels free, she doesn’t look as though she exists.”"
+    "fr": "Conversation au guichet de la gare, rapportée par le guichetier.\n\n« — [Nervous, trying to sound casual.] Un aller simple pour Gilleleje.\n— [Surprised, gently amused.] Encore ? C’est le quarantième ce soir. Vous aimez tous la pêche ?\n— [Tense.] Énormément.\n— [Warm and low.] Alors ne prenez pas le train de huit heures : il y a trop de monde pour pêcher. Prenez celui de neuf heures. Et la petite voyage gratuitement, elle n’a pas l’air d’exister. »",
+    "en": "Conversation at the station ticket window, as told by the clerk.\n\n“— [Nervous, trying to sound casual.] One single to Gilleleje.\n— [Surprised, gently amused.] Another one? That makes forty tonight. Are you all fond of fishing?\n— [Tense.] Very.\n— [Warm and low.] Then don’t take the eight o’clock, there are too many people on it for fishing. Take the nine o’clock. And the little girl travels free, she doesn’t look as though she exists.”"
   },
   "team": [
     { "specialist": "diver", "start": { "level": 0, "x": 3, "y": 42 } },

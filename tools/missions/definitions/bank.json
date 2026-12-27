@@ -11,9 +11,10 @@
     "en": "This bank launders the money of a cartel. Box 214 holds the proof. The roof opens on the server room."
   },
   "context": {
-    "fr": "Appel enregistré « à des fins de qualité », agence du centre.\n\n« — Je voudrais déposer neuf mille neuf cents euros.\n— Encore ? C’est la sixième fois ce matin, monsieur.\n— Je suis très économe.\n— Bien sûr. Voulez-vous un reçu ?\n— Surtout pas. »\n\nLe conseiller a été promu le mois suivant. La stagiaire qui avait posé une question a été mutée aux archives. Elle y a trouvé un numéro de coffre, 214, et assez de temps pour réfléchir.",
-    "en": "Call recorded “for quality purposes”, downtown branch.\n\n“— I’d like to deposit nine thousand nine hundred euros.\n— Again? That’s the sixth time this morning, sir.\n— I’m very thrifty.\n— Of course. Would you like a receipt?\n— Certainly not.”\n\nThe adviser was promoted the following month. The trainee who had asked a question was moved to the archives. There she found the number of a deposit box, 214, and plenty of time to think."
+    "fr": "Appel enregistré « à des fins de qualité », agence du centre.\n\n« — [Low and hurried, trying to sound casual.] Je voudrais déposer neuf mille neuf cents euros.\n— [Surprised and suspicious.] Encore ? C’est la sixième fois ce matin, monsieur.\n— [Smug and amused.] Je suis très économe.\n— [Cold, overly polite.] Bien sûr. Voulez-vous un reçu ?\n— [Alarmed, sharp and quick.] Surtout pas. »\n\nLe conseiller a été promu le mois suivant. La stagiaire qui avait posé une question a été mutée aux archives. Elle y a trouvé un numéro de coffre, 214, et assez de temps pour réfléchir.",
+    "en": "Call recorded “for quality purposes”, downtown branch.\n\n“— [Low and hurried, trying to sound casual.] I’d like to deposit nine thousand nine hundred euros.\n— [Surprised and suspicious.] Again? That’s the sixth time this morning, sir.\n— [Smug and amused.] I’m very thrifty.\n— [Cold, overly polite.] Of course. Would you like a receipt?\n— [Alarmed, sharp and quick.] Certainly not.”\n\nThe adviser was promoted the following month. The trainee who had asked a question was moved to the archives. There she found the number of a deposit box, 214, and plenty of time to think."
   },
+  "narration": ["fr", "en"],
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 30 } },
     { "specialist": "spy", "start": { "level": 0, "x": 3, "y": 30.7 } }

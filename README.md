@@ -18,6 +18,7 @@ npm install
 | `npm run phone` | The game on the local network, port 5261; stop `npm run dev` first |
 | `npm run models` | Regenerates the 3D models of `public/models` from `tools/props` |
 | `npm run sounds` | Regenerates the sounds of `public/sounds` from `tools/sounds` and `src/sound/lines.json`, with Docker; `-- voices/spy` for some only |
+| `npm run narration` | Reads aloud the briefings and contexts that are new or changed, into `public/sounds/narration`, with the `.venv` of `tools/qwen3-tts-apple-silicon` (Apple silicon only); `-- bank museum --lang fr` for some only |
 | `npm run playtest` | Plays every mission like one person would and keeps a won game of each; `-- mill embassy` for some only, which is much faster |
 | `npm run missions:build` | Writes missions from their definitions, see [tools/missions](tools/missions/README.md); `missions:make` also plays and reviews them, `missions:tune` eases one that cannot be won, `missions:rank` orders them all by difficulty |
 | `npm test` | Rules, without a browser |
@@ -43,7 +44,7 @@ The icons of `public/icons` are drawn from `icon.svg`, and from `tools/pwa/icon-
 - `src/game`: rendering, gestures, and `Play`, which links one player's view to the world.
 - `src/editor`: the mission editor, for development only. `tools/dev` gives it access to the mission files.
 - `tools/props`: the low-poly models, written in TypeScript as boxes and cylinders. People and vehicles have one drawing per era: the plain name is 1943, `-cold-war` and `-2020s` the others, and `src/game/eras.ts` lists them. Their footprints are in `src/shared/mission/catalog.ts`.
-- `src/sound`: what is heard, told from the state of the world, and the only module that knows howler. `tools/sounds` makes the files: effects from noise and sines or cut from CC0 recordings, voices with Kokoro.
+- `src/sound`: what is heard, told from the state of the world, and the only module that knows howler. `tools/sounds` makes the files: effects from noise and sines or cut from CC0 recordings, voices with Kokoro. `tools/narration` reads the texts of the missions aloud; they are played online only, being too heavy for the offline copy.
 - `src/soundboard`: the listening page, for development only.
 - `src/releases`: the release being played, the one online and the release notes. `tools/release` names the releases and publishes their notes.
 - `src/monitoring`: errors and counts sent to Sentry. `mission.started` and `mission.won` carry `mission_name` and `mission_index`; lessons are not counted, and the host counts for a shared game. Off unless `VITE_SENTRY_DSN` is set at build time, which the CI reads from the repository variable of that name.

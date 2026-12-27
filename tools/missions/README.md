@@ -32,9 +32,14 @@ A definition is plain JSON, checked by [definition.ts](definition.ts). It has th
 | `levels[].scatter`         | `{ "model": "palm", "count": 14 }`, scattered around                                                                            |
 | `walkthrough`              | The idea of the simulated player, as in [walkthrough.ts](../../src/playtest/walkthrough.ts): `{ "who": "sapper", "charge": 1 }` |
 | `quiet`                    | `false` leaves out the optional objective of ringing no alarm                                                                   |
+| `narration`                | `["fr"]` to read the briefing and the context aloud in French only; both languages without it                                   |
 | `salt`                     | Another number, another scattering                                                                                              |
 
 Starts, stops, alarm boxes and ends of links move to the closest free place when something is in the way.
+
+### Intonation
+
+In `briefing` and `context`, `[Whispering, afraid.]` tells the voice how to read what follows, to the end of the line or the next marker; `[]` goes back to the usual voice. Written in English in both languages, it is neither displayed nor read aloud. The cloned French voice follows no instruction, so a built-in speaker reads the marked passages: keep them for the words of someone else, such as a dialogue. The 0.6B model does not follow every instruction.
 
 ### Vehicles, cameras and drones
 

@@ -1,5 +1,6 @@
 import type { ShotSubject } from '../game/intro'
 import { language, texts } from '../i18n/texts'
+import { withoutIntonation } from '../shared/mission/intonation'
 import { numberInEra } from '../shared/mission/missions'
 import type { MissionJson } from '../shared/mission/schema'
 import { Face } from './Face'
@@ -15,7 +16,7 @@ export const IntroCaption = ({ subject, json }: { subject: ShotSubject; json: Mi
           {texts.orderNumber(numberInEra(json))} · {texts.eras[json.era]} · {texts.lights[json.light]}
         </p>
         <h2>{json.name[language]}</h2>
-        {json.briefing && <TypedText text={json.briefing[language]} />}
+        {json.briefing && <TypedText text={withoutIntonation(json.briefing[language])} />}
       </>
     )
   if (subject.kind === 'team')

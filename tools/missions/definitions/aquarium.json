@@ -11,8 +11,8 @@
     "en": "A brand-new aquarium hides a laboratory of patented algae among its pumps. The diver knows the way the water takes. Collect the sample, kill the cameras and bring out the register of animals nobody declared."
   },
   "context": {
-    "fr": "Audioguide, station 14, version non validée.\n\n« Voici Octave, notre poulpe. Octave a trois cœurs et ouvre les bocaux. Depuis mars, il ouvre aussi le couvercle, la porte du local et l’armoire à crevettes. »\n\n« Le poste de garde a visionné onze nuits d’images. Octave salue la caméra avant d’en sortir. Appuyez sur 15 pour les manchots, qui sont au courant. »",
-    "en": "Audio guide, stop 14, version not approved.\n\n“This is Octave, our octopus. Octave has three hearts and can open jars. Since March he can also open the lid, the store room door and the shrimp cupboard.”\n\n“Security watched eleven nights of footage. Octave waves to the camera before leaving the frame. Press 15 for the penguins, who know all about it.”"
+    "fr": "Audioguide, station 14, version non validée.\n\n« [Cheerful museum guide.] Voici Octave, notre poulpe. Octave a trois cœurs et ouvre les bocaux. Depuis mars, il ouvre aussi le couvercle, la porte du local et l’armoire à crevettes. »\n\n« [Cheerful, slightly embarrassed.] Le poste de garde a visionné onze nuits d’images. Octave salue la caméra avant d’en sortir. Appuyez sur 15 pour les manchots, qui sont au courant. »",
+    "en": "Audio guide, stop 14, version not approved.\n\n“[Cheerful museum guide.] This is Octave, our octopus. Octave has three hearts and can open jars. Since March he can also open the lid, the store room door and the shrimp cupboard.”\n\n“[Cheerful, slightly embarrassed.] Security watched eleven nights of footage. Octave waves to the camera before leaving the frame. Press 15 for the penguins, who know all about it.”"
   },
   "team": [
     { "specialist": "diver", "start": { "level": 0, "x": 3, "y": 42 } },

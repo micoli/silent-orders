@@ -11,8 +11,8 @@
     "en": "Berlin, 1956. Under the border a tunnel listens to the other army’s telephone lines, and the other army has just found it. All six of you: recover the reels, destroy the exchange and leave no trace before the press arrives."
   },
   "context": {
-    "fr": "Procès-verbal d’écoute, ligne 74, jamais transmis.\n\n« — Allô ? Il y a comme un écho.\n— C’est le givre.\n— Le givre dit “allô” avec un accent.\n— Raccroche, Sergueï. »\n\nObservation du technicien : il a neigé partout, sauf sur une bande de terre longue de quatre cents mètres. Prévoir une climatisation. Prévoir aussi une excuse.",
-    "en": "Intercept report, line 74, never forwarded.\n\n“— Hello? There is a sort of echo.\n— It’s the frost.\n— The frost says ‘hello’ with an accent.\n— Hang up, Sergei.”\n\nTechnician’s remark: it has snowed everywhere except on a strip of ground four hundred metres long. Provide cooling. Provide an excuse as well."
+    "fr": "Procès-verbal d’écoute, ligne 74, jamais transmis.\n\n« — [Puzzled, on the phone.] Allô ? Il y a comme un écho.\n— [Falsely innocent.] C’est le givre.\n— [Suspicious.] Le givre dit “allô” avec un accent.\n— [Alarmed, hushed.] Raccroche, Sergueï. »\n\nObservation du technicien : il a neigé partout, sauf sur une bande de terre longue de quatre cents mètres. Prévoir une climatisation. Prévoir aussi une excuse.",
+    "en": "Intercept report, line 74, never forwarded.\n\n“— [Puzzled, on the phone.] Hello? There is a sort of echo.\n— [Falsely innocent.] It’s the frost.\n— [Suspicious.] The frost says ‘hello’ with an accent.\n— [Alarmed, hushed.] Hang up, Sergei.”\n\nTechnician’s remark: it has snowed everywhere except on a strip of ground four hundred metres long. Provide cooling. Provide an excuse as well."
   },
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 3, "y": 44 } },

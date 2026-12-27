@@ -15,8 +15,8 @@
     { "specialist": "sapper", "start": { "level": 0, "x": 3, "y": 19.5 } }
   ],
   "context": {
-    "fr": "Mot d’accueil de l’instructeur, le même depuis onze promotions.\n\n« Ici, les gardes sont des collègues, les alarmes sont fausses et la charge explosive fait surtout du bruit. Profitez-en. C’est le dernier endroit au monde où l’on vous rendra votre erreur avec un café. »\n\n« Vous allez vouloir courir. Tout le monde veut courir. Regardez d’abord. Un homme qui fait sa ronde vous dit tout ce qu’il sait, il suffit de le laisser finir sa phrase. »",
-    "en": "The instructor’s welcome, unchanged for eleven intakes.\n\n“Here the guards are colleagues, the alarms are fake and the explosive charge mostly makes a noise. Enjoy it. This is the last place on earth where your mistake will be handed back to you with a cup of coffee.”\n\n“You’ll want to run. Everybody wants to run. Look first. A man on his rounds tells you everything he knows, you only have to let him finish his sentence.”"
+    "fr": "Mot d’accueil de l’instructeur, le même depuis onze promotions.\n\n« [Warm, ironic instructor.] Ici, les gardes sont des collègues, les alarmes sont fausses et la charge explosive fait surtout du bruit. Profitez-en. C’est le dernier endroit au monde où l’on vous rendra votre erreur avec un café. »\n\n« [Calm and firm.] Vous allez vouloir courir. Tout le monde veut courir. Regardez d’abord. Un homme qui fait sa ronde vous dit tout ce qu’il sait, il suffit de le laisser finir sa phrase. »",
+    "en": "The instructor’s welcome, unchanged for eleven intakes.\n\n“[Warm, ironic instructor.] Here the guards are colleagues, the alarms are fake and the explosive charge mostly makes a noise. Enjoy it. This is the last place on earth where your mistake will be handed back to you with a cup of coffee.”\n\n“[Calm and firm.] You’ll want to run. Everybody wants to run. Look first. A man on his rounds tells you everything he knows, you only have to let him finish his sentence.”"
   },
   "levels": [
     {
