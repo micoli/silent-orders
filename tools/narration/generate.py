@@ -23,7 +23,6 @@ MISSIONS = ROOT / "src/shared/mission/missions"
 OUT = ROOT / "public/sounds/narration"
 MANIFEST = ROOT / "src/sound/narrations.json"
 PARTS = ("briefing", "context")
-GENDER = "female"
 ATTEMPTS = 4
 SAMPLE_RATE = 24000
 # Texts given to the model at once, then files made before the next ones are looked at.
@@ -77,20 +76,20 @@ def digest(content):
 
 
 @functools.cache
-def voice_digest(lang, gender):
+def voice_digest(lang):
     """Of the sample a voice is cloned from, or of its name when it comes with the model."""
-    key = (tts.LANGUAGE_ALIASES[lang], gender)
-    if key in tts.BUILTIN_SPEAKERS:
-        return digest(f"{tts.SPEAKER_MODEL}/{tts.BUILTIN_SPEAKERS[key]}".encode())
-    sample = tts.VOICES_DIR / tts.CLONED_VOICES[key]
+    name = tts.CLONED_VOICES.get(tts.LANGUAGE_ALIASES[lang])
+    if not name:
+        return digest(f"{tts.SPEAKER_MODEL}/{tts.BUILTIN_SPEAKER}".encode())
+    sample = tts.VOICES_DIR / name
     committed = sample.with_suffix(".mp3")
     return digest((committed if committed.exists() else sample.with_suffix(".wav")).read_bytes())
 
 
 def hashes_of(text, lang):
-    voice = voice_digest(lang, GENDER)
+    voice = voice_digest(lang)
     if MARKER.search(text) and lang != "en":
-        voice = digest((voice + voice_digest("en", GENDER)).encode())
+        voice = digest((voice + voice_digest("en")).encode())
     return f"{digest(text.encode())}-{voice}"
 
 
@@ -129,7 +128,7 @@ def speak(chunks):
     by_model = {}
     for i, (text, lang, instruct) in enumerate(chunks):
         language = tts.LANGUAGE_ALIASES[lang]
-        model, voice = tts.resolve_voice(language, GENDER, instruct)
+        model, voice = tts.resolve_voice(language, instruct)
         by_model.setdefault(model, []).append((i, {"text": text, "language": language, **voice}))
     spoken = [None] * len(chunks)
     for name, requests in by_model.items():
