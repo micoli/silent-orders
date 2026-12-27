@@ -54,14 +54,14 @@ export class PlanRoutes {
       const { at, route, stand: after } = this.next(world, step, stand)
       stand = after
       const isReady = step.state === 'ready'
-      const goes = step.command.do === 'walk' || 'target' in step.command
-      return { step, number: all.indexOf(step) + 1, at, route: isReady ? route : [], cutOff: isReady && goes && !opens && !route.length }
+      return { step, number: all.indexOf(step) + 1, at, route: isReady ? route : [], cutOff: isReady && !opens && !route.length }
     })
   }
 
   private next(world: World, { id, kind, command }: Step, stand: High): { at: High; route: High[]; stand: High } {
     const target = command.do === 'walk' ? highOf(command.to) : 'target' in command ? placeOf(world, command.target) : null
-    if (!target) return { at: stand, route: [], stand }
+    // Nothing to tell of the way to someone out of sight.
+    if (!target) return { at: stand, route: [stand], stand }
     const far = 'target' in command && ABILITIES[command.do].far && distance(stand, target) <= ABILITIES[command.do].reach
     if (far) return { at: target, route: [stand, target], stand }
     const laden = command.do !== 'carry' && world.isLadenAfter(kind, id)

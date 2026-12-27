@@ -16,6 +16,7 @@ import { OverlayButtons } from './OverlayButtons'
 import { Panel } from './Panel'
 import { PlanButtons } from './PlanButtons'
 import { PlanPanel } from './PlanPanel'
+import { RestartPanel } from './RestartPanel'
 import { Rules } from './Rules'
 import { SaveButtons } from './SaveButtons'
 import { SavesPanel } from './SavesPanel'
@@ -32,7 +33,7 @@ import { ViewButtons } from './ViewButtons'
 interface Props {
   play: Play
   // Absent when only the host may.
-  onReplay?: () => void
+  onReplay?: (keepPlan: boolean) => void
   onQuit: () => void
   // Present when the mission has a lesson to watch.
   onShow?: () => void
@@ -67,7 +68,14 @@ export const MissionScreen = ({ play, onReplay, onQuit, onShow, players, extra, 
   const [leaving, setLeaving] = useState(false)
   const closePause = state.paused ? (state.started ? () => play.resume() : null) : menu ? () => setMenu(false) : null
   const aimed = state.armed ? !state.confirming && ABILITIES[state.armed].on : state.plan.retargeting && 'ground'
-  const covered = !!browsing || reading || leaving || !!state.intro || !!summary
+  const [restarting, setRestarting] = useState(false)
+  const restart = (keepPlan: boolean) => {
+    setRestarting(false)
+    setMenu(false)
+    onReplay?.(keepPlan)
+  }
+  const askRestart = onReplay && (() => (state.plan.keepable ? setRestarting(true) : restart(false)))
+  const covered = !!browsing || reading || leaving || restarting || !!state.intro || !!summary
   const escape = () => {
     if (summary) return
     if (closePause) return closePause()
@@ -75,7 +83,7 @@ export const MissionScreen = ({ play, onReplay, onQuit, onShow, players, extra, 
     if (state.plan.chosen !== null) return play.chooseItem(null)
     pause()
   }
-  useShortcuts(play, !browsing && !reading && !leaving && !state.intro, escape)
+  useShortcuts(play, !browsing && !reading && !leaving && !restarting && !state.intro, escape)
   useTapAside(play, covered ? null : closePause)
   useWakeLock()
   return (
@@ -110,7 +118,7 @@ export const MissionScreen = ({ play, onReplay, onQuit, onShow, players, extra, 
       </div>
       {state.confirming && state.armed && !state.paused && !summary && <ConfirmMenu play={play} ability={state.armed} />}
       {state.intro && <IntroOverlay play={play} subject={state.intro} />}
-      {state.paused && !state.intro && !summary && !browsing && !reading && !leaving && (
+      {state.paused && !state.intro && !summary && !browsing && !reading && !leaving && !restarting && (
         <Panel
           kind="field"
           reference={texts.orderNumber(numberInEra(json))}
@@ -121,7 +129,7 @@ export const MissionScreen = ({ play, onReplay, onQuit, onShow, players, extra, 
             toFile,
             ...toSaves,
             ...(onShow ? [{ icon: 'play' as const, label: texts.showMe, onUse: onShow }] : []),
-            ...(state.started && onReplay ? [{ icon: 'restart' as const, label: texts.restart, onUse: onReplay }] : []),
+            ...(state.started && askRestart ? [{ icon: 'restart' as const, label: texts.restart, onUse: askRestart }] : []),
             {
               icon: state.started ? 'leave' : 'back',
               label: state.started ? texts.leave : texts.back,
@@ -136,7 +144,7 @@ export const MissionScreen = ({ play, onReplay, onQuit, onShow, players, extra, 
           <Rules open={state.started || json.rank === 0} />
         </Panel>
       )}
-      {menu && !summary && !browsing && !reading && !leaving && (
+      {menu && !summary && !browsing && !reading && !leaving && !restarting && (
         <Panel
           kind="field"
           title={json.name[language]}
@@ -145,7 +153,7 @@ export const MissionScreen = ({ play, onReplay, onQuit, onShow, players, extra, 
           others={[
             toFile,
             ...toSaves,
-            ...(onReplay ? [{ icon: 'restart' as const, label: texts.restart, onUse: onReplay }] : []),
+            ...(askRestart ? [{ icon: 'restart' as const, label: texts.restart, onUse: askRestart }] : []),
             { icon: 'leave', label: texts.leave, onUse: () => setLeaving(true) },
           ]}
         >
@@ -157,12 +165,13 @@ export const MissionScreen = ({ play, onReplay, onQuit, onShow, players, extra, 
       )}
       {leaving && !summary && <LeavePanel outcome={leaveOutcome} onLeave={onQuit} onCancel={() => setLeaving(false)} />}
       {reading && !summary && !browsing && <MissionFile mission={json} onClose={() => setReading(false)} />}
-      {summary && !browsing && (
+      {restarting && <RestartPanel onRestart={restart} onCancel={() => setRestarting(false)} />}
+      {summary && !browsing && !restarting && (
         <Debrief
           mission={json}
           summary={summary}
           won={state.outcome === 'won'}
-          onReplay={onReplay}
+          onReplay={askRestart}
           onBrowse={toSaves[0]?.onUse}
           onQuit={onQuit}
         >

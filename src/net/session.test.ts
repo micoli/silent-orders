@@ -131,6 +131,20 @@ describe('a shared game', () => {
     expect(world().specialists.find(({ kind }) => kind === owned)!.crawling).toBe(false)
   })
 
+  it('starts over with the plan or without it, as the host wants', async () => {
+    const { alice, bob } = await started()
+    const kind = (Object.entries(bob.snap().owners).find(([, id]) => id === bob.snap().selfId)?.[0] ?? '') as 'spy'
+    const steps = () => bob.snap().world!.plan.items.length
+    bob.act({ do: 'prepare', kind, command: { do: 'crawl' }, after: null })
+    await pass(0.2)
+    alice.act({ do: 'start', keepPlan: true })
+    await pass(0.2)
+    expect([bob.snap().round, steps()]).toEqual([2, 1])
+    alice.act({ do: 'start', keepPlan: false })
+    await pass(0.2)
+    expect(steps()).toBe(0)
+  })
+
   it('hands a specialist over', async () => {
     const { alice, bob } = await started()
     bob.act({ do: 'give', kind: 'spy', to: alice.snap().selfId })

@@ -90,6 +90,7 @@ Before a mission, the players may take along one specialist it does not call for
 - Talking counts as done as soon as the guard listens; the spy goes on talking until their next step.
 - The first step to fail stops the whole plan ([ADR 0014](adr/0014-a-failed-step-stops-the-whole-plan.md)). What is under way comes to its end, and the steps left can be changed and launched again. An alert stops nothing by itself.
 - A plan carried out to its end stays until a player keeps it, to change it or launch it again from its first step, or deletes it. Changing it is keeping it.
+- Starting a mission over asks whether to keep the plan, if there is one. It is kept whole, with the steps already carried out, and ready to be launched from the first. Together, the host decides for everyone.
 - An order given to a specialist while the plan is under way takes them out of it, and nobody waits for them any more.
 - Alone, time stops while the plan is being prepared. Together it goes on.
 - A panel shows one row per specialist, one cell per step and one bar per rendezvous. The map shows a numbered mark for each step and the way there. Choosing a step, in either, lets its player give it another target or remove it, and the next step goes after it. On a phone, only the row of the selected specialist shows until the others are asked for.

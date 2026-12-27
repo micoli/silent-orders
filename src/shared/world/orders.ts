@@ -146,6 +146,14 @@ export const prospectsFor = (world: World, ability: Ability): Candidate[] => {
 
 export const isProspect = (world: World, { do: ability, target }: Use): boolean => {
   if ('at' in target) return groundAim(world, ability, target.at) !== null
+  // Someone out of sight for now may be seen again by then.
+  if ('guard' in target) {
+    const guard = world.guards.find(({ id }) => id === target.guard)
+    return (
+      !!guard &&
+      (ABILITIES[ability].on === 'device' ? guard.kind === 'camera' && guard.condition === 'up' : !!COULD_BE_FIT[ability]?.(guard))
+    )
+  }
   return prospectsFor(world, ability).some((each) => JSON.stringify(each.target) === JSON.stringify(target))
 }
 

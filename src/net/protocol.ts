@@ -18,7 +18,7 @@ const planItem = z.number().int().min(0)
 export const actionSchema = z.discriminatedUnion('do', [
   z.strictObject({ do: z.literal('choose'), mission: z.string().max(40) }),
   z.strictObject({ do: z.literal('extra'), kind: kind.nullable() }),
-  z.strictObject({ do: z.literal('start') }),
+  z.strictObject({ do: z.literal('start'), keepPlan: z.boolean().optional() }),
   z.strictObject({ do: z.literal('lobby') }),
   z.strictObject({ do: z.literal('claim'), kind }),
   z.strictObject({ do: z.literal('give'), kind, to: z.string().max(40).nullable() }),

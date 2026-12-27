@@ -1,6 +1,6 @@
-import { useEffect, useEffectEvent } from 'react'
 import { texts } from '../i18n/texts'
 import { Panel } from './Panel'
+import { useEscape } from './useEscape'
 
 interface Props {
   // What becomes of the game.
@@ -10,14 +10,7 @@ interface Props {
 }
 
 export const LeavePanel = ({ outcome, onLeave, onCancel }: Props) => {
-  const press = useEffectEvent(({ key }: KeyboardEvent) => {
-    if (key === 'Escape') onCancel()
-  })
-  useEffect(() => {
-    const listen = (event: KeyboardEvent) => press(event)
-    addEventListener('keydown', listen)
-    return () => removeEventListener('keydown', listen)
-  }, [])
+  useEscape(onCancel)
   return (
     <Panel
       title={texts.leaveQuestion}

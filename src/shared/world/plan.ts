@@ -21,13 +21,15 @@ export type PlanItem = Step | Rendezvous
 export interface Plan {
   // The steps of a specialist follow each other in this order. Steps of different ones only wait for each other at a rendezvous.
   items: PlanItem[]
+  // What was carried out before the plan was stopped, kept to start all of it over.
+  past: PlanItem[]
   running: boolean
   // The step that stopped the plan.
   failed: number | null
   nextId: number
 }
 
-export const emptyPlan = (): Plan => ({ items: [], running: false, failed: null, nextId: 0 })
+export const emptyPlan = (): Plan => ({ items: [], past: [], running: false, failed: null, nextId: 0 })
 
 export const isStep = (item: PlanItem): item is Step => 'command' in item
 
@@ -39,12 +41,6 @@ export const isAhead = ({ state }: Step): boolean => state !== 'done'
 // Carried out to its end, and waiting for the players to keep it or not.
 export const isFinished = (plan: Plan): boolean => !plan.running && plan.items.some(isStep) && !stepsOf(plan).some(isAhead)
 
-// Ready to be launched again, from its first step.
-export const renewed = (plan: Plan): Plan => ({
-  ...plan,
-  items: plan.items.map((item): PlanItem => (isStep(item) ? { ...item, state: 'ready' } : item)),
-})
-
 // Saves made before plans had several steps.
 export const planFromPrepared = (prepared: Partial<Record<SpecialistKind, Command>> = {}): Plan => {
   const items = Object.entries(prepared).map(([kind, command], id): Step => ({ id, kind: kind as SpecialistKind, command, state: 'ready' }))
@@ -54,6 +50,15 @@ export const planFromPrepared = (prepared: Partial<Record<SpecialistKind, Comman
 // A rendezvous only makes sense after a step.
 const isUseful = (item: PlanItem, i: number, items: PlanItem[]): boolean => isStep(item) || (i > 0 && isStep(items[i - 1]!))
 
+const asReady = (item: PlanItem): PlanItem => (isStep(item) ? { ...item, state: 'ready' } : item)
+
+// The whole plan, ready to be launched from its first step.
+export const renewed = ({ items, past, nextId }: Plan): Plan => ({
+  ...emptyPlan(),
+  items: [...past, ...items].filter(isUseful).map(asReady),
+  nextId,
+})
+
 const insertAfter = (items: PlanItem[], item: PlanItem, after: number | null): PlanItem[] => {
   const place = items.findIndex(({ id }) => id === after)
   return place < 0 ? [...items, item] : items.toSpliced(place + 1, 0, item)
@@ -62,6 +67,8 @@ const insertAfter = (items: PlanItem[], item: PlanItem, after: number | null): P
 export const withStep = (plan: Plan, kind: SpecialistKind, command: Command, after: number | null): Plan => ({
   ...plan,
   items: insertAfter(plan.items, { id: plan.nextId, kind, command, state: 'ready' }, after),
+  // With nothing left of the one before, this is another plan.
+  past: plan.items.length ? plan.past : [],
   nextId: plan.nextId + 1,
 })
 
@@ -116,9 +123,9 @@ export const withState = (plan: Plan, id: number, state: Step['state']): Plan =>
 // Keeps what is left to do. What is under way comes to its end by itself, unless it is what failed.
 export const stopped = (plan: Plan, failed: number | null = null): Plan => {
   const left = plan.items.filter((item) => !isStep(item) || item.state === 'ready' || item.id === failed)
-  if (!left.some(isStep)) return { ...emptyPlan(), nextId: plan.nextId }
-  const items = left.filter(isUseful).map((item): PlanItem => (isStep(item) ? { ...item, state: 'ready' } : item))
-  return { items, running: false, failed, nextId: plan.nextId }
+  const items = left.some(isStep) ? left.filter(isUseful) : []
+  const past = [...plan.past, ...plan.items.filter((item) => !items.includes(item))]
+  return { items: items.map(asReady), past, running: false, failed, nextId: plan.nextId }
 }
 
 // The steps that can start now: the next one of each specialist who is doing nothing, up to the next rendezvous.

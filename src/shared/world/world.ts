@@ -20,6 +20,7 @@ import {
   MAX_STEPS,
   mayFell,
   type Plan,
+  type PlanItem,
   planFromPrepared,
   renewed,
   type Step,
@@ -208,7 +209,7 @@ export class World {
     const openings = this.openings
     Object.assign(this, state)
     // Older saves know nothing of tied guards, vehicles, machines, locks and dead alarms, nor of swimming.
-    this.plan = state.plan ?? planFromPrepared(prepared)
+    this.plan = state.plan ? { ...emptyPlan(), ...state.plan } : planFromPrepared(prepared)
     this.unlocked = state.unlocked ?? []
     this.deadAlarms = state.deadAlarms ?? []
     for (const who of this.specialists) Object.assign(who, { wet: who.wet ?? false, air: who.air ?? AIR.seconds })
@@ -321,6 +322,16 @@ export class World {
     if (!isFinished(this.plan)) return false
     this.plan = renewed(this.plan)
     return true
+  }
+
+  // All the plan, to be given to another attempt at the mission.
+  get wholePlan(): PlanItem[] {
+    return renewed(this.plan).items
+  }
+
+  // Takes up a plan from another attempt.
+  takeUp(items: PlanItem[]): void {
+    this.plan = { ...emptyPlan(), items: structuredClone(items), nextId: Math.max(-1, ...items.map(({ id }) => id)) + 1 }
   }
 
   discardPlan(): boolean {

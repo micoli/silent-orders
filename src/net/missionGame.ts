@@ -124,7 +124,7 @@ export class MissionGame implements HostGame<GameProtocol> {
         if (id === this.host) this.takeAlong(action.kind)
         return
       case 'start':
-        if (id === this.host) this.start()
+        if (id === this.host) this.start(action.keepPlan)
         return
       case 'lobby':
         if (id === this.host) this.backToLobby()
@@ -237,7 +237,7 @@ export class MissionGame implements HostGame<GameProtocol> {
   }
 
   // Also starts the mission over, in a new branch. Specialists nobody chose go to whoever has the fewest.
-  private start(): void {
+  private start(keepPlan = false): void {
     const playing = this.players.filter(({ away }) => !away)
     if (!playing.length) return
     for (const kind of this.kinds) {
@@ -247,7 +247,9 @@ export class MissionGame implements HostGame<GameProtocol> {
       this.owners[kind] = playing.reduce((least, player) => (held(player.id) < held(least.id) ? player : least)).id
     }
     const { joined } = this
+    const plan = keepPlan && this.world ? this.world.wholePlan : []
     this.world = new World(compile(joined))
+    this.world.takeUp(plan)
     countStarted(joined)
     Object.assign(this, { tree: { ...this.tree, current: null }, proposal: null, owed: 0 })
     this.round++

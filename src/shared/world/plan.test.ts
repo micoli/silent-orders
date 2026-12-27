@@ -190,6 +190,32 @@ describe('a finished plan', () => {
     expect(stepsOf(world.plan).map(({ state }) => state)).toEqual(['ready', 'ready', 'ready'])
   })
 
+  it('is kept whole, even when it was stopped on the way', () => {
+    const world = fieldOf(nobody)
+    plan(world, 'spy', walk(4, 8))
+    world.meet()
+    plan(world, 'spy', walk(9, 8), walk(5, 8))
+    world.launch()
+    run(world, 2)
+    world.stop()
+    expect(layout(world)).toBe('s5')
+    const again = fieldOf(nobody)
+    again.takeUp(world.wholePlan)
+    expect(layout(again)).toBe('s4 | s9 s5')
+    plan(again, 'spy', walk(6, 8))
+    expect(new Set(again.plan.items.map(({ id }) => id)).size).toBe(5)
+    expect(again.launch()).toBe(true)
+  })
+
+  it('is not hopeless when its guard is out of sight at the start of another attempt', () => {
+    const world = fieldOf()
+    plan(world, 'infiltrator', use('stun', { guard: 0 }))
+    const again = fieldOf()
+    again.sightings.clear()
+    again.takeUp(world.wholePlan)
+    expect(again.hopeless).toEqual([])
+  })
+
   it('is neither kept nor discarded before its end', () => {
     const world = fieldOf(nobody)
     plan(world, 'spy', walk(5, 8))

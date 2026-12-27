@@ -66,6 +66,8 @@ export interface PlanState {
   // Whether the next tap gives the chosen step another target.
   retargeting: boolean
   failed: { kind: SpecialistKind; number: number } | null
+  // Whether there is something to keep when starting the mission over.
+  keepable: boolean
 }
 
 export interface PlayState {
@@ -820,6 +822,7 @@ export class Play {
       }),
       running: plan.running,
       finished: isFinished(plan),
+      keepable: this.world.wholePlan.length > 0,
       chosen: this.chosen,
       retargeting: this.retargeting,
       failed: failed ? { kind: failed.kind, number: stepsOf(plan, failed.kind).indexOf(failed) + 1 } : null,

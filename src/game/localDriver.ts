@@ -1,4 +1,5 @@
 import type { Mission } from '../shared/mission/compile'
+import type { PlanItem } from '../shared/world/plan'
 import { changePlan } from '../shared/world/planChange'
 import { TICK_SECONDS } from '../shared/world/rules'
 import {
@@ -30,10 +31,13 @@ export class LocalDriver implements Driver {
     mission: Mission,
     // What its saves are kept under.
     private readonly game = mission.id,
+    // Taken over from the attempt before, when starting anew.
+    plan: PlanItem[] = [],
   ) {
     this.tree = readTree(game)
     const saved = stateToResume(this.tree)
     this.world = saved ? World.restore(mission, saved) : new World(mission)
+    if (!saved) this.world.takeUp(plan)
     this.before = bodiesOf(this.world)
   }
 
