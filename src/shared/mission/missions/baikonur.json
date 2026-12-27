@@ -8,12 +8,36 @@
   "width": 72,
   "height": 46,
   "rank": 130,
-  "briefing": { "fr": "Kazakhstan, 1961. Une ville sans nom, une fusée sans numéro. Photographier ne suffit plus : prenez les bandes de télémesure et le carnet du constructeur, et retardez le lancement en détruisant la pompe à oxygène.", "en": "Kazakhstan, 1961. A town with no name, a rocket with no number. Photographs are no longer enough: take the telemetry tapes and the chief designer’s notebook, and delay the launch by destroying the oxygen pump." },
-  "context": { "fr": "Objets trouvés dans la poche d’une combinaison envoyée au pressing.\n\nUn stylo qui n’écrit pas la tête en bas. Un crayon qui écrit. Un papier plié : « Penser à dire à Valia que je pars en déplacement. Ne pas dire où. Ne pas dire dans quel sens. »\n\nLe pressing a rendu la combinaison avec un mot : « La tache d’herbe ne part pas. Gardez-la, là-haut ça vous fera plaisir. »", "en": "Items found in the pocket of a flight suit sent to the cleaner’s.\n\nA pen that does not write upside down. A pencil that does. A folded note: “Remember to tell Valya I am going away for work. Don’t say where. Don’t say in which direction.”\n\nThe cleaner returned the suit with a note of their own: “The grass stain won’t come out. Keep it, you’ll be glad of it up there.”" },
+  "briefing": {
+    "fr": "Kazakhstan, 1961. Une ville sans nom, une fusée sans numéro. Photographier ne suffit plus : prenez les bandes de télémesure et le carnet du constructeur, et retardez le lancement en détruisant la pompe à oxygène.",
+    "en": "Kazakhstan, 1961. A town with no name, a rocket with no number. Photographs are no longer enough: take the telemetry tapes and the chief designer’s notebook, and delay the launch by destroying the oxygen pump."
+  },
+  "context": {
+    "fr": "Objets trouvés dans la poche d’une combinaison envoyée au pressing.\n\nUn stylo qui n’écrit pas la tête en bas. Un crayon qui écrit. Un papier plié : « Penser à dire à Valia que je pars en déplacement. Ne pas dire où. Ne pas dire dans quel sens. »\n\nLe pressing a rendu la combinaison avec un mot : « La tache d’herbe ne part pas. Gardez-la, là-haut ça vous fera plaisir. »",
+    "en": "Items found in the pocket of a flight suit sent to the cleaner’s.\n\nA pen that does not write upside down. A pencil that does. A folded note: “Remember to tell Valya I am going away for work. Don’t say where. Don’t say in which direction.”\n\nThe cleaner returned the suit with a note of their own: “The grass stain won’t come out. Keep it, you’ll be glad of it up there.”"
+  },
   "references": [
-    { "article": { "fr": "Vostok 1", "en": "Vostok 1" }, "note": { "fr": "A inspiré la mission : le premier vol d’un homme dans l’espace, celui de Gagarine, le 12 avril 1961.", "en": "Inspired the mission: the first flight of a man in space, Gagarin’s, on 12 April 1961." } },
-    { "article": { "fr": "Cosmodrome de Baïkonour", "en": "Baikonur Cosmodrome" }, "note": { "fr": "La « ville sans nom » : le nom de Baïkonour fut sans doute choisi pour égarer l’Ouest sur l’emplacement du site.", "en": "The “town without a name”: Baikonur was probably so called to mislead the West about where the site was." } },
-    { "article": { "fr": "Sergueï Korolev", "en": "Sergei Korolev" }, "note": { "fr": "Le constructeur dont l’identité resta secrète jusqu’à sa mort, en 1966.", "en": "The designer whose identity was kept secret until his death in 1966." } }
+    {
+      "article": { "fr": "Vostok 1", "en": "Vostok 1" },
+      "note": {
+        "fr": "A inspiré la mission : le premier vol d’un homme dans l’espace, celui de Gagarine, le 12 avril 1961.",
+        "en": "Inspired the mission: the first flight of a man in space, Gagarin’s, on 12 April 1961."
+      }
+    },
+    {
+      "article": { "fr": "Cosmodrome de Baïkonour", "en": "Baikonur Cosmodrome" },
+      "note": {
+        "fr": "La « ville sans nom » : le nom de Baïkonour fut sans doute choisi pour égarer l’Ouest sur l’emplacement du site.",
+        "en": "The “town without a name”: Baikonur was probably so called to mislead the West about where the site was."
+      }
+    },
+    {
+      "article": { "fr": "Sergueï Korolev", "en": "Sergei Korolev" },
+      "note": {
+        "fr": "Le constructeur dont l’identité resta secrète jusqu’à sa mort, en 1966.",
+        "en": "The designer whose identity was kept secret until his death in 1966."
+      }
+    }
   ],
   "par": 390,
   "team": [
@@ -154,34 +178,100 @@
   ],
   "guards": [
     { "kind": "sentry", "patrol": [{ "level": 0, "x": 5, "y": 29, "wait": 0, "facing": 200 }], "followers": 0 },
-    { "kind": "patroller", "patrol": [{ "level": 0, "x": 18, "y": 17.8, "wait": 4 }, { "level": 0, "x": 42, "y": 17.5, "wait": 4 }], "followers": 0 },
-    { "kind": "patroller", "patrol": [{ "level": 0, "x": 22, "y": 10, "wait": 7 }, { "level": 0, "x": 30, "y": 14, "wait": 7 }], "followers": 0 },
-    { "kind": "officer", "patrol": [{ "level": 0, "x": 40, "y": 13, "wait": 9, "facing": 180 }, { "level": 0, "x": 42, "y": 9.4, "wait": 5, "facing": 270 }], "followers": 0 },
-    { "kind": "patroller", "patrol": [{ "level": 0, "x": 34, "y": 6.6, "wait": 4 }, { "level": 0, "x": 59, "y": 6.6, "wait": 4 }], "followers": 0 },
-    { "kind": "patroller", "patrol": [{ "level": 0, "x": 18, "y": 25, "wait": 4 }, { "level": 0, "x": 33, "y": 25.6, "wait": 4 }, { "level": 0, "x": 33, "y": 36.6, "wait": 4 }, { "level": 0, "x": 18, "y": 36.6, "wait": 4 }], "followers": 0 },
-    { "kind": "patroller", "patrol": [{ "level": 0, "x": 28.6, "y": 28, "wait": 8, "facing": 0 }, { "level": 0, "x": 28.6, "y": 32, "wait": 7, "facing": 90 }], "followers": 0 },
-    { "kind": "patroller", "patrol": [{ "level": 0, "x": 43, "y": 20, "wait": 4 }, { "level": 0, "x": 43, "y": 29, "wait": 4 }, { "level": 0, "x": 59, "y": 29, "wait": 4 }], "followers": 0 },
-    { "kind": "sentry", "patrol": [{ "level": 0, "x": 59.6, "y": 20, "wait": 8, "facing": 180 }, { "level": 0, "x": 59.6, "y": 27, "wait": 6, "facing": 180 }], "followers": 0 },
-    { "kind": "patroller", "patrol": [{ "level": 0, "x": 50, "y": 38, "wait": 4 }, { "level": 0, "x": 24, "y": 38, "wait": 4 }], "followers": 0 },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 18, "y": 17.8, "wait": 4 }, { "level": 0, "x": 42, "y": 17.5, "wait": 4 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 22, "y": 10, "wait": 7 }, { "level": 0, "x": 30, "y": 14, "wait": 7 }],
+      "followers": 0
+    },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 40, "y": 13, "wait": 9, "facing": 180 }, { "level": 0, "x": 42, "y": 9.4, "wait": 5, "facing": 270 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 34, "y": 6.6, "wait": 4 }, { "level": 0, "x": 59, "y": 6.6, "wait": 4 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 18, "y": 25, "wait": 4 },
+        { "level": 0, "x": 33, "y": 25.6, "wait": 4 },
+        { "level": 0, "x": 33, "y": 36.6, "wait": 4 },
+        { "level": 0, "x": 18, "y": 36.6, "wait": 4 }
+      ],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 28.6, "y": 28, "wait": 8, "facing": 0 }, { "level": 0, "x": 28.6, "y": 32, "wait": 7, "facing": 90 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 43, "y": 20, "wait": 4 },
+        { "level": 0, "x": 43, "y": 29, "wait": 4 },
+        { "level": 0, "x": 59, "y": 29, "wait": 4 }
+      ],
+      "followers": 0
+    },
+    {
+      "kind": "sentry",
+      "patrol": [
+        { "level": 0, "x": 59.6, "y": 20, "wait": 8, "facing": 180 },
+        { "level": 0, "x": 59.6, "y": 27, "wait": 6, "facing": 180 }
+      ],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 50, "y": 38, "wait": 4 }, { "level": 0, "x": 24, "y": 38, "wait": 4 }],
+      "followers": 0
+    },
     { "kind": "sentry", "patrol": [{ "level": 0, "x": 14, "y": 13, "wait": 0, "facing": 90 }], "followers": 0 },
-    { "kind": "patroller", "patrol": [{ "level": 0, "x": 54, "y": 35, "wait": 8 }, { "level": 0, "x": 59, "y": 32, "wait": 7 }], "followers": 0 }
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 54, "y": 35, "wait": 8 }, { "level": 0, "x": 59, "y": 32, "wait": 7 }],
+      "followers": 0
+    }
   ],
-  "cameras": [
-    { "level": 0, "x": 32.2, "y": 14.4, "facing": 0, "sweep": 80 },
-    { "level": 0, "x": 31.2, "y": 33, "facing": 0, "sweep": 90 }
-  ],
+  "cameras": [{ "level": 0, "x": 32.2, "y": 14.4, "facing": 0, "sweep": 80 }, { "level": 0, "x": 31.2, "y": 33, "facing": 0, "sweep": 90 }],
   "vehicles": [
-    { "model": "jeep", "patrol": [{ "level": 0, "x": 66, "y": 4, "wait": 6 }, { "level": 0, "x": 66, "y": 42, "wait": 6 }], "crew": [{ "kind": "patroller", "facing": 0 }, { "kind": "patroller", "facing": 90 }, { "kind": "patroller", "facing": -90 }] }
+    {
+      "model": "jeep",
+      "patrol": [{ "level": 0, "x": 66, "y": 4, "wait": 6 }, { "level": 0, "x": 66, "y": 42, "wait": 6 }],
+      "crew": [{ "kind": "patroller", "facing": 0 }, { "kind": "patroller", "facing": 90 }, { "kind": "patroller", "facing": -90 }]
+    }
   ],
-  "alarms": [
-    { "level": 0, "x": 33.2, "y": 17 },
-    { "level": 0, "x": 45.6, "y": 16 },
-    { "level": 0, "x": 32.4, "y": 27.6 }
-  ],
+  "alarms": [{ "level": 0, "x": 33.2, "y": 17 }, { "level": 0, "x": 45.6, "y": 16 }, { "level": 0, "x": 32.4, "y": 27.6 }],
   "objectives": [
-    { "kind": "take", "name": { "fr": "Prendre les bandes de télémesure", "en": "Take the telemetry tapes" }, "optional": false, "item": "tapes", "at": { "level": 0, "x": 21.4, "y": 9.4 } },
-    { "kind": "take", "name": { "fr": "Voler le carnet du constructeur", "en": "Steal the chief designer’s notebook" }, "optional": false, "item": "documents", "at": { "level": 0, "x": 45.6, "y": 9.3 } },
-    { "kind": "destroy", "name": { "fr": "Détruire la pompe à oxygène", "en": "Destroy the oxygen pump" }, "optional": false, "target": { "level": 0, "x": 22.5, "y": 28.3, "model": "boiler", "turn": 0 } },
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre les bandes de télémesure", "en": "Take the telemetry tapes" },
+      "optional": false,
+      "item": "tapes",
+      "at": { "level": 0, "x": 21.4, "y": 9.4 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Voler le carnet du constructeur", "en": "Steal the chief designer’s notebook" },
+      "optional": false,
+      "item": "documents",
+      "at": { "level": 0, "x": 45.6, "y": 9.3 }
+    },
+    {
+      "kind": "destroy",
+      "name": { "fr": "Détruire la pompe à oxygène", "en": "Destroy the oxygen pump" },
+      "optional": false,
+      "target": { "level": 0, "x": 22.5, "y": 28.3, "model": "boiler", "turn": 0 }
+    },
     { "kind": "quiet", "name": { "fr": "Aucune alarme", "en": "No alarm" }, "optional": true }
   ],
   "reinforcements": { "entry": { "level": 0, "x": 38, "y": 44 }, "count": 4 },
