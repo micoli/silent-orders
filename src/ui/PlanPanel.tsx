@@ -19,7 +19,7 @@ const NAME_COLUMN = 1
 const place = (row: number, column: number): CSSProperties => ({ gridRow: row + 1, gridColumn: column + NAME_COLUMN + 1 })
 
 export const PlanPanel = ({ play, state, objectives }: Props) => {
-  const { plan, planning, team, selected } = state
+  const { plan, planning, team, selected, selection } = state
   const names = useSpecialistNames()
   // On a phone, whether the steps of the others are shown too.
   const [unfolded, setUnfolded] = useState(false)
@@ -47,7 +47,7 @@ export const PlanPanel = ({ play, state, objectives }: Props) => {
       )}
       <div className="plan-grid" ref={grid}>
         {rows.map(({ kind, index, mine }, row) => {
-          const isSelected = index === selected
+          const isSelected = selection.includes(index)
           const look = `${isSelected ? 'on' : ''} ${mine ? '' : 'theirs'}`
           const colour = { '--who': PLAN_COLOURS[kind] } as CSSProperties
           return [
@@ -78,7 +78,7 @@ export const PlanPanel = ({ play, state, objectives }: Props) => {
             planning && mine && (
               <button
                 key={`${kind} next`}
-                className={`plan-next ${look} ${isSelected && plan.chosen === null ? 'awaited' : ''}`}
+                className={`plan-next ${look} ${index === selected && plan.chosen === null ? 'awaited' : ''}`}
                 style={{ ...place(row, ends[kind]!), ...colour }}
                 aria-label={texts.nextStep(names[kind])}
                 title={texts.nextStep(names[kind])}

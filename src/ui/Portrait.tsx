@@ -4,6 +4,7 @@ import type { MissionJson } from '../shared/mission/schema'
 import { AIR } from '../shared/world/rules'
 import { Face } from './Face'
 import { Icon } from './Icon'
+import { useLongPress } from './useLongPress'
 import { useSpecialistNames } from './useSpecialistNames'
 
 type Member = PlayState['team'][number]
@@ -12,10 +13,13 @@ interface Props {
   member: Member
   era: MissionJson['era']
   selected: boolean
+  // First of several selected.
+  lead: boolean
   shortcut: number
   // Who plays them, when it is not the only player.
   player?: string
   onSelect: () => void
+  onToggle: () => void
 }
 
 const stateOf = ({ condition, downLeft, level, waiting, wet, crawling, air }: Member) => {
@@ -26,15 +30,21 @@ const stateOf = ({ condition, downLeft, level, waiting, wet, crawling, air }: Me
   return level ? texts.level(level) : ''
 }
 
-export const Portrait = ({ member, era, selected, shortcut, player, onSelect }: Props) => {
+export const Portrait = ({ member, era, selected, lead, shortcut, player, onSelect, onToggle }: Props) => {
   const { kind, uniform, exposure, planned, condition, mine, health, air } = member
   const names = useSpecialistNames()
+  const { wasHeld, handlers } = useLongPress(onToggle)
   return (
     <button
-      className={`portrait ${selected ? 'on' : ''} ${condition} ${mine ? '' : 'theirs'}`}
+      className={`portrait ${selected ? 'on' : ''} ${lead ? 'lead' : ''} ${condition} ${mine ? '' : 'theirs'}`}
       aria-pressed={selected}
       aria-label={names[kind]}
-      onClick={onSelect}
+      {...handlers}
+      onClick={(event) => {
+        if (wasHeld()) return
+        if (event.shiftKey) return onToggle()
+        onSelect()
+      }}
     >
       <Face kind={uniform === 'officer' ? 'officer' : uniform ? 'patroller' : kind} era={era} />
       <kbd>{shortcut}</kbd>

@@ -5,6 +5,7 @@ import { distance, type Point } from '../shared/geometry/polygon'
 import { compile, type Mission } from '../shared/mission/compile'
 import { withoutIntonation } from '../shared/mission/intonation'
 import type { MissionJson, SpecialistKind, Spot } from '../shared/mission/schema'
+import { spreadAround } from '../shared/space/spread'
 import { type Body, heightOf } from '../shared/world/body'
 import { ABILITIES, type Ability, abilitiesOf, type Command, type Target, type Use } from '../shared/world/commands'
 import type { Guard } from '../shared/world/guard'
@@ -25,6 +26,7 @@ import { LocalDriver } from './localDriver'
 import { keepMedals } from './medalBox'
 import { heightsOf, type ShownStep } from './planMarks'
 import { PlanRoutes } from './planRoutes'
+import { kept, toggled } from './selection'
 import { Stage } from './stage'
 
 const SELECT_REACH = { touch: 26, mouse: 16 }
@@ -93,7 +95,9 @@ export interface PlayState {
     planned: Command['do'] | null
     mine: boolean
   }[]
+  // The lead of the selection.
   selected: number
+  selection: number[]
   abilities: { ability: Ability; able: boolean; left: number | null }[]
   armed: Ability | null
   // Whether the target is chosen and waits for a confirmation.
@@ -151,7 +155,7 @@ export class Play {
   private soundscape: Soundscape | null = null
   // The last order of a lesson that was answered.
   private answered = -1
-  private selected = 0
+  private selection = [0]
   private viewed = 0
   private followed = 0
   private hovered: Point | null = null
@@ -166,7 +170,7 @@ export class Play {
   private chosen: number | null = null
   private retargeting = false
   // The step the last tap prepared, which a second one makes a run.
-  private lastTapped: number | null = null
+  private lastTapped: number[] = []
   private readonly routes = new PlanRoutes()
   private paused: boolean
   private started: boolean
@@ -185,10 +189,8 @@ export class Play {
     const running = this.driver.shared || !!this.guide || !!this.driver.replayed
     this.paused = !running
     this.started = running || this.world.time > 0
-    this.selected = Math.max(
-      0,
-      this.world.specialists.findIndex(({ kind }) => this.driver.owns(kind)),
-    )
+    const own = this.world.specialists.findIndex(({ kind }) => this.driver.owns(kind))
+    this.selection = [Math.max(0, own)]
     this.follow()
     const untouched = this.world.specialists.every(({ waiting }) => waiting)
     if (introduced && untouched && (this.driver.shared || !this.started)) {
@@ -215,7 +217,7 @@ export class Play {
     stage.centreOn(this.current)
     if (this.intro) this.intro.still = matchMedia('(prefers-reduced-motion: reduce)').matches
     const release = listenGestures(canvas, {
-      tap: (at, touch, double) => this.tap(at, touch ? 'touch' : 'mouse', double),
+      tap: (at, touch, double, adding) => this.tap(at, touch ? 'touch' : 'mouse', double, adding),
       hold: (at) => this.watch(at),
       hover: (at) => {
         this.hovered = at
@@ -290,13 +292,33 @@ export class Play {
 
   // A second selection of the same specialist brings the view back on them.
   select(index: number): void {
-    if (index === this.selected) this.stage?.centreOn(this.current)
-    this.selected = index
+    if (index === this.selected && !this.grouped) this.stage?.centreOn(this.current)
+    this.selection = [index]
     this.chosen = null
     this.disarm()
     this.follow()
     if (!this.paused && this.current.condition === 'up' && this.driver.owns(this.current.kind)) this.reply('select')
     this.refresh()
+  }
+
+  // Adds a specialist to the selection, or takes them out of it.
+  toggle(index: number): void {
+    if (!this.isFit(index)) return
+    this.selection = kept(toggled(this.selection, index), (each) => this.isFit(each))
+    this.regroup()
+  }
+
+  selectAll(): void {
+    const everyone = this.world.specialists.map((_, index) => index)
+    this.selection = kept([...new Set([...this.selection, ...everyone])], (each) => this.isFit(each))
+    this.regroup()
+  }
+
+  // Brings the selection back to its lead; returns whether there was anyone else.
+  narrow(): boolean {
+    if (!this.grouped) return false
+    this.select(this.selected)
+    return true
   }
 
   viewLevel(level: number): void {
@@ -305,7 +327,10 @@ export class Play {
   }
 
   toggleCrawl(): void {
-    this.perform({ do: 'crawl' })
+    const { specialists } = this.world
+    const standing = this.selection.filter((index) => !specialists[index]!.crawling)
+    // Those of a group all end up the same way; a plan only knows of switching.
+    this.performAll({ do: 'crawl' }, this.planning || !standing.length ? this.selection : standing)
     this.refresh()
   }
 
@@ -349,7 +374,7 @@ export class Play {
     this.chosen = id === this.chosen ? null : id
     const planned = this.routes.stepsOf(this.world).find(({ step }) => step.id === this.chosen)
     if (planned) {
-      this.selected = this.world.specialists.findIndex(({ kind }) => kind === planned.step.kind)
+      this.selection = [this.world.specialists.findIndex(({ kind }) => kind === planned.step.kind)]
       this.viewed = planned.at.level
       this.stage?.centreOn(planned.at)
     }
@@ -436,7 +461,7 @@ export class Play {
   }
 
   use(ability: Ability): void {
-    if (this.paused || !this.driver.owns(this.current.kind) || !this.canUse(ability)) return
+    if (this.paused || this.grouped || !this.driver.owns(this.current.kind) || !this.canUse(ability)) return
     if (this.armed === ability) {
       this.disarm()
       return this.refresh()
@@ -506,6 +531,26 @@ export class Play {
 
   slide = (dx: number, dy: number): void => this.stage?.pan(dx, dy)
 
+  private get selected(): number {
+    return this.selection[0]!
+  }
+
+  private get grouped(): boolean {
+    return this.selection.length > 1
+  }
+
+  private isFit(index: number): boolean {
+    const who = this.world.specialists[index]
+    return !!who && who.condition === 'up' && this.driver.owns(who.kind)
+  }
+
+  private regroup(): void {
+    this.chosen = null
+    this.disarm()
+    this.follow()
+    this.refresh()
+  }
+
   private get current(): Specialist {
     return this.world.specialists[this.selected]!
   }
@@ -528,31 +573,45 @@ export class Play {
   // Asks for it now, or keeps it for the plan.
   private perform(command: Command): boolean {
     const { kind } = this.current
-    const accepted = this.planning ? this.plan(command) : this.driver.request({ do: 'order', kind, command })
+    this.lastTapped = []
+    const accepted = this.ask(kind, command)
     if (this.driver.owns(kind)) this.reply(accepted ? 'accept' : 'refuse')
     return accepted
   }
 
-  private plan(command: Command): boolean {
+  // Only the lead answers for the group. Returns whether all of them accepted.
+  private performAll(command: Command, indexes: number[], commandOf: (rank: number) => Command = () => command): boolean {
+    this.lastTapped = []
+    const answers = indexes.map((index, rank) => this.ask(this.world.specialists[index]!.kind, commandOf(rank)))
     const { kind } = this.current
+    if (this.driver.owns(kind)) this.reply(answers.includes(true) ? 'accept' : 'refuse')
+    return !answers.includes(false)
+  }
+
+  private ask(kind: SpecialistKind, command: Command): boolean {
+    return this.planning ? this.plan(kind, command) : this.driver.request({ do: 'order', kind, command })
+  }
+
+  private plan(kind: SpecialistKind, command: Command): boolean {
     const step = this.chosenStep
     if (this.retargeting && step) {
-      this.lastTapped = step.id
+      this.lastTapped = [step.id]
       return this.driver.request({ do: 'retarget', kind: step.kind, step: step.id, command })
     }
     const id = this.world.plan.nextId
     if (!this.driver.request({ do: 'prepare', kind, command, after: this.chosen })) return false
-    this.lastTapped = id
+    this.lastTapped.push(id)
     // What comes next goes after this one.
     if (this.chosen !== null) this.chosen = id
     return true
   }
 
-  // Makes a run of the walk prepared by the first tap.
+  // Makes a run of the walks prepared by the first tap.
   private hasten(): void {
-    const step = stepsOf(this.world.plan, this.current.kind).find(({ id }) => id === this.lastTapped)
-    if (step?.command.do !== 'walk') return
-    this.driver.request({ do: 'retarget', kind: step.kind, step: step.id, command: { ...step.command, running: true } })
+    for (const step of stepsOf(this.world.plan).filter(({ id }) => this.lastTapped.includes(id))) {
+      if (step.command.do !== 'walk') continue
+      this.driver.request({ do: 'retarget', kind: step.kind, step: step.id, command: { ...step.command, running: true } })
+    }
   }
 
   private get chosenStep(): Step | undefined {
@@ -588,7 +647,7 @@ export class Play {
     if (!ABILITIES[use.do].confirm || this.planning) this.confirm()
   }
 
-  private tap(at: Point, pointer: 'touch' | 'mouse', double: boolean): void {
+  private tap(at: Point, pointer: 'touch' | 'mouse', double: boolean, adding = false): void {
     // The second tap of a double one must not make someone run.
     const isEcho = double && this.closedByTap
     this.closedByTap = !!this.onTapAside
@@ -596,6 +655,10 @@ export class Play {
     if (isEcho) return
     if (!this.takesOrders) return
     if (this.armed !== null) return this.aim(at, AIM_REACH[pointer])
+    if (adding) {
+      const added = this.mateAt(at, SELECT_REACH[pointer], true)
+      return added && this.toggle(added.id)
+    }
     const marked = this.planning && !double && !this.retargeting && this.stepAt(at, SELECT_REACH[pointer])
     if (marked) return this.chooseItem(marked.id)
     const mate = this.mateAt(at, SELECT_REACH[pointer])
@@ -610,10 +673,21 @@ export class Play {
       this.hasten()
       return this.refresh()
     }
-    if (this.perform({ do: 'walk', to: this.throughLink(spot), running: double })) this.notice = null
-    else this.say(this.planning && !this.retargeting && !this.world.canPlan(this.current.kind, 'walk', null) ? 'planFull' : 'unreachable')
+    if (this.walk(this.throughLink(spot), double)) this.notice = null
+    else this.say(this.isPlanFull() ? 'planFull' : 'unreachable')
     this.disarm()
     this.refresh()
+  }
+
+  private walk(to: Spot, running: boolean): boolean {
+    if (!this.grouped) return this.perform({ do: 'walk', to, running })
+    const spots = spreadAround(this.mission, to, this.selection.length)
+    return this.performAll({ do: 'walk', to, running }, this.selection, (rank) => ({ do: 'walk', to: spots[rank]!, running }))
+  }
+
+  private isPlanFull(): boolean {
+    if (!this.planning || this.retargeting) return false
+    return this.selection.some((index) => !this.world.canPlan(this.world.specialists[index]!.kind, 'walk', null))
   }
 
   private aim(at: Point, reach: number): void {
@@ -635,10 +709,11 @@ export class Play {
     return !this.guide && !this.paused && this.world.outcome === 'playing' && !!this.stage
   }
 
-  private mateAt(at: Point, reach: number): { id: number } | undefined {
+  // The lead counts only to leave a group, or to be taken out of it.
+  private mateAt(at: Point, reach: number, leadToo = this.grouped): { id: number } | undefined {
     const mates = this.world.specialists
       .map((body, id) => ({ id, body }))
-      .filter(({ id, body }) => id !== this.selected && body.level <= this.viewed)
+      .filter(({ id, body }) => (leadToo || id !== this.selected) && body.level <= this.viewed)
     return this.closest(at, mates, Math.min(reach, REACH_IN_CELLS / this.stage!.unitsPerPixel))
   }
 
@@ -729,6 +804,7 @@ export class Play {
     const still = this.paused || (this.planning && !this.driver.shared)
     const t = this.driver.advance(still ? 0 : seconds * (slowed ? AIM_PACE : 1))
     if (this.guide && !this.paused) this.present(this.guide, stage, seconds)
+    this.selection = kept(this.selection, (index) => this.isFit(index))
     if (this.current.level !== this.followed) this.follow()
     if (this.intro) this.introduce(this.intro, stage, seconds)
     if (this.armed !== null && !this.guide && !this.canUse(this.armed)) this.disarm()
@@ -748,7 +824,7 @@ export class Play {
         targets: this.targets(),
         planned: this.planned(),
         range: this.armed !== null && ABILITIES[this.armed].far ? { reach: ABILITIES[this.armed].reach, from: this.standing } : null,
-        selected: this.selected,
+        selection: this.selection,
         viewed: this.viewed,
         sightShown: this.sightShown,
         time: this.clock,
@@ -780,7 +856,7 @@ export class Play {
   private present({ steps, index, reading }: LessonDriver, stage: Stage, seconds: number): void {
     const step = steps[index]
     if (!step) return
-    this.selected = this.world.specialists.findIndex(({ kind }) => kind === step.who)
+    this.selection = [this.world.specialists.findIndex(({ kind }) => kind === step.who)]
     if (!reading && index !== this.answered) {
       this.answered = index
       this.reply('accept')
@@ -818,7 +894,7 @@ export class Play {
     const wrong = new Set(this.state.plan.items.flatMap((item) => ('wrong' in item && item.wrong ? [item.id] : [])))
     return this.routes.stepsOf(this.world).map((planned) => ({
       ...planned,
-      mine: planned.step.kind === this.current.kind,
+      mine: this.selection.some((index) => this.world.specialists[index]!.kind === planned.step.kind),
       chosen: planned.step.id === this.chosen,
       wrong: wrong.has(planned.step.id),
     }))
@@ -855,7 +931,8 @@ export class Play {
         mine: this.driver.owns(kind),
       })),
       selected: this.selected,
-      abilities: abilitiesOf(own)
+      selection: this.selection,
+      abilities: (this.grouped ? [] : abilitiesOf(own))
         .filter((ability) => !OCCASIONAL.includes(ability) || this.candidatesFor(ability).length)
         .map((ability) => {
           const { supply } = ABILITIES[ability]
@@ -865,7 +942,7 @@ export class Play {
       confirming: this.pending !== null && !!ABILITIES[this.pending.do].confirm,
       planning: this.planning,
       plan: this.describePlan(),
-      laden: this.planning ? world.isLadenAfter(own, this.chosen) : this.current.carrying !== null,
+      laden: !this.grouped && (this.planning ? world.isLadenAfter(own, this.chosen) : this.current.carrying !== null),
       saves: this.driver.saves,
       shared: this.driver.shared,
       viewed: this.viewed,

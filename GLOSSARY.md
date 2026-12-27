@@ -240,6 +240,10 @@ _Avoid_: Hidden, idle, safe
 Said of a specialist out of health, whom a teammate can still revive for a short time. Past it the specialist dies and the mission fails.
 _Avoid_: Dead, knocked out
 
+**Selection**:
+The specialists a player's next order goes to, among those they control and who are on their feet. It is that player's alone.
+_Avoid_: Group, squad, formation
+
 **Plan**:
 The steps prepared for one or more specialists, who all start their first one at the same moment.
 _Avoid_: Queue, macro, shadow mode, list

@@ -104,7 +104,7 @@ export const MissionScreen = ({ play, onReplay, onQuit, onShow, players, extra, 
         <LevelSwitch play={play} viewed={state.viewed} levels={state.levels} team={state.team} />
         {(state.planning || state.plan.items.length > 0) && <PlanPanel play={play} state={state} objectives={json.objectives} />}
         <div className="hud-bottom">
-          <TeamBar play={play} era={json.era} team={state.team} selected={state.selected} players={players} />
+          <TeamBar play={play} era={json.era} team={state.team} selection={state.selection} players={players} />
           <div className="hud-actions">
             <div className="hud-tools">
               <PlanButtons play={play} state={state} />

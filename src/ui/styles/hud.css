@@ -227,6 +227,9 @@
 .portrait.on .face {
   filter: none;
 }
+.portrait.lead {
+  outline-width: 5px;
+}
 .portrait.down {
   background: #7d2113;
 }
