@@ -117,7 +117,7 @@ export const hearSteps = (world: World, who: Specialist): void => {
 
 const isGivenAway = (world: World, who: Specialist): boolean => {
   if (who.carrying !== null || who.armedFor > 0) return true
-  if (who.order?.do === 'uniform' && who.worked > 0) return true
+  if ((who.order?.do === 'uniform' || who.order?.do === 'loot') && who.worked > 0) return true
   if (who.uniform === 'officer') return false
   return world.mission.restricted.some(({ level, points }) => level === who.level && insidePolygon(points, who))
 }
@@ -254,6 +254,7 @@ const isFreeing = (world: World, guard: Guard, seconds: number): boolean => {
 }
 
 const cry = (world: World, guard: Guard, seconds: number): void => {
+  if (guard.gagged) return
   guard.cryIn -= seconds
   if (guard.cryIn > 0) return
   guard.cryIn = CRY_SECONDS

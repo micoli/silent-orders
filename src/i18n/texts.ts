@@ -1,6 +1,7 @@
 import type { Notice, PlayState } from '../game/play'
 import type { MissionJson, SpecialistKind } from '../shared/mission/schema'
 import type { Ability, AbilityRule } from '../shared/world/commands'
+import type { Loot } from '../shared/world/loot'
 import type { Medal } from '../shared/world/medals'
 import { MAX_STEPS } from '../shared/world/plan'
 import { MAX_NAMED } from '../shared/world/saveTree'
@@ -172,6 +173,11 @@ const fr = {
     notSaved: 'Sauvegarde impossible',
     loaded: 'Partie rechargée',
   } satisfies Record<Notice, string>,
+  found: ({ supply, count }: Loot) => {
+    const names = { bullets: 'balle', medkits: 'trousse de soin', grenades: 'grenade', cartridges: 'cartouche' }
+    const plurals = { bullets: 'balles', medkits: 'trousses de soin', grenades: 'grenades', cartridges: 'cartouches' }
+    return `+${count} ${(count > 1 ? plurals : names)[supply]}`
+  },
   crawl: 'Ramper',
   dive: 'Plonger',
   surface: 'Remonter',
@@ -232,9 +238,11 @@ const fr = {
     knife: 'Couteau',
     stun: 'Assommer',
     tie: 'Ligoter',
+    gag: 'Bâillonner',
     carry: 'Porter',
     shoot: 'Pistolet',
     take: 'Prendre',
+    loot: 'Fouiller',
     heal: 'Soigner',
     revive: 'Relever',
     uniform: 'Uniforme',
@@ -430,6 +438,10 @@ const en: Texts = {
     notSaved: 'The game could not be saved',
     loaded: 'Game loaded',
   },
+  found: ({ supply, count }) => {
+    const names = { bullets: 'bullet', medkits: 'medkit', grenades: 'grenade', cartridges: 'cartridge' }
+    return `+${count} ${names[supply]}${count > 1 ? 's' : ''}`
+  },
   crawl: 'Crawl',
   dive: 'Dive',
   surface: 'Surface',
@@ -488,9 +500,11 @@ const en: Texts = {
     knife: 'Knife',
     stun: 'Stun',
     tie: 'Tie up',
+    gag: 'Gag',
     carry: 'Carry',
     shoot: 'Pistol',
     take: 'Take',
+    loot: 'Loot',
     heal: 'Heal',
     revive: 'Revive',
     uniform: 'Uniform',

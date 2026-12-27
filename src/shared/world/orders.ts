@@ -44,6 +44,8 @@ const GUARD_IS_FIT: Partial<Record<Ability, (guard: Guard) => boolean>> = {
   knife: (guard) => isOnFoot(guard) && isAwake(guard) && guard.state !== 'alert',
   stun: (guard) => isOnFoot(guard) && isAwake(guard) && guard.state !== 'alert',
   tie: ({ condition, carried, tied }) => condition === 'stunned' && !carried && !tied,
+  gag: ({ condition, carried, tied, gagged }) => condition !== 'dead' && !carried && tied && !gagged,
+  loot: ({ condition, carried, tied, looted, machine }) => (condition === 'dead' || tied) && !carried && !looted && !machine,
   shoot: (guard) => isAwake(guard),
   snipe: (guard) => isAwake(guard),
   drown: (guard) => isOnFoot(guard) && isAwake(guard) && guard.state !== 'alert',
@@ -58,6 +60,8 @@ const COULD_BE_FIT: Partial<Record<Ability, (guard: Guard) => boolean>> = {
   knife: (guard) => isOnFoot(guard) && guard.condition !== 'dead',
   stun: (guard) => isOnFoot(guard) && guard.condition !== 'dead',
   tie: (guard) => isOnFoot(guard) && guard.condition !== 'dead' && !guard.tied,
+  gag: (guard) => isOnFoot(guard) && guard.condition !== 'dead' && !guard.gagged,
+  loot: ({ looted, machine }) => !looted && !machine,
   shoot: ({ condition }) => condition !== 'dead',
   snipe: ({ condition }) => condition !== 'dead',
   drown: (guard) => isOnFoot(guard) && guard.condition !== 'dead',
@@ -73,6 +77,7 @@ export const isAble = (who: Specialist, ability: Ability): boolean => {
   // From the water, one cannot aim.
   if (who.wet && ABILITIES[ability].far) return false
   if (ability === 'talk' && !who.uniform) return false
+  if (ability === 'loot' && !who.loot) return false
   return !supply || who.supplies[supply] > 0
 }
 
@@ -244,6 +249,9 @@ const EFFECTS: Record<Ability, (world: World, who: Specialist, aim: Candidate) =
   tie: (world, _, aim) => {
     guardOf(world, aim).tied = true
   },
+  gag: (world, _, aim) => {
+    guardOf(world, aim).gagged = true
+  },
   carry: (world, who, aim) => {
     const guard = guardOf(world, aim)
     guard.carried = true
@@ -266,6 +274,12 @@ const EFFECTS: Record<Ability, (world: World, who: Specialist, aim: Candidate) =
   },
   take: (world, _, aim) => {
     world.done[(aim.target as { objective: number }).objective] = true
+  },
+  loot: (world, who, aim) => {
+    if (!who.loot) return
+    guardOf(world, aim).looted = true
+    who.supplies[who.loot.supply] += who.loot.count
+    world.finds.push({ ...who.loot, by: who.kind, age: 0 })
   },
   heal: (world, _, aim) => {
     const mate = mateOf(world, aim)

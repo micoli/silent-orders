@@ -5,9 +5,12 @@ export const ABILITY_KEYS: Record<Ability, string> = {
   knife: 'k',
   stun: 't',
   tie: 'n',
+  // Shared with tying up, which comes first.
+  gag: 'n',
   carry: 'g',
   shoot: 'f',
   take: 'x',
+  loot: 'm',
   heal: 'h',
   revive: 'r',
   uniform: 'u',

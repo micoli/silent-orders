@@ -39,6 +39,8 @@ interface HeardGuard extends Heard {
   carried: boolean
   stripped: boolean
   tied: boolean
+  gagged: boolean
+  looted: boolean
   cryIn: number
 }
 interface HeardSpecialist extends Heard {
@@ -67,8 +69,9 @@ const snapshotOf = (world: World, before: Snapshot | null): Snapshot => ({
   time: world.time,
   guards: new Map(
     world.guards.map((guard) => {
-      const { id, condition, state, carried, stripped, tied, cryIn } = guard
-      return [id, { ...placeOf(guard), walked: before?.guards.get(id)?.walked ?? 0, condition, state, carried, stripped, tied, cryIn }]
+      const { id, condition, state, carried, stripped, tied, gagged, looted, cryIn } = guard
+      const walked = before?.guards.get(id)?.walked ?? 0
+      return [id, { ...placeOf(guard), walked, condition, state, carried, stripped, tied, gagged, looted, cryIn }]
     }),
   ),
   specialists: new Map(
@@ -152,6 +155,8 @@ const machineCues = (machine: Guard, was: HeardGuard): Cue[] => {
   return machine.state === 'alert' && was.state !== 'alert' ? [sound('beep', machine)] : []
 }
 
+const HANDLED = ['stripped', 'tied', 'gagged', 'looted'] as const
+
 const guardCues = (world: World, before: Snapshot): Cue[] =>
   world.guards.flatMap((guard): Cue[] => {
     const was = before.guards.get(guard.id)
@@ -163,7 +168,7 @@ const guardCues = (world: World, before: Snapshot): Cue[] =>
       cues.push(...(blow ? [sound(blow, guard)] : []), ...(was.condition === 'up' ? [sound('fall', guard)] : []))
     }
     if (guard.carried !== was.carried) cues.push(sound(guard.carried ? 'lift' : 'drop', guard))
-    if ((guard.stripped && !was.stripped) || (guard.tied && !was.tied)) cues.push(sound('cloth', guard))
+    if (HANDLED.some((each) => guard[each] && !was[each])) cues.push(sound('cloth', guard))
     if (guard.condition === 'crying' && guard.cryIn > was.cryIn) cues.push({ kind: 'cry', guard: guard.id, at: placeOf(guard) })
     const turned = guard.condition === 'up' && was.condition === 'up' && guard.state !== was.state
     if (turned && isHeard(world, guard)) {

@@ -19,8 +19,8 @@ Out of scope: boats, driving by the team, dogs, sweeping searchlights, microphon
 
 | Who | Abilities |
 |---|---|
-| Everyone | Walk, run (noisy), crawl, pick up, heal, revive, fire a pistol (noisy, weak) |
-| Infiltrator | Knife (silent, lethal), stun (90 s), tie up a stunned guard (3 s), carry and hide a body, climb marked walls |
+| Everyone | Walk, run (noisy), crawl, pick up, loot a tied or dead guard (2 s), heal, revive, fire a pistol (noisy, weak) |
+| Infiltrator | Knife (silent, lethal), stun (90 s), tie up a stunned guard (3 s), gag a tied one (2 s), carry and hide a body, climb marked walls |
 | Spy | Take the uniform of a body, hold a guard's attention by talking, make a guard look elsewhere |
 | Sapper | Cut a fence, set a trap that silently takes down the guard who steps on it, set a timed charge, throw a grenade |
 | Marksman | Shoot one guard dead from up to 24 cells, in sight and without moving, with 4 cartridges; discovers guards from 28 cells |
@@ -49,6 +49,21 @@ Three kinds: sentry, patroller, officer.
 A guard who reaches an alarm calls reinforcements. The near zone of a vision cone notices anyone; the far zone only a standing specialist. Vision cones are shown by default and can be hidden with a button; a long press on a guard shows only that guard's. A guard hears someone walking within two cells wherever they look, unless a wall stands between them, the walker crawls, or a uniform makes them one of their own. Within one cell, drawn as a yellow circle, walking is noticed as if in the near zone; within 0.6, drawn in red, anyone is, even crawling. Someone crawling stands up by themself at the last moment when an order takes it (knife, stun, carry, talk, or a shot or a throw over cover), and lies down again after it. While the selected specialist crawls, a cone shows only what still threatens them: the near zone, cut by low cover.
 
 A tied guard still wakes up 90 s after the blow, but sees nothing and cannot move: they cry out at once, then every 8 s, even on a shoulder. The cry is a noise like any other, which tells where they are and not where the team is. They can be stunned again, killed, carried or stripped of their uniform. A guard who sees them is alerted as by a body, then frees them in 3 s once beside them, and both search around. The cry alone does not count as an alert. The button to tie up shows only when a stunned guard in sight can be tied.
+
+A tied guard can also be gagged, stunned or already awake, but not on a shoulder. Gagged, they make no noise at all. They still alert whoever sees them, who then takes off the ropes and the gag together, in the same 3 s.
+
+### Loot
+
+A tied or dead guard can be looted once, by one specialist for the whole team; their uniform is apart. It takes 2 s without a noise, lying down or not, and gives a spy in uniform away while it lasts. What is found depends on who loots:
+
+| Who | Finds |
+|---|---|
+| Marksman | 1 cartridge |
+| Sapper | 1 grenade |
+| Infiltrator | 1 medkit |
+| Spy, technician, diver | 4 bullets |
+
+A supply the mission sets to 0 is never found: 4 bullets take its place, or nothing if those are at 0 too. There is no upper limit. In a plan, the steps after a loot count on what it will give.
 
 The extraction is sealed while a guard is in alert or search. A tied guard never seals it.
 

@@ -8,6 +8,7 @@ import type { MissionJson, SpecialistKind, Spot } from '../shared/mission/schema
 import { type Body, heightOf } from '../shared/world/body'
 import { ABILITIES, type Ability, abilitiesOf, type Command, type Target, type Use } from '../shared/world/commands'
 import type { Guard } from '../shared/world/guard'
+import type { Loot } from '../shared/world/loot'
 import { type Medal, medalsOf } from '../shared/world/medals'
 import { type Candidate, isProspect } from '../shared/world/orders'
 import { isAhead, isFinished, isStep, type Step, stepsOf } from '../shared/world/plan'
@@ -36,7 +37,7 @@ const NOTICE_SECONDS = 2.5
 // Alone, time slows down while choosing a target.
 const AIM_PACE = 0.3
 // Shown only when there is someone or something to use them on.
-const OCCASIONAL: Ability[] = ['tie', 'take', 'heal', 'revive', 'drown']
+const OCCASIONAL: Ability[] = ['tie', 'gag', 'take', 'loot', 'heal', 'revive', 'drown']
 
 // The pointer is not worked out at each frame, since it may look for a way.
 const POINTER_PERIOD = 0.1
@@ -113,6 +114,8 @@ export interface PlayState {
   // What the introduction is showing.
   intro: ShotSubject | null
   notice: Notice | null
+  // What one of the player's specialists just looted.
+  found: Loot | null
   alarm: boolean
   sealed: boolean
   objectives: { index: number; done: boolean }[]
@@ -448,6 +451,20 @@ export class Play {
       if (candidates.length === 1 && ABILITIES[ability].on !== 'guard') this.choose({ do: ability, target: candidates[0]!.target })
     }
     this.refresh()
+  }
+
+  // For abilities that share a key: the one with the closest target, then the others each time it is pressed again.
+  useClosest(abilities: [Ability, ...Ability[]]): void {
+    const gapOf = (ability: Ability) => Math.min(...this.candidatesFor(ability).map((target) => distance(target, this.standing)))
+    const usable = abilities
+      .filter((ability) => this.canUse(ability))
+      .map((ability) => ({ ability, gap: gapOf(ability) }))
+      .filter(({ gap }) => Number.isFinite(gap))
+      .sort((a, b) => a.gap - b.gap)
+      .map(({ ability }) => ability)
+    const armed = abilities.find((ability) => ability === this.armed)
+    const next = usable[armed ? usable.indexOf(armed) + 1 : 0]
+    this.use(next ?? armed ?? abilities[0])
   }
 
   // In a lesson, goes straight to the next order.
@@ -857,6 +874,7 @@ export class Play {
       paused: this.paused,
       started: this.started,
       intro: this.intro?.shot.subject ?? null,
+      found: world.finds.findLast(({ by }) => this.driver.owns(by)) ?? null,
       notice: this.notice && this.clock < this.notice.until ? this.notice.text : null,
       alarm: alarmLeft > 0,
       sealed,

@@ -40,7 +40,7 @@ What the 126 missions contain decides what each one needs:
 | Diver | `drown` | `j` | guard near the bank | 1.5 | 0.5 s | | yes |
 | Everyone | `board` | `m` | boat | arm | 0.5 s | | no |
 
-`i`, `j`, `m` and `o` are the last free letters: any further ability needs keys that depend on the selected specialist.
+No letter is free any more, `m` having gone to looting: any further ability has to share a key, as gagging does with tying up.
 
 ## Marksman
 

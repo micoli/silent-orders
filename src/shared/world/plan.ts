@@ -152,7 +152,7 @@ const supplyOf = (action: Action) => (action === 'walk' || action === 'crawl' ||
 
 // Whether a step may work out after others that did. What depends on where people will be is only known in due time.
 export const canFollow = (
-  who: Pick<Specialist, 'kind' | 'carrying' | 'uniform' | 'supplies'>,
+  who: Pick<Specialist, 'kind' | 'carrying' | 'uniform' | 'supplies' | 'loot'>,
   before: Action[],
   action: Action,
 ): boolean => {
@@ -164,14 +164,25 @@ export const canFollow = (
   const { only } = ABILITIES[action]
   if (only && only !== who.kind) return false
   if (action === 'talk' && !who.uniform && !before.includes('uniform')) return false
+  if (action === 'loot' && !who.loot) return false
   const supply = supplyOf(action)
-  return !supply || who.supplies[supply] > before.filter((each) => supplyOf(each) === supply).length
+  const found = who.loot?.supply === supply ? before.filter((each) => each === 'loot').length * who.loot!.count : 0
+  return !supply || who.supplies[supply] + found > before.filter((each) => supplyOf(each) === supply).length
 }
 
-const BLOWS: Action[] = ['knife', 'stun', 'shoot', 'snipe']
+const DEADLY: Action[] = ['knife', 'shoot', 'snipe']
 const SNARES: Action[] = ['trap', 'grenade', 'charge']
 
-// Whether an action could leave the body of a guard, wherever they are by then.
-export const mayFell = (command: Command, guard: number): boolean =>
-  SNARES.includes(command.do) ||
-  (BLOWS.includes(command.do) && 'target' in command && 'guard' in command.target && command.target.guard === guard)
+const isDoneTo = (command: Command, guard: number, actions: Action[]): boolean =>
+  actions.includes(command.do) && 'target' in command && 'guard' in command.target && command.target.guard === guard
+
+// Whether an action could kill a guard, wherever they are by then.
+const mayKill = (command: Command, guard: number): boolean => SNARES.includes(command.do) || isDoneTo(command, guard, DEADLY)
+
+// The same, or only stun them.
+export const mayFell = (command: Command, guard: number): boolean => mayKill(command, guard) || isDoneTo(command, guard, ['stun'])
+
+export const mayTie = (command: Command, guard: number): boolean => isDoneTo(command, guard, ['tie'])
+
+// Whether an action could leave a guard to be looted.
+export const mayYield = (command: Command, guard: number): boolean => mayKill(command, guard) || mayTie(command, guard)

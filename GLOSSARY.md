@@ -216,6 +216,14 @@ _Avoid_: Corpse
 Said of a guard whose hands and feet are bound. Once awake, they cry out but can neither move nor fight, until another guard frees them.
 _Avoid_: Bound, captured, prisoner
 
+**Gagged**:
+Said of a tied guard whose mouth is covered. Even awake, they make no noise, until another guard frees them of both ropes and gag.
+_Avoid_: Muted, silenced
+
+**Loot**:
+What a specialist takes from a tied or dead guard for their own supplies. What it is depends on the specialist, and a guard has only one to give, whoever takes it.
+_Avoid_: Search, pillage, pick up
+
 **Uniform**:
 What the spy takes from a body and wears as a disguise, giving access to the restricted zones of its rank.
 _Avoid_: Costume, outfit

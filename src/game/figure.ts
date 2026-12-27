@@ -45,6 +45,16 @@ const ropeAround = ([, along, width, depth]: (typeof ROPES)[number]): THREE.Mesh
   return rope
 }
 
+// Around the head, over the mouth: how far above the neck, then half the width and half the depth.
+const GAG = { above: 0.08, width: 0.102, depth: 0.114 }
+
+const gagAround = (): THREE.Mesh => {
+  const gag = new THREE.Mesh(new THREE.CylinderGeometry(1, 1, 0.045, 12), new THREE.MeshStandardMaterial({ color: 0xe8e2d0 }))
+  gag.scale.set(GAG.width, 1, GAG.depth)
+  gag.position.y = GAG.above
+  return gag
+}
+
 const smooth = (t: number) => t * t * (3 - 2 * t)
 
 const approach = (from: number, to: number, step: number) => from + THREE.MathUtils.clamp(to - from, -step, step)
@@ -54,7 +64,9 @@ export class Figure {
   private readonly posture = new THREE.Group()
   private readonly joints = new Map<Joint, THREE.Object3D>()
   private ropes: THREE.Mesh[] = []
+  private gag: THREE.Mesh | null = null
   private isTied = false
+  private isGagged = false
   private rifle: THREE.Object3D | undefined
   private pistol: THREE.Object3D | undefined
   private knife: THREE.Object3D | undefined
@@ -106,14 +118,19 @@ export class Figure {
       this.joints.get(rope[0])!.add(mesh)
       return mesh
     })
+    this.gag = gagAround()
+    this.gag.visible = this.isGagged
+    this.joints.get('head')!.add(this.gag)
     this.rifle = model.getObjectByName('rifle')
     this.pistol = model.getObjectByName('pistol')
     this.knife = model.getObjectByName('knife')
     this.posture.add(model)
   }
 
-  tie(tied: boolean): void {
+  tie(tied: boolean, gagged: boolean): void {
     this.isTied = tied
+    this.isGagged = gagged
+    if (this.gag) this.gag.visible = gagged
     for (const rope of this.ropes) rope.visible = tied
   }
 
@@ -201,6 +218,8 @@ export class Figure {
   dispose(): void {
     for (const rope of this.ropes) rope.geometry.dispose()
     this.ropes = []
+    this.gag?.geometry.dispose()
+    this.gag = null
     this.fading.dispose()
   }
 }

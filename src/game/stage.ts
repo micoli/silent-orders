@@ -329,7 +329,7 @@ export class Stage {
         const seat = ride?.aboard ? VEHICLES[vehicles[ride.vehicle]!.model]!.seats[ride.seat]! : null
         if (seat?.height === null) figure.group.visible = false
         figure.pose({ ...shown, z: shown.z + (seat?.height ?? 0) }, guardStanceOf(guard), guard.state === 'alert', time)
-        figure.tie(!!guard.tied)
+        figure.tie(guard.tied, guard.gagged)
       }
       if (known.visible) mark.update(guard, doubtOf(world, guard))
     }
