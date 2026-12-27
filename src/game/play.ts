@@ -216,6 +216,9 @@ export class Play {
       this.keep()
     }
     document.addEventListener('visibilitychange', hide)
+    // A page hidden beforehand gets no visibility change when it is reloaded.
+    const unload = () => this.keep()
+    addEventListener('pagehide', unload)
     let last = performance.now()
     let request = 0
     const draw = (now: number) => {
@@ -228,6 +231,7 @@ export class Play {
     return () => {
       cancelAnimationFrame(request)
       document.removeEventListener('visibilitychange', hide)
+      removeEventListener('pagehide', unload)
       this.keep()
       release()
       stage.dispose()

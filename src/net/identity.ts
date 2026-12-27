@@ -48,13 +48,6 @@ export const invitedTo = () => cleanCode(new URLSearchParams(location.search).ge
 export const inviteUrl = (code: string) => {
   const url = new URL(location.href)
   url.searchParams.set('room', code)
+  url.hash = ''
   return url.href
-}
-
-// Keeps the code in the address, so that reloading the page comes back to the same game.
-export const showCode = (code: string | null) => {
-  const url = new URL(location.href)
-  if (code) url.searchParams.set('room', code)
-  else url.searchParams.delete('room')
-  history.replaceState(null, '', url)
 }
