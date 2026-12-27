@@ -1,7 +1,7 @@
 import * as THREE from 'three'
-import { distance, type Point } from '../shared/geometry/polygon'
+import { distance, type Point, withoutConvex } from '../shared/geometry/polygon'
 import type { Segment } from '../shared/geometry/segment'
-import { LEVEL_HEIGHT, type Level, type Link, type Mission, pointsOf, WALL_HALF } from '../shared/mission/compile'
+import { LEVEL_HEIGHT, type Level, type Link, type Mission, pointsOf, STAIRS_HALF, WALL_HALF } from '../shared/mission/compile'
 import type { SurfaceKind } from '../shared/mission/schema'
 import { inEra } from './eras'
 import { extended, isLoose, landMaterial, reachesBorder } from './land'
@@ -46,6 +46,24 @@ export const slab = (points: Point[], look: number | SurfaceKind | THREE.Materia
   mesh.receiveShadow = true
   return mesh
 }
+
+const stairwellOf = ({ from, to }: Link): Point[] => {
+  const length = distance(from, to)
+  const [x, y] = [((from.y - to.y) / length) * STAIRS_HALF, ((to.x - from.x) / length) * STAIRS_HALF]
+  return [
+    { x: from.x + x, y: from.y + y },
+    { x: to.x + x, y: to.y + y },
+    { x: to.x - x, y: to.y - y },
+    { x: from.x - x, y: from.y - y },
+  ]
+}
+
+// A floor, left open over the stairs that come up through it.
+const openedOver = (points: Point[], { links }: Mission, level: number): Point[][] =>
+  links
+    .filter(({ kind, to }) => kind === 'stairs' && to.level === level)
+    .map(stairwellOf)
+    .reduce((pieces, hole) => pieces.flatMap((piece) => withoutConvex(piece, hole)), [points])
 
 // Room for an edge that strays outwards.
 const STRAY = 0.5
@@ -147,7 +165,7 @@ const stairs = ({ from, to }: Link) => {
   const length = distance(from, to)
   for (let i = 0; i < steps; i++) {
     const height = (LEVEL_HEIGHT * (i + 1)) / steps
-    const step = new THREE.Mesh(new THREE.BoxGeometry(length / steps, height, 0.8), material(COLOURS.link))
+    const step = new THREE.Mesh(new THREE.BoxGeometry(length / steps, height, STAIRS_HALF * 2), material(COLOURS.link))
     step.position.set(((i + 0.5) / steps) * length, height / 2, 0)
     step.castShadow = true
     group.add(step)
@@ -222,13 +240,19 @@ export const createLevelMesh = (level: Level, mission: Mission): LevelMesh => {
   group.position.y = level.base
   const outdoors = level.index === 0
   for (const points of level.floors) {
-    if (!isWatchtower(mission, level, points)) group.add(slab(points, outdoors ? mission.ground : 'concrete', 0, outdoors ? 0 : SLAB))
+    if (isWatchtower(mission, level, points)) continue
+    for (const piece of openedOver(points, mission, level.index)) {
+      group.add(slab(piece, outdoors ? mission.ground : 'concrete', 0, outdoors ? 0 : SLAB))
+    }
   }
   level.surfaces.forEach(({ kind, points }, i) => {
     const lift = 0.005 + (0.02 * i) / level.surfaces.length
-    group.add(outdoors ? outdoorSurface(points, kind, lift, mission) : slab(points, kind, lift))
+    if (outdoors) group.add(outdoorSurface(points, kind, lift, mission))
+    else for (const piece of openedOver(points, mission, level.index)) group.add(slab(piece, kind, lift))
   })
-  for (const { points, floor } of level.rooms) group.add(slab(points, floor, 0.03))
+  for (const { points, floor } of level.rooms) {
+    for (const piece of openedOver(points, mission, level.index)) group.add(slab(piece, floor, 0.03))
+  }
   if (mission.extraction.level === level.index) group.add(slab(mission.extraction.points, COLOURS.extraction, 0.035))
 
   for (const objective of mission.objectives) {
@@ -279,11 +303,15 @@ export const createLevelMesh = (level: Level, mission: Mission): LevelMesh => {
 }
 
 // The ceilings of the rooms that have no floor above them, seen only from higher up.
-export const createCeilings = ({ levels }: Mission): LevelMesh[] =>
-  levels.map((level) => {
+export const createCeilings = (mission: Mission): LevelMesh[] =>
+  mission.levels.map((level) => {
     const group = new THREE.Group()
     group.position.y = level.base + LEVEL_HEIGHT - 0.02
-    for (const { points } of level.rooms) group.add(slab(points, COLOURS.ceiling, 0, SLAB - 0.04))
+    for (const { points } of level.rooms) {
+      for (const piece of openedOver(points, mission, level.index + 1)) {
+        group.add(slab(piece, COLOURS.ceiling, 0, SLAB - 0.04))
+      }
+    }
     return {
       group,
       view: (viewed) => {

@@ -7,7 +7,7 @@
   "light": "night",
   "width": 80,
   "height": 58,
-  "rank": 183,
+  "rank": 176,
   "briefing": {
     "fr": "Cuba, octobre 1962. Le monde retient son souffle et toi, ta respiration. Photographies, codes, radar, ogive : chaque preuve compte, et la dernière part à l’aube.",
     "en": "Cuba, October 1962. The world holds its breath, and so do you. Photographs, codes, radar, warhead: every piece of evidence counts, and the last one leaves at dawn."
@@ -18,36 +18,28 @@
   },
   "references": [
     {
-      "article": {
-        "fr": "Crise des missiles de Cuba",
-        "en": "Cuban Missile Crisis"
-      },
+      "article": { "fr": "Crise des missiles de Cuba", "en": "Cuban Missile Crisis" },
       "note": {
         "fr": "A inspiré la mission : treize jours d’octobre 1962. Des photos aériennes révèlent un site de missiles près de San Cristóbal.",
         "en": "Inspired the mission: thirteen days of October 1962. Aerial photographs revealed a missile site near San Cristóbal."
       }
     },
     {
-      "article": {
-        "en": "Thirteen Days (book)"
-      },
+      "article": { "en": "Thirteen Days (book)" },
       "note": {
         "fr": "Le récit de la crise par Robert Kennedy, publié en 1969.",
         "en": "Robert Kennedy’s account of the crisis, published in 1969."
       }
     },
     {
-      "article": {
-        "fr": "Vassili Arkhipov",
-        "en": "Vasily Arkhipov"
-      },
+      "article": { "fr": "Vassili Arkhipov", "en": "Vasily Arkhipov" },
       "note": {
         "fr": "L’officier soviétique qui refusa, à bord d’un sous-marin, le tir d’une torpille nucléaire.",
         "en": "The Soviet officer who, aboard a submarine, refused to let a nuclear torpedo be fired."
       }
     }
   ],
-  "par": 630,
+  "par": 600,
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 3 } },
     { "specialist": "spy", "start": { "level": 0, "x": 3.5, "y": 2.5 } },
@@ -125,7 +117,7 @@
         { "model": "tractor", "x": 28, "y": 38, "turn": 0 },
         { "model": "silo", "x": 51, "y": 42, "turn": 0 },
         { "model": "chimney", "x": 34, "y": 48, "turn": 0 },
-        { "model": "boat", "x": 60, "y": 53.9, "turn": 1 },
+        { "model": "boat", "x": 60, "y": 55, "turn": 1 },
         { "model": "palm", "x": 40, "y": 27, "turn": 0 },
         { "model": "palm", "x": 58, "y": 27, "turn": 0 },
         { "model": "searchlight", "x": 44, "y": 5, "turn": 0 },

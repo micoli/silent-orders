@@ -37,7 +37,7 @@ export const LessonScreen = ({ json, onPlay, onQuit }: Props) => {
           <Status alarm={state.alarm} sealed={state.sealed} objectives={state.objectives} goals={json.objectives} />
         </div>
         <div className="hud-bottom">
-          <TeamBar play={play} era={json.era} team={state.team} selected={state.selected} />
+          <TeamBar play={play} era={json.era} team={state.team} selection={state.selection} />
           <div className="hud-actions">
             <ActionBar play={play} state={state} />
           </div>

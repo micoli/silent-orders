@@ -1,7 +1,7 @@
 import * as THREE from 'three'
 import { insideAny, type Point } from '../shared/geometry/polygon'
 import type { Mission } from '../shared/mission/compile'
-import type { Spot } from '../shared/mission/schema'
+import { SPECIALISTS, type Spot } from '../shared/mission/schema'
 import { VEHICLES } from '../shared/mission/vehicles'
 import { heightOf, near } from '../shared/world/body'
 import type { Guard } from '../shared/world/guard'
@@ -74,7 +74,8 @@ export interface Scene {
   // How far the selected specialist can aim, and from where.
   range: { reach: number; from: Spot } | null
   planned: ShownStep[]
-  selected: number
+  // The lead first.
+  selection: readonly number[]
   viewed: number
   sightShown: boolean
   time: number
@@ -106,6 +107,7 @@ export class Stage {
   private readonly selection = ring(0.5, 0x8fe08a, true)
   private readonly ripples: THREE.Mesh<THREE.RingGeometry, THREE.MeshBasicMaterial>[]
   private readonly goal = ring(0.28, 0xf2eee2)
+  private readonly followers = Array.from({ length: SPECIALISTS.length - 1 }, () => ring(0.4, 0x8fe08a, true))
   private readonly things = new Things()
   private readonly rangeRing = new THREE.Mesh(
     new THREE.RingGeometry(0.985, 1, 64).rotateX(-Math.PI / 2),
@@ -144,7 +146,7 @@ export class Stage {
     this.sight = new VisibleArea(mission)
     this.scene.add(createSurroundings(mission))
     this.scene.add(...this.layers.map(({ group }) => group), ...this.figures.map(({ group }) => group))
-    this.scene.add(this.selection, this.goal, this.sight.mesh, ...this.cones.meshes)
+    this.scene.add(this.selection, ...this.followers, this.goal, this.sight.mesh, ...this.cones.meshes)
     this.scene.add(this.things.group, this.vehicles.group, this.rangeRing, this.planMarks.group, ...this.blasts, ...this.ripples)
     this.scene.add(...this.targetRings, ...this.noiseRings, ...this.tracers)
     for (const tracer of this.tracers) tracer.frustumCulled = false
@@ -243,12 +245,12 @@ export class Stage {
   }
 
   render(scene: Scene, seconds: number): void {
-    const { world, specialists, selected, viewed, sightShown, time } = scene
+    const { world, specialists, selection, viewed, sightShown, time } = scene
     this.showCuts(world.mission)
     this.things.update(world, viewed, time)
     this.placeCamera(seconds)
     if (viewed !== this.shownViewed) for (const layer of this.layers) layer.view(viewed)
-    const who = specialists[selected]!
+    const who = specialists[selection[0]!]!
     specialists.forEach((each, i) => {
       this.figures[i]!.wear(LOOKS[each.uniform ?? 'none'] ?? each.kind)
       this.figures[i]!.pose(each.wet ? { ...each, z: each.z - DRAUGHT } : each, stanceOf(each), each.running, time)
@@ -257,6 +259,7 @@ export class Stage {
     })
     this.selection.visible = true
     this.selection.position.set(who.x, who.z + 0.05, who.y)
+    this.drawFollowers(specialists, selection)
     const goal = who.legs.at(-1)?.to
     this.goal.visible = !!goal
     if (goal) this.goal.position.set(goal.x, this.mission.levels[goal.level]!.base + 0.05, goal.y)
@@ -270,6 +273,14 @@ export class Stage {
     this.drawEvents(scene)
     this.shownViewed = viewed
     this.renderer.render(this.scene, this.camera)
+  }
+
+  private drawFollowers(specialists: Specialist[], [, ...others]: readonly number[]): void {
+    this.followers.forEach((mesh, i) => {
+      const who = specialists[others[i]!]
+      mesh.visible = !!who
+      if (who) mesh.position.set(who.x, who.z + 0.05, who.y)
+    })
   }
 
   // Around a swimmer at the surface, wider and fainter as it goes.

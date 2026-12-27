@@ -27,7 +27,8 @@ export const useShortcuts = (play: Play, listening: boolean, onEscape: () => voi
       Delete: () => play.forget(),
       Backspace: () => play.forget(),
       Enter: () => play.confirm(),
-      Escape: () => escape(),
+      0: () => play.selectAll(),
+      Escape: () => play.narrow() || escape(),
       q: () => play.rotate(-1),
       e: () => play.rotate(1),
       PageUp: () => play.viewLevel(play.getState().viewed + 1),
@@ -35,9 +36,11 @@ export const useShortcuts = (play: Play, listening: boolean, onEscape: () => voi
     }
     const press = (event: KeyboardEvent) => {
       if (event.repeat || event.ctrlKey || event.metaKey || event.altKey) return
-      const index = Number(event.key) - 1
-      if (play.getState().team[index]) return play.select(index)
-      const action = actions[event.key.length === 1 ? event.key.toLowerCase() : event.key]
+      // Read from the code of the key, which Shift and the layout leave alone.
+      const digit = /^(?:Digit|Numpad)([0-9])$/.exec(event.code)?.[1]
+      const index = Number(digit) - 1
+      if (play.getState().team[index]) return event.shiftKey ? play.toggle(index) : play.select(index)
+      const action = actions[digit ?? (event.key.length === 1 ? event.key.toLowerCase() : event.key)]
       if (!action) return
       event.preventDefault()
       action()

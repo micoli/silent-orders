@@ -23,6 +23,7 @@ MISSIONS = ROOT / "src/shared/mission/missions"
 OUT = ROOT / "public/sounds/narration"
 MANIFEST = ROOT / "src/sound/narrations.json"
 PARTS = ("briefing", "context")
+GENDERS = {"briefing": "male", "context": "female"}
 ATTEMPTS = 4
 SAMPLE_RATE = 24000
 # Texts given to the model at once, then files made before the next ones are looked at.
@@ -76,20 +77,20 @@ def digest(content):
 
 
 @functools.cache
-def voice_digest(lang):
+def voice_digest(lang, gender):
     """Of the sample a voice is cloned from, or of its name when it comes with the model."""
-    name = tts.CLONED_VOICES.get(tts.LANGUAGE_ALIASES[lang])
-    if not name:
-        return digest(f"{tts.SPEAKER_MODEL}/{tts.BUILTIN_SPEAKER}".encode())
-    sample = tts.VOICES_DIR / name
+    key = (tts.LANGUAGE_ALIASES[lang], gender)
+    if key in tts.BUILTIN_SPEAKERS:
+        return digest(f"{tts.SPEAKER_MODEL}/{tts.BUILTIN_SPEAKERS[key]}".encode())
+    sample = tts.VOICES_DIR / tts.CLONED_VOICES[key]
     committed = sample.with_suffix(".mp3")
     return digest((committed if committed.exists() else sample.with_suffix(".wav")).read_bytes())
 
 
-def hashes_of(text, lang):
-    voice = voice_digest(lang)
+def hashes_of(text, lang, gender):
+    voice = voice_digest(lang, gender)
     if MARKER.search(text) and lang != "en":
-        voice = digest((voice + voice_digest("en")).encode())
+        voice = digest((voice + voice_digest("en", gender)).encode())
     return f"{digest(text.encode())}-{voice}"
 
 
@@ -120,15 +121,15 @@ def trimmed(samples):
 
 
 def speak(chunks):
-    """The samples of each (text, language, instruction), None when the model failed. Texts of like lengths go together."""
+    """The samples of each (text, language, gender, instruction), None when the model failed. Texts of like lengths go together."""
     from mlx_audio.tts.utils import load_model
 
     import batch
 
     by_model = {}
-    for i, (text, lang, instruct) in enumerate(chunks):
+    for i, (text, lang, gender, instruct) in enumerate(chunks):
         language = tts.LANGUAGE_ALIASES[lang]
-        model, voice = tts.resolve_voice(language, instruct)
+        model, voice = tts.resolve_voice(language, gender, instruct)
         by_model.setdefault(model, []).append((i, {"text": text, "language": language, **voice}))
     spoken = [None] * len(chunks)
     for name, requests in by_model.items():
@@ -158,11 +159,11 @@ def narrate(jobs):
     """Yields (name, samples, pace) for each job, without samples when every attempt went wrong."""
     import numpy as np
 
-    left = {name: (passages(text), lang) for name, text, lang in jobs}
+    left = {name: (passages(text), lang, gender) for name, text, lang, gender in jobs}
     for _ in range(ATTEMPTS):
         chunks = [
-            (name, i, (chunk, lang, instruct))
-            for name, (cut, lang) in left.items()
+            (name, i, (chunk, lang, gender, instruct))
+            for name, (cut, lang, gender) in left.items()
             for i, (instruct, words) in enumerate(cut)
             for chunk in tts.split_text(words)
         ]
@@ -170,7 +171,7 @@ def narrate(jobs):
         for (name, i, _), samples in zip(chunks, speak([chunk for _, _, chunk in chunks])):
             spoken.setdefault(name, {}).setdefault(i, []).append(samples)
         for name, pieces in spoken.items():
-            cut, _ = left[name]
+            cut, *_ = left[name]
             if any(samples is None for piece in pieces.values() for samples in piece):
                 print(f"  {name} again, nothing was said", flush=True)
                 continue
@@ -206,14 +207,14 @@ def main():
 
     manifest = json.loads(MANIFEST.read_text()) if MANIFEST.exists() else {}
     jobs = [
-        (f"{mission['id']}-{part}-{lang}", mission[part][lang], lang)
+        (f"{mission['id']}-{part}-{lang}", mission[part][lang], lang, GENDERS[part])
         for lang in args.lang or ["fr", "en"]
         for part in args.part or PARTS
         for mission in missions
         if part in mission and (not args.missions or mission["id"] in args.missions)
         and lang in mission.get("narration", ["fr", "en"])
     ]
-    hashes = {name: hashes_of(text, lang) for name, text, lang in jobs}
+    hashes = {name: hashes_of(text, lang, gender) for name, text, lang, gender in jobs}
     jobs = [job for job in jobs if manifest.get(job[0]) != hashes[job[0]] or not file_of(job[0], hashes[job[0]]).exists()]
     unwanted = {
         f"{mission['id']}-{part}-{lang}"

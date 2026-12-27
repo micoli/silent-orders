@@ -19,9 +19,9 @@
     "order": 2,
     "games": 4,
     "steady": 4,
-    "sloppy": 6,
-    "time": 69,
-    "pace": 18.2
+    "sloppy": 4,
+    "time": 91.59999999999694,
+    "pace": 20.960698689957034
   },
   "embassy": {
     "order": 3,
@@ -115,9 +115,9 @@
     "order": 14,
     "games": 4,
     "steady": 4,
-    "sloppy": 2,
-    "time": 100,
-    "pace": 21.6
+    "sloppy": 5,
+    "time": 130.89999999999552,
+    "pace": 21.543162719634047
   },
   "research-lab": {
     "order": 15,
@@ -240,16 +240,16 @@
   "burma-bridge": {
     "games": 4,
     "steady": 4,
-    "sloppy": 5,
-    "time": 60.249999999998714,
-    "pace": 14.937759336099903
+    "sloppy": 6,
+    "time": 60.09999999999872,
+    "pace": 16.9717138103165
   },
   "dakar-fort": {
     "games": 4,
     "steady": 4,
-    "sloppy": 5,
-    "time": 74.7499999999979,
-    "pace": 22.474916387960498
+    "sloppy": 2,
+    "time": 91.99999999999692,
+    "pace": 18.913043478261503
   },
   "rubber-plantation": {
     "games": 4,
@@ -295,10 +295,10 @@
   },
   "stilt-village": {
     "games": 4,
-    "steady": 3,
+    "steady": 4,
     "sloppy": 6,
-    "time": 68.84999999999823,
-    "pace": 23.529411764706484
+    "time": 61.24999999999866,
+    "pace": 24.489795918367882
   },
   "jungle-airstrip": {
     "games": 4,
@@ -828,9 +828,9 @@
   "island-crisis": {
     "games": 4,
     "steady": 3,
-    "sloppy": 0,
-    "time": 375.000000000051,
-    "pace": 17.439999999997628
+    "sloppy": 1,
+    "time": 361.65000000004795,
+    "pace": 15.263376192449243
   },
   "congo-river": {
     "games": 4,
@@ -1163,10 +1163,10 @@
   },
   "leros": {
     "games": 4,
-    "steady": 3,
+    "steady": 4,
     "sloppy": 4,
-    "time": 229.60000000001796,
-    "pace": 21.951219512193408
+    "time": 243.9000000000212,
+    "pace": 23.370233702334993
   },
   "lisbon-carnation": {
     "games": 4,
@@ -1324,10 +1324,10 @@
   },
   "syracuse-guns": {
     "games": 4,
-    "steady": 4,
-    "sloppy": 0,
-    "time": 251.25000000002288,
-    "pace": 18.865671641789326
+    "steady": 3,
+    "sloppy": 2,
+    "time": 239.0500000000201,
+    "pace": 18.824513700061164
   },
   "tehran-archive": {
     "games": 4,

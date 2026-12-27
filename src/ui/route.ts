@@ -15,7 +15,7 @@ const eraOf = (mission: string | undefined) => (mission ? missionById(mission)?.
 
 // `narrowed` is the filter of an entry whose address names a mission, and so does not say it.
 export const parseRoute = (hash: string, search: string, narrowed = false): Route => {
-  const [screen, ...parts] = hash.replace(/^#\/?/, '').split('/')
+  const [screen, ...parts] = hash.replace(/^#\/?|\?.*$/g, '').split('/')
   const mission = parts.find((part) => missionById(part))
   const era = ERAS.find((each) => parts.includes(each))
   const unfinished = parts.includes(UNFINISHED) || (!!mission && narrowed) || undefined

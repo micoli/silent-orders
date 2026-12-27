@@ -120,6 +120,12 @@
         ["[hˈɑ… ʃˈɪpO dˈɛl…]", "mutter"],
         ["[mˈɛ tˈuɡə… mˈɛ…]", "mutter"]
       ],
+      "wounded": [
+        ["[ˈɑ! ˈɑʊ… ˈɑʊ…]", "wounded"],
+        ["[ˈʊ… mˈɛ… mˈɛdi…]", "wounded"],
+        ["[ˈɑɪ… ˈɑɪ, nˈO…]", "wounded"],
+        ["[ˈʌ! hˈʌ… hˈɛlO…]", "wounded"]
+      ],
       "relieved": [
         ["[ˈɑ, fɪlˈupə.]", "relieved"],
         ["[nOnˈO, bɛ tˈuli.]", "relieved"],

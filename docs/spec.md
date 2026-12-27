@@ -97,6 +97,17 @@ Kept in a single rules file and tuned by playing.
 
 Before a mission, the players may take along one specialist it does not call for, and only one. They start beside the team, with the usual supplies, and must be extracted like everyone else. Missions, medals and recorded games are designed for the team alone. Alone, the choice is made in the file of the mission and remembered on the device, and each team has a tree of saves of its own; together, the host chooses in the lobby. The demonstration always shows the team of the mission.
 
+## Selecting several specialists
+
+- Several of a player's specialists can be selected and given one order: Shift and a click on a portrait or a specialist, Shift and their number, a long press on a portrait, or 0 for all. There is no selection rectangle, since dragging moves the view.
+- Only specialists on their feet and controlled by the player can be in a selection of several. One who goes down leaves it.
+- The first one selected leads: the view, what is shown as seen, the cones and the level follow them, and only they reply.
+- A group walks, runs and crawls. Abilities and dropping a body need a single specialist.
+- Sent to a point, each goes to a free place beside it, on the same side of any wall, at their own pace. One message says if any cannot go.
+- Crawling lays everyone down if anyone stands, and raises them otherwise. In a plan, each gets a step which switches.
+- While preparing a plan, each selected specialist gets a walk step, without a rendezvous; those who already have five are left out.
+- A tap on one specialist or their portrait, their number, Escape or choosing a step of the plan goes back to one.
+
 ## Plans
 
 - A plan holds up to five steps ahead for each specialist. All start their first step at the same moment, then each goes on at their own pace.
@@ -135,6 +146,7 @@ Before a mission, the players may take along one specialist it does not call for
 |---|---|
 | Walk / run | Tap / double tap the ground |
 | Select a specialist | Tap them or their portrait |
+| Add to the selection | Long press on a portrait |
 | Use an ability | Tap it, then its target; the range is previewed, and noisy or lethal actions ask to confirm in a ring drawn around the target |
 | Move the view | Drag with one finger |
 | Zoom, rotate by quarter turns | Two fingers |

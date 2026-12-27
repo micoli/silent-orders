@@ -32,7 +32,7 @@ export const Preview3D = ({ mission, viewed }: { mission: Mission; viewed: numbe
       targets: [],
       planned: [],
       range: null,
-      selected: 0,
+      selection: [0],
       sightShown: false,
       time: 0,
     }

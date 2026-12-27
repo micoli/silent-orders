@@ -29,6 +29,8 @@ export interface Driver {
   readonly saves: SaveOutline
   // Whether time belongs to several players, and so never stops.
   readonly shared: boolean
+  // Whether the orders are those of a recorded game, which earns nothing.
+  readonly replayed?: boolean
   // Whether this player gives orders to a specialist.
   owns: (kind: SpecialistKind) => boolean
   // Lets time pass and returns how far it is between the last two steps, from 0 to 1.

@@ -67,7 +67,7 @@
         { "model": "logs", "x": 34, "y": 12, "turn": 0 },
         { "model": "hay", "x": 19.6, "y": 5.5, "turn": 0 },
         { "model": "crate-long", "x": 30, "y": 23.2, "turn": 0 },
-        { "model": "boat", "x": 10.6, "y": 22, "turn": 0 },
+        { "model": "boat", "x": 13, "y": 22, "turn": 0 },
         { "model": "signpost", "x": 10, "y": 7.6, "turn": 0 },
         { "model": "fuse-box", "x": 22.7, "y": 6.45, "turn": 0 },
         { "model": "gas-bottles", "x": 29.2, "y": 6.35, "turn": 0 },
@@ -160,7 +160,7 @@
   "era": "1943",
   "ground": "grass",
   "light": "dusk",
-  "rank": 8,
+  "rank": 42,
   "par": 120,
   "extraction": { "level": 0, "shape": { "x": 1.5, "y": 22, "width": 4, "height": 4 } }
 }

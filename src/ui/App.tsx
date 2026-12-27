@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { chosenExtra } from '../game/extraChoice'
 import { missionById } from '../shared/mission/missions'
 import { type MissionJson, missionSchema } from '../shared/mission/schema'
@@ -11,6 +11,10 @@ import { useReleaseNotes } from './useReleaseNotes'
 import { useRoom } from './useRoom'
 
 const isTrying = import.meta.env.DEV && new URLSearchParams(location.search).has('try')
+// Left out of the build, along with the solutions.
+const SolutionScreen = import.meta.env.DEV ? lazy(() => import('./SolutionScreen')) : null
+// Read from the query as well as from the end of the address.
+const isSolving = () => /[?&]solve\b/.test(location.search + location.hash)
 
 welcome()
 
@@ -37,6 +41,13 @@ export const App = () => {
   if (route.screen === 'play' || route.screen === 'lesson') {
     const { mission } = route
     const json = missionById(mission)!
+    if (SolutionScreen && route.screen === 'play' && isSolving()) {
+      return (
+        <Suspense>
+          <SolutionScreen key={mission} json={json} onQuit={() => close({ screen: 'title' })} />
+        </Suspense>
+      )
+    }
     return (
       <SoloGame
         key={mission}

@@ -7,7 +7,7 @@
   "light": "dusk",
   "width": 42,
   "height": 30,
-  "rank": 14,
+  "rank": 7,
   "briefing": {
     "fr": "Philippines, 1943. Un garde-côte lit les signaux de la résistance dans un carnet pris aux pêcheurs. Reprends-le avant la marée.",
     "en": "Philippines, 1943. A coast guard reads the resistance signals in a notebook taken from the fishermen. Take it back before the tide."
@@ -18,10 +18,7 @@
   },
   "references": [
     {
-      "article": {
-        "fr": "Résistance philippine à l'occupation japonaise",
-        "en": "Philippine resistance against Japan"
-      },
+      "article": { "fr": "Résistance philippine à l'occupation japonaise", "en": "Philippine resistance against Japan" },
       "note": {
         "fr": "Le contexte de la mission. Le village et son carnet sont inventés.",
         "en": "The background of the mission. The village and its notebook are made up."
@@ -50,8 +47,8 @@
         { "model": "stilt-house", "x": 33, "y": 10, "turn": 0 },
         { "model": "stilt-house", "x": 36, "y": 17, "turn": 0 },
         { "model": "stilt-house", "x": 28, "y": 22, "turn": 0 },
-        { "model": "boat", "x": 12, "y": 6, "turn": 1 },
-        { "model": "boat", "x": 27, "y": 6, "turn": 1 },
+        { "model": "boat", "x": 12, "y": 4, "turn": 1 },
+        { "model": "boat", "x": 27, "y": 4, "turn": 1 },
         { "model": "sampan", "x": 16, "y": 2.5, "turn": 1 },
         { "model": "sampan", "x": 25, "y": 2.5, "turn": 1 },
         { "model": "barrels", "x": 16, "y": 9, "turn": 0 },
@@ -97,12 +94,12 @@
         { "model": "bush", "x": 3, "y": 15.5, "turn": 2 },
         { "model": "bush", "x": 9.5, "y": 28.5, "turn": 3 },
         { "model": "bush", "x": 1, "y": 25, "turn": 3 },
+        { "model": "crate", "x": 13, "y": 7, "turn": 0 },
+        { "model": "crate", "x": 15, "y": 7, "turn": 3 },
         { "model": "crate", "x": 2.5, "y": 7, "turn": 2 },
-        { "model": "crate", "x": 3, "y": 25.5, "turn": 1 },
-        { "model": "crate", "x": 7.5, "y": 26.5, "turn": 2 },
-        { "model": "bamboo", "x": 17.5, "y": 23.5, "turn": 1 },
-        { "model": "bamboo", "x": 40, "y": 22.5, "turn": 2 },
-        { "model": "bamboo", "x": 20, "y": 7, "turn": 3 }
+        { "model": "bamboo", "x": 3, "y": 25.5, "turn": 1 },
+        { "model": "bamboo", "x": 7.5, "y": 26.5, "turn": 2 },
+        { "model": "bamboo", "x": 17.5, "y": 23.5, "turn": 1 }
       ]
     }
   ],

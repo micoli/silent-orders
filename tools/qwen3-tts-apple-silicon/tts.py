@@ -28,8 +28,14 @@ LANGUAGE_ALIASES = {
     "anglais": "english",
 }
 
-CLONED_VOICES = {"french": "french_female"}
-BUILTIN_SPEAKER = "Vivian"
+CLONED_VOICES = {
+    ("french", "male"): "french_male",
+    ("french", "female"): "french_female",
+}
+BUILTIN_SPEAKERS = {
+    ("english", "male"): "Aiden",
+    ("english", "female"): "Vivian",
+}
 
 TEMPERATURE = 0.7
 MAX_CHUNK_CHARS = 400
@@ -42,6 +48,7 @@ def parse_args():
     )
     parser.add_argument("lng", type=str.lower, choices=LANGUAGE_ALIASES, metavar="lng",
                         help="language: " + ", ".join(LANGUAGE_ALIASES))
+    parser.add_argument("gender", type=str.lower, choices=["male", "female"])
     return parser.parse_args()
 
 
@@ -91,24 +98,25 @@ def find_reference_audio(name):
     return wav
 
 
-def resolve_voice(language, instruct=None):
+def resolve_voice(language, gender, instruct=None):
     """Cloned voices follow no instruction: with one, a built-in speaker takes over."""
     if instruct:
-        return SPEAKER_MODEL, {"voice": BUILTIN_SPEAKER, "instruct": instruct}
+        return SPEAKER_MODEL, {"voice": BUILTIN_SPEAKERS[("english", gender)], "instruct": instruct}
 
-    name = CLONED_VOICES.get(language)
-    if not name:
-        return SPEAKER_MODEL, {"voice": BUILTIN_SPEAKER}
+    speaker = BUILTIN_SPEAKERS.get((language, gender))
+    if speaker:
+        return SPEAKER_MODEL, {"voice": speaker}
 
+    name = CLONED_VOICES[(language, gender)]
     transcript = (VOICES_DIR / f"{name}.txt").read_text(encoding="utf-8").strip()
     return CLONE_MODEL, {"ref_audio": str(find_reference_audio(name)), "ref_text": transcript}
 
 
-def synthesize(text, language, instruct=None):
+def synthesize(text, language, gender, instruct=None):
     import numpy as np
     from mlx_audio.tts.utils import load_model
 
-    model_name, voice_args = resolve_voice(language, instruct)
+    model_name, voice_args = resolve_voice(language, gender, instruct)
     model_path = MODELS_DIR / model_name
     if not model_path.exists():
         raise FileNotFoundError(f"model not found: {model_path}")
@@ -145,7 +153,7 @@ def main():
 
     try:
         with stdout_to_stderr():
-            samples, sample_rate = synthesize(text, LANGUAGE_ALIASES[args.lng])
+            samples, sample_rate = synthesize(text, LANGUAGE_ALIASES[args.lng], args.gender)
         mp3 = encode_mp3(samples, sample_rate)
     except Exception as error:
         sys.exit(f"Error: {error}")

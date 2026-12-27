@@ -7,7 +7,7 @@
   "light": "dusk",
   "width": 46,
   "height": 36,
-  "rank": 43,
+  "rank": 88,
   "briefing": {
     "fr": "Dakar, 1943. L’or d’une banque européenne dort au fond du vieux fort. La grande porte est surveillée ; le mur nord, beaucoup moins.",
     "en": "Dakar, 1943. The gold of a European bank sleeps deep in the old fort. The main gate is watched; the north wall, much less."
@@ -18,26 +18,21 @@
   },
   "references": [
     {
-      "article": {
-        "fr": "Évacuation de l'or de la Banque de France"
-      },
+      "article": { "fr": "Évacuation de l'or de la Banque de France" },
       "note": {
         "fr": "A inspiré la mission : en juin 1940, un convoi débarque plus de mille tonnes d’or à Dakar, dont de l’or belge et polonais.",
         "en": "Inspired the mission: in June 1940 a convoy brought over a thousand tonnes of gold to Dakar, Belgian and Polish gold included."
       }
     },
     {
-      "article": {
-        "fr": "Bataille de Dakar",
-        "en": "Battle of Dakar"
-      },
+      "article": { "fr": "Bataille de Dakar", "en": "Battle of Dakar" },
       "note": {
         "fr": "La tentative alliée de prendre le port, en septembre 1940.",
         "en": "The Allied attempt to take the port, in September 1940."
       }
     }
   ],
-  "par": 120,
+  "par": 150,
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 13 } },
     { "specialist": "sapper", "start": { "level": 0, "x": 2, "y": 15 } }
@@ -76,7 +71,7 @@
         { "model": "flag", "x": 23, "y": 17.5, "turn": 0 },
         { "model": "crate-stack", "x": 30, "y": 15, "turn": 1 },
         { "model": "barrels", "x": 16, "y": 11, "turn": 0 },
-        { "model": "boat", "x": 8, "y": 30, "turn": 1 },
+        { "model": "boat", "x": 8, "y": 34, "turn": 1 },
         { "model": "baobab", "x": 5, "y": 5, "turn": 0 },
         { "model": "baobab", "x": 40, "y": 7, "turn": 0 },
         { "model": "round-hut", "x": 41, "y": 28, "turn": 0 },
@@ -117,11 +112,11 @@
         { "model": "bush", "x": 14.5, "y": 2, "turn": 0 },
         { "model": "bush", "x": 43.5, "y": 5.5, "turn": 2 },
         { "model": "bush", "x": 6, "y": 1.5, "turn": 1 },
+        { "model": "bush", "x": 10, "y": 31, "turn": 0 },
         { "model": "bush", "x": 4.5, "y": 10.5, "turn": 0 },
         { "model": "bush", "x": 1.5, "y": 30, "turn": 0 },
         { "model": "bush", "x": 10.5, "y": 5, "turn": 2 },
         { "model": "bush", "x": 44, "y": 14, "turn": 2 },
-        { "model": "bush", "x": 1, "y": 18.5, "turn": 3 },
         { "model": "baobab", "x": 19, "y": 2, "turn": 2 },
         { "model": "baobab", "x": 4.5, "y": 16, "turn": 0 },
         { "model": "rock", "x": 42.5, "y": 22, "turn": 3 },

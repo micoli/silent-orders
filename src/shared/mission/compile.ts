@@ -19,7 +19,7 @@ export const BODY_RADIUS = 0.3
 export const WALL_HALF = 0.1
 export const NODE_STEP = 0.5
 const LONE_WALL_HEIGHT = 2
-const STAIRS_HALF = 0.4
+export const STAIRS_HALF = 0.4
 const LINK_SECONDS = { ladder: 2.4, stairs: 1.8, climb: 3 }
 
 // How far from a fence one can aim to cut it.

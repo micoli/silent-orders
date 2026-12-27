@@ -1,7 +1,7 @@
 import type { Point } from '../shared/geometry/polygon'
 
 export interface Gestures {
-  tap(at: Point, touch: boolean, double: boolean): void
+  tap(at: Point, touch: boolean, double: boolean, adding: boolean): void
   hold(at: Point): void
   // Where the mouse is over the map, null once it is not.
   hover?(at: Point | null): void
@@ -94,7 +94,7 @@ export const listenGestures = (element: HTMLElement, on: Gestures): (() => void)
     const at = { x: event.clientX, y: event.clientY }
     const double = now - lastTap.at < DOUBLE_MS && Math.hypot(at.x - lastTap.x, at.y - lastTap.y) < 40
     lastTap = { at: double ? -Infinity : now, ...at }
-    on.tap(at, event.pointerType !== 'mouse', double)
+    on.tap(at, event.pointerType !== 'mouse', double, event.shiftKey)
   }
   element.addEventListener('pointerup', lift, { signal })
   element.addEventListener('pointercancel', lift, { signal })

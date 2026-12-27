@@ -7,7 +7,7 @@
   "light": "night",
   "width": 64,
   "height": 44,
-  "rank": 131,
+  "rank": 122,
   "briefing": {
     "fr": "Sicile, juillet 1943. Demain à l’aube, des milliers d’hommes débarquent sous ces canons. L’infiltré escalade la falaise, le plongeur contourne la pointe, le tireur garde le phare à l’œil. Prenez les tables de tir et la clé des soutes.",
     "en": "Sicily, July 1943. At dawn tomorrow thousands of men will land under these guns. The infiltrator climbs the cliff, the diver goes round the point, the marksman keeps an eye on the lighthouse. Take the firing tables and the magazine key."
@@ -18,37 +18,22 @@
   },
   "references": [
     {
-      "article": {
-        "fr": "Paddy Mayne",
-        "en": "Paddy Mayne"
-      },
+      "article": { "fr": "Paddy Mayne", "en": "Paddy Mayne" },
       "note": {
         "fr": "A inspiré la mission : le 10 juillet 1943, son unité prend des batteries côtières avant le débarquement.",
         "en": "Inspired the mission: on 10 July 1943 his unit captured batteries to make the landings safe."
       }
     },
     {
-      "article": {
-        "fr": "Opération Husky",
-        "en": "Allied invasion of Sicily"
-      },
-      "note": {
-        "fr": "Le débarquement allié en Sicile.",
-        "en": "The Allied landings in Sicily."
-      }
+      "article": { "fr": "Opération Husky", "en": "Allied invasion of Sicily" },
+      "note": { "fr": "Le débarquement allié en Sicile.", "en": "The Allied landings in Sicily." }
     },
     {
-      "article": {
-        "fr": "Opération Ladbroke",
-        "en": "Operation Ladbroke"
-      },
-      "note": {
-        "fr": "L’assaut des planeurs britanniques, le 9 juillet 1943.",
-        "en": "The British glider assault, on 9 July 1943."
-      }
+      "article": { "fr": "Opération Ladbroke", "en": "Operation Ladbroke" },
+      "note": { "fr": "L’assaut des planeurs britanniques, le 9 juillet 1943.", "en": "The British glider assault, on 9 July 1943." }
     }
   ],
-  "par": 420,
+  "par": 390,
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 3, "y": 41 } },
     { "specialist": "diver", "start": { "level": 0, "x": 5, "y": 42 } },
@@ -102,7 +87,7 @@
         { "model": "crate-stack", "x": 24, "y": 28.5, "turn": 1 },
         { "model": "crate-stack", "x": 44, "y": 33, "turn": 0 },
         { "model": "truck", "x": 30, "y": 36, "turn": 1 },
-        { "model": "boat", "x": 56, "y": 9, "turn": 0 },
+        { "model": "boat", "x": 59, "y": 9, "turn": 0 },
         { "model": "sacks", "x": 41.45, "y": 8.45, "turn": 0 },
         { "model": "sacks", "x": 44.25, "y": 8.45, "turn": 0 },
         { "model": "metal-shelf", "x": 46.25, "y": 8.4, "turn": 0 },
