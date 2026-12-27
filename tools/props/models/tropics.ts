@@ -1,3 +1,4 @@
+import { camel, llamaOf } from '../beasts.ts'
 import { ball, box, type Color, corners, cyl, lathe, oval, shift, spread, tube } from '../kit.ts'
 import type { Part } from '../mesh.ts'
 import { rotate } from '../mesh.ts'
@@ -198,19 +199,8 @@ export const jars = () =>
       ),
     ],
   )
-const beast = (coat: Color, neck: number) => [
-  ...corners(0.4, 1.1).map(([x, y]) => box(x, y + 0.15, 0, 0.14, 0.16, 0.95, coat)),
-  oval(0, 0.15, 0.9, 0.36, 0.78, 0.55, coat, 0.85, 10),
-  box(0, -0.6, 1.15, 0.22, 0.3, neck, coat, [0.9, 0.9]),
-  box(0, -0.78, 1.1 + neck, 0.24, 0.5, 0.24, coat, [0.8, 0.8]),
-  box(0, 0.93, 0.8, 0.07, 0.07, 0.5, coat),
-]
-export const dromedary = () => [
-  ...beast('sand', 0.85),
-  oval(0, 0.05, 1.4, 0.26, 0.42, 0.42, 'sand', 0.4, 8),
-  box(0, 0.05, 1.2, 0.8, 0.6, 0.3, 'red', [0.8, 1]),
-]
-export const llama = () => [...beast('cream', 0.6), box(0, 0.1, 1.38, 0.62, 0.6, 0.14, 'red')]
+export const dromedary = camel
+export const llama = llamaOf
 export const carpets = () => [
   box(-0.4, 0, 0.004, 1.4, 1.4, 0.02, 'red'),
   box(-0.4, 0, 0.008, 1.1, 1.1, 0.024, 'gold'),

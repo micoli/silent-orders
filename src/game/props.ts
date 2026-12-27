@@ -1,5 +1,6 @@
 import * as THREE from 'three'
 import type { FurnitureJson } from '../shared/mission/schema'
+import { SWAYS, sway } from './beasts'
 import { loadModel, meshesOf } from './models'
 import { variantOf, variationOf } from './variation'
 
@@ -16,16 +17,19 @@ const instancesOf = async (model: string, places: Placed[], shade: Shade): Promi
   const scene = await loadModel(model)
   return meshesOf(scene).map((mesh) => {
     const instances = new THREE.InstancedMesh(mesh.geometry, (mesh.material as THREE.Material).clone(), places.length)
-    places.forEach((place, i) => {
+    const placed = places.map((place, i) => {
       const { x, y, turn } = place
       const { angle, scale, tint } = variationOf(place)
       const at = new THREE.Matrix4()
         .makeRotationAxis(UP, (-turn * Math.PI) / 2 + angle)
         .scale(scale)
         .setPosition(x, 0, y)
-      instances.setMatrixAt(i, at.multiply(mesh.matrixWorld))
+      instances.setMatrixAt(i, at.clone().multiply(mesh.matrixWorld))
       instances.setColorAt(i, tint.multiplyScalar(shade(place)))
+      return at
     })
+    const motion = SWAYS[mesh.name]
+    if (motion) sway(instances, placed, mesh.matrixWorld, motion)
     instances.castShadow = true
     instances.receiveShadow = true
     instances.userData.casts = true

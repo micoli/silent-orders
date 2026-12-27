@@ -129,3 +129,53 @@ it('crawls with knees and ankles on the ground, never through it', () => {
     }
   }
 })
+
+it('counters each leg with the arm and the shoulder of its side', () => {
+  const { joints, roll } = poseOf(motion('stand', { gait: 'walk', phase: Math.PI / 2, armed: 'pistol', soft: true }))
+  const forward = (joint: 'leg-left' | 'arm-left') => new THREE.Vector3(0, -1, 0).applyQuaternion(joints[joint]).z
+  expect(forward('leg-left')).toBeGreaterThan(0)
+  expect(forward('arm-left')).toBeLessThan(0)
+  const leftShoulder = new THREE.Vector3(1, 0, 0).applyEuler(new THREE.Euler(0, roll, 0)).applyQuaternion(joints.torso)
+  expect(leftShoulder.z).toBeLessThan(0)
+})
+
+it('bends knees and elbows one way only, and no further than they go', () => {
+  for (const stance of [...UPRIGHT, ...LYING, 'drive', 'sit'] as Stance[]) {
+    for (const gait of ['still', 'walk', 'run'] as const) {
+      for (let phase = 0; phase < Math.PI * 2; phase += 0.4) {
+        const { joints } = poseOf(motion(stance, { gait, phase, time: phase * 3, armed: 'pistol' }))
+        for (const side of ['left', 'right'] as const) {
+          const said = `${stance} ${gait} ${side} ${phase}`
+          const elbow = joints[`forearm-${side}`]
+          const knee = joints[`shin-${side}`]
+          expect(degrees(joints[`forearm-${side}`].angleTo(new THREE.Quaternion())), said).toBeLessThan(155)
+          if (stance !== 'down') expect(elbow.x, said).toBeLessThanOrEqual(1e-6)
+          expect(knee.x, said).toBeGreaterThanOrEqual(-1e-6)
+          expect(degrees(knee.angleTo(new THREE.Quaternion())), said).toBeLessThan(150)
+        }
+      }
+    }
+  }
+})
+
+it('never puts an arm through or around the back of the head in a gesture', { timeout: 20_000 }, () => {
+  const head = new THREE.Vector3(0, 0.65, 0)
+  for (const armed of ['rifle', 'pistol'] as const) {
+    for (let time = 0; time < 240; time += 0.05) {
+      const { joints } = poseOf(motion('stand', { armed, time, rest: time, seed: 3 }))
+      for (const side of ['left', 'right'] as const) {
+        const shoulder = new THREE.Vector3(side === 'left' ? 0.222 : -0.222, 0.46, 0)
+        const arm = joints[`arm-${side}`]
+        const elbow = new THREE.Vector3(0, -0.28, 0).applyQuaternion(arm).add(shoulder)
+        const lower = arm.clone().multiply(joints[`forearm-${side}`])
+        const wrist = new THREE.Vector3(0, -0.31, 0).applyQuaternion(lower).add(elbow)
+        for (let t = 0; t <= 1; t += 0.1) {
+          const point = elbow.clone().lerp(wrist, t)
+          const said = `${side} at ${time.toFixed(2)}`
+          expect(point.distanceTo(head), said).toBeGreaterThan(0.14)
+          if (point.y > 0.55) expect(point.z, said).toBeGreaterThan(-0.06)
+        }
+      }
+    }
+  }
+})
