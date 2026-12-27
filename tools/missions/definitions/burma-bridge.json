@@ -11,8 +11,8 @@
     "en": "Burma, 1943. A train crosses this wooden bridge every night. Set the charge on the crane that shores it up and leave through the jungle."
   },
   "context": {
-    "fr": "Transmission radio, réception faible, frontière birmane.\n\n« Le train est passé à 2 h 10. Hier, 2 h 10. Avant-hier, 2 h 10. Le pont est en bois vert et en mauvaise conscience : il plie, il grince, et chaque matin ils le redressent avec leur grue. »\n\n« Sans la grue, il tiendra une semaine. Peut-être moins, s’il pleut. »\n\n« Il va pleuvoir. Terminé. »",
-    "en": "Radio transmission, poor reception, Burmese border.\n\n“The train went over at 2.10. Yesterday, 2.10. The day before, 2.10. The bridge is made of green timber and bad conscience: it bends, it groans, and every morning they straighten it with that crane.”\n\n“Without the crane it will last a week. Less, perhaps, if it rains.”\n\n“It is going to rain. Out.”"
+    "fr": "Transmission radio, réception faible, frontière birmane.\n\n« [Tired, dry, over a weak radio.] Le train est passé à 2 h 10. Hier, 2 h 10. Avant-hier, 2 h 10. Le pont est en bois vert et en mauvaise conscience : il plie, il grince, et chaque matin ils le redressent avec leur grue. »\n\n« [Calm and factual.] Sans la grue, il tiendra une semaine. Peut-être moins, s’il pleut. »\n\n« [Grim and brief.] Il va pleuvoir. Terminé. »",
+    "en": "Radio transmission, poor reception, Burmese border.\n\n“[Tired, dry, over a weak radio.] The train went over at 2.10. Yesterday, 2.10. The day before, 2.10. The bridge is made of green timber and bad conscience: it bends, it groans, and every morning they straighten it with that crane.”\n\n“[Calm and factual.] Without the crane it will last a week. Less, perhaps, if it rains.”\n\n“[Grim and brief.] It is going to rain. Out.”"
   },
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 31 } },

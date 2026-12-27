@@ -5,6 +5,7 @@ export const ERAS = ['1943', 'cold-war', '2020s'] as const
 export const SPECIALISTS = ['infiltrator', 'marksman', 'sapper', 'diver', 'spy', 'technician'] as const
 export const GUARDS = ['sentry', 'patroller', 'officer'] as const
 export const SURFACES = ['grass', 'dirt', 'sand', 'snow', 'road', 'concrete', 'wood', 'tile', 'carpet', 'metal', 'water'] as const
+export const LANGUAGES = ['fr', 'en'] as const
 export const LIGHTS = ['day', 'dusk', 'night'] as const
 // Only the infiltrator climbs a marked wall.
 export const LINKS = ['ladder', 'stairs', 'climb'] as const
@@ -78,10 +79,12 @@ export const missionSchema = z.strictObject({
   height: z.number().int().min(4).max(MAX_HEIGHT),
   // Its place in the list, from the easiest to the hardest.
   rank: z.number().int().min(0).default(0),
-  // What the players read before they start.
+  // What the players read before they start. In it and in the context, `[Whispering.]` is for the voice only: see intonation.ts.
   briefing: text.optional(),
   // A document of the time, for the mood only. An empty line separates its paragraphs.
   context: text.optional(),
+  // The languages both are read aloud in; absent, all of them.
+  narration: z.array(z.enum(LANGUAGES)).min(1).optional(),
   // The time to beat for the fast medal, in seconds.
   par: z.number().int().positive().default(600),
   team: z

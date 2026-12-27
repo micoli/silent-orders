@@ -11,8 +11,8 @@
     "en": "In a mountain valley ten thousand machines swallow the power of three villages to make money. Cut the transformer, take the wallet and the mayor’s contract, and give the lights back."
   },
   "context": {
-    "fr": "Fil de discussion du village.\n\n« — Encore une coupure. Quelqu’un a des bougies ?\n— La mairie dit que c’est la neige.\n— Il ne neige pas.\n— La mairie dit que c’est la neige qui va tomber. »\n\n« — Mon chat dort contre le mur du hangar. Il y fait vingt-huit degrés. Le chat est le seul du village à croire à la révolution numérique. »",
-    "en": "Village group chat.\n\n“— Another power cut. Has anyone got candles?\n— The town hall says it’s the snow.\n— It isn’t snowing.\n— The town hall says it’s the snow that is going to fall.”\n\n“— My cat sleeps against the wall of the shed. It’s twenty-eight degrees there. The cat is the only one in the village who believes in the digital revolution.”"
+    "fr": "Fil de discussion du village.\n\n« — [Annoyed.] Encore une coupure. Quelqu’un a des bougies ?\n— [Resigned.] La mairie dit que c’est la neige.\n— [Dry and puzzled.] Il ne neige pas.\n— [Deadpan.] La mairie dit que c’est la neige qui va tomber. »\n\n« — [Amused and ironic.] Mon chat dort contre le mur du hangar. Il y fait vingt-huit degrés. Le chat est le seul du village à croire à la révolution numérique. »",
+    "en": "Village group chat.\n\n“— [Annoyed.] Another power cut. Has anyone got candles?\n— [Resigned.] The town hall says it’s the snow.\n— [Dry and puzzled.] It isn’t snowing.\n— [Deadpan.] The town hall says it’s the snow that is going to fall.”\n\n“— [Amused and ironic.] My cat sleeps against the wall of the shed. It’s twenty-eight degrees there. The cat is the only one in the village who believes in the digital revolution.”"
   },
   "team": [
     { "specialist": "technician", "start": { "level": 0, "x": 3, "y": 41 } },

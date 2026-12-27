@@ -1,6 +1,7 @@
 import { language, texts } from '../i18n/texts'
 import { numberInEra } from '../shared/mission/missions'
 import type { MissionJson } from '../shared/mission/schema'
+import { Briefing } from './Briefing'
 import { ContextDocument } from './ContextDocument'
 import { ObjectiveList } from './ObjectiveList'
 import { Panel } from './Panel'
@@ -14,16 +15,16 @@ interface Props {
 
 // What the file said before leaving, to be read again during the mission.
 export const MissionFile = ({ mission, onClose }: Props) => {
-  const { name, briefing, context, objectives } = mission
+  const { name, objectives } = mission
   return (
     <Panel kind="file" reference={texts.orderNumber(numberInEra(mission))} title={name[language]} button={texts.back} onButton={onClose}>
       <figure>
         <ReconMap mission={mission} marked />
       </figure>
       <TextSizeButtons />
-      {briefing && <p className="briefing">{briefing[language]}</p>}
+      <Briefing mission={mission} />
       <ObjectiveList goals={objectives} />
-      {context && <ContextDocument text={context[language]} />}
+      <ContextDocument mission={mission} />
     </Panel>
   )
 }

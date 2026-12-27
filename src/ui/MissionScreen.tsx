@@ -5,6 +5,7 @@ import { numberInEra } from '../shared/mission/missions'
 import type { SpecialistKind } from '../shared/mission/schema'
 import { ABILITIES } from '../shared/world/commands'
 import { ActionBar } from './ActionBar'
+import { Briefing } from './Briefing'
 import { ConfirmMenu } from './ConfirmMenu'
 import { Debrief } from './Debrief'
 import { IntroOverlay } from './IntroOverlay'
@@ -125,7 +126,7 @@ export const MissionScreen = ({ play, onReplay, onQuit, onShow, players, extra, 
           ]}
         >
           <TextSizeButtons />
-          {!state.started && json.briefing && <p className="briefing">{json.briefing[language]}</p>}
+          {!state.started && <Briefing mission={json} />}
           {!state.started && <p className="hint">{texts.study}</p>}
           <SoundControls />
           <Rules open={state.started || json.rank === 0} />

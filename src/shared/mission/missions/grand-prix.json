@@ -13,8 +13,8 @@
     "en": "On the eve of the grand prix a team is hiding software in its engine that the rules forbid. The marksman deals with the circuit’s eyes; the others take the laptop, the steering wheel codes and the buried report."
   },
   "context": {
-    "fr": "Échanges radio, essais libres, voiture 7.\n\n« PILOTE : La voiture freine avant moi.\nSTAND : C’est normal.\nPILOTE : Elle a aussi tourné avant moi.\nSTAND : C’est normal.\nPILOTE : Elle vient de dire merci.\nSTAND : Rentre au stand, s’il te plaît. »\n\n« PILOTE : C’est toi ou c’est elle qui dit s’il te plaît ? »",
-    "en": "Team radio, free practice, car 7.\n\n“DRIVER: The car is braking before I do.\nPIT: That’s normal.\nDRIVER: It also turned before I did.\nPIT: That’s normal.\nDRIVER: It just said thank you.\nPIT: Come back to the pits, please.”\n\n“DRIVER: Is that you or the car saying please?”"
+    "fr": "Échanges radio, essais libres, voiture 7.\n\n« PILOTE : [Annoyed, over the radio.] La voiture freine avant moi.\nSTAND : [Calm and professional.] C’est normal.\nPILOTE : [Worried, over the radio.] Elle a aussi tourné avant moi.\nSTAND : [Calm and professional.] C’est normal.\nPILOTE : [Alarmed, over the radio.] Elle vient de dire merci.\nSTAND : [Hesitant, over the radio.] Rentre au stand, s’il te plaît. »\n\n« PILOTE : [Unsettled, over the radio.] C’est toi ou c’est elle qui dit s’il te plaît ? »",
+    "en": "Team radio, free practice, car 7.\n\n“DRIVER: [Annoyed, over the radio.] The car is braking before I do.\nPIT: [Calm and professional.] That’s normal.\nDRIVER: [Worried, over the radio.] It also turned before I did.\nPIT: [Calm and professional.] That’s normal.\nDRIVER: [Alarmed, over the radio.] It just said thank you.\nPIT: [Hesitant, over the radio.] Come back to the pits, please.”\n\n“DRIVER: [Unsettled, over the radio.] Is that you or the car saying please?”"
   },
   "par": 390,
   "team": [

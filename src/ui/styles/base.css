@@ -152,6 +152,22 @@ button:disabled {
   font: calc(17px * var(--text-size)) / 1.45 var(--typed);
   user-select: text;
 }
+.narration {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-top: 4px;
+  font: 14px / 1 var(--typed);
+}
+.narration .tool {
+  flex: none;
+  filter: none;
+}
+.narration input {
+  flex: 0 1 220px;
+  min-width: 0;
+  accent-color: var(--red);
+}
 .stamp {
   position: absolute;
   top: 20px;

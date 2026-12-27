@@ -3,6 +3,7 @@ import { medalsWon } from '../game/medalBox'
 import { language, texts } from '../i18n/texts'
 import { numberInEra } from '../shared/mission/missions'
 import type { MissionJson, SpecialistKind } from '../shared/mission/schema'
+import { Briefing } from './Briefing'
 import { ContextDocument } from './ContextDocument'
 import { Danger } from './Danger'
 import { ExtraPicker } from './ExtraPicker'
@@ -20,7 +21,7 @@ interface Props {
 }
 
 export const Dossier = ({ mission, extra, onExtra, children }: Props) => {
-  const { rank, name, era, light, briefing, context, team, guards, vehicles, par, objectives } = mission
+  const { rank, name, era, light, team, guards, vehicles, par, objectives } = mission
   const won = medalsWon(mission.id)
   const watch = guards.reduce((sum, { followers }) => sum + 1 + followers, 0) + vehicles.reduce((sum, { crew }) => sum + crew.length, 0)
   return (
@@ -35,7 +36,7 @@ export const Dossier = ({ mission, extra, onExtra, children }: Props) => {
       </figure>
       <TextSizeButtons />
       <div className="details">
-        {briefing && <p className="briefing">{briefing[language]}</p>}
+        <Briefing mission={mission} />
         <ObjectiveList goals={objectives} />
         <p className="facts">
           <Danger rank={rank} /> {texts.guards(watch)} · {texts.timeToBeat(par)}
@@ -44,7 +45,7 @@ export const Dossier = ({ mission, extra, onExtra, children }: Props) => {
         <ExtraPicker mission={mission} chosen={extra} hint={texts.extraHint} onChoose={onExtra} />
         {won && <Medals earned={won} />}
       </div>
-      {context && <ContextDocument text={context[language]} />}
+      <ContextDocument mission={mission} />
       <div className="orders">{children}</div>
     </article>
   )

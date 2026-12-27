@@ -9,11 +9,13 @@ let dir: string
 beforeEach(() => {
   dir = mkdtempSync(join(tmpdir(), 'united-freedom-shadows-'))
   mkdirSync(join(dir, 'models'))
-  for (const file of ['index.html', 'models/van.glb', 'version.json', 'sw.js']) writeFileSync(join(dir, file), file)
+  mkdirSync(join(dir, 'sounds/narration'), { recursive: true })
+  for (const file of ['index.html', 'models/van.glb', 'sounds/narration/bank.mp3', 'version.json', 'sw.js'])
+    writeFileSync(join(dir, file), file)
 })
 afterEach(() => rmSync(dir, { recursive: true }))
 
-test('every file is kept but the version online and the worker itself', () => {
+test('every file is kept but the narrations, the version online and the worker itself', () => {
   expect(filesToKeep(dir)).toEqual(['index.html', 'models/van.glb'])
 })
 

@@ -6,12 +6,14 @@ import type { Plugin } from 'vite'
 const TEMPLATE = new URL('./worker.js', import.meta.url)
 // `version.json` tells which release is online: a copy would hide a newer one.
 const NEVER_KEPT = ['version.json', 'sw.js']
+// Too heavy to be loaded by everyone before the first game.
+const ONLINE_ONLY = 'sounds/narration/'
 
 export const filesToKeep = (dir: string): string[] =>
   readdirSync(dir, { recursive: true, withFileTypes: true })
     .filter((entry) => entry.isFile() && !entry.name.startsWith('.'))
     .map((entry) => relative(dir, join(entry.parentPath, entry.name)).split(sep).join('/'))
-    .filter((file) => !NEVER_KEPT.includes(file))
+    .filter((file) => !NEVER_KEPT.includes(file) && !file.startsWith(ONLINE_ONLY))
     .sort()
 
 export const workerFor = (dir: string, release: string): string => {
