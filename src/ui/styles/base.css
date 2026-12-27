@@ -163,10 +163,70 @@ button:disabled {
   flex: none;
   filter: none;
 }
-.narration input {
+.narration [role="status"] {
+  white-space: nowrap;
+}
+.waveform {
+  position: relative;
   flex: 0 1 220px;
   min-width: 0;
-  accent-color: var(--red);
+  height: 36px;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+.waveform.idle {
+  cursor: default;
+  opacity: 0.5;
+}
+.waveform:has(:focus-visible) {
+  outline: 2px solid var(--red);
+  outline-offset: 2px;
+}
+.waveform svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: currentColor;
+}
+.waveform rect {
+  opacity: 0.35;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition:
+    fill 0.25s,
+    opacity 0.25s;
+}
+.waveform .played {
+  fill: var(--red);
+  opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .waveform .voiced {
+    animation: voiced 0.28s ease-in-out infinite alternate;
+  }
+  .waveform .voiced:nth-child(3n + 1) {
+    animation-duration: 0.36s;
+  }
+  .waveform .voiced:nth-child(3n + 2) {
+    animation-duration: 0.22s;
+  }
+}
+@keyframes voiced {
+  from {
+    transform: scaleY(0.6);
+  }
+  to {
+    transform: scaleY(1.35);
+  }
+}
+.waveform input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
 }
 .stamp {
   position: absolute;
