@@ -182,8 +182,9 @@ export class Play {
     this.mission = compile(json)
     this.driver = driver ?? new LocalDriver(this.mission)
     this.guide = this.driver instanceof LessonDriver ? this.driver : null
-    this.paused = !this.driver.shared && !this.guide
-    this.started = this.driver.shared || !!this.guide || this.world.time > 0
+    const running = this.driver.shared || !!this.guide || !!this.driver.replayed
+    this.paused = !running
+    this.started = running || this.world.time > 0
     this.selected = Math.max(
       0,
       this.world.specialists.findIndex(({ kind }) => this.driver.owns(kind)),
@@ -922,7 +923,7 @@ export class Play {
     if (this.retargeting && this.chosenStep?.state !== 'ready') this.disarm()
     const next = this.describe()
     if (JSON.stringify(next) === JSON.stringify(this.state)) return
-    if (!this.guide && next.outcome === 'won' && this.state.outcome !== 'won') {
+    if (!this.guide && !this.driver.replayed && next.outcome === 'won' && this.state.outcome !== 'won') {
       keepMedals(this.mission.id, next.summary!.medals)
       // The host counts a shared game, once for all its players.
       if (!this.driver.shared) countWon(this.json)
