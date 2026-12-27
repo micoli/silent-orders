@@ -20,13 +20,16 @@ const subscribe = (listener: () => void) => {
 // The address this entry was opened from, absent for the one the player arrived on.
 const openedFrom = (): string | undefined => history.state?.from
 
+const narrowed = () => !!history.state?.narrowed
+const isNarrowed = (route: Route) => route.screen === 'operations' && !!route.unfinished
+
 export const open = (route: Route) => {
-  history.pushState({ from: location.href }, '', urlOf(route, location.href))
+  history.pushState({ from: location.href, narrowed: isNarrowed(route) }, '', urlOf(route, location.href))
   changed()
 }
 
 export const swap = (route: Route) => {
-  history.replaceState(history.state, '', urlOf(route, location.href))
+  history.replaceState({ ...history.state, narrowed: isNarrowed(route) }, '', urlOf(route, location.href))
   changed()
 }
 
@@ -48,8 +51,9 @@ export const welcome = () => {
 
 export const useRoute = (): Route => {
   const href = useSyncExternalStore(subscribe, () => location.href)
+  const kept = useSyncExternalStore(subscribe, narrowed)
   return useMemo(() => {
     const url = new URL(href)
-    return parseRoute(url.hash, url.search)
-  }, [href])
+    return parseRoute(url.hash, url.search, kept)
+  }, [href, kept])
 }

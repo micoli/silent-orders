@@ -13,11 +13,12 @@ const UNFINISHED = 'unfinished'
 
 const eraOf = (mission: string | undefined) => (mission ? missionById(mission)?.era : undefined)
 
-export const parseRoute = (hash: string, search: string): Route => {
+// `narrowed` is the filter of an entry whose address names a mission, and so does not say it.
+export const parseRoute = (hash: string, search: string, narrowed = false): Route => {
   const [screen, ...parts] = hash.replace(/^#\/?/, '').split('/')
   const mission = parts.find((part) => missionById(part))
   const era = ERAS.find((each) => parts.includes(each))
-  const unfinished = parts.includes(UNFINISHED) || undefined
+  const unfinished = parts.includes(UNFINISHED) || (!!mission && narrowed) || undefined
   if (screen === 'news' || screen === 'progress' || screen === 'together') return { screen }
   if (screen === 'operations') return { screen, era: era ?? eraOf(mission) ?? ERAS[0], unfinished, mission }
   if ((screen === 'play' || screen === 'lesson') && mission) return { screen, mission }
@@ -30,7 +31,7 @@ const hashOf = (route: Route) => {
   if (route.screen === 'title') return ''
   const mission = 'mission' in route ? route.mission : undefined
   const era = 'era' in route ? route.era : eraOf(mission)
-  const filter = 'unfinished' in route && route.unfinished ? UNFINISHED : undefined
+  const filter = !mission && 'unfinished' in route && route.unfinished ? UNFINISHED : undefined
   return `#/${[route.screen, era, filter, mission].filter(Boolean).join('/')}`
 }
 
