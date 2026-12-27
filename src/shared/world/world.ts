@@ -14,12 +14,14 @@ import {
   canFollow,
   emptyPlan,
   isAhead,
+  isFinished,
   isLadenAfter,
   isStep,
   MAX_STEPS,
   mayFell,
   type Plan,
   planFromPrepared,
+  renewed,
   type Step,
   startable,
   stepsOf,
@@ -267,9 +269,10 @@ export class World {
 
   // Adds a step to the plan, at the end unless told after which item.
   prepare(kind: SpecialistKind, command: Command, after: number | null = null): boolean {
-    const ahead = stepsOf(this.plan, kind).filter(isAhead)
+    const current = isFinished(this.plan) ? renewed(this.plan) : this.plan
+    const ahead = stepsOf(current, kind).filter(isAhead)
     if (ahead.length >= MAX_STEPS) return false
-    const plan = withStep(this.plan, kind, command, after)
+    const plan = withStep(current, kind, command, after)
     if (!this.isSensible(plan, this.plan.nextId)) return false
     this.plan = plan
     return true
@@ -307,9 +310,22 @@ export class World {
   }
 
   launch(): boolean {
-    if (this.outcome !== 'playing' || this.plan.running || !this.plan.items.some(isStep)) return false
+    if (this.outcome !== 'playing' || this.plan.running || !stepsOf(this.plan).some(isAhead)) return false
     this.plan = { ...this.plan, running: true, failed: null }
     this.stepPlan()
+    return true
+  }
+
+  // Makes a finished plan ready to be launched again.
+  keepPlan(): boolean {
+    if (!isFinished(this.plan)) return false
+    this.plan = renewed(this.plan)
+    return true
+  }
+
+  discardPlan(): boolean {
+    if (!isFinished(this.plan)) return false
+    this.plan = without(this.plan, () => true)
     return true
   }
 
@@ -543,7 +559,7 @@ export class World {
       if (!this.isThere(kind, command) && !this.begin(kind, command)) return this.failPlan(id)
       this.plan = withState(this.plan, id, 'underway')
     }
-    if (!stepsOf(this.plan).some(isAhead)) this.plan = without(this.plan, () => true)
+    if (!stepsOf(this.plan).some(isAhead)) this.plan = { ...this.plan, running: false }
   }
 
   private isThere(kind: SpecialistKind, command: Command): boolean {

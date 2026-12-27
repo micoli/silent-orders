@@ -31,6 +31,8 @@ export const actionSchema = z.discriminatedUnion('do', [
   z.strictObject({ do: z.literal('unmeet'), rendezvous: planItem }),
   z.strictObject({ do: z.literal('launch') }),
   z.strictObject({ do: z.literal('stop') }),
+  z.strictObject({ do: z.literal('keep') }),
+  z.strictObject({ do: z.literal('discard') }),
   z.strictObject({ do: z.literal('save') }),
   z.strictObject({ do: z.literal('load'), save }),
   z.strictObject({ do: z.literal('rename'), save, name: z.string().max(NAME_LENGTH) }),

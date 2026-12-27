@@ -40,6 +40,11 @@ export const PlanPanel = ({ play, state, objectives }: Props) => {
           {texts.stepFailed(names[plan.failed.kind], plan.failed.number)}
         </p>
       )}
+      {plan.finished && (
+        <p className="plan-finished" role="status">
+          {texts.planFinished}
+        </p>
+      )}
       <div className="plan-grid" ref={grid}>
         {rows.map(({ kind, index, mine }, row) => {
           const isSelected = index === selected

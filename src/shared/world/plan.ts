@@ -36,6 +36,15 @@ export const stepsOf = ({ items }: Pick<Plan, 'items'>, kind?: SpecialistKind): 
 
 export const isAhead = ({ state }: Step): boolean => state !== 'done'
 
+// Carried out to its end, and waiting for the players to keep it or not.
+export const isFinished = (plan: Plan): boolean => !plan.running && plan.items.some(isStep) && !stepsOf(plan).some(isAhead)
+
+// Ready to be launched again, from its first step.
+export const renewed = (plan: Plan): Plan => ({
+  ...plan,
+  items: plan.items.map((item): PlanItem => (isStep(item) ? { ...item, state: 'ready' } : item)),
+})
+
 // Saves made before plans had several steps.
 export const planFromPrepared = (prepared: Partial<Record<SpecialistKind, Command>> = {}): Plan => {
   const items = Object.entries(prepared).map(([kind, command], id): Step => ({ id, kind: kind as SpecialistKind, command, state: 'ready' }))

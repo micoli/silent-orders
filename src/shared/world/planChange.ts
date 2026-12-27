@@ -13,6 +13,9 @@ export type PlanChange =
   | { do: 'unmeet'; rendezvous: number }
   | { do: 'launch' }
   | { do: 'stop' }
+  // Once the plan is finished.
+  | { do: 'keep' }
+  | { do: 'discard' }
 
 // `mine` are the specialists of whoever asks. Returns whether it can be done.
 export const changePlan = (world: World, change: PlanChange, mine: SpecialistKind[]): boolean => {
@@ -35,5 +38,9 @@ export const changePlan = (world: World, change: PlanChange, mine: SpecialistKin
     case 'stop':
       world.stop()
       return true
+    case 'keep':
+      return world.keepPlan()
+    case 'discard':
+      return world.discardPlan()
   }
 }

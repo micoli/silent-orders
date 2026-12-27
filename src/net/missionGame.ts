@@ -146,6 +146,8 @@ export class MissionGame implements HostGame<GameProtocol> {
       case 'unmeet':
       case 'launch':
       case 'stop':
+      case 'keep':
+      case 'discard':
         if (this.world)
           changePlan(
             this.world,

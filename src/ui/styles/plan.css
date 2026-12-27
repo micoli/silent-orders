@@ -14,6 +14,10 @@
   background: var(--red);
   font-weight: 700;
 }
+.plan-finished {
+  margin-bottom: 8px;
+  font-weight: 700;
+}
 .plan-grid {
   display: grid;
   grid-template-columns: max-content;
@@ -229,7 +233,8 @@
     /* Beside the levels. */
     margin-right: 88px;
   }
-  .plan-failed {
+  .plan-failed,
+  .plan-finished {
     width: 100%;
     margin: 0;
   }

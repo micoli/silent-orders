@@ -10,7 +10,7 @@ import { ABILITIES, type Ability, abilitiesOf, type Command, type Target, type U
 import type { Guard } from '../shared/world/guard'
 import { type Medal, medalsOf } from '../shared/world/medals'
 import type { Candidate } from '../shared/world/orders'
-import { isAhead, isStep, type Step, stepsOf } from '../shared/world/plan'
+import { isAhead, isFinished, isStep, type Step, stepsOf } from '../shared/world/plan'
 import { isFull, lastNamed, type SaveOutline } from '../shared/world/saveTree'
 import type { Specialist, Uniform } from '../shared/world/specialist'
 import type { Outcome, World } from '../shared/world/world'
@@ -59,6 +59,8 @@ export interface PlanState {
       }
   )[]
   running: boolean
+  // Carried out to its end: the players keep it or not.
+  finished: boolean
   // The item the player chose, which the next step goes after.
   chosen: number | null
   // Whether the next tap gives the chosen step another target.
@@ -287,6 +289,7 @@ export class Play {
 
   togglePlanning(): void {
     this.planning = !this.planning
+    if (this.planning) this.driver.request({ do: 'keep' })
     this.chosen = null
     this.disarm()
     this.refresh()
@@ -300,6 +303,16 @@ export class Play {
     this.refresh()
   }
 
+  keepPlan(): void {
+    this.driver.request({ do: 'keep' })
+    this.refresh()
+  }
+
+  discardPlan(): void {
+    this.driver.request({ do: 'discard' })
+    this.refresh()
+  }
+
   stopPlan(): void {
     this.driver.request({ do: 'stop' })
     this.refresh()
@@ -308,6 +321,8 @@ export class Play {
   // Selects a step or a rendezvous of the plan and shows where it takes place; null to go on from the end.
   chooseItem(id: number | null): void {
     this.disarm()
+    // Changing a finished plan is keeping it.
+    this.driver.request({ do: 'keep' })
     this.planning = true
     this.chosen = id === this.chosen ? null : id
     const planned = this.routes.stepsOf(this.world).find(({ step }) => step.id === this.chosen)
@@ -804,6 +819,7 @@ export class Play {
         return { id, kind, action: command.do, running, on, state, wrong: id === plan.failed || hopeless.includes(id) }
       }),
       running: plan.running,
+      finished: isFinished(plan),
       chosen: this.chosen,
       retargeting: this.retargeting,
       failed: failed ? { kind: failed.kind, number: stepsOf(plan, failed.kind).indexOf(failed) + 1 } : null,

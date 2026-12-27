@@ -11,6 +11,14 @@ export const PlanTools = ({ play, state }: { play: Play; state: PlayState }) => 
   const editable = !!step && step.state === 'ready' && isMine(step.kind)
   const removable = editable || (!!chosen && !step)
   const canMeet = chosen ? !!step : 'kind' in (plan.items.at(-1) ?? {})
+  if (plan.finished) {
+    return (
+      <div className="plan-tools">
+        <PlanTool icon="confirm" label={texts.keepPlan} main onUse={() => play.keepPlan()} />
+        <PlanTool icon="forget" label={texts.remove} onUse={() => play.discardPlan()} />
+      </div>
+    )
+  }
   return (
     <div className="plan-tools">
       {planning && editable && step.action !== 'crawl' && step.action !== 'drop' && (

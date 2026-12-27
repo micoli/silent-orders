@@ -41,7 +41,7 @@ describe('a plan under way', () => {
     run(world, 4)
     expect(world.guards[0]!.condition).toBe('stunned')
     expect(spyOf(world).y).toBeCloseTo(12)
-    expect(world.plan).toMatchObject({ items: [], running: false, failed: null })
+    expect(world.plan).toMatchObject({ items: [{ state: 'done' }, { state: 'done' }], running: false, failed: null })
   })
 
   it('carries out the steps of a specialist one after the other', () => {
@@ -155,6 +155,47 @@ describe('a plan under way', () => {
     plan(world, 'spy', walk(5, 12))
     run(world, 6)
     expect(spyOf(world).y).toBeCloseTo(12)
+  })
+})
+
+describe('a finished plan', () => {
+  const finished = () => {
+    const world = fieldOf(nobody)
+    plan(world, 'spy', walk(5, 8), walk(3, 8))
+    world.launch()
+    run(world, 5)
+    expect(world.plan.running).toBe(false)
+    return world
+  }
+
+  it('can be kept, to be launched again', () => {
+    const world = finished()
+    expect(world.launch()).toBe(false)
+    expect(world.keepPlan()).toBe(true)
+    expect(stepsOf(world.plan).map(({ state }) => state)).toEqual(['ready', 'ready'])
+    expect(world.launch()).toBe(true)
+    run(world, 1)
+    expect(spyOf(world).x).toBeGreaterThan(3.5)
+  })
+
+  it('can be discarded', () => {
+    const world = finished()
+    expect(world.discardPlan()).toBe(true)
+    expect(world.plan.items).toEqual([])
+  })
+
+  it('is kept when a step is added to it', () => {
+    const world = finished()
+    plan(world, 'spy', walk(3, 12))
+    expect(stepsOf(world.plan).map(({ state }) => state)).toEqual(['ready', 'ready', 'ready'])
+  })
+
+  it('is neither kept nor discarded before its end', () => {
+    const world = fieldOf(nobody)
+    plan(world, 'spy', walk(5, 8))
+    world.launch()
+    expect(world.keepPlan()).toBe(false)
+    expect(world.discardPlan()).toBe(false)
   })
 })
 
