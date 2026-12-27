@@ -16,6 +16,18 @@
     "fr": "Chanson de berger, notée en 1951 par une institutrice.\n\nElle raconte cinq hommes descendus de la montagne « avec des cailloux dans les poches et du feu dans les cailloux ». Le chien ne les a pas aboyés, « car ils sentaient le thym ».\n\nÀ la fin, le berger compte ses chèvres et trouve le compte juste. Il compte les avions et trouve le compte meilleur.",
     "en": "A shepherd’s song, taken down in 1951 by a schoolteacher.\n\nIt tells of five men who came down the mountain “with stones in their pockets and fire in the stones”. The dog did not bark at them, “for they smelled of thyme”.\n\nAt the end the shepherd counts his goats and finds the number right. He counts the aeroplanes and finds the number better."
   },
+  "references": [
+    {
+      "article": {
+        "fr": "Opération Albumen",
+        "en": "Operation Albumen"
+      },
+      "note": {
+        "fr": "A inspiré la mission : les raids de commandos sur les aérodromes de Crète. Celui d’Héraklion eut lieu en juin 1942, d’autres suivirent en juillet 1943.",
+        "en": "Inspired the mission: commando raids on the airfields of Crete. Heraklion was hit in June 1942, and others followed in July 1943."
+      }
+    }
+  ],
   "par": 360,
   "team": [
     { "specialist": "marksman", "start": { "level": 0, "x": 3, "y": 40 } },

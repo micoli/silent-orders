@@ -14,6 +14,28 @@
     "fr": "Souvenir d’un ancien assistant de l’observatoire.\n\n« Nous mesurions les typhons. Chaque soir, nous hissions un signal pour que les pêcheurs rentrent. C’était un beau métier : on regardait le ciel pour que personne ne meure. »\n\n« Ils se servent des mêmes instruments, des mêmes tables, de mon propre crayon. Vent, plafond, visibilité, et les bombardiers décollent. Rapportez-moi les relevés, si vous pouvez. Je voudrais que les derniers chiffres de ce carnet servent encore à prévenir des gens. »",
     "en": "Recollection of a former observatory assistant.\n\n“We used to measure typhoons. Every evening we hoisted a signal so the fishermen would come home. It was a fine trade: we watched the sky so that nobody would die.”\n\n“They use the same instruments, the same tables, my own pencil. Wind, ceiling, visibility, and the bombers take off. Bring me back the readings if you can. I would like the last figures in that book to be used, once more, to warn people.”"
   },
+  "references": [
+    {
+      "article": {
+        "fr": "Observatoire de Hong Kong",
+        "en": "Hong Kong Observatory"
+      },
+      "note": {
+        "fr": "Le vrai service météorologique de la ville. L’usage militaire fait dans la mission est imaginé.",
+        "en": "The real weather service of the city. Its military use in the mission is imagined."
+      }
+    },
+    {
+      "article": {
+        "fr": "Occupation japonaise de Hong Kong",
+        "en": "Japanese occupation of Hong Kong"
+      },
+      "note": {
+        "fr": "La ville sous occupation, à partir du 25 décembre 1941.",
+        "en": "The city under occupation, from 25 December 1941."
+      }
+    }
+  ],
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 33.5 } },
     { "specialist": "sapper", "start": { "level": 0, "x": 2, "y": 35 } }

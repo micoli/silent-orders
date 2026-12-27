@@ -16,6 +16,27 @@
     "fr": "Note d’un employé de banque, évacué avec les caisses.\n\n« Nous avons quitté l’Europe avec quatre cents caisses marquées “archives”. Dans le train, les soldats s’asseyaient dessus pour jouer aux cartes. Aucun n’a demandé pourquoi des archives cassaient les essieux. »\n\n« Elles sont maintenant au fond du fort. Le commandant a fait doubler la garde à la grande porte. Du côté nord, il m’a montré le mur en disant : “Trois siècles, monsieur.” J’ai regardé le mur. On voyait très bien les trois siècles, surtout dans les trous. »",
     "en": "Note by a bank clerk, evacuated with the crates.\n\n“We left Europe with four hundred crates marked ‘records’. On the train the soldiers sat on them to play cards. Not one of them asked why records should break an axle.”\n\n“They now lie deep inside the fort. The commandant has doubled the guard at the main gate. On the north side he showed me the wall and said: ‘Three centuries, sir.’ I looked at the wall. You could see all three centuries, mostly in the holes.”"
   },
+  "references": [
+    {
+      "article": {
+        "fr": "Évacuation de l'or de la Banque de France"
+      },
+      "note": {
+        "fr": "A inspiré la mission : en juin 1940, un convoi débarque plus de mille tonnes d’or à Dakar, dont de l’or belge et polonais.",
+        "en": "Inspired the mission: in June 1940 a convoy brought over a thousand tonnes of gold to Dakar, Belgian and Polish gold included."
+      }
+    },
+    {
+      "article": {
+        "fr": "Bataille de Dakar",
+        "en": "Battle of Dakar"
+      },
+      "note": {
+        "fr": "La tentative alliée de prendre le port, en septembre 1940.",
+        "en": "The Allied attempt to take the port, in September 1940."
+      }
+    }
+  ],
   "par": 120,
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 13 } },

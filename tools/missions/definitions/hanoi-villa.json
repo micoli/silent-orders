@@ -14,6 +14,28 @@
     "fr": "Lettre de la gouvernante à sa sœur, jamais postée.\n\n« Monsieur le conseiller reçoit encore ce soir. Il y aura du champagne, des discours, et des gens qui parlent de la famine en reprenant du dessert. Je sers, je souris, je compte les cuillères. »\n\n« Il monte à son coffre après chaque dîner, pour y ranger ce qu’on lui a glissé dans la poche. Il devrait plutôt faire tailler la glycine : elle entre par le balcon maintenant. Je le lui ai dit. Il m’a répondu qu’elle ne savait pas lire. »",
     "en": "Letter from the housekeeper to her sister, never posted.\n\n“The counsellor is entertaining again tonight. There will be champagne, speeches, and people discussing the famine over a second helping of dessert. I serve, I smile, I count the spoons.”\n\n“He goes up to his safe after every dinner to put away whatever was slipped into his pocket. He’d do better to have the wisteria cut: it’s coming in over the balcony now. I told him so. He said it couldn’t read.”"
   },
+  "references": [
+    {
+      "article": {
+        "fr": "Indochine française",
+        "en": "French Indochina in World War II"
+      },
+      "note": {
+        "fr": "Le contexte : une colonie administrée par Vichy, sous la présence des troupes japonaises.",
+        "en": "The background: a colony run by Vichy with Japanese troops on its soil."
+      }
+    },
+    {
+      "article": {
+        "fr": "Famine de 1944-1945 au Vietnam",
+        "en": "Vietnamese famine of 1944–1945"
+      },
+      "note": {
+        "fr": "La famine qui frappe le Tonkin peu après, à partir de la fin de 1944.",
+        "en": "The famine that struck Tonkin soon after, from late 1944."
+      }
+    }
+  ],
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 3 } },
     { "specialist": "spy", "start": { "level": 0, "x": 3, "y": 2 } }

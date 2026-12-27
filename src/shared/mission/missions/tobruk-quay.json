@@ -16,6 +16,28 @@
     "fr": "Message intercepté, chiffre faible, intendance de l’Afrikakorps.\n\n« À tous les échelons. Le carburant annoncé hier est arrivé aujourd’hui. Le carburant annoncé pour aujourd’hui arrivera cette nuit. En attendant, les équipages sont priés de ne plus chauffer leur café au moteur. »\n\nDans la marge, une main britannique a écrit au crayon : « Un char sans essence est une cabane très chère. Offrons-leur un village. »",
     "en": "Intercepted message, weak cipher, Afrika Korps supply corps.\n\n“To all units. The fuel announced yesterday arrived today. The fuel announced for today will arrive tonight. Until then, crews are requested to stop heating their coffee on the engine.”\n\nIn the margin, in pencil, in a British hand: “A tank without petrol is a very expensive shed. Let us give them a village.”"
   },
+  "references": [
+    {
+      "article": {
+        "fr": "Opération Agreement",
+        "en": "Operation Agreement"
+      },
+      "note": {
+        "fr": "Un vrai raid sur le port de Tobrouk, en septembre 1942.",
+        "en": "A real raid on Tobruk, in September 1942."
+      }
+    },
+    {
+      "article": {
+        "fr": "Campagne de la Méditerranée",
+        "en": "Battle of the Mediterranean"
+      },
+      "note": {
+        "fr": "La lutte pour les convois qui ravitaillaient l’Afrique du Nord.",
+        "en": "The struggle over the convoys that supplied North Africa."
+      }
+    }
+  ],
   "par": 240,
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 3, "y": 28 } },

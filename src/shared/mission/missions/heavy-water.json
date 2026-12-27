@@ -16,6 +16,28 @@
     "fr": "Récit d’un gardien de l’usine, recueilli par sa petite-fille.\n\n« La nuit, on entendait goutter. Une goutte par minute, dix-huit cuves. Mon grand-père disait que c’était l’horloge la plus chère du monde, et que personne ne voulait nous dire l’heure. »\n\n« Un soir, un homme en blanc m’a demandé où étaient les clés. Je lui ai montré le crochet. Puis je lui ai demandé de me laisser chercher mes lunettes : on n’en trouvait plus, en ce temps-là. Il les a cherchées avec moi. »",
     "en": "Story of a watchman at the plant, written down by his granddaughter.\n\n“At night you could hear it drip. One drop a minute, eighteen cells. My grandfather called it the dearest clock in the world, and nobody would tell us what time it was.”\n\n“One evening a man in white asked me where the keys were. I showed him the hook. Then I asked him to let me look for my glasses: you couldn’t get any in those days. He looked for them with me.”"
   },
+  "references": [
+    {
+      "article": {
+        "fr": "Bataille de l'eau lourde",
+        "en": "Norwegian heavy water sabotage"
+      },
+      "note": {
+        "fr": "A inspiré la mission : les opérations contre la production d’eau lourde en Norvège, dont celle de février 1943.",
+        "en": "Inspired the mission: the operations against heavy water in Norway, among them that of February 1943."
+      }
+    },
+    {
+      "article": {
+        "fr": "Vemork",
+        "en": "Vemork"
+      },
+      "note": {
+        "fr": "L’usine elle-même, devenue un musée.",
+        "en": "The plant itself, now a museum."
+      }
+    }
+  ],
   "par": 840,
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 3, "y": 40 } },

@@ -16,6 +16,38 @@
     "fr": "Page du registre de l’abbaye, tenu par le frère bibliothécaire.\n\n« Remis aux soldats : soixante-dix mille volumes. Reçu : une signature illisible. Compté les camions au départ, puis compté ceux que l’on nous a dit avoir vus arriver. Il en manque deux. Nous avons prié pour les chauffeurs et relevé les plaques. »\n\n« Caché dans le pain du soir : le plan de la clôture. Le Seigneur n’a pas dit de ne pas aider. »",
     "en": "Page from the abbey register, kept by the brother librarian.\n\n“Handed to the soldiers: seventy thousand volumes. Received: one illegible signature. Counted the lorries as they left, then counted those we are told arrived. Two are missing. We prayed for the drivers and wrote down the number plates.”\n\n“Hidden in the evening bread: the plan of the enclosure. The Lord never said not to help.”"
   },
+  "references": [
+    {
+      "article": {
+        "fr": "Bataille de Monte Cassino",
+        "en": "Battle of Monte Cassino"
+      },
+      "note": {
+        "fr": "A inspiré la mission : à l’automne 1943, des camions emportent la bibliothèque et les tableaux, dont des Titien.",
+        "en": "Inspired the mission: in the autumn of 1943 trucks took away the library and the paintings, Titians among them."
+      }
+    },
+    {
+      "article": {
+        "fr": "Mont Cassin",
+        "en": "Monte Cassino"
+      },
+      "note": {
+        "fr": "L’abbaye, son histoire et ses trésors.",
+        "en": "The abbey, its history and its treasures."
+      }
+    },
+    {
+      "article": {
+        "fr": "Spoliation d'œuvres d'art par le régime nazi",
+        "en": "Nazi plunder"
+      },
+      "note": {
+        "fr": "Le pillage organisé des œuvres d’art en Europe.",
+        "en": "The organised looting of works of art across Europe."
+      }
+    }
+  ],
   "par": 510,
   "team": [
     { "specialist": "spy", "start": { "level": 0, "x": 2.5, "y": 42 } },

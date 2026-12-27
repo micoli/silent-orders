@@ -14,6 +14,38 @@
     "fr": "Consignes aux conducteurs, copiées sur un carton.\n\n« Rouler portière ouverte. Ne jamais s’arrêter près d’un autre camion. Si la glace chante, accélérer. Si elle se tait, sauter. »\n\nAu dos, une écriture d’enfant : « Maman, merci pour les cent vingt-cinq grammes. J’en ai gardé un peu pour que tu le voies. »",
     "en": "Instructions to drivers, copied onto a piece of card.\n\n“Drive with the door open. Never stop beside another lorry. If the ice sings, speed up. If it goes quiet, jump.”\n\nOn the back, in a child’s hand: “Mama, thank you for the hundred and twenty-five grams. I kept a little so you could see it.”"
   },
+  "references": [
+    {
+      "article": {
+        "fr": "Route de la vie",
+        "en": "Road of Life"
+      },
+      "note": {
+        "fr": "A inspiré la mission : la route tracée sur la glace du lac Ladoga pour ravitailler Leningrad.",
+        "en": "Inspired the mission: the road over the ice of Lake Ladoga that supplied Leningrad."
+      }
+    },
+    {
+      "article": {
+        "fr": "Siège de Léningrad",
+        "en": "Siege of Leningrad"
+      },
+      "note": {
+        "fr": "D’où viennent les 125 grammes de pain de la pièce jointe.",
+        "en": "Where the 125 grams of bread in the enclosed document come from."
+      }
+    },
+    {
+      "article": {
+        "fr": "Opération Iskra",
+        "en": "Operation Iskra"
+      },
+      "note": {
+        "fr": "L’offensive qui perce l’encerclement en janvier 1943.",
+        "en": "The offensive that broke the encirclement in January 1943."
+      }
+    }
+  ],
   "team": [
     { "specialist": "marksman", "start": { "level": 0, "x": 2.5, "y": 38 } },
     { "specialist": "diver", "start": { "level": 0, "x": 4.5, "y": 39 } },

@@ -16,6 +16,28 @@
     "fr": "Télégramme chiffré, puis note manuscrite de l’officier du chiffre.\n\n« MINERAI DISPARU SUR LE TRAJET STOP QUANTITÉ FAIBLE STOP IMPORTANCE EXTRÊME STOP NE PAS DEMANDER POURQUOI STOP »\n\n« J’ai demandé pourquoi. On m’a fait asseoir, on a fermé la porte, et on m’a dit que c’était une pierre comme les autres. Trois hommes en civil m’ont ensuite fait répéter que c’était une pierre comme les autres. Je n’ai jamais eu aussi peur d’un caillou. »",
     "en": "Coded telegram, followed by a handwritten note from the cipher officer.\n\n“ORE MISSING IN TRANSIT STOP QUANTITY SMALL STOP IMPORTANCE EXTREME STOP DO NOT ASK WHY STOP”\n\n“I asked why. They sat me down, shut the door, and told me it was a stone like any other. Then three men in plain clothes had me repeat that it was a stone like any other. I have never been so frightened of a pebble.”"
   },
+  "references": [
+    {
+      "article": {
+        "fr": "Shinkolobwe",
+        "en": "Shinkolobwe"
+      },
+      "note": {
+        "fr": "A inspiré la mission : la mine du Katanga dont l’uranium a servi au projet Manhattan.",
+        "en": "Inspired the mission: the mine in Katanga whose uranium went to the Manhattan Project."
+      }
+    },
+    {
+      "article": {
+        "fr": "Projet Manhattan",
+        "en": "Manhattan Project"
+      },
+      "note": {
+        "fr": "Ce que le minerai « sans nom » devait permettre de construire.",
+        "en": "What the ore “nobody may name” was meant to build."
+      }
+    }
+  ],
   "par": 300,
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 32 } },

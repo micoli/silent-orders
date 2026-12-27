@@ -14,6 +14,28 @@
     "fr": "Programme du spectacle, tapé en un seul exemplaire.\n\n« Ce soir, “Le Fantôme du manoir”, comédie en trois actes. Le public est prié de rire très fort au deuxième acte, entre 21 h 10 et 21 h 25, que ce soit drôle ou non. »\n\n« Décors : cent quarante planches de lit. Terre des jardinières : gracieusement fournie par les jardiniers, qui en ont trop. »",
     "en": "Programme of the show, typed in a single copy.\n\n“Tonight, ‘The Ghost of the Manor’, a comedy in three acts. The audience is requested to laugh very loudly in the second act, between 21:10 and 21:25, whether or not it is funny.”\n\n“Scenery: one hundred and forty bed boards. Soil for the window boxes: kindly supplied by the gardeners, who have too much of it.”"
   },
+  "references": [
+    {
+      "article": {
+        "fr": "Stalag Luft III",
+        "en": "Stalag Luft III"
+      },
+      "note": {
+        "fr": "A inspiré la mission : un camp de Silésie avec un théâtre et des tunnels.",
+        "en": "Inspired the mission: a camp in Silesia with a theatre and tunnels."
+      }
+    },
+    {
+      "article": {
+        "fr": "Le Cheval de bois",
+        "en": "The Wooden Horse"
+      },
+      "note": {
+        "fr": "Le film tiré d’une évasion réussie du camp en 1943.",
+        "en": "The film of an escape from the camp in 1943."
+      }
+    }
+  ],
   "team": [
     { "specialist": "technician", "start": { "level": 0, "x": 3, "y": 45 } },
     { "specialist": "infiltrator", "start": { "level": 0, "x": 5, "y": 45 } },

@@ -16,6 +16,28 @@
     "fr": "Règlement affiché à l’intendance de Sfax, article premier.\n\n« En cas d’intrusion, la sentinelle sonne. Si la première sonnerie est en panne, elle sonne la deuxième. Si la deuxième est en panne, la troisième. La panne des trois sonneries n’est pas prévue. »\n\nAnnotation de l’adjudant : « Le mécanicien est en permission jusqu’à lundi. En son absence, il est interdit aux sonneries de tomber en panne. »",
     "en": "Regulations posted at the Sfax supply office, article one.\n\n“In case of intrusion the sentry rings the bell. If the first bell is out of order, he rings the second. If the second is out of order, the third. No provision is made for the failure of all three bells.”\n\nNote by the warrant officer: “The mechanic is on leave until Monday. In his absence the bells are forbidden to break down.”"
   },
+  "references": [
+    {
+      "article": {
+        "fr": "Sfax",
+        "en": "Sfax"
+      },
+      "note": {
+        "fr": "La ville de la mission, base de l’Axe jusqu’à sa prise par les Britanniques le 10 avril 1943.",
+        "en": "The city of the mission, an Axis base until the British took it on 10 April 1943."
+      }
+    },
+    {
+      "article": {
+        "fr": "Campagne de Tunisie",
+        "en": "Tunisian campaign"
+      },
+      "note": {
+        "fr": "La campagne en cours. L’intendance et ses sonneries sont inventées.",
+        "en": "The campaign under way. The supply office and its bells are made up."
+      }
+    }
+  ],
   "par": 150,
   "team": [
     { "specialist": "technician", "start": { "level": 0, "x": 2.5, "y": 2.5 } },

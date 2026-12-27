@@ -14,6 +14,28 @@
     "fr": "Rapport d’un guetteur côtier, transmis par pirogue puis par radio.\n\n« L’amiral voyage en gants blancs. Ses mécaniciens lavent l’avion chaque matin, et chaque matin la jungle le resalit. Les deux autres appareils peuvent bien rouiller, personne ne les regarde. »\n\n« Ils coupent les lianes au bord de la piste le lundi. Le jeudi, elles sont revenues. Mon guide dit que la forêt n’aime pas les lignes droites. Il dit aussi que l’amiral repart demain. »",
     "en": "Report from a coastwatcher, sent by canoe and then by radio.\n\n“The admiral travels in white gloves. His mechanics wash the aircraft every morning, and every morning the jungle dirties it again. The other two machines can rust for all anyone cares.”\n\n“They cut back the creepers along the strip on Mondays. By Thursday they’re back. My guide says the forest dislikes straight lines. He also says the admiral leaves tomorrow.”"
   },
+  "references": [
+    {
+      "article": {
+        "fr": "Opération Vengeance",
+        "en": "Operation Vengeance"
+      },
+      "note": {
+        "fr": "L’amiral de la mission fait penser à Yamamoto, dont l’avion fut abattu le 18 avril 1943.",
+        "en": "The admiral of the mission recalls Yamamoto, whose aircraft was shot down on 18 April 1943."
+      }
+    },
+    {
+      "article": {
+        "fr": "Coastwatchers",
+        "en": "Coastwatchers"
+      },
+      "note": {
+        "fr": "Les guetteurs côtiers, comme l’auteur du rapport joint.",
+        "en": "The coast watchers, like the author of the enclosed report."
+      }
+    }
+  ],
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 34 } },
     { "specialist": "sapper", "start": { "level": 0, "x": 3.5, "y": 34.5 } }

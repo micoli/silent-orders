@@ -16,6 +16,27 @@
     "fr": "Récit de Wira, doyenne des pêcheurs, recueilli sur une île voisine.\n\n« Ils nous ont donné une heure pour partir. On a pris les filets, les vieux et les poules. L’idole, on l’a laissée : elle n’avait jamais quitté le temple, nous ne savions pas si elle supporterait la mer. »\n\n« La nuit, nous voyons les lampes au sud, là où entre le bateau qui nage sous l’eau. Au nord, les avions. Les enfants jouent à les compter. Je n’aime pas ce jeu. »\n\n« Nos malades grelottent, et notre quinine est restée là-bas. Allez-y avant le soleil. Et si vous voyez l’idole, dites-lui que nous n’avons pas déménagé. Nous attendons, c’est différent. »",
     "en": "Account of Wira, eldest of the fisherfolk, given on a neighbouring island.\n\n“They gave us an hour to leave. We took the nets, the old people and the hens. We left the idol: she had never been out of the temple, and we didn’t know how she would take to the sea.”\n\n“At night we see the lamps to the south, where the boat that swims underwater goes in. To the north, the aeroplanes. The children make a game of counting them. I don’t like that game.”\n\n“Our sick are shivering, and our quinine is over there. Go before the sun. And if you see the idol, tell her we haven’t moved away. We are waiting, which is different.”"
   },
+  "references": [
+    {
+      "article": {
+        "fr": "Occupation japonaise des Indes néerlandaises",
+        "en": "Japanese occupation of the Dutch East Indies"
+      },
+      "note": {
+        "fr": "La région et l’époque de la mission. L’île est inventée.",
+        "en": "The region and period of the mission. The island is made up."
+      }
+    },
+    {
+      "article": {
+        "en": "Operation Jaywick"
+      },
+      "note": {
+        "fr": "Un vrai raid par la mer dans la région : en septembre 1943, des commandos coulent des navires dans le port de Singapour.",
+        "en": "A real raid by sea in the region: in September 1943 commandos sank ships in Singapore harbour."
+      }
+    }
+  ],
   "par": 630,
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 1.5, "y": 22 } },

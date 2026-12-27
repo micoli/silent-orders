@@ -11,6 +11,28 @@
     "fr": "Notes d’un éclaireur, prises à plat ventre, face à Tobrouk.\n\n« 6 h. Deux citernes, au nord et au sud. Rien entre elles et moi, qu’un scorpion avec qui j’ai conclu un accord. 11 h. Les blindés viennent boire, un par un, comme du bétail. J’en ai compté trente avant que la sueur ne brouille mes chiffres. »\n\n« 16 h. Ils ont confiance dans le vide. Ils disent que personne ne traverse un endroit pareil en plein jour. C’est raisonnable. Je n’ai vu personne non plus, et cela fait dix heures que je suis là. »",
     "en": "A scout’s notes, taken flat on his stomach facing Tobruk.\n\n“0600. Two tanks, north and south. Nothing between them and me but a scorpion, with whom I have come to terms. 1100. The armour comes to drink, one by one, like cattle. I counted thirty before the sweat blurred my figures.”\n\n“1600. They put their trust in emptiness. They say nobody would cross a place like this in broad daylight. That is reasonable. I haven’t seen anybody either, and I’ve been here ten hours.”"
   },
+  "references": [
+    {
+      "article": {
+        "fr": "Opération Agreement",
+        "en": "Operation Agreement"
+      },
+      "note": {
+        "fr": "Le raid allié sur Tobrouk, en septembre 1942.",
+        "en": "The Allied raid on Tobruk, in September 1942."
+      }
+    },
+    {
+      "article": {
+        "fr": "Long Range Desert Group",
+        "en": "Long Range Desert Group"
+      },
+      "note": {
+        "fr": "Les patrouilles de reconnaissance britanniques, spécialistes de ces traversées du désert.",
+        "en": "The British reconnaissance patrols that made such desert crossings their trade."
+      }
+    }
+  ],
   "levels": [
     {
       "floors": [],

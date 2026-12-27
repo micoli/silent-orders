@@ -14,6 +14,28 @@
     "fr": "Interrogatoire d’un déserteur du génie, au sud de Gabès.\n\n« — [Stern interrogator.] Combien de mines ?\n— [Exhausted, bitter.] J’ai arrêté de compter à onze mille. Après, on compte les camarades.\n— [Stern.] Qui connaît les passages ?\n— [Bitter, darkly amused.] Personne. Même nous, on suit le plan. Sans le plan, le capitaine n’irait pas pisser. »\n\n« [Tired and sincere.] Le plan est au bunker de commandement, dans un tiroir. Le tiroir coince, il faut le soulever un peu. Je vous le dis parce que je n’ai plus envie que quelqu’un marche là-dedans. »",
     "en": "Questioning of a deserter from the engineers, south of Gabès.\n\n“— [Stern interrogator.] How many mines?\n— [Exhausted, bitter.] I stopped counting at eleven thousand. After that you count your mates.\n— [Stern.] Who knows the lanes?\n— [Bitter, darkly amused.] Nobody. Even we follow the plan. Without the plan the captain wouldn’t go for a piss.”\n\n“[Tired and sincere.] The plan’s in the command bunker, in a drawer. The drawer sticks, you have to lift it a little. I’m telling you because I don’t want anybody else walking in there.”"
   },
+  "references": [
+    {
+      "article": {
+        "fr": "Opération Pugilist",
+        "en": "Battle of the Mareth Line"
+      },
+      "note": {
+        "fr": "A inspiré la mission : l’assaut de la 8e armée britannique, en mars 1943.",
+        "en": "Inspired the mission: the assault of the British Eighth Army, in March 1943."
+      }
+    },
+    {
+      "article": {
+        "fr": "Ligne Mareth",
+        "en": "Mareth Line"
+      },
+      "note": {
+        "fr": "Les fortifications elles-mêmes, construites par la France avant la guerre.",
+        "en": "The fortifications themselves, built by France before the war."
+      }
+    }
+  ],
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 31 } },
     { "specialist": "sapper", "start": { "level": 0, "x": 3.5, "y": 31.5 } }

@@ -16,6 +16,38 @@
     "fr": "Message d’un passeur de la Vistule, appris par cœur et récité à Varsovie.\n\n« Le pont est vieux, il parle. Chaque planche a sa note, et la sentinelle les connaît toutes. Mon cousin a voulu passer de nuit, en chaussettes. Il a fait onze pas. »\n\n« L’homme du pont ne boit pas, ne fume pas, ne s’assoit pas. Mais il ne regarde que le pont. La berge d’en face, il l’a rayée du monde. Trouvez quelqu’un qui sache tirer de loin, et qui sache attendre. »",
     "en": "Message from a Vistula ferryman, learnt by heart and recited in Warsaw.\n\n“The bridge is old and it talks. Every plank has its own note, and the sentry knows them all. My cousin tried it one night in his socks. He got eleven steps.”\n\n“The man on the bridge doesn’t drink, doesn’t smoke, doesn’t sit. But the bridge is all he looks at. The far bank has dropped off his map of the world. Find someone who can shoot from a long way off, and who can wait.”"
   },
+  "references": [
+    {
+      "article": {
+        "fr": "Armia Krajowa",
+        "en": "Home Army"
+      },
+      "note": {
+        "fr": "La principale armée clandestine de la Pologne occupée.",
+        "en": "The main underground army of occupied Poland."
+      }
+    },
+    {
+      "article": {
+        "fr": "Cichociemni",
+        "en": "Silent Unseen"
+      },
+      "note": {
+        "fr": "Les parachutistes polonais formés en Grande-Bretagne pour agir dans leur pays occupé.",
+        "en": "The Polish paratroopers trained in Britain to operate in their occupied country."
+      }
+    },
+    {
+      "article": {
+        "fr": "Biuro Szyfrów",
+        "en": "Cipher Bureau (Poland)"
+      },
+      "note": {
+        "fr": "Le service polonais du chiffre, écho du carnet de la mission.",
+        "en": "The Polish cipher service, an echo of the code book in the mission."
+      }
+    }
+  ],
   "par": 120,
   "team": [
     { "specialist": "marksman", "start": { "level": 0, "x": 3, "y": 20 } },

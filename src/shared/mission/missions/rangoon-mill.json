@@ -16,6 +16,28 @@
     "fr": "Chanson de travail, notée à Rangoun par un médecin.\n\n« Un sac pour le bateau, un sac pour le bateau, et pour ma fille la poussière du sac. » Les porteurs la chantent en birman ; les gardes battent la mesure du pied, sans comprendre.\n\n« Au marché, le riz est devenu une rumeur. On se dit qu’il y en a, on ne dit pas où. La machine tourne jour et nuit. Quand elle s’arrête une heure, toute la rue lève la tête et sourit. Ne brûlez rien. Arrêtez-la seulement assez longtemps pour que les sacs restent ici. »",
     "en": "Work song, noted down in Rangoon by a doctor.\n\n“One sack for the ship, one sack for the ship, and for my daughter the dust of the sack.” The porters sing it in Burmese; the guards tap their feet to it without understanding.\n\n“At the market, rice has become a rumour. People say there is some, they don’t say where. The machine runs day and night. When it stops for an hour the whole street looks up and smiles. Burn nothing. Only stop it long enough for the sacks to stay here.”"
   },
+  "references": [
+    {
+      "article": {
+        "fr": "Occupation japonaise de la Birmanie",
+        "en": "Japanese occupation of Burma"
+      },
+      "note": {
+        "fr": "Le contexte de la mission. La rizerie est inventée.",
+        "en": "The background of the mission. The rice mill is made up."
+      }
+    },
+    {
+      "article": {
+        "fr": "État de Birmanie",
+        "en": "State of Burma"
+      },
+      "note": {
+        "fr": "L’État satellite créé en 1943 par l’occupant.",
+        "en": "The puppet state set up by the occupier in 1943."
+      }
+    }
+  ],
   "par": 180,
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 21 } },

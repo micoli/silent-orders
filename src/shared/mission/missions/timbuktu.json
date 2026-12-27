@@ -16,6 +16,28 @@
     "fr": "Parole du gardien des manuscrits, rapportée par son petit-fils.\n\n« Mon aïeul a caché ces livres dans le sable quand sont venus les premiers conquérants. Son petit-fils les a cachés des suivants. Nous ne sommes pas des savants, nous sommes une famille qui sait creuser. »\n\n« L’homme qui les a pris porte des gants pour les toucher. Il dit qu’il les sauve. Il a déjà écrit les prix au crayon, sur la première page. Rapportez-les. Nous effacerons. »",
     "en": "Words of the keeper of the manuscripts, reported by his grandson.\n\n“My ancestor hid these books in the sand when the first conquerors came. His grandson hid them from the next. We are not scholars, we are a family that knows how to dig.”\n\n“The man who took them wears gloves to touch them. He says he is saving them. He has already pencilled the prices on the first page. Bring them back. We will rub them out.”"
   },
+  "references": [
+    {
+      "article": {
+        "fr": "Manuscrits de Tombouctou",
+        "en": "Timbuktu Manuscripts"
+      },
+      "note": {
+        "fr": "Les vrais manuscrits, transmis dans les familles de la ville. Le pilleur est inventé.",
+        "en": "The real manuscripts, handed down in the families of the city. The looter is made up."
+      }
+    },
+    {
+      "article": {
+        "fr": "Institut des hautes études et des recherches islamiques Ahmed-Baba",
+        "en": "Ahmed Baba Institute"
+      },
+      "note": {
+        "fr": "Le centre qui les conserve et les étudie, fondé en 1973.",
+        "en": "The centre that keeps and studies them, founded in 1973."
+      }
+    }
+  ],
   "par": 180,
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 29.5 } },

@@ -14,6 +14,37 @@
     "fr": "Transcription d’un échange radio, conservée sans commentaire.\n\n« LONDRES : Vous avez oublié votre contrôle de sécurité. Soyez plus prudent. »\n« RÉPONSE : Compris. Merci de nous le rappeler. »\n\nEn marge, à l’encre bleue, l’opératrice de garde a écrit : « Ce n’est pas lui. Il ne dit jamais merci. » La note est restée onze semaines dans une corbeille marquée “à classer”.",
     "en": "Transcript of a wireless exchange, filed without comment.\n\n“LONDON: You forgot your security check. Be more careful.”\n“REPLY: Understood. Thank you for the reminder.”\n\nIn the margin, in blue ink, the operator on duty wrote: “This is not him. He never says thank you.” The note spent eleven weeks in a tray marked ‘to be filed’."
   },
+  "references": [
+    {
+      "article": {
+        "en": "84 Avenue Foch"
+      },
+      "note": {
+        "fr": "Le lieu même de la mission : le siège parisien du SD, qui émettait de faux messages avec des postes alliés capturés.",
+        "en": "The very place of the mission: the Paris headquarters of the SD, which sent bogus messages on captured Allied sets."
+      }
+    },
+    {
+      "article": {
+        "fr": "Francis Suttill",
+        "en": "Francis Suttill"
+      },
+      "note": {
+        "fr": "Le chef du réseau Prosper, dont l’opérateur radio fut arrêté en juin 1943.",
+        "en": "The head of the Prosper network, whose wireless operator was arrested in June 1943."
+      }
+    },
+    {
+      "article": {
+        "fr": "Englandspiel",
+        "en": "Englandspiel"
+      },
+      "note": {
+        "fr": "La même ruse aux Pays-Bas : des radios capturées trompèrent Londres pendant des mois.",
+        "en": "The same trick in the Netherlands, where captured wireless sets fooled London for months."
+      }
+    }
+  ],
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 2.5, "y": 3 } },
     { "specialist": "spy", "start": { "level": 0, "x": 4.5, "y": 3 } },

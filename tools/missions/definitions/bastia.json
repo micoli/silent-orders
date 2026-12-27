@@ -14,6 +14,18 @@
     "fr": "Mot d’une épicière au chef du maquis, plié dans un fromage.\n\n« Le lieutenant m’achète des figues chaque matin et me dit où il va, pour faire la conversation. Aujourd’hui il va s’ennuyer à la gare. Demain il va s’ennuyer à la citadelle. »\n\n« Je lui ai vendu le fromage d’à côté. Mangez celui-ci avant de le lire, il est meilleur. »",
     "en": "Note from a grocer to the head of the maquis, folded inside a cheese.\n\n“The lieutenant buys figs from me every morning and tells me where he is going, to make conversation. Today he will be bored at the station. Tomorrow he will be bored at the citadel.”\n\n“I sold him the cheese next to this one. Eat this one before you read it, it is better.”"
   },
+  "references": [
+    {
+      "article": {
+        "fr": "Libération de la Corse",
+        "en": "Italian occupation of Corsica"
+      },
+      "note": {
+        "fr": "A inspiré la mission : le soulèvement et les combats de septembre 1943, à Bastia notamment.",
+        "en": "The background of the mission: the occupation of the island and its end in September 1943."
+      }
+    }
+  ],
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 3, "y": 44 } },
     { "specialist": "spy", "start": { "level": 0, "x": 5, "y": 45 } },
