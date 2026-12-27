@@ -11,6 +11,28 @@
     "fr": "Bavardage de la tour de contrôle, Hongrie, 1968.\n\n« — [Bored, teasing, over the radio.] Tour à hélicoptère du milieu, vous dormez ?\n— [Sleepy, defensive.] Négatif, on est en alerte.\n— [Dry and amused.] Je vois vos pieds qui dépassent de la porte.\n— [Deadpan.] Alerte allongée, tour. C’est réglementaire. »\n\n« Les trois équipages peuvent décoller en quatre minutes. En août, ils ont volé vers le nord, et l’on n’a plus beaucoup plaisanté à la radio pendant un mois. Hier, l’ordre est revenu de faire les pleins. La tour s’ennuie, elle raconte tout. Le registre aussi. »",
     "en": "Control tower chatter, Hungary, 1968.\n\n“— [Bored, teasing, over the radio.] Tower to middle helicopter, are you asleep?\n— [Sleepy, defensive.] Negative, we’re on alert.\n— [Dry and amused.] I can see your feet sticking out of the door.\n— [Deadpan.] Horizontal alert, tower. It’s in the manual.”\n\n“The three crews can be airborne in four minutes. In August they flew north, and for a month nobody joked much on the radio. Yesterday the order came to fill the tanks again. The tower is bored and tells everything. So does the log.”"
   },
+  "references": [
+    {
+      "article": {
+        "fr": "Groupement sud des forces armées soviétiques",
+        "en": "Southern Group of Forces"
+      },
+      "note": {
+        "fr": "Les forces soviétiques stationnées en Hongrie, auxquelles une telle base appartiendrait. La base elle-même est inventée.",
+        "en": "The Soviet forces stationed in Hungary, to which such a base would belong. The base itself is invented."
+      }
+    },
+    {
+      "article": {
+        "fr": "Invasion de la Tchécoslovaquie par le pacte de Varsovie",
+        "en": "Warsaw Pact invasion of Czechoslovakia"
+      },
+      "note": {
+        "fr": "Le vol « vers le nord » du mois d’août : dans la nuit du 20 au 21 août 1968, quatre pays du pacte envahissent leur voisin.",
+        "en": "The flight “north” in August: on the night of 20–21 August 1968, four countries of the Pact invaded their neighbour."
+      }
+    }
+  ],
   "levels": [
     {
       "floors": [],

@@ -14,6 +14,38 @@
     "fr": "Souvenirs d’une fleuriste du Rossio.\n\n« Le restaurant fêtait son anniversaire et ne pouvait pas ouvrir, à cause de la révolution. Le patron nous a dit : emportez les fleurs. Un soldat m’a demandé une cigarette. Je n’avais que des œillets. »\n\n« Il l’a mis dans son fusil parce qu’il ne savait pas où le poser. Voilà. Les gens veulent toujours que ce soit plus compliqué. »",
     "en": "Memories of a flower seller from the Rossio.\n\n“The restaurant was celebrating its anniversary and couldn’t open, because of the revolution. The owner told us: take the flowers. A soldier asked me for a cigarette. All I had was carnations.”\n\n“He put it in his rifle because he didn’t know where else to put it. That’s all. People always want it to be more complicated.”"
   },
+  "references": [
+    {
+      "article": {
+        "fr": "Révolution des Œillets",
+        "en": "Carnation Revolution"
+      },
+      "note": {
+        "fr": "A inspiré la mission : le 25 avril 1974, une employée de restaurant offre des œillets aux soldats, qui en ornent leurs fusils.",
+        "en": "Inspired the mission: on 25 April 1974, a restaurant worker gave carnations to the soldiers, who put them in their guns."
+      }
+    },
+    {
+      "article": {
+        "fr": "Grândola, Vila Morena",
+        "en": "Grândola, Vila Morena"
+      },
+      "note": {
+        "fr": "La chanson de minuit vingt, diffusée à la radio comme signal du soulèvement.",
+        "en": "The song of twenty past midnight, played on the radio as the signal for the uprising."
+      }
+    },
+    {
+      "article": {
+        "fr": "Polícia internacional e de defesa do estado",
+        "en": "PIDE"
+      },
+      "note": {
+        "fr": "La police politique du régime, celle dont il faut sauver les fiches.",
+        "en": "The political police of the regime, whose files are to be saved."
+      }
+    }
+  ],
   "team": [
     { "specialist": "spy", "start": { "level": 0, "x": 3, "y": 3 } },
     { "specialist": "sapper", "start": { "level": 0, "x": 5, "y": 3 }, "supplies": { "grenades": 0 } }

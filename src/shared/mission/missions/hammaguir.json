@@ -16,6 +16,38 @@
     "fr": "Enregistrement du poste de tir, Sahara, 1965.\n\n« — [Procedural, over the radio.] Charge utile ?\n— [Straight-faced.] Un thermomètre et un baromètre.\n— [Procedural.] Masse ?\n— [Straight-faced.] Deux cent dix kilos.\n— [Suspicious.] C’est un gros thermomètre.\n— [Amused, unperturbed.] C’est un gros désert. »\n\n« Rires, puis compte à rebours. Le reste de la bande a été effacé. Le journal de tir, lui, est tenu à la plume par un sergent-chef très scrupuleux, qui note tout, y compris les plaisanteries, et surtout les kilos. »",
     "en": "Recording from the firing post, Sahara, 1965.\n\n“— [Procedural, over the radio.] Payload?\n— [Straight-faced.] One thermometer and one barometer.\n— [Procedural.] Mass?\n— [Straight-faced.] Two hundred and ten kilos.\n— [Suspicious.] That’s a big thermometer.\n— [Amused, unperturbed.] It’s a big desert.”\n\n“Laughter, then countdown. The rest of the tape has been wiped. The firing log, however, is kept in ink by a most scrupulous staff sergeant, who writes down everything, jokes included, and kilos above all.”"
   },
+  "references": [
+    {
+      "article": {
+        "fr": "Hammaguir",
+        "en": "Hammaguir"
+      },
+      "note": {
+        "fr": "Le lieu de la mission : la base de lancement française du Sahara, en service de 1947 à 1967.",
+        "en": "The place of the mission: the French launch site in the Sahara, in use from 1947 to 1967."
+      }
+    },
+    {
+      "article": {
+        "fr": "Astérix (satellite)",
+        "en": "Astérix (satellite)"
+      },
+      "note": {
+        "fr": "Le premier satellite français, lancé de là le 26 novembre 1965.",
+        "en": "The first French satellite, launched from there on 26 November 1965."
+      }
+    },
+    {
+      "article": {
+        "fr": "Véronique (fusée)",
+        "en": "Véronique (rocket)"
+      },
+      "note": {
+        "fr": "Une vraie fusée-sonde française. Certaines emportaient bien plus qu’un thermomètre : des rats et des chats.",
+        "en": "A real French sounding rocket. Some carried much more than a thermometer: rats and cats."
+      }
+    }
+  ],
   "par": 210,
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 30 } },

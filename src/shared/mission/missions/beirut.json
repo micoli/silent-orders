@@ -16,6 +16,38 @@
     "fr": "Consignes du barman à son remplaçant.\n\n« Tabouret 3 : ne boit pas, demande un reçu. Tabouret 5 : boit, n’écoute plus. Tabouret 7 : fait semblant de boire, arrose la plante. Changer la plante tous les quinze jours. »\n\n« Si quelqu’un demande ce que tu as entendu, réponds : la mer. Si on insiste, fais payer la mer. »",
     "en": "Instructions from the barman to his stand-in.\n\n“Stool 3: doesn’t drink, asks for a receipt. Stool 5: drinks, has stopped listening. Stool 7: pretends to drink, waters the plant. Change the plant every fortnight.”\n\n“If anyone asks what you heard, say: the sea. If they insist, charge them for the sea.”"
   },
+  "references": [
+    {
+      "article": {
+        "fr": "Hôtel St. Georges (Beyrouth)",
+        "en": "St. Georges Hotel, Beirut"
+      },
+      "note": {
+        "fr": "A inspiré la mission : le vrai hôtel, dont le bar attirait les espions des deux camps. Il ferma en 1975.",
+        "en": "Inspired the mission: the real hotel, whose bar drew spies from both sides. It closed in 1975."
+      }
+    },
+    {
+      "article": {
+        "fr": "Kim Philby",
+        "en": "Kim Philby"
+      },
+      "note": {
+        "fr": "L’agent double britannique, un des habitués de ce bar.",
+        "en": "The British double agent, one of the regulars at that bar."
+      }
+    },
+    {
+      "article": {
+        "fr": "Guerre du Liban",
+        "en": "Lebanese Civil War"
+      },
+      "note": {
+        "fr": "La guerre qui éclate en 1975, un an après la mission.",
+        "en": "The war that broke out in 1975, a year after the mission."
+      }
+    }
+  ],
   "par": 420,
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 3, "y": 3 } },

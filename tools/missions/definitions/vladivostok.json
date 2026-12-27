@@ -14,6 +14,38 @@
     "fr": "Conversation de quai, notée par une contrôleuse du Transsibérien.\n\n« — [Suspicious.] Huit jours de train pour livrer un seul poisson ?\n— [Straight-faced.] Un très gros poisson.\n— [Puzzled.] Il ne sent rien.\n— [Straight-faced.] Il est très frais.\n— [Alarmed.] Il fait tic-tac.\n— [Nervous, forcing a smile.] Il est très, très frais. »\n\nElle a poinçonné le billet du poisson, deuxième classe, aller simple.",
     "en": "Platform conversation, noted by a conductress on the Trans-Siberian.\n\n“— [Suspicious.] Eight days on a train to deliver a single fish?\n— [Straight-faced.] A very big fish.\n— [Puzzled.] It doesn’t smell.\n— [Straight-faced.] It is very fresh.\n— [Alarmed.] It is ticking.\n— [Nervous, forcing a smile.] It is very, very fresh.”\n\nShe punched the fish’s ticket: second class, one way."
   },
+  "references": [
+    {
+      "article": {
+        "fr": "Transsibérien",
+        "en": "Trans-Siberian Railway"
+      },
+      "note": {
+        "fr": "La ligne de la mission : plus de neuf mille kilomètres et huit jours de voyage. Le wagon et son capteur sont inventés.",
+        "en": "The line of the mission: over nine thousand kilometres and eight days of travel. The wagon and its sensor are invented."
+      }
+    },
+    {
+      "article": {
+        "fr": "Vladivostok",
+        "en": "Vladivostok"
+      },
+      "note": {
+        "fr": "Le terminus, port militaire fermé aux étrangers à l’époque soviétique.",
+        "en": "The end of the line, a naval port closed to foreigners in Soviet times."
+      }
+    },
+    {
+      "article": {
+        "fr": "Opération Ivy Bells",
+        "en": "Operation Ivy Bells"
+      },
+      "note": {
+        "fr": "Un vrai appareil d’écoute dans la région : des Américains le posèrent sur un câble sous-marin soviétique, dans les années 1970.",
+        "en": "A real listening device in the region: Americans placed one on a Soviet undersea cable in the 1970s."
+      }
+    }
+  ],
   "team": [
     { "specialist": "diver", "start": { "level": 0, "x": 3, "y": 3 } },
     { "specialist": "marksman", "start": { "level": 0, "x": 3, "y": 5.5 } },

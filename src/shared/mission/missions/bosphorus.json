@@ -16,6 +16,28 @@
     "fr": "Carnet d’un pêcheur d’Üsküdar, dicté à sa fille.\n\n« L’étranger du yali me demande combien de bateaux gris cette nuit. Je réponds : sept. L’autre étranger, celui du café, me demande combien j’en ai annoncé au premier. Je réponds : sept aussi, mais plus cher. »\n\n« Le poisson, lui, ne demande rien. Il devient rare. »",
     "en": "Notebook of a fisherman from Üsküdar, dictated to his daughter.\n\n“The foreigner in the yali asks me how many grey ships tonight. I say: seven. The other foreigner, the one at the café, asks me how many I told the first one. I say: seven as well, but dearer.”\n\n“The fish ask nothing. They are getting scarce.”"
   },
+  "references": [
+    {
+      "article": {
+        "fr": "Convention de Montreux",
+        "en": "Montreux Convention Regarding the Regime of the Straits"
+      },
+      "note": {
+        "fr": "La règle du détroit : depuis 1936, un navire de guerre étranger doit annoncer son passage à la Turquie.",
+        "en": "The rule of the strait: since 1936, a foreign warship has had to announce its passage to Turkey."
+      }
+    },
+    {
+      "article": {
+        "fr": "Yalı",
+        "en": "Yalı"
+      },
+      "note": {
+        "fr": "Le décor de la mission : ces demeures bâties au bord de l’eau. L’attaché naval est inventé.",
+        "en": "The setting of the mission: these mansions built right on the water. The naval attaché is invented."
+      }
+    }
+  ],
   "par": 480,
   "team": [
     { "specialist": "technician", "start": { "level": 0, "x": 3, "y": 4 } },

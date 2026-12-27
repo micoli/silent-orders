@@ -14,6 +14,28 @@
     "fr": "Conversation entre deux rouleuses de cigares, Pinar del Río.\n\n« — [Curious.] Celui-ci est trop lourd.\n— [Curt, low.] Laisse-le.\n— [Curious, insisting.] Et celui-là a une bague de l’an dernier.\n— [Tense, hushed.] Je te dis de le laisser, Marisol. Il n’est pas fait pour être fumé. »\n\n« La boîte est posée au séchoir, au milieu de mille autres feuilles qui attendent. À midi, le chauffeur la prendra sans poser de questions. Un bon cigare se garde des années. Un message, lui, sèche en une matinée. »",
     "en": "Conversation between two cigar rollers, Pinar del Río.\n\n“— [Curious.] This one’s too heavy.\n— [Curt, low.] Leave it.\n— [Curious, insisting.] And that one’s got last year’s band on.\n— [Tense, hushed.] I said leave it, Marisol. It isn’t meant for smoking.”\n\n“The box is in the drying barn, among a thousand leaves all waiting their turn. At noon the driver will pick it up and ask no questions. A good cigar keeps for years. A message dries out in a morning.”"
   },
+  "references": [
+    {
+      "article": {
+        "fr": "Vuelta Abajo",
+        "en": "Vuelta Abajo"
+      },
+      "note": {
+        "fr": "Le terroir de la mission, à l’ouest de Cuba, réputé pour son tabac. Le courrier est inventé.",
+        "en": "The land of the mission, in the west of Cuba, known for its tobacco. The courier is invented."
+      }
+    },
+    {
+      "article": {
+        "fr": "Tentatives d'assassinat de Fidel Castro par la CIA",
+        "en": "CIA assassination attempts on Fidel Castro"
+      },
+      "note": {
+        "fr": "D’autres cigares à ne pas fumer : la CIA envisagea d’en empoisonner pour Castro.",
+        "en": "Other cigars not meant for smoking: the CIA considered poisoning some for Castro."
+      }
+    }
+  ],
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 1.5, "y": 25.5 } },
     { "specialist": "spy", "start": { "level": 0, "x": 2.5, "y": 26.3 } }

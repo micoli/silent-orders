@@ -16,6 +16,37 @@
     "fr": "Quatre voix, une même nuit d’octobre 1962.\n\nUn analyste, à Washington : « [Shaken, quiet.] J’ai agrandi la photo jusqu’à ne plus voir que du grain. Le président m’a demandé si j’étais sûr. J’ai dit oui. Je suis rentré chez moi, et j’ai regardé dormir mes enfants. »\n\nUn lieutenant, à San Cristóbal : « [Anxious, exhausted.] Les ordres de tir sont dans une enveloppe. L’enveloppe est dans un coffre. Le coffre est à deux mètres de mon lit. Je ne dors plus de ce côté-là. »\n\nNotre agent, sur sa dernière bande : « [Whispering, hurried.] Je cache ceci et je pars vers le moulin. Si l’on m’a pris, écoutez jusqu’au bout. Le bruit de fond, ce ne sont pas des grillons. »",
     "en": "Four voices, one night in October 1962.\n\nAn analyst, in Washington: “[Shaken, quiet.] I enlarged the photograph until there was nothing left but grain. The president asked me if I was sure. I said yes. I went home and watched my children sleep.”\n\nA lieutenant, at San Cristóbal: “[Anxious, exhausted.] The firing orders are in an envelope. The envelope is in a safe. The safe is two metres from my bed. I’ve stopped sleeping on that side.”\n\nOur agent, on his last tape: “[Whispering, hurried.] I’m hiding this and heading for the mill. If they have caught me, listen to the end. That noise in the background isn’t crickets.”"
   },
+  "references": [
+    {
+      "article": {
+        "fr": "Crise des missiles de Cuba",
+        "en": "Cuban Missile Crisis"
+      },
+      "note": {
+        "fr": "A inspiré la mission : treize jours d’octobre 1962. Des photos aériennes révèlent un site de missiles près de San Cristóbal.",
+        "en": "Inspired the mission: thirteen days of October 1962. Aerial photographs revealed a missile site near San Cristóbal."
+      }
+    },
+    {
+      "article": {
+        "en": "Thirteen Days (book)"
+      },
+      "note": {
+        "fr": "Le récit de la crise par Robert Kennedy, publié en 1969.",
+        "en": "Robert Kennedy’s account of the crisis, published in 1969."
+      }
+    },
+    {
+      "article": {
+        "fr": "Vassili Arkhipov",
+        "en": "Vasily Arkhipov"
+      },
+      "note": {
+        "fr": "L’officier soviétique qui refusa, à bord d’un sous-marin, le tir d’une torpille nucléaire.",
+        "en": "The Soviet officer who, aboard a submarine, refused to let a nuclear torpedo be fired."
+      }
+    }
+  ],
   "par": 630,
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 3 } },

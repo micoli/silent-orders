@@ -14,6 +14,38 @@
     "fr": "Rapport d’essai du bunker modèle 40, signé par son architecte.\n\n« Conformément à la demande du Guide, l’architecte s’est tenu à l’intérieur pendant le tir d’un char. Résultat : l’architecte est vivant. Remarque : l’architecte n’entend plus les félicitations. »\n\nUn berger, trente ans plus tard : « [Placid and amused.] Il y en a un dans mon pré. Les brebis y mettent bas. C’est un très bon bunker. »",
     "en": "Test report on the model 40 bunker, signed by its architect.\n\n“At the Leader’s request the architect stood inside while a tank opened fire. Result: the architect is alive. Remark: the architect can no longer hear the congratulations.”\n\nA shepherd, thirty years later: “[Placid and amused.] There’s one in my meadow. The ewes lamb in it. It’s a very good bunker.”"
   },
+  "references": [
+    {
+      "article": {
+        "fr": "Bunkers d'Albanie",
+        "en": "Bunkers in Albania"
+      },
+      "note": {
+        "fr": "A inspiré la mission : plus de 170 000 bunkers bâtis sous Enver Hoxha.",
+        "en": "Inspired the mission: more than 170,000 bunkers built under Enver Hoxha."
+      }
+    },
+    {
+      "article": {
+        "fr": "Rupture sino-albanaise",
+        "en": "Sino-Albanian split"
+      },
+      "note": {
+        "fr": "La brouille avec le dernier allié : la Chine rompt ses relations commerciales en 1978.",
+        "en": "The falling-out with the last ally: China broke off trade relations in 1978."
+      }
+    },
+    {
+      "article": {
+        "fr": "Armes de destruction massive en Albanie",
+        "en": "Albania and weapons of mass destruction"
+      },
+      "note": {
+        "fr": "Les bombes à gaz de la mission ont un écho réel : un stock d’armes chimiques, sans doute chinois, retrouvé dans un bunker en 2002.",
+        "en": "The gas bombs of the mission have a real echo: chemical weapons, probably Chinese, found in a bunker in 2002."
+      }
+    }
+  ],
   "team": [
     { "specialist": "sapper", "start": { "level": 0, "x": 3, "y": 40 } },
     { "specialist": "marksman", "start": { "level": 0, "x": 5, "y": 41 } },

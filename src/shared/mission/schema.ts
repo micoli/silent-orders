@@ -25,7 +25,7 @@ const spot = z.strictObject({ level: z.number().int().min(0), x: coordinate, y: 
 
 const text = z.strictObject({ fr: z.string().min(1), en: z.string().min(1) })
 
-// A Wikipedia article on a real event the mission recalls, by its exact title in each language that has one.
+// A Wikipedia article on the real history, or the work of fiction, the mission recalls, by its exact title in each language that has one.
 const reference = z.strictObject({
   article: z.union([text, text.pick({ fr: true }), text.pick({ en: true })]),
   // How the article relates to the mission.

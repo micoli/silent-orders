@@ -16,6 +16,38 @@
     "fr": "Lettres du colonel à sa femme, dans l’ordre où le fleuve les a rendues.\n\n« Première. Le poste est propre, les hommes sont braves. Je serai rentré pour Noël. Le fleuve est si large qu’on ne voit pas ce qu’on laisse sur l’autre rive. »\n\n« Quatrième. Ils m’ont offert un masque. Je crois qu’ils me l’ont offert. On m’appelle “mon roi” et j’ai cessé de corriger. L’ivoire est entré tout seul dans le registre. »\n\n« Dernière, sans date. Dis au ministère que je n’ai plus d’armée et que je n’en ai plus besoin. Un photographe est venu. Il a beaucoup regardé et peu parlé. Je lui ai gardé sa pellicule. Je voudrais savoir, avant qu’on la développe, à quoi je ressemble. »",
     "en": "The colonel’s letters to his wife, in the order the river gave them back.\n\n“The first. The post is clean, the men are good. I shall be home for Christmas. The river is so wide you can’t see what you leave on the other bank.”\n\n“The fourth. They gave me a mask. I believe they gave it to me. They call me ‘my king’ and I have stopped correcting them. The ivory got into the register all by itself.”\n\n“The last, undated. Tell the ministry I no longer have an army and no longer need one. A photographer came. He looked a great deal and said little. I have kept his film. I should like to know, before anyone develops it, what I look like.”"
   },
+  "references": [
+    {
+      "article": {
+        "fr": "Au cœur des ténèbres",
+        "en": "Heart of Darkness"
+      },
+      "note": {
+        "fr": "A inspiré la mission : dans le roman de Joseph Conrad, un marin remonte un fleuve africain à la recherche de Kurtz.",
+        "en": "Inspired the mission: in Joseph Conrad’s novella, a sailor goes up an African river in search of Kurtz."
+      }
+    },
+    {
+      "article": {
+        "fr": "Apocalypse Now",
+        "en": "Apocalypse Now"
+      },
+      "note": {
+        "fr": "Le film que Coppola en a tiré, transposé dans la guerre du Vietnam.",
+        "en": "The film Coppola drew from it, moved to the Vietnam War."
+      }
+    },
+    {
+      "article": {
+        "fr": "Rébellion Simba",
+        "en": "Simba rebellion"
+      },
+      "note": {
+        "fr": "L’histoire réelle du Congo en 1964 : une révolte qui prit une grande partie de l’est du pays.",
+        "en": "The real history of the Congo in 1964: a revolt that took much of the east of the country."
+      }
+    }
+  ],
   "par": 600,
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 55.5 } },

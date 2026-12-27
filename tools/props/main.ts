@@ -5,7 +5,7 @@ import { palette } from './kit.ts'
 import { triangleCount } from './mesh.ts'
 import { MODELS } from './models.ts'
 
-const TRIANGLE_BUDGET = 2000
+const TRIANGLE_BUDGET = 4000
 const outDir = resolve(import.meta.dirname, '../../public/models')
 const names = process.argv.slice(2)
 

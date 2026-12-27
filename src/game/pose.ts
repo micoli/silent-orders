@@ -82,10 +82,13 @@ const signOf = (side: Side) => (side === 'left' ? 1 : -1)
 const turned = ([x, y, z]: Angles) => new THREE.Quaternion().setFromEuler(new THREE.Euler(x, y, z, 'YXZ'))
 const at = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z)
 
+// No closer to the shoulder, which an elbow could not fold to.
+const NEAREST_HAND = 0.16
+
 // Bends an arm so that its hand gets to a point given from the waist, the elbow swung outwards by `out`.
 const reach = (side: Side, point: THREE.Vector3, out = 0.4) => {
   const gap = point.clone().sub(at(signOf(side) * SHOULDER.x, SHOULDER.y, 0))
-  const length = clamp(gap.length(), 0.12, UPPER_ARM + FOREARM - 0.002)
+  const length = clamp(gap.length(), NEAREST_HAND, UPPER_ARM + FOREARM - 0.002)
   const bend = PI - Math.acos((UPPER_ARM ** 2 + FOREARM ** 2 - length ** 2) / (2 * UPPER_ARM * FOREARM))
   const hand = at(0, -UPPER_ARM - FOREARM * cos(bend), FOREARM * sin(bend)).normalize()
   const towards = gap.normalize()
@@ -146,7 +149,7 @@ class Draft implements Pose {
     return this
   }
 
-  arm(side: Side, forward: number, bend: number, apart = 0.08): this {
+  arm(side: Side, forward: number, bend: number, apart = 0.1): this {
     return this.turn(`arm-${side}`, -forward, 0, signOf(side) * apart).turn(`forearm-${side}`, -bend)
   }
 
@@ -161,8 +164,8 @@ class Draft implements Pose {
 }
 
 const GAITS = {
-  walk: { swing: 0.42, lift: 0.75, knee: 0.1, lean: 0.05, arms: 0.45, bend: 0.3 },
-  run: { swing: 0.8, lift: 1.5, knee: 0.3, lean: 0.24, arms: 0.85, bend: 1.5 },
+  walk: { swing: 0.42, lift: 0.75, knee: 0.1, lean: 0.05, arms: 0.45, bend: 0.25, twist: 0.08, hips: 0.07 },
+  run: { swing: 0.8, lift: 1.5, knee: 0.3, lean: 0.24, arms: 0.85, bend: 1.45, twist: 0.16, hips: 0.11 },
 }
 const WEIGHT_BLUR = 0.03
 const SOFT = { crouch: 0.32, lean: 0.17 }
@@ -183,18 +186,22 @@ const step = (draft: Draft, { gait, phase, time, soft }: Motion): Draft => {
       .turn('head', -breath - (soft ? 0.08 : 0), sin(time * 0.45) * 0.3)
       .settle(0, WEIGHT_BLUR / 3)
   }
-  const { swing, lift, knee, lean } = GAITS[gait]
+  const { swing, lift, knee, lean, twist, hips } = GAITS[gait]
   for (const side of ['left', 'right'] as const) {
     const own = phase + (side === 'left' ? 0 : PI)
     const passing = max(0, cos(own)) ** 2
     const pushing = max(0, -sin(own) - 0.3) ** 2 / 0.7
-    draft.leg(side, sin(own) * swing + crouch + lean * 0.4, knee + crouch * 1.6 + lift * passing, { heel: pushing * 0.7 })
+    const striking = max(0, sin(own) - 0.4) ** 2 * 0.8
+    draft.leg(side, sin(own) * swing + crouch + lean * 0.4, knee + crouch * 1.6 + lift * passing, { heel: pushing * 0.7 - striking })
   }
-  const twist = sin(phase) * (gait === 'run' ? 0.2 : 0.1)
+  // The hip goes forward with its leg and the opposite shoulder with its arm, the head staying on the way ahead.
+  const pelvis = -sin(phase) * hips
+  const shoulders = sin(phase) * twist
+  draft.roll = pelvis
   const bow = lean + (soft ? SOFT.lean : 0)
   return draft
-    .turn('torso', bow, -twist, cos(phase) * 0.03)
-    .turn('head', -bow * 0.8, twist)
+    .turn('torso', bow, shoulders - pelvis, cos(phase) * 0.03)
+    .turn('head', -bow * 0.8, -shoulders)
     .settle(gait === 'run' ? cos(phase) ** 2 * 0.07 : 0, WEIGHT_BLUR)
 }
 
@@ -206,7 +213,12 @@ const swingArms = (draft: Draft, { gait, phase, time, soft }: Motion): Draft => 
   }
   const { arms, bend } = GAITS[gait]
   const more = soft ? 0.5 : 0
-  return draft.arm('left', -sin(phase) * arms, bend + more).arm('right', sin(phase) * arms, bend + more)
+  // The elbow folds as the hand comes forward.
+  for (const side of ['left', 'right'] as const) {
+    const forward = -sin(phase) * signOf(side)
+    draft.arm(side, forward * arms, bend + more + max(0, forward) ** 2 * 0.45)
+  }
+  return draft
 }
 
 type Gesture = (draft: Draft, amount: number, time: number) => Draft
@@ -216,7 +228,7 @@ const lookBack: Gesture = (draft, amount) => draft.add('torso', 0, amount * 0.25
 const stretch: Gesture = (draft, amount) => draft.add('torso', -amount * 0.16).add('head', -amount * 0.18)
 const checkWatch: Gesture = (draft, amount) => draft.bring('left', amount, 0.04, 0.3, 0.3, 0.9).add('head', amount * 0.4, amount * 0.12)
 const scratchNape: Gesture = (draft, amount, time) =>
-  draft.bring('right', amount, -0.09, 0.62 + sin(time * 14) * 0.015, -0.08, 1.2).add('head', amount * 0.22, amount * 0.12)
+  draft.bring('right', amount, -0.15, 0.69 + sin(time * 14) * 0.015, -0.035, -0.5).add('head', amount * 0.22, amount * 0.12)
 const wipeBrow: Gesture = (draft, amount, time) =>
   draft.bring('left', amount, 0.03 + sin(time * 4) * 0.05, 0.66, 0.25, 0.9).add('head', amount * 0.1)
 const heftRifle: Gesture = (draft, amount) => {
@@ -251,6 +263,8 @@ const fidget = (draft: Draft, { gait, armed, rest, seed, time }: Motion): Draft 
 }
 
 const aim = (draft: Draft, { armed }: Motion): Draft => {
+  // The barrel stays on its mark while the legs go.
+  draft.roll = 0
   draft.turn('head', 0.05, 0, armed === 'rifle' ? -0.12 : 0)
   if (armed === 'rifle') return draft.hold([-0.12, 0.5, 0.2], [0.02, 0, 1], 0.9)
   return draft.hand('right', -0.04, 0.47, 0.5).hand('left', -0.01, 0.43, 0.48)
@@ -467,3 +481,15 @@ export const poseOf = (motion: Motion): Pose => POSES[motion.stance](new Draft()
 
 // How much of a turn of the steps a cell walked takes, so that feet do not slide.
 export const PACE: Record<Gait, number> = { still: 0, walk: 4.9, run: 2.7 }
+
+// The body turned around the hips, and centred on where they lie.
+export const postureOf = ({ height, pitch, roll }: Pose) => ({
+  position: at(0, height - HIP * cos(pitch), -HIP * sin(pitch)),
+  turn: new THREE.Quaternion().setFromEuler(new THREE.Euler(pitch, roll, 0)),
+})
+
+export const GEAR = {
+  rifle: (stance: Stance) => stance !== 'carried' && stance !== 'drive',
+  pistol: (stance: Stance) => stance === 'aim',
+  knife: (stance: Stance) => stance === 'strike',
+}

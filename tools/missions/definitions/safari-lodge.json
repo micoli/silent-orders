@@ -14,6 +14,28 @@
     "fr": "Livre d’or du lodge, page arrachée.\n\n« Merveilleux séjour. Le buffle s’est bien défendu, le whisky moins. Notre hôte a signé trois contrats avant le petit déjeuner et raté deux antilopes après. Il vise mieux avec un stylo. »\n\n« Il range ses papiers sous le regard d’un lion empaillé. “Lui seul sait tout”, dit-il à chaque visiteur. Le lion a l’air consterné. On le serait à moins : j’ai lu par-dessus l’épaule du monsieur, et il y avait de quoi armer deux pays voisins, l’un contre l’autre. »",
     "en": "The lodge’s guest book, page torn out.\n\n“A marvellous stay. The buffalo put up a good fight, the whisky less so. Our host signed three contracts before breakfast and missed two antelope after it. He aims better with a pen.”\n\n“He keeps his papers under the gaze of a stuffed lion. ‘He’s the only one who knows everything,’ he tells every visitor. The lion looks appalled. One would be: I read over the gentleman’s shoulder, and there was enough there to arm two neighbouring countries against each other.”"
   },
+  "references": [
+    {
+      "article": {
+        "fr": "Déclaration unilatérale d'indépendance de la Rhodésie",
+        "en": "Rhodesia's Unilateral Declaration of Independence"
+      },
+      "note": {
+        "fr": "Pourquoi un marchand d’armes y a des clients : l’indépendance proclamée en novembre 1965 vaut au pays embargo et sanctions.",
+        "en": "Why an arms dealer finds customers there: independence, declared in November 1965, brought embargo and sanctions on the country."
+      }
+    },
+    {
+      "article": {
+        "fr": "Guerre du Bush de Rhodésie du Sud",
+        "en": "Rhodesian Bush War"
+      },
+      "note": {
+        "fr": "La guerre du pays, de 1964 à 1979. Le lodge et son hôte sont inventés.",
+        "en": "The war in the country, from 1964 to 1979. The lodge and its host are invented."
+      }
+    }
+  ],
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 31.5 } },
     { "specialist": "spy", "start": { "level": 0, "x": 3.5, "y": 32 } }

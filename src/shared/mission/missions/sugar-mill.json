@@ -16,6 +16,28 @@
     "fr": "Déclaration d’un coupeur de canne, Matanzas, 1960.\n\n« La canne parle quand il y a du vent. Mais depuis une semaine, elle fait bip. J’ai cru que c’était le soleil. Ma femme a cru que c’était le rhum. »\n\n« Le peseur de la sucrerie est devenu très généreux avec les heures de pause, et toujours du même côté du champ. La nuit suivante, un entrepôt brûle quelque part. Nous revenons couper demain. Avec des machettes et deux cents hommes, il ne restera plus beaucoup d’endroits où cacher quelque chose, ni quelqu’un. »",
     "en": "Statement of a cane cutter, Matanzas, 1960.\n\n“The cane talks when there’s a wind. But for a week now it’s been going beep. I thought it was the sun. My wife thought it was the rum.”\n\n“The weighing clerk at the mill has become very generous with our breaks, and always on the same side of the field. The night after, a warehouse burns down somewhere. We’re back to cut tomorrow. Two hundred men with machetes won’t leave many places to hide something in, or someone.”"
   },
+  "references": [
+    {
+      "article": {
+        "fr": "Rébellion de l'Escambray",
+        "en": "Escambray rebellion"
+      },
+      "note": {
+        "fr": "Une vraie lutte armée contre Castro à cette époque, soutenue en secret par la CIA.",
+        "en": "A real armed struggle against Castro in those years, secretly backed by the CIA."
+      }
+    },
+    {
+      "article": {
+        "fr": "Explosion de la Coubre",
+        "en": "La Coubre explosion"
+      },
+      "note": {
+        "fr": "L’explosion d’un cargo dans le port de La Havane, en mars 1960. Castro accusa les États-Unis de sabotage, ce qu’ils nièrent.",
+        "en": "The explosion of a freighter in Havana harbour in March 1960. Castro blamed American sabotage, which Washington denied."
+      }
+    }
+  ],
   "par": 180,
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 1.5, "y": 32 } },

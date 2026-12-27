@@ -16,6 +16,38 @@
     "fr": "Cassette remise à une paroisse de Santiago, 1974.\n\n« Je suis dactylo. Je tape des noms, une date, un lieu, puis je range. On m’a dit que c’étaient des transferts. Au bout de quelques semaines, j’ai compris qu’il n’y avait jamais de retour. »\n\n« Demain, le camion vient chercher les cartons pour le four. J’ai une fille. Je n’ai rien pu prendre, sauf ce que j’ai retenu. Le reste est là-bas, dans l’ordre alphabétique. Il y a des mères qui attendent devant la porte chaque matin, et je passe devant elles pour aller travailler. »",
     "en": "Cassette handed in to a parish in Santiago, 1974.\n\n“I’m a typist. I type names, a date, a place, and then I file them. They told me these were transfers. After a few weeks I understood that nobody was ever transferred back.”\n\n“Tomorrow the truck comes to take the boxes to the furnace. I have a daughter. I couldn’t take anything out except what I could remember. The rest is there, in alphabetical order. There are mothers waiting at the gate every morning, and I walk past them on my way to work.”"
   },
+  "references": [
+    {
+      "article": {
+        "fr": "Direction nationale du renseignement",
+        "en": "Directorate of National Intelligence"
+      },
+      "note": {
+        "fr": "La police secrète de Pinochet, responsable de centaines de disparitions.",
+        "en": "Pinochet’s secret police, responsible for hundreds of disappearances."
+      }
+    },
+    {
+      "article": {
+        "fr": "Vicaría de la Solidaridad",
+        "en": "Vicariate of Solidarity"
+      },
+      "note": {
+        "fr": "L’organisation de l’Église qui, à partir de 1976, aida les familles des disparus et réunit des preuves.",
+        "en": "The Church organisation that, from 1976, helped the families of the disappeared and gathered evidence."
+      }
+    },
+    {
+      "article": {
+        "fr": "Rapport Rettig",
+        "en": "Rettig Report"
+      },
+      "note": {
+        "fr": "Le rapport officiel de 1991 sur les morts et les disparus de la dictature.",
+        "en": "The official report of 1991 on the dead and the disappeared of the dictatorship."
+      }
+    }
+  ],
   "par": 120,
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 30 } },

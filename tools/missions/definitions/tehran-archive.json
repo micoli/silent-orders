@@ -14,6 +14,38 @@
     "fr": "Instructions de destruction d’urgence, annotées par un attaché.\n\n« Étape 1 : allumer l’incinérateur. » (En panne depuis mars.)\n« Étape 2 : utiliser le broyeur. » (Coupe en bandes. Les bandes se recollent.)\n« Étape 3 : disperser. » (Il n’y a pas de vent.)\n\n« Étape 4 : espérer. » Celle-ci n’est pas dans le manuel.",
     "en": "Emergency destruction instructions, annotated by an attaché.\n\n“Step 1: light the incinerator.” (Out of order since March.)\n“Step 2: use the shredder.” (Cuts into strips. Strips can be glued back.)\n“Step 3: scatter.” (There is no wind.)\n\n“Step 4: hope.” This one is not in the manual."
   },
+  "references": [
+    {
+      "article": {
+        "fr": "Crise des otages américains en Iran",
+        "en": "Iran hostage crisis"
+      },
+      "note": {
+        "fr": "A inspiré la mission : le 4 novembre 1979, l’incinérateur de l’ambassade tombe en panne et des tisserands recollent les bandes des broyeuses.",
+        "en": "Inspired the mission: on 4 November 1979, the furnace of the embassy failed, and carpet weavers later pieced the shredded strips together."
+      }
+    },
+    {
+      "article": {
+        "fr": "Subterfuge canadien",
+        "en": "Canadian Caper"
+      },
+      "note": {
+        "fr": "La fuite de six diplomates américains, cachés par le Canada, en janvier 1980.",
+        "en": "The escape of six American diplomats, hidden by Canada, in January 1980."
+      }
+    },
+    {
+      "article": {
+        "fr": "Argo (film)",
+        "en": "Argo (2012 film)"
+      },
+      "note": {
+        "fr": "Le film tiré de cette évasion, avec ses photos déchiquetées puis reconstituées.",
+        "en": "The film of that escape, with its shredded photographs pieced back together."
+      }
+    }
+  ],
   "team": [
     { "specialist": "spy", "start": { "level": 0, "x": 3, "y": 43 } },
     { "specialist": "technician", "start": { "level": 0, "x": 5, "y": 43 } },

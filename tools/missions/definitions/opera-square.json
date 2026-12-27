@@ -14,6 +14,38 @@
     "fr": "Lettre d’un souffleur de l’opéra de Prague, août 1968.\n\n« On ne joue plus. Les décors de Rusalka sont poussés contre le mur et les classeurs de la police ont pris leur place. J’ai lu une étiquette : ma rangée d’orchestre au complet, violons compris. »\n\n« Celui qui garde la porte a une vue superbe, la meilleure place de la maison. Il voit la fontaine, les trois rues, les pigeons. Mais il est éclairé comme un ténor. Et un ténor, monsieur, ne voit jamais la salle. »",
     "en": "Letter from a prompter at the Prague opera, August 1968.\n\n“We no longer perform. The sets for Rusalka have been pushed against the wall and the police filing cabinets have taken their place. I read one label: my entire orchestra, violins included.”\n\n“The man on the door has a superb view, the best seat in the house. He sees the fountain, the three streets, the pigeons. But he is lit like a tenor. And a tenor, sir, never sees the audience.”"
   },
+  "references": [
+    {
+      "article": {
+        "fr": "Invasion de la Tchécoslovaquie par le pacte de Varsovie",
+        "en": "Warsaw Pact invasion of Czechoslovakia"
+      },
+      "note": {
+        "fr": "Pourquoi on ne joue plus : l’invasion de la nuit du 20 au 21 août 1968.",
+        "en": "Why there are no more performances: the invasion on the night of 20–21 August 1968."
+      }
+    },
+    {
+      "article": {
+        "fr": "Opéra d'État de Prague",
+        "en": "State Opera (Prague)"
+      },
+      "note": {
+        "fr": "Un des vrais opéras de la ville, nommé à l’époque théâtre Smetana. Les archives cachées sont inventées.",
+        "en": "One of the real opera houses of the city, then called the Smetana Theatre. The hidden archives are invented."
+      }
+    },
+    {
+      "article": {
+        "fr": "Sûreté de l'État (Tchécoslovaquie)",
+        "en": "StB"
+      },
+      "note": {
+        "fr": "La police secrète tchécoslovaque, celle des fichiers de la mission.",
+        "en": "The Czechoslovak secret police, whose files the mission is after."
+      }
+    }
+  ],
   "team": [
     { "specialist": "marksman", "start": { "level": 0, "x": 4, "y": 28 } },
     { "specialist": "infiltrator", "start": { "level": 0, "x": 6.5, "y": 29 } }

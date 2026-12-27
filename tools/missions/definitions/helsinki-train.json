@@ -14,6 +14,27 @@
     "fr": "Déclaration de douane remplie par un voyageur.\n\n« Avez-vous des livres ? — Un. Interdit ? — Ennuyeux. Avez-vous des devises ? — Pas assez. Avez-vous quelque chose à déclarer ? — Oui, mais pas ici. »\n\nTampon : ACCEPTÉ. Sous le tampon, minuscule, l’écriture du douanier : « Bonne chance. »",
     "en": "Customs declaration completed by a traveller.\n\n“Are you carrying books? — One. Forbidden? — Boring. Are you carrying currency? — Not enough. Have you anything to declare? — Yes, but not here.”\n\nStamp: ACCEPTED. Under the stamp, tiny, in the customs officer’s hand: “Good luck.”"
   },
+  "references": [
+    {
+      "article": {
+        "en": "Vainikkala"
+      },
+      "note": {
+        "fr": "La vraie gare frontière finlandaise de la ligne vers la Russie, avec sa douane.",
+        "en": "The real Finnish border station on the line to Russia, with its customs."
+      }
+    },
+    {
+      "article": {
+        "fr": "Oleg Gordievsky",
+        "en": "Oleg Gordievsky"
+      },
+      "note": {
+        "fr": "Un vrai transfuge, la même année : en juillet 1985, le MI6 fait passer ce colonel du KGB en Finlande, en voiture.",
+        "en": "A real defector, the same year: in July 1985, MI6 took this KGB colonel into Finland by car."
+      }
+    }
+  ],
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 3, "y": 3 } },
     { "specialist": "technician", "start": { "level": 0, "x": 5, "y": 3 } },

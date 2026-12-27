@@ -19,7 +19,8 @@
     "missions:tune": "node tools/missions/tune.mjs",
     "missions:review": "node tools/missions/review.mjs",
     "missions:rank": "node tools/missions/rank.mjs",
-    "prepare": "git config core.hooksPath .githooks"
+    "prepare": "git config core.hooksPath .githooks",
+    "glb-viewer": "vite --config tools/glb-viewer/vite.config.ts"
   },
   "dependencies": {
     "@fontsource/barlow-condensed": "^5.3.1",
@@ -37,6 +38,7 @@
   "devDependencies": {
     "@biomejs/biome": "2.6.11",
     "@gltf-transform/core": "^4.5.1",
+    "@micoli/glb-viewer": "github:micoli/glb-viewer#v0.1.4",
     "@types/howler": "^2.2.13",
     "@types/node": "^24.19.4",
     "@types/react": "^19.3.3",

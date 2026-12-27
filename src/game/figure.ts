@@ -5,7 +5,7 @@ import type { Body } from '../shared/world/body'
 import { inEra } from './eras'
 import { Fading } from './fading'
 import { loadModel } from './models'
-import { HIP, JOINTS, type Joint, type Motion, mix, PACE, type Pose, poseOf, type Stance } from './pose'
+import { GEAR, HIP, JOINTS, type Joint, type Motion, mix, PACE, type Pose, poseOf, postureOf, type Stance } from './pose'
 
 const CARRIED = { height: 1.47, aside: 0.16 }
 const CLIMB_PACE = 5
@@ -178,16 +178,18 @@ export class Figure {
     mix(pose, left.pose, 1 - smooth(done))
   }
 
-  private show({ joints, height, pitch, roll, rifle }: Pose): void {
+  private show(pose: Pose): void {
+    const { joints, rifle } = pose
     for (const [joint, object] of this.joints) object.quaternion.copy(joints[joint])
     this.rifle?.position.copy(rifle.grip)
     this.rifle?.quaternion.copy(rifle.turn)
-    if (this.rifle) this.rifle.visible = this.stance !== 'carried' && this.stance !== 'drive'
-    if (this.pistol) this.pistol.visible = this.stance === 'aim'
-    if (this.knife) this.knife.visible = this.stance === 'strike'
-    // Turned around the hips, and centred on where they lie.
-    this.posture.rotation.set(pitch, roll, 0)
-    this.posture.position.set(this.stance === 'carried' ? CARRIED.aside : 0, height - HIP * Math.cos(pitch), -HIP * Math.sin(pitch))
+    if (this.rifle) this.rifle.visible = GEAR.rifle(this.stance)
+    if (this.pistol) this.pistol.visible = GEAR.pistol(this.stance)
+    if (this.knife) this.knife.visible = GEAR.knife(this.stance)
+    const { position, turn } = postureOf(pose)
+    this.posture.quaternion.copy(turn)
+    this.posture.position.copy(position)
+    if (this.stance === 'carried') this.posture.position.x = CARRIED.aside
   }
 
   // A guard out of sight, drawn where the team last saw them.

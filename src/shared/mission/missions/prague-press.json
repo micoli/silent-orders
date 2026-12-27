@@ -16,6 +16,38 @@
     "fr": "Petites annonces d’un journal clandestin.\n\n« Échange panneau de rue contre panneau de rue. Toutes directions acceptées, pourvu qu’elles soient fausses. »\n« Perdu : une colonne blindée, vue pour la dernière fois tournant autour de Kladno. Ne pas aider. »\n« Cours du soir : comment ne pas comprendre le russe, niveau avancé. »\n\nTirage : onze mille. Tous lus deux fois.",
     "en": "Classified advertisements from an underground newspaper.\n\n“Street sign offered in exchange for street sign. All directions welcome, so long as they are wrong.”\n“Lost: one armoured column, last seen going round and round Kladno. Do not help.”\n“Evening class: how not to understand Russian, advanced level.”\n\nPrint run: eleven thousand. Every copy read twice."
   },
+  "references": [
+    {
+      "article": {
+        "fr": "Invasion de la Tchécoslovaquie par le pacte de Varsovie",
+        "en": "Warsaw Pact invasion of Czechoslovakia"
+      },
+      "note": {
+        "fr": "A inspiré la mission : en août 1968, les habitants retirent vraiment les panneaux de rue et égarent les soldats.",
+        "en": "Inspired the mission: in August 1968, people really did take down street signs and send the soldiers the wrong way."
+      }
+    },
+    {
+      "article": {
+        "fr": "Český rozhlas",
+        "en": "Czech Radio"
+      },
+      "note": {
+        "fr": "Une autre voix que l’invasion ne fit pas taire : la radio continua d’émettre depuis d’autres lieux.",
+        "en": "Another voice the invasion did not silence: the radio went on broadcasting from other places."
+      }
+    },
+    {
+      "article": {
+        "fr": "Samizdat",
+        "en": "Samizdat"
+      },
+      "note": {
+        "fr": "La presse clandestine du bloc de l’Est, copiée et passée de main en main.",
+        "en": "The underground press of the Eastern Bloc, copied and passed from hand to hand."
+      }
+    }
+  ],
   "par": 540,
   "team": [
     { "specialist": "spy", "start": { "level": 0, "x": 3, "y": 3 } },

@@ -17,6 +17,38 @@
     "fr": "Lettre d’une laborantine de Novossibirsk, passée par une valise à double fond.\n\n« Dans l’aile ouverte, nous étudions le blé. Dans l’aile fermée, nous n’étudions rien, on nous l’a dit deux fois. Pourtant le rien consomme quarante litres d’azote par semaine et il lui faut des gants très épais. »\n\n« Une porte relie les deux ailes. Elle est condamnée, mais la serrure vient de chez nous : nous avons la même au placard à balais, et le concierge l’ouvre avec sa lime à ongles. À l’entrée principale, en revanche, ils ont mis des hommes. Les hommes, c’est plus sérieux. »",
     "en": "Letter from a lab assistant in Novosibirsk, sent out in a false-bottomed case.\n\n“In the open wing we study wheat. In the closed wing we study nothing, they have told us so twice. Yet the nothing gets through forty litres of nitrogen a week, and needs very thick gloves.”\n\n“A door joins the two wings. It is locked for good, but the lock is one of ours: there’s the same on the broom cupboard, and the caretaker opens it with his nail file. At the main entrance, on the other hand, they have put men. Men are more serious.”"
   },
+  "references": [
+    {
+      "article": {
+        "fr": "Biopreparat",
+        "en": "Biopreparat"
+      },
+      "note": {
+        "fr": "Une vraie façade civile, créée en 1974 pour cacher un immense programme d’armes biologiques.",
+        "en": "A real civilian front, created in 1974 to hide a vast biological weapons programme."
+      }
+    },
+    {
+      "article": {
+        "fr": "Centre national de recherche en virologie et biotechnologie VEKTOR",
+        "en": "State Research Center of Virology and Biotechnology VECTOR"
+      },
+      "note": {
+        "fr": "Un vrai laboratoire de virologie fondé en 1974 près de Novossibirsk. L’aile fermée de la mission est inventée.",
+        "en": "A real virology laboratory founded in 1974 near Novosibirsk. The closed wing of the mission is invented."
+      }
+    },
+    {
+      "article": {
+        "fr": "Akademgorodok",
+        "en": "Akademgorodok"
+      },
+      "note": {
+        "fr": "La cité des savants de Novossibirsk, fondée en 1957.",
+        "en": "The town of scientists at Novosibirsk, founded in 1957."
+      }
+    }
+  ],
   "team": [
     {
       "specialist": "technician",

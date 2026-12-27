@@ -14,6 +14,28 @@
     "fr": "Message du chef de gare, transmis par téléphone de campagne.\n\n« [Low and hurried, on the phone.] Les Affreux ont mis leurs pieds sur le sac de l’ONU et jouent aux dés dessus. Ils n’ont pas encore vu les cachets. L’un d’eux cherche de quoi rallumer son cigare : je ne suis pas tranquille. »\n\n« [Sly and hurried, on the phone.] J’ai trouvé une fuite à la chaudière. Il n’y a pas de fuite à la chaudière. Je peux la réparer pendant dix minutes, pas onze. Après, le train part, et avec lui tout ce que ces messieurs de New York ne voulaient pas dire tout haut. »",
     "en": "Message from the stationmaster, sent by field telephone.\n\n“[Low and hurried, on the phone.] The mercenaries have their boots up on the UN bag and are playing dice on it. They haven’t noticed the seals yet. One of them is looking for something to relight his cigar with, and I’m not easy in my mind.”\n\n“[Sly and hurried, on the phone.] I have found a leak in the boiler. There is no leak in the boiler. I can go on mending it for ten minutes, not eleven. Then the train leaves, and with it everything those gentlemen in New York preferred not to say out loud.”"
   },
+  "references": [
+    {
+      "article": {
+        "fr": "État du Katanga",
+        "en": "State of Katanga"
+      },
+      "note": {
+        "fr": "La province sécessionniste de la mission, défendue notamment par des mercenaires. Le wagon postal est inventé.",
+        "en": "The breakaway province of the mission, defended by mercenaries among others. The mail car is invented."
+      }
+    },
+    {
+      "article": {
+        "fr": "Siège de Jadotville",
+        "en": "Siege of Jadotville"
+      },
+      "note": {
+        "fr": "En septembre 1961, 156 Casques bleus irlandais encerclés y tiennent cinq jours contre les forces katangaises.",
+        "en": "In September 1961, 156 besieged Irish peacekeepers held out for five days against Katangese forces."
+      }
+    }
+  ],
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 3 } },
     { "specialist": "spy", "start": { "level": 0, "x": 3.5, "y": 2.5 } }

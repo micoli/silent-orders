@@ -16,6 +16,38 @@
     "fr": "Notes du médecin du palais, Kaboul, décembre 1979.\n\n« Le président ne mange plus que des œufs, parce qu’on ne peut rien mettre dans un œuf. Il a changé trois fois de cuisinier. Il fait confiance à ses gardes étrangers. Je n’ai pas eu le courage de lui dire qui les a envoyés. »\n\n« Il manque un flacon à la clinique. J’en ai signalé la perte à deux officiers. Le premier a pâli, le second a pris un air ennuyé. J’ai retenu le visage du second. »\n\n« Il neige. Les avions se posent toutes les trois minutes sur l’aérodrome, et l’on nous assure que ce sont des vivres. Chacun ici brûle quelque chose dans son poêle, et ce n’est pas du bois. »",
     "en": "Notes of the palace doctor, Kabul, December 1979.\n\n“The president eats nothing but eggs now, because you can’t put anything in an egg. He has changed cooks three times. He trusts his foreign guards. I haven’t had the courage to tell him who sent them.”\n\n“A phial is missing from the clinic. I reported it to two officers. The first went pale, the second looked bored. I have remembered the face of the second.”\n\n“It is snowing. Aircraft land at the airfield every three minutes, and we are assured it is food. Everybody here is burning something in the stove, and it isn’t wood.”"
   },
+  "references": [
+    {
+      "article": {
+        "fr": "Opération Chtorm-333",
+        "en": "Operation Storm-333"
+      },
+      "note": {
+        "fr": "A inspiré la mission : l’assaut soviétique du palais, le 27 décembre 1979.",
+        "en": "Inspired the mission: the Soviet assault on the palace, on 27 December 1979."
+      }
+    },
+    {
+      "article": {
+        "fr": "Hafizullah Amin",
+        "en": "Hafizullah Amin"
+      },
+      "note": {
+        "fr": "Le président de la mission : il survécut à un empoisonnement, soigné par des médecins soviétiques, avant d’être tué le soir même.",
+        "en": "The president of the mission: he survived a poisoning, treated by Soviet doctors, only to be killed that same evening."
+      }
+    },
+    {
+      "article": {
+        "fr": "Palais Tajbeg",
+        "en": "Tajbeg Palace"
+      },
+      "note": {
+        "fr": "Le palais lui-même, sur une colline de Kaboul.",
+        "en": "The palace itself, on a hill in Kabul."
+      }
+    }
+  ],
   "par": 900,
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 49.5 } },

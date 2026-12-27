@@ -14,6 +14,28 @@
     "fr": "Récit d’un berger de la vallée, au-dessus de Pisac.\n\n« Ils ont creusé là où mon grand-père m’interdisait de m’asseoir. Ils ont des lampes grandes comme la lune ; mes lamas ne dorment plus et moi non plus. »\n\n« J’ai vu le masque sortir de terre. Il souriait. Un homme l’a mis sur son visage pour faire rire les autres, et il a plu tout de suite, en juin. L’hélicoptère viendra dans l’heure. Remettez le visage à celui qui n’a plus que ça. »",
     "en": "Told by a shepherd in the valley above Pisac.\n\n“They dug where my grandfather forbade me to sit. They have lamps as big as the moon; my llamas no longer sleep and neither do I.”\n\n“I saw the mask come out of the ground. It was smiling. A man put it on to make the others laugh, and it rained straight away, in June. The helicopter will come within the hour. Give the face back to the one who has nothing else left.”"
   },
+  "references": [
+    {
+      "article": {
+        "fr": "Písac",
+        "en": "Písac"
+      },
+      "note": {
+        "fr": "Le lieu de la mission : un village de la vallée sacrée, sous ses terrasses et ses ruines incas.",
+        "en": "The place of the mission: a village of the Sacred Valley, below its Inca terraces and ruins."
+      }
+    },
+    {
+      "article": {
+        "fr": "Pillage archéologique",
+        "en": "Archaeological looting"
+      },
+      "note": {
+        "fr": "Le pillage des sites, bien réel, qui alimente le marché des antiquités. Le masque de la mission est inventé.",
+        "en": "The looting of sites, all too real, which feeds the antiquities market. The mask of the mission is invented."
+      }
+    }
+  ],
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 33.5 } },
     { "specialist": "sapper", "start": { "level": 0, "x": 3.5, "y": 34 } }
