@@ -9,6 +9,7 @@ import { type Body, heightOf } from '../shared/world/body'
 import { ABILITIES, type Ability, abilitiesOf, type Command, type Use } from '../shared/world/commands'
 import type { Guard } from '../shared/world/guard'
 import { type Medal, medalsOf } from '../shared/world/medals'
+import { isAhead, stepsOf } from '../shared/world/plan'
 import { isFull, lastNamed, type SaveOutline } from '../shared/world/saveTree'
 import type { Specialist, Uniform } from '../shared/world/specialist'
 import type { Outcome, World } from '../shared/world/world'
@@ -263,7 +264,9 @@ export class Play {
   }
 
   forget(): void {
-    this.driver.request({ do: 'prepare', kind: this.current.kind, command: null })
+    const { kind } = this.current
+    const last = stepsOf(this.world.plan, kind).at(-1)
+    if (last) this.driver.request({ do: 'forget', kind, step: last.id })
     this.refresh()
   }
 
@@ -388,7 +391,7 @@ export class Play {
   // Asks for it now, or keeps it for the plan.
   private perform(command: Command): boolean {
     const { kind } = this.current
-    const accepted = this.driver.request(this.planning ? { do: 'prepare', kind, command } : { do: 'order', kind, command })
+    const accepted = this.driver.request(this.planning ? { do: 'prepare', kind, command, after: null } : { do: 'order', kind, command })
     if (this.driver.owns(kind)) this.reply(accepted ? 'accept' : 'refuse')
     return accepted
   }
@@ -568,7 +571,7 @@ export class Play {
 
   // Where the prepared actions take place, for those that have a place.
   private planned(): (Point & { z: number })[] {
-    return Object.values(this.world.prepared).flatMap((command) => {
+    return stepsOf(this.world.plan).flatMap(({ command }) => {
       if (command.do === 'walk') return [this.highOf(command.to)]
       if (!('target' in command)) return []
       if ('at' in command.target) return [this.highOf(command.target.at)]
@@ -606,7 +609,7 @@ export class Play {
         uniform,
         waiting,
         exposure: Math.round(exposure * 10) / 10,
-        planned: world.prepared[kind]?.do ?? null,
+        planned: stepsOf(world.plan, kind).find(isAhead)?.command.do ?? null,
         mine: this.driver.owns(kind),
       })),
       selected: this.selected,

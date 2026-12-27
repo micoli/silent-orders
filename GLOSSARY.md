@@ -233,8 +233,16 @@ Said of a specialist out of health, whom a teammate can still revive for a short
 _Avoid_: Dead, knocked out
 
 **Plan**:
-A set of prepared actions, one per specialist at most, all launched at the same moment.
-_Avoid_: Queue, macro, shadow mode
+The steps prepared for one or more specialists, who all start their first one at the same moment.
+_Avoid_: Queue, macro, shadow mode, list
+
+**Step**:
+One action of a specialist in a plan, carried out after the one before it. A specialist has five at most.
+_Avoid_: Task, stage, order
+
+**Rendezvous**:
+A point of a plan that no specialist taking part goes past until all of them have reached it.
+_Avoid_: Sync, wait, barrier
 
 ### Sound
 

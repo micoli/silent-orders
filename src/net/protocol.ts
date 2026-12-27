@@ -12,6 +12,7 @@ export interface Arrival extends BaseArrival {
 
 const kind = z.enum(SPECIALISTS)
 const save = z.number().int()
+const planItem = z.number().int().min(0)
 
 // Whatever comes from another machine is checked before the host acts on it.
 export const actionSchema = z.discriminatedUnion('do', [
@@ -22,8 +23,14 @@ export const actionSchema = z.discriminatedUnion('do', [
   z.strictObject({ do: z.literal('claim'), kind }),
   z.strictObject({ do: z.literal('give'), kind, to: z.string().max(40).nullable() }),
   z.strictObject({ do: z.literal('order'), kind, command: commandSchema }),
-  z.strictObject({ do: z.literal('prepare'), kind, command: commandSchema.nullable() }),
+  z.strictObject({ do: z.literal('prepare'), kind, command: commandSchema, after: planItem.nullable() }),
+  z.strictObject({ do: z.literal('retarget'), kind, step: planItem, command: commandSchema }),
+  z.strictObject({ do: z.literal('forget'), kind, step: planItem }),
+  z.strictObject({ do: z.literal('forgetAll') }),
+  z.strictObject({ do: z.literal('meet'), after: planItem.nullable() }),
+  z.strictObject({ do: z.literal('unmeet'), rendezvous: planItem }),
   z.strictObject({ do: z.literal('launch') }),
+  z.strictObject({ do: z.literal('stop') }),
   z.strictObject({ do: z.literal('save') }),
   z.strictObject({ do: z.literal('load'), save }),
   z.strictObject({ do: z.literal('rename'), save, name: z.string().max(NAME_LENGTH) }),

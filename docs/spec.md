@@ -82,11 +82,21 @@ Kept in a single rules file and tuned by playing.
 
 Before a mission, the players may take along one specialist it does not call for, and only one. They start beside the team, with the usual supplies, and must be extracted like everyone else. Missions, medals and recorded games are designed for the team alone. Alone, the choice is made in the file of the mission and remembered on the device, and each team has a tree of saves of its own; together, the host chooses in the lobby. The demonstration always shows the team of the mission.
 
+## Plans
+
+- A plan holds up to five steps ahead for each specialist. All start their first step at the same moment, then each goes on at their own pace.
+- At a rendezvous, all the specialists of the plan wait for each other. Set after a step, it holds back everyone who has done as many steps as that one.
+- A step is refused while preparing only when it can never work out: a place nobody can stand on, an ability or supplies they lack. The rest is checked when the step starts. A step that lost what it relied on is shown in red.
+- Talking counts as done as soon as the guard listens; the spy goes on talking until their next step.
+- The first step to fail stops the whole plan ([ADR 0014](adr/0014-a-failed-step-stops-the-whole-plan.md)). What is under way comes to its end, and the steps left can be changed and launched again. An alert stops nothing by itself.
+- An order given to a specialist while the plan is under way takes them out of it, and nobody waits for them any more.
+- Alone, time stops while the plan is being prepared. Together it goes on.
+
 ## Playing together
 
 - The team shares everything it sees. The map is known from the start; guards are discovered within 16 cells, then stay in sight at any distance while nothing hides them; guards out of sight are still followed for 20 s, then show only their last known position, a plain blue figure which fades away in 4 s; bodies stay.
 - A specialist can be handed over during the mission, and taken over when its player disconnects.
-- A plan holds one prepared action per specialist, all launched together by any player. It works the same alone or together.
+- Each player prepares the steps of their own specialists. Everyone sees the whole plan, and anyone may add or remove a rendezvous, launch the plan and stop it.
 - Time never stops or slows when several players are in the mission. Alone, the game can be paused, and slows to 30% while aiming.
 - Saving is free. Any player can save and rename a save; only the host deletes one. Loading needs a majority of the players, so both when they are two: a player proposes a save, which is their vote, and a new proposal replaces the one before.
 

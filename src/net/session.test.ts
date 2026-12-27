@@ -106,6 +106,31 @@ describe('a shared game', () => {
     expect(alice.snap().world!.specialists.every(({ moving }) => !moving)).toBe(true)
   })
 
+  it('lets each player plan for their specialists, and anyone launch or stop', async () => {
+    const { alice, bob } = await started()
+    const world = () => alice.snap().world!
+    const [owned, other] = [bob, alice].map((peer) => {
+      const { owners, selfId } = peer.snap()
+      return world().specialists.find(({ kind }) => owners[kind] === selfId)!.kind
+    })
+    const crawl = { do: 'crawl' } as const
+    bob.act({ do: 'prepare', kind: other!, command: crawl, after: null })
+    await pass(0.2)
+    expect(world().plan.items).toEqual([])
+    bob.act({ do: 'prepare', kind: owned!, command: crawl, after: null })
+    alice.act({ do: 'prepare', kind: other!, command: crawl, after: null })
+    bob.act({ do: 'meet', after: null })
+    await pass(0.2)
+    expect(world().plan.items).toHaveLength(3)
+    bob.act({ do: 'forgetAll' })
+    await pass(0.2)
+    expect(world().plan.items).toMatchObject([{ kind: other }, { rendezvous: true }])
+    bob.act({ do: 'launch' })
+    await pass(0.3)
+    expect(world().specialists.find(({ kind }) => kind === other)!.crawling).toBe(true)
+    expect(world().specialists.find(({ kind }) => kind === owned)!.crawling).toBe(false)
+  })
+
   it('hands a specialist over', async () => {
     const { alice, bob } = await started()
     bob.act({ do: 'give', kind: 'spy', to: alice.snap().selfId })

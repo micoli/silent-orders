@@ -1,4 +1,5 @@
 import type { Mission } from '../shared/mission/compile'
+import { changePlan } from '../shared/world/planChange'
 import { TICK_SECONDS } from '../shared/world/rules'
 import {
   addAutomatic,
@@ -60,11 +61,6 @@ export class LocalDriver implements Driver {
     switch (request.do) {
       case 'order':
         return world.order(request.kind, request.command)
-      case 'prepare':
-        return world.prepare(request.kind, request.command)
-      case 'launch':
-        world.launch()
-        return true
       case 'save':
         return this.save()
       case 'load':
@@ -73,6 +69,12 @@ export class LocalDriver implements Driver {
         return this.keep(renameSave(this.tree, request.save, request.name))
       case 'remove':
         return this.keep(removeSave(this.tree, request.save))
+      default:
+        return changePlan(
+          world,
+          request,
+          world.specialists.map(({ kind }) => kind),
+        )
     }
   }
 

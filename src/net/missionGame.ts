@@ -4,6 +4,7 @@ import { compile } from '../shared/mission/compile'
 import { extrasFor, withExtra } from '../shared/mission/extra'
 import { MISSIONS, missionById } from '../shared/mission/missions'
 import type { MissionJson, SpecialistKind } from '../shared/mission/schema'
+import { changePlan } from '../shared/world/planChange'
 import { TICK_SECONDS } from '../shared/world/rules'
 import {
   addAutomatic,
@@ -136,10 +137,22 @@ export class MissionGame implements HostGame<GameProtocol> {
         if (this.owners[action.kind] === id) this.world?.order(action.kind, action.command)
         return
       case 'prepare':
-        if (this.owners[action.kind] === id) this.world?.prepare(action.kind, action.command)
+      case 'retarget':
+      case 'forget':
+        if (this.owners[action.kind] === id && this.world) changePlan(this.world, action, [])
         return
+      case 'forgetAll':
+      case 'meet':
+      case 'unmeet':
       case 'launch':
-        return this.world?.launch()
+      case 'stop':
+        if (this.world)
+          changePlan(
+            this.world,
+            action,
+            this.kinds.filter((kind) => this.owners[kind] === id),
+          )
+        return
       case 'save':
         return this.addNamedSave()
       case 'load':

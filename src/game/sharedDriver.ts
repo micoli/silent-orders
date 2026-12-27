@@ -2,6 +2,7 @@ import type { GameSession, GameState } from '../net/gameSession'
 import type { Snapshot } from '../net/protocol'
 import type { Mission } from '../shared/mission/compile'
 import type { SpecialistKind } from '../shared/mission/schema'
+import { changePlan } from '../shared/world/planChange'
 import type { SaveOutline } from '../shared/world/saveTree'
 import { World } from '../shared/world/world'
 import { type Bodies, bodiesOf, type Driver, type Request } from './driver'
@@ -43,14 +44,28 @@ export class SharedDriver implements Driver {
 
   // Tried at once on this machine's copy, which tells whether it is possible and shows it before the host answers.
   request(request: Request): boolean {
-    if (request.do === 'order' || request.do === 'prepare') {
-      if (!this.owns(request.kind)) return false
-      const possible =
-        request.do === 'order' ? this.world.order(request.kind, request.command) : this.world.prepare(request.kind, request.command)
-      if (!possible) return false
-    }
+    if ('kind' in request && !this.owns(request.kind)) return false
+    if (!this.attempt(request)) return false
     this.session.act(request)
     return true
+  }
+
+  private attempt(request: Request): boolean {
+    switch (request.do) {
+      case 'order':
+        return this.world.order(request.kind, request.command)
+      case 'save':
+      case 'load':
+      case 'rename':
+      case 'remove':
+        return true
+      default:
+        return changePlan(
+          this.world,
+          request,
+          this.world.specialists.map(({ kind }) => kind).filter((kind) => this.owns(kind)),
+        )
+    }
   }
 
   // Follows the host until the returned function is called.

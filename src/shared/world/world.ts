@@ -8,7 +8,25 @@ import type { Ability, Command } from './commands'
 import { type Guard, guardsOf, newGuard } from './guard'
 import { hear, hearSteps, startSearch, stepGuard } from './guardMind'
 import { stepMachine } from './machineMind'
-import { type Candidate, candidatesFor, hurtGuard, isAble, isPossible, pursue } from './orders'
+import { type Candidate, candidatesFor, hurtGuard, isAble, isPossible, isProspect, prospectsFor, pursue } from './orders'
+import {
+  canFollow,
+  emptyPlan,
+  isAhead,
+  isStep,
+  MAX_STEPS,
+  type Plan,
+  planFromPrepared,
+  type Step,
+  startable,
+  stepsOf,
+  stopped,
+  withCommand,
+  without,
+  withRendezvous,
+  withState,
+  withStep,
+} from './plan'
 import {
   AIR,
   ALARM_SECONDS,
@@ -107,8 +125,7 @@ const newState = (mission: Mission, seed: number) => ({
   shots: [] as Shot[],
   noises: [] as Noise[],
   blasts: [] as Blast[],
-  // The plan: what each specialist will do once it is launched.
-  prepared: {} as Partial<Record<SpecialistKind, Command>>,
+  plan: emptyPlan(),
   sightings: [] as [number, Sighting][],
   time: 0,
   // Seconds spent looking at the map before the first order, which count for nothing.
@@ -129,6 +146,9 @@ const newState = (mission: Mission, seed: number) => ({
 // All that changes during a mission, as plain data.
 export type WorldState = ReturnType<typeof newState>
 
+// Plans once held a single command per specialist.
+type OlderState = WorldState & { prepared?: Partial<Record<SpecialistKind, Command>> }
+
 // The authoritative state of a mission and its rules.
 export class World {
   readonly specialists!: Specialist[]
@@ -144,7 +164,7 @@ export class World {
   shots!: Shot[]
   noises!: Noise[]
   blasts!: Blast[]
-  prepared!: WorldState['prepared']
+  plan!: Plan
   readonly sightings = new Map<number, Sighting>()
   private readonly original: Mission
   time!: number
@@ -179,10 +199,11 @@ export class World {
   }
 
   // Becomes the world a state was taken from. The state is not to be used by anyone else afterwards.
-  adopt({ sightings, ...state }: WorldState): void {
+  adopt({ sightings, prepared, ...state }: OlderState): void {
     const openings = this.openings
     Object.assign(this, state)
     // Older saves know nothing of tied guards, vehicles, machines, locks and dead alarms, nor of swimming.
+    this.plan = state.plan ?? planFromPrepared(prepared)
     this.unlocked = state.unlocked ?? []
     this.deadAlarms = state.deadAlarms ?? []
     for (const who of this.specialists) Object.assign(who, { wet: who.wet ?? false, air: who.air ?? AIR.seconds })
@@ -234,43 +255,71 @@ export class World {
     return this.mission.objectives[objective]!.kind === 'quiet' ? this.alarms === 0 : this.done[objective]!
   }
 
-  // Asks a specialist for something now. Returns whether they can try.
+  // Asks a specialist for something now, which takes them out of the plan under way. Returns whether they can try.
   order(kind: SpecialistKind, command: Command): boolean {
-    const who = this.ready(kind)
-    if (!who) return false
-    switch (command.do) {
-      case 'walk':
-        return this.walkTo(kind, command.to, command.running) !== null
-      case 'crawl':
-        return this.toggleCrawl(kind)
-      case 'drop':
-        this.putDown(who)
-        return true
-      default:
-        if (!isPossible(this, who, command)) return false
-        lieBack(who)
-        Object.assign(who, { order: command, worked: 0, repath: 0, running: false, waiting: false })
-        halt(who)
-        return true
-    }
-  }
-
-  // Keeps an order for later; null forgets it.
-  prepare(kind: SpecialistKind, command: Command | null): boolean {
-    const who = this.ready(kind)
-    if (!who) return false
-    delete this.prepared[kind]
-    if (!command) return true
-    if ('target' in command && !isPossible(this, who, command)) return false
-    if (command.do === 'walk' && !nearestFree(this.mission, command.to, waysOf(who))) return false
-    this.prepared[kind] = command
+    if (!this.begin(kind, command)) return false
+    if (this.plan.running) this.plan = without(this.plan, (item) => isStep(item) && item.kind === kind)
     return true
   }
 
-  launch(): void {
-    const { prepared } = this
-    this.prepared = {}
-    for (const { kind } of this.specialists) if (prepared[kind]) this.order(kind, prepared[kind])
+  // Adds a step to the plan, at the end unless told after which item.
+  prepare(kind: SpecialistKind, command: Command, after: number | null = null): boolean {
+    const ahead = stepsOf(this.plan, kind).filter(isAhead)
+    if (ahead.length >= MAX_STEPS) return false
+    const plan = withStep(this.plan, kind, command, after)
+    if (!this.isSensible(plan, this.plan.nextId)) return false
+    this.plan = plan
+    return true
+  }
+
+  // Changes what a step that has not started aims at.
+  retarget(kind: SpecialistKind, id: number, command: Command): boolean {
+    if (!this.readyStep(kind, id)) return false
+    const plan = withCommand(this.plan, id, command)
+    if (!this.isSensible(plan, id)) return false
+    this.plan = plan
+    return true
+  }
+
+  forget(kind: SpecialistKind, id: number): boolean {
+    if (!this.readyStep(kind, id)) return false
+    this.plan = without(this.plan, (item) => item.id === id)
+    return true
+  }
+
+  forgetAll(kinds: SpecialistKind[]): void {
+    this.plan = without(this.plan, (item) => isStep(item) && item.state === 'ready' && kinds.includes(item.kind))
+  }
+
+  meet(after: number | null = null): boolean {
+    const plan = withRendezvous(this.plan, after)
+    if (plan) this.plan = plan
+    return plan !== null
+  }
+
+  unmeet(id: number): boolean {
+    if (!this.plan.items.some((item) => item.id === id && !isStep(item))) return false
+    this.plan = without(this.plan, (item) => item.id === id)
+    return true
+  }
+
+  launch(): boolean {
+    if (this.outcome !== 'playing' || this.plan.running || !this.plan.items.some(isStep)) return false
+    this.plan = { ...this.plan, running: true, failed: null }
+    this.stepPlan()
+    return true
+  }
+
+  // What is under way comes to its end, and nothing else starts.
+  stop(): void {
+    if (this.plan.running) this.plan = stopped(this.plan)
+  }
+
+  // The steps that cannot work out, even if all those before do.
+  get hopeless(): number[] {
+    return stepsOf(this.plan)
+      .filter(({ id, state }) => state === 'ready' && !this.isSensible(this.plan, id))
+      .map(({ id }) => id)
   }
 
   can(kind: SpecialistKind, ability: Ability): boolean {
@@ -281,6 +330,12 @@ export class World {
   targetsFor(kind: SpecialistKind, ability: Ability): Candidate[] {
     const who = this.ready(kind)
     return who ? candidatesFor(this, who, ability) : []
+  }
+
+  // What a step of the plan can aim at.
+  prospectsFor(kind: SpecialistKind, ability: Ability): Candidate[] {
+    const who = this.ready(kind)
+    return who ? prospectsFor(this, who, ability) : []
   }
 
   // Sends a specialist as close as possible to a spot and returns where they will stop, or null when nowhere can be reached.
@@ -319,6 +374,7 @@ export class World {
     this.shots = aged(this.shots, seconds, SHOT_SECONDS)
     this.noises = aged(this.noises, seconds, NOISE_SECONDS)
     this.blasts = aged(this.blasts, seconds, BLAST_SECONDS)
+    this.stepPlan()
     for (const who of this.specialists) this.stepSpecialist(who, seconds)
     this.stepNoise(seconds)
     this.stepDevices(seconds)
@@ -413,6 +469,84 @@ export class World {
     return this.outcome === 'playing' && who?.condition === 'up' ? who : undefined
   }
 
+  private begin(kind: SpecialistKind, command: Command): boolean {
+    const who = this.ready(kind)
+    if (!who) return false
+    switch (command.do) {
+      case 'walk':
+        return this.walkTo(kind, command.to, command.running) !== null
+      case 'crawl':
+        return this.toggleCrawl(kind)
+      case 'drop':
+        this.putDown(who)
+        return true
+      default:
+        if (!isPossible(this, who, command)) return false
+        lieBack(who)
+        Object.assign(who, { order: command, worked: 0, repath: 0, running: false, waiting: false })
+        halt(who)
+        return true
+    }
+  }
+
+  private readyStep(kind: SpecialistKind, id: number): Step | undefined {
+    return stepsOf(this.plan, kind).find((step) => step.id === id && step.state === 'ready')
+  }
+
+  private isSensible(plan: Plan, id: number): boolean {
+    const step = stepsOf(plan).find((each) => each.id === id)
+    const who = step && this.ready(step.kind)
+    if (!who) return false
+    const ahead = stepsOf(plan, step.kind).filter(isAhead)
+    const before = ahead.slice(0, ahead.indexOf(step)).map(({ command }) => command)
+    const { command } = step
+    if (!canFollow(who, before, command)) return false
+    if (command.do === 'walk') return nearestFree(this.mission, command.to, waysOf({ kind: who.kind, carrying: null })) !== null
+    return !('target' in command) || isProspect(this, who, command)
+  }
+
+  private stepPlan(): void {
+    if (!this.plan.running) return
+    for (const step of stepsOf(this.plan).filter(isAhead)) {
+      const who = this.specialist(step.kind)!
+      if (who.condition !== 'up') return this.failPlan(step.id)
+      if (step.state === 'underway' && this.isReached(who, step.command)) this.plan = withState(this.plan, step.id, 'done')
+    }
+    for (const { id, kind, command } of startable(this.plan)) {
+      if (!this.isThere(kind, command) && !this.begin(kind, command)) return this.failPlan(id)
+      this.plan = withState(this.plan, id, 'underway')
+    }
+    if (!stepsOf(this.plan).some(isAhead)) this.plan = without(this.plan, () => true)
+  }
+
+  private isThere(kind: SpecialistKind, command: Command): boolean {
+    const who = this.specialist(kind)!
+    if (command.do !== 'walk' || who.climbed) return false
+    const goal = nearestFree(this.mission, command.to, waysOf(who))
+    if (!goal || !near(who, goal, 0.1)) return false
+    halt(who)
+    who.order = null
+    return true
+  }
+
+  // An ability tells its own end, except talking, which lasts: the spy is there as soon as the guard listens.
+  private isReached({ legs, order, worked }: Specialist, command: Command): boolean {
+    if (command.do === 'walk') return !legs.length
+    if (command.do === 'talk') return order?.do === 'talk' && worked > 0
+    return command.do === 'crawl' || command.do === 'drop'
+  }
+
+  private endStep(kind: SpecialistKind, done: boolean): void {
+    const step = stepsOf(this.plan, kind).find(({ state }) => state === 'underway')
+    if (!step) return
+    if (done) this.plan = withState(this.plan, step.id, 'done')
+    else this.failPlan(step.id)
+  }
+
+  private failPlan(id: number): void {
+    this.plan = stopped(this.plan, id)
+  }
+
   private putDown(who: Specialist): void {
     const body = this.guards.find(({ id }) => id === who.carrying)
     who.carrying = null
@@ -431,7 +565,8 @@ export class World {
     }
     who.armedFor = Math.max(0, who.armedFor - seconds)
     who.exposure = Math.max(0, who.exposure - seconds / FORGET_SECONDS)
-    if (who.order) pursue(this, who, who.order, seconds)
+    const ending = who.order && pursue(this, who, who.order, seconds)
+    if (ending) this.endStep(who.kind, ending === 'done')
     const heading = advance(who, paceOf(who), seconds)
     if (heading !== null) who.facing = heading
     this.swim(who, seconds)
