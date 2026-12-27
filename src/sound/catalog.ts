@@ -73,7 +73,14 @@ const soundsOf = (channel: Channel, rows: Record<string, Row>): [SoundName, Soun
 
 const WHISPER = 0.4
 const VOICE = 0.75
-const GUARD_VOLUME: Record<GuardSituation, number> = { chatter: 0.22, puzzled: 0.45, shout: 0.7, wounded: 0.55, mutter: 0.25, relieved: 0.25 }
+const GUARD_VOLUME: Record<GuardSituation, number> = {
+  chatter: 0.22,
+  puzzled: 0.45,
+  shout: 0.7,
+  wounded: 0.55,
+  mutter: 0.25,
+  relieved: 0.25,
+}
 
 const takesOf = (situation: string) => (script.takes as Record<string, number>)[situation] ?? 1
 
