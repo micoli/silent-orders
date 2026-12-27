@@ -62,4 +62,11 @@ describe('World', () => {
     const world = new World(missionOf({ ...HOUSE, links: [] }))
     expect(world.walkTo('infiltrator', at(1, 9, 6))).toBeNull()
   })
+
+  it('tells whether a walk would be accepted, without starting it', () => {
+    const world = new World(missionOf({ ...HOUSE, links: [] }))
+    expect(world.canWalkTo('infiltrator', at(1, 9, 6))).toBe(false)
+    expect(world.canWalkTo('infiltrator', at(0, 14, 2))).toBe(true)
+    expect(world.specialists[0]!.legs).toEqual([])
+  })
 })

@@ -3,6 +3,8 @@ import type { Point } from '../shared/geometry/polygon'
 export interface Gestures {
   tap(at: Point, touch: boolean, double: boolean): void
   hold(at: Point): void
+  // Where the mouse is over the map, null once it is not.
+  hover?(at: Point | null): void
   drag(dx: number, dy: number): void
   zoom(factor: number, at?: Point): void
   rotate(quarters: number): void
@@ -57,6 +59,7 @@ export const listenGestures = (element: HTMLElement, on: Gestures): (() => void)
     'pointermove',
     (event) => {
       const finger = fingers.get(event.pointerId)
+      if (event.pointerType === 'mouse') on.hover?.(finger && dragging ? null : { x: event.clientX, y: event.clientY })
       if (!finger) return
       if (fingers.size === 2) {
         const before = pair()
@@ -95,6 +98,8 @@ export const listenGestures = (element: HTMLElement, on: Gestures): (() => void)
   }
   element.addEventListener('pointerup', lift, { signal })
   element.addEventListener('pointercancel', lift, { signal })
+  element.addEventListener('pointerleave', () => on.hover?.(null), { signal })
+
   element.addEventListener(
     'contextmenu',
     (event) => {
