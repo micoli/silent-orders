@@ -56,3 +56,29 @@ export const polygonProblem = (points: Point[]): string | null => {
   if (Math.abs(areaTwice(points)) < EPSILON) return 'has no area'
   return null
 }
+
+// The part of a polygon on the left of the line from a to b, or on its right.
+const halfOf = (points: Point[], a: Point, b: Point, side: 1 | -1): Point[] =>
+  points.flatMap((p, i) => {
+    const q = points[(i + 1) % points.length]!
+    const [here, there] = [cross(a, b, p) * side, cross(a, b, q) * side]
+    const kept = here >= 0 ? [p] : []
+    if (here * there >= 0) return kept
+    const t = here / (here - there)
+    return [...kept, { x: p.x + (q.x - p.x) * t, y: p.y + (q.y - p.y) * t }]
+  })
+
+const hasArea = (points: Point[]) => points.length > 2 && Math.abs(areaTwice(points)) > EPSILON
+
+// What is left of a polygon around a convex hole, in pieces.
+export const withoutConvex = (points: Point[], hole: Point[]): Point[][] => {
+  const inward = areaTwice(hole) > 0 ? 1 : -1
+  const pieces: Point[][] = []
+  let rest = points
+  for (const [i, a] of hole.entries()) {
+    const b = hole[(i + 1) % hole.length]!
+    pieces.push(halfOf(rest, a, b, inward === 1 ? -1 : 1))
+    rest = halfOf(rest, a, b, inward)
+  }
+  return hasArea(rest) ? pieces.filter(hasArea) : [points]
+}
