@@ -9,6 +9,15 @@
         "dev"
       ],
       "port": 5260
+    },
+    {
+      "name": "glb-viewer",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "glb-viewer"
+      ],
+      "port": 5262
     }
   ]
 }
