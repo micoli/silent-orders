@@ -481,3 +481,15 @@ export const poseOf = (motion: Motion): Pose => POSES[motion.stance](new Draft()
 
 // How much of a turn of the steps a cell walked takes, so that feet do not slide.
 export const PACE: Record<Gait, number> = { still: 0, walk: 4.9, run: 2.7 }
+
+// The body turned around the hips, and centred on where they lie.
+export const postureOf = ({ height, pitch, roll }: Pose) => ({
+  position: at(0, height - HIP * cos(pitch), -HIP * sin(pitch)),
+  turn: new THREE.Quaternion().setFromEuler(new THREE.Euler(pitch, roll, 0)),
+})
+
+export const GEAR = {
+  rifle: (stance: Stance) => stance !== 'carried' && stance !== 'drive',
+  pistol: (stance: Stance) => stance === 'aim',
+  knife: (stance: Stance) => stance === 'strike',
+}
