@@ -119,22 +119,43 @@ export const startable = (plan: Plan): Step[] => {
   return next.filter(({ state }) => state === 'ready')
 }
 
+// What a specialist still has to do up to an item of the plan, or up to its end.
+export const aheadUntil = ({ items }: Plan, kind: SpecialistKind, last: number | null): Step[] => {
+  const place = items.findIndex(({ id }) => id === last)
+  return stepsOf({ items: place < 0 ? items : items.slice(0, place + 1) }, kind).filter(isAhead)
+}
+
+type Action = Command['do']
+
+export const isLadenAfter = (who: Pick<Specialist, 'carrying'>, before: Action[]): boolean => {
+  const burden = before.findLast((each) => each === 'carry' || each === 'drop')
+  return burden ? burden === 'carry' : who.carrying !== null
+}
+
+const supplyOf = (action: Action) => (action === 'walk' || action === 'crawl' || action === 'drop' ? undefined : ABILITIES[action].supply)
+
 // Whether a step may work out after others that did. What depends on where people will be is only known in due time.
 export const canFollow = (
   who: Pick<Specialist, 'kind' | 'carrying' | 'uniform' | 'supplies'>,
-  before: Command[],
-  command: Command,
+  before: Action[],
+  action: Action,
 ): boolean => {
-  const burden = before.findLast((each) => each.do === 'carry' || each.do === 'drop')
-  const carrying = burden ? burden.do === 'carry' : who.carrying !== null
-  if (command.do === 'walk') return true
-  if (command.do === 'drop') return carrying
-  if (carrying) return false
-  if (command.do === 'crawl') return true
-  const { only, supply } = ABILITIES[command.do]
+  const laden = isLadenAfter(who, before)
+  if (action === 'walk') return true
+  if (action === 'drop') return laden
+  if (laden) return false
+  if (action === 'crawl') return true
+  const { only } = ABILITIES[action]
   if (only && only !== who.kind) return false
-  if (command.do === 'talk' && !who.uniform && !before.some((each) => each.do === 'uniform')) return false
-  if (!supply) return true
-  const used = before.filter((each) => 'target' in each && ABILITIES[each.do].supply === supply).length
-  return who.supplies[supply] > used
+  if (action === 'talk' && !who.uniform && !before.includes('uniform')) return false
+  const supply = supplyOf(action)
+  return !supply || who.supplies[supply] > before.filter((each) => supplyOf(each) === supply).length
 }
+
+const BLOWS: Action[] = ['knife', 'stun', 'shoot', 'snipe']
+const SNARES: Action[] = ['trap', 'grenade', 'charge']
+
+// Whether an action could leave the body of a guard, wherever they are by then.
+export const mayFell = (command: Command, guard: number): boolean =>
+  SNARES.includes(command.do) ||
+  (BLOWS.includes(command.do) && 'target' in command && 'guard' in command.target && command.target.guard === guard)

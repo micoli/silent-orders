@@ -10,11 +10,14 @@ import { hear, hearSteps, startSearch, stepGuard } from './guardMind'
 import { stepMachine } from './machineMind'
 import { type Candidate, candidatesFor, hurtGuard, isAble, isPossible, isProspect, prospectsFor, pursue } from './orders'
 import {
+  aheadUntil,
   canFollow,
   emptyPlan,
   isAhead,
+  isLadenAfter,
   isStep,
   MAX_STEPS,
+  mayFell,
   type Plan,
   planFromPrepared,
   type Step,
@@ -315,10 +318,22 @@ export class World {
     if (this.plan.running) this.plan = stopped(this.plan)
   }
 
+  // Whether a step could be added after an item of the plan, whatever it aims at.
+  canPlan(kind: SpecialistKind, action: Command['do'], after: number | null): boolean {
+    const who = this.ready(kind)
+    if (!who || stepsOf(this.plan, kind).filter(isAhead).length >= MAX_STEPS) return false
+    return canFollow(who, this.actionsUntil(kind, after), action)
+  }
+
+  // Whether a specialist will be carrying a body by then.
+  isLadenAfter(kind: SpecialistKind, after: number | null): boolean {
+    return isLadenAfter(this.specialist(kind)!, this.actionsUntil(kind, after))
+  }
+
   // The steps that cannot work out, even if all those before do.
   get hopeless(): number[] {
     return stepsOf(this.plan)
-      .filter(({ id, state }) => state === 'ready' && !this.isSensible(this.plan, id))
+      .filter(({ id, command, state }) => state === 'ready' && !(this.isSensible(this.plan, id) && this.mayFindBody(command)))
       .map(({ id }) => id)
   }
 
@@ -333,9 +348,8 @@ export class World {
   }
 
   // What a step of the plan can aim at.
-  prospectsFor(kind: SpecialistKind, ability: Ability): Candidate[] {
-    const who = this.ready(kind)
-    return who ? prospectsFor(this, who, ability) : []
+  prospectsFor(ability: Ability): Candidate[] {
+    return prospectsFor(this, ability)
   }
 
   // Sends a specialist as close as possible to a spot and returns where they will stop, or null when nowhere can be reached.
@@ -489,6 +503,10 @@ export class World {
     }
   }
 
+  private actionsUntil(kind: SpecialistKind, last: number | null): Command['do'][] {
+    return aheadUntil(this.plan, kind, last).map(({ command }) => command.do)
+  }
+
   private readyStep(kind: SpecialistKind, id: number): Step | undefined {
     return stepsOf(this.plan, kind).find((step) => step.id === id && step.state === 'ready')
   }
@@ -498,11 +516,20 @@ export class World {
     const who = step && this.ready(step.kind)
     if (!who) return false
     const ahead = stepsOf(plan, step.kind).filter(isAhead)
-    const before = ahead.slice(0, ahead.indexOf(step)).map(({ command }) => command)
+    const before = ahead.slice(0, ahead.indexOf(step)).map(({ command }) => command.do)
     const { command } = step
-    if (!canFollow(who, before, command)) return false
+    if (!canFollow(who, before, command.do)) return false
     if (command.do === 'walk') return nearestFree(this.mission, command.to, waysOf({ kind: who.kind, carrying: null })) !== null
-    return !('target' in command) || isProspect(this, who, command)
+    return !('target' in command) || isProspect(this, command)
+  }
+
+  // What takes a body needs a guard who is down, or a step of anyone that may bring them down.
+  private mayFindBody(command: Command): boolean {
+    if (command.do !== 'carry' && command.do !== 'tie' && command.do !== 'uniform') return true
+    if (!('guard' in command.target)) return true
+    const { guard } = command.target
+    if (this.guards.some(({ id, condition }) => id === guard && condition !== 'up')) return true
+    return stepsOf(this.plan).some((step) => isAhead(step) && mayFell(step.command, guard))
   }
 
   private stepPlan(): void {

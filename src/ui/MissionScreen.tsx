@@ -15,6 +15,7 @@ import { MissionFile } from './MissionFile'
 import { OverlayButtons } from './OverlayButtons'
 import { Panel } from './Panel'
 import { PlanButtons } from './PlanButtons'
+import { PlanPanel } from './PlanPanel'
 import { Rules } from './Rules'
 import { SaveButtons } from './SaveButtons'
 import { SavesPanel } from './SavesPanel'
@@ -65,11 +66,13 @@ export const MissionScreen = ({ play, onReplay, onQuit, onShow, players, extra, 
   const leaveOutcome = !state.shared ? texts.leaveAlone : onReplay ? texts.leaveAsHost : texts.leaveShared
   const [leaving, setLeaving] = useState(false)
   const closePause = state.paused ? (state.started ? () => play.resume() : null) : menu ? () => setMenu(false) : null
+  const aimed = state.armed ? !state.confirming && ABILITIES[state.armed].on : state.plan.retargeting && 'ground'
   const covered = !!browsing || reading || leaving || !!state.intro || !!summary
   const escape = () => {
     if (summary) return
     if (closePause) return closePause()
-    if (state.armed) return play.cancel()
+    if (state.armed || state.plan.retargeting) return play.cancel()
+    if (state.plan.chosen !== null) return play.chooseItem(null)
     pause()
   }
   useShortcuts(play, !browsing && !reading && !leaving && !state.intro, escape)
@@ -88,9 +91,10 @@ export const MissionScreen = ({ play, onReplay, onQuit, onShow, players, extra, 
           </div>
         </div>
         <p className="notice" role="status">
-          {state.notice ? texts.notices[state.notice] : state.armed && !state.confirming ? texts.aim[ABILITIES[state.armed].on] : ''}
+          {state.notice ? texts.notices[state.notice] : aimed ? texts.aim[aimed] : ''}
         </p>
         <LevelSwitch play={play} viewed={state.viewed} levels={state.levels} team={state.team} />
+        {(state.planning || state.plan.items.length > 0) && <PlanPanel play={play} state={state} objectives={json.objectives} />}
         <div className="hud-bottom">
           <TeamBar play={play} era={json.era} team={state.team} selected={state.selected} players={players} />
           <div className="hud-actions">

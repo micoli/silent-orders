@@ -4,8 +4,7 @@ import { ABILITY_NAMES, type Ability } from '../shared/world/commands'
 import { ABILITY_KEYS, CRAWL_KEY } from './keys'
 
 const useOrDrop = (play: Play, ability: Ability) => {
-  const { team, selected } = play.getState()
-  if (ability === 'carry' && team[selected]!.carrying) play.dropBody()
+  if (ability === 'carry' && play.getState().laden) play.dropBody()
   else play.use(ability)
 }
 
@@ -23,6 +22,8 @@ export const useShortcuts = (play: Play, listening: boolean, onEscape: () => voi
       F5: () => play.save(),
       F9: () => play.load(),
       p: () => (play.getState().paused ? play.resume() : play.pause()),
+      Delete: () => play.forget(),
+      Backspace: () => play.forget(),
       Enter: () => play.confirm(),
       Escape: () => escape(),
       q: () => play.rotate(-1),

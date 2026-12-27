@@ -185,6 +185,14 @@ describe('preparing a plan', () => {
     expect(world.hopeless).toEqual([drop])
   })
 
+  it('tells when nobody brings down the guard to carry', () => {
+    const world = fieldOf()
+    const [carry] = plan(world, 'infiltrator', use('carry', { guard: 0 }))
+    expect(world.hopeless).toEqual([carry])
+    plan(world, 'spy', use('shoot', { guard: 0 }))
+    expect(world.hopeless).toEqual([])
+  })
+
   it('adds a step after another one', () => {
     const world = fieldOf(nobody)
     const [first] = plan(world, 'spy', walk(4, 8), walk(6, 8))

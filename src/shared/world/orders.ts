@@ -96,6 +96,11 @@ const devicesOf = ({ mission, guards, sightings, deadAlarms, unlocked }: World):
   ),
 ]
 
+const matesFor = ({ specialists }: World, ability: Ability): Candidate[] =>
+  specialists
+    .filter((mate) => (ability === 'revive' ? mate.condition === 'down' : mate.condition === 'up' && mate.health < HEALTH))
+    .map((mate) => ({ ...spotOf(mate), z: mate.z, target: { teammate: mate.kind } }))
+
 const objectivesOf = ({ mission, done, charges }: World, ability: Ability): Candidate[] =>
   mission.objectives.flatMap((objective, index) => {
     const at = ability === 'take' && objective.kind === 'take' ? objective.at : ability === 'charge' && objective.kind === 'destroy' ? objective.target : null // biome-ignore format: a choice
@@ -116,11 +121,7 @@ export const candidatesFor = (world: World, who: Specialist, ability: Ability): 
     return ability === 'snipe' ? candidates.filter((aim) => isAimable(world, who, aim)) : candidates
   }
   if (on === 'device') return devicesOf(world)
-  if (on === 'teammate') {
-    return world.specialists
-      .filter((mate) => (ability === 'revive' ? mate.condition === 'down' : mate.condition === 'up' && mate.health < HEALTH))
-      .map((mate) => ({ ...spotOf(mate), z: mate.z, target: { teammate: mate.kind } }))
-  }
+  if (on === 'teammate') return matesFor(world, ability)
   return on === 'objective' ? objectivesOf(world, ability) : []
 }
 
@@ -132,24 +133,33 @@ const groundAim = ({ mission }: World, ability: Ability, at: Spot): Candidate | 
 }
 
 // What a step of a plan may aim at: whatever could be fit for it by then.
-export const prospectsFor = (world: World, who: Specialist, ability: Ability): Candidate[] => {
+export const prospectsFor = (world: World, ability: Ability): Candidate[] => {
   const { on } = ABILITIES[ability]
   if (on === 'device') return devicesOf(world)
   if (on === 'objective') return objectivesOf(world, ability)
-  if (on === 'teammate') {
-    return world.specialists
-      .filter(({ condition, kind }) => condition !== 'dead' && (ability !== 'revive' || kind !== who.kind))
-      .map((mate) => ({ ...spotOf(mate), z: mate.z, target: { teammate: mate.kind } }))
-  }
+  if (on === 'teammate') return matesFor(world, ability)
   if (on !== 'guard') return []
   return world.guards
     .filter((guard) => world.sightings.get(guard.id)?.visible && COULD_BE_FIT[ability]!(guard))
     .map((guard) => ({ ...spotOf(guard), z: guard.z, target: { guard: guard.id } }))
 }
 
-export const isProspect = (world: World, who: Specialist, { do: ability, target }: Use): boolean => {
+export const isProspect = (world: World, { do: ability, target }: Use): boolean => {
   if ('at' in target) return groundAim(world, ability, target.at) !== null
-  return prospectsFor(world, who, ability).some((each) => JSON.stringify(each.target) === JSON.stringify(target))
+  return prospectsFor(world, ability).some((each) => JSON.stringify(each.target) === JSON.stringify(target))
+}
+
+// Where a target is as far as the team knows, null when it is lost.
+export const placeOf = ({ mission, sightings, specialists }: World, target: Target): (Spot & { z: number }) | null => {
+  if ('guard' in target) return sightings.get(target.guard) ?? null
+  if ('teammate' in target) return specialists.find(({ kind }) => kind === target.teammate) ?? null
+  if ('lock' in target) {
+    const { level, door } = mission.locks[target.lock]!
+    return { level, ...lerp(door.a, door.b, 0.5), z: heightOf(level) }
+  }
+  const objective = 'objective' in target ? mission.objectives[target.objective] : null
+  const at = 'at' in target ? target.at : 'alarm' in target ? mission.alarms[target.alarm] : objective?.kind === 'take' ? objective.at : objective?.kind === 'destroy' ? objective.target : null // biome-ignore format: a choice
+  return at ? { ...spotOf(at), z: heightOf(at.level) } : null
 }
 
 // What to get close to, null once the order makes no sense any more.
