@@ -1,0 +1,252 @@
+.plan {
+  align-self: flex-start;
+  max-width: 100%;
+  padding: 8px 10px;
+  pointer-events: auto;
+  background: var(--glass);
+  box-shadow:
+    0 0 0 2px var(--line),
+    0 4px 12px #000a;
+}
+.plan-failed {
+  margin-bottom: 8px;
+  padding: 4px 10px;
+  background: var(--red);
+  font-weight: 700;
+}
+.plan-finished {
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+.plan-grid {
+  display: grid;
+  grid-template-columns: max-content;
+  grid-auto-columns: max-content;
+  justify-content: start;
+  gap: 5px;
+  max-height: 34vh;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.plan-who {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  min-height: 44px;
+  max-width: 110px;
+  padding: 0 8px;
+  overflow: hidden;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  background: var(--night);
+  border-left: 4px solid var(--who);
+}
+.plan-who.on {
+  color: var(--who);
+  font-weight: 700;
+}
+.plan-step,
+.plan-next {
+  min-height: 44px;
+  min-width: 44px;
+}
+.plan-step {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 118px;
+  padding: 0 7px;
+  overflow: hidden;
+  text-align: left;
+  background: #22343a;
+  border-bottom: 3px solid var(--who);
+}
+.plan-step.theirs {
+  opacity: 0.75;
+}
+.plan-step b {
+  color: var(--who);
+}
+.plan-step .icon {
+  flex: none;
+}
+.plan-step span,
+.plan-step small {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 15px;
+  line-height: 1.1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.plan-step small {
+  font-size: 13px;
+  color: var(--mist);
+}
+.plan-step.done {
+  opacity: 0.45;
+}
+.plan-step.underway {
+  background: #4b4021;
+}
+.plan-step.wrong {
+  background: #7d2113;
+  border-color: var(--red);
+}
+.plan-step.chosen,
+.plan-bar.chosen {
+  outline: 3px solid var(--chalk);
+  outline-offset: -3px;
+}
+.plan-next {
+  border: 2px dashed var(--line);
+  color: var(--mist);
+  font-size: 22px;
+}
+.plan-next.awaited {
+  color: var(--who);
+  border-color: var(--who);
+}
+/* As wide as a finger, though the bar itself is thin. */
+.plan-bar {
+  width: 32px;
+  background: linear-gradient(var(--amber), var(--amber)) center / 5px 100% no-repeat;
+}
+.plan .hint {
+  margin-top: 6px;
+  font-size: 15px;
+  color: var(--mist);
+}
+.plan-foot,
+.plan-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.plan-foot {
+  margin-top: 8px;
+}
+.plan-fold {
+  display: none;
+  width: 44px;
+  height: 44px;
+}
+.plan-tool {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 12px;
+  background: #22343a;
+}
+.plan-tool:hover {
+  background: #37494c;
+}
+.plan-tool.on {
+  color: var(--night);
+  background: var(--amber);
+}
+.plan-tool.go {
+  background: var(--red);
+  font-weight: 700;
+}
+
+/* On a phone, only the steps of the selected specialist until the others are asked for. */
+@media (orientation: portrait) and (max-width: 600px), (max-height: 480px) {
+  .hud:has(.plan) .levels {
+    top: 30%;
+  }
+  .plan {
+    align-self: stretch;
+    padding: 6px;
+  }
+  .plan:not(.unfolded) :is(.plan-who, .plan-step, .plan-next):not(.on) {
+    display: none;
+  }
+  .plan-who {
+    max-width: 76px;
+    font-size: 14px;
+  }
+  .plan-step {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-content: center;
+    gap: 1px 5px;
+    width: 78px;
+    min-height: 50px;
+    padding: 0 5px;
+  }
+  .plan-step .icon {
+    width: 20px;
+    height: 20px;
+  }
+  .plan-step span {
+    grid-column: 1 / -1;
+    font-size: 14px;
+  }
+  .plan-step small,
+  .plan .hint {
+    display: none;
+  }
+  .plan-foot,
+  .plan-tools {
+    flex-wrap: nowrap;
+  }
+  .plan-foot {
+    margin-top: 6px;
+  }
+  .plan-fold {
+    display: grid;
+    flex: none;
+    place-items: center;
+  }
+  .plan-tools {
+    flex: 1;
+    min-width: 0;
+  }
+  .plan-tool {
+    flex: 1 1 0;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1px;
+    min-width: 0;
+    min-height: 48px;
+    padding: 2px 3px;
+    font-size: 13px;
+    line-height: 1;
+  }
+  .plan-tool .icon {
+    flex: none;
+    width: 20px;
+    height: 20px;
+  }
+}
+@media (max-height: 480px) {
+  .plan {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    /* Beside the levels. */
+    margin-right: 88px;
+  }
+  .plan-failed,
+  .plan-finished {
+    width: 100%;
+    margin: 0;
+  }
+  .plan-grid {
+    flex: 1;
+    max-height: 106px;
+  }
+  .plan-foot {
+    margin-top: 0;
+  }
+  .plan-tool {
+    flex: none;
+    width: 76px;
+  }
+}

@@ -6,6 +6,7 @@ import { gameOf } from '../game/saves'
 import { compile } from '../shared/mission/compile'
 import { withExtra } from '../shared/mission/extra'
 import type { MissionJson, SpecialistKind } from '../shared/mission/schema'
+import type { PlanItem } from '../shared/world/plan'
 import { LessonScreen } from './LessonScreen'
 import { MissionScreen } from './MissionScreen'
 
@@ -22,20 +23,20 @@ interface Props {
 
 export const SoloGame = ({ json, extra = null, shown = false, introduced = true, onQuit }: Props) => {
   const [showing, setShowing] = useState(shown)
-  const [round, setRound] = useState(0)
+  const [{ round, plan }, setAttempt] = useState<{ round: number; plan: PlanItem[] }>({ round: 0, plan: [] })
   const play = useMemo(() => {
     const joined = withExtra(json, extra)
-    return new Play(joined, new LocalDriver(compile(joined), gameOf(json.id, extra)), introduced && !shown && round === 0)
-  }, [json, extra, round])
+    return new Play(joined, new LocalDriver(compile(joined), gameOf(json.id, extra), plan), introduced && !shown && round === 0)
+  }, [json, extra, round, plan])
   if (import.meta.env.DEV) Object.assign(window, { play })
   if (showing) return <LessonScreen json={json} onPlay={() => setShowing(false)} onQuit={onQuit} />
   return (
     <MissionScreen
       key={round}
       play={play}
-      onReplay={() => {
+      onReplay={(keepPlan) => {
         play.abandon()
-        setRound(round + 1)
+        setAttempt({ round: round + 1, plan: keepPlan ? play.world.wholePlan : [] })
       }}
       onShow={
         LESSONS[json.id] &&

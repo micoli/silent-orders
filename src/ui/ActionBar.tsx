@@ -4,9 +4,9 @@ import { ActionButton } from './ActionButton'
 import { ABILITY_KEYS, CRAWL_KEY } from './keys'
 
 export const ActionBar = ({ play, state }: { play: Play; state: PlayState }) => {
-  const { condition, crawling, wet, carrying, planned, mine } = state.team[state.selected]!
+  const { condition, crawling, wet, mine } = state.team[state.selected]!
   const unable = condition !== 'up' || !mine
-  if (carrying) {
+  if (state.laden) {
     return (
       <div className="actions">
         <ActionButton icon="drop" label={texts.drop} shortcut={ABILITY_KEYS.carry} on disabled={unable} onUse={() => play.dropBody()} />
@@ -15,9 +15,6 @@ export const ActionBar = ({ play, state }: { play: Play; state: PlayState }) => 
   }
   return (
     <div className="actions">
-      {state.planning && planned && (
-        <ActionButton icon="forget" label={texts.forget} on={false} disabled={false} onUse={() => play.forget()} />
-      )}
       <ActionButton
         icon="crawl"
         label={wet ? (crawling ? texts.surface : texts.dive) : texts.crawl}

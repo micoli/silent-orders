@@ -82,11 +82,24 @@ Kept in a single rules file and tuned by playing.
 
 Before a mission, the players may take along one specialist it does not call for, and only one. They start beside the team, with the usual supplies, and must be extracted like everyone else. Missions, medals and recorded games are designed for the team alone. Alone, the choice is made in the file of the mission and remembered on the device, and each team has a tree of saves of its own; together, the host chooses in the lobby. The demonstration always shows the team of the mission.
 
+## Plans
+
+- A plan holds up to five steps ahead for each specialist. All start their first step at the same moment, then each goes on at their own pace.
+- At a rendezvous, all the specialists of the plan wait for each other. Set after a step, it holds back everyone who has done as many steps as that one.
+- A step is refused while preparing only when it can never work out: a place nobody can stand on, an ability or supplies they lack. The rest is checked when the step starts. A step that lost what it relied on is shown in red.
+- Talking counts as done as soon as the guard listens; the spy goes on talking until their next step.
+- The first step to fail stops the whole plan ([ADR 0014](adr/0014-a-failed-step-stops-the-whole-plan.md)). What is under way comes to its end, and the steps left can be changed and launched again. An alert stops nothing by itself.
+- A plan carried out to its end stays until a player keeps it, to change it or launch it again from its first step, or deletes it. Changing it is keeping it.
+- Starting a mission over asks whether to keep the plan, if there is one. It is kept whole, with the steps already carried out, and ready to be launched from the first. Together, the host decides for everyone.
+- An order given to a specialist while the plan is under way takes them out of it, and nobody waits for them any more.
+- Alone, time stops while the plan is being prepared. Together it goes on.
+- A panel shows one row per specialist, one cell per step and one bar per rendezvous. The map shows a numbered mark for each step and the way there. Choosing a step, in either, lets its player give it another target or remove it, and the next step goes after it. On a phone, only the row of the selected specialist shows until the others are asked for.
+
 ## Playing together
 
 - The team shares everything it sees. The map is known from the start; guards are discovered within 16 cells, then stay in sight at any distance while nothing hides them; guards out of sight are still followed for 20 s, then show only their last known position, a plain blue figure which fades away in 4 s; bodies stay.
 - A specialist can be handed over during the mission, and taken over when its player disconnects.
-- A plan holds one prepared action per specialist, all launched together by any player. It works the same alone or together.
+- Each player prepares the steps of their own specialists. Everyone sees the whole plan, and anyone may add or remove a rendezvous, launch the plan and stop it.
 - Time never stops or slows when several players are in the mission. Alone, the game can be paused, and slows to 30% while aiming.
 - Saving is free. Any player can save and rename a save; only the host deletes one. Loading needs a majority of the players, so both when they are two: a player proposes a save, which is their vote, and a new proposal replaces the one before.
 
@@ -140,7 +153,7 @@ The training yard can be watched before it is played: **Show me** plays a perfec
 
 The file of a mission encloses its context: a letter, an intercept or a testimony of two to four paragraphs, for the mood only. Nothing the players need is only there.
 
-A mission that has not been started opens with a short film, made from its file: the whole map while the briefing is typed, up to three objectives that have a place (the required ones first), the extraction zone, then the team. A tap, `Enter`, `Space` or the right arrow goes to the next shot; `Escape` or the button skips it all. It is not shown again when restarting, after the demonstration, or while trying a mission from the editor. With several players everyone has their own, which is safe since nobody notices a specialist who is waiting. The camera cuts instead of moving for those who asked their device for less motion.
+A mission that has not been started opens with a short film, made from its file: the whole map while the briefing is typed, up to three objectives that have a place (the required ones first), the extraction zone, then the team. The recording of the briefing, if there is one, is heard over it, whatever the shot, until it ends or the film does. A tap, `Enter`, `Space` or the right arrow goes to the next shot; `Escape` or the button skips it all. It is not shown again when restarting, after the demonstration, or while trying a mission from the editor. With several players everyone has their own, which is safe since nobody notices a specialist who is waiting. The camera cuts instead of moving for those who asked their device for less motion.
 
 ## Look of the interface
 

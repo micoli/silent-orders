@@ -53,6 +53,19 @@ const GUARD_IS_FIT: Partial<Record<Ability, (guard: Guard) => boolean>> = {
     isOnFoot(guard) && condition === 'up' && state === 'calm' && kind !== 'officer' && weary <= 0,
 }
 
+// The same, whatever happens to them before a plan gets there.
+const COULD_BE_FIT: Partial<Record<Ability, (guard: Guard) => boolean>> = {
+  knife: (guard) => isOnFoot(guard) && guard.condition !== 'dead',
+  stun: (guard) => isOnFoot(guard) && guard.condition !== 'dead',
+  tie: (guard) => isOnFoot(guard) && guard.condition !== 'dead' && !guard.tied,
+  shoot: ({ condition }) => condition !== 'dead',
+  snipe: ({ condition }) => condition !== 'dead',
+  drown: (guard) => isOnFoot(guard) && guard.condition !== 'dead',
+  carry: ({ machine }) => !machine,
+  uniform: ({ stripped, machine }) => !stripped && !machine,
+  talk: (guard) => isOnFoot(guard) && guard.condition !== 'dead' && guard.kind !== 'officer',
+}
+
 // Whether someone can use an ability at all, whatever the target.
 export const isAble = (who: Specialist, ability: Ability): boolean => {
   const { only, supply } = ABILITIES[ability]
@@ -83,6 +96,18 @@ const devicesOf = ({ mission, guards, sightings, deadAlarms, unlocked }: World):
   ),
 ]
 
+const matesFor = ({ specialists }: World, ability: Ability): Candidate[] =>
+  specialists
+    .filter((mate) => (ability === 'revive' ? mate.condition === 'down' : mate.condition === 'up' && mate.health < HEALTH))
+    .map((mate) => ({ ...spotOf(mate), z: mate.z, target: { teammate: mate.kind } }))
+
+const objectivesOf = ({ mission, done, charges }: World, ability: Ability): Candidate[] =>
+  mission.objectives.flatMap((objective, index) => {
+    const at = ability === 'take' && objective.kind === 'take' ? objective.at : ability === 'charge' && objective.kind === 'destroy' ? objective.target : null // biome-ignore format: a choice
+    if (!at || done[index] || charges.some((charge) => charge.objective === index)) return []
+    return [{ ...spotOf(at), z: heightOf(at.level), target: { objective: index } }]
+  })
+
 // What an ability can be used on now; empty for those aimed at the ground or at a fence.
 export const candidatesFor = (world: World, who: Specialist, ability: Ability): Candidate[] => {
   if (!isAble(who, ability)) return []
@@ -96,27 +121,59 @@ export const candidatesFor = (world: World, who: Specialist, ability: Ability): 
     return ability === 'snipe' ? candidates.filter((aim) => isAimable(world, who, aim)) : candidates
   }
   if (on === 'device') return devicesOf(world)
-  if (on === 'teammate') {
-    return world.specialists
-      .filter((mate) => (ability === 'revive' ? mate.condition === 'down' : mate.condition === 'up' && mate.health < HEALTH))
-      .map((mate) => ({ ...spotOf(mate), z: mate.z, target: { teammate: mate.kind } }))
+  if (on === 'teammate') return matesFor(world, ability)
+  return on === 'objective' ? objectivesOf(world, ability) : []
+}
+
+const groundAim = ({ mission }: World, ability: Ability, at: Spot): Candidate | null => {
+  if (!mission.levels[at.level] || !insideAny(mission.levels[at.level]!.floors, at)) return null
+  if (ABILITIES[ability].on === 'ground') return { ...at, z: heightOf(at.level), target: { at } }
+  const cut = ABILITIES[ability].on === 'fence' ? cutAt(mission, at) : null
+  return cut && { level: at.level, ...lerp(cut.opening.a, cut.opening.b, 0.5), z: heightOf(at.level), target: { at } }
+}
+
+// What a step of a plan may aim at: whatever could be fit for it by then.
+export const prospectsFor = (world: World, ability: Ability): Candidate[] => {
+  const { on } = ABILITIES[ability]
+  if (on === 'device') return devicesOf(world)
+  if (on === 'objective') return objectivesOf(world, ability)
+  if (on === 'teammate') return matesFor(world, ability)
+  if (on !== 'guard') return []
+  return world.guards
+    .filter((guard) => world.sightings.get(guard.id)?.visible && COULD_BE_FIT[ability]!(guard))
+    .map((guard) => ({ ...spotOf(guard), z: guard.z, target: { guard: guard.id } }))
+}
+
+export const isProspect = (world: World, { do: ability, target }: Use): boolean => {
+  if ('at' in target) return groundAim(world, ability, target.at) !== null
+  // Someone out of sight for now may be seen again by then.
+  if ('guard' in target) {
+    const guard = world.guards.find(({ id }) => id === target.guard)
+    return (
+      !!guard &&
+      (ABILITIES[ability].on === 'device' ? guard.kind === 'camera' && guard.condition === 'up' : !!COULD_BE_FIT[ability]?.(guard))
+    )
   }
-  if (on !== 'objective') return []
-  return world.mission.objectives.flatMap((objective, index) => {
-    const at = ability === 'take' && objective.kind === 'take' ? objective.at : ability === 'charge' && objective.kind === 'destroy' ? objective.target : null // biome-ignore format: a choice
-    if (!at || world.done[index] || world.charges.some((charge) => charge.objective === index)) return []
-    return [{ ...spotOf(at), z: heightOf(at.level), target: { objective: index } }]
-  })
+  return prospectsFor(world, ability).some((each) => JSON.stringify(each.target) === JSON.stringify(target))
+}
+
+// Where a target is as far as the team knows, null when it is lost.
+export const placeOf = ({ mission, sightings, specialists }: World, target: Target): (Spot & { z: number }) | null => {
+  if ('guard' in target) return sightings.get(target.guard) ?? null
+  if ('teammate' in target) return specialists.find(({ kind }) => kind === target.teammate) ?? null
+  if ('lock' in target) {
+    const { level, door } = mission.locks[target.lock]!
+    return { level, ...lerp(door.a, door.b, 0.5), z: heightOf(level) }
+  }
+  const objective = 'objective' in target ? mission.objectives[target.objective] : null
+  const at = 'at' in target ? target.at : 'alarm' in target ? mission.alarms[target.alarm] : objective?.kind === 'take' ? objective.at : objective?.kind === 'destroy' ? objective.target : null // biome-ignore format: a choice
+  return at ? { ...spotOf(at), z: heightOf(at.level) } : null
 }
 
 // What to get close to, null once the order makes no sense any more.
 const aimOf = (world: World, who: Specialist, { do: ability, target }: Use): Candidate | null => {
   if ('at' in target) {
-    const { at } = target
-    if (!isAble(who, ability) || !world.mission.levels[at.level] || !insideAny(world.mission.levels[at.level]!.floors, at)) return null
-    if (ABILITIES[ability].on === 'ground') return { ...at, z: heightOf(at.level), target }
-    const cut = ABILITIES[ability].on === 'fence' ? cutAt(world.mission, at) : null
-    return cut && { level: at.level, ...lerp(cut.opening.a, cut.opening.b, 0.5), z: heightOf(at.level), target }
+    return isAble(who, ability) ? groundAim(world, ability, target.at) : null
   }
   return candidatesFor(world, who, ability).find((each) => JSON.stringify(each.target) === JSON.stringify(target)) ?? null
 }
@@ -258,18 +315,28 @@ export const dropOrder = (who: Specialist): void => {
   halt(who)
 }
 
-const work = (world: World, who: Specialist, use: Use, aim: Candidate, seconds: number): void => {
+// How an order came to its end, null while it goes on.
+export type Ending = 'done' | 'failed' | null
+
+const giveUp = (who: Specialist): Ending => {
+  dropOrder(who)
+  return 'failed'
+}
+
+const work = (world: World, who: Specialist, use: Use, aim: Candidate, seconds: number): Ending => {
   const rule = ABILITIES[use.do]
   if (distance(who, aim) > 0.05) who.facing = angleTo(who, aim)
   who.worked += seconds
   if (use.do === 'talk') {
-    if (who.worked < TALK_SECONDS) return
-    return dropOrder(who)
+    if (who.worked < TALK_SECONDS) return null
+    dropOrder(who)
+    return 'done'
   }
-  if (who.worked < rule.seconds) return
+  if (who.worked < rule.seconds) return null
   if (rule.supply) who.supplies[rule.supply]--
   EFFECTS[use.do](world, who, aim)
   dropOrder(who)
+  return 'done'
 }
 
 // Whether someone lying down has to stand now: the last moment that still lets them act.
@@ -283,9 +350,9 @@ const mustRise = (world: World, who: Specialist, use: Use, aim: Candidate): bool
   return distance(who, aim) <= (walksAway ? LUNGE.walking : LUNGE.still) && canSee(world.mission, eyes, chestAt(aim))
 }
 
-export const pursue = (world: World, who: Specialist, use: Use, seconds: number): void => {
+export const pursue = (world: World, who: Specialist, use: Use, seconds: number): Ending => {
   const aim = aimOf(world, who, use)
-  if (!aim) return dropOrder(who)
+  if (!aim) return giveUp(who)
   if (mustRise(world, who, use, aim)) Object.assign(who, { crawling: false, rose: true })
   if (isInReach(world, who, use.do, aim)) {
     halt(who)
@@ -293,9 +360,9 @@ export const pursue = (world: World, who: Specialist, use: Use, seconds: number)
   }
   who.worked = 0
   who.repath -= seconds
-  if (who.repath > 0) return
+  if (who.repath > 0) return null
   who.repath = REPATH_SECONDS
   // What does not move only needs one look at the way.
-  if (who.legs.length && !('guard' in use.target)) return
-  if (!standsAt(world, who, aim).some((spot) => world.send(who, spot))) dropOrder(who)
+  if (who.legs.length && !('guard' in use.target)) return null
+  return standsAt(world, who, aim).some((spot) => world.send(who, spot)) ? null : giveUp(who)
 }

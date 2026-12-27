@@ -220,24 +220,6 @@ describe('objectives', () => {
   })
 })
 
-describe('a plan', () => {
-  it('starts every prepared action at the same moment', () => {
-    const world = worldOf({
-      team: team(['infiltrator', 3, 5], ['spy', 3, 8]),
-      guards: [sentry(6, 5, 0)],
-    })
-    expect(world.prepare('infiltrator', use('stun', { guard: 0 }))).toBe(true)
-    expect(world.prepare('spy', { do: 'walk', to: at(3, 12), running: false })).toBe(true)
-    run(world, 2)
-    expect(world.specialists.map(({ x, y }) => [x, y])).toEqual([[3, 5], [3, 8]]) // biome-ignore format: pairs
-    world.launch()
-    expect(world.prepared).toEqual({})
-    run(world, 3)
-    expect(world.guards[0]!.condition).toBe('stunned')
-    expect(world.specialists[1]!.y).toBeCloseTo(12)
-  })
-})
-
 describe('a save', () => {
   it('goes on exactly like the round it was taken from', () => {
     const world = worldOf({

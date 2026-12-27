@@ -42,7 +42,7 @@ export const SharedMission = ({ session, snapshot, onLeave }: Props) => {
     <MissionScreen
       play={play}
       players={names}
-      onReplay={hosting ? () => session.act({ do: 'start' }) : undefined}
+      onReplay={hosting ? (keepPlan) => session.act({ do: 'start', keepPlan }) : undefined}
       onQuit={hosting ? () => session.act({ do: 'lobby' }) : onLeave}
       vote={
         proposal &&

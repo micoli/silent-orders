@@ -1,6 +1,7 @@
 import type { SpecialistKind } from '../shared/mission/schema'
 import type { Command } from '../shared/world/commands'
 import type { Guard } from '../shared/world/guard'
+import type { PlanChange } from '../shared/world/planChange'
 import type { SaveOutline } from '../shared/world/saveTree'
 import type { Specialist } from '../shared/world/specialist'
 import type { Vehicle } from '../shared/world/vehicle'
@@ -8,8 +9,7 @@ import type { World } from '../shared/world/world'
 
 export type Request =
   | { do: 'order'; kind: SpecialistKind; command: Command }
-  | { do: 'prepare'; kind: SpecialistKind; command: Command | null }
-  | { do: 'launch' }
+  | PlanChange
   | { do: 'save' }
   | { do: 'load'; save: number }
   | { do: 'rename'; save: number; name: string }

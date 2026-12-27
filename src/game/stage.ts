@@ -17,6 +17,7 @@ import { GuardMark } from './guardMark'
 import { createCeilings, createLevelMesh, type LevelMesh } from './levelMesh'
 import { LIGHTING } from './lighting'
 import { Machine } from './machine'
+import { PlanMarks, type ShownStep } from './planMarks'
 import { guardStanceOf, stanceOf } from './stances'
 import { createSurroundings } from './surroundings'
 import { Things } from './things'
@@ -70,10 +71,9 @@ export interface Scene {
   coned: Guard[]
   // Who an ability can be used on.
   targets: { x: number; y: number; z: number }[]
-  // Around the selected specialist, how far they can aim.
-  range: number | null
-  // Where the prepared actions of the plan take place.
-  planned: { x: number; y: number; z: number }[]
+  // How far the selected specialist can aim, and from where.
+  range: { reach: number; from: Spot } | null
+  planned: ShownStep[]
   selected: number
   viewed: number
   sightShown: boolean
@@ -111,7 +111,7 @@ export class Stage {
     new THREE.RingGeometry(0.985, 1, 64).rotateX(-Math.PI / 2),
     new THREE.MeshBasicMaterial({ color: 0xd9a441, transparent: true, depthTest: false }),
   )
-  private readonly planRings = Array.from({ length: 6 }, () => ring(0.4, 0xb48cff))
+  private readonly planMarks = new PlanMarks()
   private readonly blasts = Array.from({ length: 3 }, blast)
   private readonly sight: VisibleArea
   private readonly resizing: ResizeObserver
@@ -145,7 +145,7 @@ export class Stage {
     this.scene.add(createSurroundings(mission))
     this.scene.add(...this.layers.map(({ group }) => group), ...this.figures.map(({ group }) => group))
     this.scene.add(this.selection, this.goal, this.sight.mesh, ...this.cones.meshes)
-    this.scene.add(this.things.group, this.vehicles.group, this.rangeRing, ...this.planRings, ...this.blasts, ...this.ripples)
+    this.scene.add(this.things.group, this.vehicles.group, this.rangeRing, this.planMarks.group, ...this.blasts, ...this.ripples)
     this.scene.add(...this.targetRings, ...this.noiseRings, ...this.tracers)
     for (const tracer of this.tracers) tracer.frustumCulled = false
     this.resizing = new ResizeObserver(() => this.resize())
@@ -344,16 +344,14 @@ export class Stage {
     return shown
   }
 
-  private drawEvents({ world: { noises, shots, blasts }, targets, planned, range, specialists, selected }: Scene): void {
-    const who = specialists[selected]!
+  private drawEvents({ world: { noises, shots, blasts }, targets, planned, range }: Scene): void {
     this.rangeRing.visible = range !== null
-    this.rangeRing.position.set(who.x, heightOf(who.level) + 0.06, who.y)
-    this.rangeRing.scale.setScalar(range ?? 1)
-    this.planRings.forEach((mesh, i) => {
-      const at = planned[i]
-      mesh.visible = !!at
-      if (at) mesh.position.set(at.x, at.z + 0.06, at.y)
-    })
+    if (range) {
+      const { from, reach } = range
+      this.rangeRing.position.set(from.x, heightOf(from.level) + 0.06, from.y)
+      this.rangeRing.scale.setScalar(reach)
+    }
+    this.planMarks.update(planned)
     this.blasts.forEach((mesh, i) => {
       const each = blasts[i]
       mesh.visible = !!each
@@ -411,6 +409,7 @@ export class Stage {
     this.resizing.disconnect()
     for (const { mark } of this.guards.values()) mark.dispose()
     this.vehicles.dispose()
+    this.planMarks.dispose()
     this.scene.traverse((object) => {
       if (!(object instanceof THREE.Mesh)) return
       object.geometry.dispose()

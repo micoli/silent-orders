@@ -106,6 +106,45 @@ describe('a shared game', () => {
     expect(alice.snap().world!.specialists.every(({ moving }) => !moving)).toBe(true)
   })
 
+  it('lets each player plan for their specialists, and anyone launch or stop', async () => {
+    const { alice, bob } = await started()
+    const world = () => alice.snap().world!
+    const [owned, other] = [bob, alice].map((peer) => {
+      const { owners, selfId } = peer.snap()
+      return world().specialists.find(({ kind }) => owners[kind] === selfId)!.kind
+    })
+    const crawl = { do: 'crawl' } as const
+    bob.act({ do: 'prepare', kind: other!, command: crawl, after: null })
+    await pass(0.2)
+    expect(world().plan.items).toEqual([])
+    bob.act({ do: 'prepare', kind: owned!, command: crawl, after: null })
+    alice.act({ do: 'prepare', kind: other!, command: crawl, after: null })
+    bob.act({ do: 'meet', after: null })
+    await pass(0.2)
+    expect(world().plan.items).toHaveLength(3)
+    bob.act({ do: 'forgetAll' })
+    await pass(0.2)
+    expect(world().plan.items).toMatchObject([{ kind: other }, { rendezvous: true }])
+    bob.act({ do: 'launch' })
+    await pass(0.3)
+    expect(world().specialists.find(({ kind }) => kind === other)!.crawling).toBe(true)
+    expect(world().specialists.find(({ kind }) => kind === owned)!.crawling).toBe(false)
+  })
+
+  it('starts over with the plan or without it, as the host wants', async () => {
+    const { alice, bob } = await started()
+    const kind = (Object.entries(bob.snap().owners).find(([, id]) => id === bob.snap().selfId)?.[0] ?? '') as 'spy'
+    const steps = () => bob.snap().world!.plan.items.length
+    bob.act({ do: 'prepare', kind, command: { do: 'crawl' }, after: null })
+    await pass(0.2)
+    alice.act({ do: 'start', keepPlan: true })
+    await pass(0.2)
+    expect([bob.snap().round, steps()]).toEqual([2, 1])
+    alice.act({ do: 'start', keepPlan: false })
+    await pass(0.2)
+    expect(steps()).toBe(0)
+  })
+
   it('hands a specialist over', async () => {
     const { alice, bob } = await started()
     bob.act({ do: 'give', kind: 'spy', to: alice.snap().selfId })
