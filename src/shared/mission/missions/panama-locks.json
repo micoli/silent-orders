@@ -18,20 +18,14 @@
   },
   "references": [
     {
-      "article": {
-        "fr": "Écluses du canal de Panama",
-        "en": "Panama Canal locks"
-      },
+      "article": { "fr": "Écluses du canal de Panama", "en": "Panama Canal locks" },
       "note": {
         "fr": "Le décor de la mission : les écluses qui font monter et descendre les navires. Le cargo est inventé.",
         "en": "The setting of the mission: the locks that lift ships up and down again. The freighter is invented."
       }
     },
     {
-      "article": {
-        "fr": "Jour des martyrs (Panama)",
-        "en": "Martyrs' Day (Panama)"
-      },
+      "article": { "fr": "Jour des martyrs (Panama)", "en": "Martyrs' Day (Panama)" },
       "note": {
         "fr": "Panama en 1964 : le 9 janvier, une querelle de drapeau dans la zone du canal tourne à l’émeute meurtrière.",
         "en": "Panama in 1964: on 9 January, a quarrel over a flag in the Canal Zone turned into deadly riots."
@@ -85,7 +79,7 @@
         { "from": [18, 34], "to": [18, 36] }
       ],
       "furniture": [
-        { "model": "freighter", "x": 55, "y": 22, "turn": 1 },
+        { "model": "freighter", "x": 50, "y": 26, "turn": 1 },
         { "model": "crane", "x": 26, "y": 14.8, "turn": 0 },
         { "model": "crane", "x": 44, "y": 29.2, "turn": 0 },
         { "model": "container", "x": 38, "y": 38, "turn": 0 },
@@ -123,11 +117,13 @@
         { "model": "fuse-box", "x": 30.8, "y": 38.6, "turn": 2 },
         { "model": "machine", "x": 30, "y": 34, "turn": 2 },
         { "model": "palm", "x": 14, "y": 33, "turn": 0 },
+        { "model": "palm", "x": 61.5, "y": 22, "turn": 1 },
         { "model": "palm", "x": 9.5, "y": 1.5, "turn": 0 },
         { "model": "palm", "x": 52, "y": 4.5, "turn": 1 },
         { "model": "palm", "x": 67.5, "y": 14.5, "turn": 0 },
         { "model": "palm", "x": 17.5, "y": 29, "turn": 1 },
         { "model": "palm", "x": 27.5, "y": 6.5, "turn": 0 },
+        { "model": "palm", "x": 49.5, "y": 21.5, "turn": 1 },
         { "model": "palm", "x": 2, "y": 1.5, "turn": 0 },
         { "model": "palm", "x": 1.5, "y": 30, "turn": 2 },
         { "model": "palm", "x": 54.5, "y": 1.5, "turn": 0 },
@@ -135,7 +131,6 @@
         { "model": "palm", "x": 40, "y": 45, "turn": 1 },
         { "model": "palm", "x": 25, "y": 12.5, "turn": 1 },
         { "model": "palm", "x": 64.5, "y": 33, "turn": 3 },
-        { "model": "palm", "x": 44.5, "y": 23.5, "turn": 0 },
         { "model": "palm", "x": 4.5, "y": 20.5, "turn": 2 },
         { "model": "palm", "x": 50, "y": 43.5, "turn": 0 },
         { "model": "palm", "x": 22.5, "y": 38.5, "turn": 2 },
@@ -143,7 +138,7 @@
         { "model": "palm", "x": 64.5, "y": 40.5, "turn": 2 },
         { "model": "palm", "x": 10.5, "y": 40.5, "turn": 0 },
         { "model": "palm", "x": 46, "y": 43.5, "turn": 1 },
-        { "model": "palm", "x": 20, "y": 1.5, "turn": 2 },
+        { "model": "jungle-tree", "x": 20, "y": 1.5, "turn": 2 },
         { "model": "jungle-tree", "x": 10.5, "y": 8.5, "turn": 3 },
         { "model": "jungle-tree", "x": 9.5, "y": 22, "turn": 2 },
         { "model": "jungle-tree", "x": 67.5, "y": 36, "turn": 0 },
@@ -155,8 +150,8 @@
         { "model": "jungle-tree", "x": 21.5, "y": 44, "turn": 1 },
         { "model": "jungle-tree", "x": 15.5, "y": 36.5, "turn": 1 },
         { "model": "jungle-tree", "x": 14.5, "y": 43.5, "turn": 1 },
-        { "model": "jungle-tree", "x": 10.5, "y": 12, "turn": 2 },
-        { "model": "bush", "x": 65.5, "y": 5.5, "turn": 0 },
+        { "model": "bush", "x": 64.5, "y": 6, "turn": 3 },
+        { "model": "bush", "x": 10.5, "y": 12, "turn": 2 },
         { "model": "bush", "x": 36.5, "y": 45, "turn": 0 },
         { "model": "bush", "x": 54, "y": 44.5, "turn": 2 },
         { "model": "bush", "x": 69, "y": 34, "turn": 0 },
@@ -167,13 +162,13 @@
         { "model": "bush", "x": 69, "y": 2.5, "turn": 3 },
         { "model": "bush", "x": 14.5, "y": 21.5, "turn": 2 },
         { "model": "bush", "x": 69, "y": 39, "turn": 0 },
-        { "model": "bush", "x": 7, "y": 29, "turn": 2 },
+        { "model": "banana-tree", "x": 7, "y": 29, "turn": 2 },
         { "model": "banana-tree", "x": 22, "y": 23.5, "turn": 3 },
         { "model": "banana-tree", "x": 12.5, "y": 4.5, "turn": 0 },
         { "model": "banana-tree", "x": 25, "y": 44, "turn": 3 },
         { "model": "banana-tree", "x": 1, "y": 40, "turn": 1 },
         { "model": "banana-tree", "x": 4.5, "y": 22, "turn": 3 },
-        { "model": "banana-tree", "x": 3.5, "y": 30.5, "turn": 0 },
+        { "model": "crate", "x": 3.5, "y": 30.5, "turn": 0 },
         { "model": "crate", "x": 68, "y": 44, "turn": 3 },
         { "model": "crate", "x": 12.5, "y": 2, "turn": 0 },
         { "model": "crate", "x": 42.5, "y": 1.5, "turn": 2 },
@@ -181,11 +176,10 @@
         { "model": "crate", "x": 8.5, "y": 43, "turn": 1 },
         { "model": "crate", "x": 20.5, "y": 33.5, "turn": 0 },
         { "model": "crate", "x": 69, "y": 31, "turn": 2 },
-        { "model": "crate", "x": 1.5, "y": 15, "turn": 1 },
+        { "model": "barrels", "x": 1.5, "y": 15, "turn": 1 },
+        { "model": "barrels", "x": 46, "y": 21, "turn": 2 },
         { "model": "barrels", "x": 4, "y": 44, "turn": 1 },
-        { "model": "barrels", "x": 10, "y": 6.5, "turn": 0 },
-        { "model": "barrels", "x": 16.5, "y": 1.5, "turn": 2 },
-        { "model": "barrels", "x": 1.5, "y": 11.5, "turn": 0 }
+        { "model": "barrels", "x": 48, "y": 21, "turn": 1 }
       ]
     }
   ],

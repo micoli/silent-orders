@@ -80,7 +80,7 @@
         { "from": [18, 34], "to": [18, 36] }
       ],
       "furniture": [
-        { "model": "freighter", "x": 55, "y": 22, "turn": 1 },
+        { "model": "freighter", "x": 50, "y": 26, "turn": 1 },
         { "model": "crane", "x": 26, "y": 14.8 },
         { "model": "crane", "x": 44, "y": 29.2 },
         { "model": "container", "x": 38, "y": 38 },
