@@ -156,7 +156,7 @@ export class Soundscape {
 
   // Repeated as often as the rules say, unlike what guards say.
   private cry(guard: number, at: Place): void {
-    if (soundSettings().talk.guards !== 'none') this.speak(guard, 'shout', at)
+    if (soundSettings().talk.guards !== 'none') this.speak(guard, 'wounded', at)
   }
 
   private speak(guard: number, situation: GuardSituation, at: Place): void {
