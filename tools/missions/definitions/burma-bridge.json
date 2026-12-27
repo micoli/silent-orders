@@ -76,7 +76,7 @@
         { "model": "bamboo", "x": 15, "y": 6 },
         { "model": "bamboo", "x": 12, "y": 24 },
         { "model": "bamboo", "x": 46, "y": 20 },
-        { "model": "sampan", "x": 20.5, "y": 24 }
+        { "model": "sampan", "x": 22.75, "y": 24 }
       ],
       "scatter": [
         { "model": "jungle-tree", "count": 14 },

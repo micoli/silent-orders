@@ -7,7 +7,7 @@
   "light": "day",
   "width": 52,
   "height": 34,
-  "rank": 35,
+  "rank": 16,
   "briefing": {
     "fr": "Birmanie, 1943. Un train passe chaque nuit sur ce pont de bois. Place la charge sur la grue qui le consolide et file par la jungle.",
     "en": "Burma, 1943. A train crosses this wooden bridge every night. Set the charge on the crane that shores it up and leave through the jungle."
@@ -18,20 +18,14 @@
   },
   "references": [
     {
-      "article": {
-        "fr": "Ligne Siam-Birmanie",
-        "en": "Burma Railway"
-      },
+      "article": { "fr": "Ligne Siam-Birmanie", "en": "Burma Railway" },
       "note": {
         "fr": "La ligne construite de force par des prisonniers et des travailleurs asiatiques, à laquelle la mission fait écho.",
         "en": "The line built by the forced labour of prisoners and Asian workers, which the mission echoes."
       }
     },
     {
-      "article": {
-        "fr": "Le Pont de la rivière Kwaï (roman)",
-        "en": "The Bridge over the River Kwai"
-      },
+      "article": { "fr": "Le Pont de la rivière Kwaï (roman)", "en": "The Bridge over the River Kwai" },
       "note": {
         "fr": "Le roman de Pierre Boulle sur le sabotage d’un pont de cette ligne.",
         "en": "The novel by Pierre Boulle about the sabotage of a bridge on that line."
@@ -79,7 +73,7 @@
         { "model": "bamboo", "x": 15, "y": 6, "turn": 0 },
         { "model": "bamboo", "x": 12, "y": 24, "turn": 0 },
         { "model": "bamboo", "x": 46, "y": 20, "turn": 0 },
-        { "model": "sampan", "x": 20.5, "y": 24, "turn": 0 },
+        { "model": "sampan", "x": 22.75, "y": 24, "turn": 0 },
         { "model": "lockers", "x": 42.6, "y": 22.4, "turn": 1 },
         { "model": "stove", "x": 42.45, "y": 23.65, "turn": 1 },
         { "model": "lockers", "x": 42.6, "y": 25.85, "turn": 1 },

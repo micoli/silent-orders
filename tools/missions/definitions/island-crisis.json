@@ -117,7 +117,7 @@
         { "model": "tractor", "x": 28, "y": 38 },
         { "model": "silo", "x": 51, "y": 42 },
         { "model": "chimney", "x": 34, "y": 48 },
-        { "model": "boat", "x": 60, "y": 53.9, "turn": 1 },
+        { "model": "boat", "x": 60, "y": 55, "turn": 1 },
         { "model": "palm", "x": 40, "y": 27 },
         { "model": "palm", "x": 58, "y": 27 },
         { "model": "searchlight", "x": 44, "y": 5 },

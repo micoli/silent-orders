@@ -18,27 +18,21 @@
   },
   "references": [
     {
-      "article": {
-        "fr": "Bataille de Léros",
-        "en": "Battle of Leros"
-      },
+      "article": { "fr": "Bataille de Léros", "en": "Battle of Leros" },
       "note": {
         "fr": "A inspiré la mission : la bataille pour l’île, de septembre à novembre 1943.",
         "en": "Inspired the mission: the battle for the island, from September to November 1943."
       }
     },
     {
-      "article": {
-        "fr": "Les Canons de Navarone (roman)",
-        "en": "The Guns of Navarone (novel)"
-      },
+      "article": { "fr": "Les Canons de Navarone (roman)", "en": "The Guns of Navarone (novel)" },
       "note": {
         "fr": "Le roman d’Alistair MacLean, inspiré de cette bataille et des canons de l’île.",
         "en": "The novel by Alistair MacLean, inspired by this battle and the guns of the island."
       }
     }
   ],
-  "par": 390,
+  "par": 420,
   "team": [
     { "specialist": "diver", "start": { "level": 0, "x": 3, "y": 3 } },
     { "specialist": "technician", "start": { "level": 0, "x": 5, "y": 3 } },
@@ -79,7 +73,7 @@
         { "from": [38, 36], "to": [39.5, 36] }
       ],
       "furniture": [
-        { "model": "boat", "x": 55, "y": 35.2, "turn": 1 },
+        { "model": "boat", "x": 58.25, "y": 35.2, "turn": 0 },
         { "model": "antenna", "x": 47.6, "y": 13, "turn": 0 },
         { "model": "well", "x": 30, "y": 29, "turn": 0 },
         { "model": "crate-stack", "x": 34.6, "y": 24.5, "turn": 1 },
@@ -127,6 +121,7 @@
         { "model": "tree", "x": 22.5, "y": 33, "turn": 2 },
         { "model": "tree", "x": 7.5, "y": 26.5, "turn": 2 },
         { "model": "tree", "x": 31.5, "y": 10.5, "turn": 0 },
+        { "model": "tree", "x": 52, "y": 36, "turn": 1 },
         { "model": "tree", "x": 46.5, "y": 30, "turn": 3 },
         { "model": "tree", "x": 29.5, "y": 5, "turn": 1 },
         { "model": "tree", "x": 22, "y": 37, "turn": 0 },
@@ -134,7 +129,7 @@
         { "model": "tree", "x": 42.5, "y": 7.5, "turn": 2 },
         { "model": "tree", "x": 31, "y": 12, "turn": 1 },
         { "model": "tree", "x": 45, "y": 4.5, "turn": 0 },
-        { "model": "tree", "x": 26.5, "y": 30.5, "turn": 1 },
+        { "model": "rock", "x": 26.5, "y": 30.5, "turn": 1 },
         { "model": "rock", "x": 24.5, "y": 5.5, "turn": 3 },
         { "model": "rock", "x": 40.5, "y": 1, "turn": 2 },
         { "model": "rock", "x": 7.5, "y": 5.5, "turn": 2 },
@@ -147,7 +142,7 @@
         { "model": "rock", "x": 19, "y": 8, "turn": 0 },
         { "model": "rock", "x": 37, "y": 2, "turn": 3 },
         { "model": "rock", "x": 31, "y": 7, "turn": 2 },
-        { "model": "rock", "x": 42.5, "y": 44, "turn": 0 },
+        { "model": "cactus", "x": 42.5, "y": 44, "turn": 0 },
         { "model": "cactus", "x": 2.5, "y": 30, "turn": 1 },
         { "model": "cactus", "x": 43.5, "y": 42, "turn": 0 },
         { "model": "cactus", "x": 7, "y": 17, "turn": 3 },
@@ -155,7 +150,7 @@
         { "model": "cactus", "x": 20.5, "y": 27.5, "turn": 2 },
         { "model": "cactus", "x": 56.5, "y": 11, "turn": 3 },
         { "model": "cactus", "x": 18.5, "y": 28.5, "turn": 1 },
-        { "model": "cactus", "x": 52, "y": 16.5, "turn": 0 },
+        { "model": "bush", "x": 52, "y": 16.5, "turn": 0 },
         { "model": "bush", "x": 42.5, "y": 40, "turn": 2 },
         { "model": "bush", "x": 6.5, "y": 21.5, "turn": 3 },
         { "model": "bush", "x": 54.5, "y": 44.5, "turn": 3 },
@@ -164,12 +159,11 @@
         { "model": "bush", "x": 57.5, "y": 6, "turn": 0 },
         { "model": "bush", "x": 18.5, "y": 23, "turn": 1 },
         { "model": "bush", "x": 22.5, "y": 6, "turn": 1 },
-        { "model": "bush", "x": 3.5, "y": 12.5, "turn": 0 },
+        { "model": "crate", "x": 3.5, "y": 12.5, "turn": 0 },
         { "model": "crate", "x": 4.5, "y": 7, "turn": 3 },
         { "model": "crate", "x": 15.5, "y": 35, "turn": 1 },
         { "model": "crate", "x": 19.5, "y": 1, "turn": 0 },
-        { "model": "crate", "x": 50.5, "y": 41, "turn": 3 },
-        { "model": "crate", "x": 2, "y": 7, "turn": 0 }
+        { "model": "crate", "x": 50.5, "y": 41, "turn": 3 }
       ]
     }
   ],

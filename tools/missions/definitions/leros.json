@@ -75,7 +75,7 @@
         { "from": [38, 36], "to": [39.5, 36] }
       ],
       "furniture": [
-        { "model": "boat", "x": 55, "y": 35.2, "turn": 1 },
+        { "model": "boat", "x": 58.25, "y": 35.2, "turn": 0 },
         { "model": "antenna", "x": 47.6, "y": 13 },
         { "model": "well", "x": 30, "y": 29 },
         { "model": "crate-stack", "x": 34.6, "y": 24.5, "turn": 1 },

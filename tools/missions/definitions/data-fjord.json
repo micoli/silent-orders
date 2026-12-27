@@ -58,7 +58,7 @@
         { "model": "crate", "x": 33.5, "y": 21.5 },
         { "model": "crate-long", "x": 48, "y": 21.5 },
         { "model": "hvac", "x": 49.5, "y": 9 },
-        { "model": "boat", "x": 14, "y": 31, "turn": 1 },
+        { "model": "boat", "x": 14, "y": 27, "turn": 1 },
         { "model": "van", "x": 56, "y": 28 },
         { "model": "car", "x": 60, "y": 28 },
         { "model": "car", "x": 60, "y": 12 },

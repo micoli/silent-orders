@@ -43,7 +43,7 @@
       "furniture": [
         { "model": "car", "x": 10, "y": 18, "turn": 0 },
         { "model": "black-car", "x": 9.6, "y": 12.5, "turn": 0 },
-        { "model": "boat", "x": 7.5, "y": 30.4, "turn": 1 },
+        { "model": "boat", "x": 12.5, "y": 30.5, "turn": 1 },
         { "model": "hedge", "x": 35, "y": 8, "turn": 0 },
         { "model": "hedge", "x": 35, "y": 21, "turn": 0 },
         { "model": "bench", "x": 34.8, "y": 14, "turn": 1 },

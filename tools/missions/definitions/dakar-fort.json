@@ -73,7 +73,7 @@
         { "model": "flag", "x": 23, "y": 17.5 },
         { "model": "crate-stack", "x": 30, "y": 15, "turn": 1 },
         { "model": "barrels", "x": 16, "y": 11 },
-        { "model": "boat", "x": 8, "y": 30, "turn": 1 },
+        { "model": "boat", "x": 8, "y": 34, "turn": 1 },
         { "model": "baobab", "x": 5, "y": 5 },
         { "model": "baobab", "x": 40, "y": 7 },
         { "model": "round-hut", "x": 41, "y": 28 },

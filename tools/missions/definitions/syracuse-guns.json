@@ -99,7 +99,7 @@
         { "model": "crate-stack", "x": 24, "y": 28.5, "turn": 1 },
         { "model": "crate-stack", "x": 44, "y": 33 },
         { "model": "truck", "x": 30, "y": 36, "turn": 1 },
-        { "model": "boat", "x": 56, "y": 9 }
+        { "model": "boat", "x": 59, "y": 9 }
       ],
       "scatter": [
         { "model": "cactus", "count": 12 },
