@@ -14,6 +14,18 @@
     "fr": "Message d’un appelé du contingent, transistor collé à l’oreille, avril 1961.\n\n« Ils parlent toutes les heures. Des voix graves, beaucoup de “honneur”. Le capitaine nous a réunis et nous a demandé de choisir. Personne n’a bougé. Quelqu’un a dit : “On attend la suite du programme.” »\n\n« Tout le monde ici a un transistor sous l’oreiller. S’ils entendaient une autre voix à ce micro, une seule, je crois que les casernes ne bougeraient plus. Nous sommes des milliers à attendre qu’on nous donne une bonne raison de rester assis. »",
     "en": "Message from a conscript, transistor radio pressed to his ear, April 1961.\n\n“They speak every hour. Deep voices, a great deal of ‘honour’. The captain called us together and asked us to choose. Nobody moved. Somebody said: ‘We’re waiting for the next programme.’”\n\n“Everybody here has a transistor under his pillow. If they heard another voice on that microphone, just one, I believe the barracks would stay put. There are thousands of us waiting for a good reason to remain seated.”"
   },
+  "references": [
+    {
+      "article": {
+        "fr": "Putsch des généraux",
+        "en": "Algiers putsch of 1961"
+      },
+      "note": {
+        "fr": "A inspiré la mission : les généraux prennent la radio le 22 avril 1961, mais les appelés entendent de Gaulle sur leurs transistors et refusent de suivre.",
+        "en": "Inspired the mission: the generals took the radio on 22 April 1961, but conscripts heard de Gaulle on their transistor sets and refused to follow."
+      }
+    }
+  ],
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 28 } },
     { "specialist": "sapper", "start": { "level": 0, "x": 3, "y": 28.5 } }

@@ -16,6 +16,28 @@
     "fr": "Récit d’un garde forestier, Poméranie, 1983.\n\n« On m’a retiré la parcelle 14. Raison : maladie des sapins. J’ai trente ans de métier, je n’ai jamais vu une maladie qui pose du béton et des barbelés. Les sangliers non plus, ils font le détour. »\n\n« Un jeune lieutenant m’a acheté des cèpes. Il m’a demandé si la forêt repoussait, après un feu. J’ai dit : oui, en quarante ans. Il a réfléchi, il a payé, il m’a laissé la monnaie. Ses mains tremblaient un peu. »",
     "en": "Told by a forest warden, Pomerania, 1983.\n\n“They took parcel 14 away from me. Reason given: diseased firs. Thirty years in the trade, and I’ve never seen a disease that lays concrete and barbed wire. Nor have the wild boar, they go round it.”\n\n“A young lieutenant bought some mushrooms from me. He asked whether a forest grows back after a fire. I said: yes, in forty years. He thought about it, he paid, he told me to keep the change. His hands were shaking a little.”"
   },
+  "references": [
+    {
+      "article": {
+        "fr": "Groupement nord des forces armées soviétiques",
+        "en": "Northern Group of Armed Forces"
+      },
+      "note": {
+        "fr": "Les troupes soviétiques de Pologne, qui y gardaient des armes nucléaires à l’insu du gouvernement polonais.",
+        "en": "The Soviet troops in Poland, who kept nuclear weapons there without telling the Polish government."
+      }
+    },
+    {
+      "article": {
+        "fr": "Exercice Able Archer 83",
+        "en": "Able Archer 83"
+      },
+      "note": {
+        "fr": "L’exercice de l’OTAN de novembre 1983, que Moscou put prendre pour une vraie attaque en préparation.",
+        "en": "The NATO exercise of November 1983, which Moscow may have taken for a real attack in the making."
+      }
+    }
+  ],
   "par": 450,
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 3, "y": 4 } },

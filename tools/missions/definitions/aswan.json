@@ -14,6 +14,28 @@
     "fr": "Lettre d’un dessinateur du chantier d’Assouan, 1962.\n\n« Le matin, les conseillers russes corrigent mes plans. L’après-midi, quelqu’un corrige les conseillers russes. J’ai comparé : une cote a changé de deux mètres pendant le déjeuner. Deux mètres, sur un fleuve, ce sont des villages. »\n\n« Le chef de bureau dit que les chiffres officiels sont les bons, puisqu’ils sont officiels. J’ai remis les vrais calculs dans un tiroir, sous les factures de thé. Le Nil, lui, ne lit pas les tampons. »",
     "en": "Letter from a draughtsman on the Aswan site, 1962.\n\n“In the morning the Russian advisers correct my plans. In the afternoon somebody corrects the Russian advisers. I compared them: one level had moved by two metres over lunch. Two metres, on a river, means villages.”\n\n“The head of the office says the official figures are the right ones, since they are official. I put the true calculations in a drawer, under the tea receipts. The Nile does not read rubber stamps.”"
   },
+  "references": [
+    {
+      "article": {
+        "fr": "Haut barrage d'Assouan",
+        "en": "Aswan High Dam"
+      },
+      "note": {
+        "fr": "Le lieu même de la mission : un chantier mené de 1960 à 1970 avec l’aide soviétique. Les calculs falsifiés sont inventés.",
+        "en": "The very place of the mission: a site at work from 1960 to 1970 with Soviet help. The false figures are invented."
+      }
+    },
+    {
+      "article": {
+        "fr": "Campagne internationale de l'UNESCO pour la sauvegarde des sites et monuments de Nubie",
+        "en": "International Campaign to Save the Monuments of Nubia"
+      },
+      "note": {
+        "fr": "L’autre course contre les eaux du barrage : 22 monuments déplacés, dont les temples d’Abou Simbel.",
+        "en": "The other race against the waters of the dam: 22 monuments moved, the temples of Abu Simbel among them."
+      }
+    }
+  ],
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 34 } },
     { "specialist": "sapper", "start": { "level": 0, "x": 3.5, "y": 34.5 } }

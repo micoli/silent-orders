@@ -16,6 +16,28 @@
     "fr": "Courrier des auditeurs, trié par la secrétaire de la station.\n\n« Une dame de Tanta demande pourquoi la météo annonce de la neige à Assouan le premier mardi de chaque mois. »\n« Un monsieur d’Alger demande la même chose. »\n« Un monsieur qui ne dit pas d’où il écrit nous remercie pour la neige. »\n\nLa secrétaire a classé les trois lettres ensemble. On l’a mutée aux programmes pour enfants.",
     "en": "Listeners’ letters, sorted by the station secretary.\n\n“A lady in Tanta asks why the weather forecast announces snow in Aswan on the first Tuesday of every month.”\n“A gentleman in Algiers asks the same thing.”\n“A gentleman who does not say where he is writing from thanks us for the snow.”\n\nThe secretary filed the three letters together. She was moved to children’s programmes."
   },
+  "references": [
+    {
+      "article": {
+        "fr": "Tour du Caire",
+        "en": "Cairo Tower"
+      },
+      "note": {
+        "fr": "Le lieu même de la mission, achevé en 1961. L’argent de la construction venait de la CIA, qui l’avait offert à Nasser.",
+        "en": "The very place of the mission, finished in 1961. The money that built it came from the CIA, as a gift to Nasser."
+      }
+    },
+    {
+      "article": {
+        "fr": "Voix des Arabes",
+        "en": "Voice of the Arabs"
+      },
+      "note": {
+        "fr": "La vraie radio du Caire qui « parlait à tout un continent » et soutenait les luttes contre les colonisateurs. Le message caché est inventé.",
+        "en": "The real Cairo radio that “talked to a whole continent” and backed the struggles against colonial rule. The hidden message is invented."
+      }
+    }
+  ],
   "par": 390,
   "team": [
     { "specialist": "technician", "start": { "level": 0, "x": 3, "y": 43 } },

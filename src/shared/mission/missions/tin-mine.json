@@ -16,6 +16,37 @@
     "fr": "Paroles d’un mineur de Potosí, enregistrées à quatre mille mètres.\n\n« En bas, on partage tout avec le diable : la coca, l’alcool, une cigarette. Il a sa statue dans la galerie. Lui, au moins, il ne note pas nos noms. »\n\n« La milice a une liste. Trente-deux personnes, avec l’adresse et l’heure où elles rentrent. Quand le treuil descend la nuit sans nous, on sait qu’ils cherchent un endroit où personne ne viendra regarder. Arrêtez ce treuil. »",
     "en": "Words of a Potosí miner, recorded at four thousand metres.\n\n“Down below we share everything with the devil: the coca, the liquor, a cigarette. He has his statue in the gallery. He at least doesn’t write down our names.”\n\n“The militia have a list. Thirty-two people, with their address and the time they come home. When the winch goes down at night without us, we know they’re looking for a place where nobody will come to look. Stop that winch.”"
   },
+  "references": [
+    {
+      "article": {
+        "en": "San Juan massacre"
+      },
+      "note": {
+        "fr": "La Bolivie de 1967 : le 24 juin, l’armée attaque les mineurs d’étain de Siglo XX et de Catavi.",
+        "en": "Bolivia in 1967: on 24 June, the army attacked the tin miners of Siglo XX and Catavi."
+      }
+    },
+    {
+      "article": {
+        "fr": "Cerro Rico",
+        "en": "Cerro Rico"
+      },
+      "note": {
+        "fr": "La montagne de Potosí, dont l’argent fit la fortune de l’Empire espagnol.",
+        "en": "The mountain of Potosí, whose silver made the fortune of the Spanish Empire."
+      }
+    },
+    {
+      "article": {
+        "fr": "El Tío",
+        "en": "El Tío"
+      },
+      "note": {
+        "fr": "Le « diable » de la pièce jointe : le maître du monde souterrain, à qui les mineurs offrent coca et cigarettes.",
+        "en": "The “devil” of the enclosed document: the lord of the underworld, to whom miners offer coca and cigarettes."
+      }
+    }
+  ],
   "par": 120,
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 31.5 } },

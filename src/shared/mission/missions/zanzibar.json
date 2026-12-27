@@ -16,6 +16,28 @@
     "fr": "Journal d’un opérateur de radio, retrouvé derrière un mur.\n\n« L’homme est entré avec un uniforme qu’il avait dessiné lui-même. Il a dit au micro qu’il commandait un million d’hommes. J’ai compté : ils étaient quatre, et l’un d’eux tenait la porte. »\n\n« Il m’a demandé si on l’entendait loin. J’ai répondu : jusqu’en Amérique. Il a remis sa casquette droite. »",
     "en": "Diary of a radio operator, found behind a wall.\n\n“The man came in wearing a uniform he had designed himself. He said into the microphone that he commanded a million men. I counted: there were four, and one of them was holding the door.”\n\n“He asked me whether he could be heard far away. I said: as far as America. He straightened his cap.”"
   },
+  "references": [
+    {
+      "article": {
+        "fr": "Révolution de Zanzibar",
+        "en": "Zanzibar Revolution"
+      },
+      "note": {
+        "fr": "A inspiré la mission : le sultan est renversé en quelques heures, le 12 janvier 1964.",
+        "en": "Inspired the mission: the sultan was overthrown within hours, on 12 January 1964."
+      }
+    },
+    {
+      "article": {
+        "fr": "John Okello",
+        "en": "John Okello"
+      },
+      "note": {
+        "fr": "L’homme au micro : le meneur de la révolution, qui se proclama à la radio « maréchal ».",
+        "en": "The man at the microphone: the leader of the revolution, who dubbed himself “Field Marshal” on the radio."
+      }
+    }
+  ],
   "par": 570,
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 3, "y": 3 } },

@@ -14,6 +14,28 @@
     "fr": "Extrait du journal de bord, page que le capitaine a voulu arracher.\n\n« Chargé à Mourmansk quarante caisses de “machines agricoles”. Les machines agricoles voyagent avec leurs propres gardes, qui ne savent pas distinguer un soc d’une pelle. Il est interdit de fumer à moins de vingt mètres des machines agricoles. »\n\n« J’ai deux manifestes. Le premier est pour les douanes, il est très bien tapé. Le second est dans mon coffre, pour le jour où l’on me demandera pourquoi j’ai obéi. »",
     "en": "From the ship’s log, a page the captain meant to tear out.\n\n“Loaded at Murmansk: forty crates of ‘agricultural machinery’. The agricultural machinery travels with its own guards, who can’t tell a ploughshare from a shovel. Smoking is forbidden within twenty metres of the agricultural machinery.”\n\n“I have two manifests. The first is for customs and is beautifully typed. The second is in my safe, for the day when I’m asked why I obeyed.”"
   },
+  "references": [
+    {
+      "article": {
+        "fr": "Opération Anadyr",
+        "en": "Operation Anadyr"
+      },
+      "note": {
+        "fr": "A inspiré la mission : des cargos soviétiques apportent des missiles à Cuba, sous couvert d’aide agricole.",
+        "en": "Inspired the mission: Soviet freighters brought missiles to Cuba under cover of farming aid."
+      }
+    },
+    {
+      "article": {
+        "fr": "Crise des missiles de Cuba",
+        "en": "Cuban Missile Crisis"
+      },
+      "note": {
+        "fr": "Les treize jours d’octobre 1962 où ces cargaisons mènent le monde au bord de la guerre.",
+        "en": "The thirteen days of October 1962 when those cargoes took the world to the brink of war."
+      }
+    }
+  ],
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 34 } },
     { "specialist": "spy", "start": { "level": 0, "x": 3.5, "y": 34.5 } }

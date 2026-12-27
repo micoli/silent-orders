@@ -16,6 +16,38 @@
     "fr": "Écoute n° 4471, transcrite puis barrée au crayon rouge.\n\n« — [Tender, on the phone.] Maman ? Tu m’entends ?\n— [Worried.] Il y a un drôle de bruit sur la ligne.\n— [Reassuring.] C’est le vent.\n— [Afraid, hushed.] Le vent ne respire pas, mon grand. »\n\nNote de l’opérateur, dans la marge : « Sept heures de bandes aujourd’hui. Des recettes, un divorce, un enfant qui a eu un deux en maths. Je connais ces gens mieux que mes voisins. Je leur ai souhaité bonne nuit sans m’en rendre compte. J’espère que le micro ne marche que dans un sens. »",
     "en": "Intercept no. 4471, transcribed, then struck out in red pencil.\n\n“— [Tender, on the phone.] Mum? Can you hear me?\n— [Worried.] There’s a funny noise on the line.\n— [Reassuring.] It’s the wind.\n— [Afraid, hushed.] The wind doesn’t breathe, my love.”\n\nOperator’s note in the margin: “Seven hours of tape today. Recipes, a divorce, a child who did badly in maths. I know these people better than my neighbours. I said good night to them without noticing. I do hope the microphone only works one way.”"
   },
+  "references": [
+    {
+      "article": {
+        "fr": "Brocken",
+        "en": "Brocken"
+      },
+      "note": {
+        "fr": "Le vrai poste d’écoute du Harz : sur ce sommet, la Stasi et les Soviétiques captaient les ondes d’Europe de l’Ouest.",
+        "en": "The real listening post of the Harz: on this summit, the Stasi and the Soviets picked up the airwaves of Western Europe."
+      }
+    },
+    {
+      "article": {
+        "fr": "Teufelsberg",
+        "en": "Teufelsberg"
+      },
+      "note": {
+        "fr": "Son pendant de l’autre camp : une station d’écoute américaine et britannique, à Berlin-Ouest.",
+        "en": "Its counterpart on the other side: an American and British listening station in West Berlin."
+      }
+    },
+    {
+      "article": {
+        "fr": "Frontière interallemande",
+        "en": "Inner German border"
+      },
+      "note": {
+        "fr": "La frontière de la mission, qui coupait le Harz en deux.",
+        "en": "The border of the mission, which cut the Harz in two."
+      }
+    }
+  ],
   "par": 240,
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 4, "y": 32 } },

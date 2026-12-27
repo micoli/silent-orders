@@ -16,6 +16,28 @@
     "fr": "Rapport d’un guide hmong, transmis par un pilote qui n’était pas là.\n\n« Tu regardes d’en haut, tu vois des arbres. Tu regardes d’en bas, tu vois une route. Ils attachent les branches ensemble au-dessus des camions. Quand une bombe fait un trou, ils mettent un nouvel arbre avant le matin. »\n\n« Mon fils a compté soixante camions en une nuit, puis il s’est endormi. À la réserve, ça sent l’essence et le riz. Compte bien, parle peu, et remets les feuilles où tu les as prises. Ils savent lire les feuilles. »",
     "en": "Report from a Hmong guide, passed on by a pilot who was never there.\n\n“Look from above, you see trees. Look from below, you see a road. They tie the branches together over the trucks. When a bomb makes a hole, they put in a new tree before morning.”\n\n“My son counted sixty trucks in one night, and then he fell asleep. At the store it smells of petrol and rice. Count well, say little, and put the leaves back where you found them. They know how to read leaves.”"
   },
+  "references": [
+    {
+      "article": {
+        "fr": "Piste Hô Chi Minh",
+        "en": "Ho Chi Minh trail"
+      },
+      "note": {
+        "fr": "A inspiré la mission : le réseau de routes et de pistes qui ravitaillait le Sud-Vietnam par le Laos, sous la jungle.",
+        "en": "Inspired the mission: the network of roads and trails that supplied South Vietnam through Laos, under the jungle."
+      }
+    },
+    {
+      "article": {
+        "fr": "Guerre civile laotienne",
+        "en": "Laotian Civil War"
+      },
+      "note": {
+        "fr": "La « guerre secrète » du Laos, où les États-Unis entraînaient des combattants hmong comme le guide de la pièce jointe.",
+        "en": "The “Secret War” of Laos, in which the United States trained Hmong fighters like the guide of the enclosed document."
+      }
+    }
+  ],
   "par": 150,
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 29.5 } },

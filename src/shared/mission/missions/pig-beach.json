@@ -16,6 +16,28 @@
     "fr": "Conversation radio captée au large, avril 1961.\n\n« — [Whispering, over the radio.] Tu vois la lumière ?\n— [Tense, whispering.] Je vois une lumière.\n— [Anxious, whispering.] C’est la bonne ?\n— [Grave, whispering.] On m’a dit qu’il n’y en aurait qu’une. Si elle brille encore à minuit, on y va. Si elle est éteinte, on rentre. »\n\nLong silence, bruit de moteur, puis la même voix, plus jeune qu’on ne l’aurait cru : « [Young and afraid.] Moi, j’aimerais bien qu’elle soit éteinte. »",
     "en": "Radio conversation picked up offshore, April 1961.\n\n“— [Whispering, over the radio.] Can you see the light?\n— [Tense, whispering.] I can see a light.\n— [Anxious, whispering.] Is it the right one?\n— [Grave, whispering.] They told me there’d only be one. If it’s still burning at midnight, we go in. If it’s out, we go home.”\n\nA long silence, engine noise, then the same voice, younger than you’d have thought: “[Young and afraid.] Me, I wouldn’t mind if it was out.”"
   },
+  "references": [
+    {
+      "article": {
+        "fr": "Débarquement de la baie des Cochons",
+        "en": "Bay of Pigs Invasion"
+      },
+      "note": {
+        "fr": "A inspiré la mission : le débarquement manqué du 17 avril 1961, sur la côte sud de Cuba. La balise est inventée.",
+        "en": "Inspired the mission: the failed landing of 17 April 1961 on the south coast of Cuba. The beacon is invented."
+      }
+    },
+    {
+      "article": {
+        "fr": "Brigade 2506",
+        "en": "Brigade 2506"
+      },
+      "note": {
+        "fr": "Les exilés cubains de cette flottille, formés par la CIA.",
+        "en": "The Cuban exiles of that flotilla, trained by the CIA."
+      }
+    }
+  ],
   "par": 180,
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 2 } },

@@ -14,6 +14,28 @@
     "fr": "Lettre d’un soldat du 38e parallèle, 1968.\n\n« Ici, les hommes se sont tellement fait peur que les animaux sont revenus. On voit des grues à tête rouge, des cerfs, et même, dit le cuisinier, un tigre. Ils passent entre les deux clôtures sans montrer leurs papiers. »\n\n« La nuit, leurs haut-parleurs nous souhaitent bonne nuit par notre prénom. Le mien, hier. Il y a un câble quelque part, l’adjudant en est sûr. Depuis, on ne se parle plus qu’en montrant du doigt. »",
     "en": "Letter from a soldier on the 38th parallel, 1968.\n\n“People have frightened each other so badly here that the animals have come back. We see red-crowned cranes, deer, and even, says the cook, a tiger. They walk between the two fences without showing any papers.”\n\n“At night their loudspeakers wish us good night by our first names. Mine, yesterday. There’s a cable somewhere, the warrant officer is sure of it. Since then we only talk by pointing.”"
   },
+  "references": [
+    {
+      "article": {
+        "fr": "Zone coréenne démilitarisée",
+        "en": "Korean Demilitarized Zone"
+      },
+      "note": {
+        "fr": "Le lieu de la mission : la bande de terre entre les deux Corées, où des haut-parleurs diffusaient vraiment de la propagande.",
+        "en": "The place of the mission: the strip of land between the two Koreas, where loudspeakers really did broadcast propaganda."
+      }
+    },
+    {
+      "article": {
+        "fr": "Conflit de la zone coréenne démilitarisée",
+        "en": "Korean DMZ Conflict"
+      },
+      "note": {
+        "fr": "Les accrochages de 1966 à 1969 le long de cette ligne, au plus fort en 1968.",
+        "en": "The clashes of 1966 to 1969 along that line, at their height in 1968."
+      }
+    }
+  ],
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 35.5 } },
     { "specialist": "sapper", "start": { "level": 0, "x": 3.5, "y": 36 } }

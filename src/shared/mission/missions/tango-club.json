@@ -16,6 +16,28 @@
     "fr": "Souvenir du bandonéoniste, Buenos Aires.\n\n« Il vient tous les jeudis. Il marche sur les pieds des dames et leur raconte la politique étrangère de son pays. Elles rient, elles ont mal, elles retiennent tout. »\n\n« Ces derniers temps, il pose un magnétophone dans sa loge. Il dit que c’est pour l’orchestre. J’ai joué faux exprès pendant tout un morceau : il ne m’a rien reproché. Alors j’ai compris qu’il enregistrait les autres tables. »",
     "en": "The bandoneon player remembers, Buenos Aires.\n\n“He comes every Thursday. He treads on the ladies’ feet and tells them all about his country’s foreign policy. They laugh, they ache, they remember everything.”\n\n“Lately he has been leaving a tape recorder in his box. For the orchestra, he says. I played out of tune on purpose for one whole number: he never complained. That’s when I understood he was recording the other tables.”"
   },
+  "references": [
+    {
+      "article": {
+        "fr": "Révolution libératrice",
+        "en": "Revolución Libertadora"
+      },
+      "note": {
+        "fr": "Buenos Aires en 1955 : en septembre, un coup d’État renverse Perón. Le diplomate est inventé.",
+        "en": "Buenos Aires in 1955: in September, a coup overthrew Perón. The diplomat is invented."
+      }
+    },
+    {
+      "article": {
+        "fr": "Bandonéon",
+        "en": "Bandoneon"
+      },
+      "note": {
+        "fr": "L’instrument du témoin, au cœur des orchestres de tango.",
+        "en": "The instrument of the witness, at the heart of tango orchestras."
+      }
+    }
+  ],
   "par": 120,
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 28.3 } },

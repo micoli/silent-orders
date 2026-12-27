@@ -16,6 +16,38 @@
     "fr": "Objets trouvés dans la poche d’une combinaison envoyée au pressing.\n\nUn stylo qui n’écrit pas la tête en bas. Un crayon qui écrit. Un papier plié : « Penser à dire à Valia que je pars en déplacement. Ne pas dire où. Ne pas dire dans quel sens. »\n\nLe pressing a rendu la combinaison avec un mot : « La tache d’herbe ne part pas. Gardez-la, là-haut ça vous fera plaisir. »",
     "en": "Items found in the pocket of a flight suit sent to the cleaner’s.\n\nA pen that does not write upside down. A pencil that does. A folded note: “Remember to tell Valya I am going away for work. Don’t say where. Don’t say in which direction.”\n\nThe cleaner returned the suit with a note of their own: “The grass stain won’t come out. Keep it, you’ll be glad of it up there.”"
   },
+  "references": [
+    {
+      "article": {
+        "fr": "Vostok 1",
+        "en": "Vostok 1"
+      },
+      "note": {
+        "fr": "A inspiré la mission : le premier vol d’un homme dans l’espace, celui de Gagarine, le 12 avril 1961.",
+        "en": "Inspired the mission: the first flight of a man in space, Gagarin’s, on 12 April 1961."
+      }
+    },
+    {
+      "article": {
+        "fr": "Cosmodrome de Baïkonour",
+        "en": "Baikonur Cosmodrome"
+      },
+      "note": {
+        "fr": "La « ville sans nom » : le nom de Baïkonour fut sans doute choisi pour égarer l’Ouest sur l’emplacement du site.",
+        "en": "The “town without a name”: Baikonur was probably so called to mislead the West about where the site was."
+      }
+    },
+    {
+      "article": {
+        "fr": "Sergueï Korolev",
+        "en": "Sergei Korolev"
+      },
+      "note": {
+        "fr": "Le constructeur dont l’identité resta secrète jusqu’à sa mort, en 1966.",
+        "en": "The designer whose identity was kept secret until his death in 1966."
+      }
+    }
+  ],
   "par": 390,
   "team": [
     { "specialist": "marksman", "start": { "level": 0, "x": 3, "y": 42 } },

@@ -16,6 +16,27 @@
     "fr": "Confidence d’une croupière, Macao, 1966.\n\n« Le lingot n’a pas de mémoire, c’est ce que le changeur aime en lui. Il arrive en bracelets, en dents, en alliances. On le fond derrière la cuisine. Le lendemain il est neuf, il brille, il n’a jamais connu personne. »\n\n« Le changeur mise toujours petit et perd avec le sourire. Il garde ses comptes à portée de main, près de la table, comme un éventail. Un soir, j’ai vu passer une bague que je connaissais. Je n’ai rien dit. J’ai distribué. »",
     "en": "Confided by a croupier, Macau, 1966.\n\n“Gold has no memory, that’s what the money changer likes about it. It comes in as bracelets, teeth, wedding rings. They melt it down behind the kitchen. Next day it’s new, it shines, it has never known anybody.”\n\n“He always bets small and loses with a smile. He keeps his accounts within reach, by the table, like a fan. One evening I saw a ring go by that I knew. I said nothing. I dealt.”"
   },
+  "references": [
+    {
+      "article": {
+        "en": "Pedro José Lobo"
+      },
+      "note": {
+        "fr": "Un vrai magnat du commerce de l’or de Macao, dans les années 1950. Le changeur est inventé.",
+        "en": "A real magnate of the Macau gold trade in the 1950s. The money changer is invented."
+      }
+    },
+    {
+      "article": {
+        "fr": "Émeute du 3 décembre",
+        "en": "12-3 incident"
+      },
+      "note": {
+        "fr": "L’émeute qui ébranle le pouvoir portugais à Macao, le 3 décembre 1966.",
+        "en": "The riot that shook Portuguese rule in Macau on 3 December 1966."
+      }
+    }
+  ],
   "par": 120,
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 32 } },

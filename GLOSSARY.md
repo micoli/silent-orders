@@ -122,7 +122,7 @@ A short document of the time enclosed in the file of a mission (a letter, an int
 _Avoid_: Lore, story
 
 **Historical reference**:
-An article about a real event, place or practice that a mission draws on or stands close to, listed under its context. Nothing in it helps to play.
+An article about a real event, place or practice that a mission draws on or stands close to, listed under its context. A novel or film the mission nods to may stand beside it, never alone. Nothing in it helps to play.
 _Avoid_: Source, link, attachment
 
 **Debrief**:

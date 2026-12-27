@@ -14,6 +14,38 @@
     "fr": "Avis collé sur les portes du chantier, commenté à la main.\n\n« Les rassemblements de plus de trois personnes sont interdits. » — « Et les familles ? »\n« Les réunions de famille sont autorisées sur demande. » — « Nous sommes dix mille frères. »\n\n« Les conversations téléphoniques sont écoutées. » — « Enfin quelqu’un qui nous écoute. »",
     "en": "Notice pasted on the shipyard gates, with handwritten comments.\n\n“Gatherings of more than three people are forbidden.” — “What about families?”\n“Family reunions are allowed on application.” — “We are ten thousand brothers.”\n\n“Telephone conversations are monitored.” — “At last, somebody listening to us.”"
   },
+  "references": [
+    {
+      "article": {
+        "fr": "État de siège en Pologne de 1981 à 1983",
+        "en": "Martial law in Poland"
+      },
+      "note": {
+        "fr": "A inspiré la mission : l’état de siège du 13 décembre 1981, avec son couvre-feu et ses téléphones écoutés.",
+        "en": "Inspired the mission: the martial law of 13 December 1981, with its curfew and tapped telephones."
+      }
+    },
+    {
+      "article": {
+        "fr": "Solidarność",
+        "en": "Solidarity (Polish trade union)"
+      },
+      "note": {
+        "fr": "Le syndicat dont les délégués de la mission seraient membres.",
+        "en": "The union the delegates of the mission would belong to."
+      }
+    },
+    {
+      "article": {
+        "fr": "Chantiers navals de Gdańsk",
+        "en": "Gdańsk Shipyard"
+      },
+      "note": {
+        "fr": "Le chantier lui-même, où le syndicat est né en 1980.",
+        "en": "The shipyard itself, where the union was born in 1980."
+      }
+    }
+  ],
   "team": [
     { "specialist": "diver", "start": { "level": 0, "x": 3, "y": 43 } },
     { "specialist": "sapper", "start": { "level": 0, "x": 5, "y": 43 } },

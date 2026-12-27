@@ -16,6 +16,28 @@
     "fr": "Procès-verbal d’écoute, ligne 74, jamais transmis.\n\n« — [Puzzled, on the phone.] Allô ? Il y a comme un écho.\n— [Falsely innocent.] C’est le givre.\n— [Suspicious.] Le givre dit “allô” avec un accent.\n— [Alarmed, hushed.] Raccroche, Sergueï. »\n\nObservation du technicien : il a neigé partout, sauf sur une bande de terre longue de quatre cents mètres. Prévoir une climatisation. Prévoir aussi une excuse.",
     "en": "Intercept report, line 74, never forwarded.\n\n“— [Puzzled, on the phone.] Hello? There is a sort of echo.\n— [Falsely innocent.] It’s the frost.\n— [Suspicious.] The frost says ‘hello’ with an accent.\n— [Alarmed, hushed.] Hang up, Sergei.”\n\nTechnician’s remark: it has snowed everywhere except on a strip of ground four hundred metres long. Provide cooling. Provide an excuse as well."
   },
+  "references": [
+    {
+      "article": {
+        "fr": "Opération Gold",
+        "en": "Operation Gold"
+      },
+      "note": {
+        "fr": "A inspiré la mission : le tunnel d’écoute de la CIA et du MI6, « découvert » par les Soviétiques le 21 avril 1956.",
+        "en": "Inspired the mission: the listening tunnel of the CIA and MI6, “discovered” by the Soviets on 21 April 1956."
+      }
+    },
+    {
+      "article": {
+        "fr": "George Blake (espion)",
+        "en": "George Blake"
+      },
+      "note": {
+        "fr": "La taupe du MI6 qui avait révélé le projet au KGB dès le début.",
+        "en": "The mole inside MI6 who had told the KGB of the plan from the start."
+      }
+    }
+  ],
   "par": 660,
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 3, "y": 44 } },

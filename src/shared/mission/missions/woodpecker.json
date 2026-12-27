@@ -16,6 +16,18 @@
     "fr": "Bulletin d’un club de radioamateurs.\n\n« Le Pic a encore couvert les vœux de Nouvel An de Reykjavik. Dix coups par seconde, toute la nuit. Notre membre du Yukon jure qu’il s’arrête quand on lui répond avec le même rythme. Notre membre d’Oslo a essayé : le Pic a changé de fréquence, vexé. »\n\n« Prochaine réunion jeudi. Apporter du café et un autre bruit. »",
     "en": "Newsletter of an amateur radio club.\n\n“The Woodpecker drowned out Reykjavik’s New Year greetings again. Ten taps a second, all night long. Our member in the Yukon swears it stops if you answer with the same rhythm. Our member in Oslo tried: the Woodpecker changed frequency, offended.”\n\n“Next meeting on Thursday. Bring coffee and a different noise.”"
   },
+  "references": [
+    {
+      "article": {
+        "fr": "Pic-vert russe",
+        "en": "Duga radar"
+      },
+      "note": {
+        "fr": "A inspiré la mission : un radar géant près de Tchernobyl, dont les dix coups par seconde brouillaient les ondes courtes du monde entier.",
+        "en": "Inspired the mission: a giant radar near Chernobyl, whose ten knocks a second disrupted shortwave radio around the world."
+      }
+    }
+  ],
   "par": 900,
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 3, "y": 3 } },

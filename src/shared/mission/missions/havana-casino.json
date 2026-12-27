@@ -16,6 +16,38 @@
     "fr": "Souvenir d’un trompettiste, La Havane, décembre 1958.\n\n« On jouait plus fort chaque semaine. Le directeur appelait ça de l’ambiance. En vérité, il y avait des coups de feu dans les faubourgs et il ne voulait pas que les clients changent de rythme. »\n\n« À trois heures, un homme montait avec la recette dans une boîte à chapeau. Toujours la même boîte. On faisait un solo pour couvrir l’escalier qui grince. Cet argent partait pour Miami le lendemain. Cuba, elle, restait là, à faire la vaisselle. »",
     "en": "A trumpet player remembers, Havana, December 1958.\n\n“We played louder every week. The manager called it atmosphere. The truth is there was shooting in the suburbs, and he didn’t want the customers losing the beat.”\n\n“At three in the morning a man took the takings upstairs in a hat box. Always the same box. We’d put in a solo to cover the creak of the stairs. That money left for Miami the next day. Cuba stayed behind and did the washing-up.”"
   },
+  "references": [
+    {
+      "article": {
+        "fr": "Meyer Lansky",
+        "en": "Meyer Lansky"
+      },
+      "note": {
+        "fr": "Le vrai patron des jeux : un mafieux américain, ami du dictateur Batista et conseiller de ses casinos.",
+        "en": "The real boss of the tables: an American mobster, a friend of the dictator Batista and adviser on his casinos."
+      }
+    },
+    {
+      "article": {
+        "fr": "Hôtel Habana Riviera",
+        "en": "Hotel Habana Riviera"
+      },
+      "note": {
+        "fr": "Le palace et casino que Lansky ouvre à La Havane en décembre 1957.",
+        "en": "The grand hotel and casino Lansky opened in Havana in December 1957."
+      }
+    },
+    {
+      "article": {
+        "fr": "Révolution cubaine",
+        "en": "Cuban Revolution"
+      },
+      "note": {
+        "fr": "Les « coups de feu dans les faubourgs » : la révolution qui chasse Batista au tournant de l’année 1959.",
+        "en": "The “shots in the suburbs”: the revolution that drove Batista out as 1959 began."
+      }
+    }
+  ],
   "par": 150,
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 30 } },

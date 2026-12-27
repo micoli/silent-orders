@@ -16,6 +16,38 @@
     "fr": "Récit d’un instituteur de la vallée, traduit du dari.\n\n« Les enfants reconnaissent les hélicoptères au bruit. Ils savent lequel regarde et lequel tire. J’essaie de leur apprendre les fleuves d’Asie ; ils me répondent par des moteurs. »\n\n« Un cousin balaie la cour du dépôt, à Kaboul. Il dit que tout part de là : les bidons, les camions, les plans de vol accrochés à un clou. Une semaine sans carburant, c’est une semaine de classe. On pourrait finir les fleuves. »",
     "en": "Told by a schoolteacher in the valley, translated from Dari.\n\n“The children know the helicopters by their sound. They know which one looks and which one shoots. I try to teach them the rivers of Asia; they answer me with engines.”\n\n“A cousin of mine sweeps the yard of the depot in Kabul. He says it all starts from there: the drums, the lorries, the flight plans hanging on a nail. A week without fuel is a week of school. We could finish the rivers.”"
   },
+  "references": [
+    {
+      "article": {
+        "fr": "Guerre d'Afghanistan (1979-1989)",
+        "en": "Soviet–Afghan War"
+      },
+      "note": {
+        "fr": "Le conflit de la mission, de décembre 1979 à février 1989.",
+        "en": "The conflict of the mission, from December 1979 to February 1989."
+      }
+    },
+    {
+      "article": {
+        "fr": "Offensives du Panchir",
+        "en": "Panjshir offensives (Soviet–Afghan War)"
+      },
+      "note": {
+        "fr": "Une vraie vallée qui eut son répit : une trêve d’environ un an y fut signée en janvier 1983.",
+        "en": "A real valley that had its respite: a truce of about a year was signed there in January 1983."
+      }
+    },
+    {
+      "article": {
+        "fr": "Mil Mi-24",
+        "en": "Mil Mi-24"
+      },
+      "note": {
+        "fr": "L’hélicoptère de combat soviétique de cette guerre, celui « qui tire ».",
+        "en": "The Soviet gunship of that war, the one “that shoots”."
+      }
+    }
+  ],
   "par": 150,
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 32 } },

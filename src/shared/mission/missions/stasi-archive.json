@@ -16,6 +16,28 @@
     "fr": "Note de service affichée près de l’ascenseur.\n\n« Rappel : les broyeuses ont droit à dix minutes de repos par heure. Les camarades, non. »\n\nAu crayon, dessous : « La troisième a rendu l’âme sur la lettre K. Quelqu’un déchire à la main. » Puis, d’une autre écriture : « Dis-lui de ne pas trop s’appliquer. »",
     "en": "Notice posted beside the lift.\n\n“Reminder: the shredders are entitled to ten minutes’ rest an hour. Comrades are not.”\n\nIn pencil, underneath: “The third one died on the letter K. Somebody is tearing by hand.” And in another hand: “Tell them not to try too hard.”"
   },
+  "references": [
+    {
+      "article": {
+        "fr": "Archives de la Stasi",
+        "en": "Stasi Records Agency"
+      },
+      "note": {
+        "fr": "A inspiré la mission : les broyeuses tombèrent vraiment en panne, et les agents finirent à la main. Les sacs de papier furent gardés.",
+        "en": "Inspired the mission: the shredders really did break down and officers finished by hand. The bags of paper were kept."
+      }
+    },
+    {
+      "article": {
+        "fr": "Manifestations du lundi",
+        "en": "Monday demonstrations in East Germany"
+      },
+      "note": {
+        "fr": "Les marches pacifiques parties de Leipzig en septembre 1989.",
+        "en": "The peaceful marches that started in Leipzig in September 1989."
+      }
+    }
+  ],
   "par": 300,
   "team": [
     { "specialist": "technician", "start": { "level": 0, "x": 2.5, "y": 40 } },

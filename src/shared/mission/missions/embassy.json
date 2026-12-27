@@ -11,6 +11,28 @@
     "fr": "Rapport du jardinier de l’ambassade, Vienne, novembre 1956.\n\n« J’avais demandé deux fois la permission de tailler le lierre. On m’a répondu que la façade était plus élégante ainsi, et que la question était close. La fenêtre du premier, elle, ne l’est pas : le chiffreur fume et son supérieur déteste l’odeur. »\n\n« Depuis Budapest, les lampes restent allumées toute la nuit. Il arrive des gens avec une valise, et des valises sans les gens. Le livre de codes ne quitte pas l’étage. Le chiffreur dit qu’il en rêve en colonnes de cinq. »",
     "en": "The embassy gardener’s report, Vienna, November 1956.\n\n“Twice I asked permission to cut back the ivy. I was told the front was more elegant that way and the matter was closed. The first-floor window isn’t: the cipher clerk smokes, and his superior can’t stand the smell.”\n\n“Since Budapest the lamps burn all night. People arrive with a suitcase, and suitcases arrive without people. The code book never leaves that floor. The clerk says he dreams of it, in groups of five.”"
   },
+  "references": [
+    {
+      "article": {
+        "fr": "Révolution hongroise de 1956",
+        "en": "Hungarian Revolution of 1956"
+      },
+      "note": {
+        "fr": "Ce qui tient les lampes allumées : la révolte de Budapest, écrasée en novembre. Environ 200 000 Hongrois s’exilent, surtout vers l’Autriche.",
+        "en": "What keeps the lamps burning: the Budapest uprising, crushed in November. About 200,000 Hungarians fled, mostly to Austria."
+      }
+    },
+    {
+      "article": {
+        "fr": "Occupation de l'Autriche après la Seconde Guerre mondiale",
+        "en": "Allied-occupied Austria"
+      },
+      "note": {
+        "fr": "L’Autriche des quatre puissances, qui a retrouvé sa liberté en 1955, un an avant la mission. L’ambassade est inventée.",
+        "en": "The Austria of the four powers, free again in 1955, a year before the mission. The embassy is invented."
+      }
+    }
+  ],
   "levels": [
     {
       "floors": [],

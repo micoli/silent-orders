@@ -11,6 +11,38 @@
     "fr": "Entretien avec un technicien de l’Oural, visage caché, 1979.\n\n« Sur la carte, il n’y a rien. Pas de ville, pas de route, pas nous. Mon fils est né dans un endroit qui n’existe pas ; sur ses papiers, on a mis le nom d’une gare à cent kilomètres. »\n\n« Un jour, l’aiguille est montée et le directeur a fait changer le cadran. Tout est noté dans son registre à lui, pas dans le nôtre. Écoutez-moi bien : la pompe, vous pouvez. On s’arrêtera, on fera semblant d’être en panne. Mais le cœur, n’y touchez pas. Il y a du lait qui part d’ici chaque matin. »",
     "en": "Interview with a technician from the Urals, face hidden, 1979.\n\n“On the map there’s nothing. No town, no road, no us. My son was born in a place that doesn’t exist; on his papers they put the name of a station a hundred kilometres away.”\n\n“One day the needle went up, and the director had the dial replaced. It’s all written down in his register, not in ours. Listen to me carefully: the pump, you can. We’ll shut down, we’ll pretend to have broken down. But the core, don’t touch it. There’s milk leaving here every morning.”"
   },
+  "references": [
+    {
+      "article": {
+        "fr": "Complexe nucléaire Maïak",
+        "en": "Mayak"
+      },
+      "note": {
+        "fr": "Un vrai complexe nucléaire secret de l’Oural, bâti pour produire du plutonium.",
+        "en": "A real secret nuclear complex in the Urals, built to make plutonium."
+      }
+    },
+    {
+      "article": {
+        "fr": "Catastrophe nucléaire de Kychtym",
+        "en": "Kyshtym disaster"
+      },
+      "note": {
+        "fr": "L’accident qui y contamina la région en 1957.",
+        "en": "The accident there that contaminated the region in 1957."
+      }
+    },
+    {
+      "article": {
+        "fr": "Ville fermée",
+        "en": "Closed city"
+      },
+      "note": {
+        "fr": "La ville « qui n’existe pas » : absente des cartes, avec une adresse empruntée à une autre.",
+        "en": "The town that “does not exist”: missing from maps, with an address borrowed from another."
+      }
+    }
+  ],
   "levels": [
     {
       "floors": [],

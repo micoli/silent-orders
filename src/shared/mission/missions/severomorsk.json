@@ -16,6 +16,37 @@
     "fr": "Journal de bord officieux d’un sonariste.\n\n« Entendu une baleine. Entendu l’autre sonariste entendre la baleine. Entendu le cuisinier, à trois compartiments, rater une omelette. »\n\n« Nouvelle hélice posée demain. On me dit que je n’entendrai plus rien du tout. Ma femme demande si on peut en avoir une pour les voisins. »",
     "en": "Unofficial log of a sonar operator.\n\n“Heard a whale. Heard the other sonar operator hearing the whale. Heard the cook, three compartments away, spoil an omelette.”\n\n“New propeller to be fitted tomorrow. They tell me I shall hear nothing at all. My wife asks if we can have one for the neighbours.”"
   },
+  "references": [
+    {
+      "article": {
+        "fr": "Severomorsk",
+        "en": "Severomorsk"
+      },
+      "note": {
+        "fr": "Le lieu de la mission : une ville fermée, principale base de la flotte du Nord.",
+        "en": "The place of the mission: a closed town, the main base of the Northern Fleet."
+      }
+    },
+    {
+      "article": {
+        "en": "Toshiba–Kongsberg scandal"
+      },
+      "note": {
+        "fr": "Une vraie affaire d’hélices silencieuses, dans les années 1980 : des machines vendues en secret à l’URSS.",
+        "en": "A real affair of quiet propellers, in the 1980s: machine tools sold in secret to the USSR."
+      }
+    },
+    {
+      "article": {
+        "fr": "John Anthony Walker",
+        "en": "John Anthony Walker"
+      },
+      "note": {
+        "fr": "L’espion américain qui, dès 1967, renseigna l’URSS, notamment sur le bruit de ses hélices.",
+        "en": "The American spy who informed the USSR from 1967, among other things about the noise of its propellers."
+      }
+    }
+  ],
   "par": 330,
   "team": [
     { "specialist": "diver", "start": { "level": 0, "x": 3, "y": 3 } },

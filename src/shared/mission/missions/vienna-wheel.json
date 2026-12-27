@@ -16,6 +16,38 @@
     "fr": "Lettre d’un forain à la direction du parc.\n\n« Je signale que quatre messieurs ont fait onze tours de roue sans regarder la vue. Je signale que l’un des quatre est resté dans la nacelle. Je signale qu’il n’avait plus de chaussures. »\n\n« Je demande si l’on doit rembourser. Je demande aussi qu’on me change de manège : aux chevaux de bois, personne ne parle bas. »",
     "en": "Letter from a showman to the park management.\n\n“I report that four gentlemen went round the wheel eleven times without looking at the view. I report that one of the four stayed in the cabin. I report that he no longer had any shoes.”\n\n“I ask whether a refund is due. I also ask to be moved to another ride: on the wooden horses nobody whispers.”"
   },
+  "references": [
+    {
+      "article": {
+        "fr": "Le Troisième Homme (film)",
+        "en": "The Third Man"
+      },
+      "note": {
+        "fr": "A inspiré la mission : le film de Carol Reed, avec sa grande roue et son trafic de pénicilline coupée.",
+        "en": "Inspired the mission: Carol Reed’s film, with its great wheel and its racket in diluted penicillin."
+      }
+    },
+    {
+      "article": {
+        "fr": "Grande roue de Vienne",
+        "en": "Wiener Riesenrad"
+      },
+      "note": {
+        "fr": "La vraie grande roue du Prater, construite en 1897.",
+        "en": "The real great wheel of the Prater, built in 1897."
+      }
+    },
+    {
+      "article": {
+        "fr": "Occupation de l'Autriche après la Seconde Guerre mondiale",
+        "en": "Allied-occupied Austria"
+      },
+      "note": {
+        "fr": "La Vienne de 1951, encore occupée par les quatre puissances.",
+        "en": "The Vienna of 1951, still occupied by the four powers."
+      }
+    }
+  ],
   "par": 330,
   "team": [
     { "specialist": "marksman", "start": { "level": 0, "x": 3, "y": 3 } },

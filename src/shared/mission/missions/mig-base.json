@@ -16,6 +16,37 @@
     "fr": "Débriefing d’un pilote, transcription partielle, 1967.\n\n« — [Stern and formal.] Décrivez l’appareil.\n— [Embarrassed.] Je ne peux pas.\n— [Impatient.] Vous l’avez vu ?\n— [Shaken.] J’ai vu l’endroit où il venait d’être. Trois fois. »\n\n« Selon nos sources, les caisses sont arrivées par rail avec deux ingénieurs et une notice de quatre cents pages, que les mécaniciens de Kép traduisent au fur et à mesure. Ils en étaient ce matin au chapitre “premier vol”. »",
     "en": "Pilot debriefing, partial transcript, 1967.\n\n“— [Stern and formal.] Describe the aircraft.\n— [Embarrassed.] I can’t.\n— [Impatient.] Did you see it?\n— [Shaken.] I saw the place it had just been. Three times.”\n\n“Our sources say the crates came by rail with two engineers and a four-hundred-page manual, which the mechanics at Kep are translating as they go. This morning they had reached the chapter called ‘First flight’.”"
   },
+  "references": [
+    {
+      "article": {
+        "en": "Kép Air Base"
+      },
+      "note": {
+        "fr": "Le lieu même de la mission : une base aérienne au nord-est de Hanoï, attaquée pour la première fois en avril 1967.",
+        "en": "The very place of the mission: an air base north-east of Hanoi, first attacked in April 1967."
+      }
+    },
+    {
+      "article": {
+        "fr": "Mikoyan-Gourevitch MiG-21",
+        "en": "Mikoyan-Gurevich MiG-21"
+      },
+      "note": {
+        "fr": "L’avion auquel fait penser le « modèle inconnu », déjà présent au Vietnam à cette date.",
+        "en": "The aircraft the “unknown model” brings to mind, already in Vietnam by then."
+      }
+    },
+    {
+      "article": {
+        "fr": "Opération Bolo",
+        "en": "Operation Bolo"
+      },
+      "note": {
+        "fr": "La ruse américaine du 2 janvier 1967 pour attirer ces chasseurs au combat.",
+        "en": "The American ruse of 2 January 1967 to draw those fighters into battle."
+      }
+    }
+  ],
   "par": 150,
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 33.5 } },

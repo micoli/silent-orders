@@ -16,6 +16,18 @@
     "fr": "Addition retrouvée sous une soucoupe.\n\n« 1 café noir (le monsieur au journal). 1 café noir (le monsieur qui regarde le monsieur au journal). 1 café noir (la dame qui paie pour qu’on lui dise qui est le deuxième monsieur). 3 parts de gâteau : ils ont fini par s’asseoir ensemble. »\n\n« Pourboire : généreux, en quatre monnaies. »",
     "en": "Bill found under a saucer.\n\n“1 black coffee (gentleman with newspaper). 1 black coffee (gentleman watching gentleman with newspaper). 1 black coffee (lady paying to be told who the second gentleman is). 3 slices of cake: they ended up sitting together.”\n\n“Tip: generous, in four currencies.”"
   },
+  "references": [
+    {
+      "article": {
+        "fr": "Territoire libre de Trieste",
+        "en": "Free Territory of Trieste"
+      },
+      "note": {
+        "fr": "La Trieste de la mission : de 1947 à 1954, un territoire divisé en deux zones, entre l’Italie et la Yougoslavie.",
+        "en": "The Trieste of the mission: from 1947 to 1954, a territory split into two zones, between Italy and Yugoslavia."
+      }
+    }
+  ],
   "par": 300,
   "team": [
     { "specialist": "diver", "start": { "level": 0, "x": 3, "y": 41 } },

@@ -14,6 +14,27 @@
     "fr": "Lettre d’un glaciologue à son directeur de thèse.\n\n« Cher professeur, j’ai enfin mes mille mètres de glace, soit cent mille ans de climat. Les militaires ont, eux, un cinéma, un coiffeur et un réacteur. »\n\n« La glace avance d’un mètre par mois et personne ne le leur dit franchement. Le coiffeur s’en est aperçu : son miroir se rapproche. Le plus vieux flocon de ma carotte est tombé avant que nous ayons des mots. Il ne me semble pas impressionné. »",
     "en": "Letter from a glaciologist to a thesis supervisor.\n\n“Dear Professor, I have my thousand metres of ice at last, a hundred thousand years of climate. The military have a cinema, a barber and a reactor.”\n\n“The ice moves a metre a month and nobody tells them so plainly. The barber has noticed: his mirror is getting closer. The oldest snowflake in my core fell before we had words. It does not seem impressed.”"
   },
+  "references": [
+    {
+      "article": {
+        "fr": "Camp Century",
+        "en": "Camp Century"
+      },
+      "note": {
+        "fr": "A inspiré la mission : une base américaine creusée dans la glace, avec son réacteur nucléaire et ses carottes de glace.",
+        "en": "Inspired the mission: an American base dug into the ice, with its nuclear reactor and its ice cores."
+      }
+    },
+    {
+      "article": {
+        "en": "Project Iceworm"
+      },
+      "note": {
+        "fr": "Le projet secret derrière la base : jusqu’à 600 missiles nucléaires sous la calotte. Il fut abandonné en 1966.",
+        "en": "The secret project behind the base: up to 600 nuclear missiles under the ice sheet. It was cancelled in 1966."
+      }
+    }
+  ],
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 3, "y": 46 } },
     { "specialist": "spy", "start": { "level": 0, "x": 5, "y": 46 } },

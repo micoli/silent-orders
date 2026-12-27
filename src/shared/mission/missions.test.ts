@@ -14,9 +14,12 @@ it.each(MISSIONS)('encloses a context of two to four paragraphs in $id', ({ cont
   expect(en).toBe(fr)
 })
 
-it.each(MISSIONS.filter(({ era }) => era === '1943'))('refers to real history in $id', ({ references }) => {
-  expect(references?.length).toBeGreaterThanOrEqual(1)
-})
+it.each(MISSIONS.filter((mission) => mission.era !== '2020s' && mission !== TRAINING_YARD))(
+  'refers to real history in $id',
+  ({ references }) => {
+    expect(references?.length).toBeGreaterThanOrEqual(1)
+  },
+)
 
 it('gives no number to the training yard', () => {
   expect(numberInEra(TRAINING_YARD)).toBe(0)

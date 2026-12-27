@@ -16,6 +16,38 @@
     "fr": "Consignes du majordome aux nouveaux domestiques de l’île.\n\n« Monsieur ne reçoit personne sans carton. Monsieur ne descend plus au village. Monsieur fait goûter son café. Si l’on vous demande la profession de Monsieur, il est dans les chiffres. »\n\n« Les invités arrivent en vedette, par le ponton, et sont fouillés avec courtoisie. Le reste du rivage n’est pas gardé : l’eau du lac est à douze degrés, et Monsieur tient pour impossible ce qui est désagréable. »",
     "en": "The butler’s instructions to new staff on the island.\n\n“Sir receives nobody without a card. Sir no longer goes down to the village. Sir has his coffee tasted. If you are asked what Sir does for a living, he is in figures.”\n\n“Guests come by launch, to the landing stage, and are searched with courtesy. The rest of the shore is not guarded: the lake is at twelve degrees, and Sir considers anything unpleasant to be impossible.”"
   },
+  "references": [
+    {
+      "article": {
+        "fr": "Opération Tonnerre (roman)",
+        "en": "Thunderball (novel)"
+      },
+      "note": {
+        "fr": "Le clin d’œil de la mission : un roman de James Bond paru en 1961, avec sa propre organisation criminelle.",
+        "en": "The wink of the mission: a James Bond novel published in 1961, with a criminal organisation of its own."
+      }
+    },
+    {
+      "article": {
+        "fr": "Réunion d'Apalachin",
+        "en": "Apalachin meeting"
+      },
+      "note": {
+        "fr": "Une vraie réunion de l’ombre dans une villa : les chefs de la mafia américaine, en novembre 1957.",
+        "en": "A real shadowy gathering at a private house: the heads of the American Mafia, in November 1957."
+      }
+    },
+    {
+      "article": {
+        "fr": "Comacina",
+        "en": "Isola Comacina"
+      },
+      "note": {
+        "fr": "La vraie île du lac de Côme. Le banquier et sa villa sont inventés.",
+        "en": "The real island of Lake Como. The banker and his villa are invented."
+      }
+    }
+  ],
   "par": 120,
   "team": [
     { "specialist": "diver", "start": { "level": 0, "x": 3, "y": 25 } },

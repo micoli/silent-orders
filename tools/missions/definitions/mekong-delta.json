@@ -14,6 +14,36 @@
     "fr": "Récit d’une batelière du delta, 1970.\n\n« Le fleuve a neuf bras, comme le dragon, mais personne ne les trouve tous. Moi j’en connais onze. Les soldats ont des cartes ; la carte est juste le jour où on la dessine. »\n\n« Sur chaque îlot, un poste. Au premier, ils pêchent. Au deuxième, ils boivent. Au troisième, ils ne font ni l’un ni l’autre, et c’est là qu’il faut couper le moteur. Tous parlent à la grande base qui flotte, avec ses antennes comme des roseaux morts. »\n\n« Elle écoute, elle écoute tout. Ma mère, qui est sourde, dit qu’elle la plaint. Moi, je chante faux en passant devant. Il faut bien leur donner du travail. »",
     "en": "Told by a boatwoman of the delta, 1970.\n\n“The river has nine arms, like the dragon, but nobody ever finds them all. I know eleven. The soldiers have maps; a map is right on the day they draw it.”\n\n“On every islet, a post. At the first, they fish. At the second, they drink. At the third they do neither, and that’s where you cut the engine. They all talk to the big base that floats, with its aerials like dead reeds.”\n\n“It listens, it listens to everything. My mother, who is deaf, says she pities it. Me, I sing out of tune when I go past. You have to give them something to do.”"
   },
+  "references": [
+    {
+      "article": {
+        "en": "Mobile Riverine Force"
+      },
+      "note": {
+        "fr": "Une vraie base flottante du delta : une force fluviale américaine créée en 1967. La mission en reprend l’idée, pas les faits.",
+        "en": "A real floating base in the delta: an American river force created in 1967. The mission borrows the idea, not the facts."
+      }
+    },
+    {
+      "article": {
+        "en": "Operation Sealords"
+      },
+      "note": {
+        "fr": "L’opération en cours dans le delta en 1970, contre les voies de ravitaillement venues du Cambodge.",
+        "en": "The operation under way in the delta in 1970, against the supply lines from Cambodia."
+      }
+    },
+    {
+      "article": {
+        "fr": "Delta du Mékong",
+        "en": "Mekong Delta"
+      },
+      "note": {
+        "fr": "Le delta des « neuf dragons » dont parle la batelière.",
+        "en": "The delta of the “nine dragons” the boatwoman speaks of."
+      }
+    }
+  ],
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 47 } },
     { "specialist": "sapper", "start": { "level": 0, "x": 2, "y": 49 } }

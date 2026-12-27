@@ -14,6 +14,27 @@
     "fr": "Procès-verbal du poste frontière, altitude 5 100 mètres.\n\n« Objet trouvé dans la neige : une caisse métallique, des antennes, une inscription étrangère. L’objet est tiède. Le caporal propose de le garder sous la tente pour la nuit. Les hommes sont contents, c’est la première fois qu’ils ont chaud depuis octobre. »\n\n« Ajout du lendemain : trois hommes ont la nausée. Nous pensons à l’altitude. Nous appellerons la vallée par radio dès que le vent tombera, pour demander à quoi sert cet appareil. »",
     "en": "Border post report, altitude 5,100 metres.\n\n“Item found in the snow: one metal case, aerials, foreign lettering. The item is warm. The corporal suggests keeping it in the tent overnight. The men are pleased, they haven’t been warm since October.”\n\n“Added the next day: three men feel sick. We put it down to the altitude. We shall radio the valley as soon as the wind drops, to ask what this device is for.”"
   },
+  "references": [
+    {
+      "article": {
+        "en": "India–United States espionage on Nanda Devi"
+      },
+      "note": {
+        "fr": "A inspiré la mission : en octobre 1965, la CIA et les services indiens perdent en montagne un générateur au plutonium destiné à surveiller la Chine.",
+        "en": "Inspired the mission: in October 1965, the CIA and Indian intelligence lost a plutonium generator in the mountains, meant to help watch China."
+      }
+    },
+    {
+      "article": {
+        "fr": "Générateur thermoélectrique à radioisotope",
+        "en": "Radioisotope thermoelectric generator"
+      },
+      "note": {
+        "fr": "Pourquoi l’objet est tiède : la désintégration du plutonium dégage de la chaleur, convertie en électricité.",
+        "en": "Why the object is warm: decaying plutonium gives off heat, which is turned into electricity."
+      }
+    }
+  ],
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 2, "y": 31.5 } },
     { "specialist": "sapper", "start": { "level": 0, "x": 3.5, "y": 32 } }

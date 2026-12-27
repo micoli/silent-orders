@@ -16,6 +16,28 @@
     "fr": "Registre du maître éclusier, colonne « Observations ».\n\n« Navire 1 : bananes. Navire 2 : bananes. Navire 3 : bananes, d’après le capitaine ; les bananes ont une antenne. »\n\n« Un crocodile a passé l’écluse gratis, comme chaque lundi. J’ai demandé au capitaine du navire 3 pourquoi il regardait sa montre et pas le crocodile. »",
     "en": "Lock master’s register, “Remarks” column.\n\n“Ship 1: bananas. Ship 2: bananas. Ship 3: bananas, according to the captain; the bananas have an aerial.”\n\n“A crocodile went through the lock free of charge, as it does every Monday. I asked the captain of ship 3 why he was looking at his watch and not at the crocodile.”"
   },
+  "references": [
+    {
+      "article": {
+        "fr": "Écluses du canal de Panama",
+        "en": "Panama Canal locks"
+      },
+      "note": {
+        "fr": "Le décor de la mission : les écluses qui font monter et descendre les navires. Le cargo est inventé.",
+        "en": "The setting of the mission: the locks that lift ships up and down again. The freighter is invented."
+      }
+    },
+    {
+      "article": {
+        "fr": "Jour des martyrs (Panama)",
+        "en": "Martyrs' Day (Panama)"
+      },
+      "note": {
+        "fr": "Panama en 1964 : le 9 janvier, une querelle de drapeau dans la zone du canal tourne à l’émeute meurtrière.",
+        "en": "Panama in 1964: on 9 January, a quarrel over a flag in the Canal Zone turned into deadly riots."
+      }
+    }
+  ],
   "par": 570,
   "team": [
     { "specialist": "diver", "start": { "level": 0, "x": 3, "y": 20.5 } },
