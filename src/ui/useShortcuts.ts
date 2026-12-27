@@ -3,8 +3,10 @@ import type { Play } from '../game/play'
 import { ABILITY_NAMES, type Ability } from '../shared/world/commands'
 import { ABILITY_KEYS, CRAWL_KEY } from './keys'
 
-const useOrDrop = (play: Play, ability: Ability) => {
+const useOrDrop = (play: Play, key: string) => {
+  const [ability, ...others] = ABILITY_NAMES.filter((each) => ABILITY_KEYS[each] === key) as [Ability, ...Ability[]]
   if (ability === 'carry' && play.getState().laden) play.dropBody()
+  else if (others.length) play.useClosest([ability, ...others])
   else play.use(ability)
 }
 
@@ -16,7 +18,7 @@ export const useShortcuts = (play: Play, listening: boolean, onEscape: () => voi
       [CRAWL_KEY]: () => play.toggleCrawl(),
       v: () => play.toggleSight(),
       b: () => play.toggleCones(),
-      ...Object.fromEntries(ABILITY_NAMES.map((ability) => [ABILITY_KEYS[ability], () => useOrDrop(play, ability)])),
+      ...Object.fromEntries(Object.values(ABILITY_KEYS).map((key) => [key, () => useOrDrop(play, key)])),
       l: () => play.togglePlanning(),
       ' ': () => play.launch(),
       F5: () => play.save(),

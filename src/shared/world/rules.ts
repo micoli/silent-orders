@@ -78,6 +78,10 @@ export const RIFLE = { damage: 100, drawnSeconds: 3, reach: 24, sight: 28 }
 export const DROWN_REACH = 1.5
 export const HEAL = 50
 export const SUPPLIES = { bullets: 8, medkits: 1, traps: 2, grenades: 2, cartridges: 4 }
+// What a body gives to whoever loots it, by kind of supply.
+export const LOOT = { bullets: 4, medkits: 1, grenades: 1, cartridges: 1 }
+// How long the players are told what was found.
+export const FOUND_SECONDS = 2.5
 export const TRAP_REACH = 0.5
 export const GRENADE = { flight: 1, radius: 2.5, damage: 100 }
 export const CHARGE = { fuse: 20, radius: 3, damage: 100 }

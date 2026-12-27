@@ -7,6 +7,7 @@ import { advance, type Body, halt, heightOf, near, sendTo, spotOf } from './body
 import type { Ability, Command } from './commands'
 import { type Guard, guardsOf, newGuard } from './guard'
 import { hear, hearSteps, startSearch, stepGuard } from './guardMind'
+import { type Loot, lootOf } from './loot'
 import { stepMachine } from './machineMind'
 import { type Candidate, candidatesFor, hurtGuard, isAble, isPossible, isProspect, prospectsFor, pursue } from './orders'
 import {
@@ -19,6 +20,8 @@ import {
   isStep,
   MAX_STEPS,
   mayFell,
+  mayTie,
+  mayYield,
   type Plan,
   type PlanItem,
   planFromPrepared,
@@ -41,6 +44,7 @@ import {
   DOWN_SECONDS,
   FOLLOW_SECONDS,
   FORGET_SECONDS,
+  FOUND_SECONDS,
   GRENADE,
   MEMORY_SECONDS,
   NOISE,
@@ -69,6 +73,12 @@ export interface Noise extends High {
 
 export interface Blast extends High {
   radius: number
+  age: number
+}
+
+// What a specialist just looted, for their player to be told.
+export interface Find extends Loot {
+  by: SpecialistKind
   age: number
 }
 
@@ -131,6 +141,7 @@ const newState = (mission: Mission, seed: number) => ({
   shots: [] as Shot[],
   noises: [] as Noise[],
   blasts: [] as Blast[],
+  finds: [] as Find[],
   plan: emptyPlan(),
   sightings: [] as [number, Sighting][],
   time: 0,
@@ -170,6 +181,7 @@ export class World {
   shots!: Shot[]
   noises!: Noise[]
   blasts!: Blast[]
+  finds!: Find[]
   plan!: Plan
   readonly sightings = new Map<number, Sighting>()
   private readonly original: Mission
@@ -208,15 +220,21 @@ export class World {
   adopt({ sightings, prepared, ...state }: OlderState): void {
     const openings = this.openings
     Object.assign(this, state)
-    // Older saves know nothing of tied guards, vehicles, machines, locks and dead alarms, nor of swimming.
+    // Older saves know nothing of tied guards, vehicles, machines, locks and dead alarms, nor of swimming, gags and loot.
     this.plan = state.plan ? { ...emptyPlan(), ...state.plan } : planFromPrepared(prepared)
     this.unlocked = state.unlocked ?? []
     this.deadAlarms = state.deadAlarms ?? []
-    for (const who of this.specialists) Object.assign(who, { wet: who.wet ?? false, air: who.air ?? AIR.seconds })
+    this.finds = state.finds ?? []
+    for (const who of this.specialists) {
+      const given = this.original.team.find(({ specialist }) => specialist === who.kind)?.supplies
+      Object.assign(who, { wet: who.wet ?? false, air: who.air ?? AIR.seconds, loot: lootOf(who.kind, given) })
+    }
     this.vehicles = state.vehicles ?? []
     this.guards = state.guards.map((guard) => ({
       ...guard,
       tied: guard.tied ?? false,
+      gagged: guard.gagged ?? false,
+      looted: guard.looted ?? false,
       cryIn: guard.cryIn ?? 0,
       untying: guard.untying ?? 0,
       machine: guard.machine ?? false,
@@ -427,6 +445,7 @@ export class World {
     this.shots = aged(this.shots, seconds, SHOT_SECONDS)
     this.noises = aged(this.noises, seconds, NOISE_SECONDS)
     this.blasts = aged(this.blasts, seconds, BLAST_SECONDS)
+    this.finds = aged(this.finds, seconds, FOUND_SECONDS)
     this.stepPlan()
     for (const who of this.specialists) this.stepSpecialist(who, seconds)
     this.stepNoise(seconds)
@@ -482,6 +501,7 @@ export class World {
 
   untie(guard: Guard): void {
     guard.tied = false
+    guard.gagged = false
     this.wake(guard)
   }
 
@@ -562,13 +582,25 @@ export class World {
     return !('target' in command) || isProspect(this, command)
   }
 
-  // What takes a body needs a guard who is down, or a step of anyone that may bring them down.
+  // What takes a body needs a guard in the right state, or a step of anyone that may bring them to it.
   private mayFindBody(command: Command): boolean {
-    if (command.do !== 'carry' && command.do !== 'tie' && command.do !== 'uniform') return true
-    if (!('guard' in command.target)) return true
-    const { guard } = command.target
-    if (this.guards.some(({ id, condition }) => id === guard && condition !== 'up')) return true
-    return stepsOf(this.plan).some((step) => isAhead(step) && mayFell(step.command, guard))
+    if (!('target' in command) || !('guard' in command.target)) return true
+    const { guard: id } = command.target
+    const guard = this.guards.find((each) => each.id === id)
+    const isPlanned = (may: (command: Command, guard: number) => boolean) =>
+      stepsOf(this.plan).some((step) => isAhead(step) && may(step.command, id))
+    switch (command.do) {
+      case 'carry':
+      case 'tie':
+      case 'uniform':
+        return (!!guard && guard.condition !== 'up') || isPlanned(mayFell)
+      case 'gag':
+        return !!guard?.tied || isPlanned(mayTie)
+      case 'loot':
+        return !!guard?.tied || guard?.condition === 'dead' || isPlanned(mayYield)
+      default:
+        return true
+    }
   }
 
   private stepPlan(): void {

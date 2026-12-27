@@ -3,6 +3,7 @@ import type { Ways } from '../space/path'
 import type { Eye } from '../space/sight'
 import { type Body, bodyAt, heightOf } from './body'
 import type { Use } from './commands'
+import { type Loot, lootOf } from './loot'
 import { AIR, CARRY_SPEED, CHEST, CRAWL_SPEED, EYES, HEALTH, RIFLE, RUN_SPEED, SUPPLIES, SWIM_SPEED, TEAM_SIGHT, WALK_SPEED } from './rules'
 
 export type Uniform = 'guard' | 'officer'
@@ -32,6 +33,8 @@ export interface Specialist extends Body {
   // Seconds spent on the order once close enough.
   worked: number
   supplies: Required<Supplies>
+  // What they find on a body, null when the mission leaves nothing for them.
+  loot: Loot | null
   uniform: Uniform | null
   // From 0 to 1, how close an officer is to seeing through the uniform.
   exposure: number
@@ -56,6 +59,7 @@ export const newSpecialist = (kind: SpecialistKind, start: Spot, supplies: Suppl
   repath: 0,
   worked: 0,
   supplies: { ...SUPPLIES, ...supplies },
+  loot: lootOf(kind, supplies),
   uniform: null,
   exposure: 0,
   armedFor: 0,

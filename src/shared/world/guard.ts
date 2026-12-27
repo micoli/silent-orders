@@ -42,6 +42,8 @@ export interface Guard extends Body {
   errand: number | null
   wakesIn: number
   tied: boolean
+  // Makes no noise, even awake. Only said of a tied guard.
+  gagged: boolean
   // Seconds before their next cry.
   cryIn: number
   // Seconds spent freeing a tied guard.
@@ -51,6 +53,8 @@ export interface Guard extends Body {
   carried: boolean
   // Whether someone already took their uniform.
   stripped: boolean
+  // Whether someone already took their supplies.
+  looted: boolean
   health: number
   // What a stone makes them look at, and for how long.
   glance: { at: Spot; left: number } | null
@@ -85,11 +89,13 @@ export const newGuard = (id: number, kind: Guard['kind'], patrol: Stop[], leader
     errand: null,
     wakesIn: 0,
     tied: false,
+    gagged: false,
     cryIn: 0,
     untying: 0,
     found: false,
     carried: false,
     stripped: false,
+    looted: false,
     health: HEALTH,
     glance: null,
     weary: 0,

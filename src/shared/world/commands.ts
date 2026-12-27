@@ -4,7 +4,7 @@ import { ARM_REACH, DROWN_REACH, RIFLE, type SUPPLIES, TAKE_REACH } from './rule
 
 const spot = z.strictObject({ level: z.number().int().min(0).max(2), x: z.number().min(0).max(80), y: z.number().min(0).max(80) })
 
-export const ABILITY_NAMES = ['knife', 'stun', 'tie', 'carry', 'shoot', 'take', 'heal', 'revive', 'uniform', 'talk', 'stone', 'cut', 'trap', 'charge', 'grenade', 'snipe', 'disable', 'drown'] as const // biome-ignore format: a list
+export const ABILITY_NAMES = ['knife', 'stun', 'tie', 'gag', 'carry', 'shoot', 'take', 'loot', 'heal', 'revive', 'uniform', 'talk', 'stone', 'cut', 'trap', 'charge', 'grenade', 'snipe', 'disable', 'drown'] as const // biome-ignore format: a list
 export type Ability = (typeof ABILITY_NAMES)[number]
 
 const targetSchema = z.union([
@@ -47,6 +47,7 @@ export const ABILITIES: Record<Ability, AbilityRule> = {
   knife: { only: 'infiltrator', on: 'guard', reach: ARM_REACH, upright: true, seconds: 0, confirm: true },
   stun: { only: 'infiltrator', on: 'guard', reach: ARM_REACH, upright: true, seconds: 0 },
   tie: { only: 'infiltrator', on: 'guard', reach: ARM_REACH, seconds: 3 },
+  gag: { only: 'infiltrator', on: 'guard', reach: ARM_REACH, seconds: 2 },
   carry: { only: 'infiltrator', on: 'guard', reach: ARM_REACH, upright: true, seconds: 0 },
   uniform: { only: 'spy', on: 'guard', reach: ARM_REACH, seconds: 2 },
   talk: { only: 'spy', on: 'guard', reach: 1.6, upright: true, seconds: Number.POSITIVE_INFINITY },
@@ -60,6 +61,7 @@ export const ABILITIES: Record<Ability, AbilityRule> = {
   drown: { only: 'diver', on: 'guard', reach: DROWN_REACH, seconds: 0.5, confirm: true },
   shoot: { on: 'guard', reach: 8, far: true, seconds: 0.4, supply: 'bullets', confirm: true },
   take: { on: 'objective', reach: TAKE_REACH, seconds: 0.5 },
+  loot: { on: 'guard', reach: ARM_REACH, seconds: 2 },
   heal: { on: 'teammate', reach: ARM_REACH, seconds: 2, supply: 'medkits' },
   revive: { on: 'teammate', reach: ARM_REACH, seconds: 4 },
 }
