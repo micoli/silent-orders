@@ -13,6 +13,8 @@ import { useRoom } from './useRoom'
 const isTrying = import.meta.env.DEV && new URLSearchParams(location.search).has('try')
 // Left out of the build, along with the solutions.
 const SolutionScreen = import.meta.env.DEV ? lazy(() => import('./SolutionScreen')) : null
+const DraftScreen = import.meta.env.DEV ? lazy(() => import('./DraftScreen')) : null
+const draftId = new URLSearchParams(location.search).get('draft')
 // Read from the query as well as from the end of the address.
 const isSolving = () => /[?&]solve\b/.test(location.search + location.hash)
 
@@ -33,6 +35,13 @@ export const App = () => {
   }, [])
 
   if (draft) return <SoloGame json={draft} introduced={false} onQuit={() => setDraft(null)} />
+  if (DraftScreen && draftId) {
+    return (
+      <Suspense>
+        <DraftScreen id={draftId} />
+      </Suspense>
+    )
+  }
   if (route.screen === 'room') {
     const { code, era } = route
     const onEra = (next: MissionJson['era']) => swap({ screen: 'room', code, era: next })

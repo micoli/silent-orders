@@ -1,5 +1,5 @@
 import { CATALOG } from '../shared/mission/catalog'
-import { GUARDS, LINKS, SPECIALISTS, SURFACES } from '../shared/mission/schema'
+import { GUARDS, type MissionJson, SPECIALISTS } from '../shared/mission/schema'
 import { VEHICLES } from '../shared/mission/vehicles'
 import { CheckBox } from './CheckBox'
 import { Choice } from './Choice'
@@ -11,15 +11,17 @@ import { PatrolFields } from './PatrolFields'
 import { ShapeFields } from './ShapeFields'
 import { SuppliesFields } from './SuppliesFields'
 import { TextField } from './TextField'
+import { FLOORS, linksFor, surfacesFor } from './tools'
 
 interface Props {
+  json: MissionJson
   selection: Selection
   element: Element
   onChange: (element: Element) => void
   onRemove: () => void
 }
 
-export const Inspector = ({ selection: { list, index }, element, onChange, onRemove }: Props) => {
+export const Inspector = ({ json, selection: { list, index }, element, onChange, onRemove }: Props) => {
   const set = (changes: object) => onChange({ ...element, ...changes })
   const spot = list === 'team' ? 'start' : list === 'reinforcements' ? 'entry' : null
   const place = spot ? element[spot] : element
@@ -30,8 +32,8 @@ export const Inspector = ({ selection: { list, index }, element, onChange, onRem
         {list} {index + 1}
       </h3>
       {list === 'rooms' && <TextField label="Name" value={element.name} onChange={(name) => set({ name })} />}
-      {list === 'rooms' && <Choice label="Floor" value={element.floor} values={SURFACES} onChange={(floor) => set({ floor })} />}
-      {list === 'surfaces' && <Choice label="Kind" value={element.kind} values={SURFACES} onChange={(kind) => set({ kind })} />}
+      {list === 'rooms' && <Choice label="Floor" value={element.floor} values={FLOORS} onChange={(floor) => set({ floor })} />}
+      {list === 'surfaces' && <Choice label="Kind" value={element.kind} values={surfacesFor(json)} onChange={(kind) => set({ kind })} />}
       {list === 'furniture' && (
         <Choice label="Model" value={element.model} values={[...CATALOG.keys()].sort()} onChange={(model) => set({ model })} />
       )}
@@ -41,14 +43,14 @@ export const Inspector = ({ selection: { list, index }, element, onChange, onRem
       {list === 'doors' && (
         <CheckBox label="Locked" checked={!!element.locked} onChange={(locked) => set({ locked: locked || undefined })} />
       )}
-      {list === 'links' && <Choice label="Kind" value={element.kind} values={LINKS} onChange={(kind) => set({ kind })} />}
+      {list === 'links' && <Choice label="Kind" value={element.kind} values={linksFor(json)} onChange={(kind) => set({ kind })} />}
       {list === 'team' && (
         <Choice label="Specialist" value={element.specialist} values={SPECIALISTS} onChange={(specialist) => set({ specialist })} />
       )}
-      {list === 'team' && <SuppliesFields supplies={element.supplies} onChange={(supplies) => set({ supplies })} />}
+      {list === 'team' && <SuppliesFields era={json.era} supplies={element.supplies} onChange={(supplies) => set({ supplies })} />}
       {list === 'objectives' && <ObjectiveFields objective={element} onChange={onChange} />}
       {list === 'reinforcements' && <NumberField label="Count" step={1} value={element.count} onChange={(count = 1) => set({ count })} />}
-      {['furniture', 'alarms', 'cameras', 'team', 'reinforcements'].includes(list) && (
+      {['furniture', 'alarms', 'airStations', 'cameras', 'team', 'reinforcements'].includes(list) && (
         <>
           <NumberField label="X" value={place.x} onChange={(x = 0) => setPlace({ x })} />
           <NumberField label="Y" value={place.y} onChange={(y = 0) => setPlace({ y })} />

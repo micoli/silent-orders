@@ -4,6 +4,7 @@ import { angleGap } from '../shared/geometry/angle'
 import { distance, type Point } from '../shared/geometry/polygon'
 import { compile, isInSpace, type Mission, sameSide } from '../shared/mission/compile'
 import { withoutIntonation } from '../shared/mission/intonation'
+import { missionById } from '../shared/mission/missions'
 import type { MissionJson, SpecialistKind, Spot } from '../shared/mission/schema'
 import { spreadAround } from '../shared/space/spread'
 import { type Body, heightOf, near } from '../shared/world/body'
@@ -182,11 +183,15 @@ export class Play {
   private clock = 0
   private state: PlayState
 
+  // A draft leaves no medal and counts in no statistics.
+  private readonly published: boolean
+
   constructor(
     readonly json: MissionJson,
     driver?: Driver,
     introduced = false,
   ) {
+    this.published = !!missionById(json.id)
     this.mission = compile(json)
     this.driver = driver ?? new LocalDriver(this.mission)
     this.guide = this.driver instanceof LessonDriver ? this.driver : null
@@ -283,7 +288,7 @@ export class Play {
   }
 
   resume(): void {
-    if (!this.started) countStarted(this.json)
+    if (!this.started && this.published) countStarted(this.json)
     this.started = true
     this.paused = false
     this.refresh()
@@ -1020,7 +1025,7 @@ export class Play {
     if (this.retargeting && this.chosenStep?.state !== 'ready') this.disarm()
     const next = this.describe()
     if (JSON.stringify(next) === JSON.stringify(this.state)) return
-    if (!this.guide && !this.driver.replayed && next.outcome === 'won' && this.state.outcome !== 'won') {
+    if (this.published && !this.guide && !this.driver.replayed && next.outcome === 'won' && this.state.outcome !== 'won') {
       keepMedals(this.mission.id, next.summary!.medals)
       // The host counts a shared game, once for all its players.
       if (!this.driver.shared) countWon(this.json)

@@ -1,7 +1,7 @@
 import type { Point } from '../shared/geometry/polygon'
 import type { ItemName } from '../shared/mission/catalog'
 import type { GuardKind, MissionJson, SpecialistKind, SurfaceKind } from '../shared/mission/schema'
-import { SPECIALISTS } from '../shared/mission/schema'
+import { LINKS, SPECIALISTS, SURFACES } from '../shared/mission/schema'
 import { VEHICLES } from '../shared/mission/vehicles'
 import { add, replace } from './edits'
 import { elementAt, type Selection } from './elements'
@@ -30,6 +30,9 @@ export const TOOLS = {
   restricted: { label: 'Restricted', key: 'c', icon: '⛔' },
   climb: { label: 'Climb', key: 'i', icon: '🌿' },
   extraction: { label: 'Extraction', key: 'x', icon: '🏁' },
+  airlock: { label: 'Airlock', key: 'z', icon: '◎' },
+  panel: { label: 'Hull panel', key: 'p', icon: '▰' },
+  airStation: { label: 'Air station', key: 'q', icon: '🫧' },
 } as const
 
 export type Tool = keyof typeof TOOLS
@@ -43,11 +46,39 @@ export interface Options {
   item: ItemName
 }
 
+export const hasVacuum = ({ era, airless }: MissionJson): boolean => era === '2350' && !!airless
+
+export const isOffered = (tool: Tool, json: MissionJson): boolean => {
+  if (tool === 'airlock' || tool === 'panel' || tool === 'airStation') return hasVacuum(json)
+  if (tool === 'vehicle') return Object.values(VEHICLES).some(({ eras }) => eras.includes(json.era))
+  return true
+}
+
+// Open space is painted over the ground, never the ground or a floor itself.
+export const FLOORS = SURFACES.filter((surface) => surface !== 'space')
+export const surfacesFor = (json: MissionJson): readonly SurfaceKind[] => (hasVacuum(json) ? SURFACES : FLOORS)
+export const linksFor = (json: MissionJson) => (hasVacuum(json) ? LINKS : LINKS.filter((link) => link !== 'airlock'))
+
 const GOAL = { name: { fr: 'Objectif', en: 'Objective' }, optional: false }
 
 // Drawn by dragging from a corner or an end to the other; the others are placed with a click.
 export const isDragged = (tool: Tool) =>
-  ['room', 'floor', 'surface', 'extraction', 'wall', 'fence', 'door', 'ladder', 'stairs', 'climb', 'reach', 'restricted'].includes(tool)
+  [
+    'room',
+    'floor',
+    'surface',
+    'extraction',
+    'wall',
+    'fence',
+    'door',
+    'panel',
+    'airlock',
+    'ladder',
+    'stairs',
+    'climb',
+    'reach',
+    'restricted',
+  ].includes(tool)
 
 export interface Outcome {
   json: MissionJson
@@ -81,6 +112,10 @@ export const drawn = (json: MissionJson, level: number, tool: Tool, a: Point, b:
       return add(json, level, 'fences', line)
     case 'door':
       return add(json, level, 'doors', line)
+    case 'panel':
+      return add(json, level, 'panels', { level, ...line })
+    case 'airlock':
+      return add(json, level, 'links', { kind: tool, from: { level, ...a }, to: { level, ...b } })
     case 'restricted':
       return flat ? null : add(json, level, 'restricted', { level, shape })
     case 'reach':
@@ -109,6 +144,7 @@ export const placed = (
     return add(json, level, 'objectives', { ...GOAL, kind: 'destroy', target: { ...spot, model: options.model, turn: options.turn } })
   }
   if (tool === 'alarm') return add(json, level, 'alarms', spot)
+  if (tool === 'airStation') return add(json, level, 'airStations', spot)
   if (tool === 'reinforcements') return add(json, level, 'reinforcements', { count: 3, ...json.reinforcements, entry: spot })
   if (tool === 'camera') return add(json, level, 'cameras', { ...spot, facing: 90, sweep: 90 })
   if (tool === 'guard' || tool === 'vehicle' || tool === 'drone') {

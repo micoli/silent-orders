@@ -312,7 +312,10 @@ export const createLevelMesh = (level: Level, mission: Mission): LevelMesh => {
     .filter((alarm) => alarm.level === level.index)
     .map(({ x, y }) => ({ model: 'alarm', x, y, turn: 0 }))
   const furniture = level.furniture.map((piece) => ({ ...piece, model: inEra(piece.model, mission.era) }))
-  void createProps([...furniture, ...alarms]).then((props) => {
+  const stations: Placed[] = mission.airStations
+    .filter((station) => station.level === level.index)
+    .map(({ x, y }) => ({ model: 'gas-bottles', x, y, turn: 0 }))
+  void createProps([...furniture, ...alarms, ...stations]).then((props) => {
     fade(props, opacity)
     group.add(props)
   })

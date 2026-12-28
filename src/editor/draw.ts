@@ -144,7 +144,12 @@ const PAINT: Record<ListName, (pen: Pen, element: Element, points: Point[], leve
   },
   links: (pen, { kind, from }, points, level) => {
     line(pen, points, LINK_COLORS[kind]!, kind === 'stairs' ? 0.7 : 0.35, kind === 'stairs' ? [0.2, 0.08] : [0.1, 0.1])
-    label(pen, from.level === level ? '▲' : '▼', middle(points), 0.5)
+    label(pen, kind === 'airlock' ? '◎' : from.level === level ? '▲' : '▼', middle(points), 0.5)
+  },
+  panels: (pen, _, points) => line(pen, points, '#ff8a1e', 0.34, [0.45, 0.15]),
+  airStations: (pen, _, [at]) => {
+    dot(pen, at!, 0.4, '#35c4e0')
+    label(pen, 'O₂', at!, 0.4)
   },
   alarms: (pen, _, [at]) => {
     dot(pen, at!, 0.35, '#e0301e')
@@ -175,7 +180,15 @@ const PAINT: Record<ListName, (pen: Pen, element: Element, points: Point[], leve
   drones: (pen, { patrol }, _, level, selected) => drawPatrol(pen, patrol, MACHINE_COLOR, 'D', level, selected),
   cameras: (pen, camera) => drawCamera(pen, camera),
 }
-const ORDER: ListName[] = ['floors', 'surfaces', 'rooms', 'extraction', 'restricted', 'links', 'furniture', 'fences', 'walls', 'doors', 'reinforcements', 'alarms', 'objectives', 'vehicles', 'drones', 'cameras', 'guards', 'team'] // biome-ignore format: a list
+const ORDER: ListName[] = ['floors', 'surfaces', 'rooms', 'extraction', 'restricted', 'links', 'furniture', 'fences', 'walls', 'doors', 'panels', 'reinforcements', 'airStations', 'alarms', 'objectives', 'vehicles', 'drones', 'cameras', 'guards', 'team'] // biome-ignore format: a list
+
+// Rooms of the same colour share their air; the smallest ones are painted last, over the rooms around them.
+const drawCompartments = (pen: Pen, mission: Mission, level: number) => {
+  for (const room of [...(mission.airRooms ?? [])].reverse()) {
+    if (room.level !== level || room.compartment === null) continue
+    area(pen, room.points, `hsla(${(room.compartment * 137) % 360}, 75%, 55%, 0.3)`)
+  }
+}
 
 const drawGrid = (pen: Pen, { json: { width, height }, view }: Picture) => {
   pen.lineWidth = 1 / view.zoom
@@ -246,6 +259,7 @@ export const draw = (canvas: HTMLCanvasElement, picture: Picture): void => {
       PAINT[list](pen, element, pointsIn(list, element), level, selections.some((each) => same(each, { list, index }))) // biome-ignore format: a call
     })
   }
+  if (mission) drawCompartments(pen, mission, level)
   drawGrid(pen, picture)
   if (heat) drawHeat(pen, heat, json.width)
   if (mission) for (const guard of guards) drawWatch(pen, mission, guard, level)

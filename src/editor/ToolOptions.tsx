@@ -1,11 +1,12 @@
 import { CATALOG, GROUPS, ITEMS } from '../shared/mission/catalog'
-import { GUARDS, SURFACES } from '../shared/mission/schema'
+import { GUARDS, type MissionJson } from '../shared/mission/schema'
 import { VEHICLES } from '../shared/mission/vehicles'
 import { Choice } from './Choice'
 import { ModelPicker } from './ModelPicker'
-import type { Options, Tool } from './tools'
+import { type Options, surfacesFor, type Tool } from './tools'
 
 interface Props {
+  json: MissionJson
   tool: Tool
   options: Options
   onChange: (options: Options) => void
@@ -22,14 +23,22 @@ const HINTS: Partial<Record<Tool, string>> = {
   guard: 'Click for a new guard, then click again for each stop of the patrol. Escape ends it.',
   camera: 'Click where it hangs, beside a wall and not on it. Not in 1943.',
   vehicle: 'Click for a new vehicle, then for each stop. It drives straight and needs room to turn. Escape ends it.',
-  drone: 'Click for a new drone, then for each stop. It flies straight over the walls. Only in the 2020s.',
+  airlock: 'Drag from one side of a hull to the other, on the same level. One person at a time goes through.',
+  panel: 'Drag along the outer wall of a room: the sapper’s charge opens it to the vacuum.',
+  airStation: 'Click where the air supplies are refilled.',
+  drone: 'Click for a new drone, then for each stop. It flies straight over the walls. Only in the 2020s and 2350.',
 }
 
-export const ToolOptions = ({ tool, options, onChange }: Props) => (
+export const ToolOptions = ({ json, tool, options, onChange }: Props) => (
   <section>
     {HINTS[tool] && <p className="hint">{HINTS[tool]}</p>}
     {tool === 'surface' && (
-      <Choice label="Surface" value={options.surface} values={SURFACES} onChange={(surface) => onChange({ ...options, surface })} />
+      <Choice
+        label="Surface"
+        value={options.surface}
+        values={surfacesFor(json)}
+        onChange={(surface) => onChange({ ...options, surface })}
+      />
     )}
     {tool === 'guard' && (
       <Choice label="Kind" value={options.guard} values={GUARDS} onChange={(guard) => onChange({ ...options, guard })} />

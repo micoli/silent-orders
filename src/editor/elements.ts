@@ -7,11 +7,11 @@ import type { FurnitureJson, MissionJson, ObjectiveJson, ShapeJson, Spot, Stop }
 type Pair = [number, number]
 
 const SHAPES = ['floors', 'rooms', 'surfaces', 'extraction', 'restricted'] as const
-const LINES = ['walls', 'fences', 'doors'] as const
+const LINES = ['walls', 'fences', 'doors', 'panels'] as const
 const ON_LEVEL = ['floors', 'surfaces', 'rooms', 'walls', 'fences', 'doors', 'furniture'] as const
 const SINGLES = ['extraction', 'reinforcements'] as const
 // From the last drawn, and first picked, to the first drawn.
-export const LISTS = ['guards', 'cameras', 'drones', 'vehicles', 'team', 'objectives', 'alarms', 'reinforcements', 'links', 'furniture', 'doors', 'walls', 'fences', 'rooms', 'surfaces', 'extraction', 'restricted', 'floors'] as const // biome-ignore format: a list
+export const LISTS = ['guards', 'cameras', 'drones', 'vehicles', 'team', 'objectives', 'airStations', 'alarms', 'reinforcements', 'links', 'furniture', 'panels', 'doors', 'walls', 'fences', 'rooms', 'surfaces', 'extraction', 'restricted', 'floors'] as const // biome-ignore format: a list
 
 export type ListName = (typeof LISTS)[number]
 
@@ -35,7 +35,20 @@ export const elementsOf = (json: MissionJson, level: number, list: ListName): El
   if (isOneOf(ON_LEVEL, list)) return json.levels[level]?.[list] ?? []
   if (list === 'extraction') return [json.extraction]
   if (list === 'reinforcements') return json.reinforcements ? [json.reinforcements] : []
-  return json[list as 'guards' | 'cameras' | 'drones' | 'vehicles' | 'team' | 'alarms' | 'links' | 'objectives' | 'restricted']
+  return json[
+    list as
+      | 'guards'
+      | 'cameras'
+      | 'drones'
+      | 'vehicles'
+      | 'team'
+      | 'alarms'
+      | 'airStations'
+      | 'panels'
+      | 'links'
+      | 'objectives'
+      | 'restricted'
+  ]
 }
 
 export const elementAt = (json: MissionJson, level: number, { list, index }: Selection): Element | undefined =>

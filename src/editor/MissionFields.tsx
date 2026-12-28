@@ -1,9 +1,12 @@
-import { ERAS, LIGHTS, MAX_HEIGHT, MAX_WIDTH, type MissionJson, SURFACES } from '../shared/mission/schema'
+import { ERAS, LIGHTS, MAX_HEIGHT, MAX_WIDTH, type MissionJson } from '../shared/mission/schema'
 import { Choice } from './Choice'
+import { EraFields } from './EraFields'
+import { withEra } from './edits'
 import { NumberField } from './NumberField'
 import { ObjectiveFields } from './ObjectiveFields'
 import { ParagraphsField } from './ParagraphsField'
 import { TextField } from './TextField'
+import { FLOORS } from './tools'
 
 interface Props {
   json: MissionJson
@@ -35,8 +38,9 @@ export const MissionFields = ({ json, onChange }: Props) => {
         value={json.height}
         onChange={(height = 10) => onChange({ ...json, height: Math.min(MAX_HEIGHT, height) })}
       />
-      <Choice label="Era" value={json.era} values={ERAS} onChange={(era) => onChange({ ...json, era })} />
-      <Choice label="Ground" value={json.ground} values={SURFACES} onChange={(ground) => onChange({ ...json, ground })} />
+      <Choice label="Era" value={json.era} values={ERAS} onChange={(era) => onChange(withEra(json, era))} />
+      {json.era === '2350' && <EraFields json={json} onChange={onChange} />}
+      <Choice label="Ground" value={json.ground} values={FLOORS} onChange={(ground) => onChange({ ...json, ground })} />
       <Choice label="Light" value={json.light} values={LIGHTS} onChange={(light) => onChange({ ...json, light })} />
       <TextField
         label="French briefing"
