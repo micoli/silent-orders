@@ -1,9 +1,9 @@
 import { language, texts } from '../i18n/texts'
-import { numberInEra } from '../shared/mission/missions'
 import type { MissionJson } from '../shared/mission/schema'
 import { Briefing } from './Briefing'
 import { ContextDocument } from './ContextDocument'
 import { ObjectiveList } from './ObjectiveList'
+import { orderReference } from './orderReference'
 import { Panel } from './Panel'
 import { ReconMap } from './ReconMap'
 import { TextSizeButtons } from './TextSizeButtons'
@@ -17,7 +17,7 @@ interface Props {
 export const MissionFile = ({ mission, onClose }: Props) => {
   const { name, objectives } = mission
   return (
-    <Panel kind="file" reference={texts.orderNumber(numberInEra(mission))} title={name[language]} button={texts.back} onButton={onClose}>
+    <Panel kind="file" reference={orderReference(mission)} title={name[language]} button={texts.back} onButton={onClose}>
       <figure>
         <ReconMap mission={mission} marked />
       </figure>

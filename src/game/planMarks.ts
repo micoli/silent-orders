@@ -1,4 +1,6 @@
 import * as THREE from 'three'
+import { texts } from '../i18n/texts'
+import { Label } from './labels'
 import { PLAN_COLOURS } from './planColours'
 import type { High, PlannedStep } from './planRoutes'
 
@@ -78,14 +80,16 @@ export const heightsOf = (steps: PlannedStep[]): number[] =>
 export class PlanMarks {
   readonly group = new THREE.Group()
   private drawn = ''
+  private labels: Label[] = []
 
-  update(steps: ShownStep[]): void {
+  update(steps: ShownStep[], unitsPerPixel: number): void {
+    for (const label of this.labels) label.resize(unitsPerPixel)
     const heights = heightsOf(steps)
     const key = JSON.stringify(steps.map(({ step, number, at, route, ...look }) => [step.kind, number, at.x, at.y, at.z, route, look]))
     if (key === this.drawn) return
     this.drawn = key
     this.clear()
-    steps.forEach(({ step, number, at, route, mine, chosen, wrong }, i) => {
+    steps.forEach(({ step, number, at, route, mine, chosen, wrong, air }, i) => {
       const color = wrong ? WRONG : PLAN_COLOURS[step.kind]
       const opacity = mine ? 1 : FADED
       if (route.length > 1) {
@@ -101,6 +105,14 @@ export class PlanMarks {
       mark.position.set(at.x, heights[i]!, at.y)
       mark.renderOrder = 6
       this.group.add(mark)
+      if (!air || !mine) return
+      // Under the mark, whose number it goes with.
+      const label = new Label({ x: 0.5, y: 1.5 })
+      label.show(step.command.do === 'walk' && step.command.running ? texts.runCost(air.percent) : texts.airCost(air.percent), air.tone)
+      label.resize(unitsPerPixel)
+      label.sprite.position.copy(mark.position)
+      this.labels.push(label)
+      this.group.add(label.sprite)
     })
   }
 
@@ -109,6 +121,11 @@ export class PlanMarks {
   }
 
   private clear(): void {
+    for (const label of this.labels) {
+      this.group.remove(label.sprite)
+      label.dispose()
+    }
+    this.labels = []
     for (const object of this.group.children) {
       const { material, geometry } = object as THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial>
       material.map?.dispose()

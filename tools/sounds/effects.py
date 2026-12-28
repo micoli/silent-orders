@@ -202,6 +202,75 @@ def chime(notes: list[tuple[float, float]], fall: float) -> Callable[[], np.ndar
     return lambda: mix(*[(at, ping(pitch, fall, (1, 2, 3)) * 0.6) for at, pitch in notes])
 
 
+def railgun() -> np.ndarray:
+    charge = sweep(200 + 2600 * (clock(0.18) / 0.18) ** 2, (1, 0.3)) * bell(0.18, 0.5) * 0.25
+    crack = noise(0.1, 1500, 11000) * decay(0.1, 0.01, 0.0003)
+    ring = ping(2300, 0.09, (1, 1.51, 2.27)) * 0.35
+    return np.tanh(2 * mix((0, charge), (0.18, crack), (0.18, thud(60, 0.08)), (0.18, ring)))
+
+
+def pulse() -> np.ndarray:
+    seconds = 0.9
+    fall = 900 * np.exp(-clock(seconds) / 0.18) + 40
+    return mix((0, sweep(fall, (1, 0.4)) * decay(seconds, 0.25)), (0, noise(0.5, 2000, 9000) * decay(0.5, 0.07) * (noise(0.5, 30, 90) > 0) * 0.5))
+
+
+# As long as the airlock takes: a hatch, the pumps, then the other hatch.
+def airlock() -> np.ndarray:
+    pumps = (noise(2.4, 60, 500) * 0.6 + noise(2.4, 1800, 6000) * 0.25) * bell(2.4, 0.35) * (0.8 + 0.2 * np.sin(2 * np.pi * 7 * clock(2.4)))
+    hatch = mix((0, thud(85, 0.05)), (0, ping(240, 0.07) * 0.3))
+    return mix((0, hatch), (0.25, pumps * 0.7), (2.7, hatch * 0.9))
+
+
+def airlock_lock() -> np.ndarray:
+    bolt = mix((0, noise(0.05, 900, 6000) * decay(0.05, 0.008)), (0, thud(120, 0.03)), (0, ping(520, 0.05) * 0.35))
+    return mix((0, bolt), (0.2, bolt * 0.8))
+
+
+def breach() -> np.ndarray:
+    blast = explosion()[: int(0.9 * RATE)] * decay(0.9, 0.35)
+    t = clock(2.6)
+    rush = noise(2.6, 300, 4500) * np.minimum(1, t / 0.1) * np.exp(-t / 0.9)
+    whistle = sweep(1400 * np.exp(-t / 2.5), (1, 0.3)) * np.exp(-t / 0.7) * 0.15
+    return mix((0, blast), (0.15, rush * 0.9), (0.15, whistle))
+
+
+def hologram() -> np.ndarray:
+    seconds = 0.9
+    pitch = 500 + 900 * (clock(seconds) / seconds)
+    shimmer = 0.6 + 0.4 * np.sin(2 * np.pi * 22 * clock(seconds))
+    return (sweep(pitch) + 0.5 * sweep(pitch * 1.5)) * shimmer * bell(seconds, 0.8)
+
+
+def refill() -> np.ndarray:
+    hiss = noise(0.8, 2500, 8000) * bell(0.8, 0.5) * 0.5
+    click = noise(0.03, 1500, 7000) * decay(0.03, 0.004)
+    return mix((0, click), (0.03, hiss), (0.84, click * 0.7))
+
+
+def air_low() -> np.ndarray:
+    def tone(pitch: float) -> np.ndarray:
+        return (np.sin(2 * np.pi * pitch * clock(0.14)) + 0.3 * np.sin(2 * np.pi * pitch * 3 * clock(0.14))) * bell(0.14, 0.25)
+
+    return mix((0, tone(1050)), (0.17, tone(700)), (0.42, tone(1050)), (0.59, tone(700)))
+
+
+def radio_call() -> np.ndarray:
+    def squelch() -> np.ndarray:
+        return noise(0.07, 800, 4000) * bell(0.07, 0.3) * 0.6
+
+    seconds = 0.6
+    buzz = sweep(150 + 40 * noise(seconds, 2, 6), tuple(1 / (i + 1) for i in range(20)))
+    speech = throat(buzz * np.clip(noise(seconds, 4, 9) * 2, 0, 1), [(700, 120, 1), (1700, 200, 0.6)])
+    speech = np.tanh(2 * speech / np.abs(speech).max())
+    return mix((0, squelch()), (0.08, speech * 0.6 + noise(seconds, 900, 3500) * 0.2), (0.7, squelch()))
+
+
+def hack() -> np.ndarray:
+    chirps = [(0.07 * i, sweep(np.full(int(0.045 * RATE), vary(900, 2600)), (1, 0, 0.3)) * bell(0.045, 0.3)) for i in range(11)]
+    return mix(*chirps)
+
+
 Maker = Callable[[], np.ndarray]
 
 # What makes each sound, and how many ways there are to make it.
@@ -236,4 +305,14 @@ EFFECTS: dict[str, tuple[Maker, ...]] = {
     "objective": (chime([(0, 659.3), (0.13, 880)], 0.25),),
     "won": (chime([(0, 523.3), (0.16, 659.3), (0.32, 784), (0.52, 1046.5)], 0.5),),
     "lost": (chime([(0, 392), (0.28, 311.1), (0.56, 261.6)], 0.6),),
+    "railgun": (railgun,),
+    "pulse": (pulse,),
+    "airlock": (airlock,),
+    "airlock-lock": (airlock_lock,),
+    "breach": (breach,),
+    "hologram": (hologram,),
+    "refill": (refill,),
+    "air-low": (air_low,),
+    "radio-call": (radio_call,),
+    "hack": (hack,),
 }

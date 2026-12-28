@@ -1,6 +1,7 @@
 import * as THREE from 'three'
+import { texts } from '../i18n/texts'
 import { insideAny, type Point } from '../shared/geometry/polygon'
-import { isInSpace, type Mission } from '../shared/mission/compile'
+import { isInSpace, isInVacuum, type Mission } from '../shared/mission/compile'
 import { SPECIALISTS, type Spot } from '../shared/mission/schema'
 import { VEHICLES } from '../shared/mission/vehicles'
 import { heightOf, near } from '../shared/world/body'
@@ -11,13 +12,17 @@ import { isLow, isUnderWater, type Specialist } from '../shared/world/specialist
 import type { Vehicle } from '../shared/world/vehicle'
 import type { World } from '../shared/world/world'
 import type { Ear } from '../sound/speaker'
+import { type AirCost, airStateOf, isAirShown } from './air'
 import { Cones } from './cones'
 import { Figure } from './figure'
 import { GuardMark } from './guardMark'
+import { Label } from './labels'
 import { createCeilings, createLevelMesh, type LevelMesh } from './levelMesh'
 import { LIGHTING } from './lighting'
 import { Machine } from './machine'
+import { dashedRing, isUnheard, noiseRing } from './noiseRings'
 import { PlanMarks, type ShownStep } from './planMarks'
+import { RadioSigns } from './radioSigns'
 import { guardStanceOf, stanceOf } from './stances'
 import { createSurroundings } from './surroundings'
 import { Things } from './things'
@@ -35,12 +40,6 @@ const DRAUGHT = 0.12
 const DIVED = 0.6
 // How high the ear is, for each cell in view.
 const EAR_HEIGHT = 0.4
-
-// Drawn at one cell and scaled to the reach of the noise, hence so thin.
-const noiseRing = () => {
-  const geometry = new THREE.RingGeometry(0.985, 1, 64).rotateX(-Math.PI / 2)
-  return new THREE.Mesh(geometry, new THREE.MeshBasicMaterial({ color: 0x9cc7ff, transparent: true, depthWrite: false }))
-}
 
 const ring = (radius: number, color: number, depthTest = false) => {
   const mesh = new THREE.Mesh(
@@ -86,6 +85,10 @@ export interface Scene {
   planned: ShownStep[]
   // The lead first.
   selection: readonly number[]
+  // What the walk under way costs, beside its goal.
+  goalAir: AirCost | null
+  // What a walk to a spot the player is looking at would cost.
+  peek: { at: Spot; walk: AirCost | null; run: AirCost | null } | null
   viewed: number
   sightShown: boolean
   time: number
@@ -126,6 +129,13 @@ export class Stage {
     new THREE.MeshBasicMaterial({ color: 0xd9a441, transparent: true, depthTest: false }),
   )
   private readonly planMarks = new PlanMarks()
+  // Under each figure in the vacuum.
+  private readonly airMarks: Label[]
+  private readonly goalLabel = new Label({ x: 0.1, y: 0.5 })
+  private readonly peekLabel = new Label({ x: 0.5, y: -1.3 })
+  private readonly radioSigns: RadioSigns | null
+  private readonly solidRing: THREE.BufferGeometry
+  private readonly silentRing = dashedRing()
   private readonly blasts = Array.from({ length: 3 }, blast)
   private readonly sight: VisibleArea
   private readonly resizing: ResizeObserver
@@ -154,6 +164,9 @@ export class Stage {
     ]
     this.figures = mission.team.map(({ specialist }) => new Figure(specialist, mission.era))
     this.ripples = this.figures.map(() => ring(0.6, 0xdff3ff, true))
+    this.airMarks = mission.airRooms ? mission.team.map(() => new Label({ x: 0.5, y: 1.15 })) : []
+    this.radioSigns = mission.airRooms ? new RadioSigns() : null
+    this.solidRing = this.noiseRings[0]!.geometry
     this.cones = new Cones(mission)
     this.sight = new VisibleArea(mission)
     this.scene.add(createSurroundings(mission))
@@ -162,6 +175,8 @@ export class Stage {
     this.scene.add(this.things.group, this.vehicles.group, this.rangeRing, this.planMarks.group, ...this.blasts, ...this.ripples)
     this.scene.add(...this.targetRings, ...this.noiseRings, ...this.tracers, ...this.holograms, ...this.pulseRings)
     for (const tracer of this.tracers) tracer.frustumCulled = false
+    this.scene.add(this.goalLabel.sprite, this.peekLabel.sprite, ...this.airMarks.map(({ sprite }) => sprite))
+    if (this.radioSigns) this.scene.add(this.radioSigns.group)
     this.resizing = new ResizeObserver(() => this.resize())
     this.resizing.observe(canvas)
     this.resize()
@@ -284,6 +299,8 @@ export class Stage {
     this.cones.update(scene.coned, viewed, isLow(who), seconds)
     this.drawEvents(scene)
     this.drawDevices(scene)
+    this.drawAir(scene)
+    this.radioSigns?.update(world, scene.guards, this.unitsPerPixel)
     this.shownViewed = viewed
     this.renderer.render(this.scene, this.camera)
   }
@@ -354,6 +371,7 @@ export class Stage {
         if (seat?.height === null) figure.group.visible = false
         figure.pose({ ...shown, z: shown.z + (seat?.height ?? 0) }, guardStanceOf(guard), guard.state === 'alert', time)
         figure.tie(guard.tied, guard.gagged)
+        figure.suit(guard.suit)
       }
       if (known.visible) mark.update(guard, doubtOf(world, guard))
     }
@@ -387,14 +405,41 @@ export class Stage {
     })
   }
 
-  private drawEvents({ world: { noises, shots, blasts }, targets, planned, range }: Scene): void {
+  private drawAir({ world, specialists, goalAir, peek, selection, viewed }: Scene): void {
+    if (!world.mission.airRooms) return
+    const { unitsPerPixel } = this
+    this.airMarks.forEach((mark, i) => {
+      const who = specialists[i]!
+      const share = who.supply / world.mission.airSupply
+      if (who.condition === 'dead' || who.level > viewed || !isAirShown(share, isInVacuum(world.mission, who))) return mark.hide()
+      const state = airStateOf(share)
+      const percent = Math.ceil(share * 100)
+      mark.show(state === 'out' ? texts.airOut : `${percent} %`, state === 'ok' ? 'plain' : state, percent / 100)
+      mark.resize(unitsPerPixel)
+      mark.sprite.position.set(who.x, who.z, who.y)
+    })
+    const goal = specialists[selection[0]!]!.legs.at(-1)?.to
+    if (goal && goalAir) {
+      this.goalLabel.show(texts.airCost(goalAir.percent), goalAir.tone)
+      this.goalLabel.resize(unitsPerPixel)
+      this.goalLabel.sprite.position.set(goal.x, this.mission.levels[goal.level]!.base, goal.y)
+    } else this.goalLabel.hide()
+    const { walk, run, at } = peek ?? {}
+    if (!at || !walk) return this.peekLabel.hide()
+    const text = run ? `${texts.airCost(walk.percent)} · ${texts.runCost(run.percent)}` : texts.airCost(walk.percent)
+    this.peekLabel.show(text, walk.tone)
+    this.peekLabel.resize(unitsPerPixel)
+    this.peekLabel.sprite.position.set(at.x, this.mission.levels[at.level]!.base, at.y)
+  }
+
+  private drawEvents({ world: { mission, noises, shots, blasts }, targets, planned, range }: Scene): void {
     this.rangeRing.visible = range !== null
     if (range) {
       const { from, reach } = range
       this.rangeRing.position.set(from.x, heightOf(from.level) + 0.06, from.y)
       this.rangeRing.scale.setScalar(reach)
     }
-    this.planMarks.update(planned)
+    this.planMarks.update(planned, this.unitsPerPixel)
     this.blasts.forEach((mesh, i) => {
       const each = blasts[i]
       mesh.visible = !!each
@@ -413,6 +458,7 @@ export class Stage {
       const noise = latest[i]
       mesh.visible = !!noise
       if (!noise) return
+      mesh.geometry = isUnheard(mission, noise) ? this.silentRing : this.solidRing
       mesh.position.set(noise.x, noise.z + 0.05, noise.y)
       mesh.scale.setScalar(noise.radius * Math.min(1, 0.4 + noise.age * 2))
       mesh.material.opacity = Math.max(0, 0.8 - noise.age)
@@ -453,6 +499,10 @@ export class Stage {
     for (const { mark } of this.guards.values()) mark.dispose()
     this.vehicles.dispose()
     this.planMarks.dispose()
+    for (const label of [this.goalLabel, this.peekLabel, ...this.airMarks]) label.dispose()
+    this.radioSigns?.dispose()
+    this.solidRing.dispose()
+    this.silentRing.dispose()
     this.scene.traverse((object) => {
       if (!(object instanceof THREE.Mesh)) return
       object.geometry.dispose()

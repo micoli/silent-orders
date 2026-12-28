@@ -46,6 +46,7 @@ const fr = {
   operations: 'Opérations',
   unfinished: 'À accomplir',
   orderNumber: (number: number) => (number ? `Ordre n° ${String(number).padStart(2, '0')}` : 'Instruction'),
+  draft: 'Essai',
   launchMission: 'Lancer l’opération',
   resumeMission: 'Reprendre l’opération',
   inPosition: 'En position',
@@ -172,6 +173,7 @@ const fr = {
     savesFull: `${MAX_NAMED} sauvegardes nommées : effaces-en une`,
     notSaved: 'Sauvegarde impossible',
     loaded: 'Partie rechargée',
+    shortAir: 'Pas assez d’air pour ce trajet',
   } satisfies Record<Notice, string>,
   found: ({ supply, count }: Loot, era: MissionJson['era']) => {
     const renamed = era === '2350' ? fr.era2350.found[supply] : undefined
@@ -182,7 +184,7 @@ const fr = {
   },
   // What 2350 calls otherwise, where the diver is in open space.
   era2350: {
-    abilities: { drown: 'Entraîner dehors' } as Partial<Record<Ability, string>>,
+    abilities: { drown: 'Entraîner dehors', gag: 'Couper la radio' } as Partial<Record<Ability, string>>,
     confirm: { drown: 'Entraîner' } as Partial<Record<Ability, string>>,
     aim: { device: 'Touche ce qu’il faut pirater' } as Partial<Record<AbilityRule['on'], string>>,
     found: {
@@ -193,8 +195,22 @@ const fr = {
     thrustersOn: 'Rallumer les propulseurs',
     drifting: (seconds: number) => `Dérive ${seconds} s`,
     inSpace: 'Dans le vide',
+    // The diver has no water to hide in.
+    drifter: 'Propulseurs coupés, le nageur n’est pas repéré pendant 15 secondes.',
+    airless: [
+      'Dans le vide, aucun bruit ne porte : ni pas, ni tirs, ni explosions. Là où il y a de l’air, un bruit reste dans son compartiment. Un cercle en pointillés : personne ne l’entend.',
+      'Dehors, l’air de la combinaison s’use, trois fois plus vite en courant, moitié moins pour le nageur. Alerte à 25 %, puis la santé baisse. Les bornes d’air font le plein.',
+      'Avant de marcher, survole le sol ou maintiens le doigt dessus : l’air que coûte le trajet s’affiche.',
+      'Un sas prend 3 secondes, une personne à la fois, sans coûter d’air. Le technicien peut le verrouiller.',
+      'Un garde casqué porte une combinaison et peut sortir. S’il donne l’alerte, sa radio prévient les gardes proches. Ligoté, coupe-lui la radio pour qu’il se taise.',
+      'Une charge sur un panneau de coque vide le compartiment pour de bon : tous ceux sans combinaison meurent. L’alarme sonne si une boîte d’alarme du compartiment marche encore.',
+    ],
   },
   airLeft: (percent: number) => `Air ${percent} %`,
+  airLow: (percent: number) => `! Air ${percent} %`,
+  airOut: 'Sans air !',
+  airCost: (percent: number) => `Air −${percent} %`,
+  runCost: (percent: number) => `Course −${percent} %`,
   crawl: 'Ramper',
   dive: 'Plonger',
   surface: 'Remonter',
@@ -348,6 +364,7 @@ const en: Texts = {
   operations: 'Operations',
   unfinished: 'Outstanding',
   orderNumber: (number) => (number ? `Order no. ${String(number).padStart(2, '0')}` : 'Training'),
+  draft: 'Draft',
   launchMission: 'Launch the operation',
   resumeMission: 'Resume the operation',
   inPosition: 'In position',
@@ -474,6 +491,7 @@ const en: Texts = {
     savesFull: `${MAX_NAMED} named saves: delete one first`,
     notSaved: 'The game could not be saved',
     loaded: 'Game loaded',
+    shortAir: 'Not enough air for this walk',
   },
   found: ({ supply, count }, era) => {
     const renamed = era === '2350' ? en.era2350.found[supply] : undefined
@@ -482,7 +500,7 @@ const en: Texts = {
     return `+${count} ${names[supply]}${count > 1 ? 's' : ''}`
   },
   era2350: {
-    abilities: { drown: 'Drag out' },
+    abilities: { drown: 'Drag out', gag: 'Cut the radio' },
     confirm: { drown: 'Drag out' },
     aim: { device: 'Tap what to hack' },
     found: { grenades: ['pulse', 'pulses'], cartridges: ['railgun slug', 'railgun slugs'] },
@@ -490,8 +508,21 @@ const en: Texts = {
     thrustersOn: 'Thrusters on',
     drifting: (seconds) => `Drifting ${seconds} s`,
     inSpace: 'In open space',
+    drifter: 'With the thrusters off, the diver goes unnoticed for 15 seconds.',
+    airless: [
+      'In the vacuum no noise carries: no steps, shots or explosions. Where there is air, a noise stays in its compartment. A dashed circle: nobody hears it.',
+      'Outside, the air of the suit runs down, three times as fast running, half as fast for the diver. Warning at 25%, then health drops. Air stations fill it up.',
+      'Before walking, hover over the ground or hold a finger on it: the air the way costs is shown.',
+      'An airlock takes 3 seconds, one person at a time, and costs no air. The technician can lock it.',
+      'A guard with a helmet wears a suit and can go out. If they raise the alert, their radio warns the guards nearby. Once tied, cut their radio to keep them quiet.',
+      'A charge on a hull panel empties the compartment for good: everyone without a suit dies. The alarm rings if an alarm box of the compartment still works.',
+    ],
   },
   airLeft: (percent) => `Air ${percent}%`,
+  airLow: (percent) => `! Air ${percent}%`,
+  airOut: 'No air!',
+  airCost: (percent) => `Air −${percent}%`,
+  runCost: (percent) => `Run −${percent}%`,
   crawl: 'Crawl',
   dive: 'Dive',
   surface: 'Surface',
@@ -612,3 +643,11 @@ export const confirmName = (ability: Ability, era: MissionJson['era']): string |
 
 export const aimHint = (on: AbilityRule['on'], era: MissionJson['era']): string =>
   (era === '2350' && texts.era2350.aim[on]) || texts.aim[on]
+
+// What 2350 does not share with the older eras: no water, and in an airless mission the vacuum.
+export const helpOf = ({ era, airless }: Pick<MissionJson, 'era' | 'airless'>): string[] => {
+  if (era !== '2350') return texts.help
+  // The last line is about the water.
+  const shared = texts.help.slice(0, -1)
+  return airless ? [...shared, ...texts.era2350.airless, texts.era2350.drifter] : shared
+}

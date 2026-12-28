@@ -52,6 +52,16 @@ const EFFECTS = {
   objective: [1, 0.5],
   won: [1, 0.6],
   lost: [1, 0.6],
+  railgun: [1, 1],
+  pulse: [1, 0.8],
+  airlock: [1, 0.6],
+  'airlock-lock': [1, 0.7],
+  breach: [1, 1],
+  hologram: [1, 0.5],
+  refill: [1, 0.45],
+  'air-low': [1, 0.7],
+  'radio-call': [1, 0.5],
+  hack: [1, 0.45],
 } satisfies Record<string, Row>
 
 const AMBIENCE = {
@@ -63,6 +73,19 @@ const AMBIENCE = {
 } satisfies Record<string, Row>
 
 export type EffectName = keyof typeof EFFECTS
+// Loaded only for a mission of 2350.
+export const EFFECTS_OF_2350: ReadonlySet<string> = new Set([
+  'railgun',
+  'pulse',
+  'airlock',
+  'airlock-lock',
+  'breach',
+  'hologram',
+  'refill',
+  'air-low',
+  'radio-call',
+  'hack',
+])
 export type AnimalName = keyof typeof AMBIENCE
 export type Situation = keyof (typeof script.specialists)['spy']['lines']
 export type GuardSituation = keyof typeof script.guards.lines

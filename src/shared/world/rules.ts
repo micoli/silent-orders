@@ -76,6 +76,8 @@ export const AIRLOCK_SECONDS = 3
 // The air each specialist has for the vacuum, how much faster running uses it, the share the diver uses, and the health lost each second without.
 // Also how far the radio of a guard in a suit reaches, and how long one without survives a breach.
 export const VACUUM = { supply: 60, running: 3, diver: 0.5, harm: 5, radio: 20, venting: 5 }
+// The share of the air supply at which players are warned.
+export const LOW_AIR = 0.25
 export const REFILL_SECONDS = 5
 
 export const PISTOL = { damage: 50, drawnSeconds: 3 }

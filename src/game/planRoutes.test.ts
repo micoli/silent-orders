@@ -51,3 +51,21 @@ describe('the ways of a plan', () => {
     expect(new PlanRoutes().stepsOf(world).map(({ cutOff }) => cutOff)).toEqual([false, false])
   })
 })
+
+it('tell the air each walk of a plan costs, after those before it', () => {
+  const world = worldOf({
+    era: '2350',
+    faction: 'tharsis',
+    airless: true,
+    team: [{ specialist: 'sapper', start: at(2, 2) }, { specialist: 'spy', start: at(9, 5) }], // biome-ignore format: a list
+  })
+  world.prepare('sapper', walk(2, 20))
+  world.prepare('sapper', walk(28, 20))
+  world.prepare('sapper', { do: 'walk', to: at(2, 20), running: true })
+  const routes = new PlanRoutes()
+  const [first, second, third] = routes.stepsOf(world).map(({ air }) => air)
+  expect(first).toEqual({ percent: 13, tone: 'plain' })
+  expect(second).toEqual({ percent: 19, tone: 'plain' })
+  expect(third).toEqual({ percent: 29, tone: 'plain' })
+  expect(routes.airAfter(world, 'sapper', null).supply).toBeCloseTo(60 * (1 - 0.6), 0)
+})

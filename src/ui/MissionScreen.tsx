@@ -1,7 +1,6 @@
 import { type ReactNode, useState, useSyncExternalStore } from 'react'
 import type { Play } from '../game/play'
 import { aimHint, language, texts } from '../i18n/texts'
-import { numberInEra } from '../shared/mission/missions'
 import type { SpecialistKind } from '../shared/mission/schema'
 import { ABILITIES } from '../shared/world/commands'
 import { ActionBar } from './ActionBar'
@@ -13,6 +12,7 @@ import { LeavePanel } from './LeavePanel'
 import { LevelSwitch } from './LevelSwitch'
 import { MissionFile } from './MissionFile'
 import { OverlayButtons } from './OverlayButtons'
+import { orderReference } from './orderReference'
 import { Panel } from './Panel'
 import { PlanButtons } from './PlanButtons'
 import { PlanPanel } from './PlanPanel'
@@ -127,7 +127,7 @@ export const MissionScreen = ({ play, onReplay, onQuit, onShow, players, extra, 
       {state.paused && !state.intro && !summary && !browsing && !reading && !leaving && !restarting && (
         <Panel
           kind="field"
-          reference={texts.orderNumber(numberInEra(json))}
+          reference={orderReference(json)}
           title={state.started ? texts.paused : json.name[language]}
           button={state.started ? texts.resume : texts.inPosition}
           onButton={() => play.resume()}
@@ -147,7 +147,7 @@ export const MissionScreen = ({ play, onReplay, onQuit, onShow, players, extra, 
           {!state.started && <Briefing mission={json} />}
           {!state.started && <p className="hint">{texts.study}</p>}
           <SoundControls />
-          <Rules open={state.started || json.rank === 0} />
+          <Rules mission={json} open={state.started || json.rank === 0} />
         </Panel>
       )}
       {menu && !summary && !browsing && !reading && !leaving && !restarting && (
@@ -166,7 +166,7 @@ export const MissionScreen = ({ play, onReplay, onQuit, onShow, players, extra, 
           <TextSizeButtons />
           <p className="hint">{texts.neverPauses}</p>
           <SoundControls />
-          <Rules open />
+          <Rules mission={json} open />
         </Panel>
       )}
       {leaving && !summary && <LeavePanel outcome={leaveOutcome} onLeave={onQuit} onCancel={() => setLeaving(false)} />}

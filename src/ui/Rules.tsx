@@ -1,10 +1,11 @@
-import { texts } from '../i18n/texts'
+import { helpOf, texts } from '../i18n/texts'
+import type { MissionJson } from '../shared/mission/schema'
 
-export const Rules = ({ open = false }: { open?: boolean }) => (
+export const Rules = ({ mission, open = false }: { mission: MissionJson; open?: boolean }) => (
   <details className="rules" open={open}>
     <summary>{texts.reminders}</summary>
     <ul>
-      {texts.help.map((line) => (
+      {helpOf(mission).map((line) => (
         <li key={line}>{line}</li>
       ))}
     </ul>

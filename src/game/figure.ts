@@ -55,6 +55,13 @@ const gagAround = (): THREE.Mesh => {
   return gag
 }
 
+// A helmet over the head of who wears a suit, until suits are modelled.
+const HELMET = {
+  geometry: new THREE.SphereGeometry(0.22, 14, 10),
+  material: new THREE.MeshBasicMaterial({ color: 0x8fe8ff, transparent: true, opacity: 0.6, depthWrite: false }),
+  above: 0.12,
+}
+
 const smooth = (t: number) => t * t * (3 - 2 * t)
 
 const approach = (from: number, to: number, step: number) => from + THREE.MathUtils.clamp(to - from, -step, step)
@@ -65,6 +72,8 @@ export class Figure {
   private readonly joints = new Map<Joint, THREE.Object3D>()
   private ropes: THREE.Mesh[] = []
   private gag: THREE.Mesh | null = null
+  private helmet: THREE.Mesh | null = null
+  private isSuited = false
   private isTied = false
   private isGagged = false
   private rifle: THREE.Object3D | undefined
@@ -121,6 +130,8 @@ export class Figure {
     this.gag = gagAround()
     this.gag.visible = this.isGagged
     this.joints.get('head')!.add(this.gag)
+    this.helmet = null
+    this.showHelmet()
     this.rifle = model.getObjectByName('rifle')
     this.pistol = model.getObjectByName('pistol')
     this.knife = model.getObjectByName('knife')
@@ -132,6 +143,22 @@ export class Figure {
     this.isGagged = gagged
     if (this.gag) this.gag.visible = gagged
     for (const rope of this.ropes) rope.visible = tied
+  }
+
+  suit(suited: boolean): void {
+    if (suited === this.isSuited) return
+    this.isSuited = suited
+    this.showHelmet()
+  }
+
+  private showHelmet(): void {
+    const head = this.joints.get('head')
+    if (this.isSuited && !this.helmet && head) {
+      this.helmet = new THREE.Mesh(HELMET.geometry, HELMET.material)
+      this.helmet.position.y = HELMET.above
+      head.add(this.helmet)
+    }
+    if (this.helmet) this.helmet.visible = this.isSuited
   }
 
   // A blow too quick for the rules to show.
