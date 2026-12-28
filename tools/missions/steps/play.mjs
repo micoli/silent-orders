@@ -1,5 +1,5 @@
 import { mkdirSync, writeFileSync } from 'node:fs'
-import { fileOf, REPORTS, readJson, SOLUTIONS, STATS, tidy } from '../game.mjs'
+import { fileOf, filesOf, isDraft, REPORTS, readJson, STATS, tidy } from '../game.mjs'
 
 const CALM_PACE = 28
 const QUICK = [1, 2].map((seed) => ({ seed, sloppy: false }))
@@ -18,8 +18,10 @@ const verdictOf = (game) => {
 }
 
 const keep = (id, kept, steady, sloppy) => {
-  writeFileSync(fileOf(SOLUTIONS, id), `[\n${kept.clicks.map((click) => JSON.stringify(click)).join(',\n')}\n]\n`)
-  tidy([fileOf(SOLUTIONS, id)])
+  const { solution } = filesOf(id)
+  writeFileSync(solution, `[\n${kept.clicks.map((click) => JSON.stringify(click)).join(',\n')}\n]\n`)
+  tidy([solution])
+  if (isDraft(id)) return
   const stats = readJson(STATS)
   const before = stats[id] ?? {}
   // Two games say less than the ten of an earlier measure, whose score stays.

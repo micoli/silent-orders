@@ -1,18 +1,43 @@
 import { distance, insidePolygon } from '../shared/geometry/polygon'
-import { closestOn, edgesOf } from '../shared/geometry/segment'
-import { cutAt, footprintOf, type Mission, withCut, withUnlocked } from '../shared/mission/compile'
+import { closestOn, edgesOf, lerp } from '../shared/geometry/segment'
+import {
+  carries,
+  cutAt,
+  footprintOf,
+  isInVacuum,
+  type Mission,
+  withAirlocks,
+  withBreach,
+  withCut,
+  withUnlocked,
+} from '../shared/mission/compile'
 import type { SpecialistKind, Spot } from '../shared/mission/schema'
 import { isInWater } from '../shared/space/path'
-import { canSee } from '../shared/space/sight'
-import { advance, heightOf, sendTo } from '../shared/world/body'
+import { canPierce, canSee, type Eye } from '../shared/space/sight'
+import { advance, heightOf, inAirlock, sendTo } from '../shared/world/body'
 import type { Ability, Command, Target } from '../shared/world/commands'
-import { ARM_REACH, CHARGE, CHEST, DROWN_REACH, EYES, NOISE, RIFLE, TAKE_REACH, TICK_SECONDS } from '../shared/world/rules'
-import { chestAt, isLow, paceOf, type Specialist, waysOf } from '../shared/world/specialist'
+import { isInHackReach } from '../shared/world/orders'
+import {
+  ARM_REACH,
+  CHARGE,
+  CHEST,
+  DROWN_REACH,
+  EYES,
+  HACK,
+  NOISE,
+  REFILL_SECONDS,
+  RIFLE,
+  TAKE_REACH,
+  TICK_SECONDS,
+  VACUUM,
+} from '../shared/world/rules'
+import { chestAt, eyeOf, isLow, paceOf, type Specialist, sightOf, waysOf } from '../shared/world/specialist'
 import { World } from '../shared/world/world'
+import { breathRate, floorAir, leastAir, secondsToAir } from './air'
 import { placeOf, targetOf } from './devices'
 import { Forecast, FRAME, type Look } from './forecast'
 import { type Phase, planWalk, type Waypoint } from './planner'
-import type { Device, Step, Walkthrough } from './walkthrough'
+import { type Device, type HackDevice, type Step, type Walkthrough, walkthroughProblems } from './walkthrough'
 
 export interface Hand {
   // Seconds between deciding and clicking, at least and at most.
@@ -38,6 +63,8 @@ export interface Playthrough {
   clicks: Click[]
   // Why the player gave up, null when the mission was won.
   failure: Failure | null
+  // The least air each specialist had at any time, in seconds; empty when there is air everywhere.
+  lowest: Partial<Record<SpecialistKind, number>>
 }
 
 export interface Failure {
@@ -46,6 +73,8 @@ export interface Failure {
   step: number
   who: SpecialistKind
   at: Spot
+  // Seconds of air they had left, in a mission with a vacuum.
+  air?: number
 }
 
 const PATIENCE = 30
@@ -54,10 +83,16 @@ const LIMIT = 2400
 const SLACK = 0.25
 export const REST = 45
 const BLAST_SPARE = 1.5
+// The vacuum they keep in hand before going back inside.
+const HOMEWARD = 8
 // How long they keep a guard in their sights, and what they leave between a shot and who could hear it.
 const AIMING = { seconds: 2.5, spare: 1 }
 
-const lookOf = (who: Specialist): Look => ({ crawling: isLow(who), uniform: who.carrying === null ? who.uniform : null })
+const lookOf = (who: Specialist): Look => ({
+  crawling: isLow(who),
+  uniform: who.carrying === null ? who.uniform : null,
+  suitless: who.suitlessUniform,
+})
 
 class GivenUp extends Error {
   constructor(
@@ -87,7 +122,10 @@ class Player {
   private step = 0
   private busy: SpecialistKind
   private readonly deadline = Date.now() + 400_000
-  private readonly shelters = [REST, REST / 4].map((seconds) => this.resting(undefined, seconds))
+  private readonly shelters: Phase[]
+  readonly lowest: Playthrough['lowest'] = {}
+  private readonly airless: boolean
+  private isToppingUp = false
 
   constructor(
     private readonly mission: Mission,
@@ -97,14 +135,23 @@ class Player {
   ) {
     this.random = seededRandom(seed)
     this.busy = world.specialists[0]!.kind
+    this.airless = !!mission.airRooms
+    const anywhere = [REST, REST / 4].map((seconds) => this.resting(undefined, seconds))
+    // Inside first, where the air lasts.
+    const inside = this.airless ? [REST, REST / 4].map((seconds) => this.resting((spot) => this.isInside(spot), seconds)) : []
+    this.shelters = [...inside, ...anywhere]
     this.forecast = new Forecast(mission, world, hand.caution)
   }
 
   play(steps: Walkthrough): void {
+    const [problem] = walkthroughProblems(this.mission.era, steps)
+    if (problem) throw new GivenUp(problem)
     steps.forEach((step, i) => {
       this.step = i
       this.busy = step.who
       this.follow(step)
+      // Nobody waits outside for the others, unless told to go there.
+      if (!('go' in step) && steps[i + 1]?.who !== step.who) this.takeCover(step.who)
     })
     this.step = steps.length
     const { level, points } = this.mission.extraction
@@ -172,6 +219,11 @@ class Player {
     }
     if ('uniform' in step) return this.reachBody(who, 'uniform', step.uniform)
     if ('disable' in step) return this.disable(who, step.disable)
+    if ('hack' in step) return this.hack(who, step.hack)
+    if ('refill' in step) return this.refill(who, step.refill)
+    if ('breach' in step) return this.breach(who, step.breach)
+    if ('railgun' in step)
+      return this.act(who, 'railgun', { guard: step.railgun }, [this.railing(who, step.railgun)], () => this.isDown(step.railgun))
     if ('snipe' in step) return this.act(who, 'snipe', { guard: step.snipe }, [this.sniping(step.snipe)], () => this.isDown(step.snipe))
     if ('drown' in step) return this.drown(who, step.drown)
     const [ability, id] = 'stun' in step ? (['stun', step.stun] as const) : (['knife', step.knife] as const)
@@ -195,30 +247,123 @@ class Player {
   }
 
   // From where the guard stays in sight for the time of a shot, out of earshot of the others.
-  private sniping(id: number): Phase {
+  private aiming(id: number, noise: number, isSeen: (spot: Spot, eye: Eye, guard: Eye) => boolean): Phase {
     const steps = Math.ceil(AIMING.seconds / FRAME)
     const isHeard = (spot: Spot, time: number) =>
       this.world.guards.some(({ id: other, machine }) => {
         const guard = other === id || machine ? undefined : this.forecast.guardAt(other, time)
-        if (guard?.condition !== 'up') return false
-        return Math.hypot(distance(guard, spot), guard.z - heightOf(spot.level)) <= NOISE.rifle + AIMING.spare
+        if (guard?.condition !== 'up' || !carries(this.world.mission, spot, guard)) return false
+        return Math.hypot(distance(guard, spot), guard.z - heightOf(spot.level)) <= noise + AIMING.spare
       })
-    const isSeen = (spot: Spot, time: number) => {
+    const isAimed = (spot: Spot, time: number) => {
       const guard = this.forecast.guardAt(id, time)
-      if (!guard || distance(guard, spot) > RIFLE.reach - SLACK) return false
+      if (!guard || guard.airlock || distance(guard, spot) > RIFLE.reach - SLACK) return false
       const eye = { ...spot, z: heightOf(spot.level) + EYES.standing }
-      return canSee(this.world.mission, eye, { x: guard.x, y: guard.y, z: guard.z + CHEST.standing })
+      return isSeen(spot, eye, { x: guard.x, y: guard.y, z: guard.z + CHEST.standing })
     }
     return {
       finish: (spot, from, to) => {
         let seen = 0
         for (let time = from; time <= Math.min(to, from + 60); time += FRAME) {
-          seen = isSeen(spot, time) ? seen + 1 : 0
+          seen = isAimed(spot, time) ? seen + 1 : 0
           if (seen > steps && !isHeard(spot, time)) return time - steps * FRAME
         }
         return null
       },
     }
+  }
+
+  private sniping(id: number): Phase {
+    return this.aiming(id, NOISE.rifle, (_, eye, guard) => canSee(this.world.mission, eye, guard))
+  }
+
+  // Through the inner walls, as long as the marksman or a teammate sees the guard.
+  private railing(who: SpecialistKind, id: number): Phase {
+    const isWitnessed = (eye: Eye, guard: Eye) =>
+      canSee(this.world.mission, eye, guard, sightOf({ kind: who })) ||
+      this.world.specialists.some(
+        (mate) => mate.kind !== who && mate.condition === 'up' && canSee(this.world.mission, eyeOf(mate), guard, sightOf(mate)),
+      )
+    return this.aiming(id, NOISE.railgun, (_, eye, guard) => canPierce(this.world.mission, eye, guard) && isWitnessed(eye, guard))
+  }
+
+  private refill(who: SpecialistKind, station: number): void {
+    const at = this.world.mission.airStations[station]
+    if (!at) throw new GivenUp('no air station there')
+    const isClose = (spot: Spot) =>
+      spot.level === at.level && distance(spot, at) <= ARM_REACH - SLACK && canSee(this.world.mission, chestAt(spot), chestAt(at))
+    const phase = { ...this.acting(REFILL_SECONDS, at, isClose), refills: true }
+    const isDone = () => {
+      const { supply, order, level, x, y } = this.specialist(who)
+      return !order && level === at.level && distance({ x, y }, at) <= ARM_REACH && supply >= this.mission.airSupply - 1
+    }
+    this.act(who, 'refill', { station }, [phase], isDone)
+  }
+
+  // Fills up when there is no way with the air left, but one with more.
+  private topUp(kind: SpecialistKind, phases: Phase[]): boolean {
+    const who = this.specialist(kind)
+    if (!this.airless || this.isToppingUp || who.supply >= this.mission.airSupply - 1) return false
+    if (!this.planFor({ ...who, supply: this.mission.airSupply }, this.world.time, phases)) return false
+    const { airStations } = this.world.mission
+    const [nearest] = airStations.map((at, station) => ({ at, station })).sort((a, b) => distance(a.at, who) - distance(b.at, who))
+    if (!nearest) return false
+    const busy = this.busy
+    this.isToppingUp = true
+    this.refill(kind, nearest.station)
+    this.isToppingUp = false
+    this.busy = busy
+    return true
+  }
+
+  private breach(who: SpecialistKind, panel: number): void {
+    const { mission } = this.world
+    const found = mission.panels[panel]
+    if (!found) throw new GivenUp('no panel there')
+    const { level, opening } = found
+    const middle = { level, ...lerp(opening.a, opening.b, 0.5) }
+    const isClose = (spot: Spot) => spot.level === level && distance(closestOn(opening, spot), spot) <= ARM_REACH - SLACK
+    const blown = withBreach(mission, panel)
+    const away = this.resting(
+      (spot) => (spot.level !== level || distance(spot, middle) > CHARGE.radius + BLAST_SPARE) && !isInVacuum(blown, spot),
+    )
+    const isSet = () => this.world.breaches.includes(panel) || this.world.charges.some((charge) => charge.panel === panel)
+    this.act(who, 'charge', { panel }, [{ ...this.acting(4, middle, isClose), opens: blown }, away], isSet)
+    let vented = Number.POSITIVE_INFINITY
+    this.walk(who, [away], () => {
+      if (vented === Number.POSITIVE_INFINITY && this.world.breaches.includes(panel)) vented = this.world.time + VACUUM.venting
+      return this.world.time >= vented && !this.world.doomed.length
+    })
+  }
+
+  private hack(who: SpecialistKind, device: HackDevice): void {
+    const { mission, lockedAirlocks } = this.world
+    const target = targetOf(mission, device)
+    const at = placeOf(mission, device)
+    const aim = () => {
+      const camera = 'guard' in target ? this.guard(target.guard)! : null
+      return { ...(camera ? { level: camera.level, x: camera.x, y: camera.y } : at), z: camera?.z ?? heightOf(at.level), target }
+    }
+    const isClose = (spot: Spot) => {
+      if (distance(spot, at) > HACK.reach - SLACK) return false
+      const standing = { ...this.specialist(who), ...spot, z: heightOf(spot.level), crawling: false, wet: false }
+      return isInHackReach(this.world, standing, aim())
+    }
+    const wasLocked = 'airlock' in device && lockedAirlocks.includes(device.airlock)
+    const isDone = () => {
+      if ('camera' in device) return this.world.guards.some((guard) => 'guard' in target && guard.id === target.guard && guard.hacked)
+      if ('alarm' in device) return this.world.deadAlarms.some(({ alarm }) => alarm === device.alarm)
+      if ('lock' in device) return this.world.unlocked.includes(device.lock)
+      return this.world.lockedAirlocks.includes(device.airlock) !== wasLocked
+    }
+    const opens = () => {
+      if ('lock' in device) return withUnlocked(mission, device.lock)
+      if (!('airlock' in device)) return undefined
+      const others = lockedAirlocks.filter((each) => each !== device.airlock)
+      return withAirlocks(mission, wasLocked ? others : [...others, device.airlock])
+    }
+    const phase = { ...this.acting(3.5, at, isClose), upright: true, opens: opens() }
+    this.act(who, 'hack', target, [phase, this.resting()], isDone)
   }
 
   private drown(who: SpecialistKind, id: number): void {
@@ -291,7 +436,10 @@ class Player {
       this.walk(who, phases, null)
       if (!this.click(who, { do: ability, target })) this.pass(0.5)
       const isBusy = () => this.specialist(who).order !== null && !isDone()
-      while (isBusy() && this.world.outcome === 'playing') this.pass(TICK_SECONDS * 2)
+      while (isBusy() && this.world.outcome === 'playing') {
+        this.pass(TICK_SECONDS * 2)
+        if (this.airless) this.mind(who)
+      }
     }
   }
 
@@ -311,7 +459,8 @@ class Player {
       const way = this.planFor(who, now, phases)
       if (!way) {
         lost++
-        if (lost > PATIENCE) throw new GivenUp('sees no way', kind)
+        if (lost === 2 && this.topUp(kind, phases)) continue
+        if (lost > PATIENCE) throw new GivenUp(this.isShortFor(kind, now, phases) ? 'has not enough air to get there' : 'sees no way', kind)
         this.mind(kind)
         if (!this.retreat(kind, 4)) this.pass(1)
         continue
@@ -338,11 +487,38 @@ class Player {
     return planWalk(this.world.mission, this.forecast, { ...walker, ways: waysOf(who) }, time, phases, ahead)
   }
 
+  private isShortFor(kind: SpecialistKind, time: number, phases: Phase[]): boolean {
+    return this.airless && !!this.planFor({ ...this.specialist(kind), supply: Number.POSITIVE_INFINITY }, time, phases)
+  }
+
+  private isInside(spot: Spot): boolean {
+    return !isInVacuum(this.world.mission, spot)
+  }
+
+  private takeCover(kind: SpecialistKind): void {
+    const who = this.specialist(kind)
+    // Where no room can be reached, they stay: the air tells whether that was a mistake.
+    if (!this.airless || this.isInside(who) || !this.planFor(who, this.world.time, [this.shelters[0]!])) return
+    this.walk(kind, [this.shelters[0]!], () => this.isInside(this.specialist(kind)))
+  }
+
+  // Whether the air left calls them back inside.
+  private isShort(who: Specialist): boolean {
+    if (!this.airless || this.isInside(who)) return false
+    const away = secondsToAir(this.world.mission, who, waysOf(who)) + HOMEWARD
+    return who.supply - breathRate(who.kind) * away < floorAir(this.mission)
+  }
+
+  // What is left of their air after some time at a spot.
+  private supplyAfter({ kind }: Specialist, spot: Spot, supply: number, seconds: number): number {
+    return this.airless && !this.isInside(spot) ? supply - breathRate(kind) * seconds : supply
+  }
+
   // The next click along a way: as far as one order goes without being noticed. Returns whether there was something to do or to wait for.
   private advance(who: Specialist, way: Waypoint[], now: number, delay: number, phases: Phase[]): boolean {
     const latest = this.hand.reaction[1]
-    const goesOn = (spot: Spot, crawling: boolean, time: number) =>
-      this.planFor({ ...who, ...spot, crawling }, time + 2 * latest, phases, true) !== null
+    const goesOn = (spot: Spot, crawling: boolean, time: number, supply = who.supply) =>
+      this.planFor({ ...who, ...spot, crawling, supply: this.supplyAfter(who, spot, supply, 2 * latest) }, time + 2 * latest, phases, true) !== null // biome-ignore format: a call
     const change = way.findIndex(({ crawling }) => crawling !== who.crawling)
     const walked = change < 0 ? way : way.slice(0, change)
     let tries = 0
@@ -354,7 +530,7 @@ class Player {
       const arrival = this.stroll(who, to, now, time)
       if (arrival === null) continue
       tries++
-      if (!goesOn(to, who.crawling, arrival)) {
+      if (!goesOn(to, who.crawling, arrival.time, arrival.supply)) {
         risky ??= to
         continue
       }
@@ -401,8 +577,9 @@ class Player {
       .some(({ from, to }) => time >= from && time + seconds <= to)
   }
 
-  // When an order given now gets there, null when someone would notice on the way or before the moment planned there.
-  private stroll(who: Specialist, goal: Spot, now: number, until: number): number | null {
+  // When an order given now gets there and the air left then, null when someone would notice on the way or before the moment planned there,
+  // or when too little air would be left.
+  private stroll(who: Specialist, goal: Spot, now: number, until: number): { time: number; supply: number } | null {
     const body = structuredClone(who)
     if (!sendTo(this.world.mission, body, goal, waysOf(who))) return null
     const { swims } = waysOf(who)
@@ -411,15 +588,26 @@ class Player {
     const late = !this.forecast.isSafe(who, look, now)
     const seen = late && !this.forecast.isSafe(who, look, now, true)
     let arrival = now
+    let { supply } = who
     for (let time = now + FRAME; body.legs.length || time < Math.max(until, arrival + this.hand.reaction[1]); time += FRAME) {
       if (body.legs.length) arrival = time
       advance(body, paceOf({ ...body, running: false }), FRAME)
       if (swims) body.wet = isInWater(this.world.mission, body)
+      if (time > now + 90) return null
+      // Nobody is seen inside an airlock, and they breathe there.
+      if (inAirlock(body)) continue
+      supply = this.supplyAfter(body, body, supply, FRAME)
       const isLeaving = late && time < now + 1.5
       if (!(seen && isLeaving) && !this.forecast.isSafe(body, lookOf(body), time, isLeaving)) return null
-      if (time > now + 90) return null
     }
-    return Math.max(arrival, until)
+    if (this.airless && !this.leavesEnough(who, body, supply)) return null
+    return { time: Math.max(arrival, until), supply }
+  }
+
+  // Whether the way back to air stays open, or gets no longer for who is already short.
+  private leavesEnough(who: Specialist, goal: Spot, supply: number): boolean {
+    const margin = (spot: Spot, air: number) => air - breathRate(who.kind) * secondsToAir(this.world.mission, spot, waysOf(who))
+    return supply >= leastAir(this.mission) && margin(goal, supply) >= Math.min(floorAir(this.mission), margin(who, who.supply)) - 1e-9
   }
 
   // Looks after those who are not busy.
@@ -433,8 +621,9 @@ class Player {
     const who = this.specialist(kind)
     const { time } = this.world
     if (who.condition !== 'up' || who.legs.length || who.order) return false
-    if (this.isCalm(who, who.crawling, notice)) return false
-    if (!isLow(who) && who.carrying === null && this.isCalm(who, true, REST)) return this.click(kind, { do: 'crawl' })
+    const short = this.isShort(who)
+    if (!short && this.isCalm(who, who.crawling, notice)) return false
+    if (!short && !isLow(who) && who.carrying === null && this.isCalm(who, true, REST)) return this.click(kind, { do: 'crawl' })
     const way = this.shelters.reduce<Waypoint[] | null>((found, shelter) => found ?? this.planFor(who, time + 0.4, [shelter]), null) // biome-ignore format: a search
     if (!way) return false
     const change = way.findIndex(({ crawling }) => crawling !== who.crawling)
@@ -444,8 +633,10 @@ class Player {
       const arrival = this.stroll(who, spot, time + 0.4, until)
       return arrival === null ? [] : [{ spot, arrival }]
     })
-    const goesOn = ({ spot, arrival }: (typeof reached)[number]) =>
-      this.planFor({ ...who, ...spot }, arrival + 2 * this.hand.reaction[1], [this.shelters.at(-1)!], true) !== null
+    const goesOn = ({ spot, arrival }: (typeof reached)[number]) => {
+      const supply = this.supplyAfter(who, spot, arrival.supply, 2 * this.hand.reaction[1])
+      return this.planFor({ ...who, ...spot, supply }, arrival.time + 2 * this.hand.reaction[1], [this.shelters.at(-1)!], true) !== null
+    }
     const last = reached.findLast(goesOn) ?? reached.at(-1) ?? walked[1]
     return !!last && this.click(kind, { do: 'walk', to: last.spot, running: false })
   }
@@ -474,6 +665,7 @@ class Player {
     for (let left = seconds; left > 1e-6 && this.world.outcome === 'playing'; left -= TICK_SECONDS) {
       this.world.step(TICK_SECONDS)
       this.tick++
+      if (this.airless) this.checkAir()
     }
     const down = this.world.specialists.find(({ condition }) => condition !== 'up')
     if (down) throw new GivenUp('is down', down.kind)
@@ -481,9 +673,17 @@ class Player {
     if (Date.now() > this.deadline) throw new GivenUp('out of time')
   }
 
+  // A game counts as won only if nobody ever ran short of air.
+  private checkAir(): void {
+    for (const { kind, supply } of this.world.specialists) {
+      this.lowest[kind] = Math.min(supply, this.lowest[kind] ?? supply)
+      if (supply < leastAir(this.mission) - 1e-6) throw new GivenUp('is short of air', kind)
+    }
+  }
+
   failed(reason: string, kind = this.busy): Failure {
-    const { level, x, y } = this.specialist(kind)
-    return { reason, step: this.step, who: kind, at: { level, x, y } }
+    const { level, x, y, supply } = this.specialist(kind)
+    return { reason, step: this.step, who: kind, at: { level, x, y }, ...(this.airless && { air: supply }) }
   }
 }
 
@@ -491,13 +691,13 @@ const POSTURE_LEAD = 0.8
 
 export const playThrough = (mission: Mission, steps: Walkthrough, hand: Hand, seed = 1): Playthrough => {
   const player = new Player(mission, new World(mission), hand, seed)
-  const { world, clicks } = player
+  const { world, clicks, lowest } = player
   try {
     player.play(steps)
-    return { world, clicks, failure: world.outcome === 'won' ? null : player.failed(world.outcome) }
+    return { world, clicks, lowest, failure: world.outcome === 'won' ? null : player.failed(world.outcome) }
   } catch (error) {
     if (!(error instanceof GivenUp)) throw error
-    return { world, clicks, failure: player.failed(error.message, error.who) }
+    return { world, clicks, lowest, failure: player.failed(error.message, error.who) }
   }
 }
 

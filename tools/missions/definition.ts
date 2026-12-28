@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import type { Walkthrough } from '../../src/playtest/walkthrough.ts'
+import { type Walkthrough, walkthroughProblems } from '../../src/playtest/walkthrough.ts'
 import { missionSchema, SPECIALISTS, SURFACES } from '../../src/shared/mission/schema.ts'
 import { ROOMS } from './rooms.ts'
 
@@ -29,6 +29,8 @@ const who = z.enum(SPECIALISTS)
 const index = z.number().int().min(0)
 const place = z.union([z.tuple([z.number(), z.number()]), z.tuple([z.number(), z.number(), index])])
 
+const devices = [z.strictObject({ alarm: index }), z.strictObject({ lock: index }), z.strictObject({ camera: index })] as const
+
 const step = z.union([
   z.strictObject({ who, go: place }),
   z.strictObject({ who, take: index }),
@@ -40,20 +42,26 @@ const step = z.union([
   z.strictObject({ who, hide: index, at: place }),
   z.strictObject({ who, snipe: index }),
   z.strictObject({ who, drown: index }),
-  z.strictObject({
-    who,
-    disable: z.union([z.strictObject({ alarm: index }), z.strictObject({ lock: index }), z.strictObject({ camera: index })]),
-  }),
+  z.strictObject({ who, disable: z.union(devices) }),
+  z.strictObject({ who, railgun: index }),
+  z.strictObject({ who, hack: z.union([...devices, z.strictObject({ airlock: index })]) }),
+  z.strictObject({ who, refill: index }),
+  z.strictObject({ who, breach: index }),
 ])
 
 // A mission without what the tools work out: the furniture of its rooms, its scenery, its rank and its fast time.
-export const definitionSchema = missionSchema.omit({ format: true, rank: true, par: true }).extend({
-  levels: z.array(plan).min(1).max(3),
-  walkthrough: z.array(step).min(1) satisfies z.ZodType<Walkthrough>,
-  // Adds the optional objective of ringing no alarm.
-  quiet: z.boolean().default(true),
-  // Another number, another scattering.
-  salt: z.number().int().default(0),
-})
+export const definitionSchema = missionSchema
+  .omit({ format: true, rank: true, par: true })
+  .extend({
+    levels: z.array(plan).min(1).max(3),
+    walkthrough: z.array(step).min(1) satisfies z.ZodType<Walkthrough>,
+    // Adds the optional objective of ringing no alarm.
+    quiet: z.boolean().default(true),
+    // Another number, another scattering.
+    salt: z.number().int().default(0),
+  })
+  .superRefine(({ era, walkthrough }, context) => {
+    for (const message of walkthroughProblems(era, walkthrough)) context.addIssue({ code: 'custom', message, path: ['walkthrough'] })
+  })
 
 export type Definition = z.infer<typeof definitionSchema>

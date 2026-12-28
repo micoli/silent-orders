@@ -1,0 +1,9 @@
+[
+  { "who": "technician", "hack": { "camera": 0 } },
+  { "who": "technician", "refill": 0 },
+  { "who": "infiltrator", "refill": 0 },
+  { "who": "infiltrator", "stun": 4 },
+  { "who": "infiltrator", "take": 0 },
+  { "who": "sapper", "refill": 0 },
+  { "who": "sapper", "charge": 1 }
+]

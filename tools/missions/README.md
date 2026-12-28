@@ -17,7 +17,7 @@ For a new mission: write its definition, make, rank, then `npm test`. The skill 
 
 ## When a mission is lost
 
-`playtest` and `missions:make` tell why, and write the details of each game in `.playtest/bank.json`, which is not committed. The [diagnosis](../../src/playtest/diagnosis.ts) is worked out from the calm patrols and the most direct way to the step that failed: which parts of it are watched, by which guards and how much of the time, and the longest time nobody looks. Guards, vehicles, cameras and drones are numbered from 0, each in their own list, as in the definition: `camera 1`. The player may have tried other ways, which it does not tell.
+`playtest` and `missions:make` tell why, and write the details of each game in `.playtest/bank.json`, which is not committed. The [diagnosis](../../src/playtest/diagnosis.ts) is worked out from the calm patrols and the most direct way to the step that failed: which parts of it are watched, by which guards and how much of the time, and the longest time nobody looks. Guards, vehicles, cameras and drones are numbered from 0, each in their own list, as in the definition: `camera 1`. The player may have tried other ways, which it does not tell. A game lost for air says so, with the air that was left and how far the nearest was.
 
 ## Definitions
 
@@ -66,3 +66,27 @@ In `briefing` and `context`, `[Whispering, afraid.]` tells the voice how to read
 - `snipe` waits for a place that sees the guard, with no other guard within 11 cells to hear the shot.
 - `disable` also takes `{ "lock": 0 }`, counted among the doors with `"locked": true`, level after level, and `{ "camera": 0 }`. Aim a fixed camera away from the side the technician comes from.
 - `drown` needs a guard who stops within a cell of the water, 7 s or more on a patrol. The simulated player swims at the surface and never dives.
+
+In 2350, `snipe` and `disable` are refused. `drown` drags a guard out from open space, through the airlock that leads to it.
+
+### 2350
+
+A definition also takes the fields of a mission of that era: `faction`, `airless`, `air`, `airStations`, `panels`, links of kind `airlock` and surfaces of kind `space`. These steps exist in this era only:
+
+```json
+{ "who": "marksman", "railgun": 0 }
+{ "who": "technician", "hack": { "airlock": 0 } }
+{ "who": "spy", "refill": 0 }
+{ "who": "sapper", "breach": 0 }
+```
+
+- `railgun` shoots through inner walls a guard whom someone sees at that moment: a teammate can be sent to watch first, with a `go`.
+- `hack` also takes `{ "camera": 0 }`, `{ "alarm": 0 }` and `{ "lock": 0 }`. On an airlock it locks it, or unlocks it when it is locked.
+- `refill` and `breach` count the air stations and the panels from 0. After a breach, the simulated player waits in a room that kept its air.
+- It plays neither the pulse nor the hologram.
+
+In an airless mission, the player plans to keep 35 % of the supply at all times, waits inside, goes back inside after each order unless it was a `go`, and fills up on its own when it finds no way with the air left. A game is won only if nobody ever had less than 25 %. An extraction out in the vacuum does not work well: whoever waits there goes back inside.
+
+## Drafts
+
+A mission of [drafts](../../src/shared/mission/drafts) is hidden from the players. Its walkthrough is in `src/playtest/drafts/walkthroughs`. `npm run playtest -- deimos-yard` and `npm run missions:review -- deimos-yard` take it by its name: the won game goes to `src/playtest/drafts/solutions`, and it has no stats nor rank.

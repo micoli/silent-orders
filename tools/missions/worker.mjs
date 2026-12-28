@@ -1,6 +1,6 @@
 import { constants, setPriority } from 'node:os'
 import { buildMission } from './author.mjs'
-import { DEFINITIONS, fileOf, loadGame, MISSIONS, readJson, WALKTHROUGHS } from './game.mjs'
+import { DEFINITIONS, fileOf, filesOf, loadGame, readJson } from './game.mjs'
 
 setPriority(constants.priority.PRIORITY_LOW)
 process.on('disconnect', () => process.exit(0))
@@ -12,7 +12,8 @@ let end = Number.POSITIVE_INFINITY
 Date.now = () => now() + (now() > end ? 1e7 : 0)
 
 const missionOf = ({ id, tweak }) => {
-  if (!tweak) return { json: game.missionSchema.parse(readJson(fileOf(MISSIONS, id))), walk: readJson(fileOf(WALKTHROUGHS, id)) }
+  const files = filesOf(id)
+  if (!tweak) return { json: game.missionSchema.parse(readJson(files.mission)), walk: readJson(files.walkthrough) }
   const { json, walk, problems } = buildMission(game, readJson(fileOf(DEFINITIONS, id)), tweak)
   if (problems.length) throw new Error(problems[0])
   return { json, walk }
@@ -21,9 +22,18 @@ const missionOf = ({ id, tweak }) => {
 const play = ({ seed = 1, sloppy = false, seconds = 300, ...task }) => {
   const { json, walk } = missionOf(task)
   end = now() + seconds * 1000
-  const { world, clicks, failure } = game.playThrough(game.compile(json), walk, sloppy ? game.SLOPPY : game.STEADY, seed)
+  const { world, clicks, failure, lowest } = game.playThrough(game.compile(json), walk, sloppy ? game.SLOPPY : game.STEADY, seed)
   end = Number.POSITIVE_INFINITY
-  const result = { won: !failure, time: world.time, clicks, alarms: world.alarms, done: world.done.filter(Boolean).length }
+  const air = Object.values(lowest)
+  const result = {
+    won: !failure,
+    time: world.time,
+    clicks,
+    alarms: world.alarms,
+    done: world.done.filter(Boolean).length,
+    // The least air anyone had, as a share of the supply.
+    ...(air.length && { lowestAir: Math.round((Math.min(...air) / world.mission.airSupply) * 100) }),
+  }
   if (!failure) return result
   const diagnosis = game.diagnose(world.mission, walk, failure)
   return { ...result, diagnosis, why: game.explain(diagnosis) }

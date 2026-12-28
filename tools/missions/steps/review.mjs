@@ -1,6 +1,6 @@
 import { readdirSync } from 'node:fs'
 import { repetitionsOf } from '../compare.ts'
-import { fileOf, MISSIONS, readJson, STATS, WALKTHROUGHS } from '../game.mjs'
+import { filesOf, isDraft, MISSIONS, readJson, STATS } from '../game.mjs'
 import { scoreOf } from '../score.mjs'
 
 const NEAR_AIM = 15
@@ -13,14 +13,14 @@ const placeOf = (mission, missions, stats) => {
 // What is dull or repeated in a mission, and the rank it would get. `aim` is the rank wanted.
 export const reviewMission = (game, id, aim) => {
   const missions = readdirSync(MISSIONS).map((file) => game.missionSchema.parse(readJson(`${MISSIONS}/${file}`)))
-  const mission = missions.find((each) => each.id === id)
+  const mission = isDraft(id) ? game.missionSchema.parse(readJson(filesOf(id).mission)) : missions.find((each) => each.id === id)
   const stats = readJson(STATS)
   const place = stats[id] ? placeOf(mission, missions, stats) : null
   const isOff = aim !== undefined && place !== null && Math.abs(place - aim) > NEAR_AIM
   return {
     place,
     remarks: [
-      ...game.weaknessesOf(mission, readJson(fileOf(WALKTHROUGHS, id))),
+      ...game.weaknessesOf(mission, readJson(filesOf(id).walkthrough)),
       ...repetitionsOf(mission, missions),
       ...(isOff ? [`it ranks about ${place}, ${place > aim ? 'harder' : 'easier'} than the ${aim} wanted`] : []),
     ],

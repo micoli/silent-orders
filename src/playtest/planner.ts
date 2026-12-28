@@ -1,10 +1,11 @@
 import { distance } from '../shared/geometry/polygon'
-import { type Link, type Mission, NODE_STEP } from '../shared/mission/compile'
-import type { Spot } from '../shared/mission/schema'
+import { isInVacuum, type Link, type Mission, NODE_STEP } from '../shared/mission/compile'
+import type { SpecialistKind, Spot } from '../shared/mission/schema'
 import { Heap } from '../shared/space/heap'
 import { canWalkStraight, gridOf, type Ways } from '../shared/space/path'
 import { CARRY_SPEED, CRAWL_SPEED, SWIM_SPEED, WALK_SPEED } from '../shared/world/rules'
 import type { Uniform } from '../shared/world/specialist'
+import { breathRate, floorAir, leastAir, secondsToAir } from './air'
 import type { Forecast, Interval, SafeInterval } from './forecast'
 
 // Something to do on the way. Returns when it is done by someone safe at a spot from `from` to `to`, null when it cannot be done there.
@@ -14,6 +15,10 @@ export interface Phase {
   towards?: Spot
   // The map once it is done, when that changes it.
   opens?: Mission
+  // Cannot be done lying down.
+  upright?: boolean
+  // Fills the air up.
+  refills?: boolean
 }
 
 export interface Walker extends Spot {
@@ -21,6 +26,10 @@ export interface Walker extends Spot {
   uniform: Uniform | null
   carrying: boolean
   ways: Ways
+  // For the air, which only counts in a vacuum: who breathes it, and the seconds they have left, all of it when not said.
+  kind?: SpecialistKind
+  supply?: number
+  suitlessUniform?: boolean
 }
 
 export interface Waypoint {
@@ -38,6 +47,9 @@ interface State extends Waypoint {
   // What it takes to come from the parent, and when a link lets them through.
   seconds: number
   during: Interval | null
+  air: number
+  // Another state is at least as good.
+  beaten?: boolean
 }
 
 // A place on a way already found.
@@ -49,6 +61,8 @@ interface Known {
 type Memory = Map<number, Known>
 
 const POSTURE_SECONDS = 0.8
+// How long they may stay inside an airlock door before going out, to meet what they wait for.
+const DELAYS = [0, 4, 8, 12, 16, 24, 32, 40]
 const MAX_STATES = 400000
 // Above 1, a way slightly longer than the quickest is found much sooner.
 const EAGERNESS = 1.3
@@ -73,7 +87,7 @@ const freeNodeNear = (mission: Mission, spot: Spot, ways: Ways): Spot | null => 
 const linksFrom = (mission: Mission, ways: Ways) => {
   const found = new Map<number, { to: Spot; link: Link }[]>()
   for (const link of mission.links) {
-    if (link.kind === 'climb' && !ways.climbs) continue
+    if ((link.kind === 'climb' && !ways.climbs) || link.locked) continue
     const [bottom, top] = [freeNodeNear(mission, link.from, ways), freeNodeNear(mission, link.to, ways)]
     if (!bottom || !top) continue
     for (const [from, to] of [[bottom, top], [top, bottom]] as const) found.set(nodeOf(mission, from), [...(found.get(nodeOf(mission, from)) ?? []), { to, link }]) // biome-ignore format: both ways
@@ -183,49 +197,97 @@ export const planWalk = (
   phases: Phase[],
   ahead = false,
 ): Waypoint[] | null => {
-  const { uniform, carrying, ways } = walker
+  const { uniform, carrying, ways, kind } = walker
+  // Null when there is air everywhere.
+  const breath = mission.airRooms ? { rate: breathRate(kind ?? 'infiltrator'), floor: floorAir(mission), least: leastAir(mission) } : null
+  const supply = walker.supply ?? mission.airSupply
   const start = freeNodeNear(mission, walker, ways)
   if (!start) return null
   const maps = phases.map((_, i) => phases.slice(0, i).findLast(({ opens }) => opens)?.opens ?? mission)
   const isSwum = ({ level, x, y }: Spot) =>
     isWet(mission, level, Math.round(y / NODE_STEP) * mission.columns + Math.round(x / NODE_STEP), ways)
   // In the water they stay at the surface, where only a head shows.
-  const lookAt = (spot: Spot, crawling: boolean) => ({ crawling: crawling || isSwum(spot), uniform })
-  const links = linksFrom(mission, ways)
+  const suitless = walker.suitlessUniform
+  const lookAt = (spot: Spot, crawling: boolean) => ({ crawling: crawling || isSwum(spot), uniform, suitless })
+  const linked = linksFrom(mission, ways)
+  // Airlocks are locked and unlocked on the way.
+  const links = maps.map((map) => (breath && map !== mission ? linksFrom(map, ways) : linked))
   const best = new Map<number, number>()
-  const memory = memoryOf(forecast, mission, phases, walker)
+  const fronts = new Map<number, State[]>()
+  const memory = breath ? null : memoryOf(forecast, mission, phases, walker)
+  const isOutside = (phase: number, spot: Spot) => !!breath && isInVacuum(maps[phase]!, spot)
+  const toAir = (phase: number, spot: Spot) => secondsToAir(maps[phase]!, spot, ways)
+  // Whoever already has less may still get back to air.
+  let floor = breath?.floor ?? 0
+  const canBreathe = (air: number, phase: number, spot: Spot) => !breath || air - breath.rate * toAir(phase, spot) >= floor - 1e-9
+  // The air left after `spent` seconds in the vacuum.
+  const after = (air: number, spent: number) => (breath ? air - breath.rate * spent : air)
   const states: State[] = []
   const open = new Heap()
   const distances = phases.map(({ towards }, i) => towards && fieldTo(maps[i]!, towards, ways))
   const paceAt = (spot: Spot, crawling: boolean) =>
     carrying ? CARRY_SPEED : isSwum(spot) ? SWIM_SPEED.surface : crawling ? CRAWL_SPEED : WALK_SPEED
 
-  const reach = (state: Omit<State, 'node'>) => {
-    const node = nodeOf(mission, state.spot)
-    const key = keyOf(state)
-    if ((best.get(key) ?? Number.POSITIVE_INFINITY) <= state.time) return
-    best.set(key, state.time)
+  // With a vacuum, arriving later with more air is worth keeping.
+  const isBeaten = (key: number, state: State): boolean => {
+    if (!breath) {
+      if ((best.get(key) ?? Number.POSITIVE_INFINITY) <= state.time) return true
+      best.set(key, state.time)
+      return false
+    }
+    const outside = isOutside(state.phase, state.spot)
+    const covers = (a: State, b: State) => a.time <= b.time && after(a.air, outside ? b.time - a.time : 0) >= b.air - 1e-9
+    const front = fronts.get(key) ?? []
+    if (front.some((other) => covers(other, state))) return true
+    for (const other of front) other.beaten = covers(state, other)
+    fronts.set(key, [...front.filter((other) => !other.beaten), state])
+    return false
+  }
+
+  const reach = (from: Omit<State, 'node'>) => {
+    const node = nodeOf(mission, from.spot)
+    const state: State = { ...from, node, beaten: false }
+    if (isBeaten(keyOf(state), state)) return
     const left = distances[state.phase]?.[node] ?? 0
     if (left === Number.POSITIVE_INFINITY) return
-    open.push(states.push({ ...state, node }) - 1, state.time + (EAGERNESS * left) / WALK_SPEED)
+    open.push(states.push(state) - 1, state.time + (EAGERNESS * left) / WALK_SPEED)
   }
   // Goes to a spot in `seconds`, once it is safe there.
   const move = (parent: State, spot: Spot, crawling: boolean, seconds: number) => {
     for (const safe of forecast.safeAt(spot, lookAt(spot, crawling))) {
       const arrival = Math.max(parent.time + seconds, safe.from)
       if (arrival - seconds > parent.safe.to) return
-      if (arrival <= safe.to) reach({ spot, crawling, time: arrival, phase: parent.phase, safe, parent, seconds, during: null })
+      if (arrival > safe.to) continue
+      let air = parent.air
+      if (breath) {
+        const outside = isOutside(parent.phase, parent.spot)
+        const waited = outside ? arrival - parent.time - seconds : 0
+        air = after(air, waited + (outside || isOutside(parent.phase, spot) ? seconds : 0))
+        if (!canBreathe(air, parent.phase, spot)) continue
+      }
+      reach({ spot, crawling, time: arrival, phase: parent.phase, safe, parent, seconds, during: null, air })
     }
   }
 
   const takeLink = (parent: State, spot: Spot, link: Link) => {
-    const look = { crawling: parent.crawling, uniform }
+    const look = { crawling: parent.crawling, uniform, suitless }
+    const airlock = link.kind === 'airlock'
+    const outside = isOutside(parent.phase, parent.spot)
+    const delays = airlock && breath && !outside && isOutside(parent.phase, spot) ? DELAYS : [0]
     for (const during of forecast.safeOn(link, look)) {
       for (const safe of forecast.safeAt(spot, look)) {
-        const leaving = Math.max(parent.time, during.from, safe.from - link.seconds)
-        const arrival = leaving + link.seconds
-        if (leaving > parent.safe.to || arrival > during.to || arrival > safe.to) continue
-        reach({ ...parent, spot, time: arrival, safe, parent, seconds: link.seconds, during })
+        for (const delay of delays) {
+          const leaving = Math.max(parent.time + delay, during.from, safe.from - link.seconds)
+          const arrival = leaving + link.seconds
+          if (leaving > parent.safe.to || arrival > during.to || arrival > safe.to) continue
+          let air = parent.air
+          if (breath) {
+            const crossing = !airlock && (outside || isOutside(parent.phase, spot)) ? link.seconds : 0
+            air = after(air, (outside ? leaving - parent.time : 0) + crossing)
+            if (!canBreathe(air, parent.phase, spot)) continue
+          }
+          reach({ ...parent, spot, time: arrival, safe, parent, seconds: link.seconds, during, air })
+        }
       }
     }
   }
@@ -237,26 +299,34 @@ export const planWalk = (
   const safeNow = calmNow ?? forecast.safeAt(start, look, true).find(holdsNow)
   // Someone already in sight has a moment to leave.
   const safe = safeNow ?? { id: 0, from: time, to: time + 1.5 }
-  reach({ spot: start, crawling: walker.crawling, time, phase: 0, safe, parent: null, seconds: 0, during: null })
+  if (breath) floor = Math.min(floor, supply - breath.rate * toAir(0, start))
+  reach({ spot: start, crawling: walker.crawling, time, phase: 0, safe, parent: null, seconds: 0, during: null, air: supply })
   const wayTo = (state: State, rest: State[]): Waypoint[] => {
     const way = [...rest]
     for (let each: State | null = state; each; each = each.parent) way.unshift(each)
-    remember(memory, way)
+    if (memory) remember(memory, way)
     return way
   }
 
   while (open.size && states.length < MAX_STATES) {
     const state = states[open.pop()!]!
     const { spot, crawling, phase, safe } = state
-    if (best.get(keyOf(state))! < state.time) continue
-    const known = memory.get(keyOf(state))
+    if (breath ? state.beaten : best.get(keyOf(state))! < state.time) continue
+    const known = memory?.get(keyOf(state))
     const rest = known && follow(phases, state, known)
     if (rest) return wayTo(state, rest)
-    const finished = phases[phase]!.finish(spot, state.time, safe.to)
+    const { upright, refills } = phases[phase]!
+    const finished = upright && crawling ? null : phases[phase]!.finish(spot, state.time, safe.to)
     if (finished !== null) {
       const next = { ...state, phase: phase + 1, time: finished, parent: state, seconds: 0, during: null }
-      if (next.phase === phases.length) return wayTo(next, [])
-      reach(next)
+      let fits = true
+      if (breath) {
+        next.air = after(state.air, isOutside(phase, spot) ? finished - state.time : 0)
+        fits = refills ? next.air >= breath.least : canBreathe(next.air, phase, spot)
+        if (refills) next.air = mission.airSupply
+      }
+      if (fits && next.phase === phases.length) return wayTo(next, [])
+      if (fits) reach(next)
     }
     const { columns, rows, levels } = maps[phase]!
     const free = gridOf(levels[spot.level]!, ways)
@@ -271,7 +341,7 @@ export const planWalk = (
       if (crawling && isSwum(next)) continue
       move(state, next, crawling, (Math.hypot(dx, dy) * NODE_STEP) / paceAt(next, crawling))
     }
-    for (const { to, link } of links.get(state.node) ?? []) takeLink(state, to, link)
+    for (const { to, link } of links[phase]!.get(state.node) ?? []) takeLink(state, to, link)
     if (!carrying && !swum) move(state, spot, !crawling, POSTURE_SECONDS)
   }
   return null

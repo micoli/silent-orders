@@ -3,6 +3,7 @@ import type { SpecialistKind } from '../shared/mission/schema'
 import type { Command } from '../shared/world/commands'
 import { TICK_SECONDS } from '../shared/world/rules'
 import { World } from '../shared/world/world'
+import { leastAir } from './air'
 import { targetOf } from './devices'
 import type { Step, Walkthrough } from './walkthrough'
 
@@ -19,14 +20,23 @@ const commandsOf = (mission: Mission, step: Step): Command[] => {
   if ('snipe' in step) return [{ do: 'snipe', target: { guard: step.snipe } }]
   if ('drown' in step) return [{ do: 'drown', target: { guard: step.drown } }]
   if ('disable' in step) return [{ do: 'disable', target: targetOf(mission, step.disable) }]
+  if ('railgun' in step) return [{ do: 'railgun', target: { guard: step.railgun } }]
+  if ('hack' in step) return [{ do: 'hack', target: targetOf(mission, step.hack) }]
+  if ('refill' in step) return [{ do: 'refill', target: { station: step.refill } }]
+  if ('breach' in step) return [{ do: 'charge', target: { panel: step.breach } }]
   return []
 }
 
 // Follows the same idea without a look at the guards, as someone in a hurry would.
 export const rushThrough = (mission: Mission, steps: Walkthrough): World => {
   const world = new World(mission)
+  // Running out of air, even for a moment, is no way to win.
+  const isShort = () => !!mission.airRooms && world.specialists.some(({ supply }) => supply < leastAir(mission))
   const until = (isOver: () => boolean) => {
-    while (world.outcome === 'playing' && world.time < LIMIT && !isOver()) world.step(TICK_SECONDS)
+    while (world.outcome === 'playing' && world.time < LIMIT && !isOver()) {
+      world.step(TICK_SECONDS)
+      if (isShort()) world.outcome = 'lost'
+    }
   }
   const isIdle = (kind: SpecialistKind) => () => world.specialists.some((who) => who.kind === kind && !who.order && !who.legs.length)
   for (const step of steps) {

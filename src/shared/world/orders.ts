@@ -285,7 +285,7 @@ const isInReach = (world: World, who: Specialist, ability: Ability, aim: Candida
 }
 
 // An airlock is hacked from either of its sides; a camera is looked at where it is.
-const isInHackReach = (world: World, who: Specialist, aim: Candidate): boolean => {
+export const isInHackReach = (world: World, who: Specialist, aim: Candidate): boolean => {
   const { target } = aim
   const link = 'airlock' in target ? airlocksOf(world.mission)[target.airlock]! : null
   const points = link ? [link.from, link.to].map((end) => ({ ...end, z: heightOf(end.level) })) : [aim]

@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process'
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { createServer } from 'vite'
 
@@ -8,6 +8,10 @@ export const MISSIONS = join(REPO, 'src/shared/mission/missions')
 export const WALKTHROUGHS = join(REPO, 'src/playtest/walkthroughs')
 export const SOLUTIONS = join(REPO, 'src/playtest/solutions')
 export const DEFINITIONS = join(import.meta.dirname, 'definitions')
+// Missions being tried out, which the game does not show: kept apart, with no rank nor stats.
+export const DRAFTS = join(REPO, 'src/shared/mission/drafts')
+export const DRAFT_WALKTHROUGHS = join(REPO, 'src/playtest/drafts/walkthroughs')
+export const DRAFT_SOLUTIONS = join(REPO, 'src/playtest/drafts/solutions')
 // What the last games of each mission taught, for whoever writes it. Not committed.
 export const REPORTS = join(REPO, '.playtest')
 export const STATS = join(import.meta.dirname, 'stats.json')
@@ -20,6 +24,11 @@ const PLAYTEST = ['player', 'rush', 'routes', 'forecast', 'diagnosis', 'review']
 
 export const readJson = (path) => JSON.parse(readFileSync(path, 'utf8'))
 export const fileOf = (folder, id) => join(folder, `${id}.json`)
+export const isDraft = (id) => !existsSync(fileOf(MISSIONS, id)) && existsSync(fileOf(DRAFTS, id))
+export const filesOf = (id) =>
+  isDraft(id)
+    ? { mission: fileOf(DRAFTS, id), walkthrough: fileOf(DRAFT_WALKTHROUGHS, id), solution: fileOf(DRAFT_SOLUTIONS, id) }
+    : { mission: fileOf(MISSIONS, id), walkthrough: fileOf(WALKTHROUGHS, id), solution: fileOf(SOLUTIONS, id) }
 
 export const tidy = (files) => {
   if (files.length) execFileSync(join(REPO, 'node_modules/.bin/biome'), ['format', '--write', ...files], { cwd: REPO, stdio: 'ignore' })

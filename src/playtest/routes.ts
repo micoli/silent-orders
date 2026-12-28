@@ -1,15 +1,15 @@
 import { distance, insidePolygon } from '../shared/geometry/polygon'
-import { lerp } from '../shared/geometry/segment'
+import { closestOn, lerp } from '../shared/geometry/segment'
 import { spotsAround } from '../shared/mission/check'
-import { cutAt, type Mission, NODE_STEP, withCut, withUnlocked } from '../shared/mission/compile'
+import { airlocksOf, cutAt, type Mission, NODE_STEP, withAirlocks, withBreach, withCut, withUnlocked } from '../shared/mission/compile'
 import type { SpecialistKind, Spot } from '../shared/mission/schema'
 import { findPath, type Ways, watersAround } from '../shared/space/path'
-import { canSee } from '../shared/space/sight'
+import { canPierce, canSee } from '../shared/space/sight'
 import { guardsOf } from '../shared/world/guard'
-import { ARM_REACH, DROWN_REACH, RIFLE } from '../shared/world/rules'
+import { ARM_REACH, DROWN_REACH, HACK, RIFLE } from '../shared/world/rules'
 import { chestAt, waysOf } from '../shared/world/specialist'
 import { placeOf } from './devices'
-import type { Step, Walkthrough } from './walkthrough'
+import type { HackDevice, Step, Walkthrough } from './walkthrough'
 
 export interface Route {
   // The step it leads to, past the last one when leaving.
@@ -46,6 +46,20 @@ export const goalsOf = (mission: Mission, step: Step | undefined): Spot[] => {
     const spot = placeOf(mission, step.disable)
     return nodesWhere(mission, spot.level, (each) => distance(each, spot) <= ARM_REACH)
   }
+  if ('hack' in step) return hackingSpots(mission, step.hack)
+  if ('refill' in step) {
+    const at = mission.airStations[step.refill]
+    return at ? nodesWhere(mission, at.level, (each) => distance(each, at) <= ARM_REACH) : []
+  }
+  if ('breach' in step) {
+    const panel = mission.panels[step.breach]
+    return panel ? nodesWhere(mission, panel.level, (each) => distance(closestOn(panel.opening, each), each) <= ARM_REACH) : []
+  }
+  if ('railgun' in step) {
+    return patrolOf(mission, step.railgun).flatMap((stop) =>
+      nodesWhere(mission, stop.level, (each) => distance(each, stop) <= RIFLE.reach && canPierce(mission, chestAt(each), chestAt(stop))),
+    )
+  }
   if ('drown' in step) return patrolOf(mission, step.drown).flatMap((stop) => watersAround(mission, stop, DROWN_REACH))
   if ('snipe' in step) {
     return patrolOf(mission, step.snipe).flatMap((stop) =>
@@ -54,6 +68,15 @@ export const goalsOf = (mission: Mission, step: Step | undefined): Spot[] => {
   }
   const id = 'stun' in step ? step.stun : 'knife' in step ? step.knife : 'uniform' in step ? step.uniform : 0
   return patrolOf(mission, id).flatMap(({ level, x, y }) => nodesWhere(mission, level, (each) => distance(each, { x, y }) <= 1))
+}
+
+// An airlock is hacked from either of its sides.
+const hackingSpots = (mission: Mission, device: HackDevice): Spot[] => {
+  const link = 'airlock' in device ? airlocksOf(mission)[device.airlock]! : null
+  const places = link ? [link.from, link.to] : [placeOf(mission, device)]
+  return places.flatMap((place) =>
+    nodesWhere(mission, place.level, (each) => distance(each, place) <= HACK.reach && canSee(mission, chestAt(each), chestAt(place))),
+  )
 }
 
 export const wayBetween = (mission: Mission, from: Spot, to: Spot, ways: Ways): Spot[] => {
@@ -72,6 +95,13 @@ const closestTo = (from: Spot, spots: Spot[]): Spot | undefined =>
   spots.toSorted((a, b) => distance(a, from) - distance(b, from) || a.x - b.x)[0]
 
 const afterStep = (mission: Mission, step: Step): Mission => {
+  if ('breach' in step) return withBreach(mission, step.breach)
+  if ('hack' in step && 'lock' in step.hack) return withUnlocked(mission, step.hack.lock)
+  if ('hack' in step && 'airlock' in step.hack) {
+    const { airlock } = step.hack
+    const locked = airlocksOf(mission).flatMap((link, i) => (!!link.locked !== (i === airlock) ? [i] : []))
+    return withAirlocks(mission, locked)
+  }
   if ('disable' in step && 'lock' in step.disable) return withUnlocked(mission, step.disable.lock)
   const cut = 'cut' in step && cutAt(mission, spotAt(step.cut))
   return cut ? withCut(mission, cut) : mission
