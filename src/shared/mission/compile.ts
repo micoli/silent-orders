@@ -99,6 +99,7 @@ export interface Slab {
 export interface Mission {
   id: string
   era: MissionJson['era']
+  faction: MissionJson['faction']
   ground: SurfaceKind
   light: MissionJson['light']
   width: number
@@ -428,6 +429,7 @@ export const compile = (json: MissionJson): Mission => {
   return {
     id: json.id,
     era: json.era,
+    faction: json.faction,
     ground: json.ground,
     light: json.light,
     width: json.width,

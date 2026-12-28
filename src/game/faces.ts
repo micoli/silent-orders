@@ -1,5 +1,5 @@
 import * as THREE from 'three'
-import type { GuardKind, MissionJson, SpecialistKind } from '../shared/mission/schema'
+import type { Faction, GuardKind, MissionJson, SpecialistKind } from '../shared/mission/schema'
 import { Figure, modelOf } from './figure'
 import { loadModel } from './models'
 
@@ -22,9 +22,9 @@ const openStudio = () => {
   return { renderer, scene, camera }
 }
 
-const shoot = async (kind: SpecialistKind | GuardKind, era: MissionJson['era']): Promise<string> => {
-  await loadModel(modelOf(kind, era))
-  const figure = new Figure(kind, era, 0)
+const shoot = async (kind: SpecialistKind | GuardKind, era: MissionJson['era'], faction?: Faction, suited?: boolean): Promise<string> => {
+  await loadModel(modelOf(kind, era, faction, suited))
+  const figure = new Figure(kind, era, 0, faction, suited)
   // Dressed as soon as the model is there, a step later.
   await Promise.resolve()
   await Promise.resolve()
@@ -40,11 +40,11 @@ const shoot = async (kind: SpecialistKind | GuardKind, era: MissionJson['era']):
 }
 
 // The picture of someone, taken once from their model.
-export const faceOf = (kind: SpecialistKind | GuardKind, era: MissionJson['era']): Promise<string> => {
-  const model = modelOf(kind, era)
+export const faceOf = (kind: SpecialistKind | GuardKind, era: MissionJson['era'], faction?: Faction, suited?: boolean): Promise<string> => {
+  const model = modelOf(kind, era, faction, suited)
   const known = faces.get(model)
   if (known) return known
-  const face = shoot(kind, era)
+  const face = shoot(kind, era, faction, suited)
   faces.set(model, face)
   return face
 }

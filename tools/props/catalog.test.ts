@@ -1,8 +1,10 @@
 import { describe, expect, it } from 'vitest'
 import { DATED, inEra } from '../../src/game/eras'
+import { JOINTS } from '../../src/game/pose'
 import { VARIANTS, variantName } from '../../src/game/variants'
 import { CATALOG, GROUPS, ITEMS } from '../../src/shared/mission/catalog'
-import { ERAS } from '../../src/shared/mission/schema'
+import { ERAS, SPECIALISTS } from '../../src/shared/mission/schema'
+import { VEHICLES } from '../../src/shared/mission/vehicles'
 import { triangleCount } from './mesh'
 import { FURNITURE, MODELS } from './models'
 
@@ -78,5 +80,64 @@ describe('the drawings of 2350', () => {
     expect(extent('hull-panel', 2)).toEqual([expect.closeTo(0), expect.closeTo(1)])
     const tall = MODELS['hull-panel-broken']!().flatMap(({ vertices }) => vertices.filter(([x, , z]) => Math.abs(x) < 0.3 && z > 0.45))
     expect(tall).toEqual([])
+  })
+})
+
+describe('the people and vehicles of 2350', () => {
+  const RANKS = ['guard', 'officer'].flatMap((rank) => ['alliance', 'tharsis'].map((faction) => `${rank}-${faction}`))
+  const GUARDS = RANKS.flatMap((name) => [`${name}-2350`, `${name}-suit-2350`])
+  const PEOPLE = [...SPECIALISTS.map((kind) => inEra(kind, '2350')), ...GUARDS]
+  const nodes = (name: string) => new Set(MODELS[name]!().flatMap(({ node }) => (node ? [node.name] : [])))
+
+  it('are within the budget', () => {
+    for (const name of [...PEOPLE, ...DATED.map((model) => inEra(model, '2350'))]) {
+      expect(triangleCount(MODELS[name]!()), name).toBeLessThanOrEqual(4000)
+    }
+  })
+
+  it('has the joints the poses need, pivoting where those of the 2020s do', () => {
+    const pivots = (name: string) =>
+      Object.fromEntries(
+        MODELS[name]!().flatMap(({ node }) => (node && JOINTS.includes(node.name as never) ? [[node.name, node.pivot]] : [])),
+      )
+    const known = pivots('guard-2020s')
+    expect(Object.keys(known).sort()).toEqual([...JOINTS].sort())
+    for (const name of PEOPLE) expect(pivots(name), name).toEqual(known)
+  })
+
+  it('holds the same things as in the 2020s', () => {
+    const held = (name: string) => ['rifle', 'pistol', 'knife'].filter((thing) => nodes(name).has(thing))
+    for (const kind of SPECIALISTS) expect(held(`${kind}-2350`), kind).toEqual(held(`${kind}-2020s`))
+    for (const name of GUARDS) expect(held(name), name).toEqual(held(name.startsWith('guard') ? 'guard-2020s' : 'officer-2020s'))
+  })
+
+  // The volume of a suited head and its pack shows in how far the drawing reaches around the head and behind the back.
+  it('closes the head of a suited guard in a helmet, with a pack on their back', () => {
+    const reach = (name: string) => {
+      const parts = MODELS[name]!()
+      const head = parts.filter(({ node }) => node?.name === 'head').flatMap(({ vertices }) => vertices)
+      const back = parts.filter(({ node }) => node?.name === 'torso').flatMap(({ vertices }) => vertices)
+      return { head: Math.max(...head.map(([x]) => x)), back: Math.max(...back.map(([, y]) => y)) }
+    }
+    for (const name of RANKS) {
+      expect(reach(`${name}-suit-2350`).head, name).toBeGreaterThan(0.18)
+      expect(reach(`${name}-suit-2350`).back, name).toBeGreaterThan(reach(`${name}-2350`).back + 0.05)
+    }
+  })
+
+  it('draws the two factions and the two ranks by shapes, not by colours alone', () => {
+    const shape = (name: string) => JSON.stringify(MODELS[name]!().map(({ vertices }) => vertices))
+    expect(new Set(GUARDS.map(shape)).size).toBe(GUARDS.length)
+  })
+
+  it('has seats where the riders of the jeep sit', () => {
+    const tops = MODELS['jeep-2350']!().map(({ vertices }) => [0, 1, 2].map((axis) => vertices.map((vertex) => vertex[axis]!)))
+    for (const { right, ahead, height } of VEHICLES.jeep!.seats) {
+      const under = tops.filter(([x, y, z]) => {
+        const holds = (values: number[], at: number) => Math.min(...values) <= at && Math.max(...values) >= at
+        return holds(x!, right) && holds(y!, -ahead) && Math.abs(Math.max(...z!) - height!) < 0.1
+      })
+      expect(under.length, `${right} ${ahead}`).toBeGreaterThan(0)
+    }
   })
 })

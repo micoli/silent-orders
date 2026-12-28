@@ -100,6 +100,8 @@ export interface PlayState {
     outside: boolean
     carrying: boolean
     uniform: Uniform | null
+    // Whether that uniform comes with a suit.
+    suited: boolean
     exposure: number
     waiting: boolean
     planned: Command['do'] | null
@@ -1008,7 +1010,7 @@ export class Play {
     const { kind: own, supplies } = this.current
     return {
       team: specialists.map((who) => {
-        const { kind, level, condition, health, downLeft, crawling, wet, air, carrying, uniform, exposure, waiting } = who
+        const { kind, level, condition, health, downLeft, crawling, wet, air, carrying, uniform, suitlessUniform, exposure, waiting } = who
         return {
           kind,
           level,
@@ -1024,6 +1026,7 @@ export class Play {
           outside: isInVacuum(world.mission, who),
           carrying: carrying !== null,
           uniform,
+          suited: !!uniform && !suitlessUniform,
           waiting,
           exposure: Math.round(exposure * 10) / 10,
           planned: stepsOf(world.plan, kind).find(isAhead)?.command.do ?? null,

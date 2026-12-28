@@ -2,7 +2,7 @@ import * as THREE from 'three'
 import { texts } from '../i18n/texts'
 import { insideAny, type Point } from '../shared/geometry/polygon'
 import { isInSpace, isInVacuum, type Mission } from '../shared/mission/compile'
-import { SPECIALISTS, type Spot } from '../shared/mission/schema'
+import { type GuardKind, SPECIALISTS, type Spot } from '../shared/mission/schema'
 import { VEHICLES } from '../shared/mission/vehicles'
 import { heightOf, near } from '../shared/world/body'
 import type { Guard } from '../shared/world/guard'
@@ -163,7 +163,7 @@ export class Stage {
       ...createCeilings(mission),
       ...createWatchtowers(mission),
     ]
-    this.figures = mission.team.map(({ specialist }) => new Figure(specialist, mission.era))
+    this.figures = mission.team.map(({ specialist }) => new Figure(specialist, mission.era, undefined, mission.faction))
     this.ripples = this.figures.map(() => ring(0.6, 0xdff3ff, true))
     this.airMarks = mission.airRooms ? mission.team.map(() => new Label({ x: 0.5, y: 1.15 })) : []
     this.radioSigns = mission.airRooms ? new RadioSigns() : null
@@ -284,7 +284,7 @@ export class Stage {
     if (viewed !== this.shownViewed) for (const layer of this.layers) layer.view(viewed)
     const who = specialists[selection[0]!]!
     specialists.forEach((each, i) => {
-      this.figures[i]!.wear(LOOKS[each.uniform ?? 'none'] ?? each.kind)
+      this.figures[i]!.wear(LOOKS[each.uniform ?? 'none'] ?? each.kind, !!each.uniform && !each.suitlessUniform)
       this.figures[i]!.pose(each.wet ? { ...each, z: each.z - DRAUGHT } : each, stanceOf(each), each.running, time)
       this.figures[i]!.fade(isUnderWater(each) ? DIVED : 1, isUnderWater(each))
       this.drawRipple(this.ripples[i]!, each, isInSpace(world.mission, each), time)
@@ -377,15 +377,16 @@ export class Stage {
         if (seat?.height === null) figure.group.visible = false
         figure.pose({ ...shown, z: shown.z + (seat?.height ?? 0) }, guardStanceOf(guard), guard.state === 'alert', time)
         figure.tie(guard.tied, guard.gagged)
-        figure.suit(guard.suit)
+        figure.wear(guard.kind as GuardKind, guard.suit)
       }
       if (known.visible) mark.update(guard, doubtOf(world, guard))
     }
   }
 
-  private addGuard({ id, kind }: Guard) {
+  private addGuard({ id, kind, suit }: Guard) {
     const isMachine = kind === 'camera' || kind === 'drone'
-    const figure = isMachine ? new Machine(MACHINE_MODELS[kind]) : new Figure(kind, this.mission.era)
+    const { era, faction } = this.mission
+    const figure = isMachine ? new Machine(MACHINE_MODELS[kind]) : new Figure(kind, era, undefined, faction, suit)
     const shown = { figure, mark: new GuardMark() }
     this.guards.set(id, shown)
     this.scene.add(shown.figure.group, shown.mark.sprite)

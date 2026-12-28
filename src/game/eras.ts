@@ -22,8 +22,5 @@ export const DATED = [
   'helicopter',
 ]
 
-// Nothing is drawn for 2350 yet.
-export const drawnEra = (era: MissionJson['era']) => (era === '2350' ? '2020s' : era)
-
 export const inEra = (model: string, era: MissionJson['era']): string =>
-  era === '1943' || !DATED.includes(model) ? model : `${model}-${drawnEra(era)}`
+  era === '1943' || !DATED.includes(model) ? model : `${model}-${era}`

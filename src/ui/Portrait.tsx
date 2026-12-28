@@ -1,7 +1,7 @@
 import { airStateOf, isAirShown } from '../game/air'
 import type { PlayState } from '../game/play'
 import { texts } from '../i18n/texts'
-import type { MissionJson } from '../shared/mission/schema'
+import type { Faction, MissionJson } from '../shared/mission/schema'
 import { AIR } from '../shared/world/rules'
 import { Face } from './Face'
 import { Icon } from './Icon'
@@ -14,6 +14,7 @@ type Member = PlayState['team'][number]
 interface Props {
   member: Member
   era: MissionJson['era']
+  faction?: Faction
   selected: boolean
   // First of several selected.
   lead: boolean
@@ -42,8 +43,8 @@ const stateOf = (member: Member) => {
   return level ? texts.level(level) : ''
 }
 
-export const Portrait = ({ member, era, selected, lead, shortcut, player, onSelect, onToggle }: Props) => {
-  const { kind, uniform, exposure, planned, condition, mine, health, air, supply, outside } = member
+export const Portrait = ({ member, era, faction, selected, lead, shortcut, player, onSelect, onToggle }: Props) => {
+  const { kind, uniform, suited, exposure, planned, condition, mine, health, air, supply, outside } = member
   const warning = warningOf(member)
   const isWarned = warning === 'low' || warning === 'out'
   const names = useSpecialistNames()
@@ -60,7 +61,7 @@ export const Portrait = ({ member, era, selected, lead, shortcut, player, onSele
         onSelect()
       }}
     >
-      <Face kind={uniform === 'officer' ? 'officer' : uniform ? 'patroller' : kind} era={era} />
+      <Face kind={uniform === 'officer' ? 'officer' : uniform ? 'patroller' : kind} era={era} faction={faction} suited={suited} />
       <kbd>{shortcut}</kbd>
       {uniform && exposure > 0 && (
         <span className="badge exposed">
