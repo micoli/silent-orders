@@ -1,5 +1,6 @@
-import { watchNames } from '../../../src/shared/mission/watch.ts'
+import { watchersOf, watchNames } from '../../../src/shared/mission/watch.ts'
 
+const GUARD_STEPS = ['stun', 'knife', 'uniform', 'hide', 'snipe', 'drown', 'railgun']
 const AWAY = [2.5, 4.5]
 const TURNS = [-90, 90, 180]
 const CAMERA_TURNS = [-45, 45]
@@ -22,6 +23,16 @@ const patrolOf = (element) => element.patrol ?? [element]
 const waysOf = (element) => {
   const patrol = patrolOf(element)
   return patrol.flatMap((stop, i) => along(stop, patrol[(i + 1) % patrol.length]))
+}
+
+// Whom the walkthrough counts on, who cannot be left out.
+export const neededOf = (definition) => {
+  const owners = watchersOf(definition)
+  return definition.walkthrough.flatMap((step) => {
+    const camera = (step.disable ?? step.hack)?.camera
+    if (camera !== undefined) return [`camera ${camera}`]
+    return GUARD_STEPS.filter((kind) => kind in step).map((kind) => owners[step[kind]])
+  })
 }
 
 // The names of those that stood in the way, the worst first, then the others by their distance to where the player was stopped.
