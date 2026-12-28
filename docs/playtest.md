@@ -8,6 +8,7 @@ What the simulated player of [ADR 0010](adr/0010-missions-are-proved-by-a-simula
 
 | Rank | Mission | Era | Guards | Objectives | Steady | Sloppy | Time | Orders a minute |
 |---|---|---|---|---|---|---|---|---|
+| – | The practice quarry | 2350 | 5 | 2 | 4/4 | 5/6 | 2:08 | 9.3 |
 | – | Training yard | cold-war | 4 | 3 | 4/4 | 6/6 | 1:38 | 19.6 |
 | 1 | The oasis | 1943 | 3 | 2 | 4/4 | 6/6 | 0:49 | 25.6 |
 | 2 | The Vistula bridge | 1943 | 4 | 2 | 4/4 | 6/6 | 0:44 | 8.1 |

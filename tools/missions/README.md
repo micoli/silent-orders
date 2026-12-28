@@ -15,6 +15,8 @@ Without a name, `missions:build`, `playtest` and `missions:review` take every mi
 
 For a new mission: write its definition, make, rank, then `npm test`. The skill `new-mission` does it from an idea. Building again overwrites what the editor changed in a mission. The first twenty missions and the training yard have no definition: they are only edited by hand, or in the editor.
 
+A training ground, such as `practice-quarry`, has `"order": 0` in [stats.json](stats.json): `missions:rank` gives it rank 0, keeps its `par`, and counts the other missions from 1. Set both by hand before the first ranking. Its demonstration is written by hand in [src/game/lessons](../../src/game/lessons), with each order at the step of the world it is given, and listed in [lesson.ts](../../src/game/lesson.ts).
+
 ## When a mission is lost
 
 `playtest` and `missions:make` tell why, and write the details of each game in `.playtest/bank.json`, which is not committed. The [diagnosis](../../src/playtest/diagnosis.ts) is worked out from the calm patrols and the most direct way to the step that failed: which parts of it are watched, by which guards and how much of the time, and the longest time nobody looks. Guards, vehicles, cameras and drones are numbered from 0, each in their own list, as in the definition: `camera 1`. The player may have tried other ways, which it does not tell. A game lost for air says so, with the air that was left and how far the nearest was.
@@ -52,8 +54,8 @@ In `briefing` and `context`, `[Whispering, afraid.]` tells the voice how to read
 
 - A vehicle drives straight from stop to stop: give one stop to each corner, on a road at least as wide as it, with half its length free around each stop. Its stops do not move by themselves, and the scenery keeps off its way. The first of the crew drives. `facing` is where each looks from the front of the vehicle: 90 to its right, -90 to its left, 180 behind. Models, eras and seats are in [vehicles.ts](../../src/shared/mission/vehicles.ts).
 - A camera drawn on a wall hangs from the side it looks at. `sweep` is how many degrees it turns in all, 0 for a fixed one. None in 1943.
-- A drone flies straight over walls and fences, and sees nothing under a roof. Only in the 2020s.
-- `stun`, `knife`, `uniform`, `hide`, `snipe` and `drown` count the guards first, then the crews, the cameras and the drones. The simulated player avoids machines, and shoots one only for a `snipe`.
+- A drone flies straight over walls and fences, and sees nothing under a roof. Only in the 2020s and 2350.
+- `stun`, `knife`, `uniform`, `hide`, `snipe`, `railgun` and `drown` count the guards first, then the crews, the cameras and the drones. The simulated player avoids machines, and shoots one only for a `snipe`.
 
 ### Marksman, technician and diver
 
@@ -86,6 +88,13 @@ A definition also takes the fields of a mission of that era: `faction`, `airless
 - It plays neither the pulse nor the hologram.
 
 In an airless mission, the player plans to keep 35 % of the supply at all times, waits inside, goes back inside after each order unless it was a `go`, and fills up on its own when it finds no way with the air left. A game is won only if nobody ever had less than 25 %. An extraction out in the vacuum does not work well: whoever waits there goes back inside, and `missions:tune` proposes none.
+
+What the first missions of the era taught:
+
+- A `go` ends where nobody looks for 45 s: send a witness to a corner no patrol ever sweeps, or the step finds no way.
+- Refills written in the walkthrough, one before each long trip out, say more clearly than the player's own what the mission intends.
+- A way that needs a hologram or a pulse is shown by a test of `src/playtest`, as [greenhouse.test.ts](../../src/playtest/greenhouse.test.ts) does.
+- A game has 300 s of computing, 200 when tuning, and is then lost as `out of time`: large maps take longer to search.
 
 ## Drafts
 

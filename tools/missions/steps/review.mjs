@@ -7,7 +7,7 @@ const NEAR_AIM = 15
 
 const placeOf = (mission, missions, stats) => {
   const score = scoreOf(mission, stats[mission.id])
-  return 1 + missions.filter((each) => each.id !== mission.id && each.id !== 'training-yard' && stats[each.id] && scoreOf(each, stats[each.id]) < score).length // biome-ignore format: a count
+  return 1 + missions.filter((each) => each.id !== mission.id && stats[each.id]?.order !== 0 && stats[each.id] && scoreOf(each, stats[each.id]) < score).length // biome-ignore format: a count
 }
 
 // What is dull or repeated in a mission, and the rank it would get. `aim` is the rank wanted.

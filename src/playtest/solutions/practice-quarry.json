@@ -1,0 +1,22 @@
+[
+  { "tick": 11, "who": "technician", "command": { "do": "walk", "to": { "level": 0, "x": 32.45, "y": 13.94 }, "running": false } },
+  { "tick": 388, "who": "technician", "command": { "do": "hack", "target": { "guard": 2 } } },
+  { "tick": 460, "who": "spy", "command": { "do": "walk", "to": { "level": 0, "x": 33.48, "y": 12.1 }, "running": false } },
+  { "tick": 470, "who": "technician", "command": { "do": "walk", "to": { "level": 0, "x": 32.5, "y": 15.5 }, "running": false } },
+  { "tick": 847, "who": "spy", "command": { "do": "walk", "to": { "level": 0, "x": 34.14, "y": 11.09 }, "running": false } },
+  { "tick": 869, "who": "spy", "command": { "do": "walk", "to": { "level": 0, "x": 34.14, "y": 5.87 }, "running": false } },
+  { "tick": 936, "who": "marksman", "command": { "do": "walk", "to": { "level": 0, "x": 28.51, "y": 18.91 }, "running": false } },
+  { "tick": 1097, "who": "spy", "command": { "do": "crawl" } },
+  { "tick": 1481, "who": "marksman", "command": { "do": "railgun", "target": { "guard": 3 } } },
+  { "tick": 1522, "who": "technician", "command": { "do": "walk", "to": { "level": 0, "x": 32.5, "y": 18 }, "running": false } },
+  { "tick": 1534, "who": "spy", "command": { "do": "crawl" } },
+  { "tick": 1546, "who": "marksman", "command": { "do": "walk", "to": { "level": 0, "x": 32.5, "y": 19 }, "running": false } },
+  { "tick": 1555, "who": "spy", "command": { "do": "walk", "to": { "level": 0, "x": 41.41, "y": 5.04 }, "running": false } },
+  { "tick": 1631, "who": "spy", "command": { "do": "take", "target": { "objective": 0 } } },
+  { "tick": 1655, "who": "technician", "command": { "do": "walk", "to": { "level": 0, "x": 39.41, "y": 17.43 }, "running": false } },
+  { "tick": 1770, "who": "technician", "command": { "do": "hack", "target": { "guard": 4 } } },
+  { "tick": 1839, "who": "technician", "command": { "do": "walk", "to": { "level": 0, "x": 38.94, "y": 19.1 }, "running": false } },
+  { "tick": 1867, "who": "spy", "command": { "do": "walk", "to": { "level": 0, "x": 38.58, "y": 19.47 }, "running": false } },
+  { "tick": 2026, "who": "marksman", "command": { "do": "walk", "to": { "level": 0, "x": 38.47, "y": 19.6 }, "running": false } },
+  { "tick": 2155, "who": "sapper", "command": { "do": "walk", "to": { "level": 0, "x": 38.65, "y": 18.93 }, "running": false } }
+]

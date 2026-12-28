@@ -29,7 +29,7 @@ What the 126 missions contain decides what each one needs:
 - Each solves a problem the others cannot: the marksman **distance**, the technician **devices**, the diver **water**.
 - At most two new buttons each, so that the action bar still fits a phone.
 - No existing mission changes. Their teams stay as they are, and their recorded games must replay identically.
-- The same rules in all eras; only the equipment drawn changes.
+- The same rules in all eras; only the equipment drawn changes. 2350 later replaced `snipe` and `disable`, and gave the diver open space: see [spec.md](spec.md#the-era-of-2350).
 
 | Who | Ability | Key | On | Reach | Time | Supply | Asks to confirm |
 |---|---|---|---|---|---|---|---|

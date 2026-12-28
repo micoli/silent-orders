@@ -6,16 +6,41 @@ Real-time infiltration in the browser, in the spirit of the Commandos series, wi
 
 - Hand-made missions of 15 to 25 minutes, solved by observation and timing.
 - The same mission is played alone or together ([ADR 0003](adr/0003-players-share-the-specialists.md)).
-- One set of rules for all eras; an era changes the equipment and adds a few threats. The Cold War comes first, then 1943 and the 2020s.
+- An era changes the equipment and adds a few threats. The Cold War came first, then 1943 and the 2020s, with the same rules; [2350](#the-era-of-2350) has rules of its own.
 - Playable on computers, tablets and phones from the first version ([ADR 0005](adr/0005-phones-from-the-first-version.md)).
 
 ## First version
 
-A hundred and ninety-five missions and a training yard, over the three eras, with the six specialists, up to three levels, one to three players. It was first planned with the Cold War pilot mission alone.
+Two hundred missions and two training grounds, over four eras, with the six specialists, up to three levels, one to three players. It was first planned with the Cold War pilot mission alone.
 
 Out of scope: boats, driving by the team, dogs, sweeping searchlights, microphones, escorting, progression, sharing missions between players.
 
+## The era of 2350
+
+The first three eras share their rules. 2350, the latest, keeps them but for what follows; the [plan of the era](era-2350.md) has the values and the reasons, and [the rules of the code](../src/shared/world/rules.ts) the ones in force.
+
+- A guard belongs to one of two factions, the Earth Alliance or the Tharsis Republic. The team belongs to neither.
+- A mission may be airless: everything outside its rooms is in the vacuum. Rooms linked by doors, ladders or stairs make one compartment.
+- No noise carries in the vacuum, and a noise made with air stays in its compartment ([ADR 0016](adr/0016-no-noise-carries-in-a-vacuum.md)).
+- Each specialist has an air supply of their own, spent in the vacuum, faster when running, half as fast for the diver. Without any, they lose health. An air station fills it, and whoever revives a teammate shares theirs with them.
+- An airlock is a link that takes time and lets one person through at a time. The technician locks it.
+- Guards whose patrol goes out, and the reinforcements of an airless mission, wear a suit. A guard in a suit who raises the alert warns those around by radio.
+- A charge on a hull panel empties a compartment for good, and kills whoever has no suit there.
+- Open space, beyond a hull, is for the diver alone, who can cut their thrusters to drift unnoticed for a while.
+- One ability of five specialists is replaced, on the same button and key ([ADR 0015](adr/0015-an-era-may-replace-an-ability.md)).
+
+| Who | In 2350 |
+|---|---|
+| Marksman | `railgun` for the rifle: through inner walls, never a hull, on a target a specialist sees at that moment; 2 slugs |
+| Sapper | `pulse` for the grenade: blinds cameras and drones around where it lands, for a while |
+| Spy | `hologram` for the stone: a guard who sees it goes to look |
+| Technician | `hack` for `disable`: in sight, from a few cells; a hacked camera shows what it sees, and an airlock can be locked and unlocked |
+| Diver | Open space instead of water; drowning is called dragging out |
+| Infiltrator | Cuts the radio instead of gagging; the rule is the same |
+
 ## Specialists
+
+The abilities of the first three eras.
 
 | Who | Abilities |
 |---|---|
@@ -37,7 +62,7 @@ A uniform opens the restricted zones of its rank. The spy is exposed by an offic
 
 ## Guards
 
-Three kinds: sentry, patroller, officer.
+Three kinds: sentry, patroller, officer. In 2350 they are drawn by faction, with a suit or without.
 
 | State | Entered when | Behaviour |
 |---|---|---|
@@ -73,9 +98,9 @@ A specialist who waits for their first order kneels and is noticed by nobody, so
 
 | | Eras | Watches | Once someone is recognised |
 |---|---|---|---|
-| Vehicle | All, each model in its own | A driver, who looks ahead in a narrow cone, and up to four passengers, who each look their own way | It stops, and its crew get out and act as guards on foot. Once calm, they get back in and drive on |
-| Camera | Cold War, 2020s | From high up, turning from side to side, only in its cone | Follows them as far as it turns, rings the alarm and sends the guards within 20 cells |
-| Drone | 2020s | From above walls and fences, wide but not far; a roof hides from it | The same, and flies after them |
+| Vehicle | 1943, Cold War, 2020s, each model in its own | A driver, who looks ahead in a narrow cone, and up to four passengers, who each look their own way | It stops, and its crew get out and act as guards on foot. Once calm, they get back in and drive on |
+| Camera | Cold War, 2020s, 2350 | From high up, turning from side to side, only in its cone | Follows them as far as it turns, rings the alarm and sends the guards within 20 cells |
+| Drone | 2020s, 2350 | From above walls and fences, wide but not far; a roof hides from it | The same, and flies after them |
 
 A machine rings the alarm by itself, without an alarm box. It hears nothing, feels nobody beside it, and takes a uniform for what it shows, except where the uniform is not allowed. It never seals the extraction. A shot, a grenade or a charge breaks it, which counts as nobody killed. Nobody in a vehicle can be knifed, stunned or talked to, but they can be shot. A vehicle stops for good without its driver, and waits rather than run anyone over. The team remembers where it saw a camera.
 
@@ -91,6 +116,7 @@ Kept in a single rules file and tuned by playing.
 | Full detection | 0.5 s near, 2 s far |
 | Search | 30 s |
 | Noise, walk / run / cry of a tied guard / rifle of the marksman / pistol | 2 (nothing in between) / 5 / 10 / 10 / 15 cells |
+| Noise, railgun / pulse, in 2350 | 15 / 5 cells |
 | Officer exposing the spy | 4 cells, 2 s |
 
 ## Extra specialist
@@ -160,7 +186,7 @@ The mouse does the same, with keyboard shortcuts on top. Touch targets are at le
 
 ## Rendering
 
-Low-poly 3D from an isometric camera. Levels above the one in view turn transparent, and the walls of the level in view are cut low. Furniture, vehicles and people are models generated by a script ([ADR 0007](adr/0007-models-generated-by-a-script.md)). People have twelve joints and a weapon; their poses are computed from what they are doing, their steps from the distance they walk. A mission chooses its ground, its surfaces and its light: day, dusk or night.
+Low-poly 3D from an isometric camera. 2350 adds grounds of regolith and deck and stars around an orbital map; there, a breached compartment turns darker and colder, and the ring of a noise nobody hears is dashed. Levels above the one in view turn transparent, and the walls of the level in view are cut low. Furniture, vehicles and people are models generated by a script ([ADR 0007](adr/0007-models-generated-by-a-script.md)). People have twelve joints and a weapon; their poses are computed from what they are doing, their steps from the distance they walk. A mission chooses its ground, its surfaces and its light: day, dusk or night.
 
 ## Sound
 
@@ -168,13 +194,13 @@ Low-poly 3D from an isometric camera. Levels above the one in view turn transpar
 - They are placed in space around the centre of the view, turn with the camera and grow when zooming in. At most 16 play at once, the closest first. The alarm is heard everywhere: loud for 5 s, then faint until it stops.
 - A guard out of sight is heard within 8 cells of a specialist. Guards speak one invented language, whose tone tells their state. They speak seldom and one at a time: small talk, when they are chatty, every 30 to 70 s, at least 6 s between two guards except for a cry, and 25 s before one repeats the same kind of thing.
 - Specialists reply in English, each with a voice of their own, at most every 20 s, or every 4 s when they are chatty; refusals, wounds and falls are always said. They whisper when crawling, or with a guard within 8 cells. With several players, each only hears the replies to their own orders, but everyone hears a wound or a fall.
-- The ambience comes from what a mission already says: birds by day and an owl at dusk or night where there are trees, cattle on the grass of 1943 except at night, cars on concrete or in the 2020s, wind on snow or sand.
+- The ambience comes from what a mission already says: birds by day and an owl at dusk or night where there are trees, cattle on the grass of 1943 except at night, cars on concrete or in the 2020s, wind on snow or sand. A mission of 2350 has none of it, has effects of its own, and muffles what comes from the vacuum or from beyond a hull, for the players only.
 - Sound starts with the first touch, stops during a pause or when the game is hidden, and is set in the pause menu, folded except for the mute button: volume of the effects, the voices and the ambience, and how much the guards and the team talk. Silent says nothing, quiet (the default) keeps what tells the player something, a guard who wonders or cries out and a pressing or occasional reply, and chatty says everything. The device remembers it.
 - The files are made by `npm run sounds` ([tools/sounds](../tools/sounds)), in a container, and committed in `public/sounds`. The lines and their tunes are in `src/sound/lines.json`. Wind and siren are made while playing, since compressed files leave a gap when repeated. `/sounds.html`, served in development only, plays every file to keep or reject it.
 
 ## Demonstration
 
-The training yard can be watched before it is played: **Show me** plays a perfect game, from the mission's file or from its briefing. Time stops before each order, which is shown as the player would give it (specialist, action button, target) with the reason for it. The viewer can pause, go to the next order or take over at any time, and nothing they saved is touched. The orders and their reasons are in `src/game/lessons`.
+Two training grounds can be watched before they are played: **Show me** plays a perfect game, from the mission's file or from its briefing. The training yard teaches the basics, and is proposed to newcomers; the practice quarry, first of the 2350 tab, teaches air, airlocks and the new abilities. Both come before the ranked missions and have no number. Time stops before each order, which is shown as the player would give it (specialist, action button, target) with the reason for it. The viewer can pause, go to the next order or take over at any time, and nothing they saved is touched. The orders and their reasons are in `src/game/lessons`.
 
 ## Introduction
 
@@ -192,19 +218,20 @@ A picture named `splash` (jpg, png, webp or avif) in `src/assets` takes the plac
 
 Format: [ADR 0004](adr/0004-a-mission-format-of-its-own.md). Objectives combine four bricks: take an item, destroy a target, reach a zone, extract the team. Secondary objectives are optional.
 
-Every mission is proved winnable by one person before it is accepted: a simulated player gives one order at a time, at most 30 a minute, without pausing, with the delay and the imprecision of a hand. The orders of a won game are kept and replayed by the tests, which also check that rushing without a look at the guards does not win unnoticed. See [ADR 0010](adr/0010-missions-are-proved-by-a-simulated-player.md).
+Every mission is proved winnable by one person before it is accepted: a simulated player gives one order at a time, at most 30 a minute, without pausing, with the delay and the imprecision of a hand. The orders of a won game are kept and replayed by the tests, which also check that rushing without a look at the guards does not win unnoticed. See [ADR 0010](adr/0010-missions-are-proved-by-a-simulated-player.md). In an airless mission, its game counts as won only if nobody ever had less than 25 % of their air.
 
 The debrief shows time, alarms, guards taken down and named saves, with three medals: fast, ghost, no death. Nothing is unlocked.
 
-### The hundred and ninety-five missions
+### The two hundred missions
 
-They are numbered by growing difficulty over all eras, and listed era by era. How forgiving each one was to the simulated player is in [the playtest report](playtest.md).
+They are ranked by growing difficulty over all eras, and listed and numbered era by era. How forgiving each one was to the simulated player is in [the playtest report](playtest.md).
 
 - **1943**: Europe, then Africa from Dakar to the Mareth line, and Asia from Burma to New Guinea.
 - **Cold War**: Europe, then Cuba and South America, Africa and Asia.
 - **2020s**: cities (a bank, a museum, a metro station, a hospital) and industry (a steelworks, a gigafactory, a scrapyard, a shipyard).
+- **2350**: five short missions so far, under a dome, in an ice mine, in a transit station, at the foot of a space elevator and on a wreck, each teaching one thing. An orbital yard, the pilot, is still a draft hidden from the players.
 
-Five missions of each era are long: six to nine objectives on the largest maps, about four times the time of the short ones. Twenty more of each era are of medium length: four to six objectives counting the optional ones, four of the twenty with all six specialists.
+Five missions of each of the first three eras are long: six to nine objectives on the largest maps, about four times the time of the short ones. Twenty more of each of them are of medium length: four to six objectives counting the optional ones, four of the twenty with all six specialists.
 
 ### Pilot mission: listening post, Harz, 1974
 
@@ -244,7 +271,7 @@ Each step is playable and checked on a phone.
 5. The three specialists, plans, saves.
 6. Playing together: sharing specialists, host migration.
 7. Pilot mission with editor point 5, debrief, medals.
-8. Missions of growing difficulty, each proved winnable alone: twenty at first, a hundred and ninety-five now.
+8. Missions of growing difficulty, each proved winnable alone: twenty at first, two hundred now.
 
 Step 1 is done: the prototype, kept on the branch `prototype/stealth-touch`, was approved on 2026-12-25, which settles the controls above. Two of its answers changed this document: cones shown for all guards, and the sealed extraction.
 

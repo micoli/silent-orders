@@ -1,0 +1,366 @@
+[
+  {
+    "tick": 0,
+    "who": "technician",
+    "command": {
+      "do": "walk",
+      "to": {
+        "level": 0,
+        "x": 14,
+        "y": 13
+      },
+      "running": false
+    },
+    "text": {
+      "fr": "Le technicien sort par le sas : trois secondes, une personne à la fois. Dehors, la jauge d’air de son portrait commence à descendre.",
+      "en": "The technician leaves through the airlock: three seconds, one person at a time. Outside, the air gauge on his portrait starts to drop."
+    }
+  },
+  {
+    "tick": 138,
+    "who": "technician",
+    "command": {
+      "do": "walk",
+      "to": {
+        "level": 0,
+        "x": 19,
+        "y": 8.5
+      },
+      "running": true
+    },
+    "text": {
+      "fr": "Il court vers la borne, au nord. Courir avale trois fois plus d’air que marcher : la jauge le montre.",
+      "en": "He runs to the station, to the north. Running eats air three times as fast as walking, and the gauge shows it."
+    }
+  },
+  {
+    "tick": 170,
+    "who": "technician",
+    "command": {
+      "do": "refill",
+      "target": {
+        "station": 0
+      }
+    },
+    "text": {
+      "fr": "Plein d’air : cinq secondes à la borne, et la jauge remonte jusqu’en haut.",
+      "en": "Refill air: five seconds at the station and the gauge is full again."
+    }
+  },
+  {
+    "tick": 271,
+    "who": "technician",
+    "command": {
+      "do": "walk",
+      "to": {
+        "level": 0,
+        "x": 30,
+        "y": 21
+      },
+      "running": false
+    },
+    "text": {
+      "fr": "Il gagne le bâtiment par le second sas. À l’intérieur l’air ne coûte plus rien : c’est là qu’on attend.",
+      "en": "He goes into the building through the second airlock. Indoors air costs nothing, so that is where you wait."
+    }
+  },
+  {
+    "tick": 292,
+    "who": "spy",
+    "command": {
+      "do": "walk",
+      "to": {
+        "level": 0,
+        "x": 26,
+        "y": 19
+      },
+      "running": true
+    },
+    "text": {
+      "fr": "L’espionne file dans le dos de la sentinelle en courant. Dans le vide, aucun bruit ne porte.",
+      "en": "The spy runs right behind the sentry’s back. In the vacuum, no noise carries."
+    }
+  },
+  {
+    "tick": 449,
+    "who": "spy",
+    "command": {
+      "do": "walk",
+      "to": {
+        "level": 0,
+        "x": 31.5,
+        "y": 19.5
+      },
+      "running": false
+    },
+    "text": {
+      "fr": "À l’intérieur, on l’entendrait courir. Elle finit en marchant, à l’abri de la porte.",
+      "en": "Indoors, running would be heard. She walks the rest, out of sight of the door."
+    }
+  },
+  {
+    "tick": 470,
+    "who": "marksman",
+    "command": {
+      "do": "walk",
+      "to": {
+        "level": 0,
+        "x": 29.5,
+        "y": 21
+      },
+      "running": false
+    },
+    "text": {
+      "fr": "Le tireur d’élite se poste au fond du vestibule, le plus loin possible de l’officier.",
+      "en": "The marksman takes his place at the far end of the lobby, as far from the officer as he can."
+    }
+  },
+  {
+    "tick": 491,
+    "who": "sapper",
+    "command": {
+      "do": "walk",
+      "to": {
+        "level": 0,
+        "x": 31.5,
+        "y": 21.5
+      },
+      "running": false
+    },
+    "text": {
+      "fr": "Le sapeur les rejoint. Personne ne bouge tant que l’officier regarde de ce côté.",
+      "en": "The sapper joins them. Nobody moves while the officer looks this way."
+    }
+  },
+  {
+    "tick": 932,
+    "who": "technician",
+    "command": {
+      "do": "walk",
+      "to": {
+        "level": 0,
+        "x": 31.5,
+        "y": 13.8
+      },
+      "running": false
+    },
+    "text": {
+      "fr": "L’officier est au bout de la salle, le dos tourné. Le technicien s’approche de la porte.",
+      "en": "The officer is at the far end of the hall, his back turned. The technician steps up to the door."
+    }
+  },
+  {
+    "tick": 994,
+    "who": "technician",
+    "command": {
+      "do": "hack",
+      "target": {
+        "guard": 2
+      }
+    },
+    "text": {
+      "fr": "Pirater : trois secondes, à six cases et en vue. La caméra n’appelle plus personne, et ce qu’elle voit, l’équipe le voit.",
+      "en": "Hack: three seconds, within six cells and in sight. The camera calls nobody now, and the team sees what it sees."
+    }
+  },
+  {
+    "tick": 1058,
+    "who": "technician",
+    "command": {
+      "do": "walk",
+      "to": {
+        "level": 0,
+        "x": 30,
+        "y": 20.5
+      },
+      "running": false
+    },
+    "text": {
+      "fr": "Il retourne au fond du vestibule : l’officier va revenir.",
+      "en": "He goes back to the far end of the lobby: the officer is about to return."
+    }
+  },
+  {
+    "tick": 1246,
+    "who": "spy",
+    "command": {
+      "do": "walk",
+      "to": {
+        "level": 0,
+        "x": 31.5,
+        "y": 13
+      },
+      "running": false
+    },
+    "text": {
+      "fr": "L’officier s’est posté face à la porte de la réserve : personne n’y passe. L’espionne vient à l’entrée de la salle, hors de son cône.",
+      "en": "The officer has planted himself in front of the store room door, so nobody gets in. The spy comes to the entrance of the hall, outside his cone."
+    }
+  },
+  {
+    "tick": 1301,
+    "who": "spy",
+    "command": {
+      "do": "hologram",
+      "target": {
+        "at": {
+          "level": 0,
+          "x": 39,
+          "y": 9.8
+        }
+      }
+    },
+    "text": {
+      "fr": "Hologramme : l’officier le voit et va le voir de près. La pierre d’autrefois ne lui aurait fait que tourner la tête.",
+      "en": "Hologram: the officer sees it and walks over for a closer look. A thrown stone would only have turned his head."
+    }
+  },
+  {
+    "tick": 1332,
+    "who": "spy",
+    "command": {
+      "do": "walk",
+      "to": {
+        "level": 0,
+        "x": 33.8,
+        "y": 8.4
+      },
+      "running": false
+    },
+    "text": {
+      "fr": "La porte est libre. Pendant qu’il examine du vide, elle se glisse dans la réserve, d’où elle voit la seconde caméra.",
+      "en": "The door is clear. While he studies thin air, she slips into the store room, where she can see the second camera."
+    }
+  },
+  {
+    "tick": 1828,
+    "who": "marksman",
+    "command": {
+      "do": "railgun",
+      "target": {
+        "guard": 3
+      }
+    },
+    "text": {
+      "fr": "Railgun : le tir traverse la cloison parce que l’espionne voit la cible en ce moment. Il s’entend à quinze cases, et l’officier est plus loin.",
+      "en": "Railgun: the shot goes through the inner wall because the spy sees the target right now. It is heard 15 cells away, and the officer is further off."
+    }
+  },
+  {
+    "tick": 1864,
+    "who": "spy",
+    "command": {
+      "do": "take",
+      "target": {
+        "objective": 0
+      }
+    },
+    "text": {
+      "fr": "La caméra détruite, elle prend la clé sur le bureau.",
+      "en": "With the camera gone, she takes the key from the desk."
+    }
+  },
+  {
+    "tick": 2322,
+    "who": "sapper",
+    "command": {
+      "do": "walk",
+      "to": {
+        "level": 0,
+        "x": 38,
+        "y": 15
+      },
+      "running": false
+    },
+    "text": {
+      "fr": "Dernière salle, gardée elle aussi par une caméra. L’officier s’éloigne : le sapeur s’avance jusqu’à la porte.",
+      "en": "One last room, watched by a camera too. The officer walks off and the sapper moves up to the door."
+    }
+  },
+  {
+    "tick": 2432,
+    "who": "sapper",
+    "command": {
+      "do": "pulse",
+      "target": {
+        "at": {
+          "level": 0,
+          "x": 41,
+          "y": 19.5
+        }
+      }
+    },
+    "text": {
+      "fr": "Impulsion : pendant vingt secondes, les caméras et les drones à quatre cases de là ne voient plus rien. Personne n’est blessé.",
+      "en": "Pulse: for twenty seconds, cameras and drones within four cells of it see nothing. Nobody gets hurt."
+    }
+  },
+  {
+    "tick": 2447,
+    "who": "sapper",
+    "command": {
+      "do": "walk",
+      "to": {
+        "level": 0,
+        "x": 38.5,
+        "y": 20
+      },
+      "running": false
+    },
+    "text": {
+      "fr": "Vingt secondes, pas une de plus : le sapeur entre le premier dans le hangar, la zone bleue.",
+      "en": "Twenty seconds and not one more: the sapper is first into the hangar, the blue zone."
+    }
+  },
+  {
+    "tick": 2448,
+    "who": "technician",
+    "command": {
+      "do": "walk",
+      "to": {
+        "level": 0,
+        "x": 36,
+        "y": 19
+      },
+      "running": false
+    },
+    "text": {
+      "fr": "Le technicien suit. La mission finit dans l’air, jamais dehors.",
+      "en": "The technician follows. A mission ends where there is air, never outside."
+    }
+  },
+  {
+    "tick": 2449,
+    "who": "marksman",
+    "command": {
+      "do": "walk",
+      "to": {
+        "level": 0,
+        "x": 36,
+        "y": 21
+      },
+      "running": false
+    },
+    "text": {
+      "fr": "Le tireur d’élite aussi, en marchant.",
+      "en": "So does the marksman, at a walk."
+    }
+  },
+  {
+    "tick": 2450,
+    "who": "spy",
+    "command": {
+      "do": "walk",
+      "to": {
+        "level": 0,
+        "x": 38,
+        "y": 21.5
+      },
+      "running": false
+    },
+    "text": {
+      "fr": "L’espionne arrive la dernière : clé prise, équipe au complet, et personne ne vous a remarqués.",
+      "en": "The spy arrives last: key taken, whole team in, and nobody noticed you."
+    }
+  }
+]

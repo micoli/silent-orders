@@ -94,12 +94,16 @@ A hand-made scenario on one map, with its era, its guards and its objectives.
 _Avoid_: Level, round, operation
 
 **Era**:
-The period a mission is set in, which gives the specialists their equipment and adds a few threats of its own. It may replace one ability of a specialist with another; the rules are otherwise the same in all eras.
+The period a mission is set in, which gives the specialists their equipment and adds a few threats of its own. It may replace one ability of a specialist with another, and 2350 also has the vacuum; the rules are otherwise the same in all eras.
 _Avoid_: Theme, universe
 
 **Faction**:
 The side the guards of a mission belong to, when an era has more than one. The team belongs to none.
 _Avoid_: Camp, army, nation
+
+**Training ground**:
+A short, forgiving mission that teaches, and can be watched before it is played. It is not ranked and has no number.
+_Avoid_: Tutorial, training mission
 
 **Level**:
 One of the two or three discrete heights of a map, linked to the others by ladders and stairs.
