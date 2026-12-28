@@ -7,6 +7,7 @@ import type { World } from '../shared/world/world'
 import { createAirlocks } from './airlocks'
 import { boundsBreached, breachedRooms, chill } from './coldRooms'
 import { inEra } from './eras'
+import { HULL_COLOUR, hullCladding, outerFaces } from './hullWall'
 import { extended, isLoose, landMaterial, reachesBorder } from './land'
 import { loadModel, meshesOf } from './models'
 import { isOrbital, spaceMaterial } from './orbit'
@@ -283,8 +284,18 @@ const openablesOf = (mission: Mission, level: Level, onLoad: () => void) => {
     .filter(({ kind }) => kind === 'wall')
     .flatMap((wall) => (openings.length ? withoutOpenings(wall, openings).map((segment) => ({ ...wall, ...segment })) : [wall]))
     .map((wall) => {
-      const color = boundsBreached(cold, lerp(wall.a, wall.b, 0.5)) ? COLOURS.coldWall : COLOURS.wall
-      return { top: wall.top, mesh: boxAlong(wall, wall.top, WALL_HALF, color) }
+      const faces =
+        mission.era === '2350'
+          ? outerFaces(
+              level.rooms.map(({ points }) => points),
+              wall,
+            )
+          : []
+      const plain = faces.length ? HULL_COLOUR : COLOURS.wall
+      const color = boundsBreached(cold, lerp(wall.a, wall.b, 0.5)) ? COLOURS.coldWall : plain
+      const mesh = boxAlong(wall, wall.top, WALL_HALF, color)
+      if (faces.length) mesh.add(...hullCladding(wall, faces))
+      return { top: wall.top, mesh }
     })
   for (const { top, mesh } of panels) {
     if (top === null) group.add(mesh)
