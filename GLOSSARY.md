@@ -94,8 +94,12 @@ A hand-made scenario on one map, with its era, its guards and its objectives.
 _Avoid_: Level, round, operation
 
 **Era**:
-The period a mission is set in, which gives the specialists their equipment and adds a few threats of its own. The rules are otherwise the same in all eras.
+The period a mission is set in, which gives the specialists their equipment and adds a few threats of its own. It may replace one ability of a specialist with another; the rules are otherwise the same in all eras.
 _Avoid_: Theme, universe
+
+**Faction**:
+The side the guards of a mission belong to, when an era has more than one. The team belongs to none.
+_Avoid_: Camp, army, nation
 
 **Level**:
 One of the two or three discrete heights of a map, linked to the others by ladders and stairs.
@@ -158,6 +162,40 @@ _Avoid_: Path, thread
 **Proposal**:
 The one save a player asks the others to load, which needs the votes of more than half of the players present.
 _Avoid_: Request, poll
+
+### Vacuum
+
+**Vacuum**:
+Said of a place without air, where people walk in a suit and no noise carries.
+_Avoid_: Outside, void
+
+**Open space**:
+The vacuum beyond a hull, with no ground to stand on. Only a diver goes there.
+_Avoid_: Void, water
+
+**Suit**:
+What keeps someone alive in the vacuum. The whole team wears one, and so do the guards whose patrol goes there. A guard who raises the alert in a suit warns the others by radio.
+_Avoid_: Uniform, armour
+
+**Air supply**:
+The air a specialist has left for the vacuum. Each has their own, which runs out faster when running and stays as it is in a compartment. Whoever revives a teammate shares theirs equally with them. Without any, they lose health.
+_Avoid_: Oxygen, tank, shared air
+
+**Air station**:
+A device of the map where a specialist fills their air supply up.
+_Avoid_: Terminal, refill
+
+**Compartment**:
+Rooms with air linked by ordinary doors, which share it and lose it together. No noise gets out of one.
+_Avoid_: Module, section
+
+**Airlock**:
+The passage between a compartment and the vacuum, or between two compartments, taken by one person at a time. It stops sight and noise.
+_Avoid_: Door, hatch
+
+**Breach**:
+An opening blown in a hull, which empties a compartment of its air for good and kills whoever has no suit.
+_Avoid_: Leak, decompression
 
 ### Infiltration
 
