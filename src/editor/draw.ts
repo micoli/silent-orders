@@ -37,7 +37,7 @@ export interface Picture {
   heat: Float32Array | null
 }
 
-const LINK_COLORS: Record<string, string> = { stairs: '#d9a441', ladder: '#b5651d', climb: '#3f9a45' }
+const LINK_COLORS: Record<string, string> = { stairs: '#d9a441', ladder: '#b5651d', climb: '#3f9a45', airlock: '#2a9d9d' }
 
 type Pen = CanvasRenderingContext2D
 

@@ -6,7 +6,7 @@ import { compile, type Mission } from '../shared/mission/compile'
 import { withoutIntonation } from '../shared/mission/intonation'
 import type { MissionJson, SpecialistKind, Spot } from '../shared/mission/schema'
 import { spreadAround } from '../shared/space/spread'
-import { type Body, heightOf } from '../shared/world/body'
+import { type Body, heightOf, near } from '../shared/world/body'
 import { ABILITIES, type Ability, abilitiesOf, type Command, type Target, type Use } from '../shared/world/commands'
 import type { Guard } from '../shared/world/guard'
 import type { Loot } from '../shared/world/loot'
@@ -39,7 +39,7 @@ const NOTICE_SECONDS = 2.5
 // Alone, time slows down while choosing a target.
 const AIM_PACE = 0.3
 // Shown only when there is someone or something to use them on.
-const OCCASIONAL: Ability[] = ['tie', 'gag', 'take', 'loot', 'heal', 'revive', 'drown']
+const OCCASIONAL: Ability[] = ['tie', 'gag', 'take', 'loot', 'heal', 'revive', 'drown', 'refill']
 
 // The pointer is not worked out at each frame, since it may look for a way.
 const POINTER_PERIOD = 0.1
@@ -486,6 +486,8 @@ export class Play {
       .filter((ability) => this.canUse(ability))
       .map((ability) => ({ ability, gap: gapOf(ability) }))
       .filter(({ gap }) => Number.isFinite(gap))
+      // An item in reach is taken before a station is used.
+      .map(({ ability, gap }) => ({ ability, gap: ability === 'take' && gap <= ABILITIES.take.reach ? -1 : gap }))
       .sort((a, b) => a.gap - b.gap)
       .map(({ ability }) => ability)
     const armed = abilities.find((ability) => ability === this.armed)
@@ -631,6 +633,13 @@ export class Play {
 
   private candidatesFor(ability: Ability): Candidate[] {
     return this.planning ? this.world.prospectsFor(ability) : this.world.targetsFor(this.current.kind, ability)
+  }
+
+  // A station never runs out, so its button waits for one to be in reach, except while planning.
+  private isOffered(ability: Ability): boolean {
+    const candidates = this.candidatesFor(ability)
+    if (ability !== 'refill' || this.planning) return candidates.length > 0
+    return candidates.some((station) => near(this.standing, station, ABILITIES.refill.reach))
   }
 
   private reply(situation: Situation): void {
@@ -933,7 +942,7 @@ export class Play {
       selected: this.selected,
       selection: this.selection,
       abilities: (this.grouped ? [] : abilitiesOf(own, this.mission.era))
-        .filter((ability) => !OCCASIONAL.includes(ability) || this.candidatesFor(ability).length)
+        .filter((ability) => !OCCASIONAL.includes(ability) || this.isOffered(ability))
         .map((ability) => {
           const { supply } = ABILITIES[ability]
           return { ability, able: this.driver.owns(own) && this.canUse(ability), left: supply ? supplies[supply] : null }

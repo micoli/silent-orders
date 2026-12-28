@@ -1,6 +1,6 @@
 import { angleTo } from '../geometry/angle'
 import { distance } from '../geometry/polygon'
-import { LEVEL_HEIGHT, type Mission } from '../mission/compile'
+import { LEVEL_HEIGHT, type Link, type Mission } from '../mission/compile'
 import type { Spot } from '../mission/schema'
 import { findPath, type Leg, type Ways } from '../space/path'
 
@@ -32,6 +32,19 @@ export const spotOf = ({ level, x, y }: Spot): Spot => ({ level, x, y })
 
 // Halfway up a ladder there is no turning back: whatever comes next starts from its end.
 const climbing = (body: Body): Leg[] => (body.climbed > 0 ? body.legs.slice(0, 1) : [])
+
+export const inAirlock = ({ climbed, legs }: Body): boolean => climbed > 0 && legs[0]?.link?.kind === 'airlock'
+
+const isSameSpot = (a: Spot, b: Spot) => a.level === b.level && a.x === b.x && a.y === b.y
+
+// Whether one of these is going through an airlock, either way.
+export const isTaken = ({ from, to }: Link, bodies: Body[]): boolean =>
+  bodies.some((body) => {
+    if (!inAirlock(body)) return false
+    const held = body.legs[0]!.link!
+    if (isSameSpot(held.from, from)) return isSameSpot(held.to, to)
+    return isSameSpot(held.from, to) && isSameSpot(held.to, from)
+  })
 
 export const halt = (body: Body): void => {
   body.legs = climbing(body)
@@ -78,12 +91,13 @@ const climb = (body: Body, { to, link }: Leg, seconds: number): number => {
   return rest
 }
 
-// Moves along the legs and returns the way it is heading, null when it does not move.
-export const advance = (body: Body, speed: number, seconds: number): number | null => {
+// Moves along the legs and returns the way it is heading, null when it does not move. Whoever finds an airlock busy waits in front of it.
+export const advance = (body: Body, speed: number, seconds: number, isBusy: (link: Link) => boolean = () => false): number | null => {
   let left = seconds
   let heading: number | null = null
   while (left > 1e-9 && body.legs.length) {
     const leg = body.legs[0]!
+    if (leg.link?.kind === 'airlock' && !body.climbed && isBusy(leg.link)) break
     const from = leg.link?.from ?? body
     if (distance(from, leg.to) > 1e-6) heading = angleTo(from, leg.to)
     left = leg.link ? climb(body, leg, left) : walk(body, leg, speed, left)

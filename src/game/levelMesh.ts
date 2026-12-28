@@ -175,7 +175,8 @@ const stairs = ({ from, to }: Link) => {
   return group
 }
 
-const LINK_MESHES = { ladder, stairs, climb: climbable }
+// Nothing to show of an airlock yet.
+const LINK_MESHES = { ladder, stairs, climb: climbable, airlock: () => new THREE.Group() }
 
 const DOOR_HEIGHT = 1.1
 

@@ -1,7 +1,7 @@
 import { angleTo } from '../geometry/angle'
 import { distance, insideAny, type Point } from '../geometry/polygon'
 import { closestOn, edgesOf, lerp, meetingAt } from '../geometry/segment'
-import { cutAt, footprintOf, withCut, withUnlocked } from '../mission/compile'
+import { carries, cutAt, footprintOf, isInVacuum, withCut, withUnlocked } from '../mission/compile'
 import type { Spot } from '../mission/schema'
 import { nearestFree, watersAround } from '../space/path'
 import { canSee } from '../space/sight'
@@ -113,6 +113,9 @@ const objectivesOf = ({ mission, done, charges }: World, ability: Ability): Cand
     return [{ ...spotOf(at), z: heightOf(at.level), target: { objective: index } }]
   })
 
+const stationsOf = ({ mission }: World): Candidate[] =>
+  mission.airStations.map((at, station) => ({ ...spotOf(at), z: heightOf(at.level), target: { station } }))
+
 // What an ability can be used on now; empty for those aimed at the ground or at a fence.
 export const candidatesFor = (world: World, who: Specialist, ability: Ability): Candidate[] => {
   if (!isAble(world, who, ability)) return []
@@ -121,11 +124,14 @@ export const candidatesFor = (world: World, who: Specialist, ability: Ability): 
     const candidates = world.guards
       .filter((guard) => world.sightings.get(guard.id)?.visible && GUARD_IS_FIT[ability]!(guard))
       .filter((guard) => ability !== 'drown' || isAtBank(world, guard))
+      // Nothing said in the vacuum is heard.
+      .filter((guard) => ability !== 'talk' || !isInVacuum(world.mission, guard))
       .map((guard) => ({ ...spotOf(guard), z: guard.z, target: { guard: guard.id } }))
     // The marksman never walks to find an angle.
     return ability === 'snipe' ? candidates.filter((aim) => isAimable(world, who, aim)) : candidates
   }
   if (on === 'device') return devicesOf(world)
+  if (on === 'station') return stationsOf(world)
   if (on === 'teammate') return matesFor(world, ability)
   return on === 'objective' ? objectivesOf(world, ability) : []
 }
@@ -141,6 +147,7 @@ const groundAim = ({ mission }: World, ability: Ability, at: Spot): Candidate | 
 export const prospectsFor = (world: World, ability: Ability): Candidate[] => {
   const { on } = ABILITIES[ability]
   if (on === 'device') return devicesOf(world)
+  if (on === 'station') return stationsOf(world)
   if (on === 'objective') return objectivesOf(world, ability)
   if (on === 'teammate') return matesFor(world, ability)
   if (on !== 'guard') return []
@@ -171,7 +178,7 @@ export const placeOf = ({ mission, sightings, specialists }: World, target: Targ
     return { level, ...lerp(door.a, door.b, 0.5), z: heightOf(level) }
   }
   const objective = 'objective' in target ? mission.objectives[target.objective] : null
-  const at = 'at' in target ? target.at : 'alarm' in target ? mission.alarms[target.alarm] : objective?.kind === 'take' ? objective.at : objective?.kind === 'destroy' ? objective.target : null // biome-ignore format: a choice
+  const at = 'at' in target ? target.at : 'station' in target ? mission.airStations[target.station] : 'alarm' in target ? mission.alarms[target.alarm] : objective?.kind === 'take' ? objective.at : objective?.kind === 'destroy' ? objective.target : null // biome-ignore format: a choice
   return at ? { ...spotOf(at), z: heightOf(at.level) } : null
 }
 
@@ -225,7 +232,8 @@ const isInReach = (world: World, who: Specialist, ability: Ability, aim: Candida
   const { reach, far } = ABILITIES[ability]
   if (who.climbed || (ability === 'drown' ? !who.wet : who.wet && ability !== 'take')) return false
   if (ability === 'disable' && 'guard' in aim.target && !canSee(world.mission, chestAt(who), aim)) return false
-  if (ability === 'take' && !canSee(world.mission, chestAt(who), chestAt(aim))) return false
+  if ((ability === 'take' || ability === 'refill') && !canSee(world.mission, chestAt(who), chestAt(aim))) return false
+  if (ability === 'talk' && !carries(world.mission, who, aim)) return false
   if (!far) return who.level === aim.level && distance(who, surfaceOf(world, who, aim)) <= reach
   const height = 'guard' in aim.target ? CHEST.standing : CHEST.crawling
   return distance(who, aim) <= reach && canSee(world.mission, eyeOf(who), { x: aim.x, y: aim.y, z: aim.z + height })
@@ -285,7 +293,18 @@ const EFFECTS: Record<Ability, (world: World, who: Specialist, aim: Candidate) =
     const mate = mateOf(world, aim)
     mate.health = Math.min(HEALTH, mate.health + HEAL)
   },
-  revive: (world, _, aim) => Object.assign(mateOf(world, aim), { condition: 'up', health: REVIVED_HEALTH, downLeft: 0 }),
+  revive: (world, who, aim) => {
+    const mate = mateOf(world, aim)
+    Object.assign(mate, { condition: 'up', health: REVIVED_HEALTH, downLeft: 0 })
+    if (!world.mission.airRooms) return
+    // Or they would get up without any, and fall again.
+    const half = (who.supply + mate.supply) / 2
+    who.supply = half
+    mate.supply = half
+  },
+  refill: (world, who) => {
+    who.supply = world.mission.airSupply
+  },
   uniform: (world, who, aim) => {
     const guard = guardOf(world, aim)
     guard.stripped = true

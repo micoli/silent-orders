@@ -72,6 +72,11 @@ export const LUNGE = { still: 1.6, walking: 3.5 }
 // An item can lie on the far side of a table, but not behind a wall.
 export const TAKE_REACH = 1.4
 
+export const AIRLOCK_SECONDS = 3
+// The air each specialist has for the vacuum, how much faster running uses it, the share the diver uses, and the health lost each second without.
+export const VACUUM = { supply: 60, running: 3, diver: 0.5, harm: 5 }
+export const REFILL_SECONDS = 5
+
 export const PISTOL = { damage: 50, drawnSeconds: 3 }
 // The marksman discovers guards from further than the others.
 export const RIFLE = { damage: 100, drawnSeconds: 3, reach: 24, sight: 28 }

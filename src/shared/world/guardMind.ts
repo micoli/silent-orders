@@ -1,9 +1,10 @@
 import { angleGap, angleTo, radians } from '../geometry/angle'
 import { distance, insidePolygon } from '../geometry/polygon'
+import { carries } from '../mission/compile'
 import type { Spot } from '../mission/schema'
 import { groundNear, isInWater, nearestFree } from '../space/path'
 import { canSee } from '../space/sight'
-import { advance, halt, near, sendTo, spotOf } from './body'
+import { advance, halt, inAirlock, near, sendTo, spotOf } from './body'
 import { type Guard, guardEye, TOUCHING, zoneOf } from './guard'
 import {
   ALARM_REACH,
@@ -39,8 +40,8 @@ export const turnTo = (guard: Guard, angle: number, seconds: number) => {
   return Math.abs(gap)
 }
 
-const go = (guard: Guard, seconds: number): boolean => {
-  const heading = advance(guard, GUARD_SPEED[guard.state], seconds)
+const go = (world: World, guard: Guard, seconds: number): boolean => {
+  const heading = advance(guard, GUARD_SPEED[guard.state], seconds, (link) => world.isBusy(link))
   if (heading !== null) turnTo(guard, heading, seconds)
   return !guard.legs.length
 }
@@ -86,7 +87,7 @@ const resume = (world: World, guard: Guard): void => {
 
 // A noise draws whoever hears it, except a guard who already has someone in front of them.
 export const hear = (world: World, guard: Guard, at: Spot): void => {
-  if (guard.condition !== 'up' || guard.state === 'alert' || guard.machine) return
+  if (guard.condition !== 'up' || guard.state === 'alert' || guard.machine || inAirlock(guard)) return
   const known = guard.state !== 'calm' && guard.legs.length > 0 && near(guard.focus, at, 1.5)
   guard.timer = Math.max(guard.timer, LOOK_SECONDS)
   if (known) return
@@ -106,6 +107,8 @@ export const hearSteps = (world: World, who: Specialist): void => {
       guard.state !== 'alert' &&
       !guard.machine &&
       !guard.ride?.aboard &&
+      !inAirlock(guard) &&
+      carries(world.mission, who, guard) &&
       guard.level === who.level &&
       distance(guard, who) <= NOISE.walk &&
       canSee(world.mission, guardEye(guard), chestOf(who, false)),
@@ -155,7 +158,7 @@ const feltFrom = (guard: Guard, who: Specialist): number =>
 export const closestSeen = (world: World, guard: Guard, seconds: number) => {
   let seen: { target: Specialist; zone: 'near' | 'far'; gap: number } | null = null
   for (const target of world.specialists) {
-    if (target.condition !== 'up' || target.waiting || isUnderWater(target)) continue
+    if (target.condition !== 'up' || target.waiting || isUnderWater(target) || inAirlock(target)) continue
     const zone = zoneOf(world.mission, guard, target, isLow(target), feltFrom(guard, target))
     if (!zone || (zone === 'far' && isLow(target)) || isFooled(world, guard, target, seconds)) continue
     const gap = distance(guard, target)
@@ -197,7 +200,7 @@ const fight = (world: World, guard: Guard, target: Specialist, seconds: number):
     guard.repath = REPATH_SECONDS
     sendTo(world.mission, guard, groundNear(world.mission, target))
   }
-  advance(guard, GUARD_SPEED.alert, seconds)
+  advance(guard, GUARD_SPEED.alert, seconds, (link) => world.isBusy(link))
   const aimed = turnTo(guard, angleTo(guard, target), seconds) < 0.3
   guard.reload -= seconds
   if (!close || !aimed || guard.climbed || guard.reload > 0) return
@@ -209,7 +212,7 @@ const fight = (world: World, guard: Guard, target: Specialist, seconds: number):
 
 const chase = (world: World, guard: Guard, seconds: number): void => {
   if (guard.errand !== null) {
-    if (!go(guard, seconds)) return
+    if (!go(world, guard, seconds)) return
     const dead = world.deadAlarms.find(({ alarm }) => alarm === guard.errand)
     if (dead) {
       dead.known = true
@@ -223,7 +226,7 @@ const chase = (world: World, guard: Guard, seconds: number): void => {
     if (!guard.legs.length && !near(guard, guard.focus, 0.5)) {
       sendTo(world.mission, guard, groundNear(world.mission, guard.focus))
     }
-    go(guard, seconds)
+    go(world, guard, seconds)
     return
   }
   if (!runToAlarm(world, guard)) startSearch(world, guard, guard.focus)
@@ -271,7 +274,7 @@ const investigate = (world: World, guard: Guard, seen: boolean, seconds: number)
     turnTo(guard, angleTo(guard, guard.focus), seconds)
     return
   }
-  if (!go(guard, seconds)) return
+  if (!go(world, guard, seconds)) return
   guard.timer -= seconds
   lookAround(guard, seconds)
   if (guard.timer <= 0) resume(world, guard)
@@ -283,7 +286,7 @@ const search = (world: World, guard: Guard, seconds: number): void => {
     if (body.condition === 'stunned' && !body.tied && body.found && !body.carried && near(body, guard, 1.2)) world.wake(body)
   }
   if (guard.timer <= 0 && !guard.climbed) return resume(world, guard)
-  if (!go(guard, seconds)) return
+  if (!go(world, guard, seconds)) return
   const angle = world.random() * Math.PI * 2
   const reach = SEARCH_RADIUS * (0.4 + 0.6 * world.random())
   const { level, x, y } = guard.focus
@@ -302,7 +305,7 @@ const follow = (world: World, guard: Guard, seconds: number): boolean => {
     guard.repath = REPATH_SECONDS
     sendTo(world.mission, guard, leader)
   }
-  go(guard, seconds)
+  go(world, guard, seconds)
   return true
 }
 
@@ -316,7 +319,7 @@ const board = (world: World, guard: Guard, seconds: number): void => {
     return
   }
   if (!guard.legs.length && !sendTo(world.mission, guard, door)) return
-  go(guard, seconds)
+  go(world, guard, seconds)
 }
 
 const patrol = (world: World, guard: Guard, seconds: number): void => {
@@ -324,7 +327,7 @@ const patrol = (world: World, guard: Guard, seconds: number): void => {
   if (guard.leader !== null && follow(world, guard, seconds)) return
   const here = guard.patrol[guard.stop]!
   if (guard.legs.length) {
-    if (go(guard, seconds)) guard.wait = here.wait
+    if (go(world, guard, seconds)) guard.wait = here.wait
     return
   }
   guard.moving = false
@@ -371,8 +374,16 @@ const isDistracted = (world: World, guard: Guard, seconds: number): boolean => {
   return true
 }
 
+// Whoever goes through an airlock, or is carried through one, neither perceives nor does anything else.
+const isPassing = (world: World, guard: Guard): boolean =>
+  inAirlock(guard) || (guard.carried && world.specialists.some((who) => who.carrying === guard.id && inAirlock(who)))
+
 export const stepGuard = (world: World, guard: Guard, seconds: number): void => {
   if (guard.condition === 'dead') return
+  if (isPassing(world, guard)) {
+    go(world, guard, seconds)
+    return
+  }
   if (guard.condition === 'stunned') {
     guard.wakesIn -= seconds
     if (guard.wakesIn <= 0) world.wake(guard)

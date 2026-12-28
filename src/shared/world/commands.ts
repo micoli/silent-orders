@@ -1,10 +1,10 @@
 import { z } from 'zod'
 import { type MissionJson, SPECIALISTS, type SpecialistKind } from '../mission/schema'
-import { ARM_REACH, DROWN_REACH, RIFLE, type SUPPLIES, TAKE_REACH } from './rules'
+import { ARM_REACH, DROWN_REACH, REFILL_SECONDS, RIFLE, type SUPPLIES, TAKE_REACH } from './rules'
 
 const spot = z.strictObject({ level: z.number().int().min(0).max(2), x: z.number().min(0).max(80), y: z.number().min(0).max(80) })
 
-export const ABILITY_NAMES = ['knife', 'stun', 'tie', 'gag', 'carry', 'shoot', 'take', 'loot', 'heal', 'revive', 'uniform', 'talk', 'stone', 'cut', 'trap', 'charge', 'grenade', 'snipe', 'disable', 'drown'] as const // biome-ignore format: a list
+export const ABILITY_NAMES = ['knife', 'stun', 'tie', 'gag', 'carry', 'shoot', 'take', 'loot', 'heal', 'revive', 'uniform', 'talk', 'stone', 'cut', 'trap', 'charge', 'grenade', 'snipe', 'disable', 'drown', 'refill'] as const // biome-ignore format: a list
 export type Ability = (typeof ABILITY_NAMES)[number]
 
 const targetSchema = z.union([
@@ -13,6 +13,7 @@ const targetSchema = z.union([
   z.strictObject({ objective: z.number().int().min(0) }),
   z.strictObject({ alarm: z.number().int().min(0) }),
   z.strictObject({ lock: z.number().int().min(0) }),
+  z.strictObject({ station: z.number().int().min(0) }),
   z.strictObject({ at: spot }),
 ])
 export type Target = z.infer<typeof targetSchema>
@@ -32,7 +33,7 @@ export interface AbilityRule {
   only?: SpecialistKind
   // Absent when all eras have it.
   eras?: MissionJson['era'][]
-  on: 'guard' | 'teammate' | 'objective' | 'device' | 'fence' | 'ground'
+  on: 'guard' | 'teammate' | 'objective' | 'device' | 'station' | 'fence' | 'ground'
   reach: number
   // Done from afar, as long as nothing stands in between.
   far?: boolean
@@ -77,6 +78,7 @@ export const ABILITIES: Record<Ability, AbilityRule> = {
   loot: { on: 'guard', reach: ARM_REACH, seconds: 2 },
   heal: { on: 'teammate', reach: ARM_REACH, seconds: 2, supply: 'medkits' },
   revive: { on: 'teammate', reach: ARM_REACH, seconds: 4 },
+  refill: { eras: ['2350'], on: 'station', reach: ARM_REACH, seconds: REFILL_SECONDS },
 }
 
 export const isOfEra = (ability: Ability, era: MissionJson['era']): boolean => ABILITIES[ability].eras?.includes(era) ?? true

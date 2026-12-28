@@ -10,6 +10,8 @@ export const ABILITY_KEYS: Record<Ability, string> = {
   carry: 'g',
   shoot: 'f',
   take: 'x',
+  // Shared with taking, which comes first.
+  refill: 'x',
   loot: 'm',
   heal: 'h',
   revive: 'r',

@@ -10,7 +10,7 @@ export const SURFACES = ['grass', 'dirt', 'sand', 'snow', 'road', 'concrete', 'w
 export const LANGUAGES = ['fr', 'en'] as const
 export const LIGHTS = ['day', 'dusk', 'night'] as const
 // Only the infiltrator climbs a marked wall.
-export const LINKS = ['ladder', 'stairs', 'climb'] as const
+export const LINKS = ['ladder', 'stairs', 'climb', 'airlock'] as const
 export const MAX_GUARDS = 25
 export const MAX_MACHINES = 12
 export const MAX_WIDTH = 80
@@ -83,6 +83,10 @@ export const missionSchema = z.strictObject({
   name: text,
   era: z.enum(ERAS),
   faction: z.enum(FACTIONS).optional(),
+  // In 2350 only: everything outside the rooms is in the vacuum.
+  airless: z.boolean().optional(),
+  // The air each specialist has for the vacuum, in seconds.
+  air: z.number().positive().optional(),
   ground: z.enum(SURFACES).default('grass'),
   light: z.enum(LIGHTS).default('day'),
   width: z.number().int().min(4).max(MAX_WIDTH),
@@ -133,6 +137,7 @@ export const missionSchema = z.strictObject({
     )
     .default([]),
   alarms: z.array(spot).default([]),
+  airStations: z.array(spot).default([]),
   // On top of the extraction, always required.
   objectives: z.array(objective).default([]),
   // Where only an officer's uniform is allowed.

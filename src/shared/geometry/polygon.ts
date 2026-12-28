@@ -44,7 +44,7 @@ const crossesItself = (points: Point[]): boolean =>
     }),
   )
 
-const areaTwice = (points: Point[]) =>
+export const areaTwice = (points: Point[]) =>
   points.reduce((sum, a, i) => {
     const b = points[(i + 1) % points.length]!
     return sum + a.x * b.y - b.x * a.y

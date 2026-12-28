@@ -32,6 +32,7 @@ export const PlanStep = ({ step, number, name, objectives, chosen, className, st
     if (!on) return ''
     if ('teammate' in on) return names[on.teammate]
     if ('objective' in on) return objectives[on.objective]!.name[language]
+    if ('station' in on) return texts.targets.station
     return 'alarm' in on ? texts.targets.alarm : 'lock' in on ? texts.targets.lock : texts.targets.guard
   }
   const target = targetOf()

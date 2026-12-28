@@ -5,7 +5,7 @@ import { canSee } from '../space/sight'
 import { ARM_REACH, TAKE_REACH } from '../world/rules'
 import { chestAt, waysOf } from '../world/specialist'
 import { CATALOG } from './catalog'
-import { compile, fits, footprintOf, type Mission, pointsOf, segmentOf, WALL_HALF } from './compile'
+import { compartmentAt, compile, doorSides, fits, footprintOf, type Mission, pointsOf, segmentOf, WALL_HALF } from './compile'
 import {
   type LevelJson,
   MAX_GUARDS,
@@ -85,6 +85,7 @@ const problemsOfLevels = (json: MissionJson): string[] => {
     ...json.drones.flatMap(({ patrol }, i) => patrol.map((stop, k): [string, Spot] => [`Stop ${k + 1} of drone ${i + 1}`, stop])),
     ...json.cameras.map((camera, i): [string, Spot] => [`Camera ${i + 1}`, camera]),
     ...json.alarms.map((alarm, i): [string, Spot] => [`Alarm ${i + 1}`, alarm]),
+    ...json.airStations.map((station, i): [string, Spot] => [`Air station ${i + 1}`, station]),
     ...(json.reinforcements ? [['The entry of the reinforcements', json.reinforcements.entry] as [string, Spot]] : []),
     ['The extraction', json.extraction],
     ...json.restricted.map((zone, i): [string, { level: number }] => [`Restricted zone ${i + 1}`, zone]),
@@ -99,7 +100,10 @@ const problemsOfLevels = (json: MissionJson): string[] => {
 }
 
 const problemsOfLinks = (json: MissionJson): string[] =>
-  json.links.filter(({ from, to }) => to.level !== from.level + 1).map(({ kind }, i) => `Link ${i + 1} (${kind}) must go up by one level`)
+  json.links.flatMap(({ kind, from, to }, i) => {
+    if (kind === 'airlock') return to.level === from.level ? [] : [`Link ${i + 1} (${kind}) must stay on one level`]
+    return to.level === from.level + 1 ? [] : [`Link ${i + 1} (${kind}) must go up by one level`]
+  })
 
 const problemsOfReach = (json: MissionJson, mission: Mission): string[] => {
   const stands = ({ level, x, y }: Spot) => fits(mission.levels[level]!, { x, y })
@@ -107,7 +111,8 @@ const problemsOfReach = (json: MissionJson, mission: Mission): string[] => {
   const links = mission.links.flatMap(({ kind, from, to }, i) =>
     stands(from) && stands(to) ? [] : [`An end of ${kind} ${i + 1} is blocked`],
   )
-  if (starts.length || links.length) return [...starts, ...links]
+  const stations = mission.airStations.flatMap((station, i) => (stands(station) ? [] : [`Air station ${i + 1} is blocked`]))
+  if (starts.length || links.length || stations.length) return [...starts, ...links, ...stations]
   const { level, points } = mission.extraction
   const goals = Array.from({ length: mission.columns * mission.rows }, (_, i) => ({
     level,
@@ -123,6 +128,7 @@ const problemsOfReach = (json: MissionJson, mission: Mission): string[] => {
     ...mission.links
       .filter(({ to }) => !someone(to))
       .map(({ kind, to }) => `The ${kind} at ${to.x}, ${to.y} leads to a place nobody can reach`),
+    ...mission.airStations.flatMap((station, i) => (someone(station) ? [] : [`Nobody can reach air station ${i + 1}`])),
     ...json.objectives.flatMap((objective, i) => {
       if (objective.kind === 'quiet') return []
       const only = objective.kind === 'destroy' ? 'sapper' : undefined
@@ -163,6 +169,35 @@ const problemsOfGuards = (json: MissionJson, mission: Mission): string[] => {
     findPath(mission, reinforcements.entry, alarm).length ? [] : [`The reinforcements cannot reach alarm ${i + 1}`],
   )
   return [...patrols, ...alarms, ...(alarms.length ? [] : cutOff)]
+}
+
+const problemsOfAir = ({ levels, links }: MissionJson, mission: Mission): string[] => {
+  const { airRooms } = mission
+  if (!airRooms) return []
+  const doors = levels.flatMap((each, level) =>
+    each.doors.flatMap((door) => {
+      const isOntoVacuum = doorSides(airRooms, level, segmentOf(door)).some(([a, b]) => !a !== !b)
+      const name = `The door at ${door.from.join(', ')} of level ${level}`
+      return isOntoVacuum ? [`${name} opens a room onto the vacuum: it takes an airlock`] : []
+    }),
+  )
+  const passages = links.flatMap(({ kind, from, to }) => {
+    const [a, b] = [compartmentAt(mission, from), compartmentAt(mission, to)]
+    const name = `The ${kind} at ${from.x}, ${from.y} of level ${from.level}`
+    if (kind === 'airlock') return a === b ? [`${name} must join a compartment to the vacuum or to another one`] : []
+    return (a === null) === (b === null) ? [] : [`${name} opens a room onto the vacuum: it takes an airlock`]
+  })
+  return [...doors, ...passages]
+}
+
+const problemsOfSpace = ({ era, airless, air, airStations, links }: MissionJson): string[] => {
+  if (era === '2350') return []
+  return [
+    ...(airless ? ['Only a mission of 2350 can be airless'] : []),
+    ...(air !== undefined ? ['Only a mission of 2350 has an air supply'] : []),
+    ...(airStations.length ? ['Only a mission of 2350 has air stations'] : []),
+    ...(links.some(({ kind }) => kind === 'airlock') ? ['Only a mission of 2350 has airlocks'] : []),
+  ]
 }
 
 const problemsOfEra = ({ era, faction, cameras, drones, vehicles }: MissionJson): string[] => [
@@ -248,6 +283,7 @@ export const missionProblems = (json: MissionJson): string[] => {
     ...crowd,
     ...(machines > MAX_MACHINES ? [`${machines} cameras and drones, for at most ${MAX_MACHINES}`] : []),
     ...problemsOfEra(json),
+    ...problemsOfSpace(json),
     ...problemsOfShapes(json),
     ...problemsOfFurniture(json),
     ...problemsOfLevels(json),
@@ -263,7 +299,12 @@ export const missionProblems = (json: MissionJson): string[] => {
     ? withLevels(unlocked, (level) => ({ ...level, fences: [], doors: level.doors.filter((door) => !isInFence(level, door)) }))
     : unlocked
   const mission = compile(json)
-  return [...problemsOfReach(json, compile(opened)), ...problemsOfGuards(json, mission), ...problemsOfWatch(json, mission)]
+  return [
+    ...problemsOfAir(json, mission),
+    ...problemsOfReach(json, compile(opened)),
+    ...problemsOfGuards(json, mission),
+    ...problemsOfWatch(json, mission),
+  ]
 }
 
 export const parseMission = (data: unknown): MissionJson => {
