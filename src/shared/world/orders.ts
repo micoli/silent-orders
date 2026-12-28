@@ -6,7 +6,7 @@ import type { Spot } from '../mission/schema'
 import { nearestFree, watersAround } from '../space/path'
 import { canSee } from '../space/sight'
 import { halt, heightOf, spotOf } from './body'
-import { ABILITIES, type Ability, type Target, type Use } from './commands'
+import { ABILITIES, type Ability, hasAbility, type Target, type Use } from './commands'
 import type { Guard } from './guard'
 import { glance, raise } from './guardMind'
 import {
@@ -71,9 +71,9 @@ const COULD_BE_FIT: Partial<Record<Ability, (guard: Guard) => boolean>> = {
 }
 
 // Whether someone can use an ability at all, whatever the target.
-export const isAble = (who: Specialist, ability: Ability): boolean => {
-  const { only, supply } = ABILITIES[ability]
-  if (who.condition !== 'up' || who.carrying !== null || (only && only !== who.kind)) return false
+export const isAble = ({ mission }: Pick<World, 'mission'>, who: Specialist, ability: Ability): boolean => {
+  const { supply } = ABILITIES[ability]
+  if (who.condition !== 'up' || who.carrying !== null || !hasAbility(who.kind, mission.era, ability)) return false
   // From the water, one cannot aim.
   if (who.wet && ABILITIES[ability].far) return false
   if (ability === 'talk' && !who.uniform) return false
@@ -115,7 +115,7 @@ const objectivesOf = ({ mission, done, charges }: World, ability: Ability): Cand
 
 // What an ability can be used on now; empty for those aimed at the ground or at a fence.
 export const candidatesFor = (world: World, who: Specialist, ability: Ability): Candidate[] => {
-  if (!isAble(who, ability)) return []
+  if (!isAble(world, who, ability)) return []
   const { on } = ABILITIES[ability]
   if (on === 'guard') {
     const candidates = world.guards
@@ -178,7 +178,7 @@ export const placeOf = ({ mission, sightings, specialists }: World, target: Targ
 // What to get close to, null once the order makes no sense any more.
 const aimOf = (world: World, who: Specialist, { do: ability, target }: Use): Candidate | null => {
   if ('at' in target) {
-    return isAble(who, ability) ? groundAim(world, ability, target.at) : null
+    return isAble(world, who, ability) ? groundAim(world, ability, target.at) : null
   }
   return candidatesFor(world, who, ability).find((each) => JSON.stringify(each.target) === JSON.stringify(target)) ?? null
 }

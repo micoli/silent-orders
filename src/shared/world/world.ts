@@ -367,7 +367,7 @@ export class World {
   canPlan(kind: SpecialistKind, action: Command['do'], after: number | null): boolean {
     const who = this.ready(kind)
     if (!who || stepsOf(this.plan, kind).filter(isAhead).length >= MAX_STEPS) return false
-    return canFollow(who, this.actionsUntil(kind, after), action)
+    return canFollow(who, this.mission.era, this.actionsUntil(kind, after), action)
   }
 
   // Whether a specialist will be carrying a body by then.
@@ -384,7 +384,7 @@ export class World {
 
   can(kind: SpecialistKind, ability: Ability): boolean {
     const who = this.ready(kind)
-    return !!who && isAble(who, ability)
+    return !!who && isAble(this, who, ability)
   }
 
   targetsFor(kind: SpecialistKind, ability: Ability): Candidate[] {
@@ -577,7 +577,7 @@ export class World {
     const ahead = stepsOf(plan, step.kind).filter(isAhead)
     const before = ahead.slice(0, ahead.indexOf(step)).map(({ command }) => command.do)
     const { command } = step
-    if (!canFollow(who, before, command.do)) return false
+    if (!canFollow(who, this.mission.era, before, command.do)) return false
     if (command.do === 'walk') return this.canPlanWalkTo(who.kind, command.to)
     return !('target' in command) || isProspect(this, command)
   }

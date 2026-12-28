@@ -1,5 +1,5 @@
-import type { SpecialistKind } from '../mission/schema'
-import { ABILITIES, type Command } from './commands'
+import type { MissionJson, SpecialistKind } from '../mission/schema'
+import { ABILITIES, type Command, hasAbility } from './commands'
 import type { Specialist } from './specialist'
 
 export const MAX_STEPS = 5
@@ -153,6 +153,7 @@ const supplyOf = (action: Action) => (action === 'walk' || action === 'crawl' ||
 // Whether a step may work out after others that did. What depends on where people will be is only known in due time.
 export const canFollow = (
   who: Pick<Specialist, 'kind' | 'carrying' | 'uniform' | 'supplies' | 'loot'>,
+  era: MissionJson['era'],
   before: Action[],
   action: Action,
 ): boolean => {
@@ -161,8 +162,7 @@ export const canFollow = (
   if (action === 'drop') return laden
   if (laden) return false
   if (action === 'crawl') return true
-  const { only } = ABILITIES[action]
-  if (only && only !== who.kind) return false
+  if (!hasAbility(who.kind, era, action)) return false
   if (action === 'talk' && !who.uniform && !before.includes('uniform')) return false
   if (action === 'loot' && !who.loot) return false
   const supply = supplyOf(action)

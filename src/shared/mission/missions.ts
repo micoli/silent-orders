@@ -1,4 +1,4 @@
-import { type MissionJson, missionSchema } from './schema'
+import { ERAS, type MissionJson, missionSchema } from './schema'
 
 const files = import.meta.glob<MissionJson>('./missions/*.json', { eager: true, import: 'default' })
 
@@ -6,6 +6,9 @@ const files = import.meta.glob<MissionJson>('./missions/*.json', { eager: true, 
 export const MISSIONS: MissionJson[] = Object.values(files)
   .map((file) => missionSchema.parse(file))
   .sort((a, b) => a.rank - b.rank)
+
+// An era without a mission is not shown to the players.
+export const PLAYABLE_ERAS = ERAS.filter((era) => MISSIONS.some((mission) => mission.era === era))
 
 export const missionById = (id: string): MissionJson | undefined => MISSIONS.find((mission) => mission.id === id)
 

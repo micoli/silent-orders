@@ -1,10 +1,11 @@
 import { useEffect, useEffectEvent } from 'react'
 import type { Play } from '../game/play'
-import { ABILITY_NAMES, type Ability } from '../shared/world/commands'
+import { ABILITY_NAMES, isOfEra } from '../shared/world/commands'
 import { ABILITY_KEYS, CRAWL_KEY } from './keys'
 
 const useOrDrop = (play: Play, key: string) => {
-  const [ability, ...others] = ABILITY_NAMES.filter((each) => ABILITY_KEYS[each] === key) as [Ability, ...Ability[]]
+  const [ability, ...others] = ABILITY_NAMES.filter((each) => ABILITY_KEYS[each] === key && isOfEra(each, play.mission.era))
+  if (!ability) return
   if (ability === 'carry' && play.getState().laden) play.dropBody()
   else if (others.length) play.useClosest([ability, ...others])
   else play.use(ability)

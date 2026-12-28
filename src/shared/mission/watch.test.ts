@@ -15,7 +15,7 @@ it('accepts cameras, drones and vehicles that have room', () => {
 
 it('only accepts what existed', () => {
   expect(problems({ era: '1943', cameras: [{ level: 0, x: 8, y: 8, facing: 0 }] })).toEqual(['There are no cameras in 1943'])
-  expect(problems({ drones: [{ patrol: [at(5, 5)] }] })).toEqual(['There are only drones in the 2020s'])
+  expect(problems({ drones: [{ patrol: [at(5, 5)] }] })).toEqual(['There are only drones in the 2020s and 2350'])
   expect(problems({ era: '1943', ...jeep([at(5, 12)], { model: 'pickup' }) })).toEqual(['Vehicle 1: there is no pickup in 1943'])
   expect(problems(jeep([at(5, 12)], { model: 'tractor' }))[0]).toMatch('Nobody patrols in a tractor')
 })

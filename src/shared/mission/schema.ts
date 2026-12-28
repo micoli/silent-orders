@@ -1,7 +1,9 @@
 import { z } from 'zod'
 import { ITEMS } from './catalog.ts'
 
-export const ERAS = ['1943', 'cold-war', '2020s'] as const
+export const ERAS = ['1943', 'cold-war', '2020s', '2350'] as const
+// Whose side the guards are on, in 2350 only.
+export const FACTIONS = ['alliance', 'tharsis'] as const
 export const SPECIALISTS = ['infiltrator', 'marksman', 'sapper', 'diver', 'spy', 'technician'] as const
 export const GUARDS = ['sentry', 'patroller', 'officer'] as const
 export const SURFACES = ['grass', 'dirt', 'sand', 'snow', 'road', 'concrete', 'wood', 'tile', 'carpet', 'metal', 'water'] as const
@@ -80,6 +82,7 @@ export const missionSchema = z.strictObject({
   id: z.string().regex(/^[a-z0-9-]+$/),
   name: text,
   era: z.enum(ERAS),
+  faction: z.enum(FACTIONS).optional(),
   ground: z.enum(SURFACES).default('grass'),
   light: z.enum(LIGHTS).default('day'),
   width: z.number().int().min(4).max(MAX_WIDTH),
@@ -143,6 +146,7 @@ export type MissionJson = z.infer<typeof missionSchema>
 export type ObjectiveJson = MissionJson['objectives'][number]
 export type ReferenceJson = z.infer<typeof reference>
 export type Supplies = z.infer<typeof supplies>
+export type Faction = (typeof FACTIONS)[number]
 export type LinkKind = (typeof LINKS)[number]
 export type LevelJson = MissionJson['levels'][number]
 export type ShapeJson = z.infer<typeof shape>

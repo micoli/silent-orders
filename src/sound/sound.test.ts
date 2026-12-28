@@ -16,6 +16,10 @@ describe('ambience', () => {
     expect(heardIn('container-port').calls).toContain('car')
     expect(heardIn('desert-depot')).toEqual({ calls: [], wind: true })
   })
+
+  it('has no distant cars in 2350', () => {
+    expect(ambienceOf({ era: '2350', ground: 'concrete', light: 'day', levels: [] }).calls).toEqual([])
+  })
 })
 
 describe('a crowd of sounds', () => {

@@ -165,9 +165,11 @@ const problemsOfGuards = (json: MissionJson, mission: Mission): string[] => {
   return [...patrols, ...alarms, ...(alarms.length ? [] : cutOff)]
 }
 
-const problemsOfEra = ({ era, cameras, drones, vehicles }: MissionJson): string[] => [
+const problemsOfEra = ({ era, faction, cameras, drones, vehicles }: MissionJson): string[] => [
+  ...(era === '2350' && !faction ? ['A mission of 2350 needs a faction'] : []),
+  ...(era !== '2350' && faction ? ['Only a mission of 2350 has a faction'] : []),
   ...(era === '1943' && cameras.length ? ['There are no cameras in 1943'] : []),
-  ...(era !== '2020s' && drones.length ? ['There are only drones in the 2020s'] : []),
+  ...(era !== '2020s' && era !== '2350' && drones.length ? ['There are only drones in the 2020s and 2350'] : []),
   ...vehicles.flatMap(({ model, crew }, i) => {
     const known = VEHICLES[model]
     if (!known) return [`Nobody patrols in a ${model}: choose among ${Object.keys(VEHICLES).join(', ')}`]

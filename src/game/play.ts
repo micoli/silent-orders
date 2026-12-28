@@ -932,7 +932,7 @@ export class Play {
       })),
       selected: this.selected,
       selection: this.selection,
-      abilities: (this.grouped ? [] : abilitiesOf(own))
+      abilities: (this.grouped ? [] : abilitiesOf(own, this.mission.era))
         .filter((ability) => !OCCASIONAL.includes(ability) || this.candidatesFor(ability).length)
         .map((ability) => {
           const { supply } = ABILITIES[ability]

@@ -19,7 +19,7 @@ export const ambienceOf = ({ era, ground, light, levels }: Setting): Ambience =>
     ['owl', wooded && light !== 'day'],
     ['cow', farmland],
     ['sheep', farmland],
-    ['car', ground === 'concrete' || era === '2020s'],
+    ['car', era !== '2350' && (ground === 'concrete' || era === '2020s')],
   ]
   return { calls: calls.flatMap(([name, present]) => (present ? [name] : [])), wind: ground === 'snow' || ground === 'sand' }
 }

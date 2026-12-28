@@ -2,7 +2,7 @@ import * as THREE from 'three'
 import { angleGap } from '../shared/geometry/angle'
 import type { GuardKind, MissionJson, SpecialistKind } from '../shared/mission/schema'
 import type { Body } from '../shared/world/body'
-import { inEra } from './eras'
+import { drawnEra, inEra } from './eras'
 import { Fading } from './fading'
 import { loadModel } from './models'
 import { GEAR, HIP, JOINTS, type Joint, type Motion, mix, PACE, type Pose, poseOf, postureOf, type Stance } from './pose'
@@ -25,7 +25,7 @@ const isGuard = (kind: Look): kind is GuardKind => kind === 'sentry' || kind ===
 
 export const modelOf = (kind: Look, era: MissionJson['era']) => {
   if (!isGuard(kind)) return inEra(kind, era)
-  return `${kind === 'officer' ? 'officer' : 'guard'}-${era}`
+  return `${kind === 'officer' ? 'officer' : 'guard'}-${drawnEra(era)}`
 }
 
 // How far down the joint, then half the width and half the depth.

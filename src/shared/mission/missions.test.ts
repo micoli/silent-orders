@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest'
-import { MISSIONS, numberInEra, TRAINING_YARD } from './missions'
+import { MISSIONS, numberInEra, PLAYABLE_ERAS, TRAINING_YARD } from './missions'
 import { ERAS } from './schema'
 
 it.each(ERAS)('numbers the missions of %s one after the other', (era) => {
@@ -14,12 +14,18 @@ it.each(MISSIONS)('encloses a context of two to four paragraphs in $id', ({ cont
   expect(en).toBe(fr)
 })
 
-it.each(MISSIONS.filter((mission) => mission.era !== '2020s' && mission !== TRAINING_YARD))(
+const INVENTED = ['2020s', '2350']
+
+it.each(MISSIONS.filter((mission) => !INVENTED.includes(mission.era) && mission !== TRAINING_YARD))(
   'refers to real history in $id',
   ({ references }) => {
     expect(references?.length).toBeGreaterThanOrEqual(1)
   },
 )
+
+it('offers only the eras that have a mission', () => {
+  expect(PLAYABLE_ERAS).toEqual(['1943', 'cold-war', '2020s'])
+})
 
 it('gives no number to the training yard', () => {
   expect(numberInEra(TRAINING_YARD)).toBe(0)
