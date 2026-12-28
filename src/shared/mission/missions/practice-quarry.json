@@ -12,8 +12,8 @@
   "height": 26,
   "rank": 0,
   "briefing": {
-    "fr": "Une ancienne carrière, prêtée pour apprendre. Des volontaires en combinaison de l’Alliance jouent les gardes, mais l’air qui manque, lui, ne joue pas. Prenez la clé d’exercice dans la réserve et rassemblez tout le monde dans le hangar, sans qu’on vous remarque. La coque, on n’y touche pas : la brèche s’apprend le jour où vous aurez rendu toutes les combinaisons entières.",
-    "en": "An old quarry, on loan for training. Volunteers in Alliance suits play the guards, but running out of air is no game. Take the drill key from the store room and get everyone into the hangar without being noticed. Leave the hull alone: breaching is taught once you have handed back every suit in one piece."
+    "fr": "Une ancienne carrière, prêtée pour l’entraînement. Des volontaires aux couleurs de l’Alliance jouent les gardes. Le manque d’air, lui, est bien réel. Prenez la clé d’exercice dans le bâtiment d’en face, puis réunissez tout le monde dans la zone d’extraction, si possible sans déclencher d’alarme. Surveillez les jauges d’air : dehors, courir les vide trois fois plus vite. Une borne permet de les remplir.",
+    "en": "An old quarry, on loan for training. Volunteers in Alliance colours play the guards. The lack of air is quite real. Take the drill key from the building across the way, then gather everyone in the extraction zone, ideally without setting off an alarm. Watch the air gauges: outside, running drains them three times as fast. A station refills them."
   },
   "context": {
     "fr": "Consignes affichées près du sas de la carrière, complétées au feutre par les promotions précédentes.\n\n« [Brisk, amused instructor.] Regardez votre jauge avant de regarder le paysage. Le paysage sera encore là dans une heure, pas forcément vous. Et non, courir ne fait pas respirer moins. »\n\n« Ajout d’une autre main : la sentinelle dehors s’appelle Ferdinand. Il n’entend rien, c’est le vide, pas la peine de chuchoter. »",
