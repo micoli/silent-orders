@@ -1,11 +1,25 @@
 import { distance, insidePolygon } from '../geometry/polygon'
-import { type Cut, type Mission, pointsOf, withCut, withUnlocked } from '../mission/compile'
+import {
+  airlocksOf,
+  type Cut,
+  carries,
+  compartmentAt,
+  isInVacuum,
+  type Link,
+  type Mission,
+  needsSuit,
+  pointsOf,
+  withAirlocks,
+  withBreach,
+  withCut,
+  withUnlocked,
+} from '../mission/compile'
 import type { SpecialistKind, Spot } from '../mission/schema'
 import { groundNear, isInWater, nearestFree } from '../space/path'
 import { canSee, type Eye } from '../space/sight'
-import { advance, type Body, halt, heightOf, near, sendTo, spotOf } from './body'
+import { advance, approach, type Body, halt, heightOf, inAirlock, isBoundFor, isTaken, near, sendTo, spotOf } from './body'
 import type { Ability, Command } from './commands'
-import { type Guard, guardsOf, newGuard } from './guard'
+import { type Guard, guardsOf, newGuard, zoneOf } from './guard'
 import { hear, hearSteps, startSearch, stepGuard } from './guardMind'
 import { type Loot, lootOf } from './loot'
 import { stepMachine } from './machineMind'
@@ -50,6 +64,7 @@ import {
   NOISE,
   STUN_SECONDS,
   TRAP_REACH,
+  VACUUM,
 } from './rules'
 import { chestOf, eyeOf, isLow, isUnderWater, lieBack, newSpecialist, paceOf, type Specialist, sightOf, waysOf } from './specialist'
 import { seatCrew, stepOff, type Vehicle, vehiclesOf } from './vehicle'
@@ -89,8 +104,21 @@ export interface Grenade {
   left: number
 }
 
+// Set on the target of an objective or on a hull panel.
 export interface Charge extends Spot {
-  objective: number
+  objective?: number
+  panel?: number
+  left: number
+}
+
+// A guard without a suit whose compartment was breached.
+export interface Doomed {
+  guard: number
+  left: number
+}
+
+export interface Hologram extends Spot {
+  // Seconds it still stands.
   left: number
 }
 
@@ -127,7 +155,9 @@ const newWatch = (mission: Mission) => {
 
 const newState = (mission: Mission, seed: number) => ({
   seed,
-  specialists: mission.team.map(({ specialist, start, supplies }) => newSpecialist(specialist, start, supplies)),
+  specialists: mission.team.map(({ specialist, start, supplies }) =>
+    newSpecialist(specialist, start, supplies, mission.airSupply, mission.era),
+  ),
   ...newWatch(mission),
   // One flag per objective of the mission.
   done: mission.objectives.map(() => false),
@@ -135,6 +165,14 @@ const newState = (mission: Mission, seed: number) => ({
   // By their place among the locks of the mission.
   unlocked: [] as number[],
   deadAlarms: [] as DeadAlarm[],
+  // By their place among the airlocks of the mission.
+  lockedAirlocks: [] as number[],
+  holograms: [] as Hologram[],
+  // Where a pulse just went off.
+  pulses: [] as Blast[],
+  // By their place among the panels of the mission.
+  breaches: [] as number[],
+  doomed: [] as Doomed[],
   traps: [] as Spot[],
   charges: [] as Charge[],
   grenades: [] as Grenade[],
@@ -175,6 +213,11 @@ export class World {
   cuts!: Cut[]
   unlocked!: number[]
   deadAlarms!: DeadAlarm[]
+  lockedAirlocks!: number[]
+  holograms!: Hologram[]
+  pulses!: Blast[]
+  breaches!: number[]
+  doomed!: Doomed[]
   traps!: Spot[]
   charges!: Charge[]
   grenades!: Grenade[]
@@ -199,7 +242,7 @@ export class World {
   private footstep!: number
 
   constructor(
-    // Replaced when a fence is cut or a door unlocked.
+    // Replaced when a fence is cut, a door unlocked, an airlock locked or a panel blown.
     public mission: Mission,
     seed = 1,
     saved?: WorldState,
@@ -211,7 +254,7 @@ export class World {
     this.look()
   }
 
-  // `mission` as compiled, without the fences cut and the doors unlocked since.
+  // `mission` as compiled, without the fences cut, the doors unlocked, the airlocks locked and the panels blown since.
   static restore(mission: Mission, saved: WorldState): World {
     return new World(mission, 0, structuredClone(saved))
   }
@@ -224,10 +267,17 @@ export class World {
     this.plan = state.plan ? { ...emptyPlan(), ...state.plan } : planFromPrepared(prepared)
     this.unlocked = state.unlocked ?? []
     this.deadAlarms = state.deadAlarms ?? []
+    this.breaches = state.breaches ?? []
+    this.lockedAirlocks = state.lockedAirlocks ?? []
+    this.holograms = state.holograms ?? []
+    this.pulses = state.pulses ?? []
+    this.doomed = state.doomed ?? []
     this.finds = state.finds ?? []
     for (const who of this.specialists) {
       const given = this.original.team.find(({ specialist }) => specialist === who.kind)?.supplies
-      Object.assign(who, { wet: who.wet ?? false, air: who.air ?? AIR.seconds, loot: lootOf(who.kind, given) })
+      const supply = who.supply ?? this.original.airSupply
+      const suitlessUniform = who.suitlessUniform ?? false
+      Object.assign(who, { wet: who.wet ?? false, air: who.air ?? AIR.seconds, supply, suitlessUniform, loot: lootOf(who.kind, given) })
     }
     this.vehicles = state.vehicles ?? []
     this.guards = state.guards.map((guard) => ({
@@ -238,18 +288,24 @@ export class World {
       cryIn: guard.cryIn ?? 0,
       untying: guard.untying ?? 0,
       machine: guard.machine ?? false,
+      suit: guard.suit ?? (guard.reinforcement ? !!this.original.airRooms : needsSuit(this.original, guard.patrol ?? [])),
       sweep: guard.sweep ?? 0,
+      jaded: guard.jaded ?? 0,
+      hacked: guard.hacked ?? false,
+      blind: guard.blind ?? 0,
       ride: guard.ride ?? null,
     }))
     this.sightings.clear()
     // Older saves do not tell when guards were seen.
     for (const [id, sighting] of sightings) this.sightings.set(id, { ...sighting, since: sighting.since ?? state.time })
-    if (this.openings !== openings) this.mission = this.unlocked.reduce(withUnlocked, this.cuts.reduce(withCut, this.original))
+    if (this.openings === openings) return
+    const opened = this.breaches.reduce(withBreach, this.unlocked.reduce(withUnlocked, this.cuts.reduce(withCut, this.original)))
+    this.mission = this.lockedAirlocks.length ? withAirlocks(opened, this.lockedAirlocks) : opened
   }
 
   // Tells apart two states of the map.
   private get openings(): string {
-    return JSON.stringify([this.cuts ?? [], this.unlocked ?? []])
+    return JSON.stringify([this.cuts ?? [], this.unlocked ?? [], this.breaches ?? [], this.lockedAirlocks ?? []])
   }
 
   save(): WorldState {
@@ -367,7 +423,7 @@ export class World {
   canPlan(kind: SpecialistKind, action: Command['do'], after: number | null): boolean {
     const who = this.ready(kind)
     if (!who || stepsOf(this.plan, kind).filter(isAhead).length >= MAX_STEPS) return false
-    return canFollow(who, this.actionsUntil(kind, after), action)
+    return canFollow(who, this.mission.era, this.actionsUntil(kind, after), action)
   }
 
   // Whether a specialist will be carrying a body by then.
@@ -384,7 +440,7 @@ export class World {
 
   can(kind: SpecialistKind, ability: Ability): boolean {
     const who = this.ready(kind)
-    return !!who && isAble(who, ability)
+    return !!who && isAble(this, who, ability)
   }
 
   targetsFor(kind: SpecialistKind, ability: Ability): Candidate[] {
@@ -446,6 +502,8 @@ export class World {
     this.noises = aged(this.noises, seconds, NOISE_SECONDS)
     this.blasts = aged(this.blasts, seconds, BLAST_SECONDS)
     this.finds = aged(this.finds, seconds, FOUND_SECONDS)
+    this.pulses = aged(this.pulses, seconds, BLAST_SECONDS)
+    this.holograms = this.holograms.filter((hologram) => (hologram.left -= seconds) > 0)
     this.stepPlan()
     for (const who of this.specialists) this.stepSpecialist(who, seconds)
     this.stepNoise(seconds)
@@ -457,9 +515,10 @@ export class World {
     this.settle()
   }
 
-  hurt(target: Specialist, damage: number): void {
+  // A lack of air does not interrupt what someone is doing, or they could never fill up.
+  hurt(target: Specialist, damage: number, interrupts = true): void {
     target.health = Math.max(0, target.health - damage)
-    target.worked = 0
+    if (interrupts) target.worked = 0
     if (target.health > 0 || target.condition !== 'up') return
     this.putDown(target)
     if (target.wet) Object.assign(target, groundNear(this.mission, target), { wet: false })
@@ -511,16 +570,29 @@ export class World {
     who.exposure = 0
   }
 
-  // Heard through walls, by whoever is close enough in three dimensions.
+  // Whether someone is already going through an airlock.
+  isBusy(link: Link): boolean {
+    const alive = this.specialists.filter(({ condition }) => condition !== 'dead')
+    return (
+      isTaken(link, alive) ||
+      isTaken(
+        link,
+        this.guards.filter(({ condition }) => condition === 'up'),
+      )
+    )
+  }
+
+  // Heard through walls, by whoever is close enough in three dimensions and shares the air of the source, if the mission has a vacuum.
   makeNoise(source: High, radius: number): void {
     this.noises.push({ ...spotOf(source), z: source.z, radius, age: 0 })
     for (const guard of this.guards) {
       if (guard === source || Math.hypot(distance(guard, source), guard.z - source.z) > radius) continue
+      if (!carries(this.mission, source, guard)) continue
       hear(this, guard, source)
     }
   }
 
-  ringAlarm(guard: Guard): void {
+  ringAlarm({ focus }: Pick<Guard, 'focus'>): void {
     this.alarms++
     this.alarmLeft = ALARM_SECONDS
     const { reinforcements } = this.mission
@@ -528,8 +600,48 @@ export class World {
     for (let i = 0; i < reinforcements.count; i++) {
       const called = newGuard(this.nextGuard++, 'patroller', [{ ...reinforcements.entry, wait: 0 }])
       called.reinforcement = true
+      called.suit = !!this.mission.airRooms
       this.guards.push(called)
-      startSearch(this, called, guard.focus)
+      startSearch(this, called, focus)
+    }
+  }
+
+  // Locks an airlock, or unlocks it when it already is. Whoever is inside finishes crossing.
+  toggleAirlock(airlock: number): void {
+    const isLocking = !this.lockedAirlocks.includes(airlock)
+    this.lockedAirlocks = isLocking ? [...this.lockedAirlocks, airlock] : this.lockedAirlocks.filter((each) => each !== airlock)
+    this.mission = withAirlocks(this.mission, this.lockedAirlocks)
+    const link = airlocksOf(this.mission)[airlock]!
+    if (!isLocking) return this.resumeThrough(link)
+    this.turnBack((guard) => isBoundFor(guard, link))
+    this.replan(link)
+  }
+
+  // Whether a specialist sees a guard at this very moment, which neither a memory nor a hacked camera does.
+  isWitnessed(guard: Guard): boolean {
+    if (inAirlock(guard)) return false
+    return this.specialists.some(
+      (who) => who.condition === 'up' && !inAirlock(who) && this.isInSight(eyeOf(who), guard, Number.POSITIVE_INFINITY),
+    )
+  }
+
+  private replan(airlock: Link): void {
+    for (const who of this.specialists) {
+      if (who.condition !== 'up' || !isBoundFor(who, airlock)) continue
+      const goal = who.legs.at(-1)!.to
+      halt(who)
+      // A walk with no way left fails; an ability looks for its own way again.
+      if (!this.send(who, goal) && !who.order) this.endStep(who.kind, false)
+    }
+  }
+
+  // Guards who had stopped at an airlock go on their way once it is unlocked. Those on alert look again by themselves.
+  private resumeThrough({ from, to }: Link): void {
+    for (const guard of this.guards) {
+      if (guard.machine || guard.condition !== 'up' || guard.state === 'alert' || guard.ride?.aboard) continue
+      const stand = guard.legs.at(-1)?.to ?? guard
+      if (!near(stand, from, 0.1) && !near(stand, to, 0.1)) continue
+      approach(this.mission, guard, groundNear(this.mission, guard.state === 'calm' ? guard.patrol[guard.stop]! : guard.focus))
     }
   }
 
@@ -577,7 +689,7 @@ export class World {
     const ahead = stepsOf(plan, step.kind).filter(isAhead)
     const before = ahead.slice(0, ahead.indexOf(step)).map(({ command }) => command.do)
     const { command } = step
-    if (!canFollow(who, before, command.do)) return false
+    if (!canFollow(who, this.mission.era, before, command.do)) return false
     if (command.do === 'walk') return this.canPlanWalkTo(who.kind, command.to)
     return !('target' in command) || isProspect(this, command)
   }
@@ -649,7 +761,9 @@ export class World {
     const body = this.guards.find(({ id }) => id === who.carrying)
     who.carrying = null
     if (!body) return
-    Object.assign(body, { carried: false, found: false, ...spotOf(who), z: who.z })
+    // Nothing is left inside an airlock.
+    const at = inAirlock(who) ? who.legs[0]!.to : who
+    Object.assign(body, { carried: false, found: false, ...spotOf(at), z: who.z })
   }
 
   private stepSpecialist(who: Specialist, seconds: number): void {
@@ -663,11 +777,12 @@ export class World {
     }
     who.armedFor = Math.max(0, who.armedFor - seconds)
     who.exposure = Math.max(0, who.exposure - seconds / FORGET_SECONDS)
-    const ending = who.order && pursue(this, who, who.order, seconds)
+    const ending = who.order && !inAirlock(who) ? pursue(this, who, who.order, seconds) : null
     if (ending) this.endStep(who.kind, ending === 'done')
-    const heading = advance(who, paceOf(who), seconds)
+    const heading = advance(who, paceOf(who), seconds, (link) => this.isBusy(link))
     if (heading !== null) who.facing = heading
     this.swim(who, seconds)
+    this.breathe(who, seconds)
     if (!who.legs.length) who.running = false
     const body = this.guards.find(({ id }) => id === who.carrying)
     if (body) Object.assign(body, { level: who.level, x: who.x, y: who.y, z: who.z })
@@ -683,6 +798,13 @@ export class World {
     if (who.air === 0) who.crawling = false
   }
 
+  private breathe(who: Specialist, seconds: number): void {
+    if (who.waiting || inAirlock(who) || !isInVacuum(this.mission, who)) return
+    const rate = (who.running && who.moving ? VACUUM.running : 1) * (who.kind === 'diver' ? VACUUM.diver : 1)
+    who.supply = Math.max(0, who.supply - rate * seconds)
+    if (!who.supply && who.condition === 'up') this.hurt(who, VACUUM.harm * seconds, false)
+  }
+
   private stepDevices(seconds: number): void {
     this.traps = this.traps.filter((trap) => {
       const guard = this.guards.find(
@@ -696,18 +818,68 @@ export class World {
       if (grenade.left <= 0) this.explode(grenade.to, GRENADE, true)
     }
     this.grenades = this.grenades.filter(({ left }) => left > 0)
+    // Before the charges, so that whoever one of them dooms gets all of their time.
+    this.stepDoomed(seconds)
     for (const charge of this.charges) {
       charge.left -= seconds
       if (charge.left > 0) continue
-      this.done[charge.objective] = true
+      if (charge.panel !== undefined) {
+        this.breach(charge.panel)
+        continue
+      }
+      this.done[charge.objective!] = true
       this.explode(charge, CHARGE, false)
     }
     this.charges = this.charges.filter(({ left }) => left > 0)
   }
 
+  private stepDoomed(seconds: number): void {
+    for (const doomed of this.doomed) {
+      doomed.left -= seconds
+      if (doomed.left > 0) continue
+      const guard = this.guards.find(({ id }) => id === doomed.guard)
+      if (guard && guard.condition !== 'dead') this.fell(guard, 'dead')
+    }
+    this.doomed = this.doomed.filter(({ left }) => left > 0)
+  }
+
+  // Blows a panel open: its compartment, if it still has air, loses it for good.
+  private breach(panel: number): void {
+    const { inside, compartment } = this.mission.panels[panel]!
+    // Heard while there is still air to carry it.
+    this.explode(inside, CHARGE, false)
+    const isLost = (spot: Spot) => compartmentAt(this.mission, spot) === compartment
+    const hadAir = isLost(inside)
+    const isAlarmed = hadAir && this.mission.alarms.some((at, i) => isLost(at) && !this.deadAlarms.some(({ alarm }) => alarm === i))
+    const exposed = this.guards.filter(
+      // Whoever is in an airlock counts for the side they are heading to.
+      (guard) => !guard.machine && !guard.suit && guard.condition !== 'dead' && isLost(inAirlock(guard) ? guard.legs[0]!.to : guard),
+    )
+    if (hadAir) this.doomed.push(...exposed.map(({ id }) => ({ guard: id, left: VACUUM.venting })))
+    this.breaches.push(panel)
+    this.mission = withBreach(this.mission, panel)
+    // A way planned while there was air may now lead someone without a suit out.
+    this.turnBack((guard) => !guard.suit)
+    if (isAlarmed) this.ringAlarm({ focus: inside })
+  }
+
+  // Looks again for the way of the guards whose own no longer holds.
+  private turnBack(isAffected: (guard: Guard) => boolean): void {
+    for (const guard of this.guards) {
+      if (guard.machine || !guard.legs.length || !isAffected(guard)) continue
+      const goal = guard.legs.at(-1)!.to
+      halt(guard)
+      if (sendTo(this.mission, guard, goal, { suit: guard.suit })) continue
+      // Or they would ring from the airlock an alarm they can no longer reach.
+      guard.errand = null
+      approach(this.mission, guard, goal)
+    }
+  }
+
   private explode(at: Spot, { radius, damage }: { radius: number; damage: number }, sheltered: boolean): void {
     const centre = { ...spotOf(at), z: heightOf(at.level) }
     const isHit = (body: Body, low: boolean) =>
+      !inAirlock(body) &&
       Math.hypot(distance(body, at), body.z - centre.z) <= radius &&
       (!sheltered || canSee(this.mission, { ...centre, z: centre.z + CHEST.crawling }, chestOf(body, low)))
     this.blasts.push({ ...centre, radius, age: 0 })
@@ -721,7 +893,7 @@ export class World {
     if (this.footstep > 0) return
     this.footstep = FOOTSTEP_SECONDS
     for (const who of this.specialists) {
-      if (who.running && who.moving && !who.wet) this.makeNoise(who, NOISE.run)
+      if (who.running && who.moving && !who.wet && !inAirlock(who)) this.makeNoise(who, NOISE.run)
       hearSteps(this, who)
     }
   }
@@ -732,10 +904,20 @@ export class World {
 
   // The team shares what each of its members sees, all around them.
   private look(): void {
-    const eyes = this.specialists.filter(({ condition }) => condition === 'up').map((who) => ({ ...eyeOf(who), range: sightOf(who) }))
+    const eyes = this.specialists
+      .filter((who) => who.condition === 'up' && !inAirlock(who))
+      .map((who) => ({ ...eyeOf(who), range: sightOf(who) }))
+    const cameras = this.guards.filter(({ hacked, condition, blind }) => hacked && condition === 'up' && blind <= 0)
     for (const guard of this.guards) {
       const known = this.sightings.get(guard.id)
-      const seen = guard.carried || eyes.some((eye) => this.isInSight(eye, guard, known ? Number.POSITIVE_INFINITY : eye.range))
+      if (inAirlock(guard)) {
+        if (known) known.visible = false
+        continue
+      }
+      const seen =
+        guard.carried ||
+        eyes.some((eye) => this.isInSight(eye, guard, known ? Number.POSITIVE_INFINITY : eye.range)) ||
+        cameras.some((camera) => camera !== guard && zoneOf(this.mission, camera, guard, guard.condition !== 'up') !== null)
       if (!seen && !known) continue
       const since = seen ? this.time : known!.since
       const lost = this.time - since - FOLLOW_SECONDS

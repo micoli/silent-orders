@@ -1,10 +1,10 @@
 import { z } from 'zod'
-import { SPECIALISTS, type SpecialistKind } from '../mission/schema'
-import { ARM_REACH, DROWN_REACH, RIFLE, type SUPPLIES, TAKE_REACH } from './rules'
+import { type MissionJson, SPECIALISTS, type SpecialistKind } from '../mission/schema'
+import { ARM_REACH, DROWN_REACH, HACK, HOLOGRAM, PULSE, REFILL_SECONDS, RIFLE, type SUPPLIES, TAKE_REACH } from './rules'
 
 const spot = z.strictObject({ level: z.number().int().min(0).max(2), x: z.number().min(0).max(80), y: z.number().min(0).max(80) })
 
-export const ABILITY_NAMES = ['knife', 'stun', 'tie', 'gag', 'carry', 'shoot', 'take', 'loot', 'heal', 'revive', 'uniform', 'talk', 'stone', 'cut', 'trap', 'charge', 'grenade', 'snipe', 'disable', 'drown'] as const // biome-ignore format: a list
+export const ABILITY_NAMES = ['knife', 'stun', 'tie', 'gag', 'carry', 'shoot', 'take', 'loot', 'heal', 'revive', 'uniform', 'talk', 'stone', 'cut', 'trap', 'charge', 'grenade', 'snipe', 'disable', 'drown', 'refill', 'railgun', 'pulse', 'hologram', 'hack'] as const // biome-ignore format: a list
 export type Ability = (typeof ABILITY_NAMES)[number]
 
 const targetSchema = z.union([
@@ -13,6 +13,9 @@ const targetSchema = z.union([
   z.strictObject({ objective: z.number().int().min(0) }),
   z.strictObject({ alarm: z.number().int().min(0) }),
   z.strictObject({ lock: z.number().int().min(0) }),
+  z.strictObject({ airlock: z.number().int().min(0) }),
+  z.strictObject({ station: z.number().int().min(0) }),
+  z.strictObject({ panel: z.number().int().min(0) }),
   z.strictObject({ at: spot }),
 ])
 export type Target = z.infer<typeof targetSchema>
@@ -30,7 +33,9 @@ export type Use = Extract<Command, { target: Target }>
 export interface AbilityRule {
   // The only specialist who has it, absent when all do.
   only?: SpecialistKind
-  on: 'guard' | 'teammate' | 'objective' | 'device' | 'fence' | 'ground'
+  // Absent when all eras have it.
+  eras?: MissionJson['era'][]
+  on: 'guard' | 'teammate' | 'objective' | 'device' | 'station' | 'fence' | 'ground'
   reach: number
   // Done from afar, as long as nothing stands in between.
   far?: boolean
@@ -43,6 +48,8 @@ export interface AbilityRule {
   confirm?: boolean
 }
 
+const BEFORE_2350: MissionJson['era'][] = ['1943', 'cold-war', '2020s']
+
 export const ABILITIES: Record<Ability, AbilityRule> = {
   knife: { only: 'infiltrator', on: 'guard', reach: ARM_REACH, upright: true, seconds: 0, confirm: true },
   stun: { only: 'infiltrator', on: 'guard', reach: ARM_REACH, upright: true, seconds: 0 },
@@ -51,20 +58,48 @@ export const ABILITIES: Record<Ability, AbilityRule> = {
   carry: { only: 'infiltrator', on: 'guard', reach: ARM_REACH, upright: true, seconds: 0 },
   uniform: { only: 'spy', on: 'guard', reach: ARM_REACH, seconds: 2 },
   talk: { only: 'spy', on: 'guard', reach: 1.6, upright: true, seconds: Number.POSITIVE_INFINITY },
-  stone: { only: 'spy', on: 'ground', reach: 10, far: true, seconds: 0 },
+  stone: { only: 'spy', eras: BEFORE_2350, on: 'ground', reach: 10, far: true, seconds: 0 },
   cut: { only: 'sapper', on: 'fence', reach: ARM_REACH, seconds: 3 },
   trap: { only: 'sapper', on: 'ground', reach: ARM_REACH, seconds: 2, supply: 'traps' },
   charge: { only: 'sapper', on: 'objective', reach: ARM_REACH, seconds: 3, confirm: true },
-  grenade: { only: 'sapper', on: 'ground', reach: 8, far: true, seconds: 0.3, supply: 'grenades', confirm: true },
-  snipe: { only: 'marksman', on: 'guard', reach: RIFLE.reach, far: true, seconds: 1.5, supply: 'cartridges', confirm: true },
-  disable: { only: 'technician', on: 'device', reach: ARM_REACH, seconds: 3 },
+  grenade: { only: 'sapper', eras: BEFORE_2350, on: 'ground', reach: 8, far: true, seconds: 0.3, supply: 'grenades', confirm: true },
+  snipe: {
+    only: 'marksman',
+    eras: BEFORE_2350,
+    on: 'guard',
+    reach: RIFLE.reach,
+    far: true,
+    seconds: 1.5,
+    supply: 'cartridges',
+    confirm: true,
+  },
+  disable: { only: 'technician', eras: BEFORE_2350, on: 'device', reach: ARM_REACH, seconds: 3 },
   drown: { only: 'diver', on: 'guard', reach: DROWN_REACH, seconds: 0.5, confirm: true },
   shoot: { on: 'guard', reach: 8, far: true, seconds: 0.4, supply: 'bullets', confirm: true },
   take: { on: 'objective', reach: TAKE_REACH, seconds: 0.5 },
   loot: { on: 'guard', reach: ARM_REACH, seconds: 2 },
   heal: { on: 'teammate', reach: ARM_REACH, seconds: 2, supply: 'medkits' },
   revive: { on: 'teammate', reach: ARM_REACH, seconds: 4 },
+  refill: { eras: ['2350'], on: 'station', reach: ARM_REACH, seconds: REFILL_SECONDS },
+  railgun: {
+    only: 'marksman',
+    eras: ['2350'],
+    on: 'guard',
+    reach: RIFLE.reach,
+    far: true,
+    seconds: 1.5,
+    supply: 'cartridges',
+    confirm: true,
+  },
+  pulse: { only: 'sapper', eras: ['2350'], on: 'ground', reach: PULSE.reach, far: true, seconds: 0.3, supply: 'grenades' },
+  hologram: { only: 'spy', eras: ['2350'], on: 'ground', reach: HOLOGRAM.reach, far: true, seconds: 0 },
+  hack: { only: 'technician', eras: ['2350'], on: 'device', reach: HACK.reach, far: true, seconds: 3 },
 }
 
-export const abilitiesOf = (kind: SpecialistKind): Ability[] =>
-  (Object.keys(ABILITIES) as Ability[]).filter((ability) => (ABILITIES[ability].only ?? kind) === kind)
+export const isOfEra = (ability: Ability, era: MissionJson['era']): boolean => ABILITIES[ability].eras?.includes(era) ?? true
+
+export const hasAbility = (kind: SpecialistKind, era: MissionJson['era'], ability: Ability): boolean =>
+  (ABILITIES[ability].only ?? kind) === kind && isOfEra(ability, era)
+
+export const abilitiesOf = (kind: SpecialistKind, era: MissionJson['era']): Ability[] =>
+  (Object.keys(ABILITIES) as Ability[]).filter((ability) => hasAbility(kind, era, ability))

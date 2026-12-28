@@ -1,10 +1,16 @@
 import * as THREE from 'three'
 import { distance, type Point, withoutConvex } from '../shared/geometry/polygon'
-import type { Segment } from '../shared/geometry/segment'
+import { distanceToSegment, lerp, type Segment, withoutOpenings } from '../shared/geometry/segment'
 import { LEVEL_HEIGHT, type Level, type Link, type Mission, pointsOf, STAIRS_HALF, WALL_HALF } from '../shared/mission/compile'
 import type { SurfaceKind } from '../shared/mission/schema'
+import type { World } from '../shared/world/world'
+import { createAirlocks } from './airlocks'
+import { boundsBreached, breachedRooms, chill } from './coldRooms'
 import { inEra } from './eras'
+import { HULL_COLOUR, hullCladding, outerFaces } from './hullWall'
 import { extended, isLoose, landMaterial, reachesBorder } from './land'
+import { loadModel, meshesOf } from './models'
+import { isOrbital, spaceMaterial } from './orbit'
 import { createProps, type Placed } from './props'
 import { surfaceMaterial } from './surfaces'
 import { isWatchtower } from './watchtower'
@@ -21,6 +27,8 @@ const COLOURS = {
   restricted: 0xc8402e,
   ivy: 0x3f7a45,
   ivyLight: 0x5d9a55,
+  coldWall: 0x54627c,
+  coldFloor: 0x08142e,
 }
 const SLAB = 0.16
 // Walls of the level in view are cut low, so that they hide nobody behind them.
@@ -33,6 +41,7 @@ const shapeOf = (points: Point[]) => new THREE.Shape(points.map(({ x, y }) => ne
 
 const materialOf = (look: number | SurfaceKind | THREE.Material) => {
   if (typeof look === 'number') return material(look)
+  if (look === 'space') return spaceMaterial()
   return typeof look === 'string' ? surfaceMaterial(look) : look
 }
 
@@ -81,7 +90,9 @@ const boundsOf = (points: Point[]): Point[] => {
 }
 
 const outdoorSurface = (points: Point[], kind: SurfaceKind, lift: number, mission: Mission) => {
-  if (!isLoose(kind) && !reachesBorder(points, mission)) return slab(points, kind, lift)
+  // Neither open space nor a deck in orbit goes on past the map: stars do.
+  const stops = kind === 'space' || isOrbital(mission)
+  if (stops || (!isLoose(kind) && !reachesBorder(points, mission))) return slab(points, kind, lift)
   const outline = extended(points, mission)
   const mesh = slab(boundsOf(outline), landMaterial(kind, mission, outline), lift)
   mesh.userData.blended = true
@@ -175,7 +186,8 @@ const stairs = ({ from, to }: Link) => {
   return group
 }
 
-const LINK_MESHES = { ladder, stairs, climb: climbable }
+// An airlock is drawn apart, since it changes during a mission.
+const LINK_MESHES = { ladder, stairs, climb: climbable, airlock: () => new THREE.Group() }
 
 const DOOR_HEIGHT = 1.1
 
@@ -208,21 +220,119 @@ const doorsOf = (mission: Mission, { index, barriers }: Level) =>
       ),
     )
 
-// What changes during a mission: fences are cut and doors unlocked.
-const openablesOf = (mission: Mission, level: Level) => {
-  const { barriers } = level
+// The panels and airlocks take the place of the wall they stand in.
+const OPENING_HALF = 0.65
+const PANEL_STRETCH = 2
+
+const airlockOpenings = ({ links }: Mission, { index }: Level): Segment[] =>
+  links
+    .filter(({ kind, from }) => kind === 'airlock' && from.level === index)
+    .map(({ from, to }) => {
+      const middle = lerp(from, to, 0.5)
+      const length = distance(from, to)
+      const across = { x: ((to.y - from.y) / length) * OPENING_HALF, y: ((from.x - to.x) / length) * OPENING_HALF }
+      return { a: { x: middle.x + across.x, y: middle.y + across.y }, b: { x: middle.x - across.x, y: middle.y - across.y } }
+    })
+
+// A drawing loaded into a group at once, its front turned inwards and its width that of the opening.
+const panelModel = (name: string, { opening, inside }: Mission['panels'][number], onLoad: (copy: THREE.Object3D) => void) => {
   const group = new THREE.Group()
-  for (const door of doorsOf(mission, level)) group.add(door)
-  for (const barrier of barriers) if (barrier.kind === 'fence') group.add(fenceAlong(barrier))
+  const { a, b } = opening
+  const middle = lerp(a, b, 0.5)
+  group.position.set(middle.x, 0, middle.y)
+  group.rotation.y = Math.atan2(inside.x - middle.x, inside.y - middle.y)
+  void loadModel(name).then((model) => {
+    const copy = model.clone(true)
+    copy.scale.x = distance(a, b) / PANEL_STRETCH
+    for (const mesh of meshesOf(copy)) {
+      mesh.material = (mesh.material as THREE.Material).clone()
+      mesh.castShadow = true
+      mesh.receiveShadow = true
+      mesh.userData.casts = true
+      mesh.userData.shared = true
+    }
+    group.add(copy)
+    onLoad(copy)
+  })
   return group
 }
+
+// Whole, it is one unit high and stretched like a wall; blown, it keeps its own height.
+const panelsOf = (mission: Mission, { index, barriers }: Level, onLoad: () => void) =>
+  mission.panels
+    .filter(({ level }) => level === index)
+    .map((panel) => {
+      const middle = lerp(panel.opening.a, panel.opening.b, 0.5)
+      const isWhole = barriers.some((barrier) => barrier.kind === 'wall' && distanceToSegment(barrier, middle) < 0.05)
+      if (!isWhole) return { top: null, mesh: panelModel('hull-panel-broken', panel, onLoad) }
+      // Centred on its height, as walls are.
+      const centred = (copy: THREE.Object3D) => {
+        copy.position.y = -0.5
+        onLoad()
+      }
+      return { top: LEVEL_HEIGHT, mesh: panelModel('hull-panel', panel, centred) }
+    })
+
+// What changes during a mission: fences are cut, doors unlocked, panels blown and rooms left without air.
+const openablesOf = (mission: Mission, level: Level, onLoad: () => void) => {
+  const { barriers } = level
+  const group = new THREE.Group()
+  const cold = breachedRooms(mission, level.index)
+  const panels = panelsOf(mission, level, onLoad)
+  const openings = [...mission.panels.filter((panel) => panel.level === level.index).map(({ opening }) => opening), ...airlockOpenings(mission, level)] // biome-ignore format: a list
+  const walls: { top: number; mesh: THREE.Object3D }[] = barriers
+    .filter(({ kind }) => kind === 'wall')
+    .flatMap((wall) => (openings.length ? withoutOpenings(wall, openings).map((segment) => ({ ...wall, ...segment })) : [wall]))
+    .map((wall) => {
+      const faces =
+        mission.era === '2350'
+          ? outerFaces(
+              level.rooms.map(({ points }) => points),
+              wall,
+            )
+          : []
+      const plain = faces.length ? HULL_COLOUR : COLOURS.wall
+      const color = boundsBreached(cold, lerp(wall.a, wall.b, 0.5)) ? COLOURS.coldWall : plain
+      const mesh = boxAlong(wall, wall.top, WALL_HALF, color)
+      if (faces.length) mesh.add(...hullCladding(wall, faces))
+      return { top: wall.top, mesh }
+    })
+  for (const { top, mesh } of panels) {
+    if (top === null) group.add(mesh)
+    else walls.push({ top, mesh })
+  }
+  for (const door of doorsOf(mission, level)) group.add(door)
+  for (const barrier of barriers) if (barrier.kind === 'fence') group.add(fenceAlong(barrier))
+  for (const { mesh } of walls) group.add(mesh)
+  group.traverse((object) => {
+    object.userData.casts = object.castShadow
+  })
+  // A dark veil over the floor of each room without air, which `view` shows or hides rather than fades.
+  const veils = cold.map(({ points }) => {
+    const veil = slab(points, new THREE.MeshBasicMaterial({ color: COLOURS.coldFloor, transparent: true, opacity: 0.5, depthWrite: false }), 0.042) // biome-ignore format: a call
+    veil.userData.blended = true
+    return veil
+  })
+  if (veils.length) group.add(...veils)
+  return { group, walls, veils, cold }
+}
+
+const release = (group: THREE.Group) =>
+  group.traverse((object) => {
+    if (!(object instanceof THREE.Mesh)) return
+    // The geometry of a model is shared with the other copies.
+    if (!object.userData.shared) object.geometry.dispose()
+    ;(object.material as THREE.Material).dispose()
+  })
 
 export interface LevelMesh {
   group: THREE.Group
   // Shows the level as seen while `viewed` is the level in view.
   view: (viewed: number) => void
-  // Shows the fences and the doors as they are now that some were cut or unlocked.
-  refence?: (level: Level) => void
+  // Shows the fences, doors, panels and rooms as they are now that some were cut, unlocked or blown.
+  refence?: (level: Level, mission: Mission) => void
+  // Shows what changes while the mission is otherwise the same: who is in the airlocks, and whether they are locked.
+  update?: (world: World) => void
 }
 
 export const fade = (group: THREE.Group, opacity: number) =>
@@ -260,39 +370,49 @@ export const createLevelMesh = (level: Level, mission: Mission): LevelMesh => {
   }
   for (const zone of mission.restricted) if (zone.level === level.index) group.add(outline(zone.points, COLOURS.restricted))
 
-  const walls = level.barriers
-    .filter(({ kind }) => kind === 'wall')
-    .map((wall) => ({ top: wall.top, mesh: boxAlong(wall, wall.top, WALL_HALF, COLOURS.wall) }))
-  for (const { mesh } of walls) group.add(mesh)
-  let openables = openablesOf(mission, level)
-  group.add(openables)
+  let opacity = 1
+  // What arrives late is faded like the rest.
+  const catchUp = () => fade(group, opacity)
+  let openables = openablesOf(mission, level, catchUp)
+  group.add(openables.group)
   for (const link of mission.links) {
     if (link.from.level === level.index) group.add(LINK_MESHES[link.kind](link))
   }
   group.traverse((object) => {
     object.userData.casts = object.castShadow
   })
-  let opacity = 1
+  const airlocks = createAirlocks(mission, level.index, catchUp)
+  group.add(airlocks.group)
   const alarms: Placed[] = mission.alarms
     .filter((alarm) => alarm.level === level.index)
     .map(({ x, y }) => ({ model: 'alarm', x, y, turn: 0 }))
   const furniture = level.furniture.map((piece) => ({ ...piece, model: inEra(piece.model, mission.era) }))
-  void createProps([...furniture, ...alarms]).then((props) => {
+  const stations: Placed[] = mission.airStations
+    .filter((station) => station.level === level.index)
+    .map(({ x, y }) => ({ model: 'air-station', x, y, turn: 0 }))
+  let props: THREE.Group | null = null
+  void createProps([...furniture, ...alarms, ...stations]).then((made) => {
+    props = made
+    if (mission.airRooms) chill(props, openables.cold)
     fade(props, opacity)
     group.add(props)
   })
 
   return {
     group,
-    refence: (cut) => {
-      group.remove(openables)
-      openables = openablesOf(mission, cut)
-      group.add(openables)
+    refence: (cut, now) => {
+      group.remove(openables.group)
+      release(openables.group)
+      openables = openablesOf(now, cut, catchUp)
+      group.add(openables.group)
+      if (props && now.airRooms) chill(props, openables.cold)
     },
+    update: mission.links.some(({ kind }) => kind === 'airlock') ? airlocks.update : undefined,
     view: (viewed) => {
       opacity = level.index > viewed ? 0.16 : 1
       fade(group, opacity)
-      for (const { top, mesh } of walls) {
+      for (const veil of openables.veils) veil.visible = level.index <= viewed
+      for (const { top, mesh } of openables.walls) {
         // Just short of the floor above, which would otherwise show their tops.
         const height = level.index < viewed ? top - 0.02 : Math.min(top, CUT_HEIGHT)
         mesh.scale.y = height

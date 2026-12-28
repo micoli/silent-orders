@@ -2,11 +2,12 @@ import { language } from '../i18n/texts'
 import { countStarted, countWon } from '../monitoring/missionMetrics'
 import { angleGap } from '../shared/geometry/angle'
 import { distance, type Point } from '../shared/geometry/polygon'
-import { compile, type Mission } from '../shared/mission/compile'
+import { compile, isInSpace, isInVacuum, type Mission, sameSide } from '../shared/mission/compile'
 import { withoutIntonation } from '../shared/mission/intonation'
+import { missionById } from '../shared/mission/missions'
 import type { MissionJson, SpecialistKind, Spot } from '../shared/mission/schema'
 import { spreadAround } from '../shared/space/spread'
-import { type Body, heightOf } from '../shared/world/body'
+import { type Body, heightOf, near } from '../shared/world/body'
 import { ABILITIES, type Ability, abilitiesOf, type Command, type Target, type Use } from '../shared/world/commands'
 import type { Guard } from '../shared/world/guard'
 import type { Loot } from '../shared/world/loot'
@@ -18,6 +19,7 @@ import type { Specialist, Uniform } from '../shared/world/specialist'
 import type { Outcome, World } from '../shared/world/world'
 import type { Situation } from '../sound/catalog'
 import { Soundscape } from '../sound/soundscape'
+import { type AirCost, airCostOf, airSpent, legsTo, walkerOf } from './air'
 import type { Driver } from './driver'
 import { listenGestures } from './gestures'
 import { Intro, placeOf, type ShotSubject, shotsOf } from './intro'
@@ -27,7 +29,7 @@ import { keepMedals } from './medalBox'
 import { heightsOf, type ShownStep } from './planMarks'
 import { PlanRoutes } from './planRoutes'
 import { kept, toggled } from './selection'
-import { Stage } from './stage'
+import { type Scene, Stage } from './stage'
 
 const SELECT_REACH = { touch: 26, mouse: 16 }
 const AIM_REACH = { touch: 64, mouse: 34 }
@@ -39,10 +41,12 @@ const NOTICE_SECONDS = 2.5
 // Alone, time slows down while choosing a target.
 const AIM_PACE = 0.3
 // Shown only when there is someone or something to use them on.
-const OCCASIONAL: Ability[] = ['tie', 'gag', 'take', 'loot', 'heal', 'revive', 'drown']
+const OCCASIONAL: Ability[] = ['tie', 'gag', 'take', 'loot', 'heal', 'revive', 'drown', 'refill']
 
 // The pointer is not worked out at each frame, since it may look for a way.
 const POINTER_PERIOD = 0.1
+// How long the cost asked for by a long press stays.
+const PEEK_SECONDS = 4
 
 // How fast the view goes to what a lesson shows, per second.
 const GLIDE = 3
@@ -50,7 +54,7 @@ const GLIDE = 3
 export type Cursor = 'default' | 'pointer' | 'crosshair' | 'not-allowed'
 
 export type Notice =
-  'unreachable' | 'noTarget' | 'missed' | 'gone' | 'planFull' | 'notYours' | 'saved' | 'savesFull' | 'notSaved' | 'loaded'
+  'unreachable' | 'noTarget' | 'missed' | 'gone' | 'planFull' | 'notYours' | 'saved' | 'savesFull' | 'notSaved' | 'loaded' | 'shortAir'
 
 export interface PlanState {
   // `on` is what a step aims at, null when that is only a place.
@@ -87,9 +91,17 @@ export interface PlayState {
     downLeft: number
     crawling: boolean
     wet: boolean
+    // Whether they are swimming in open space rather than in water.
+    adrift: boolean
     air: number
+    // The share of their air supply left, null when there is air everywhere.
+    supply: number | null
+    // Whether they are in the vacuum.
+    outside: boolean
     carrying: boolean
     uniform: Uniform | null
+    // Whether that uniform comes with a suit.
+    suited: boolean
     exposure: number
     waiting: boolean
     planned: Command['do'] | null
@@ -172,17 +184,24 @@ export class Play {
   // The step the last tap prepared, which a second one makes a run.
   private lastTapped: number[] = []
   private readonly routes = new PlanRoutes()
+  // The spot a long press asks the cost of.
+  private peeked: { at: Spot; until: number } | null = null
+  private air: { at: number; goal: AirCost | null; peek: Scene['peek'] } = { at: -Infinity, goal: null, peek: null }
   private paused: boolean
   private started: boolean
   private notice: { text: Notice; until: number } | null = null
   private clock = 0
   private state: PlayState
 
+  // A draft leaves no medal and counts in no statistics.
+  private readonly published: boolean
+
   constructor(
     readonly json: MissionJson,
     driver?: Driver,
     introduced = false,
   ) {
+    this.published = !!missionById(json.id)
     this.mission = compile(json)
     this.driver = driver ?? new LocalDriver(this.mission)
     this.guide = this.driver instanceof LessonDriver ? this.driver : null
@@ -218,7 +237,7 @@ export class Play {
     if (this.intro) this.intro.still = matchMedia('(prefers-reduced-motion: reduce)').matches
     const release = listenGestures(canvas, {
       tap: (at, touch, double, adding) => this.tap(at, touch ? 'touch' : 'mouse', double, adding),
-      hold: (at) => this.watch(at),
+      hold: (at) => this.hold(at),
       hover: (at) => {
         this.hovered = at
         this.cursor.at = -Infinity
@@ -279,7 +298,7 @@ export class Play {
   }
 
   resume(): void {
-    if (!this.started) countStarted(this.json)
+    if (!this.started && this.published) countStarted(this.json)
     this.started = true
     this.paused = false
     this.refresh()
@@ -486,6 +505,8 @@ export class Play {
       .filter((ability) => this.canUse(ability))
       .map((ability) => ({ ability, gap: gapOf(ability) }))
       .filter(({ gap }) => Number.isFinite(gap))
+      // An item in reach is taken before a station is used.
+      .map(({ ability, gap }) => ({ ability, gap: ability === 'take' && gap <= ABILITIES.take.reach ? -1 : gap }))
       .sort((a, b) => a.gap - b.gap)
       .map(({ ability }) => ability)
     const armed = abilities.find((ability) => ability === this.armed)
@@ -633,6 +654,14 @@ export class Play {
     return this.planning ? this.world.prospectsFor(ability) : this.world.targetsFor(this.current.kind, ability)
   }
 
+  // A station never runs out, so its button waits for one to be in reach, except while planning.
+  private isOffered(ability: Ability): boolean {
+    const candidates = this.candidatesFor(ability)
+    if (ability !== 'refill' || this.planning) return candidates.length > 0
+    const { mission } = this.world
+    return candidates.some((at) => near(this.standing, at, ABILITIES.refill.reach) && sameSide(mission, this.standing, at))
+  }
+
   private reply(situation: Situation): void {
     this.soundscape?.reply(this.world, this.current.kind, situation)
   }
@@ -673,8 +702,14 @@ export class Play {
       this.hasten()
       return this.refresh()
     }
-    if (this.walk(this.throughLink(spot), double)) this.notice = null
-    else this.say(this.isPlanFull() ? 'planFull' : 'unreachable')
+    this.peeked = null
+    const to = this.throughLink(spot)
+    // Asked before the order, which moves where a plan has got to.
+    const short = this.isShortOfAir(to, double)
+    this.air.at = -Infinity
+    if (!this.walk(to, double)) this.say(this.isPlanFull() ? 'planFull' : 'unreachable')
+    else if (short) this.say('shortAir')
+    else this.notice = null
     this.disarm()
     this.refresh()
   }
@@ -758,13 +793,70 @@ export class Play {
     return room && this.world.canPlanWalkTo(kind, to)
   }
 
-  private watch(at: Point): void {
-    if (!this.stage) return
+  // A long press on a guard shows their cone alone; elsewhere, the air a walk there would cost.
+  private hold(at: Point): void {
+    this.peeked = null
+    if (this.watch(at) || !this.mission.airRooms || this.armed !== null || !this.takesOrders) return
+    const spot = this.walkSpotAt(at)
+    if (!spot) return
+    this.peeked = { at: spot, until: this.clock + PEEK_SECONDS }
+    this.air.at = -Infinity
+  }
+
+  // Returns whether there was a guard there.
+  private watch(at: Point): boolean {
+    if (!this.stage) return false
     const guards = this.world.guards
       .filter(({ id, condition }) => condition === 'up' && this.world.sightings.get(id)?.visible)
       .map((body) => ({ id: body.id, body }))
     const guard = this.closest(at, guards, AIM_REACH.touch)
     this.watched = !guard || guard.id === this.watched ? null : guard.id
+    return !!guard
+  }
+
+  private walkSpotAt(at: Point): Spot | null {
+    if (!this.canWalkAt(at)) return null
+    const spot = this.stage!.spotAt(at, this.viewed)
+    return spot && this.throughLink(spot)
+  }
+
+  // Looked for now and then, as for the pointer, and only in a mission with a vacuum.
+  private breathing(): { goal: AirCost | null; peek: Scene['peek'] } {
+    if (!this.mission.airRooms || this.clock - this.air.at < POINTER_PERIOD) return this.air
+    this.air = { at: this.clock, goal: this.goalAir(), peek: this.peekAir() }
+    return this.air
+  }
+
+  // What is left of the way under way, found again as guests are only told where it ends.
+  private goalAir(): AirCost | null {
+    const who = this.current
+    const last = who.legs.at(-1)
+    if (!last || who.condition !== 'up') return null
+    const [first] = who.legs
+    const from = who.climbed > 0 && first!.link ? first!.to : who
+    const legs = legsTo(this.world.mission, who, from, last.to)
+    return airCostOf(this.world.mission, airSpent(this.world.mission, from, legs, who), who.supply)
+  }
+
+  private peekAir(): Scene['peek'] {
+    if (this.peeked && this.clock >= this.peeked.until) this.peeked = null
+    const hovering = this.hovered && this.armed === null && this.takesOrders && !this.mateAt(this.hovered, SELECT_REACH.mouse)
+    const at = this.peeked?.at ?? (hovering ? this.walkSpotAt(this.hovered!) : null)
+    return at && { at, walk: this.costOfWalk(at, false), run: this.costOfWalk(at, true) }
+  }
+
+  // What a walk of the selected specialist to a spot would cost, from where they stand or will stand by then.
+  private costOfWalk(to: Spot, running: boolean, who = this.current): AirCost | null {
+    const { mission } = this.world
+    if (!mission.airRooms) return null
+    const planned = this.planning ? this.routes.airAfter(this.world, who.kind, this.chosen) : who
+    const from = this.planning ? this.routes.standingAfter(this.world, who.kind, this.chosen) : who
+    const walker = walkerOf({ kind: who.kind, crawling: planned.crawling, carrying: who.carrying }, running)
+    return airCostOf(mission, airSpent(mission, from, legsTo(mission, who, from, to), walker), planned.supply)
+  }
+
+  private isShortOfAir(to: Spot, running: boolean): boolean {
+    return this.selection.some((index) => this.costOfWalk(to, running, this.world.specialists[index]!)?.tone === 'short')
   }
 
   private closest<T extends { body: Spot & { z: number } }>(at: Point, among: T[], reach: number): T | undefined {
@@ -825,6 +917,8 @@ export class Play {
         planned: this.planned(),
         range: this.armed !== null && ABILITIES[this.armed].far ? { reach: ABILITIES[this.armed].reach, from: this.standing } : null,
         selection: this.selection,
+        goalAir: this.breathing().goal,
+        peek: this.breathing().peek,
         viewed: this.viewed,
         sightShown: this.sightShown,
         time: this.clock,
@@ -904,8 +998,9 @@ export class Play {
     return { x, y, z: heightOf(level) }
   }
 
-  private hasCone({ id, condition }: Guard): boolean {
-    if (condition !== 'up' || !this.world.sightings.get(id)?.visible) return false
+  private hasCone({ id, condition, hacked, blind }: Guard): boolean {
+    // A hacked or blinded machine is no danger.
+    if (condition !== 'up' || hacked || blind > 0 || !this.world.sightings.get(id)?.visible) return false
     return this.watched === null ? this.conesShown : id === this.watched
   }
 
@@ -914,26 +1009,34 @@ export class Play {
     const { specialists, outcome, played, alerts, alarms, alarmLeft, sealed, killed, stunned, saves } = world
     const { kind: own, supplies } = this.current
     return {
-      team: specialists.map(({ kind, level, condition, health, downLeft, crawling, wet, air, carrying, uniform, exposure, waiting }) => ({
-        kind,
-        level,
-        condition,
-        health,
-        downLeft: Math.ceil(downLeft),
-        crawling,
-        wet,
-        air: Math.round(air * 10) / 10,
-        carrying: carrying !== null,
-        uniform,
-        waiting,
-        exposure: Math.round(exposure * 10) / 10,
-        planned: stepsOf(world.plan, kind).find(isAhead)?.command.do ?? null,
-        mine: this.driver.owns(kind),
-      })),
+      team: specialists.map((who) => {
+        const { kind, level, condition, health, downLeft, crawling, wet, air, carrying, uniform, suitlessUniform, exposure, waiting } = who
+        return {
+          kind,
+          level,
+          condition,
+          health,
+          downLeft: Math.ceil(downLeft),
+          crawling,
+          wet,
+          adrift: wet && isInSpace(world.mission, who),
+          air: Math.round(air * 10) / 10,
+          // Rounded up, so that none left is only said when there is none.
+          supply: world.mission.airRooms ? Math.ceil((who.supply / world.mission.airSupply) * 100 - 1e-6) / 100 : null,
+          outside: isInVacuum(world.mission, who),
+          carrying: carrying !== null,
+          uniform,
+          suited: !!uniform && !suitlessUniform,
+          waiting,
+          exposure: Math.round(exposure * 10) / 10,
+          planned: stepsOf(world.plan, kind).find(isAhead)?.command.do ?? null,
+          mine: this.driver.owns(kind),
+        }
+      }),
       selected: this.selected,
       selection: this.selection,
-      abilities: (this.grouped ? [] : abilitiesOf(own))
-        .filter((ability) => !OCCASIONAL.includes(ability) || this.candidatesFor(ability).length)
+      abilities: (this.grouped ? [] : abilitiesOf(own, this.mission.era))
+        .filter((ability) => !OCCASIONAL.includes(ability) || this.isOffered(ability))
         .map((ability) => {
           const { supply } = ABILITIES[ability]
           return { ability, able: this.driver.owns(own) && this.canUse(ability), left: supply ? supplies[supply] : null }
@@ -1000,7 +1103,7 @@ export class Play {
     if (this.retargeting && this.chosenStep?.state !== 'ready') this.disarm()
     const next = this.describe()
     if (JSON.stringify(next) === JSON.stringify(this.state)) return
-    if (!this.guide && !this.driver.replayed && next.outcome === 'won' && this.state.outcome !== 'won') {
+    if (this.published && !this.guide && !this.driver.replayed && next.outcome === 'won' && this.state.outcome !== 'won') {
       keepMedals(this.mission.id, next.summary!.medals)
       // The host counts a shared game, once for all its players.
       if (!this.driver.shared) countWon(this.json)

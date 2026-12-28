@@ -33,6 +33,7 @@ const instancesOf = async (model: string, places: Placed[], shade: Shade): Promi
     instances.castShadow = true
     instances.receiveShadow = true
     instances.userData.casts = true
+    instances.userData.places = places
     return instances
   })
 }

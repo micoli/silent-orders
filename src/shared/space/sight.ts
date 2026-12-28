@@ -1,6 +1,6 @@
 import { insideAny, type Point } from '../geometry/polygon'
-import { lerp, meetingAt } from '../geometry/segment'
-import type { Mission } from '../mission/compile'
+import { distanceToSegment, edgesOf, lerp, meetingAt } from '../geometry/segment'
+import { compartmentAt, isIndoors, LEVEL_HEIGHT, type Mission } from '../mission/compile'
 
 export interface Eye extends Point {
   // Height above the lowest level.
@@ -9,14 +9,15 @@ export interface Eye extends Point {
 
 const EPSILON = 1e-6
 
+const goesThroughSlab = ({ slabs }: Mission, from: Eye, to: Eye): boolean =>
+  slabs.some(({ z, polygons }) => (from.z - z) * (to.z - z) < 0 && insideAny(polygons, lerp(from, to, (z - from.z) / (to.z - from.z))))
+
 // Exact in three dimensions: a wall stops the ray only where the ray passes below its top, and a floor only where the ray goes through it.
-export const canSee = ({ levels, slabs }: Mission, from: Eye, to: Eye, range = Number.POSITIVE_INFINITY): boolean => {
+export const canSee = (mission: Mission, from: Eye, to: Eye, range = Number.POSITIVE_INFINITY): boolean => {
+  const { levels } = mission
   if (Math.hypot(to.x - from.x, to.y - from.y) > range) return false
+  if (goesThroughSlab(mission, from, to)) return false
   const rise = to.z - from.z
-  for (const { z, polygons } of slabs) {
-    if ((from.z - z) * (to.z - z) >= 0) continue
-    if (insideAny(polygons, lerp(from, to, (z - from.z) / rise))) return false
-  }
   const ray = { a: from, b: to }
   const [low, high] = [Math.min(from.z, to.z), Math.max(from.z, to.z)]
   const [left, right] = [Math.min(from.x, to.x), Math.max(from.x, to.x)]
@@ -34,4 +35,40 @@ export const canSee = ({ levels, slabs }: Mission, from: Eye, to: Eye, range = N
     }
   }
   return true
+}
+
+// Where a shot passes from one room, or from the outside, to the next, as shares of its length.
+const crossingsOf = ({ levels, airRooms }: Mission, from: Eye, to: Eye): number[] => {
+  const ray = { a: from, b: to }
+  const edges = airRooms!.flatMap(({ points }) => edgesOf(points))
+  const walls = edges.map((edge) => meetingAt(ray, edge))
+  const floors = levels.map(({ base }) => (base - from.z) / (to.z - from.z))
+  const shares = [...walls, ...floors].filter((t): t is number => t !== null && t > EPSILON && t < 1 - EPSILON)
+  return [0, ...shares.sort((a, b) => a - b), 1]
+}
+
+// Whether a railgun gets from one place to another: through walls and furniture, never through a floor or a hull.
+export const canPierce = (mission: Mission, from: Eye, to: Eye): boolean => {
+  if (goesThroughSlab(mission, from, to)) return false
+  if (!mission.airRooms) return true
+  const spotAt = (t: number) => {
+    const level = Math.floor((from.z + (to.z - from.z) * t) / LEVEL_HEIGHT)
+    return { level: Math.max(0, Math.min(mission.levels.length - 1, level)), ...lerp(from, to, t) }
+  }
+  const compartment = compartmentAt(mission, spotAt(0))
+  const shares = crossingsOf(mission, from, to)
+  let indoors = isIndoors(mission, spotAt(0))
+  return shares.slice(1).every((end, i) => {
+    if (end - shares[i]! < EPSILON) return true
+    const spot = spotAt((shares[i]! + end) / 2)
+    if (compartmentAt(mission, spot) !== compartment) return false
+    const wasIndoors = indoors
+    indoors = isIndoors(mission, spot)
+    // The walls of a room that lost its air are still a hull, save where it was blown open.
+    const at = spotAt(shares[i]!)
+    return (
+      indoors === wasIndoors ||
+      !mission.levels[at.level]!.barriers.some((barrier) => barrier.kind === 'wall' && distanceToSegment(barrier, at) < EPSILON * 100)
+    )
+  })
 }

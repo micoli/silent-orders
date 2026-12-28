@@ -78,7 +78,21 @@ const buildRotor = (context: AudioContext, out: AudioNode): void => {
   band.connect(out)
 }
 
-const BUILDERS = { wind: buildWind, siren: buildSiren, engine: buildEngine, rotor: buildRotor }
+// Air pushed through ducts, over the hum of a fan.
+const buildVent = (context: AudioContext, out: AudioNode): void => {
+  const source = noiseOf(context)
+  const duct = filterOf(context, 'lowpass', 500, 0.7)
+  source.connect(duct).connect(out)
+  source.start()
+  const fan = context.createOscillator()
+  const level = context.createGain()
+  fan.frequency.value = 98
+  level.gain.value = 0.15
+  fan.connect(level).connect(out)
+  fan.start()
+}
+
+const BUILDERS = { wind: buildWind, siren: buildSiren, engine: buildEngine, rotor: buildRotor, vent: buildVent }
 export type DroneName = keyof typeof BUILDERS
 
 // The sounds that go on without a seam, which no compressed file does in every browser.

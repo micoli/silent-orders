@@ -1,7 +1,7 @@
 import { medalsWon } from '../game/medalBox'
 import { texts } from '../i18n/texts'
-import { MISSIONS } from '../shared/mission/missions'
-import { ERAS, type MissionJson } from '../shared/mission/schema'
+import { MISSIONS, PLAYABLE_ERAS } from '../shared/mission/missions'
+import type { MissionJson } from '../shared/mission/schema'
 
 interface Props {
   era: MissionJson['era']
@@ -13,7 +13,7 @@ interface Props {
 
 export const EraTabs = ({ era, onChange, unfinished = false, onUnfinished }: Props) => (
   <nav className="eras">
-    {ERAS.map((each) => {
+    {PLAYABLE_ERAS.map((each) => {
       const missions = MISSIONS.filter((mission) => mission.era === each)
       const won = missions.filter(({ id }) => medalsWon(id)).length
       return (

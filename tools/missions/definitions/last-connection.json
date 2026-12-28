@@ -1,0 +1,73 @@
+{
+  "id": "last-connection",
+  "name": { "fr": "La dernière correspondance", "en": "The last connection" },
+  "era": "2350",
+  "faction": "alliance",
+  "airless": true,
+  "ground": "deck",
+  "light": "night",
+  "width": 56,
+  "height": 30,
+  "briefing": {
+    "fr": "Un courrier en transit porte le plan d’un accrochage à la frontière, et il dort à la douane. La relève arrive par le sas du poste de garde, et l’alarme fait venir le reste par le même chemin. Une porte verrouillée n’a pas d’opinion.",
+    "en": "A courier in transit is carrying the plan for a border clash, and sleeps at customs. The relief comes through the guard post airlock, and an alarm brings everyone else the same way. A locked door has no opinion."
+  },
+  "context": {
+    "fr": "Annonces enregistrées à la station de transit Halte Sept, service de nuit.\n\n« Les voyageurs en provenance de la Terre sont priés de ne pas s’attacher à leurs bagages, la douane s’en charge. La correspondance de quatre heures est retardée sine die. »\n\n« Il est rappelé au personnel de relève que le sas du poste de garde ne doit pas rester ouvert. Il est aussi rappelé qu’il ne s’agit pas d’une suggestion, contrairement à la dernière fois. »",
+    "en": "Announcements recorded at the Halt Seven transit station, night shift.\n\n“Passengers arriving from Earth are asked not to grow attached to their luggage, customs will see to it. The four o’clock connection is delayed indefinitely.”\n\n“Relief staff are reminded that the guard post airlock is not to be left open. They are also reminded that this is not a suggestion, unlike last time.”"
+  },
+  "team": [
+    { "specialist": "technician", "start": { "level": 0, "x": 4, "y": 14 } },
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 4, "y": 17 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "type": "hall", "name": "arrivals", "shape": { "x": 2, "y": 10, "width": 10, "height": 12 } },
+        { "type": "modern", "name": "customs", "shape": { "x": 24, "y": 4, "width": 16, "height": 14 } },
+        { "type": "barracks", "name": "guard post", "shape": { "x": 40, "y": 4, "width": 12, "height": 14 } }
+      ],
+      "surfaces": [{ "kind": "space", "shape": { "x": 0, "y": 26, "width": 56, "height": 4 } }],
+      "furniture": [
+        { "model": "shuttle", "x": 8, "y": 3.5, "turn": 1 },
+        { "model": "container", "x": 18, "y": 11, "turn": 1 },
+        { "model": "crate-stack", "x": 17, "y": 20 },
+        { "model": "forklift", "x": 22, "y": 22, "turn": 1 },
+        { "model": "metal-shelf", "x": 31, "y": 10, "turn": 1 },
+        { "model": "metal-shelf", "x": 34, "y": 13 },
+        { "model": "desk", "x": 34, "y": 6 }
+      ],
+      "scatter": [{ "model": "crate", "count": 8 }, { "model": "barrels", "count": 4 }, { "model": "pallet", "count": 4 }]
+    }
+  ],
+  "links": [
+    { "kind": "airlock", "from": { "level": 0, "x": 11, "y": 15 }, "to": { "level": 0, "x": 13, "y": 15 } },
+    { "kind": "airlock", "from": { "level": 0, "x": 23, "y": 9 }, "to": { "level": 0, "x": 25, "y": 9 } },
+    { "kind": "airlock", "from": { "level": 0, "x": 39, "y": 15 }, "to": { "level": 0, "x": 41, "y": 15 } }
+  ],
+  "guards": [
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 16, "y": 6, "wait": 5 }, { "level": 0, "x": 16, "y": 24, "wait": 5 }] },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 28, "y": 6, "wait": 7, "facing": 0 }, { "level": 0, "x": 28, "y": 15, "wait": 5, "facing": 0 }]
+    },
+    {
+      "kind": "patroller",
+      "followers": 1,
+      "patrol": [{ "level": 0, "x": 43, "y": 15, "wait": 1 }, { "level": 0, "x": 34, "y": 10, "wait": 45, "facing": 270 }]
+    }
+  ],
+  "cameras": [{ "level": 0, "x": 23.6, "y": 7, "facing": 180, "sweep": 80 }],
+  "alarms": [{ "level": 0, "x": 37, "y": 5.5 }],
+  "reinforcements": { "entry": { "level": 0, "x": 49, "y": 13 }, "count": 3 },
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "La mallette du courrier", "en": "The courier’s briefcase" },
+      "item": "briefcase",
+      "at": { "level": 0, "x": 34, "y": 6 }
+    }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 2.5, "y": 11, "width": 6, "height": 6 } },
+  "walkthrough": [{ "who": "technician", "hack": { "airlock": 2 } }, { "who": "infiltrator", "take": 0 }]
+}

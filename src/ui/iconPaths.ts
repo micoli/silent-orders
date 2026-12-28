@@ -1,3 +1,4 @@
+import type { MissionJson } from '../shared/mission/schema'
 import type { Ability } from '../shared/world/commands'
 import type { Medal } from '../shared/world/medals'
 
@@ -36,7 +37,14 @@ type Tool =
   | 'file'
   | 'restart'
   | 'leave'
+  | 'airLow'
+  | 'airOut'
+  | 'dragOut'
 export type IconName = Ability | Medal | Tool
+
+// Open space has no water: the diver of 2350 drags out through a hatch.
+export const abilityIcon = <Name extends IconName>(name: Name, era: MissionJson['era']): Name | 'dragOut' =>
+  name === 'drown' && era === '2350' ? 'dragOut' : name
 
 // Strokes on a 24 by 24 grid.
 export const ICON_PATHS: Record<IconName, string> = {
@@ -54,6 +62,7 @@ export const ICON_PATHS: Record<IconName, string> = {
   heal: 'M3.500 8h17v11.500h-17zM9 8V4.500h6V8M12 11v5.500M9.200 13.700h5.600',
   revive:
     'M12 20.500S3.500 15.500 3.500 9.500A4.300 4.300 0 0 1 12 7.500a4.300 4.300 0 0 1 8.500 2c0 6-8.500 11-8.500 11zM6 12h3.500L11 9l2 5.500 1.500-2.500H18',
+  refill: 'M7 10a3.500 3.500 0 0 1 7 0v11H7zM10.500 6.500V4M8 4h5M18.500 9v6M15.500 12h6',
   uniform: 'M8.500 3.500L12 7l3.500-3.500L21 7.500l-2 4.500-2-1v9.500H7V11l-2 1-2-4.500zM12 7v13.500M14.300 13h1.500',
   talk: 'M3.500 4.500h17v11.500H11l-5 4.500V16H3.500zM8 8.500h8M8 12h5',
   stone: 'M4 16l2.500-6.500L12 6l5.500 2.500 2.500 6-3 4H7.500zM8 12.500l4-2.500 4.500 3',
@@ -66,6 +75,14 @@ export const ICON_PATHS: Record<IconName, string> = {
   snipe: `${circle(12, 7, 4.5)}M12 1v3.500M12 9.500V13M6 7h3.500M14.500 7H18M2.500 17.500H15l2-1.500h4.500M2.500 17.500v3.500h4l2-3.500`,
   disable: 'M13 2.500L6.500 12H11l-1 7 6.500-9.500H12zM3 3.500l18 17',
   drown: `${circle(12, 6, 2.5)}M12 8.500V13M8 5.500L5.500 9M16 5.500L18.500 9M2.500 15c2-2 4-2 6.300 0s4.300 2 6.400 0 4.300-2 6.300 0M2.500 19.500c2-2 4-2 6.300 0s4.300 2 6.400 0 4.300-2 6.300 0`,
+  dragOut: `M15 3h6v18h-6${circle(10, 6, 2.3)}M10 9l1.500 6 5.500 1M10.500 11.500L6 10M9 19H3M6 16l-3 3 3 3`,
+  railgun:
+    'M2.500 8.500h14M2.500 15h14M2.500 8.500V18h4l2-3M6.500 8.500V15M10 8.500V15M13.500 8.500V15M17.500 11.750h4.500M19 8.500l2 1.500M19 15l2-1.500',
+  pulse: `${circle(12, 12, 2.5)}M8 8a5.700 5.700 0 0 0 0 8M16 8a5.700 5.700 0 0 1 0 8M4.800 4.800a10.200 10.200 0 0 0 0 14.400M19.200 4.800a10.200 10.200 0 0 1 0 14.400`,
+  hologram: `${circle(12, 6, 2.5)}M8.500 13.500a3.500 3.500 0 0 1 7 0M4 16l3 5h10l3-5M8 17h2M11 17h2M14 17h2`,
+  hack: 'M6 6h12v12H6zM9 6V3M15 6V3M9 21v-3M15 21v-3M6 9H3M6 15H3M21 9h-3M21 15h-3M9.500 10l2 2-2 2M13 14.500h2',
+  airLow: 'M12 3.500L22 20.500H2zM12 9.500v5M12 17.500v.010',
+  airOut: `${circle(12, 12, 8.5)}M6 6l12 12`,
   save: 'M4 4h13l3 3v13H4zM8 4v5h7V4M7.500 20v-7h9v7',
   load: 'M4 4v6h6M4.500 10a8 8 0 1 1 .5 5.500M12 8v4.500l3 2',
   rotateLeft: `${CUBE}M21 9.500C19.500 2 4.500 2 3 8.500M2 4.500l1 4.300 4-1.800`,

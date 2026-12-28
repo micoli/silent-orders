@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import type { Model } from '../shared/mission/catalog'
+import { MODEL_NAMES, type Model } from '../shared/mission/catalog'
 
 interface Props {
   groups: readonly Model['group'][]
@@ -20,7 +20,12 @@ export const ModelPicker = ({ groups, catalog, value, onChange }: Props) => {
           <div key={group}>
             <h4>{group}</h4>
             {names.map((name) => (
-              <button key={name} className={name === value ? 'on' : ''} onClick={() => onChange(name)}>
+              <button
+                key={name}
+                className={name === value ? 'on' : ''}
+                title={MODEL_NAMES[name] && `${MODEL_NAMES[name].fr} · ${MODEL_NAMES[name].en}`}
+                onClick={() => onChange(name)}
+              >
                 {name}
               </button>
             ))}

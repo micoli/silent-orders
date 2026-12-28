@@ -1,17 +1,15 @@
 import { writeFileSync } from 'node:fs'
 import { formatMission } from '../../../src/shared/mission/format.ts'
-import { watchersOf, watchNames } from '../../../src/shared/mission/watch.ts'
+import { watchNames } from '../../../src/shared/mission/watch.ts'
 import { buildMission, tweaked } from '../author.mjs'
 import { DEFINITIONS, fileOf, readJson, tidy } from '../game.mjs'
-import { blamedOf, gentleTweaks, originalNames } from './tweaks.mjs'
+import { blamedOf, exitsOf, gentleTweaks, neededOf, originalNames } from './tweaks.mjs'
 
 const SECONDS = Number(process.env.SECONDS ?? 200)
 const GENTLE_ROUNDS = 4
 const ROUGH_ROUNDS = 5
 const MILDER = [0, 0.3, 0.6]
 const SEEDS = [1, 2]
-const EXIT = 4.5
-const GUARD_STEPS = ['stun', 'knife', 'uniform', 'hide', 'snipe', 'drown']
 
 const attempt = async (pool, id, tweak) => {
   let score = 0
@@ -28,13 +26,6 @@ const attempt = async (pool, id, tweak) => {
   }
   console.log(`${id} ${JSON.stringify(tweak)}: ${texts.join(', ')}`)
   return { tweak, score, diagnosis, ok: score === 100 * SEEDS.length }
-}
-
-const exitsOf = ({ width, height, team }) => {
-  const corners = [[1, 1], [width - 5.5, 1], [1, height - 5.5], [width - 5.5, height - 5.5]] // biome-ignore format: a table
-  return corners
-    .filter(([x, y]) => team.every(({ start }) => Math.hypot(start.x - x - 2, start.y - y - 2) > 9))
-    .map(([x, y]) => ({ level: 0, shape: { x, y, width: EXIT, height: EXIT } }))
 }
 
 // How watched the way that was lost is once changed, without playing. Null when the mission no longer holds together.
@@ -54,17 +45,11 @@ const mostHopeful = (game, definition, tweaks, failure) => {
   return [...new Set(MILDER.map((share) => better[Math.floor(better.length * share)]))].filter(Boolean)
 }
 
-// The guards the walkthrough counts on, which cannot be left out.
-const guardsNeeded = (definition) => {
-  const owners = watchersOf(definition)
-  return definition.walkthrough.flatMap((step) => GUARD_STEPS.filter((kind) => kind in step).map((kind) => owners[step[kind]]))
-}
-
 // Looks for the smallest change that lets the simulated player win twice, and writes it in the definition.
 // Returns it, or null when nothing was found.
 export const tuneDefinition = async (game, pool, id) => {
   const definition = readJson(fileOf(DEFINITIONS, id))
-  const needed = guardsNeeded(definition)
+  const needed = neededOf(definition)
   let best = await attempt(pool, id, {})
   const closest = async (tweaks) =>
     (await Promise.all(tweaks.map((tweak) => attempt(pool, id, tweak)))).sort((a, b) => b.score - a.score)[0]

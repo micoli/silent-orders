@@ -38,3 +38,12 @@
     display: none;
   }
 }
+/* Four eras on a phone, upright or lying down: two on a line, or nearly. */
+@media (max-width: 480px), (max-height: 480px) {
+  .eras:has(> button:nth-child(4):not(.unfinished)) {
+    column-gap: 12px;
+  }
+  .eras:has(> button:nth-child(4):not(.unfinished)) button {
+    font-size: 17px;
+  }
+}

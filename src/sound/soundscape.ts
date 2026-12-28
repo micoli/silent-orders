@@ -1,15 +1,25 @@
 import { distance } from '../shared/geometry/polygon'
-import type { Mission } from '../shared/mission/compile'
+import { compartmentAt, type Mission } from '../shared/mission/compile'
 import type { SpecialistKind } from '../shared/mission/schema'
 import { heightOf } from '../shared/world/body'
 import type { Guard } from '../shared/world/guard'
 import { ALARM_SECONDS } from '../shared/world/rules'
 import type { World } from '../shared/world/world'
 import { ambienceOf } from './ambience'
-import { type EffectName, type GuardSituation, guardTalkOf, replyOf, type Situation, SOUNDS, type SoundName } from './catalog'
+import {
+  EFFECTS_OF_2350,
+  type EffectName,
+  type GuardSituation,
+  guardTalkOf,
+  replyOf,
+  type Situation,
+  SOUNDS,
+  type SoundName,
+} from './catalog'
 import { type Cue, Cues, type Place } from './cues'
 import { EARSHOT, isHeard } from './earshot'
 import { GuardTalkPace } from './guardTalkPace'
+import { isMuffled, spotAt } from './muffling'
 import { ReplyPace } from './replies'
 import { soundSettings } from './settings'
 import { type Ear, type Speaker, speaker } from './speaker'
@@ -37,6 +47,7 @@ const HUMS: Partial<Record<string, { name: EffectName; seconds: number; reach: n
   radio: { name: 'radio', seconds: 3.2, reach: 9 },
 }
 const MOST_HUMS = 2
+const VENT_LEVEL = 0.025
 // How loud the closest engine or rotor is, and how far it carries.
 const ENGINE = { level: 0.14, reach: 18 }
 const ROTOR = { level: 0.05, reach: 14 }
@@ -60,11 +71,15 @@ export class Soundscape {
   private silent = true
   private prepared = false
   private broken = false
+  // What is looked at, and the walls as they now are, to tell what is muffled.
+  private listener: Place = { x: 0, y: 0, z: 0 }
+  private walls: Mission
 
   constructor(
     private readonly mission: Mission,
     private readonly out: Speaker = speaker,
   ) {
+    this.walls = mission
     this.calls = new SurroundingCalls(out, ambienceOf(mission))
     this.hums = mission.levels.flatMap(({ index, furniture }) =>
       furniture.flatMap(({ model, x, y }) => {
@@ -82,6 +97,8 @@ export class Soundscape {
     const cues = this.cues.read(world)
     this.prepared ||= this.out.prepare(this.needed())
     this.out.listen(ear)
+    this.listener = centre
+    this.walls = world.mission
     const over = world.outcome !== 'playing'
     if (paused || over) this.hush()
     for (const cue of cues) if (!hurried || !isStep(cue)) this.play(cue, world, owns)
@@ -92,6 +109,7 @@ export class Soundscape {
     this.ring(world.alarmLeft)
     this.hum(seconds, centre)
     this.run(world, centre)
+    this.breathe()
     this.chat(world, seconds)
   }
 
@@ -129,7 +147,7 @@ export class Soundscape {
     const speaking = ['guard', ...this.mission.team.map(({ specialist }) => specialist)]
     return [...SOUNDS]
       .filter(([name, { channel }]) => {
-        if (channel === 'effects') return true
+        if (channel === 'effects') return this.mission.era === '2350' || !EFFECTS_OF_2350.has(name)
         return channel === 'ambience' ? calls.some((call) => call === name) : speaking.some((who) => name.startsWith(who))
       })
       .map(([name]) => name)
@@ -142,7 +160,10 @@ export class Soundscape {
   }
 
   private play(cue: Cue, world: World, owns: Moment['owns']): void {
-    if (cue.kind === 'sound') return void this.out.play(cue.name, cue.at, isStep(cue) ? 1 + (Math.random() - 0.5) * STEP_SPREAD : 1)
+    if (cue.kind === 'sound') {
+      const rate = isStep(cue) ? 1 + (Math.random() - 0.5) * STEP_SPREAD : 1
+      return void this.out.play(cue.name, cue.at, rate, !cue.direct && !!cue.at && this.isMuffled(cue.at))
+    }
     if (cue.kind === 'cry') return this.cry(cue.guard, cue.at)
     if (cue.kind === 'talk') return this.talk(cue.guard, cue.situation, cue.at)
     if (cue.situation === 'done' && !owns(cue.who)) return
@@ -161,7 +182,8 @@ export class Soundscape {
 
   private speak(guard: number, situation: GuardSituation, at: Place): void {
     this.stopTalk.get(guard)?.()
-    const stop = this.out.play(guardTalkOf(guard, situation), { ...at, z: at.z + 1.5 }, GUARD_PITCHES[guard % GUARD_PITCHES.length])
+    const pitch = GUARD_PITCHES[guard % GUARD_PITCHES.length]
+    const stop = this.out.play(guardTalkOf(guard, situation), { ...at, z: at.z + 1.5 }, pitch, this.isMuffled(at))
     if (stop) this.stopTalk.set(guard, stop)
   }
 
@@ -176,6 +198,16 @@ export class Soundscape {
     this.untilChatter = chatterRest()
     const guard = entertained ?? talkers[Math.floor(Math.random() * talkers.length)]
     if (guard) this.talk(guard.id, 'chatter', guard)
+  }
+
+  private isMuffled(source: Place): boolean {
+    return isMuffled(this.walls, source, this.listener)
+  }
+
+  // Ventilation, over a compartment that still has air.
+  private breathe(): void {
+    if (!this.walls.airRooms) return
+    this.out.setDrone('vent', compartmentAt(this.walls, spotAt(this.listener)) === null ? 0 : VENT_LEVEL)
   }
 
   private ring(left: number): void {
@@ -200,7 +232,7 @@ export class Soundscape {
     for (const { hum } of close) {
       if (hum.left > 0) continue
       hum.left = hum.seconds
-      this.out.play(hum.name, hum.at)
+      this.out.play(hum.name, hum.at, 1, this.isMuffled(hum.at))
     }
   }
 }

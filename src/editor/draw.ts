@@ -21,10 +21,13 @@ export const SURFACE_COLORS: Record<string, string> = {
   tile: '#cdd0ca',
   carpet: '#8e504c',
   metal: '#8f959b',
+  regolith: '#a9765a',
+  deck: '#6e7884',
   water: '#4f86a6',
+  space: '#141a2b',
 }
 export const SPECIALIST_COLORS: Record<string, string> = { infiltrator: '#2f6b46', marksman: '#6b6a2f', sapper: '#c46a28', diver: '#28527a', spy: '#5c3d28', technician: '#2f6f9a' } // biome-ignore format: a list
-const GROUP_COLORS: Record<string, string> = { containers: '#a0733f', office: '#8d6a9a', military: '#5f6b3a', vehicles: '#46566b', industry: '#99702f', outdoors: '#3f7a45' } // biome-ignore format: a list
+const GROUP_COLORS: Record<string, string> = { containers: '#a0733f', office: '#8d6a9a', military: '#5f6b3a', vehicles: '#46566b', industry: '#99702f', outdoors: '#3f7a45', space: '#3f7f8f' } // biome-ignore format: a list
 
 export interface Picture {
   json: MissionJson
@@ -37,7 +40,7 @@ export interface Picture {
   heat: Float32Array | null
 }
 
-const LINK_COLORS: Record<string, string> = { stairs: '#d9a441', ladder: '#b5651d', climb: '#3f9a45' }
+const LINK_COLORS: Record<string, string> = { stairs: '#d9a441', ladder: '#b5651d', climb: '#3f9a45', airlock: '#2a9d9d' }
 
 type Pen = CanvasRenderingContext2D
 
@@ -143,7 +146,12 @@ const PAINT: Record<ListName, (pen: Pen, element: Element, points: Point[], leve
   },
   links: (pen, { kind, from }, points, level) => {
     line(pen, points, LINK_COLORS[kind]!, kind === 'stairs' ? 0.7 : 0.35, kind === 'stairs' ? [0.2, 0.08] : [0.1, 0.1])
-    label(pen, from.level === level ? '▲' : '▼', middle(points), 0.5)
+    label(pen, kind === 'airlock' ? '◎' : from.level === level ? '▲' : '▼', middle(points), 0.5)
+  },
+  panels: (pen, _, points) => line(pen, points, '#ff8a1e', 0.34, [0.45, 0.15]),
+  airStations: (pen, _, [at]) => {
+    dot(pen, at!, 0.4, '#35c4e0')
+    label(pen, 'O₂', at!, 0.4)
   },
   alarms: (pen, _, [at]) => {
     dot(pen, at!, 0.35, '#e0301e')
@@ -174,7 +182,15 @@ const PAINT: Record<ListName, (pen: Pen, element: Element, points: Point[], leve
   drones: (pen, { patrol }, _, level, selected) => drawPatrol(pen, patrol, MACHINE_COLOR, 'D', level, selected),
   cameras: (pen, camera) => drawCamera(pen, camera),
 }
-const ORDER: ListName[] = ['floors', 'surfaces', 'rooms', 'extraction', 'restricted', 'links', 'furniture', 'fences', 'walls', 'doors', 'reinforcements', 'alarms', 'objectives', 'vehicles', 'drones', 'cameras', 'guards', 'team'] // biome-ignore format: a list
+const ORDER: ListName[] = ['floors', 'surfaces', 'rooms', 'extraction', 'restricted', 'links', 'furniture', 'fences', 'walls', 'doors', 'panels', 'reinforcements', 'airStations', 'alarms', 'objectives', 'vehicles', 'drones', 'cameras', 'guards', 'team'] // biome-ignore format: a list
+
+// Rooms of the same colour share their air; the smallest ones are painted last, over the rooms around them.
+const drawCompartments = (pen: Pen, mission: Mission, level: number) => {
+  for (const room of [...(mission.airRooms ?? [])].reverse()) {
+    if (room.level !== level || room.compartment === null) continue
+    area(pen, room.points, `hsla(${(room.compartment * 137) % 360}, 75%, 55%, 0.3)`)
+  }
+}
 
 const drawGrid = (pen: Pen, { json: { width, height }, view }: Picture) => {
   pen.lineWidth = 1 / view.zoom
@@ -245,6 +261,7 @@ export const draw = (canvas: HTMLCanvasElement, picture: Picture): void => {
       PAINT[list](pen, element, pointsIn(list, element), level, selections.some((each) => same(each, { list, index }))) // biome-ignore format: a call
     })
   }
+  if (mission) drawCompartments(pen, mission, level)
   drawGrid(pen, picture)
   if (heat) drawHeat(pen, heat, json.width)
   if (mission) for (const guard of guards) drawWatch(pen, mission, guard, level)

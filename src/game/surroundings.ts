@@ -4,6 +4,7 @@ import type { Mission } from '../shared/mission/compile'
 import type { SurfaceKind } from '../shared/mission/schema'
 import { extended, landMaterial, MARGIN } from './land'
 import { slab } from './levelMesh'
+import { createStars, isOrbital } from './orbit'
 import { createProps, type Placed } from './props'
 import { chance, isWild } from './variation'
 
@@ -12,6 +13,7 @@ const WILD = { from: 3.6, to: 11, step: 3, share: 0.45 }
 
 // What grows around a map which has nothing of its own.
 const GROWING: Partial<Record<SurfaceKind, string[]>> = {
+  regolith: ['crater', 'rock', 'crater', 'rock'],
   grass: ['tree', 'tree', 'bush'],
   snow: ['snowy-pine', 'snowy-pine', 'rock'],
   sand: ['rock'],
@@ -24,7 +26,8 @@ export const wildlandOf = (mission: Mission): Placed[] => {
   const growing = GROWING[mission.ground]
   if (!growing) return []
   const { surfaces, furniture } = mission.levels[0]!
-  const own = furniture.map(({ model }) => model).filter(isWild)
+  // Nothing planted under a dome grows on the regolith around it.
+  const own = mission.ground === 'regolith' ? [] : furniture.map(({ model }) => model).filter(isWild)
   const models = own.length ? own : growing
   const crossed = surfaces.map(({ points }) => extended(points, mission))
   const places: Placed[] = []
@@ -53,8 +56,9 @@ const landAround = (mission: Mission) => {
   return mesh
 }
 
-// The land around the map, fading into the dark, where nobody goes.
+// The land around the map, fading into the dark, where nobody goes; in orbit, the stars.
 export const createSurroundings = (mission: Mission): THREE.Group => {
+  if (isOrbital(mission)) return new THREE.Group().add(createStars(mission))
   const group = new THREE.Group().add(landAround(mission))
   void createProps(wildlandOf(mission), (place) => 0.5 * (1 - outsideOf(mission, place) / MARGIN)).then((props) => {
     for (const mesh of props.children) mesh.castShadow = false

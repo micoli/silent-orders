@@ -265,6 +265,36 @@
   height: 100%;
   background: #7fc8ff;
 }
+/* The air left for the vacuum, over the health and clear of the name. */
+.supply {
+  position: absolute;
+  inset: auto 0 4px;
+  height: 4px;
+  background: #000a;
+}
+.supply span {
+  display: block;
+  height: 100%;
+  background: #f2eee2;
+}
+.supply.low span {
+  background: #ff9a3c;
+}
+.supply.out {
+  background: var(--red);
+}
+/* Away from the other badges, and below the key of a keyboard. */
+.badge.breathless {
+  top: 26px;
+  right: auto;
+  left: 4px;
+  color: var(--night);
+  background: #ff9a3c;
+}
+.badge.breathless.out {
+  color: var(--chalk);
+  background: var(--red);
+}
 .badge {
   position: absolute;
   top: 4px;

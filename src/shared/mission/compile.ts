@@ -1,4 +1,4 @@
-import { distance, insideAny, type Point } from '../geometry/polygon'
+import { areaTwice, distance, insideAny, insidePolygon, type Point } from '../geometry/polygon'
 import {
   areFurther,
   closestOn,
@@ -10,6 +10,7 @@ import {
   type Segment,
   withoutOpenings,
 } from '../geometry/segment'
+import { AIRLOCK_SECONDS, VACUUM } from '../world/rules'
 import { CATALOG } from './catalog'
 import type { FurnitureJson, LevelJson, LinkKind, MissionJson, ObjectiveJson, ShapeJson, Spot, SurfaceKind } from './schema'
 
@@ -20,7 +21,7 @@ export const WALL_HALF = 0.1
 export const NODE_STEP = 0.5
 const LONE_WALL_HEIGHT = 2
 export const STAIRS_HALF = 0.4
-const LINK_SECONDS = { ladder: 2.4, stairs: 1.8, climb: 3 }
+const LINK_SECONDS = { ladder: 2.4, stairs: 1.8, climb: 3, airlock: AIRLOCK_SECONDS }
 
 // How far from a fence one can aim to cut it.
 const CUT_REACH = 1.2
@@ -65,11 +66,28 @@ export interface Link {
   from: Spot
   to: Spot
   seconds: number
+  // Only said of an airlock.
+  locked?: boolean
 }
 
 export interface Zone {
   level: number
   points: Point[]
+}
+
+// A room of an airless mission: the rooms of one compartment share its number, null once it lost its air.
+export interface AirRoom {
+  level: number
+  points: Point[]
+  compartment: number | null
+}
+
+export interface Panel {
+  level: number
+  opening: Segment
+  // Just off the panel, on the side of the compartment.
+  inside: Spot
+  compartment: number
 }
 
 // A horizontal surface that stops sight.
@@ -81,6 +99,7 @@ export interface Slab {
 export interface Mission {
   id: string
   era: MissionJson['era']
+  faction: MissionJson['faction']
   ground: SurfaceKind
   light: MissionJson['light']
   width: number
@@ -97,6 +116,11 @@ export interface Mission {
   drones: MissionJson['drones']
   vehicles: MissionJson['vehicles']
   alarms: Spot[]
+  // Null when there is air everywhere.
+  airRooms: AirRoom[] | null
+  airSupply: number
+  airStations: Spot[]
+  panels: Panel[]
   reinforcements: MissionJson['reinforcements']
   objectives: ObjectiveJson[]
   restricted: Zone[]
@@ -141,6 +165,9 @@ const topAlong = ({ rooms, walls }: LevelJson, door: Segment): number => {
 const locksOf = (json: LevelJson, level: number): Lock[] =>
   json.doors.filter(({ locked }) => locked).map((door) => ({ level, door: segmentOf(door), top: topAlong(json, segmentOf(door)) }))
 
+// Open space is swum as water is.
+const isSwum = (kind: SurfaceKind) => kind === 'water' || kind === 'space'
+
 const barriersOf = (json: LevelJson, solids: FurnitureJson[], floors: Point[][], stairs: Barrier[]): Barrier[] => {
   const doors = json.doors.map(segmentOf)
   const built = (segments: Segment[], kind: BarrierKind, half: number, top: number): Barrier[] =>
@@ -159,7 +186,7 @@ const barriersOf = (json: LevelJson, solids: FurnitureJson[], floors: Point[][],
       edgesOf(footprintOf(piece)).map((edge) => ({ ...edge, kind: 'furniture' as const, half: 0, top: CATALOG.get(piece.model)!.cover })),
     ),
     ...json.surfaces
-      .filter(({ kind }) => kind === 'water')
+      .filter(({ kind }) => isSwum(kind))
       .flatMap(({ shape }) => edgesOf(pointsOf(shape)).map((edge) => ({ ...edge, kind: 'water' as const, half: 0, top: 0 }))),
     ...outlineOf(floors).map((edge) => ({ ...edge, kind: 'edge' as const, half: 0, top: 0 })),
     ...stairs,
@@ -196,7 +223,7 @@ const levelOf = (json: LevelJson, index: number, mission: MissionJson, columns: 
   const floors = index === 0 ? [outdoors] : [...json.floors.map(pointsOf), ...rooms.map(({ points }) => points)]
   const targets = mission.objectives.flatMap((each) => (each.kind === 'destroy' && each.target.level === index ? [each.target] : []))
   const solids = [...json.furniture, ...targets].filter(isSolid)
-  const water = surfaces.filter(({ kind }) => kind === 'water').map(({ points }) => points)
+  const water = surfaces.filter(({ kind }) => isSwum(kind)).map(({ points }) => points)
   const level = {
     index,
     base: index * LEVEL_HEIGHT,
@@ -275,6 +302,120 @@ const withOpening = (mission: Mission, level: number, barriers: Barrier[], openi
   return { ...mission, levels }
 }
 
+export const withBreach = (mission: Mission, panel: number): Mission => {
+  const { level, opening, compartment } = mission.panels[panel]!
+  const barriers = mission.levels[level]!.barriers.flatMap((barrier) =>
+    barrier.kind === 'wall' ? withoutOpenings(barrier, [opening]).map((segment) => ({ ...barrier, ...segment })) : [barrier],
+  )
+  const airRooms = mission.airRooms!.map((room) => (room.compartment === compartment ? { ...room, compartment: null } : room))
+  return { ...withOpening(mission, level, barriers, opening), airRooms }
+}
+
+export const airlocksOf = ({ links }: Pick<Mission, 'links'>): Link[] => links.filter(({ kind }) => kind === 'airlock')
+
+// Whether someone on their way through is in this airlock, told from where they are alone, which guests know too.
+export const isThrough = ({ from, to }: Link, at: Spot): boolean =>
+  from.level === at.level && distance(from, at) + distance(at, to) - distance(from, to) < 0.05
+
+// The map with these airlocks locked, by their place among them, and all the others open.
+export const withAirlocks = (mission: Mission, locked: number[]): Mission => {
+  const airlocks = airlocksOf(mission)
+  const links = mission.links.map((link) => (link.kind === 'airlock' ? { ...link, locked: locked.includes(airlocks.indexOf(link)) } : link))
+  return { ...mission, links }
+}
+
+export const isInSpace = ({ levels }: Mission, { level, x, y }: Spot): boolean =>
+  !!levels[level]?.surfaces.some(({ kind, points }) => kind === 'space' && insidePolygon(points, { x, y }))
+
+export const isIndoors = ({ airRooms }: Mission, spot: Spot): boolean => !!airRooms && !!roomAt(airRooms, spot)
+
+// The smallest room around a spot, its walls included, so that a room within another is told from it.
+const roomAt = (rooms: AirRoom[], { level, x, y }: Spot): AirRoom | undefined =>
+  rooms.find((room) => room.level === level && insidePolygon(room.points, { x, y }))
+
+const DOOR_SAMPLE = 0.25
+const BESIDE = 0.05
+
+// The rooms on both sides of a door, all along it.
+export const doorSides = (rooms: AirRoom[], level: number, { a, b }: Segment): [AirRoom | undefined, AirRoom | undefined][] => {
+  const length = distance(a, b)
+  const [dx, dy] = [(-(b.y - a.y) / length) * BESIDE, ((b.x - a.x) / length) * BESIDE]
+  const count = Math.ceil(length / DOOR_SAMPLE)
+  return Array.from({ length: count }, (_, i) => {
+    const { x, y } = lerp(a, b, (i + 0.5) / count)
+    return [roomAt(rooms, { level, x: x + dx, y: y + dy }), roomAt(rooms, { level, x: x - dx, y: y - dy })]
+  })
+}
+
+const airRoomsOf = ({ levels, links }: MissionJson): AirRoom[] => {
+  const rooms: AirRoom[] = levels
+    .flatMap((each, level) => each.rooms.map(({ shape }) => ({ level, points: pointsOf(shape), compartment: 0 })))
+    .sort((a, b) => Math.abs(areaTwice(a.points)) - Math.abs(areaTwice(b.points)))
+  rooms.forEach((room, i) => {
+    room.compartment = i
+  })
+  const join = (a?: AirRoom, b?: AirRoom) => {
+    if (!a || !b || a.compartment === b.compartment) return
+    const gone = b.compartment
+    for (const room of rooms) if (room.compartment === gone) room.compartment = a.compartment
+  }
+  levels.forEach(({ doors }, level) => {
+    for (const door of doors) for (const [a, b] of doorSides(rooms, level, segmentOf(door))) join(a, b)
+  })
+  for (const { kind, from, to } of links) if (kind !== 'airlock') join(roomAt(rooms, from), roomAt(rooms, to))
+  return rooms
+}
+
+const PANEL_INSIDE = 0.3
+
+const panelOf = (rooms: AirRoom[], json: MissionJson['panels'][number]): Panel => {
+  const { level } = json
+  const opening = segmentOf(json)
+  const { a, b } = opening
+  const middle = lerp(a, b, 0.5)
+  const length = distance(a, b) || 1
+  const [dx, dy] = [(-(b.y - a.y) / length) * PANEL_INSIDE, ((b.x - a.x) / length) * PANEL_INSIDE]
+  const sides = [1, -1].map((side) => ({ level, x: middle.x + dx * side, y: middle.y + dy * side }))
+  const inside = sides.find((spot) => roomAt(rooms, spot)) ?? sides[0]!
+  return { level, opening, inside, compartment: roomAt(rooms, inside)?.compartment ?? -1 }
+}
+
+// Null in the vacuum, and everywhere in a mission which has none.
+export const compartmentAt = ({ airRooms }: Mission, spot: Spot): number | null =>
+  airRooms ? (roomAt(airRooms, spot)?.compartment ?? null) : null
+
+export const isInVacuum = (mission: Mission, spot: Spot): boolean => !!mission.airRooms && compartmentAt(mission, spot) === null
+
+// Whether nothing airtight stands between two spots: always in a mission without vacuum.
+export const sameSide = (mission: Mission, a: Spot, b: Spot): boolean => compartmentAt(mission, a) === compartmentAt(mission, b)
+
+// Whether someone going from stop to stop has to go out.
+export const needsSuit = (mission: Pick<Mission, 'airRooms' | 'links'>, stops: Spot[]): boolean => {
+  const { airRooms, links } = mission
+  if (!airRooms) return false
+  const at = (spot: Spot) => roomAt(airRooms, spot)?.compartment ?? null
+  const compartments = stops.map(at)
+  if (compartments.includes(null)) return true
+  const reached = new Set(compartments.slice(0, 1))
+  // A set also goes through what is added to it on the way.
+  for (const compartment of reached) {
+    for (const { kind, from, to } of links) {
+      if (kind !== 'airlock') continue
+      const [a, b] = [at(from), at(to)]
+      if (a === compartment && b !== null) reached.add(b)
+      if (b === compartment && a !== null) reached.add(a)
+    }
+  }
+  return !compartments.every((each) => reached.has(each))
+}
+
+// Whether a noise made at a spot can be heard at another, however far.
+export const carries = (mission: Mission, from: Spot, to: Spot): boolean => {
+  if (!mission.airRooms) return true
+  const compartment = compartmentAt(mission, from)
+  return compartment !== null && compartment === compartmentAt(mission, to)
+}
+
 export const compile = (json: MissionJson): Mission => {
   const columns = json.width / NODE_STEP + 1
   const rows = json.height / NODE_STEP + 1
@@ -284,9 +425,11 @@ export const compile = (json: MissionJson): Mission => {
   const ceilings = levels
     .filter(({ rooms }) => rooms.length)
     .map(({ base, rooms }) => ({ z: base + LEVEL_HEIGHT, polygons: rooms.map(({ points }) => points) }))
+  const airRooms = json.airless ? airRoomsOf(json) : null
   return {
     id: json.id,
     era: json.era,
+    faction: json.faction,
     ground: json.ground,
     light: json.light,
     width: json.width,
@@ -303,6 +446,10 @@ export const compile = (json: MissionJson): Mission => {
     drones: json.drones,
     vehicles: json.vehicles,
     alarms: json.alarms,
+    airRooms,
+    airSupply: json.air ?? VACUUM.supply,
+    airStations: json.airStations,
+    panels: json.panels.map((panel) => panelOf(airRooms ?? [], panel)),
     reinforcements: json.reinforcements,
     objectives: json.objectives,
     restricted: json.restricted.map(zoneOf),

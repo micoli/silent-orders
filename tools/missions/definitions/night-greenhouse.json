@@ -1,0 +1,74 @@
+{
+  "id": "night-greenhouse",
+  "name": { "fr": "La serre de nuit", "en": "The night greenhouse" },
+  "era": "2350",
+  "faction": "tharsis",
+  "ground": "dirt",
+  "light": "night",
+  "width": 44,
+  "height": 32,
+  "briefing": {
+    "fr": "Sous le dôme agricole, quelqu’un garde la clé qui signe les ordres de la flotte. Le veilleur ne quitte pas sa porte, sauf pour ce qui n’a rien à y faire. Et la porte de service n’obéit qu’à sa serrure.",
+    "en": "Under the farm dome, someone is keeping the key that signs fleet orders. The night watch never leaves his door, except for something that has no business being there. The service door answers only to its lock."
+  },
+  "context": {
+    "fr": "Registre d’arrosage du dôme agricole numéro trois, rubrique « remarques ».\n\n« Rang 4 : tomates correctes. Rang 9 : un officier a encore dormi entre les concombres. Demandé à l’intendance de ne plus loger de secrets dans la serre, l’humidité abîme tout. »\n\n« L’intendance répond que la clé reste où elle est, et que l’officier aussi. Elle suggère d’arroser moins. »",
+    "en": "Watering log of farm dome number three, column headed “remarks”.\n\n“Row 4: tomatoes fair. Row 9: an officer slept between the cucumbers again. Asked the quartermaster to stop storing secrets in the greenhouse, the damp ruins everything.”\n\n“Quartermaster replies that the key stays where it is, and so does the officer. Suggests less watering.”"
+  },
+  "team": [
+    { "specialist": "technician", "start": { "level": 0, "x": 2, "y": 30 } },
+    { "specialist": "spy", "start": { "level": 0, "x": 3.5, "y": 30 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "type": "empty", "name": "greenhouse", "shape": { "x": 12, "y": 6, "width": 20, "height": 14 }, "floor": "tile" },
+        { "type": "workshop", "name": "pump room", "shape": { "x": 6, "y": 9, "width": 6, "height": 7 } }
+      ],
+      "surfaces": [{ "kind": "concrete", "shape": { "x": 19, "y": 20, "width": 6, "height": 12 } }],
+      "doors": [
+        { "from": [21.2, 20], "to": [22.8, 20] },
+        { "from": [6, 11.5], "to": [6, 13], "locked": true },
+        { "from": [12, 11.5], "to": [12, 13] }
+      ],
+      "furniture": [
+        { "model": "greenhouse", "x": 16, "y": 10 },
+        { "model": "greenhouse", "x": 16, "y": 16 },
+        { "model": "greenhouse", "x": 28, "y": 10 },
+        { "model": "greenhouse", "x": 28, "y": 16 },
+        { "model": "greenhouse", "x": 22, "y": 13 },
+        { "model": "desk", "x": 24, "y": 7.2 },
+        { "model": "dome", "x": 39, "y": 10 },
+        { "model": "dome", "x": 39, "y": 17 },
+        { "model": "forklift", "x": 30, "y": 24 }
+      ],
+      "scatter": [
+        { "model": "crate", "count": 5 },
+        { "model": "barrels", "count": 3 },
+        { "model": "bush", "count": 8 },
+        { "model": "planter", "count": 5 }
+      ]
+    }
+  ],
+  "guards": [
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 22, "y": 20.8, "facing": 90 }] },
+    { "kind": "officer", "patrol": [{ "level": 0, "x": 15, "y": 7.5, "wait": 6 }, { "level": 0, "x": 29, "y": 7.5, "wait": 6 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 36, "y": 26, "wait": 4 }, { "level": 0, "x": 12, "y": 26, "wait": 4 }] }
+  ],
+  "cameras": [{ "level": 0, "x": 5.6, "y": 14, "facing": 180, "sweep": 90 }],
+  "alarms": [{ "level": 0, "x": 33, "y": 14 }],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre la clé de signature", "en": "Take the signing key" },
+      "item": "drive",
+      "at": { "level": 0, "x": 24, "y": 7.2 }
+    }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 1, "y": 27, "width": 5, "height": 4.5 } },
+  "walkthrough": [
+    { "who": "technician", "hack": { "camera": 0 } },
+    { "who": "technician", "hack": { "lock": 0 } },
+    { "who": "technician", "take": 0 }
+  ]
+}

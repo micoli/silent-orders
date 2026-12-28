@@ -26,8 +26,8 @@ const thingsOf = ({ mission, done, traps, charges, grenades, deadAlarms }: World
     return [{ key: `target-${i}-${done[i]}`, model: done[i] ? 'rubble' : inEra(model, mission.era), x, y, z: level * LEVEL_HEIGHT, turn }]
   }),
   ...traps.map(({ level, x, y }) => ({ key: `trap-${level}-${x}-${y}`, model: 'trap', x, y, z: level * LEVEL_HEIGHT, turn: 0 })),
-  ...charges.map(({ level, x, y, objective }) => ({
-    key: `charge-${objective}`,
+  ...charges.map(({ level, x, y, objective, panel }) => ({
+    key: `charge-${objective}-${panel}`,
     model: 'charge',
     x,
     y,

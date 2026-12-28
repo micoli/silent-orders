@@ -15,8 +15,8 @@ A mission is written as a definition in `tools/missions/definitions`, never stra
    - In 1943 and the Cold War, its `references` name one to three Wikipedia articles on a real event, place or practice close to the mission, or on a novel or film it nods to as long as another one is about real history, with a note in both languages of its own words: say honestly whether it inspired the mission or only shares its region or period. Check that each title exists and is not a disambiguation page, and check in the article whatever the note states.
    - Lay the buildings out differently from the usual block in the middle with a road below.
    - Give each guard something to watch: a door, a crossing, an objective. Two ways in are better than one.
-   - Vary what watches: cameras on doors and corridors (not in 1943), drones over open ground (2020s only), a vehicle on a road, with passengers who look aside or behind. A fixed camera or a slow drone right over an objective makes it impossible: leave a moment or a side without anyone. See "Vehicles, cameras and drones" in the README.
-   - The `walkthrough` says who does what, not how to get there. `take` and `charge` count the objectives from 0; `stun`, `knife`, `uniform`, `hide`, `snipe` and `drown` count the guards from 0, followers included, then the crews of vehicles.
+   - Vary what watches: cameras on doors and corridors (not in 1943), drones over open ground (2020s and 2350), a vehicle on a road, with passengers who look aside or behind. A fixed camera or a slow drone right over an objective makes it impossible: leave a moment or a side without anyone. See "Vehicles, cameras and drones" in the README.
+   - The `walkthrough` says who does what, not how to get there. `take` and `charge` count the objectives from 0; `stun`, `knife`, `uniform`, `hide`, `snipe`, `railgun` and `drown` count the guards from 0, followers included, then the crews of vehicles.
 3. Run `npm run missions:make -- <id>`, with `--aim=<rank>` when a difficulty was asked for. It builds, plays, tunes a lost mission, plays it ten times and reviews it.
 4. Read what it says, and `.playtest/<id>.json` for the details of each game:
    - A problem of the build: fix the definition.
@@ -26,6 +26,17 @@ A mission is written as a definition in `tools/missions/definitions`, never stra
 5. After three runs without a win, stop and tell the user what stands in the way.
 6. Once all the missions asked for are won, run `npm run missions:rank` once, then the tests: `nice npx vitest run --maxWorkers=3`.
 7. Tell the user the rank, the score and the remarks left for each, and that the simulated player proves a mission possible, not fun: they should play it.
+
+## In 2350
+
+Read [the plan of the era](../../../docs/era-2350.md), and "2350" in the README for the format and the steps.
+
+- Give the guards a `faction`. No existing work: no name, ship, faction, character or plot of a novel, series, film or game. `references` are not asked for.
+- `airless` puts everything outside the rooms in the vacuum: a passage between a room and outside is an airlock, a door there is refused, and a tunnel needs one at each end. Without it, the mission is under a dome.
+- The air (`air`, `airStations`) must leave a margin: a game is won only if nobody went under 25 %. Put the extraction where there is air.
+- Drones are allowed, as in the 2020s, and see nothing under a roof. No vehicle is of this era.
+- The walkthrough uses `railgun`, `hack`, `refill` and `breach`, and `railgun` counts guards as `snipe` does. The simulated player plays neither the pulse nor the hologram: give the mission another way that it can prove, and add a test in `src/playtest` which plays the other one by hand, as `greenhouse.test.ts` does.
+- Teach in the mission only what it truly needs. A demonstration is for a training ground, not for a mission.
 
 ## Limits
 

@@ -1,7 +1,6 @@
 import type { ReactNode } from 'react'
 import { medalsWon } from '../game/medalBox'
 import { language, texts } from '../i18n/texts'
-import { numberInEra } from '../shared/mission/missions'
 import type { MissionJson, SpecialistKind } from '../shared/mission/schema'
 import { Briefing } from './Briefing'
 import { ContextDocument } from './ContextDocument'
@@ -9,6 +8,7 @@ import { Danger } from './Danger'
 import { ExtraPicker } from './ExtraPicker'
 import { Medals } from './Medals'
 import { ObjectiveList } from './ObjectiveList'
+import { orderReference } from './orderReference'
 import { ReconMap } from './ReconMap'
 import { Squad } from './Squad'
 import { TextSizeButtons } from './TextSizeButtons'
@@ -28,7 +28,7 @@ export const Dossier = ({ mission, extra, onExtra, children }: Props) => {
     <article className="dossier paper">
       <span className="stamp">{texts.secret}</span>
       <p className="reference">
-        {texts.orderNumber(numberInEra(mission))} · {texts.eras[era]}, {texts.lights[light]}
+        {orderReference(mission)} · {texts.eras[era]}, {texts.lights[light]}
       </p>
       <h2>{name[language]}</h2>
       <figure>

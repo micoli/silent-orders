@@ -20,9 +20,15 @@ interface Playing extends Voice {
 const FURTHEST = 45
 // Full volume up to this distance, which is about that of the closest view.
 const CLOSE = 5
-const DRONE_CHANNEL = { wind: 'ambience', siren: 'effects', engine: 'effects', rotor: 'effects' } as const
+const DRONE_CHANNEL = { wind: 'ambience', siren: 'effects', engine: 'effects', rotor: 'effects', vent: 'ambience' } as const
 
 const isPhone = () => matchMedia('(pointer: coarse)').matches
+
+// The low-pass and the level of what is muffled.
+const MUFFLED = { frequency: 600, level: 0.55 }
+
+// The gain at the end of each sound of howler, which it keeps to itself.
+type Inner = Howl & { _soundById?: (id: number) => { _node?: AudioNode } | null }
 
 // The only place that knows howler. Everything stays silent, and nothing fails, where sound does not work.
 export class Speaker {
@@ -33,6 +39,8 @@ export class Speaker {
   private ear: Ear | null = null
   private clock: AudioClock | null = null
   private drones: Drones | null = null
+  private muffle: AudioNode | null = null
+  private readonly muffled = new WeakSet<AudioNode>()
 
   constructor() {
     const start = () => {
@@ -80,7 +88,7 @@ export class Speaker {
   }
 
   // Returns how to stop it, null when it is not played. Without a place it comes from everywhere.
-  play(name: SoundName, at: Place | null, rate = 1): (() => void) | null {
+  play(name: SoundName, at: Place | null, rate = 1, muffled = false): (() => void) | null {
     if (!this.ready) return null
     const distance = at && this.ear ? Math.hypot(at.x - this.ear.x, at.y - this.ear.y, at.z - this.ear.z) : 0
     if (distance > FURTHEST) return null
@@ -90,6 +98,7 @@ export class Speaker {
     const { channel, volume: own } = SOUNDS.get(name)!
     const howl = this.howlOf(name, this.pick(name))
     const id = howl.play()
+    this.route(howl, id, muffled)
     howl.volume(own * soundSettings().volumes[channel], id)
     if (rate !== 1) howl.rate(rate, id)
     if (at) howl.pos(at.x, at.z, at.y, id)
@@ -106,6 +115,30 @@ export class Speaker {
   silence(): void {
     for (const each of [...this.playing]) this.stop(each)
     for (const name of this.levels.keys()) this.setDrone(name, 0)
+  }
+
+  // Howler reuses its sounds, so each is put back on its way out when no longer muffled.
+  private route(howl: Inner, id: number, muffled: boolean): void {
+    const context = this.clock?.context
+    const node = context && howl._soundById?.(id)?._node
+    if (!node || this.muffled.has(node) === muffled) return
+    node.disconnect()
+    node.connect(muffled ? this.muffleOf(context) : Howler.masterGain)
+    if (muffled) this.muffled.add(node)
+    else this.muffled.delete(node)
+  }
+
+  // A single filter for all of them, which a phone can afford.
+  private muffleOf(context: AudioContext): AudioNode {
+    if (this.muffle) return this.muffle
+    const filter = context.createBiquadFilter()
+    filter.type = 'lowpass'
+    filter.frequency.value = MUFFLED.frequency
+    const level = context.createGain()
+    level.gain.value = MUFFLED.level
+    filter.connect(level).connect(Howler.masterGain)
+    this.muffle = filter
+    return filter
   }
 
   private stop(playing: Playing): void {

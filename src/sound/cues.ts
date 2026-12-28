@@ -1,13 +1,15 @@
 import { distance } from '../shared/geometry/polygon'
+import { airlocksOf, isInSpace, isThrough, LEVEL_HEIGHT, type Link } from '../shared/mission/compile'
 import type { SpecialistKind } from '../shared/mission/schema'
 import { type Body, heightOf, near } from '../shared/world/body'
 import type { Guard, GuardState } from '../shared/world/guard'
-import { ARM_REACH, DROWN_REACH, STONE } from '../shared/world/rules'
+import { ARM_REACH, DROWN_REACH, HOLOGRAM, LOW_AIR, STONE, VACUUM } from '../shared/world/rules'
 import type { Specialist } from '../shared/world/specialist'
 import type { World } from '../shared/world/world'
 import type { EffectName, GuardSituation, Situation } from './catalog'
 import { isHeard } from './earshot'
 import { groundAt } from './ground'
+import { RadioWatch } from './radio'
 
 export interface Place {
   x: number
@@ -16,7 +18,8 @@ export interface Place {
 }
 
 export type Cue =
-  | { kind: 'sound'; name: EffectName; at: Place | null }
+  // `direct` for what is heard the same from either side of a hull.
+  | { kind: 'sound'; name: EffectName; at: Place | null; direct?: true }
   | { kind: 'talk'; guard: number; situation: GuardSituation; at: Place }
   | { kind: 'cry'; guard: number; at: Place }
   | { kind: 'reply'; who: SpecialistKind; situation: Situation }
@@ -32,6 +35,7 @@ const LONGEST_GAP = 2
 
 interface Heard extends Place {
   walked: number
+  climbed: number
   condition: Guard['condition'] | Specialist['condition']
 }
 interface HeardGuard extends Heard {
@@ -46,6 +50,7 @@ interface HeardGuard extends Heard {
 interface HeardSpecialist extends Heard {
   health: number
   worked: number
+  supply: number
 }
 
 interface Snapshot {
@@ -53,38 +58,46 @@ interface Snapshot {
   guards: Map<number, HeardGuard>
   specialists: Map<SpecialistKind, HeardSpecialist>
   traps: number
-  charges: Map<number, number>
+  charges: Map<string, number>
   grenades: number
   cuts: number
   disabled: number
+  airlocks: string
+  breaches: number
   done: boolean[]
   outcome: World['outcome']
 }
 
 const placeOf = ({ x, y, z }: Place): Place => ({ x, y, z })
 
-const disabledIn = ({ unlocked, deadAlarms }: World) => unlocked.length + deadAlarms.length
+const disabledIn = ({ unlocked, deadAlarms, guards }: World) =>
+  unlocked.length + deadAlarms.length + guards.filter(({ hacked }) => hacked).length
+
+const chargeKey = ({ objective, panel }: World['charges'][number]) => `${objective}-${panel}`
 
 const snapshotOf = (world: World, before: Snapshot | null): Snapshot => ({
   time: world.time,
   guards: new Map(
     world.guards.map((guard) => {
-      const { id, condition, state, carried, stripped, tied, gagged, looted, cryIn } = guard
+      const { id, condition, state, carried, stripped, tied, gagged, looted, cryIn, climbed } = guard
       const walked = before?.guards.get(id)?.walked ?? 0
-      return [id, { ...placeOf(guard), walked, condition, state, carried, stripped, tied, gagged, looted, cryIn }]
+      return [id, { ...placeOf(guard), walked, climbed, condition, state, carried, stripped, tied, gagged, looted, cryIn }]
     }),
   ),
   specialists: new Map(
     world.specialists.map((who) => {
-      const { kind, condition, health, worked } = who
-      return [kind, { ...placeOf(who), walked: before?.specialists.get(kind)?.walked ?? 0, condition, health, worked }]
+      const { kind, condition, health, worked, climbed, supply } = who
+      const walked = before?.specialists.get(kind)?.walked ?? 0
+      return [kind, { ...placeOf(who), walked, climbed, condition, health, worked, supply }]
     }),
   ),
   traps: world.traps.length,
-  charges: new Map(world.charges.map(({ objective, left }) => [objective, left])),
+  charges: new Map(world.charges.map((charge) => [chargeKey(charge), charge.left])),
   grenades: world.grenades.length,
   cuts: world.cuts.length,
   disabled: disabledIn(world),
+  airlocks: world.lockedAirlocks.join(),
+  breaches: world.breaches.length,
   done: [...world.done],
   outcome: world.outcome,
 })
@@ -94,12 +107,14 @@ const TALK: Record<GuardState, GuardSituation> = { calm: 'relieved', suspicion: 
 // Tells what is to be heard from how the world changes, since that is all the players of a shared game receive.
 export class Cues {
   private last: Snapshot | null = null
+  private readonly radio = new RadioWatch()
 
   read(world: World): Cue[] {
     const before = this.last
     if (before && world.time === before.time && world.outcome === before.outcome) return []
     const now = snapshotOf(world, before)
     this.last = now
+    const calls = this.radio.read(world)
     if (!before || now.time < before.time || now.time - before.time > LONGEST_GAP) return []
     return [
       ...this.steps(world, before, now),
@@ -107,6 +122,8 @@ export class Cues {
       ...drownings(world, before),
       ...specialistCues(world, before),
       ...deviceCues(world, before),
+      ...airlockCues(world, before),
+      ...(calls.length ? [sound('radio-call')] : []),
       ...eventCues(world, before),
       ...outcomeCues(world, before),
     ]
@@ -120,7 +137,8 @@ export class Cues {
       is.walked = was.walked + gap
       if (is.walked < stride) return []
       is.walked %= stride
-      if (inWater) return [{ kind: 'sound', name: 'swim', at: placeOf(body) }]
+      // Nothing strokes the void.
+      if (inWater) return isInSpace(world.mission, body) ? [] : [{ kind: 'sound', name: 'swim', at: placeOf(body) }]
       const ground = body.climbed > 0 ? 'metal' : groundAt(world.mission, body)
       if (!crawling) return [{ kind: 'sound', name: `step-${ground}`, at: placeOf(body) }]
       return [{ kind: 'sound', name: ground === 'hard' || ground === 'metal' ? 'crawl-hard' : 'crawl-soft', at: placeOf(body) }]
@@ -182,22 +200,62 @@ const drownings = (world: World, before: Snapshot): Cue[] =>
   [...before.guards].flatMap(([id, was]) => {
     const isGone = !world.guards.some((guard) => guard.id === id)
     const byDiver = world.specialists.some((who) => who.wet && Math.hypot(who.x - was.x, who.y - was.y) <= DROWN_REACH + 0.3)
-    return isGone && byDiver ? [sound('splash', was)] : []
+    return isGone && byDiver ? [sound(isInSpace(world.mission, { ...was, level: levelOf(was) }) ? 'lift' : 'splash', was)] : []
   })
+
+const levelOf = ({ z }: Place): number => Math.round(z / LEVEL_HEIGHT)
+
+const airlockAt = (world: World, body: Body) => airlocksOf(world.mission).find((link) => isThrough(link, body))
+
+const middleOf = ({ from, to }: Link): Place => ({ x: (from.x + to.x) / 2, y: (from.y + to.y) / 2, z: heightOf(from.level) })
+
+const direct = (name: EffectName, at: Place): Cue => ({ kind: 'sound', name, at, direct: true })
+
+// Told from who has just started through, since guests know nothing of the way anyone takes.
+const airlockCues = (world: World, before: Snapshot): Cue[] => {
+  const entered = [
+    ...world.specialists.filter((who) => before.specialists.get(who.kind)?.climbed === 0),
+    ...world.guards.filter((guard) => before.guards.get(guard.id)?.climbed === 0 && isHeard(world, guard)),
+  ].filter(({ climbed }) => climbed > 0)
+  return entered.flatMap((body) => {
+    const link = airlockAt(world, body)
+    return link ? [direct('airlock', middleOf(link))] : []
+  })
+}
+
+// The harm done by a lack of air comes at every step of the world, and is no blow.
+const isChoking = (world: World, who: Specialist, health: number, seconds: number): boolean =>
+  !!world.mission.airRooms && who.supply === 0 && health - who.health <= VACUUM.harm * seconds + 0.01
+
+// How much health is lost between two warnings of who has no air left.
+const CHOKING_STEP = 15
+
+const airCues = (world: World, who: Specialist, was: HeardSpecialist): Cue[] => {
+  if (!world.mission.airRooms) return []
+  const low = LOW_AIR * world.mission.airSupply
+  const ranLow = was.supply > low && who.supply <= low
+  const ranOut = was.supply > 0 && who.supply === 0
+  const isFading = who.supply === 0 && Math.ceil(who.health / CHOKING_STEP) < Math.ceil(was.health / CHOKING_STEP)
+  return ranLow || ranOut || (isFading && who.condition === 'up') ? [sound('air-low')] : []
+}
 
 const specialistCues = (world: World, before: Snapshot): Cue[] =>
   world.specialists.flatMap((who): Cue[] => {
     const was = before.specialists.get(who.kind)
     if (!was) return []
-    const cues: Cue[] = []
-    if (who.health < was.health) cues.push(sound('hit', who))
+    const cues: Cue[] = airCues(world, who, was)
+    const isHit = who.health < was.health && !isChoking(world, who, was.health, world.time - before.time)
+    const ranOut = !!world.mission.airRooms && was.supply > 0 && who.supply === 0
+    if (isHit) cues.push(sound('hit', who))
     if (was.condition === 'up' && who.condition === 'down') {
       cues.push(sound('fall', who), { kind: 'reply', who: who.kind, situation: 'down' })
-    } else if (who.health < was.health && who.condition === 'up') cues.push({ kind: 'reply', who: who.kind, situation: 'hurt' })
+    } else if ((isHit || ranOut) && who.condition === 'up') cues.push({ kind: 'reply', who: who.kind, situation: 'hurt' })
     const started = who.worked > 0 && was.worked === 0
     const everySecond = Math.floor(who.worked) !== Math.floor(was.worked)
     if (who.order?.do === 'cut' && (started || everySecond)) cues.push(sound('cut', who))
     if (who.order?.do === 'disable' && (started || everySecond)) cues.push(sound('cut', who))
+    if (who.order?.do === 'hack' && (started || everySecond)) cues.push(sound('hack', who))
+    if (who.order?.do === 'refill' && (started || everySecond)) cues.push(sound('refill', who))
     if ((who.order?.do === 'heal' || who.order?.do === 'revive') && started) cues.push(sound('heal', who))
     return cues
   })
@@ -209,6 +267,14 @@ const deviceCues = (world: World, before: Snapshot): Cue[] => {
     const { level, opening } = world.cuts.at(-1)!
     cues.push(sound('cut', { ...opening.a, z: heightOf(level) }))
   }
+  const locked = world.lockedAirlocks.join()
+  if (locked !== before.airlocks) {
+    const was = new Set(before.airlocks.split(',').filter(Boolean).map(Number))
+    const links = airlocksOf(world.mission)
+    for (const [i, link] of links.entries()) {
+      if (was.has(i) !== world.lockedAirlocks.includes(i)) cues.push(direct('airlock-lock', middleOf(link)))
+    }
+  }
   if (disabledIn(world) > before.disabled) {
     const technician = world.specialists.find(({ kind }) => kind === 'technician')
     if (technician) cues.push(sound('unlock', technician))
@@ -216,7 +282,7 @@ const deviceCues = (world: World, before: Snapshot): Cue[] => {
   if (world.traps.length > before.traps) cues.push(sound('trap-set', highOf(world.traps.at(-1)!)))
   if (flying && world.grenades.length > before.grenades) cues.push(sound('throw', flying.from))
   for (const charge of world.charges) {
-    const left = before.charges.get(charge.objective)
+    const left = before.charges.get(chargeKey(charge))
     if (left === undefined) cues.push(sound('charge-set', highOf(charge)))
     else if (Math.floor(left) !== Math.floor(charge.left)) cues.push(sound('beep', highOf(charge)))
   }
@@ -227,10 +293,17 @@ const highOf = ({ level, x, y }: { level: number; x: number; y: number }): Place
 
 const eventCues = (world: World, before: Snapshot): Cue[] => {
   const isNew = ({ age }: { age: number }) => world.time - age > before.time + ROUNDING
+  // A breach is told as a whole, its blast included.
+  const breached = world.breaches.slice(before.breaches).map((panel) => highOf(world.mission.panels[panel]!.inside))
+  const isBreach = ({ x, y }: Place) => breached.some((at) => at.x === x && at.y === y)
+  const isRail = world.mission.era === '2350'
   return [
-    ...world.shots.filter(isNew).map(({ from, weapon }) => sound(weapon, from)),
-    ...world.blasts.filter(isNew).map((blast) => sound('explosion', blast)),
+    ...breached.map((at) => direct('breach', at)),
+    ...world.shots.filter(isNew).map(({ from, weapon }) => sound(weapon === 'rifle' && isRail ? 'railgun' : weapon, from)),
+    ...world.blasts.filter((blast) => isNew(blast) && !isBreach(blast)).map((blast) => sound('explosion', blast)),
+    ...world.holograms.filter(({ left }) => isNew({ age: HOLOGRAM.seconds - left })).map((each) => sound('hologram', highOf(each))),
     ...world.noises.filter((noise) => noise.radius === STONE.heard && isNew(noise)).map((noise) => sound('stone', noise)),
+    ...world.pulses.filter(isNew).map((pulse) => sound('pulse', pulse)),
   ]
 }
 

@@ -1,5 +1,6 @@
-import { watchNames } from '../../../src/shared/mission/watch.ts'
+import { watchersOf, watchNames } from '../../../src/shared/mission/watch.ts'
 
+const GUARD_STEPS = ['stun', 'knife', 'uniform', 'hide', 'snipe', 'drown', 'railgun']
 const AWAY = [2.5, 4.5]
 const TURNS = [-90, 90, 180]
 const CAMERA_TURNS = [-45, 45]
@@ -7,6 +8,7 @@ const NARROW = 40
 const LONGER = [4, 8]
 const COVER = ['crate-stack', 'crate']
 const BLAMED = 3
+const EXIT = 4.5
 
 const gapOf = (a, b) => (a.level === b.level ? Math.hypot(a.x - b.x, a.y - b.y) : 99)
 const rounded = (value) => Math.round(value * 2) / 2
@@ -21,6 +23,16 @@ const patrolOf = (element) => element.patrol ?? [element]
 const waysOf = (element) => {
   const patrol = patrolOf(element)
   return patrol.flatMap((stop, i) => along(stop, patrol[(i + 1) % patrol.length]))
+}
+
+// Whom the walkthrough counts on, who cannot be left out.
+export const neededOf = (definition) => {
+  const owners = watchersOf(definition)
+  return definition.walkthrough.flatMap((step) => {
+    const camera = (step.disable ?? step.hack)?.camera
+    if (camera !== undefined) return [`camera ${camera}`]
+    return GUARD_STEPS.filter((kind) => kind in step).map((kind) => owners[step[kind]])
+  })
 }
 
 // The names of those that stood in the way, the worst first, then the others by their distance to where the player was stopped.
@@ -122,3 +134,12 @@ export const originalNames =
     for (let left = Number(index) + 1; left; ) if (!drop.includes(`${kind} ${++place}`)) left--
     return `${kind} ${place}`
   }
+
+// The corners of the map far from the team. None where they are in the vacuum, since nobody can wait there.
+export const exitsOf = ({ airless, width, height, team }) => {
+  if (airless) return []
+  const corners = [[1, 1], [width - 5.5, 1], [1, height - 5.5], [width - 5.5, height - 5.5]] // biome-ignore format: a table
+  return corners
+    .filter(([x, y]) => team.every(({ start }) => Math.hypot(start.x - x - 2, start.y - y - 2) > 9))
+    .map(([x, y]) => ({ level: 0, shape: { x, y, width: EXIT, height: EXIT } }))
+}

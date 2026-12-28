@@ -1,14 +1,31 @@
 import { z } from 'zod'
 import { ITEMS } from './catalog.ts'
 
-export const ERAS = ['1943', 'cold-war', '2020s'] as const
+export const ERAS = ['1943', 'cold-war', '2020s', '2350'] as const
+// Whose side the guards are on, in 2350 only.
+export const FACTIONS = ['alliance', 'tharsis'] as const
 export const SPECIALISTS = ['infiltrator', 'marksman', 'sapper', 'diver', 'spy', 'technician'] as const
 export const GUARDS = ['sentry', 'patroller', 'officer'] as const
-export const SURFACES = ['grass', 'dirt', 'sand', 'snow', 'road', 'concrete', 'wood', 'tile', 'carpet', 'metal', 'water'] as const
+export const SURFACES = [
+  'grass',
+  'dirt',
+  'sand',
+  'snow',
+  'road',
+  'concrete',
+  'wood',
+  'tile',
+  'carpet',
+  'metal',
+  'regolith',
+  'deck',
+  'water',
+  'space',
+] as const
 export const LANGUAGES = ['fr', 'en'] as const
 export const LIGHTS = ['day', 'dusk', 'night'] as const
 // Only the infiltrator climbs a marked wall.
-export const LINKS = ['ladder', 'stairs', 'climb'] as const
+export const LINKS = ['ladder', 'stairs', 'climb', 'airlock'] as const
 export const MAX_GUARDS = 25
 export const MAX_MACHINES = 12
 export const MAX_WIDTH = 80
@@ -60,6 +77,9 @@ const level = z.strictObject({
     .default([]),
 })
 
+// A part of a hull, between a compartment and the vacuum, that a charge blows open.
+const panel = z.strictObject({ level: z.number().int().min(0), from: pair, to: pair })
+
 const goal = { name: text, optional: z.boolean().default(false) }
 
 const objective = z.discriminatedUnion('kind', [
@@ -80,6 +100,11 @@ export const missionSchema = z.strictObject({
   id: z.string().regex(/^[a-z0-9-]+$/),
   name: text,
   era: z.enum(ERAS),
+  faction: z.enum(FACTIONS).optional(),
+  // In 2350 only: everything outside the rooms is in the vacuum.
+  airless: z.boolean().optional(),
+  // The air each specialist has for the vacuum, in seconds.
+  air: z.number().positive().optional(),
   ground: z.enum(SURFACES).default('grass'),
   light: z.enum(LIGHTS).default('day'),
   width: z.number().int().min(4).max(MAX_WIDTH),
@@ -130,6 +155,8 @@ export const missionSchema = z.strictObject({
     )
     .default([]),
   alarms: z.array(spot).default([]),
+  airStations: z.array(spot).default([]),
+  panels: z.array(panel).default([]),
   // On top of the extraction, always required.
   objectives: z.array(objective).default([]),
   // Where only an officer's uniform is allowed.
@@ -143,6 +170,7 @@ export type MissionJson = z.infer<typeof missionSchema>
 export type ObjectiveJson = MissionJson['objectives'][number]
 export type ReferenceJson = z.infer<typeof reference>
 export type Supplies = z.infer<typeof supplies>
+export type Faction = (typeof FACTIONS)[number]
 export type LinkKind = (typeof LINKS)[number]
 export type LevelJson = MissionJson['levels'][number]
 export type ShapeJson = z.infer<typeof shape>

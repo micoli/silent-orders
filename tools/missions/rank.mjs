@@ -19,7 +19,7 @@ const missions = readdirSync(MISSIONS).map((name) => {
   return { file, text, json, played, guards, score: scoreOf(json, played) }
 })
 
-// The first missions keep their order among themselves, and the training yard comes before all.
+// The first missions keep their order among themselves, and the training grounds, of order 0, come before all with rank 0.
 let least = 0
 for (const mission of missions.filter(({ played }) => played.order !== undefined).sort((a, b) => a.played.order - b.played.order)) {
   if (mission.played.order === 0) mission.score = -1
@@ -27,13 +27,16 @@ for (const mission of missions.filter(({ played }) => played.order !== undefined
 }
 missions.sort((a, b) => a.score - b.score)
 
-missions.forEach(({ file, text, json, played }, rank) => {
+const trainings = missions.filter(({ played }) => played.order === 0).length
+missions.forEach((mission, i) => (mission.rank = mission.played.order === 0 ? 0 : i - trainings + 1))
+
+missions.forEach(({ file, text, json, played, rank }) => {
   const par = played.order === undefined ? Math.max(120, Math.ceil((played.time * 1.6) / 30) * 30) : json.par
   writeFileSync(file, text.replace(/"rank": \d+/, `"rank": ${rank}`).replace(/"par": \d+/, `"par": ${par}`))
 })
 
 const clock = (time) => `${Math.floor(Math.round(time) / 60)}:${String(Math.round(time) % 60).padStart(2, '0')}`
-const rows = missions.map(({ json, played, guards }, rank) => {
+const rows = missions.map(({ json, played, guards, rank }) => {
   const { steady, games, sloppy, time, pace } = played
   const cells = [rank || '–', json.name.en, json.era, guards, json.objectives.length, `${steady}/${games}`, sloppy === null ? '–' : `${sloppy}/6`, clock(time), pace.toFixed(1)] // biome-ignore format: a row
   return `| ${cells.join(' | ')} |`

@@ -28,13 +28,15 @@ const levelOf = ({ scatter, ...level }) => ({
   walls: level.walls.flatMap(segmentsOf),
   fences: level.fences.flatMap(segmentsOf),
 })
+// Open space is swum as water is.
+const isSwum = ({ kind }) => kind === 'water' || kind === 'space'
 // What is laid over water after it (a pier, a bridge) opens it.
 const bridged = (surfaces) =>
   surfaces.flatMap((s, i) => {
-    if (s.kind !== 'water' || !('x' in s.shape)) return [s]
+    if (!isSwum(s) || !('x' in s.shape)) return [s]
     let parts = [s.shape]
     for (const o of surfaces.slice(i + 1)) {
-      if (o.kind === 'water' || !('x' in o.shape)) continue
+      if (isSwum(o) || !('x' in o.shape)) continue
       const q = o.shape
       parts = parts.flatMap((p) => {
         const x1 = Math.max(p.x, q.x),
@@ -50,7 +52,7 @@ const bridged = (surfaces) =>
         ].filter((r) => r.width > 0 && r.height > 0)
       })
     }
-    return parts.map((shape) => ({ kind: 'water', shape }))
+    return parts.map((shape) => ({ kind: s.kind, shape }))
   })
 // A camera drawn on a wall hangs from the side it looks at.
 const hang = (camera, level) => {
@@ -111,10 +113,16 @@ const build = (m, definition, salt = 0, thin = 1) => {
     for (const g of guards) for (const s of g.patrol) snap(s)
     alarms.forEach((a) => snap(a))
     team.forEach((t) => snap(t.start))
+    // An airlock may open onto open space, where only swimmers stand.
+    const snapEnd = (kind, end) => {
+      const lv = c.levels[end.level]
+      if (kind !== 'airlock' || !lv || !m.fits(lv, end, true)) snap(end, 1.2)
+    }
     links.forEach((l) => {
-      snap(l.from, 1.2)
-      snap(l.to, 1.2)
+      snapEnd(l.kind, l.from)
+      snapEnd(l.kind, l.to)
     })
+    for (const station of d.airStations ?? []) snap(station)
     if (reinforcements) snap(reinforcements.entry)
     for (const camera of cameras) hang(camera, c.levels[camera.level])
   }
@@ -138,6 +146,7 @@ const build = (m, definition, salt = 0, thin = 1) => {
     const spots = [
       ...team.map((t) => [t.start, 1]),
       ...alarms.map((a) => [a, 0.8]),
+      ...(d.airStations ?? []).map((a) => [a, 0.8]),
       ...links.flatMap((k) => [
         [k.from, 1],
         [k.to, 1],
@@ -235,7 +244,7 @@ const build = (m, definition, salt = 0, thin = 1) => {
     }
     const lines = [...level.walls, ...level.fences]
     const dry = level.surfaces
-      .filter((s) => s.kind === 'water' || s.kind === 'road')
+      .filter((s) => isSwum(s) || s.kind === 'road')
       .map((s) => {
         if (s.shape.points) {
           const xs = s.shape.points.map((p) => p[0]),
@@ -273,16 +282,17 @@ const build = (m, definition, salt = 0, thin = 1) => {
   const json = { ...d, format: 1, levels, objectives }
   return { json: m.missionSchema.parse(json), walk }
 }
-const GUARD_STEPS = ['stun', 'knife', 'uniform', 'hide', 'snipe', 'drown']
+const GUARD_STEPS = ['stun', 'knife', 'uniform', 'hide', 'snipe', 'drown', 'railgun']
 
 // The steps of a walkthrough once some are left out: it names guards by their number in the game, where followers and crews count too.
 const renumbered = (definition, drop) => {
   const isLeft = watchersOf(definition).map((name) => !drop.includes(name))
   return definition.walkthrough.map((step) => {
     const kind = GUARD_STEPS.find((each) => each in step)
-    if (step.disable && 'camera' in step.disable) {
-      const before = Array.from({ length: step.disable.camera }, (_, i) => `camera ${i}`)
-      return { ...step, disable: { camera: before.filter((name) => !drop.includes(name)).length } }
+    const device = ['disable', 'hack'].find((each) => step[each] && 'camera' in step[each])
+    if (device) {
+      const before = Array.from({ length: step[device].camera }, (_, i) => `camera ${i}`)
+      return { ...step, [device]: { camera: before.filter((name) => !drop.includes(name)).length } }
     }
     return kind ? { ...step, [kind]: isLeft.slice(0, step[kind]).filter(Boolean).length } : step
   })

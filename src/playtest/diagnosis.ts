@@ -2,9 +2,10 @@ import { distance } from '../shared/geometry/polygon'
 import { type Mission, NODE_STEP } from '../shared/mission/compile'
 import type { Spot } from '../shared/mission/schema'
 import { type WatchName, watchersOf } from '../shared/mission/watch'
-import { CRAWL_SPEED } from '../shared/world/rules'
+import { CRAWL_SPEED, REFILL_SECONDS } from '../shared/world/rules'
 import { waysOf } from '../shared/world/specialist'
 import { World } from '../shared/world/world'
+import { floorAir, secondsToAir } from './air'
 import { Forecast, HORIZON, type Look } from './forecast'
 import { type Failure, REST, STEADY } from './player'
 import { goalsOf, wayBetween } from './routes'
@@ -40,6 +41,8 @@ export interface Diagnosis extends Failure {
   barrages: Barrage[]
   // How watched the way and the goal are, to compare two versions of a mission: 0 when nobody ever looks.
   exposure: number
+  // Said of a game lost for air: the seconds they had left, those a careful player keeps, and those of vacuum between them and air.
+  lack?: { left: number; least: number; back: number }
 }
 
 const WATCHED = 0.5
@@ -49,7 +52,8 @@ const MOST_GOALS = 60
 const secondsFor = (step: Step | undefined): number => {
   if (!step || 'go' in step || 'hide' in step) return REST
   if ('stun' in step || 'knife' in step || 'drown' in step) return 0
-  return ('charge' in step || 'cut' in step || 'disable' in step ? 4 : 1.5) + STEADY.caution
+  if ('refill' in step) return REFILL_SECONDS + STEADY.caution
+  return ('charge' in step || 'breach' in step || 'cut' in step || 'disable' in step || 'hack' in step ? 4 : 1.5) + STEADY.caution
 }
 
 const longestOf = (forecast: Forecast, spot: Spot, look: Look): number =>
@@ -60,7 +64,7 @@ const tidied = ({ level, x, y }: Spot): Spot => ({ level, x: round(x), y: round(
 
 // Why a game was lost, told from the calm patrols: what stood between a specialist and what they were after.
 export const diagnose = (mission: Mission, steps: Walkthrough, failure: Failure): Diagnosis => {
-  const { step, who, at } = failure
+  const { reason, step, who, at } = failure
   const forecast = new Forecast(mission, new World(mission), STEADY.caution)
   const look: Look = { crawling: true, uniform: null }
   const names = watchersOf(mission)
@@ -107,8 +111,15 @@ export const diagnose = (mission: Mission, steps: Walkthrough, failure: Failure)
     }))
   const needed = secondsFor(steps[step])
   const missing = goal ? Math.max(0, needed - goal.opening) / Math.max(1, needed) : 1
+  const isForAir = !!mission.airRooms && /short of air|enough air/.test(reason)
+  const lack = isForAir && {
+    left: round(failure.air ?? 0),
+    least: round(floorAir(mission)),
+    back: round(secondsToAir(mission, at, waysOf({ kind: who, carrying: null }))),
+  }
   return {
     ...failure,
+    ...(lack && { lack }),
     at: tidied(at),
     order: steps[step] ?? null,
     goal: goal ? tidied(goal.spot) : null,
@@ -129,6 +140,11 @@ export const explain = (diagnosis: Diagnosis): string[] => {
   const { reason, step, order, who, at, goal, left, needed, opening, watchers, barrages } = diagnosis
   const what = order ? `step ${step} ${JSON.stringify(order)}` : 'the extraction'
   const lines = [`${what}: the ${who} at ${place(at)}, ${reason}`]
+  const { lack } = diagnosis
+  if (lack)
+    lines.push(
+      `lost for air: ${lack.left} s left where ${lack.least} s are kept, ${lack.back} s of vacuum from air: add a station or bring it closer`,
+    )
   if (!goal) return [...lines, 'there is no free place to do it']
   if (left === null) return [...lines, `no way leads to ${place(goal)}`]
   lines.push(`${left} cells left to ${place(goal)}`)

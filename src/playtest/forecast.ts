@@ -1,10 +1,10 @@
 import { angleGap, radians } from '../shared/geometry/angle'
 import { distance, insidePolygon } from '../shared/geometry/polygon'
 import { lerp } from '../shared/geometry/segment'
-import { LEVEL_HEIGHT, type Link, type Mission, NODE_STEP } from '../shared/mission/compile'
+import { carries, isInVacuum, LEVEL_HEIGHT, type Link, type Mission, NODE_STEP } from '../shared/mission/compile'
 import type { Spot } from '../shared/mission/schema'
 import { canSee } from '../shared/space/sight'
-import { heightOf } from '../shared/world/body'
+import { heightOf, inAirlock } from '../shared/world/body'
 import { coneOf, type Guard, guardEye } from '../shared/world/guard'
 import { CHEST, NOISE, OFFICER_EXPOSES, TICK_SECONDS } from '../shared/world/rules'
 import type { Uniform } from '../shared/world/specialist'
@@ -16,7 +16,11 @@ const TICKS = Math.round(FRAME / TICK_SECONDS)
 // What a careful player leaves between them and a cone.
 const SPARE = { cells: 0.5, steps: 0.4, angle: radians(6) }
 
-type Watcher = Pick<Guard, 'id' | 'kind' | 'level' | 'x' | 'y' | 'z' | 'facing' | 'condition' | 'state' | 'machine' | 'ride'>
+type Watcher = Pick<Guard, 'id' | 'kind' | 'level' | 'x' | 'y' | 'z' | 'facing' | 'condition' | 'state' | 'machine' | 'ride' | 'hacked'> & {
+  blinded: boolean
+  // The airlock they are going through, where they see nothing.
+  airlock: string | null
+}
 
 // One position a guard holds or passes through, and all the frames in which they do.
 interface Pose {
@@ -31,6 +35,8 @@ interface Pose {
 export interface Look {
   crawling: boolean
   uniform: Uniform | null
+  // The uniform of a guard without a suit fools nobody in the vacuum.
+  suitless?: boolean
 }
 
 export interface Interval {
@@ -54,11 +60,26 @@ const widened = (guard: Watcher): Pose['cone'] => {
   return { near, far, cosine: Math.cos(radians(degrees) / 2 + SPARE.angle) }
 }
 const EYE_GRID = 8
+
+// The same whichever way it is taken.
+const airlockKey = ({ from, to }: Link): string =>
+  [from, to]
+    .map(({ level, x, y }) => `${level}/${x}/${y}`)
+    .sort()
+    .join()
+
+const openingsOf = ({ breaches, lockedAirlocks }: World): string => `${breaches.join()}/${lockedAirlocks.join()}`
 // A click lands beside a spot, where a corner may no longer hide anyone.
 const AROUND = [[0, 0], [-0.25, -0.25], [0.25, -0.25], [-0.25, 0.25], [0.25, 0.25]] // biome-ignore format: offsets
 
 // What is seen from each place does not change during a mission: fences never hide anything.
 const sightsIn = new WeakMap<Mission, Map<string, Pose['sight']>>()
+
+const watcherOf = (guard: Guard): Watcher => {
+  const { id, kind, level, x, y, z, facing, condition, state, machine, ride, hacked, blind } = guard
+  const airlock = inAirlock(guard) ? airlockKey(guard.legs[0]!.link!) : null
+  return { id, kind, level, x, y, z, facing, condition, state, machine, ride: ride && { ...ride }, hacked, blinded: blind > 0, airlock }
+}
 
 // Where guards will be if nobody disturbs them, which a player learns by watching them for a while.
 export class Forecast {
@@ -68,6 +89,9 @@ export class Forecast {
   private readonly start: number
   private readonly charges: number[]
   private readonly unlocked: number
+  private readonly openings: string
+  private readonly panels: number[]
+  private readonly free = new Map<string, Interval[]>()
   private readonly known = new Map<number, SafeInterval[]>()
   private intervals = 0
 
@@ -79,15 +103,17 @@ export class Forecast {
   ) {
     const copy = World.restore(original, world.save())
     // A cut fence hid nothing, a door did.
-    this.mission = world.unlocked.length ? world.mission : original
+    this.mission = world.unlocked.length || world.breaches.length || world.lockedAirlocks.length ? world.mission : original
     this.unlocked = world.unlocked.length
+    this.openings = openingsOf(world)
+    this.panels = world.charges.flatMap(({ panel }) => panel ?? [])
     // Only someone talking to a guard changes what the guards do.
     const speakers = copy.specialists.filter(({ order }) => order?.do === 'talk')
     copy.specialists.splice(0, copy.specialists.length, ...speakers)
     this.start = world.time
-    this.charges = world.charges.map(({ objective }) => objective)
+    this.charges = world.charges.flatMap(({ objective }) => objective ?? [])
     for (let i = 0; i <= HORIZON / FRAME; i++) {
-      this.frames.push(copy.guards.map(({ id, kind, level, x, y, z, facing, condition, state, machine, ride }) => ({ id, kind, level, x, y, z, facing, condition, state, machine, ride: ride && { ...ride } }))) // biome-ignore format: a copy
+      this.frames.push(copy.guards.map(watcherOf))
       for (let k = 0; k < TICKS; k++) copy.step(TICK_SECONDS)
     }
     this.poses = this.posesOf()
@@ -101,11 +127,14 @@ export class Forecast {
       index > this.frames.length / 2 ||
       frame.length !== world.guards.length ||
       this.unlocked !== world.unlocked.length ||
-      world.charges.some(({ objective }) => !this.charges.includes(objective))
+      this.openings !== openingsOf(world) ||
+      world.charges.some(({ objective }) => objective !== undefined && !this.charges.includes(objective)) ||
+      world.charges.some(({ panel }) => panel !== undefined && !this.panels.includes(panel))
     )
       return false
     return world.guards.every((guard, i) => {
-      const { condition, state, facing, ...at } = frame[i]!
+      const { condition, state, facing, hacked, blinded, ...at } = frame[i]!
+      if (guard.hacked !== hacked || guard.blind > 0 !== blinded) return false
       const isAsExpected = distance(guard, at) < 0.45 && Math.abs(angleGap(guard.facing, facing)) < 0.6
       return guard.carried || (guard.condition === condition && guard.state === state && (condition !== 'up' || isAsExpected))
     })
@@ -116,8 +145,9 @@ export class Forecast {
   }
 
   // When nobody would notice someone at the node closest to a spot. A bold player leaves no spare time.
-  safeAt({ level, x, y }: Spot, { crawling, uniform }: Look, bold = false, height = heightOf(level)): SafeInterval[] {
+  safeAt({ level, x, y }: Spot, { crawling, uniform: worn, suitless }: Look, bold = false, height = heightOf(level)): SafeInterval[] {
     const [column, row] = [Math.round(x / NODE_STEP), Math.round(y / NODE_STEP)]
+    const uniform = suitless && isInVacuum(this.mission, { level, x, y }) ? null : worn
     const look = (crawling ? 1 : 0) + (uniform === null ? 0 : uniform === 'guard' ? 2 : 4) + (bold ? 8 : 0)
     const above = Math.round((height - heightOf(level) + LEVEL_HEIGHT) * 2)
     const key = (((above * 4 + level) * 256 + row) * 256 + column) * 16 + look
@@ -134,11 +164,37 @@ export class Forecast {
   }
 
   // When nobody would notice someone during the whole way through a link.
-  safeOn({ from, to }: Link, look: Look): Interval[] {
+  safeOn(link: Link, look: Look): Interval[] {
+    // Nobody is seen inside an airlock, but they have to wait for it to be free.
+    if (link.kind === 'airlock') return this.freeOf(link)
+    const { from, to } = link
     const [bottom, top] = [heightOf(from.level), heightOf(to.level)]
     return [0.25, 0.5, 0.75]
       .map((done): Interval[] => this.safeAt({ level: from.level, ...lerp(from, to, done) }, look, false, bottom + (top - bottom) * done))
       .reduce(shared)
+  }
+
+  private freeOf(link: Link): Interval[] {
+    const key = airlockKey(link)
+    const known = this.free.get(key)
+    if (known) return known
+    const free = this.clearIntervals(this.frames.map((guards) => guards.some(({ airlock }) => airlock === key)))
+    this.free.set(key, free)
+    return free
+  }
+
+  private clearIntervals(taken: ArrayLike<number | boolean>): Interval[] {
+    const count = this.frames.length
+    const intervals: Interval[] = []
+    let from: number | null = null
+    for (let i = 0; i <= count; i++) {
+      const clear = i < count && !taken[i]
+      if (clear && from === null) from = this.start + i * FRAME
+      if (clear || from === null) continue
+      intervals.push({ from, to: i === count ? Number.POSITIVE_INFINITY : this.start + (i - 1) * FRAME })
+      from = null
+    }
+    return intervals
   }
 
   isSafe(spot: Spot & { z?: number }, look: Look, time: number, bold = false): boolean {
@@ -151,7 +207,7 @@ export class Forecast {
     sightsIn.set(this.mission, sights)
     this.frames.forEach((guards, frame) => {
       for (const guard of guards) {
-        if (guard.condition !== 'up') continue
+        if (guard.condition !== 'up' || guard.hacked || guard.blinded || guard.airlock) continue
         const { id, z, facing } = guard
         const [x, y] = [Math.round(guard.x * EYE_GRID) / EYE_GRID, Math.round(guard.y * EYE_GRID) / EYE_GRID]
         const eye = `${x}/${y}/${z.toFixed(1)}`
@@ -187,12 +243,13 @@ export class Forecast {
       const [dx, dy] = [spot.x - guard.x, spot.y - guard.y]
       const gap = dx * dx + dy * dy
       const onFoot = !guard.machine && !guard.ride?.aboard
-      const heard = onFoot && !look.crawling && !disguised && Math.abs(guard.z - spot.z) < 1 && gap <= (NOISE.walk + SPARE.steps) ** 2
+      const inEarshot = onFoot && !look.crawling && !disguised && Math.abs(guard.z - spot.z) < 1 && gap <= (NOISE.walk + SPARE.steps) ** 2
+      const heard = inEarshot && carries(this.mission, spot, guard)
       if (gap > reach * reach || ((guard.machine || gap > 1) && !heard && dx * ahead.x + dy * ahead.y < cone.cosine * Math.sqrt(gap)))
         return false
       const known = key === undefined ? undefined : sight.get(key)
       if (known !== undefined) return known
-      const eye = guardEye(guard as Guard)
+      const eye = guardEye(guard as unknown as Guard)
       const seen = AROUND.some(([x, y]) => canSee(this.mission, eye, { ...chest, x: chest.x + x!, y: chest.y + y! }))
       if (key !== undefined) sight.set(key, seen)
       return seen
@@ -200,20 +257,10 @@ export class Forecast {
   }
 
   private intervalsAt(spot: Spot & { z: number }, look: Look, key: number, spare: number): SafeInterval[] {
-    const count = this.frames.length
-    const watched = new Uint8Array(count)
+    const watched = new Uint8Array(this.frames.length)
     for (const { frames } of this.posesNoticing(spot, look, key))
       for (const frame of frames) for (let k = -spare; k <= spare; k++) watched[frame + k] = 1
-    const intervals: SafeInterval[] = []
-    let from: number | null = null
-    for (let i = 0; i <= count; i++) {
-      const clear = i < count && !watched[i]
-      if (clear && from === null) from = this.start + i * FRAME
-      if (clear || from === null) continue
-      intervals.push({ id: ++this.intervals, from, to: i === count ? Number.POSITIVE_INFINITY : this.start + (i - 1) * FRAME })
-      from = null
-    }
-    return intervals
+    return this.clearIntervals(watched).map((interval) => ({ id: ++this.intervals, ...interval }))
   }
 
   private isRestricted(spot: Spot): boolean {

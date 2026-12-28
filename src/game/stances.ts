@@ -9,6 +9,9 @@ const AT_WORK: Partial<Record<NonNullable<Specialist['order']>['do'], Stance>> =
   drown: 'crawl',
   grenade: 'throw',
   stone: 'throw',
+  railgun: 'aim',
+  pulse: 'throw',
+  hologram: 'throw',
 }
 
 // On stairs people walk; a ladder or a wall takes their hands too.

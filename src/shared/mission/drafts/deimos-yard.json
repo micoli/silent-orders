@@ -1,0 +1,120 @@
+{
+  "format": 1,
+  "id": "deimos-yard",
+  "name": { "fr": "Le chantier de Deimos", "en": "The Deimos yard" },
+  "era": "2350",
+  "faction": "alliance",
+  "airless": true,
+  "ground": "deck",
+  "light": "night",
+  "width": 56,
+  "height": 28,
+  "rank": 10,
+  "briefing": {
+    "fr": "Un faux ordre va faire tirer les canons du chantier sur un convoi, et chaque camp accusera l’autre. Volez l’ordre au poste de commandement, détruisez le calculateur de tir et repartez par la navette. Le quai est muet mais sans air ; le tunnel a de l’air, des gardes et de l’écho.",
+    "en": "A forged order is about to turn the yard’s guns on a convoy, and each side will blame the other. Steal the order from the command post, destroy the firing computer and leave by the shuttle. The quay is silent but has no air; the tunnel has air, guards and echoes."
+  },
+  "context": {
+    "fr": "Carnet d’un pointeur du chantier de Deimos, retrouvé dans un casier.\n\n« Exercice à blanc, qu’ils disent. On a pourtant chargé les six pièces, et personne n’a voulu signer le bon. »\n\n« L’ordre est arrivé sans numéro de série. L’officier l’a lu deux fois, puis il a demandé à quelle heure passait le convoi. »",
+    "en": "Notebook of a gun layer at the Deimos yard, found in a locker.\n\n“A dry run, they say. Yet we loaded all six guns, and nobody would sign the docket.”\n\n“The order came in with no serial number. The officer read it twice, then asked what time the convoy was due.”"
+  },
+  "par": 600,
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 4, "y": 9 } },
+    { "specialist": "technician", "start": { "level": 0, "x": 6, "y": 9 } },
+    { "specialist": "sapper", "start": { "level": 0, "x": 4, "y": 11 } },
+    { "specialist": "spy", "start": { "level": 0, "x": 6, "y": 11 } },
+    { "specialist": "marksman", "start": { "level": 0, "x": 4, "y": 13 } },
+    { "specialist": "diver", "start": { "level": 0, "x": 6, "y": 13 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "name": "docking bay", "shape": { "x": 2, "y": 6, "width": 12, "height": 14 }, "floor": "tile" },
+        { "name": "tunnel", "shape": { "x": 4, "y": 20, "width": 40, "height": 3 }, "floor": "concrete" },
+        { "name": "west niche", "shape": { "x": 12, "y": 23, "width": 3, "height": 3 }, "floor": "concrete" },
+        { "name": "east niche", "shape": { "x": 29, "y": 23, "width": 3, "height": 3 }, "floor": "concrete" },
+        { "name": "lock bay", "shape": { "x": 40, "y": 8, "width": 5, "height": 12 }, "floor": "tile" },
+        { "name": "command post", "shape": { "x": 45, "y": 8, "width": 9, "height": 6 }, "floor": "carpet" },
+        { "name": "fire control", "shape": { "x": 45, "y": 14, "width": 9, "height": 6 }, "floor": "tile" }
+      ],
+      "surfaces": [{ "kind": "space", "shape": { "x": 0, "y": 0, "width": 56, "height": 6 } }],
+      "doors": [
+        { "from": [12.75, 23], "to": [14.25, 23] },
+        { "from": [29.75, 23], "to": [31.25, 23] },
+        { "from": [45, 10], "to": [45, 11.5] },
+        { "from": [45, 16], "to": [45, 17.5] },
+        { "from": [50, 14], "to": [51.5, 14] }
+      ],
+      "furniture": [
+        { "model": "shuttle", "x": 7, "y": 16.5, "turn": 1 },
+        { "model": "crate-stack", "x": 12, "y": 8, "turn": 0 },
+        { "model": "container", "x": 24, "y": 14, "turn": 0 },
+        { "model": "crate-long", "x": 32, "y": 10.5, "turn": 0 },
+        { "model": "crate-stack", "x": 33, "y": 17, "turn": 0 },
+        { "model": "pipes", "x": 20, "y": 20.6, "turn": 0 },
+        { "model": "pipes", "x": 38, "y": 20.6, "turn": 0 },
+        { "model": "desk", "x": 52, "y": 9, "turn": 0 },
+        { "model": "map-table", "x": 52, "y": 11.5, "turn": 0 },
+        { "model": "radio", "x": 48, "y": 19, "turn": 0 }
+      ]
+    }
+  ],
+  "links": [
+    { "kind": "airlock", "from": { "level": 0, "x": 13, "y": 13 }, "to": { "level": 0, "x": 15, "y": 13 } },
+    { "kind": "airlock", "from": { "level": 0, "x": 39, "y": 13 }, "to": { "level": 0, "x": 41, "y": 13 } },
+    { "kind": "airlock", "from": { "level": 0, "x": 9, "y": 19 }, "to": { "level": 0, "x": 9, "y": 21 } },
+    { "kind": "airlock", "from": { "level": 0, "x": 42, "y": 19 }, "to": { "level": 0, "x": 42, "y": 21 } },
+    { "kind": "airlock", "from": { "level": 0, "x": 8, "y": 7 }, "to": { "level": 0, "x": 8, "y": 5 } }
+  ],
+  "guards": [
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 19, "y": 6.8, "wait": 4 }, { "level": 0, "x": 35, "y": 6.8, "wait": 4 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 20, "y": 10, "wait": 4 }, { "level": 0, "x": 20, "y": 18, "wait": 4 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 17, "y": 21.5, "wait": 5 }, { "level": 0, "x": 26, "y": 21.5, "wait": 5 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 37, "y": 21.5, "wait": 4 }, { "level": 0, "x": 42, "y": 21.5, "wait": 8 }],
+      "followers": 0
+    },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 49, "y": 11, "wait": 0, "facing": 180 }], "followers": 0 },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 46.5, "y": 16, "wait": 4 }, { "level": 0, "x": 52, "y": 18, "wait": 4 }],
+      "followers": 0
+    }
+  ],
+  "cameras": [{ "level": 0, "x": 39.6, "y": 10, "facing": 170, "sweep": 40 }],
+  "alarms": [{ "level": 0, "x": 43, "y": 18.5 }, { "level": 0, "x": 25, "y": 22.4 }],
+  "airStations": [{ "level": 0, "x": 27, "y": 18.5 }],
+  "panels": [{ "level": 0, "from": [47, 8], "to": [49, 8] }],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "L’ordre falsifié", "en": "The forged order" },
+      "optional": false,
+      "item": "documents",
+      "at": { "level": 0, "x": 52, "y": 11.5 }
+    },
+    {
+      "kind": "destroy",
+      "name": { "fr": "Le calculateur de tir", "en": "The firing computer" },
+      "optional": false,
+      "target": { "level": 0, "x": 51, "y": 16.5, "model": "servers", "turn": 0 }
+    },
+    { "kind": "quiet", "name": { "fr": "Aucune alarme", "en": "No alarm" }, "optional": true }
+  ],
+  "reinforcements": { "entry": { "level": 0, "x": 30, "y": 18.5 }, "count": 3 },
+  "extraction": { "level": 0, "shape": { "x": 2.5, "y": 8, "width": 5.5, "height": 6 } }
+}

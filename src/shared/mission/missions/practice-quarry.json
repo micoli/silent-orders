@@ -1,0 +1,95 @@
+{
+  "format": 1,
+  "id": "practice-quarry",
+  "name": { "fr": "La carrière d’exercice", "en": "The practice quarry" },
+  "era": "2350",
+  "faction": "alliance",
+  "airless": true,
+  "air": 30,
+  "ground": "regolith",
+  "light": "day",
+  "width": 46,
+  "height": 26,
+  "rank": 0,
+  "briefing": {
+    "fr": "Une ancienne carrière, prêtée pour l’entraînement. Des volontaires aux couleurs de l’Alliance jouent les gardes. Le manque d’air, lui, est bien réel. Prenez la clé d’exercice dans le bâtiment d’en face, puis réunissez tout le monde dans la zone d’extraction, si possible sans déclencher d’alarme. Surveillez les jauges d’air : dehors, courir les vide trois fois plus vite. Une borne permet de les remplir.",
+    "en": "An old quarry, on loan for training. Volunteers in Alliance colours play the guards. The lack of air is quite real. Take the drill key from the building across the way, then gather everyone in the extraction zone, ideally without setting off an alarm. Watch the air gauges: outside, running drains them three times as fast. A station refills them."
+  },
+  "context": {
+    "fr": "Consignes affichées près du sas de la carrière, complétées au feutre par les promotions précédentes.\n\n« [Brisk, amused instructor.] Regardez votre jauge avant de regarder le paysage. Le paysage sera encore là dans une heure, pas forcément vous. Et non, courir ne fait pas respirer moins. »\n\n« Ajout d’une autre main : la sentinelle dehors s’appelle Ferdinand. Il n’entend rien, c’est le vide, pas la peine de chuchoter. »",
+    "en": "Standing orders posted by the quarry airlock, with marker notes from earlier intakes.\n\n“[Brisk, amused instructor.] Check your gauge before you check the view. The view will still be there in an hour, you may not. And no, running does not make you breathe less.”\n\n“Added in another hand: the sentry outside is called Ferdinand. He hears nothing, it is a vacuum, there is no need to whisper.”"
+  },
+  "par": 240,
+  "team": [
+    { "specialist": "technician", "start": { "level": 0, "x": 4, "y": 12 } },
+    { "specialist": "spy", "start": { "level": 0, "x": 4, "y": 14 } },
+    { "specialist": "marksman", "start": { "level": 0, "x": 5.5, "y": 12 } },
+    { "specialist": "sapper", "start": { "level": 0, "x": 5.5, "y": 14 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "name": "airlock house", "shape": { "x": 2, "y": 9, "width": 8, "height": 8 }, "floor": "deck" },
+        { "name": "drill building", "shape": { "x": 28, "y": 3, "width": 16, "height": 20 }, "floor": "deck" }
+      ],
+      "walls": [{ "from": [33, 3], "to": [33, 23] }, { "from": [33, 9], "to": [44, 9] }, { "from": [33, 17], "to": [44, 17] }],
+      "doors": [{ "from": [33, 11.5], "to": [33, 14.5] }, { "from": [35, 9], "to": [36.5, 9] }, { "from": [37, 17], "to": [39, 17] }],
+      "furniture": [
+        { "model": "desk", "x": 42, "y": 4.2, "turn": 0 },
+        { "model": "lockers", "x": 4, "y": 9.4, "turn": 0 },
+        { "model": "lockers", "x": 7.5, "y": 9.4, "turn": 0 },
+        { "model": "bunk", "x": 3.2, "y": 16.2, "turn": 0 },
+        { "model": "metal-shelf", "x": 38.5, "y": 3.6, "turn": 0 },
+        { "model": "cabinet", "x": 43.4, "y": 7, "turn": 1 },
+        { "model": "lockers", "x": 30.5, "y": 3.6, "turn": 0 },
+        { "model": "crate", "x": 43, "y": 16.2, "turn": 0 },
+        { "model": "crate", "x": 34, "y": 22.4, "turn": 0 },
+        { "model": "barrels", "x": 43, "y": 22.2, "turn": 0 },
+        { "model": "gas-bottles", "x": 20.2, "y": 7.4, "turn": 0 },
+        { "model": "rover", "x": 15, "y": 23, "turn": 1 },
+        { "model": "rock", "x": 22.5, "y": 14.5, "turn": 0 },
+        { "model": "rock", "x": 24, "y": 21, "turn": 3 },
+        { "model": "rock", "x": 13, "y": 17.5, "turn": 3 },
+        { "model": "rock", "x": 1, "y": 4, "turn": 1 },
+        { "model": "rock", "x": 23.5, "y": 3, "turn": 2 },
+        { "model": "rock", "x": 9.5, "y": 4.5, "turn": 3 },
+        { "model": "rock", "x": 29.5, "y": 25, "turn": 3 },
+        { "model": "rock", "x": 21, "y": 17, "turn": 3 },
+        { "model": "rock", "x": 15.5, "y": 8.5, "turn": 0 },
+        { "model": "rock", "x": 21.5, "y": 22, "turn": 1 },
+        { "model": "big-rock", "x": 16.5, "y": 12, "turn": 0 },
+        { "model": "big-rock", "x": 13, "y": 4, "turn": 3 },
+        { "model": "big-rock", "x": 5, "y": 5, "turn": 3 }
+      ]
+    }
+  ],
+  "links": [
+    { "kind": "airlock", "from": { "level": 0, "x": 9, "y": 13 }, "to": { "level": 0, "x": 11, "y": 13 } },
+    { "kind": "airlock", "from": { "level": 0, "x": 27, "y": 19 }, "to": { "level": 0, "x": 29, "y": 19 } }
+  ],
+  "guards": [
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 19, "y": 20.5, "wait": 0, "facing": 90 }], "followers": 0 },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 37, "y": 14, "wait": 12, "facing": 270 }, { "level": 0, "x": 42.5, "y": 11, "wait": 10, "facing": 0 }],
+      "followers": 0
+    }
+  ],
+  "cameras": [
+    { "level": 0, "x": 36.5, "y": 16.5, "facing": 270, "sweep": 0 },
+    { "level": 0, "x": 34, "y": 3.8, "facing": 15, "sweep": 0 },
+    { "level": 0, "x": 43, "y": 19.5, "facing": 170, "sweep": 0 }
+  ],
+  "airStations": [{ "level": 0, "x": 19, "y": 8 }],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre la clé de l’exercice", "en": "Take the drill key" },
+      "optional": false,
+      "item": "drive",
+      "at": { "level": 0, "x": 42, "y": 4.2 }
+    },
+    { "kind": "quiet", "name": { "fr": "Aucune alarme", "en": "No alarm" }, "optional": true }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 34, "y": 18.5, "width": 6, "height": 4 } }
+}

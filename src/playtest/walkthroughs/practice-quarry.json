@@ -1,0 +1,7 @@
+[
+  { "who": "technician", "hack": { "camera": 0 } },
+  { "who": "spy", "go": [33.6, 6] },
+  { "who": "marksman", "railgun": 3 },
+  { "who": "spy", "take": 0 },
+  { "who": "technician", "hack": { "camera": 2 } }
+]

@@ -39,3 +39,11 @@ it('adds cover on its level and leaves the definition as it was', () => {
   expect(levels).toEqual([{ furniture: [] }, { furniture: [{ model: 'crate', x: 4, y: 4, turn: 0 }] }])
   expect(definition.levels[1]).toEqual({})
 })
+
+it('gives a camera to hack its new number once another is left out', () => {
+  const cameras = [{ facing: 0 }, { facing: 90 }, { facing: 180 }]
+  const walkthrough = [{ who: 'technician', hack: { camera: 2 } }]
+  expect(tweaked({ ...definition, cameras, walkthrough }, { drop: ['camera 0'] }).walkthrough).toEqual([
+    { who: 'technician', hack: { camera: 1 } },
+  ])
+})

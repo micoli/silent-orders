@@ -5,6 +5,7 @@ import { TICK_SECONDS } from '../shared/world/rules'
 import { EMPTY_TREE } from '../shared/world/saveTree'
 import { World } from '../shared/world/world'
 import { type Bodies, bodiesOf, type Driver } from './driver'
+import practiceQuarry from './lessons/practice-quarry.json'
 import trainingYard from './lessons/training-yard.json'
 
 export interface LessonStep {
@@ -16,7 +17,10 @@ export interface LessonStep {
 }
 
 // Won games to be watched, with why each order is given.
-export const LESSONS: Partial<Record<string, LessonStep[]>> = { 'training-yard': trainingYard as LessonStep[] }
+export const LESSONS: Partial<Record<string, LessonStep[]>> = {
+  'training-yard': trainingYard as LessonStep[],
+  'practice-quarry': practiceQuarry as LessonStep[],
+}
 
 const PACE = { normal: 1, waiting: 3, skipping: 10 }
 // Someone just sent is watched at a normal pace for a while, and so is what comes before an order.

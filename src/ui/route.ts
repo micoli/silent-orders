@@ -1,6 +1,6 @@
 import { cleanCode, isCode } from '../net/identity'
-import { missionById } from '../shared/mission/missions'
-import { ERAS, type MissionJson } from '../shared/mission/schema'
+import { missionById, PLAYABLE_ERAS } from '../shared/mission/missions'
+import type { MissionJson } from '../shared/mission/schema'
 
 export type Route =
   | { screen: 'title' | 'news' | 'progress' | 'together' }
@@ -17,10 +17,10 @@ const eraOf = (mission: string | undefined) => (mission ? missionById(mission)?.
 export const parseRoute = (hash: string, search: string, narrowed = false): Route => {
   const [screen, ...parts] = hash.replace(/^#\/?|\?.*$/g, '').split('/')
   const mission = parts.find((part) => missionById(part))
-  const era = ERAS.find((each) => parts.includes(each))
+  const era = PLAYABLE_ERAS.find((each) => parts.includes(each))
   const unfinished = parts.includes(UNFINISHED) || (!!mission && narrowed) || undefined
   if (screen === 'news' || screen === 'progress' || screen === 'together') return { screen }
-  if (screen === 'operations') return { screen, era: era ?? eraOf(mission) ?? ERAS[0], unfinished, mission }
+  if (screen === 'operations') return { screen, era: era ?? eraOf(mission) ?? PLAYABLE_ERAS[0]!, unfinished, mission }
   if ((screen === 'play' || screen === 'lesson') && mission) return { screen, mission }
   if (screen !== 'room') return TITLE
   const code = cleanCode(new URLSearchParams(search).get('room') ?? '')

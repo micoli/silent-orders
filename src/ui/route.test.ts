@@ -41,6 +41,11 @@ describe('routes', () => {
     expect(read('https://game.test/#/room')).toEqual({ screen: 'title' })
   })
 
+  it('ignores an era without a mission', () => {
+    expect(read('https://game.test/#/operations/1815')).toMatchObject({ screen: 'operations', era: '1943' })
+    expect(read('https://game.test/?room=ABCDE#/room/1815')).toEqual({ screen: 'room', code: 'ABCDE', era: undefined })
+  })
+
   it('keeps the invitation while joining and drops it elsewhere', () => {
     const invited = 'https://game.test/?room=ABCDE'
     expect(urlOf({ screen: 'together' }, invited)).toBe('https://game.test/?room=ABCDE#/together')

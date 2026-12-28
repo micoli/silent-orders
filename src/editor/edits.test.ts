@@ -1,10 +1,11 @@
 import { describe, expect, it } from 'vitest'
 import { formatMission } from '../shared/mission/format'
+import { planOf } from '../shared/mission/mission.fixture'
 import { TRAINING_YARD } from '../shared/mission/missions'
 import { missionSchema } from '../shared/mission/schema'
-import { add, addLevel, copy, move, paste, remove } from './edits'
+import { add, addLevel, copy, move, paste, remove, withAirless, withEra } from './edits'
 import { elementAt, elementsOf, pick, pickWithin, type Selection } from './elements'
-import { drawn, type Options, placed } from './tools'
+import { drawn, floorsFor, isOffered, type Options, placed, surfacesFor } from './tools'
 
 const yard = TRAINING_YARD
 const options: Options = { model: 'crate', turn: 1, surface: 'road', guard: 'sentry', vehicle: 'jeep', item: 'documents' }
@@ -59,4 +60,53 @@ describe('editing a mission', () => {
     const { json } = add(yard, 0, 'alarms', { level: 0, x: 3, y: 3 })
     expect(missionSchema.parse(JSON.parse(formatMission(json)))).toEqual(json)
   })
+})
+
+describe('editing a mission of 2350', () => {
+  const orbital = withAirless(withEra(yard, '2350'), true)
+  const panel = drawn(orbital, 0, 'panel', { x: 14, y: 6 }, { x: 16, y: 6 }, options)!
+
+  it('gives it a faction, and takes back all that other eras cannot hold', () => {
+    expect(orbital).toMatchObject({ faction: 'alliance', airless: true })
+    const station = placed(panel.json, 0, 'airStation', { x: 3, y: 3 }, options, null)!
+    const airlock = drawn(station.json, 0, 'airlock', { x: 1, y: 2 }, { x: 5, y: 2 }, options)!
+    const space = drawn(airlock.json, 0, 'surface', { x: 0, y: 0 }, { x: 4, y: 4 }, { ...options, surface: 'space' })!
+    const back = withEra({ ...space.json, air: 90 }, '2020s')
+    expect(missionSchema.parse(back)).toEqual({ ...yard, era: '2020s' })
+    expect(Object.keys(back)).not.toEqual(expect.arrayContaining(['faction']))
+  })
+
+  it('draws, places, moves, copies and deletes its elements', () => {
+    const selection = panel.selection!
+    expect(elementAt(panel.json, 0, selection)).toEqual({ level: 0, from: [14, 6], to: [16, 6] })
+    expect(pick(panel.json, 0, { x: 15, y: 6 })).toEqual(selection)
+    expect(elementAt(move(panel.json, 0, [selection], 1, 2), 0, selection)).toMatchObject({ from: [15, 8], to: [17, 8] })
+    expect(paste(panel.json, 0, copy(panel.json, 0, [selection])).json.panels).toHaveLength(2)
+    expect(remove(panel.json, 0, [selection]).panels).toEqual([])
+    const station = placed(orbital, 0, 'airStation', { x: 3, y: 3 }, options, null)!
+    expect(pick(station.json, 0, { x: 3, y: 3 })).toEqual(station.selection)
+    const airlock = drawn(orbital, 0, 'airlock', { x: 1, y: 2 }, { x: 5, y: 2 }, options)!
+    expect(airlock.json.links.at(-1)).toEqual({ kind: 'airlock', from: { level: 0, x: 1, y: 2 }, to: { level: 0, x: 5, y: 2 } })
+  })
+
+  it('offers what only an airless mission holds there alone', () => {
+    for (const tool of ['airlock', 'panel', 'airStation'] as const) {
+      expect([isOffered(tool, yard), isOffered(tool, orbital)]).toEqual([false, true])
+    }
+    expect(surfacesFor(yard)).not.toContain('space')
+    expect(surfacesFor(orbital)).toContain('space')
+  })
+})
+
+it('offers the grounds of 2350 to its missions only', () => {
+  const grounds = ['regolith', 'deck'] as const
+  for (const era of ['1943', 'cold-war', '2020s'] as const) {
+    for (const ground of grounds) expect(floorsFor(planOf({ era }))).not.toContain(ground)
+  }
+  const dome = planOf({ era: '2350', faction: 'tharsis' })
+  for (const ground of grounds) {
+    expect(floorsFor(dome)).toContain(ground)
+    expect(surfacesFor(dome)).toContain(ground)
+    expect(planOf({ era: '2350', faction: 'tharsis', ground }).ground).toBe(ground)
+  }
 })

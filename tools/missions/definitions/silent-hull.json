@@ -1,0 +1,90 @@
+{
+  "id": "silent-hull",
+  "name": { "fr": "La coque muette", "en": "The silent hull" },
+  "era": "2350",
+  "faction": "tharsis",
+  "airless": true,
+  "ground": "deck",
+  "light": "night",
+  "width": 56,
+  "height": 36,
+  "briefing": {
+    "fr": "Une épave dérive avec le journal qui dit qui l’a abattue. La République veut l’effacer avant que l’Alliance ne le lise. Rapportez-le et faites taire la balise. La proue s’est détachée : la passerelle qui y mène est tenue, l’espace ne l’est que par ceux qui pensent à regarder. Une coque se perce, mais ne se referme pas.",
+    "en": "A wreck drifts with the log that says who shot it down. The Republic wants it erased before the Alliance can read it. Bring it back and silence the beacon. The bow has broken away: the gangway across is held, open space only by whoever thinks to look. A hull can be opened, and it does not close again."
+  },
+  "context": {
+    "fr": "Dernières entrées du journal radio de la station d’écoute de Phobos.\n\n« 03 h 12. Le cargo Belle Anse répond encore. Il dit qu’il a été touché par quelque chose qui n’a pas été annoncé. »\n\n« 03 h 40. Le cargo ne répond plus. La balise continue. Elle répète son nom, ce qui nous arrange beaucoup moins que le silence. »\n\n« 03 h 41. Ordre reçu : ne rien avoir entendu. »",
+    "en": "Last entries of the radio log at the Phobos listening station.\n\n“03:12. The freighter Belle Anse still answers. She says something hit her that nobody had announced.”\n\n“03:40. The freighter has stopped answering. The beacon carries on. It repeats her name, which suits us far less than silence.”\n\n“03:41. Orders received: we heard nothing.”"
+  },
+  "team": [
+    { "specialist": "diver", "start": { "level": 0, "x": 4, "y": 17 } },
+    { "specialist": "sapper", "start": { "level": 0, "x": 4, "y": 20 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "type": "store", "name": "docking bay", "shape": { "x": 2, "y": 14, "width": 10, "height": 10 } },
+        { "type": "barracks", "name": "crew deck", "shape": { "x": 22, "y": 14, "width": 12, "height": 10 } },
+        { "type": "tech", "name": "bridge", "shape": { "x": 40, "y": 14, "width": 10, "height": 10 } }
+      ],
+      "surfaces": [
+        { "kind": "space", "shape": { "x": 0, "y": 0, "width": 56, "height": 10 } },
+        { "kind": "space", "shape": { "x": 0, "y": 24, "width": 56, "height": 12 } },
+        { "kind": "space", "shape": { "x": 50, "y": 10, "width": 6, "height": 14 } },
+        { "kind": "space", "shape": { "x": 36, "y": 10, "width": 3.5, "height": 14 } },
+        { "kind": "deck", "shape": { "x": 36, "y": 11.5, "width": 3.5, "height": 2 } }
+      ],
+      "furniture": [
+        { "model": "shuttle", "x": 7, "y": 11.5, "turn": 1 },
+        { "model": "container", "x": 17, "y": 20, "turn": 1 },
+        { "model": "crate-stack", "x": 15, "y": 13 },
+
+        { "model": "antenna", "x": 20, "y": 12 },
+        { "model": "console", "x": 47, "y": 15 }
+      ],
+      "scatter": [{ "model": "crate", "count": 5 }, { "model": "barrels", "count": 3 }, { "model": "scrap-heap", "count": 2 }]
+    }
+  ],
+  "links": [
+    { "kind": "airlock", "from": { "level": 0, "x": 11, "y": 17 }, "to": { "level": 0, "x": 13, "y": 17 } },
+    { "kind": "airlock", "from": { "level": 0, "x": 7, "y": 23 }, "to": { "level": 0, "x": 7, "y": 25 } },
+    { "kind": "airlock", "from": { "level": 0, "x": 23, "y": 19 }, "to": { "level": 0, "x": 21, "y": 19 } },
+    { "kind": "airlock", "from": { "level": 0, "x": 33, "y": 17 }, "to": { "level": 0, "x": 35, "y": 17 } },
+    { "kind": "airlock", "from": { "level": 0, "x": 41, "y": 17 }, "to": { "level": 0, "x": 39, "y": 17 } },
+    { "kind": "airlock", "from": { "level": 0, "x": 49, "y": 21 }, "to": { "level": 0, "x": 51, "y": 21 } }
+  ],
+  "guards": [
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 37.5, "y": 12.5, "facing": 180 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 14, "y": 22, "wait": 7 }, { "level": 0, "x": 21, "y": 22, "wait": 7 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 25, "y": 16, "wait": 5 }, { "level": 0, "x": 31, "y": 22, "wait": 5 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 31, "y": 16, "wait": 6 }, { "level": 0, "x": 25, "y": 22, "wait": 6 }] },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 44, "y": 17, "wait": 9, "facing": 180 }, { "level": 0, "x": 44, "y": 21, "wait": 7, "facing": 180 }]
+    }
+  ],
+  "alarms": [{ "level": 0, "x": 42, "y": 15 }],
+  "airStations": [{ "level": 0, "x": 19, "y": 21 }, { "level": 0, "x": 48, "y": 22.5 }],
+  "panels": [{ "level": 0, "from": [43, 14], "to": [45, 14] }],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Le journal de bord", "en": "The ship’s log" },
+      "item": "tapes",
+      "at": { "level": 0, "x": 47, "y": 16.5 }
+    },
+    {
+      "kind": "destroy",
+      "name": { "fr": "La balise de détresse", "en": "The distress beacon" },
+      "target": { "level": 0, "x": 18, "y": 16, "model": "satellite-dish" }
+    }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 2.5, "y": 15, "width": 6, "height": 6 } },
+  "walkthrough": [
+    { "who": "diver", "drown": 0 },
+    { "who": "diver", "take": 0 },
+    { "who": "diver", "refill": 1 },
+    { "who": "sapper", "refill": 0 },
+    { "who": "sapper", "charge": 1 }
+  ]
+}

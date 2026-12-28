@@ -1,0 +1,858 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>PROTOTYPE – Le vide</title>
+<style>
+  :root { --ink: #e6e9ec; --dim: #97a1ab; --panel: #1b2026; --line: #323a43; --accent: #e8a04a; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #12161a; color: var(--ink); font: 15px/1.45 system-ui, sans-serif; }
+  main { max-width: 1320px; margin: auto; padding: 20px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  h2 { font-size: 15px; margin: 0 0 8px; }
+  p { margin: 0 0 10px; }
+  .dim { color: var(--dim); }
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 16px; align-items: start; }
+  @media (max-width: 960px) { .layout { grid-template-columns: minmax(0, 1fr); } }
+  canvas { display: block; width: 100%; height: auto; border-radius: 6px; touch-action: manipulation; cursor: crosshair; }
+  section { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 12px; margin-bottom: 12px; }
+  button { font: inherit; color: var(--ink); background: #262d35; border: 1px solid var(--line); border-radius: 5px; padding: 7px 11px; cursor: pointer; }
+  button:hover:not(:disabled) { border-color: var(--accent); }
+  button:disabled { opacity: .45; cursor: default; }
+  button[aria-pressed='true'], button.next { background: var(--accent); color: #1a1206; border-color: var(--accent); }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+  .card { width: 100%; text-align: left; margin-bottom: 6px; display: block; }
+  .card[aria-pressed='true'] { background: #2b2a26; color: var(--ink); }
+  .bar { height: 6px; background: #0d1013; border-radius: 3px; margin-top: 4px; overflow: hidden; }
+  .bar i { display: block; height: 100%; }
+  ol { margin: 0; padding: 0; list-style: none; }
+  ol li { margin-bottom: 8px; }
+  label { display: grid; grid-template-columns: 1fr 80px 42px; gap: 8px; align-items: center; font-size: 13px; margin-bottom: 4px; }
+  #log { font-size: 13px; max-height: 190px; overflow: auto; }
+  table { font-size: 13px; width: 100%; border-collapse: collapse; }
+  td, th { text-align: right; padding: 2px 4px; font-weight: normal; }
+  td:first-child, th:first-child { text-align: left; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Prototype jetable : le vide</h1>
+  <p class="dim">Question : la réserve d'air crée-t-elle de la tension, ou de la frustration ? Le bruit, les sas et la brèche se comprennent-ils sans explication ?</p>
+  <div class="row" id="tabs"></div>
+  <div class="layout">
+    <div>
+      <canvas id="map" width="968" height="616"></canvas>
+      <div class="row" id="controls"></div>
+      <p class="dim">Clic : marcher ou agir. Double-clic : courir. 1 à 4 : choisir. Espace : pause. Un clic sur un garde l'attaque : à la main pour l'infiltrateur et pour le plongeur dans l'espace, au pistolet pour les autres.</p>
+      <section><h2>Bilan de l'air</h2><table id="stats"></table></section>
+    </div>
+    <div>
+      <section id="guide"></section>
+      <section><h2>Équipe</h2><div id="team"></div></section>
+      <section><h2>Journal</h2><div id="log"></div></section>
+      <section><h2>Réglages</h2><div id="settings"></div></section>
+    </div>
+  </div>
+</main>
+
+<script>
+// PROTOTYPE. The rules only: nothing here knows about the page.
+const Vacuum = (() => {
+  const W = 44, H = 28
+  const TICK = 1 / 20
+  const DEFAULTS = { air: 60, run: 3, diver: 0.5, fill: 5, hurt: 5, radio: 20, shareAir: true }
+  const SPEED = { walk: 2.4, run: 4.5, space: 1.6, dark: 1.2, calm: 1.5, suspicion: 1.9, search: 2.1, alert: 3.2 }
+  const NAMES = { infiltrator: 'Infiltrateur', sapper: 'Sapeur', technician: 'Technicien', diver: 'Plongeur' }
+
+  const baseTiles = () => {
+    const tiles = Array.from({ length: H }, () => Array(W).fill(' '))
+    const fill = (x0, y0, x1, y1, tile) => { for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) tiles[y][x] = tile }
+    const room = (x0, y0, x1, y1) => { fill(x0, y0, x1, y1, '#'); fill(x0 + 1, y0 + 1, x1 - 1, y1 - 1, '.') }
+    fill(17, 4, 27, 21, ',')
+    room(16, 22, 28, 26)
+    room(2, 4, 16, 26)
+    room(28, 4, 42, 26)
+    fill(3, 15, 15, 15, '#'); tiles[15][9] = '.'
+    fill(29, 13, 41, 13, '#'); tiles[13][35] = '.'
+    for (const [x, y] of [[20, 7], [20, 8], [24, 9], [24, 10], [21, 13], [22, 13], [25, 18], [19, 18], [7, 9], [33, 9], [37, 19]]) tiles[y][x] = 'C'
+    tiles[8][28] = 'P'
+    return tiles
+  }
+  const LOCKS = [[16, 8], [28, 17], [16, 24], [28, 24], [36, 4]]
+  const AROUND = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]]
+  const gap = (a, b) => Math.hypot(a.x - b.x, a.y - b.y)
+  const turnBetween = (a, b) => Math.abs(Math.atan2(Math.sin(a - b), Math.cos(a - b)))
+
+  class Sim {
+    constructor({ team = [], guards = [], params = {} } = {}) {
+      this.params = { ...DEFAULTS, ...params }
+      this.tiles = baseTiles()
+      this.locks = LOCKS.map(([x, y]) => ({ x, y, locked: false, by: null }))
+      for (const { x, y } of this.locks) this.tiles[y][x] = 'A'
+      this.panel = { x: 28, y: 8, charge: null, open: false }
+      this.alarm = { x: 40, y: 20, disabled: false, rung: 0 }
+      this.station = { x: 18, y: 20 }
+      this.order = { x: 39, y: 8, taken: false }
+      this.exit = { x: 3, y: 18, w: 5, h: 6 }
+      this.compartments = this.flood()
+      this.empty = new Set()
+      this.time = 0; this.started = false; this.outcome = 'playing'
+      this.noises = []; this.radios = []; this.log = []; this.kills = 0; this.seed = 7
+      this.team = team.map(([kind, x, y, extra]) => ({
+        id: kind, kind, name: NAMES[kind], suit: true, x, y, path: [], transit: null, order: null, worked: 0, repath: 0, running: false,
+        hp: 100, air: this.params.air, dark: false, silent: 15, condition: 'up', downLeft: 60, bullets: 8, waiting: true, warned: false,
+        stats: { out: 0, still: 0, least: this.params.air, none: 0, queue: 0 }, ...extra,
+      }))
+      this.guards = []
+      for (const guard of guards) this.addGuard(guard)
+    }
+
+    addGuard({ suit = false, patrol, facing = 0 }) {
+      const [x, y] = patrol[0]
+      this.guards.push({
+        id: this.guards.length, suit, patrol, stop: 0, rest: patrol[0][2] ?? 0, x, y, facing, post: facing, path: [], transit: null, hp: 100, state: 'calm',
+        condition: 'up', seen: {}, goal: null, target: null, lost: 0, left: 0, repath: 0, fire: 0, choking: 0, found: new Set(), errand: false,
+      })
+      return this.guards.at(-1)
+    }
+
+    say(text) { this.log.push({ time: this.time, text }) }
+    random() { this.seed = (this.seed * 16807) % 2147483647; return this.seed / 2147483647 }
+    tile(x, y) { return this.tiles[Math.round(y)]?.[Math.round(x)] ?? ' ' }
+
+    flood() {
+      const ids = new Map()
+      let next = 0
+      for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+        if (this.tiles[y][x] !== '.' || ids.has(y * W + x)) continue
+        const open = [[x, y]]
+        ids.set(y * W + x, next)
+        while (open.length) {
+          const [cx, cy] = open.pop()
+          for (const [dx, dy] of AROUND.slice(0, 4)) {
+            const key = (cy + dy) * W + cx + dx
+            if (!['.', 'C'].includes(this.tiles[cy + dy]?.[cx + dx]) || ids.has(key)) continue
+            ids.set(key, next)
+            open.push([cx + dx, cy + dy])
+          }
+        }
+        next++
+      }
+      return ids
+    }
+    compartmentAt({ x, y }) { return this.compartments.get(Math.round(y) * W + Math.round(x)) }
+    hasAir(at) { const id = this.compartmentAt(at); return id !== undefined && !this.empty.has(id) }
+    inSpace(at) { return this.tile(at.x, at.y) === ' ' }
+
+    canPass(who, x, y) {
+      if (x < 0 || y < 0 || x >= W || y >= H) return false
+      const tile = this.tiles[y][x]
+      if (tile === ' ') return who.kind === 'diver'
+      if (tile === '.' || tile === ',') return who.suit || this.hasAir({ x, y })
+      if (tile !== 'A') return false
+      const lock = this.locks.find((each) => each.x === x && each.y === y)
+      if (lock.locked) return false
+      return who.suit || this.sidesOf(lock).every((side) => this.hasAir(side))
+    }
+    sidesOf({ x, y }) {
+      return this.tiles[y][x - 1] === '#' ? [{ x, y: y - 1 }, { x, y: y + 1 }] : [{ x: x - 1, y }, { x: x + 1, y }]
+    }
+
+    // Dijkstra on tiles: small enough here.
+    pathTo(who, isGoal) {
+      const start = Math.round(who.y) * W + Math.round(who.x)
+      const costs = new Map([[start, 0]]), parents = new Map(), open = [[0, start]], done = new Set()
+      while (open.length) {
+        let best = 0
+        for (let i = 1; i < open.length; i++) if (open[i][0] < open[best][0]) best = i
+        const [cost, node] = open.splice(best, 1)[0]
+        if (done.has(node)) continue
+        done.add(node)
+        const [x, y] = [node % W, Math.floor(node / W)]
+        if (this.tiles[y][x] !== 'A' && isGoal({ x, y })) {
+          const path = []
+          for (let at = node; at !== start; at = parents.get(at)) path.unshift({ x: at % W, y: Math.floor(at / W) })
+          return path
+        }
+        for (const [dx, dy] of AROUND) {
+          const [nx, ny] = [x + dx, y + dy]
+          if (!this.canPass(who, nx, ny)) continue
+          const isLock = this.tiles[ny][nx] === 'A'
+          if (dx && dy && (isLock || this.tiles[y][x] === 'A' || !this.canPass(who, nx, y) || !this.canPass(who, x, ny))) continue
+          const next = ny * W + nx, total = cost + Math.hypot(dx, dy) + (isLock ? 7 : 0)
+          if (total >= (costs.get(next) ?? Infinity)) continue
+          costs.set(next, total); parents.set(next, node); open.push([total, next])
+        }
+      }
+      return null
+    }
+    sendTo(who, at) {
+      const path = this.pathTo(who, (tile) => tile.x === Math.round(at.x) && tile.y === Math.round(at.y))
+      who.path = path ?? []
+      return !!path
+    }
+
+    canSee(a, b) {
+      const steps = Math.ceil(gap(a, b) * 5)
+      for (let i = 1; i < steps; i++) {
+        const tile = this.tile(a.x + ((b.x - a.x) * i) / steps, a.y + ((b.y - a.y) * i) / steps)
+        if (tile === '#' || tile === 'A' || tile === 'P' || tile === 'C') return false
+      }
+      return true
+    }
+
+    noise(at, radius) {
+      const carries = this.hasAir(at)
+      this.noises.push({ x: at.x, y: at.y, radius, carries, age: 0 })
+      if (!carries) return 0
+      const heard = this.guards.filter((guard) => guard !== at && guard.condition === 'up' && !guard.transit && guard.state !== 'alert' &&
+        this.compartmentAt(guard) === this.compartmentAt(at) && gap(guard, at) <= radius)
+      for (const guard of heard) this.draw(guard, at, 'suspicion')
+      return heard.length
+    }
+    draw(guard, at, state) {
+      Object.assign(guard, { state, left: state === 'search' ? 30 : 4 })
+      guard.goal = { x: Math.round(at.x), y: Math.round(at.y) }
+      if (!this.sendTo(guard, guard.goal)) {
+        guard.path = []
+        guard.facing = Math.atan2(at.y - guard.y, at.x - guard.x)
+      }
+    }
+    alert(guard, at, target) {
+      const already = guard.state === 'alert'
+      Object.assign(guard, { state: 'alert', goal: { x: at.x, y: at.y }, target, lost: 0 })
+      if (already) return
+      guard.path = []
+      guard.repath = 0
+      if (guard.suit) {
+        this.radios.push({ x: guard.x, y: guard.y, radius: this.params.radio, age: 0 })
+        const called = this.guards.filter((each) => each !== guard && each.condition === 'up' && each.state !== 'alert' && gap(each, guard) <= this.params.radio)
+        for (const each of called) this.draw(each, at, 'search')
+        this.say(`Un garde en scaphandre donne l'alerte : ${called.length} prévenu(s) par radio.`)
+        return
+      }
+      this.say('Un garde sans scaphandre donne l\'alerte.')
+      guard.errand = !this.alarm.disabled && this.compartmentAt(guard) === this.compartmentAt(this.alarm)
+    }
+    ring(at, why) {
+      this.alarm.rung++
+      this.say(`${why} : l'alarme sonne.`)
+      if (this.alarm.rung > 1) return
+      for (const patrol of [[[41, 24]], [[41, 22]]]) this.draw(this.addGuard({ suit: true, patrol, facing: Math.PI }), at, 'search')
+    }
+
+    command(id, order) {
+      const who = this.team.find((each) => each.id === id)
+      if (!who || who.condition !== 'up' || this.outcome !== 'playing') return false
+      this.started = true
+      who.waiting = false
+      if (order.do === 'dark') {
+        who.dark = !who.dark && this.inSpace(who) && who.silent > 3
+        return who.dark
+      }
+      Object.assign(who, { order: null, worked: 0, repath: 0, running: !!order.run })
+      if (order.do === 'walk') {
+        const found = this.sendTo(who, order.at)
+        if (!found) this.say(`${who.name} : pas de chemin.`)
+        return found
+      }
+      who.path = []
+      who.order = order
+      return true
+    }
+
+    spotOf({ do: what, target }) {
+      if (what === 'attack') return this.guards[target]
+      if (what === 'revive') return this.team.find(({ id }) => id === target)
+      if (what === 'lock') return this.locks[target]
+      return { charge: this.panel, disable: this.alarm, fill: this.station, take: this.order }[what]
+    }
+
+    step() {
+      if (this.outcome !== 'playing') return
+      for (const list of [this.noises, this.radios]) for (const each of list) each.age += TICK
+      this.noises = this.noises.filter(({ age }) => age < 0.8)
+      this.radios = this.radios.filter(({ age }) => age < 0.8)
+      if (!this.started) return
+      this.time += TICK
+      for (const who of this.team) this.stepSpecialist(who)
+      for (const guard of this.guards) this.stepGuard(guard)
+      if (this.panel.charge !== null && (this.panel.charge -= TICK) <= 0) this.breach()
+      if (Math.round(this.time / TICK) % 10 === 0) {
+        for (const who of this.team) {
+          if (who.condition !== 'up' || who.transit || !who.path.length || this.inSpace(who)) continue
+          this.noise(who, who.running ? 5 : 1.5)
+        }
+      }
+      this.judge()
+    }
+
+    move(who, speed) {
+      if (who.transit) {
+        who.transit.left -= TICK
+        if (who.transit.left > 0) return
+        const { lock, to } = who.transit
+        Object.assign(who, { x: to.x, y: to.y, transit: null })
+        lock.by = null
+        return
+      }
+      const next = who.path[0]
+      if (!next) return
+      if (this.tiles[next.y][next.x] === 'A') {
+        const lock = this.locks.find((each) => each.x === next.x && each.y === next.y)
+        if (lock.locked) { who.path = []; return }
+        if (lock.by) { if (who.stats && !this.hasAir(who)) who.stats.queue += TICK; return }
+        lock.by = who
+        who.transit = { lock, left: 3, to: { x: lock.x * 2 - Math.round(who.x), y: lock.y * 2 - Math.round(who.y) } }
+        who.path.shift()
+        if (who.path[0]?.x === who.transit.to.x && who.path[0]?.y === who.transit.to.y) who.path.shift()
+        return
+      }
+      if (!this.canPass(who, next.x, next.y)) { who.path = []; return }
+      const left = gap(who, next), pace = speed * TICK
+      who.facing = Math.atan2(next.y - who.y, next.x - who.x)
+      if (left <= pace) { who.x = next.x; who.y = next.y; who.path.shift(); return }
+      who.x += ((next.x - who.x) / left) * pace
+      who.y += ((next.y - who.y) / left) * pace
+    }
+
+    stepSpecialist(who) {
+      if (who.condition === 'dead') return
+      this.breathe(who)
+      if (who.condition === 'down') {
+        const helped = this.team.some(({ order, worked, condition }) => condition === 'up' && order?.do === 'revive' && order.target === who.id && worked > 0)
+        if (!helped && (who.downLeft -= TICK) <= 0) { who.condition = 'dead'; this.say(`${who.name} est mort.`) }
+        return
+      }
+      if (who.order && !who.transit) this.pursue(who)
+      const floating = this.inSpace(who)
+      if (!floating) who.dark = false
+      this.move(who, floating ? (who.dark ? SPEED.dark : SPEED.space) : who.running ? SPEED.run : SPEED.walk)
+    }
+
+    breathe(who) {
+      if (who.dark) { who.silent = Math.max(0, who.silent - TICK); if (!who.silent) who.dark = false }
+      else who.silent = Math.min(15, who.silent + 3 * TICK)
+      if (who.waiting || who.transit || this.hasAir(who)) return
+      const running = who.running && who.path.length && !this.inSpace(who)
+      const rate = (running ? this.params.run : 1) * (who.kind === 'diver' ? this.params.diver : 1)
+      who.air = Math.max(0, who.air - rate * TICK)
+      who.stats.out += TICK
+      who.stats.least = Math.min(who.stats.least, who.air)
+      if (!who.path.length && !who.worked) who.stats.still += TICK
+      if (who.air <= this.params.air / 4 && !who.warned) { who.warned = true; this.say(`${who.name} : plus que 25 % d'air !`) }
+      if (who.air > 0 || who.condition !== 'up') return
+      who.stats.none += TICK
+      this.hurt(who, this.params.hurt * TICK, 'manque d\'air')
+    }
+
+    hurt(who, damage, cause) {
+      if (who.condition !== 'up') return
+      who.hp -= damage
+      if (who.hp > 0) return
+      Object.assign(who, { hp: 0, condition: 'down', path: [], order: null, dark: false, worked: 0 })
+      this.say(`${who.name} est à terre (${cause}).`)
+    }
+
+    pursue(who) {
+      const { order } = who
+      const at = this.spotOf(order)
+      const drags = order.do === 'attack' && who.kind === 'diver' && this.inSpace(who)
+      const shoots = order.do === 'attack' && who.kind !== 'infiltrator' && !drags
+      if (order.do === 'attack' && at.condition !== 'up') { who.order = null; who.path = []; return }
+      if (order.do === 'bang') { who.order = null; this.shot(who); return }
+      const reach = shoots ? 8 : drags ? 1.6 : 1.5
+      const isClose = !at.transit && gap(who, at) <= reach && (order.do !== 'attack' || this.canSee(who, at))
+      if (!isClose) {
+        who.worked = 0
+        if ((who.repath -= TICK) > 0 && who.path.length) return
+        who.repath = 0.4
+        const path = this.pathTo(who, (tile) => gap(tile, at) <= (order.do === 'attack' ? reach - 0.3 : 1.1) &&
+          (order.do !== 'attack' || this.canSee(tile, at)) && (!drags || this.inSpace(tile)))
+        // The diver waits under the quay for the guard to come by.
+        if (!path && drags) { who.path = []; return }
+        if (!path) { this.say(`${who.name} : hors d'atteinte.`); who.order = null; who.path = []; return }
+        // On the right tile already, but not at its centre yet.
+        who.path = path.length ? path : [{ x: Math.round(who.x), y: Math.round(who.y) }]
+        return
+      }
+      who.path = []
+      who.worked += TICK
+      const needed = { attack: shoots ? 0.4 : drags ? 0.5 : 0, charge: 3, disable: 3, lock: 3, take: 0.5, revive: 4, fill: this.params.fill }[order.do]
+      if (who.worked < needed) return
+      who.worked = 0
+      if (order.do === 'attack' && shoots) {
+        if (!who.bullets) { who.order = null; this.say(`${who.name} : plus de balles.`); return }
+        who.bullets--
+        at.hp -= 50
+        this.shot(who)
+        if (at.hp > 0) { this.alert(at, who, who.id); return }
+        this.fell(at)
+      } else if (order.do === 'attack') {
+        if (at.state === 'alert') { who.order = null; this.say('Garde en alerte : impossible au corps à corps.'); return }
+        this.fell(at, drags)
+      }
+      who.order = null
+      if (order.do === 'charge' && !this.panel.open) { this.panel.charge = 8; this.say('Charge posée : 8 s.') }
+      if (order.do === 'disable') { this.alarm.disabled = true; this.say('Alarme coupée.') }
+      if (order.do === 'lock') { at.locked = !at.locked; this.say(at.locked ? 'Sas verrouillé.' : 'Sas déverrouillé.') }
+      if (order.do === 'take') { this.order.taken = true; this.say('Ordre de tir volé : retour à la navette.') }
+      if (order.do === 'fill') { who.air = this.params.air; who.warned = false; this.say(`${who.name} : plein d'air.`) }
+      if (order.do === 'revive') {
+        Object.assign(at, { condition: 'up', hp: 50, downLeft: 60 })
+        if (this.params.shareAir) who.air = at.air = (who.air + at.air) / 2
+        this.say(`${at.name} est relevé, avec ${Math.round(at.air)} s d'air.`)
+      }
+    }
+    shot(who) {
+      const heard = this.noise(who, 15)
+      this.say(this.hasAir(who) ? `Coup de feu : ${heard} garde(s) l'entendent.` : 'Coup de feu dans le vide : personne ne l\'entend.')
+    }
+    fell(guard, drifts = false, how = 'Garde abattu.') {
+      if (guard.transit) guard.transit.lock.by = null
+      Object.assign(guard, { condition: drifts ? 'gone' : 'dead', path: [], transit: null })
+      this.kills++
+      this.say(drifts ? 'Garde entraîné dans l\'espace : aucun corps.' : how)
+    }
+
+    breach() {
+      const { panel } = this
+      Object.assign(panel, { charge: null, open: true })
+      this.tiles[panel.y][panel.x] = ','
+      const id = this.compartmentAt({ x: panel.x + 1, y: panel.y })
+      this.noise(panel, 20)
+      for (const guard of this.guards) if (guard.condition === 'up' && gap(guard, panel) <= 3) this.fell(guard)
+      for (const who of this.team) if (gap(who, panel) <= 3) this.hurt(who, 100, 'explosion')
+      this.empty.add(id)
+      this.say('Brèche : le compartiment se vide de son air.')
+      if (!this.alarm.disabled) this.ring(panel, 'Chute de pression')
+    }
+
+    stepGuard(guard) {
+      if (guard.condition !== 'up') return
+      if (!guard.suit && !guard.transit && !this.hasAir(guard)) {
+        guard.path = []
+        if ((guard.choking += TICK) >= 5) this.fell(guard, false, 'Un garde sans scaphandre meurt, faute d\'air.')
+        return
+      }
+      if (!guard.transit) this.look(guard)
+      if (guard.state === 'alert' && !guard.transit) this.fight(guard)
+      else if (!guard.transit) this.think(guard)
+      this.move(guard, SPEED[guard.state])
+    }
+
+    look(guard) {
+      for (const who of this.team) {
+        const was = guard.seen[who.id] ?? 0
+        const zone = this.zoneOf(guard, who)
+        const now = zone ? Math.min(1, was + TICK / (zone === 'near' ? 0.5 : 2)) : Math.max(0, was - TICK / 2.5)
+        guard.seen[who.id] = now
+        if (!zone) continue
+        if (now >= 1) this.alert(guard, who, who.id)
+        else if (now >= 0.35 && guard.state !== 'alert') {
+          if (guard.state === 'calm') Object.assign(guard, { state: 'suspicion', goal: { x: Math.round(who.x), y: Math.round(who.y) }, left: 3 })
+          guard.path = []
+          guard.facing = Math.atan2(who.y - guard.y, who.x - guard.x)
+        }
+      }
+      for (const body of this.guards) {
+        if (body.condition !== 'dead' || guard.found.has(body.id) || !this.isInCone(guard, body, 12) || !this.canSee(guard, body)) continue
+        guard.found.add(body.id)
+        this.say('Un garde découvre un corps.')
+        this.alert(guard, body, null)
+      }
+    }
+    isInCone(guard, at, reach) {
+      const away = gap(guard, at)
+      return away <= reach && turnBetween(guard.facing, Math.atan2(at.y - guard.y, at.x - guard.x)) <= (35 * Math.PI) / 180
+    }
+    zoneOf(guard, who) {
+      if (who.condition !== 'up' || who.waiting || who.transit || who.dark || !this.canSee(guard, who)) return null
+      if (gap(guard, who) <= 1 || this.isInCone(guard, who, 6)) return 'near'
+      return !this.inSpace(who) && this.isInCone(guard, who, 12) ? 'far' : null
+    }
+
+    fight(guard) {
+      const target = this.team.find(({ id }) => id === guard.target)
+      const visible = target?.condition === 'up' && !target.transit && !target.dark && this.canSee(guard, target)
+      if (visible) {
+        guard.goal = { x: target.x, y: target.y }
+        guard.lost = 0
+        guard.facing = Math.atan2(target.y - guard.y, target.x - guard.x)
+        if (gap(guard, target) <= 7) {
+          guard.path = []
+          if ((guard.fire += TICK) < 0.7) return
+          guard.fire = 0
+          this.noise(guard, 15)
+          this.hurt(target, 34, 'tir')
+          return
+        }
+      } else guard.lost += TICK
+      if (guard.errand) {
+        if (gap(guard, this.alarm) <= 1.5) {
+          guard.errand = false
+          if (this.alarm.disabled) this.say('Le garde trouve l\'alarme coupée.')
+          else this.ring(guard.goal, 'Un garde l\'atteint')
+          return
+        }
+        if (!guard.path.length) guard.path = this.pathTo(guard, (tile) => gap(tile, this.alarm) <= 1.1) ?? []
+        if (guard.path.length) return
+        guard.errand = false
+      }
+      if (guard.lost > 1.5 && !guard.path.length) { this.draw(guard, guard.goal, 'search'); return }
+      if ((guard.repath -= TICK) > 0) return
+      guard.repath = 0.5
+      this.sendTo(guard, guard.goal)
+    }
+
+    think(guard) {
+      if (guard.path.length) return
+      if (guard.state === 'calm') {
+        if (guard.patrol.length === 1) {
+          if (gap(guard, { x: guard.patrol[0][0], y: guard.patrol[0][1] }) > 0.2) this.sendTo(guard, { x: guard.patrol[0][0], y: guard.patrol[0][1] })
+          else guard.facing = guard.post
+          return
+        }
+        if ((guard.rest -= TICK) > 0) return
+        guard.stop = (guard.stop + 1) % guard.patrol.length
+        const [x, y, rest = 0] = guard.patrol[guard.stop]
+        guard.rest = rest
+        this.sendTo(guard, { x, y })
+        return
+      }
+      if ((guard.left -= TICK) <= 0) { guard.state = 'calm'; guard.goal = null; return }
+      guard.facing += TICK * 0.9
+      if (guard.state !== 'search' || this.random() > 0.02) return
+      const at = { x: Math.round(guard.goal.x + this.random() * 10 - 5), y: Math.round(guard.goal.y + this.random() * 10 - 5) }
+      if (this.canPass(guard, at.x, at.y)) this.sendTo(guard, at)
+    }
+
+    judge() {
+      if (this.team.some(({ condition }) => condition === 'dead')) { this.outcome = 'lost'; return }
+      const { x, y, w, h } = this.exit
+      const isHome = (who) => who.condition === 'up' && who.x >= x && who.x < x + w && who.y >= y && who.y < y + h
+      const isSettled = !this.guards.some(({ condition, state }) => condition === 'up' && (state === 'alert' || state === 'search'))
+      if (this.order.taken && isSettled && this.team.every(isHome)) { this.outcome = 'won'; this.say('Mission réussie.') }
+    }
+    isIdle() { return this.panel.charge === null && this.team.every(({ path, order, transit }) => !path.length && !order && !transit) }
+  }
+  return { Sim, W, H, TICK, DEFAULTS, NAMES }
+})()
+
+const walk = (id, x, y, run = false) => (sim) => sim.command(id, { do: 'walk', at: { x, y }, run })
+const act = (id, what, target) => (sim) => sim.command(id, { do: what, target })
+const after = (seconds) => (sim, since) => sim.time - since >= seconds
+const QUAY = { suit: true, patrol: [[18, 4, 2], [26, 4, 2], [26, 15, 2], [18, 15, 2]] }
+
+const SCENARIOS = [
+  {
+    name: 'Mission libre',
+    about: 'Volez l\'ordre de tir à l\'est, puis ramenez les quatre spécialistes dans la zone orange. Par le quai : silencieux, mais l\'air est compté. Par le tunnel du bas : de l\'air, mais du bruit et des gardes.',
+    setup: {
+      team: [['infiltrator', 5, 19], ['sapper', 6, 21], ['technician', 4, 21], ['diver', 5, 23]],
+      guards: [QUAY, { suit: true, patrol: [[23, 19, 5], [33, 17, 5]] }, { patrol: [[18, 24, 2], [26, 24, 2]] }, { patrol: [[31, 7, 3], [39, 6, 3]] }, { patrol: [[39, 11]], facing: Math.PI }, { patrol: [[31, 21, 3], [40, 15, 3]] }],
+    },
+    steps: [],
+  },
+  {
+    name: 'L\'air',
+    about: 'Aucun garde. Traversez le quai en marchant, puis en courant, et comparez l\'air dépensé. Rentrer arrête la dépense sans rien recharger : seule la borne fait le plein.',
+    setup: { team: [['infiltrator', 14, 8]] },
+    steps: [
+      ['Traverser en marchant', walk('infiltrator', 30, 17)],
+      ['Revenir en courant', walk('infiltrator', 14, 8, true)],
+      ['Aller faire le plein à la borne', act('infiltrator', 'fill')],
+    ],
+  },
+  {
+    name: 'Le bruit',
+    about: 'Un garde sur le quai et un garde à l\'intérieur, tous deux de dos. Le même coup de feu n\'a pas le même effet : à l\'intérieur, il traverse les murs du compartiment et le garde vient voir.',
+    setup: { team: [['infiltrator', 18, 6], ['technician', 13, 17]], guards: [{ suit: true, patrol: [[26, 6]] }, { patrol: [[4, 6]], facing: Math.PI }] },
+    steps: [
+      ['Tirer dans le vide', act('infiltrator', 'bang')],
+      ['Tirer à l\'intérieur', act('technician', 'bang')],
+    ],
+  },
+  {
+    name: 'La radio',
+    about: 'Le contrepoids du silence. Deux gardes en scaphandre ne se voient pas. Dès que l\'un reconnaît le sapeur, l\'autre arrive.',
+    setup: { team: [['sapper', 18, 12]], guards: [{ suit: true, patrol: [[26, 12]], facing: -Math.PI / 2 }, { suit: true, patrol: [[33, 17]] }] },
+    steps: [['Tirer une fois sur le garde du quai', act('sapper', 'attack', 0), after(4)]],
+  },
+  {
+    name: 'La brèche',
+    about: 'Le technicien coupe l\'alarme, puis le sapeur perce la coque. Observez : les gardes sans scaphandre meurent, et le technicien, encore dedans, commence à dépenser son air.',
+    setup: { team: [['sapper', 23, 7], ['technician', 40, 17]], guards: [{ patrol: [[33, 6, 2], [39, 6, 2]] }, { patrol: [[39, 11]], facing: Math.PI }] },
+    steps: [
+      ['Couper l\'alarme (à sauter pour voir la différence)', act('technician', 'disable')],
+      ['Poser la charge', act('sapper', 'charge'), (sim) => sim.panel.charge !== null || sim.panel.open],
+      ['Mettre le sapeur à l\'abri', walk('sapper', 22, 11), (sim, since) => sim.panel.open && sim.time - since > 14],
+    ],
+  },
+  {
+    name: 'Le plongeur',
+    about: 'Lui seul quitte le quai. Propulseurs coupés, personne ne le voit pendant 15 s. Il entraîne le garde dehors, sans laisser de corps.',
+    setup: { team: [['diver', 22, 1]], guards: [{ suit: true, patrol: [[18, 4, 3], [26, 4, 3]] }] },
+    steps: [
+      ['Couper les propulseurs', act('diver', 'dark'), after(0.5)],
+      ['Entraîner le garde', act('diver', 'attack', 0)],
+    ],
+  },
+  {
+    name: 'À court d\'air',
+    about: 'Cas limite : l\'infiltrateur n\'a plus que 5 s d\'air au milieu du quai. Celui qui le relève partage son air avec lui, à parts égales. Décochez « Relever partage l\'air » et recommencez pour voir pourquoi.',
+    setup: { team: [['infiltrator', 22, 16, { air: 5 }], ['technician', 14, 8]] },
+    steps: [
+      ['Rester dehors jusqu\'à tomber', walk('infiltrator', 22, 17), (sim) => sim.team[0].condition !== 'up'],
+      ['Envoyer le technicien le relever', act('technician', 'revive', 'infiltrator')],
+      ['Rentrer par le sas ouest', walk('infiltrator', 14, 8), (sim) => sim.isIdle()],
+    ],
+  },
+]
+</script>
+
+<script>
+const $ = (id) => document.getElementById(id)
+const { Sim, W, H, TICK, DEFAULTS } = Vacuum
+const CELL = 22
+const pen = $('map').getContext('2d')
+const COLORS = { infiltrator: '#7fc97f', sapper: '#f0d060', technician: '#7db8f0', diver: '#d59af0' }
+const params = { ...DEFAULTS }
+const SETTINGS = [
+  ['air', 'Air par personne (s)', 20, 180, 5], ['run', 'Course : dépense ×', 1, 4, 0.5], ['diver', 'Plongeur : dépense ×', 0.25, 1, 0.25],
+  ['fill', 'Durée du plein (s)', 1, 10, 1], ['hurt', 'Vie perdue par s sans air', 1, 20, 1], ['radio', 'Portée de la radio', 0, 40, 5],
+]
+let scenario = SCENARIOS[0], sim, selected, paused, speed = 1, runs = false, step, since
+
+const restart = () => {
+  sim = new Sim({ ...scenario.setup, params })
+  selected = sim.team[0].id
+  paused = false; step = 0; since = 0
+  drawGuide()
+}
+const button = (text, onClick, pressed) => {
+  const element = document.createElement('button')
+  element.textContent = text
+  element.onclick = onClick
+  if (pressed !== undefined) element.setAttribute('aria-pressed', pressed)
+  return element
+}
+
+const drawTabs = () => $('tabs').replaceChildren(...SCENARIOS.map((each) => button(each.name, () => { scenario = each; restart(); drawTabs() }, each === scenario)))
+const isReady = () => {
+  if (!step) return true
+  const [, , until] = scenario.steps[step - 1]
+  return until ? until(sim, since) : sim.isIdle()
+}
+let guideShown = ''
+const drawGuide = (force = true) => {
+  const key = `${scenario.name}${step}${isReady()}`
+  if (!force && key === guideShown) return
+  guideShown = key
+  const title = document.createElement('h2'), about = document.createElement('p'), list = document.createElement('ol')
+  title.textContent = scenario.name
+  about.textContent = scenario.about
+  scenario.steps.forEach(([label, run], i) => {
+    const item = document.createElement('li')
+    const press = button(`${i + 1}. ${label}${i < step ? ' ✓' : ''}`, () => { paused = false; since = sim.time; run(sim); step = i + 1; drawGuide() })
+    // The first step of the breach may be skipped on purpose.
+    press.disabled = i < step || (i > step && !(scenario.name === 'La brèche' && step === 0 && i === 1)) || !isReady()
+    if (i === step && !press.disabled) press.className = 'next'
+    item.append(press)
+    list.append(item)
+  })
+  $('guide').replaceChildren(title, about, list, button('Recommencer', restart))
+}
+
+const drawControls = () => $('controls').replaceChildren(
+  button(paused ? 'Reprendre' : 'Pause', () => { paused = !paused; drawControls() }, paused),
+  button('Courir', () => { runs = !runs; drawControls() }, runs),
+  button('Couper les propulseurs (plongeur)', () => sim.command('diver', { do: 'dark' })),
+  button('S\'arrêter', () => sim.command(selected, { do: 'walk', at: sim.team.find(({ id }) => id === selected) })),
+  ...[1, 2, 4].map((each) => button(`×${each}`, () => { speed = each; drawControls() }, speed === each)),
+)
+const drawSettings = () => {
+  const sliders = SETTINGS.map(([key, text, min, max, by]) => {
+    const label = document.createElement('label'), input = document.createElement('input'), value = document.createElement('output')
+    Object.assign(input, { type: 'range', min, max, step: by, value: params[key] })
+    value.textContent = params[key]
+    input.oninput = () => { params[key] = +input.value; sim.params[key] = +input.value; value.textContent = input.value }
+    label.append(text, input, value)
+    return label
+  })
+  const share = document.createElement('label'), box = document.createElement('input')
+  Object.assign(box, { type: 'checkbox', checked: params.shareAir })
+  box.onchange = () => { params.shareAir = sim.params.shareAir = box.checked }
+  share.append('Relever partage l\'air', box)
+  const note = document.createElement('p')
+  note.className = 'dim'
+  note.textContent = 'La réserve d\'air s\'applique au prochain « Recommencer », le reste tout de suite.'
+  $('settings').replaceChildren(...sliders, share, note)
+}
+
+const placeOf = (who) => {
+  if (who.condition === 'down') return `à terre, ${Math.ceil(who.downLeft)} s`
+  if (who.condition === 'dead') return 'mort'
+  if (who.transit) return 'dans un sas'
+  if (sim.hasAir(who)) return 'à l\'air'
+  return sim.inSpace(who) ? (who.dark ? `espace, invisible ${Math.ceil(who.silent)} s` : 'espace') : 'dans le vide'
+}
+const cards = new Map()
+const drawTeam = () => {
+  if ([...cards.keys()].join() !== sim.team.map(({ id }) => id).join()) {
+    cards.clear()
+    $('team').replaceChildren(...sim.team.map((who, i) => {
+      const card = button('', () => { selected = who.id })
+      card.className = 'card'
+      card.innerHTML = `<b style="color:${COLORS[who.kind]}">${i + 1} ${who.name}</b> <span></span><div class="bar"><i class="life"></i></div><div class="bar"><i class="air"></i></div>`
+      cards.set(who.id, card)
+      return card
+    }))
+  }
+  for (const who of sim.team) {
+    const card = cards.get(who.id), share = who.air / sim.params.air
+    card.setAttribute('aria-pressed', who.id === selected)
+    card.querySelector('span').textContent = `· ${placeOf(who)} · vie ${Math.ceil(who.hp)} · air ${Math.ceil(who.air)} s · ${who.bullets} balles`
+    Object.assign(card.querySelector('.life').style, { width: `${who.hp}%`, background: '#c9605a' })
+    Object.assign(card.querySelector('.air').style, { width: `${Math.min(100, share * 100)}%`, background: share <= 0.25 ? '#ff5a4a' : '#5cc8e8' })
+  }
+}
+const clock = (time) => `${Math.floor(time / 60)}:${String(Math.floor(time % 60)).padStart(2, '0')}`
+const drawFacts = () => {
+  $('log').replaceChildren(...sim.log.slice(-14).reverse().map(({ time, text }) => {
+    const line = document.createElement('div')
+    line.textContent = `${clock(time)}  ${text}`
+    return line
+  }))
+  const rows = sim.team.map(({ name, stats }) => `<tr><td>${name}</td>${[stats.out, stats.still, stats.queue, stats.least, stats.none].map((value) => `<td>${Math.round(value)} s</td>`).join('')}</tr>`)
+  $('stats').innerHTML = `<tr class="dim"><th>${clock(sim.time)}</th><th>dehors</th><th>à attendre dehors</th><th>devant un sas occupé</th><th>air au plus bas</th><th>sans air</th></tr>${rows.join('')}`
+}
+
+const STARS = Array.from({ length: 160 }, (_, i) => [(i * 137.5) % (W * CELL), (i * i * 7.3) % (H * CELL)])
+const mid = (value) => (value + 0.5) * CELL
+const drawMap = () => {
+  pen.fillStyle = '#05070c'
+  pen.fillRect(0, 0, W * CELL, H * CELL)
+  pen.fillStyle = '#566'
+  for (const [x, y] of STARS) pen.fillRect(x, y, 1.5, 1.5)
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    const tile = sim.tiles[y][x]
+    if (tile === ' ') continue
+    const airy = sim.hasAir({ x, y })
+    pen.fillStyle = tile === '#' ? '#6d7680' : tile === 'P' ? '#c9774a' : tile === 'C' ? '#59503f' : airy ? '#4a4338' : '#232c3b'
+    pen.fillRect(x * CELL, y * CELL, CELL, CELL)
+    if (tile === '.' || tile === ',') { pen.strokeStyle = '#0003'; pen.strokeRect(x * CELL, y * CELL, CELL, CELL) }
+  }
+  const { exit } = sim
+  pen.strokeStyle = '#e8a04a'; pen.lineWidth = 2
+  pen.strokeRect(exit.x * CELL, exit.y * CELL, exit.w * CELL, exit.h * CELL)
+  const mark = (at, color, text) => {
+    pen.fillStyle = color
+    pen.fillRect(at.x * CELL + 2, at.y * CELL + 2, CELL - 4, CELL - 4)
+    pen.fillStyle = '#111'; pen.font = 'bold 13px system-ui'; pen.textAlign = 'center'; pen.textBaseline = 'middle'
+    pen.fillText(text, mid(at.x), mid(at.y))
+  }
+  for (const lock of sim.locks) mark(lock, lock.locked ? '#d2504a' : lock.by ? '#e8a04a' : '#8fd0a0', lock.by ? Math.ceil(lock.by.transit?.left ?? 0) : lock.locked ? '✕' : '⇄')
+  mark(sim.station, '#5cc8e8', 'O₂')
+  mark(sim.alarm, sim.alarm.disabled ? '#666' : '#ff5a4a', '!')
+  if (!sim.order.taken) mark(sim.order, '#e8a04a', '★')
+  if (sim.panel.charge !== null) mark(sim.panel, '#ff5a4a', Math.ceil(sim.panel.charge))
+
+  for (const guard of sim.guards) if (guard.condition === 'up' && !guard.transit) drawCone(guard)
+  for (const { x, y, radius, carries, age } of sim.noises) drawRing(x, y, radius, carries ? '#f0b050' : '#78879a', age, !carries)
+  for (const { x, y, radius, age } of sim.radios) drawRing(x, y, radius * Math.min(1, age * 2), '#ff5a4a', age, false)
+  for (const guard of sim.guards) if (guard.condition !== 'gone' && !guard.transit) drawGuard(guard)
+  for (const who of sim.team) if (!who.transit) drawSpecialist(who)
+  if (sim.outcome !== 'playing' || paused || !sim.started) {
+    pen.font = 'bold 20px system-ui'; pen.textAlign = 'center'; pen.fillStyle = '#fff'
+    pen.fillText(sim.outcome === 'won' ? 'Mission réussie' : sim.outcome === 'lost' ? 'Mission perdue' : paused ? 'Pause' : 'Le temps démarre au premier ordre', (W * CELL) / 2, 24)
+  }
+}
+const drawRing = (x, y, radius, color, age, dashed) => {
+  pen.globalAlpha = Math.max(0, 1 - age / 0.8); pen.strokeStyle = color; pen.lineWidth = 2
+  pen.setLineDash(dashed ? [4, 6] : [])
+  pen.beginPath(); pen.arc(mid(x), mid(y), radius * CELL, 0, 7); pen.stroke()
+  pen.setLineDash([]); pen.globalAlpha = 1
+}
+const drawCone = (guard) => {
+  const far = { calm: '#9fd08030', suspicion: '#f0d06040', search: '#f0a04040', alert: '#ff504050' }[guard.state]
+  for (const reach of [12, 6]) {
+    pen.beginPath(); pen.moveTo(mid(guard.x), mid(guard.y))
+    for (let i = 0; i <= 28; i++) {
+      const angle = guard.facing + ((i / 28 - 0.5) * 70 * Math.PI) / 180
+      let length = 0
+      while (length < reach && !'#APC'.includes(sim.tile(guard.x + Math.cos(angle) * length, guard.y + Math.sin(angle) * length))) length += 0.25
+      pen.lineTo(mid(guard.x + Math.cos(angle) * length), mid(guard.y + Math.sin(angle) * length))
+    }
+    pen.fillStyle = far; pen.fill()
+  }
+}
+const drawGuard = (guard) => {
+  const isUp = guard.condition === 'up'
+  pen.fillStyle = isUp ? '#d9534a' : '#6a3a38'
+  pen.beginPath(); pen.arc(mid(guard.x), mid(guard.y), 8, 0, 7); pen.fill()
+  if (guard.suit) { pen.strokeStyle = '#e8f0f8'; pen.lineWidth = 2.5; pen.stroke() }
+  const doubt = Math.max(0, ...Object.values(guard.seen))
+  if (!isUp || !doubt) return
+  pen.fillStyle = '#fff'; pen.fillRect(mid(guard.x) - 10, mid(guard.y) - 16, 20 * doubt, 3)
+}
+const drawSpecialist = (who) => {
+  pen.globalAlpha = who.dark ? 0.45 : 1
+  if (who.id === selected) for (const { x, y } of who.path) { pen.fillStyle = '#ffffff70'; pen.fillRect(mid(x) - 1.5, mid(y) - 1.5, 3, 3) }
+  pen.fillStyle = who.condition === 'up' ? COLORS[who.kind] : '#777'
+  pen.beginPath(); pen.arc(mid(who.x), mid(who.y), 8, 0, 7); pen.fill()
+  if (who.id === selected) { pen.strokeStyle = '#fff'; pen.lineWidth = 2; pen.beginPath(); pen.arc(mid(who.x), mid(who.y), 11, 0, 7); pen.stroke() }
+  pen.globalAlpha = 1
+  if (sim.hasAir(who)) return
+  const share = who.air / sim.params.air
+  pen.fillStyle = '#000a'; pen.fillRect(mid(who.x) - 12, mid(who.y) + 13, 24, 4)
+  pen.fillStyle = share <= 0.25 ? '#ff5a4a' : '#5cc8e8'; pen.fillRect(mid(who.x) - 12, mid(who.y) + 13, 24 * Math.min(1, share), 4)
+}
+
+const orderAt = (at, run) => {
+  const near = (each, reach = 0.9) => Math.hypot(each.x - at.x, each.y - at.y) <= reach
+  const mate = sim.team.find((who) => !who.transit && near(who))
+  if (mate?.condition === 'up') { selected = mate.id; return }
+  const { kind } = sim.team.find(({ id }) => id === selected)
+  const guard = sim.guards.find((each) => each.condition === 'up' && !each.transit && near(each))
+  const lock = sim.locks.findIndex((each) => near(each, 0.6))
+  const order =
+    mate ? { do: 'revive', target: mate.id }
+    : guard ? { do: 'attack', target: guard.id }
+    : near(sim.station) ? { do: 'fill' }
+    : near(sim.order) && !sim.order.taken ? { do: 'take' }
+    : near(sim.alarm) && kind === 'technician' && !sim.alarm.disabled ? { do: 'disable' }
+    : near(sim.panel) && kind === 'sapper' && !sim.panel.open ? { do: 'charge' }
+    : lock >= 0 && kind === 'technician' ? { do: 'lock', target: lock }
+    : { do: 'walk', at: { x: Math.round(at.x), y: Math.round(at.y) } }
+  sim.command(selected, { ...order, run })
+}
+let lastPress = 0
+$('map').onpointerdown = (event) => {
+  const box = $('map').getBoundingClientRect()
+  const at = { x: ((event.clientX - box.left) / box.width) * W - 0.5, y: ((event.clientY - box.top) / box.height) * H - 0.5 }
+  const isDouble = event.timeStamp - lastPress < 350
+  lastPress = event.timeStamp
+  orderAt(at, runs || isDouble)
+}
+window.onkeydown = (event) => {
+  if (event.key === ' ') { event.preventDefault(); paused = !paused; drawControls() }
+  const who = sim.team[Number(event.key) - 1]
+  if (who) selected = who.id
+}
+
+let last = performance.now(), owed = 0, shown = 0
+const frame = (now) => {
+  owed += paused ? 0 : Math.min(0.1, (now - last) / 1000) * speed
+  last = now
+  while (owed >= TICK) { sim.step(); owed -= TICK }
+  drawMap()
+  if (now - shown > 150) { shown = now; drawTeam(); drawFacts(); drawGuide(false) }
+  requestAnimationFrame(frame)
+}
+restart(); drawTabs(); drawControls(); drawSettings()
+requestAnimationFrame(frame)
+</script>
+</body>
+</html>

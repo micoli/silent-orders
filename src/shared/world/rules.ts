@@ -50,7 +50,7 @@ export const DRONE = { speed: { calm: 2, alert: 3 }, keeps: 3 }
 export const CALL = { seconds: 6, reach: 20 }
 export const MACHINE_HEALTH = 50
 
-export const NOISE = { walk: 2, run: 5, shot: 15, rifle: 10, blast: 20, cry: 10 }
+export const NOISE = { walk: 2, run: 5, shot: 15, rifle: 10, blast: 20, cry: 10, railgun: 15, pulse: 5 }
 
 export const GUARD_FIRE = { seconds: 0.7, damage: 34, range: 7 }
 export const ALARM_SECONDS = 45
@@ -72,12 +72,22 @@ export const LUNGE = { still: 1.6, walking: 3.5 }
 // An item can lie on the far side of a table, but not behind a wall.
 export const TAKE_REACH = 1.4
 
+export const AIRLOCK_SECONDS = 3
+// The air each specialist has for the vacuum, how much faster running uses it, the share the diver uses, and the health lost each second without.
+// Also how far the radio of a guard in a suit reaches, and how long one without survives a breach.
+export const VACUUM = { supply: 60, running: 3, diver: 0.5, harm: 5, radio: 20, venting: 5 }
+// The share of the air supply at which players are warned.
+export const LOW_AIR = 0.25
+export const REFILL_SECONDS = 5
+
 export const PISTOL = { damage: 50, drawnSeconds: 3 }
 // The marksman discovers guards from further than the others.
 export const RIFLE = { damage: 100, drawnSeconds: 3, reach: 24, sight: 28 }
 export const DROWN_REACH = 1.5
 export const HEAL = 50
 export const SUPPLIES = { bullets: 8, medkits: 1, traps: 2, grenades: 2, cartridges: 4 }
+// What an era changes in them.
+export const suppliesOf = (era: string): typeof SUPPLIES => (era === '2350' ? { ...SUPPLIES, cartridges: 2 } : SUPPLIES)
 // What a body gives to whoever loots it, by kind of supply.
 export const LOOT = { bullets: 4, medkits: 1, grenades: 1, cartridges: 1 }
 // How long the players are told what was found.
@@ -86,6 +96,11 @@ export const TRAP_REACH = 0.5
 export const GRENADE = { flight: 1, radius: 2.5, damage: 100 }
 export const CHARGE = { fuse: 20, radius: 3, damage: 100 }
 export const STONE = { heard: 6, seconds: 4 }
+// How far the pulse is thrown, how far around it machines are blinded, and for how long.
+export const PULSE = { reach: 8, radius: 4, seconds: 20 }
+// How long a hologram stands, and how long a guard drawn by one then ignores others.
+export const HOLOGRAM = { reach: 10, seconds: 8, weary: 30 }
+export const HACK = { reach: 6 }
 // How long a guard listens to the spy.
 export const TALK_SECONDS = 20
 // How long a guard then ignores more talk, or more stones.

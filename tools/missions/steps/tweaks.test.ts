@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest'
 // @ts-expect-error a script without types
-import { blamedOf, gentleTweaks, originalNames } from './tweaks.mjs'
+import { blamedOf, exitsOf, gentleTweaks, neededOf, originalNames } from './tweaks.mjs'
 
 const sentry = (x: number, y: number) => ({ kind: 'sentry', patrol: [{ level: 0, x, y, wait: 0, facing: 180 }] })
 const definition = {
@@ -40,4 +40,21 @@ it('turns cameras, and makes vehicles wait without changing their way', () => {
       .map(({ change }: { change: object }) => change)
   expect(changes('camera 0')).toEqual([{ facing: 45 }, { facing: 135 }, { sweep: 40 }])
   expect(changes('vehicle 0')).toEqual([{ wait: 4 }, { wait: 8 }])
+})
+
+it('proposes no way out in the vacuum', () => {
+  const team = [{ start: { level: 0, x: 4, y: 4 } }]
+  expect(exitsOf({ ...definition, team }).length).toBeGreaterThan(0)
+  expect(exitsOf({ ...definition, team, airless: true })).toEqual([])
+})
+
+it('leaves in whom the walkthrough counts on, cameras to hack or disable included', () => {
+  const walkthrough = [
+    { who: 'technician', hack: { camera: 1 } },
+    { who: 'technician', disable: { camera: 0 } },
+    { who: 'technician', hack: { lock: 0 } },
+    { who: 'marksman', railgun: 2 },
+    { who: 'infiltrator', go: [1, 1] },
+  ]
+  expect(neededOf({ ...definition, cameras: [{}, {}], walkthrough })).toEqual(['camera 1', 'camera 0', 'camera 0'])
 })

@@ -1,6 +1,7 @@
 import type { Play, PlayState } from '../game/play'
 import { language, texts } from '../i18n/texts'
 import { Icon } from './Icon'
+import { abilityIcon } from './iconPaths'
 import { orderLabel } from './orderLabel'
 import { ToolButton } from './ToolButton'
 import { useSpecialistNames } from './useSpecialistNames'
@@ -24,7 +25,7 @@ export const LessonCard = ({ play, lesson, paused, onLeave }: Props) => {
       {step && (
         <h2 className={reading ? 'coming' : ''}>
           <span className="disc">
-            <Icon name={step.command.do} />
+            <Icon name={abilityIcon(step.command.do, play.mission.era)} />
           </span>
           <span>
             <small>{names[step.who]}</small>

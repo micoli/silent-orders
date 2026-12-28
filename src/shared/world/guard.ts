@@ -1,6 +1,6 @@
 import { angleGap, angleTo, radians } from '../geometry/angle'
 import { distance } from '../geometry/polygon'
-import type { Mission } from '../mission/compile'
+import { type Mission, needsSuit } from '../mission/compile'
 import type { GuardKind, Spot, Stop } from '../mission/schema'
 import { canSee, type Eye } from '../space/sight'
 import { type Body, bodyAt, heightOf } from './body'
@@ -16,6 +16,8 @@ export interface Guard extends Body {
   id: number
   kind: GuardKind | Machine
   machine: boolean
+  // Only said of a mission with a vacuum.
+  suit: boolean
   // How many degrees a camera turns.
   sweep: number
   // The seat they have in a vehicle, and where they look from it, in radians from its front.
@@ -62,6 +64,12 @@ export interface Guard extends Body {
   weary: number
   // Called by an alarm: they leave once calm again.
   reinforcement: boolean
+  // Seconds during which they ignore holograms, once calm.
+  jaded: number
+  // Said of a camera: it calls nobody, and the team sees through it.
+  hacked: boolean
+  // Seconds during which a camera or a drone sees nothing.
+  blind: number
 }
 
 export const newGuard = (id: number, kind: Guard['kind'], patrol: Stop[], leader: number | null = null): Guard => {
@@ -72,6 +80,7 @@ export const newGuard = (id: number, kind: Guard['kind'], patrol: Stop[], leader
     id,
     kind,
     machine: false,
+    suit: false,
     sweep: 0,
     ride: null,
     condition: 'up',
@@ -100,6 +109,9 @@ export const newGuard = (id: number, kind: Guard['kind'], patrol: Stop[], leader
     glance: null,
     weary: 0,
     reinforcement: false,
+    jaded: 0,
+    hacked: false,
+    blind: 0,
   }
 }
 
@@ -111,21 +123,24 @@ const newMachine = (id: number, kind: Machine, patrol: Stop[], sweep = 0): Guard
   return { ...machine, machine: true, sweep, health: MACHINE_HEALTH, z: heightOf(machine.level) + RAISED[kind] }
 }
 
-type Watch = Pick<Mission, 'guards' | 'vehicles' | 'cameras' | 'drones'>
+type Watch = Pick<Mission, 'guards' | 'vehicles' | 'cameras' | 'drones' | 'airRooms' | 'links'>
 
 // In the order of `watchersOf`, which names them.
-export const guardsOf = ({ guards, vehicles, cameras, drones }: Watch): Guard[] => {
+export const guardsOf = (mission: Watch): Guard[] => {
+  const { guards, vehicles, cameras, drones } = mission
   const all: Guard[] = []
   for (const { kind, patrol, followers } of guards) {
     const leader = all.length
-    all.push(newGuard(leader, kind, patrol))
-    for (let i = 0; i < followers; i++) all.push(newGuard(all.length, 'patroller', patrol, leader + i))
+    const suit = needsSuit(mission, patrol)
+    all.push({ ...newGuard(leader, kind, patrol), suit })
+    for (let i = 0; i < followers; i++) all.push({ ...newGuard(all.length, 'patroller', patrol, leader + i), suit })
   }
   vehicles.forEach(({ patrol, crew }, vehicle) => {
     const { level, x, y } = patrol[0]!
+    const suit = needsSuit(mission, patrol)
     crew.forEach(({ kind, facing }, seat) => {
       const guard = newGuard(all.length, kind, [{ level, x, y, wait: 0 }])
-      all.push({ ...guard, ride: { vehicle, seat, facing: radians(facing), aboard: true } })
+      all.push({ ...guard, suit, ride: { vehicle, seat, facing: radians(facing), aboard: true } })
     })
   })
   for (const { sweep, ...at } of cameras) all.push(newMachine(all.length, 'camera', [{ ...at, wait: 0 }], sweep))

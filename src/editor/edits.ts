@@ -1,5 +1,6 @@
 import type { Point } from '../shared/geometry/polygon'
 import type { MissionJson } from '../shared/mission/schema'
+import { VEHICLES } from '../shared/mission/vehicles'
 import { type Element, elementAt, elementsOf, LISTS, type ListName, mapPoints, type Selection, withElements } from './elements'
 
 const round = (value: number) => Math.round(value * 100) / 100
@@ -69,3 +70,24 @@ export const addLevel = (json: MissionJson): MissionJson =>
   json.levels.length >= 3
     ? json
     : { ...json, levels: [...json.levels, { floors: [], rooms: [], surfaces: [], walls: [], fences: [], doors: [], furniture: [] }] }
+
+// What only an airless mission of 2350 may hold.
+const withoutVacuum = ({ airless, air, ...json }: MissionJson): MissionJson => ({
+  ...json,
+  airStations: [],
+  panels: [],
+  links: json.links.filter(({ kind }) => kind !== 'airlock'),
+  levels: json.levels.map((level) => ({ ...level, surfaces: level.surfaces.filter(({ kind }) => kind !== 'space') })),
+})
+
+export const withAirless = (json: MissionJson, airless: boolean): MissionJson => (airless ? { ...json, airless } : withoutVacuum(json))
+
+export const withEra = (json: MissionJson, era: MissionJson['era']): MissionJson => {
+  if (era === '2350') {
+    const vehicles = json.vehicles.filter(({ model }) => VEHICLES[model]?.eras.includes(era))
+    return { ...json, era, faction: json.faction ?? 'alliance', vehicles }
+  }
+  if (json.era !== '2350') return { ...json, era }
+  const { faction, ...rest } = withoutVacuum(json)
+  return { ...rest, era }
+}

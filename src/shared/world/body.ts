@@ -1,6 +1,6 @@
 import { angleTo } from '../geometry/angle'
 import { distance } from '../geometry/polygon'
-import { LEVEL_HEIGHT, type Mission } from '../mission/compile'
+import { isInVacuum, LEVEL_HEIGHT, type Link, type Mission } from '../mission/compile'
 import type { Spot } from '../mission/schema'
 import { findPath, type Leg, type Ways } from '../space/path'
 
@@ -33,6 +33,23 @@ export const spotOf = ({ level, x, y }: Spot): Spot => ({ level, x, y })
 // Halfway up a ladder there is no turning back: whatever comes next starts from its end.
 const climbing = (body: Body): Leg[] => (body.climbed > 0 ? body.legs.slice(0, 1) : [])
 
+export const inAirlock = ({ climbed, legs }: Body): boolean => climbed > 0 && legs[0]?.link?.kind === 'airlock'
+
+const isSameSpot = (a: Spot, b: Spot) => a.level === b.level && a.x === b.x && a.y === b.y
+
+const isSameAirlock = (a: Link, { from, to }: Link): boolean => {
+  if (isSameSpot(a.from, from)) return isSameSpot(a.to, to)
+  return isSameSpot(a.from, to) && isSameSpot(a.to, from)
+}
+
+// Whether one of these is going through an airlock, either way.
+export const isTaken = (link: Link, bodies: Body[]): boolean =>
+  bodies.some((body) => inAirlock(body) && isSameAirlock(body.legs[0]!.link!, link))
+
+// Whether a body still has to enter an airlock on its way.
+export const isBoundFor = (body: Body, airlock: Link): boolean =>
+  body.legs.some(({ link }, i) => (i > 0 || !body.climbed) && link?.kind === 'airlock' && isSameAirlock(link, airlock))
+
 export const halt = (body: Body): void => {
   body.legs = climbing(body)
 }
@@ -43,6 +60,18 @@ export const sendTo = (mission: Mission, body: Body, goal: Spot, ways?: Ways): b
   const legs = findPath(mission, first[0]?.to ?? body, goal, ways)
   if (!legs.length) return false
   body.legs = [...first, ...legs]
+  return true
+}
+
+// The same for a guard: they stop at a locked airlock, and without a suit at the one that would take them out.
+export const approach = (mission: Mission, guard: Body & { suit: boolean }, goal: Spot): boolean => {
+  if (sendTo(mission, guard, goal, { suit: guard.suit })) return true
+  if (!mission.links.some(({ kind }) => kind === 'airlock')) return false
+  const first = climbing(guard)
+  const legs = findPath(mission, first[0]?.to ?? guard, goal, { ignoresLocks: true })
+  const out = legs.findIndex(({ link }) => link?.kind === 'airlock' && (link.locked || (!guard.suit && isInVacuum(mission, link.to))))
+  if (out < 0) return false
+  guard.legs = [...first, ...legs.slice(0, out)]
   return true
 }
 
@@ -78,12 +107,13 @@ const climb = (body: Body, { to, link }: Leg, seconds: number): number => {
   return rest
 }
 
-// Moves along the legs and returns the way it is heading, null when it does not move.
-export const advance = (body: Body, speed: number, seconds: number): number | null => {
+// Moves along the legs and returns the way it is heading, null when it does not move. Whoever finds an airlock busy waits in front of it.
+export const advance = (body: Body, speed: number, seconds: number, isBusy: (link: Link) => boolean = () => false): number | null => {
   let left = seconds
   let heading: number | null = null
   while (left > 1e-9 && body.legs.length) {
     const leg = body.legs[0]!
+    if (leg.link?.kind === 'airlock' && !body.climbed && isBusy(leg.link)) break
     const from = leg.link?.from ?? body
     if (distance(from, leg.to) > 1e-6) heading = angleTo(from, leg.to)
     left = leg.link ? climb(body, leg, left) : walk(body, leg, speed, left)

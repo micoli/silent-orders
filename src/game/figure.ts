@@ -1,6 +1,6 @@
 import * as THREE from 'three'
 import { angleGap } from '../shared/geometry/angle'
-import type { GuardKind, MissionJson, SpecialistKind } from '../shared/mission/schema'
+import type { Faction, GuardKind, MissionJson, SpecialistKind } from '../shared/mission/schema'
 import type { Body } from '../shared/world/body'
 import { inEra } from './eras'
 import { Fading } from './fading'
@@ -23,9 +23,12 @@ type Look = SpecialistKind | GuardKind
 
 const isGuard = (kind: Look): kind is GuardKind => kind === 'sentry' || kind === 'patroller' || kind === 'officer'
 
-export const modelOf = (kind: Look, era: MissionJson['era']) => {
+// The faction and the suit of a guard only show in 2350.
+export const modelOf = (kind: Look, era: MissionJson['era'], faction: Faction = 'alliance', suited = false) => {
   if (!isGuard(kind)) return inEra(kind, era)
-  return `${kind === 'officer' ? 'officer' : 'guard'}-${era}`
+  const rank = kind === 'officer' ? 'officer' : 'guard'
+  if (era !== '2350') return `${rank}-${era}`
+  return `${rank}-${faction}${suited ? '-suit' : ''}-${era}`
 }
 
 // How far down the joint, then half the width and half the depth.
@@ -47,11 +50,13 @@ const ropeAround = ([, along, width, depth]: (typeof ROPES)[number]): THREE.Mesh
 
 // Around the head, over the mouth: how far above the neck, then half the width and half the depth.
 const GAG = { above: 0.08, width: 0.102, depth: 0.114 }
+// Over a closed helmet, which hides the mouth.
+const HELMET_GAG = { above: 0.12, width: 0.224, depth: 0.242 }
 
-const gagAround = (): THREE.Mesh => {
+const gagAround = ({ above, width, depth }: typeof GAG): THREE.Mesh => {
   const gag = new THREE.Mesh(new THREE.CylinderGeometry(1, 1, 0.045, 12), new THREE.MeshStandardMaterial({ color: 0xe8e2d0 }))
-  gag.scale.set(GAG.width, 1, GAG.depth)
-  gag.position.y = GAG.above
+  gag.scale.set(width, 1, depth)
+  gag.position.y = above
   return gag
 }
 
@@ -65,6 +70,8 @@ export class Figure {
   private readonly joints = new Map<Joint, THREE.Object3D>()
   private ropes: THREE.Mesh[] = []
   private gag: THREE.Mesh | null = null
+  private kind: Look | null = null
+  private isSuited = false
   private isTied = false
   private isGagged = false
   private rifle: THREE.Object3D | undefined
@@ -91,15 +98,20 @@ export class Figure {
     kind: Look,
     private readonly era: MissionJson['era'],
     private readonly seed = Math.random() * 100,
+    private readonly faction?: Faction,
+    suited = false,
   ) {
     this.soft = !isGuard(kind)
     this.group.add(this.posture)
-    this.wear(kind)
+    this.wear(kind, suited)
   }
 
-  // Also changes the outfit of someone who takes a uniform.
-  wear(kind: Look): void {
-    const model = modelOf(kind, this.era)
+  // Also changes the outfit of someone who takes a uniform, or a guard who puts on a suit.
+  wear(kind: Look, suited = false): void {
+    if (kind === this.kind && suited === this.isSuited) return
+    this.kind = kind
+    this.isSuited = suited
+    const model = modelOf(kind, this.era, this.faction, suited)
     if (model === this.model) return
     this.model = model
     void loadModel(model).then((shared) => {
@@ -118,7 +130,7 @@ export class Figure {
       this.joints.get(rope[0])!.add(mesh)
       return mesh
     })
-    this.gag = gagAround()
+    this.gag = gagAround(this.era === '2350' && this.isSuited ? HELMET_GAG : GAG)
     this.gag.visible = this.isGagged
     this.joints.get('head')!.add(this.gag)
     this.rifle = model.getObjectByName('rifle')

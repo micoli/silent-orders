@@ -15,7 +15,7 @@ import { Toolbar } from './Toolbar'
 import { ToolOptions } from './ToolOptions'
 import { ToolPalette } from './ToolPalette'
 import { TryPanel } from './TryPanel'
-import { drawn, type Options, type Outcome, placed, TOOLS, type Tool } from './tools'
+import { drawn, isOffered, type Options, type Outcome, placed, surfacesFor, TOOLS, type Tool } from './tools'
 import { useDraft } from './useDraft'
 import { useKeys } from './useKeys'
 import { PATROL_SECONDS, usePatrols } from './usePatrols'
@@ -40,7 +40,7 @@ export const Editor = () => {
   const { json, load, change } = draft
   const [missions, setMissions] = useState<string[]>([])
   const [level, setLevel] = useState(0)
-  const [tool, setTool] = useState<Tool>('select')
+  const [chosen, setTool] = useState<Tool>('select')
   const [options, setOptions] = useState<Options>({
     model: 'crate',
     turn: 0,
@@ -58,6 +58,9 @@ export const Editor = () => {
   const mission = useMemo(() => compiled(json), [json])
   const problems = useMemo(() => problemsIn(json), [json])
   const patrols = usePatrols(mission, level)
+  // The mission may have changed since a tool or a surface was chosen.
+  const tool = json && !isOffered(chosen, json) ? 'select' : chosen
+  const drawing = json && !surfacesFor(json).includes(options.surface) ? { ...options, surface: 'road' as const } : options
 
   const report = (work: Promise<unknown>, done = '') =>
     work.then(
@@ -78,6 +81,7 @@ export const Editor = () => {
   }, [])
 
   const choose = (next: Tool) => {
+    if (json && !isOffered(next, json)) return
     setTool(next)
     if (next !== 'select') setSelections([])
   }
@@ -160,7 +164,7 @@ export const Editor = () => {
         onPreview={() => setPreviewed(!previewed)}
         onTry={() => report(shareDraft(json).then(() => setTrying(true)))}
       />
-      <ToolPalette tool={tool} onTool={choose} />
+      <ToolPalette json={json} tool={tool} onTool={choose} />
       <main>
         {previewed && mission ? (
           <Preview3D mission={mission} viewed={level} />
@@ -176,16 +180,22 @@ export const Editor = () => {
             step={step}
             onSelect={setSelections}
             onMove={(dx, dy, part, continuing) => change(move(json, level, selections, dx, dy, part), continuing)}
-            onDraw={(a, b) => keep(drawn(json, level, tool, a, b, options))}
+            onDraw={(a, b) => keep(drawn(json, level, tool, a, b, drawing))}
             onPlace={(at) => keep(placed(json, level, tool, at, options, only ?? null))}
           />
         )}
       </main>
       <aside>
         {message && <p className="hint">{message}</p>}
-        <ToolOptions tool={tool} options={options} onChange={setOptions} />
+        <ToolOptions json={json} tool={tool} options={drawing} onChange={setOptions} />
         {element && (
-          <Inspector selection={only!} element={element} onChange={(next) => change(replace(json, level, only!, next))} onRemove={erase} />
+          <Inspector
+            json={json}
+            selection={only!}
+            element={element}
+            onChange={(next) => change(replace(json, level, only!, next))}
+            onRemove={erase}
+          />
         )}
         {selections.length > 1 && <p>{selections.length} elements selected</p>}
         {!selections.length && tool === 'select' && <MissionFields json={json} onChange={change} />}

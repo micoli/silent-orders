@@ -1,9 +1,9 @@
 import type { ShotSubject } from '../game/intro'
 import { language, texts } from '../i18n/texts'
 import { withoutIntonation } from '../shared/mission/intonation'
-import { numberInEra } from '../shared/mission/missions'
 import type { MissionJson } from '../shared/mission/schema'
 import { Face } from './Face'
+import { orderReference } from './orderReference'
 import { TypedText } from './TypedText'
 import { useSpecialistNames } from './useSpecialistNames'
 
@@ -13,7 +13,7 @@ export const IntroCaption = ({ subject, json }: { subject: ShotSubject; json: Mi
     return (
       <>
         <p className="reference">
-          {texts.orderNumber(numberInEra(json))} · {texts.eras[json.era]} · {texts.lights[json.light]}
+          {orderReference(json)} · {texts.eras[json.era]} · {texts.lights[json.light]}
         </p>
         <h2>{json.name[language]}</h2>
         {json.briefing && <TypedText text={withoutIntonation(json.briefing[language])} />}

@@ -1,10 +1,24 @@
-import type { SpecialistKind, Spot, Supplies } from '../mission/schema'
+import type { MissionJson, SpecialistKind, Spot, Supplies } from '../mission/schema'
 import type { Ways } from '../space/path'
 import type { Eye } from '../space/sight'
 import { type Body, bodyAt, heightOf } from './body'
 import type { Use } from './commands'
 import { type Loot, lootOf } from './loot'
-import { AIR, CARRY_SPEED, CHEST, CRAWL_SPEED, EYES, HEALTH, RIFLE, RUN_SPEED, SUPPLIES, SWIM_SPEED, TEAM_SIGHT, WALK_SPEED } from './rules'
+import {
+  AIR,
+  CARRY_SPEED,
+  CHEST,
+  CRAWL_SPEED,
+  EYES,
+  HEALTH,
+  RIFLE,
+  RUN_SPEED,
+  SWIM_SPEED,
+  suppliesOf,
+  TEAM_SIGHT,
+  VACUUM,
+  WALK_SPEED,
+} from './rules'
 
 export type Uniform = 'guard' | 'officer'
 
@@ -22,6 +36,8 @@ export interface Specialist extends Body {
   wet: boolean
   // Seconds they can still spend under water.
   air: number
+  // Seconds of air they have left for the vacuum.
+  supply: number
   // Stood up only for the order under way, and lies down again after it.
   rose: boolean
   running: boolean
@@ -36,13 +52,21 @@ export interface Specialist extends Body {
   // What they find on a body, null when the mission leaves nothing for them.
   loot: Loot | null
   uniform: Uniform | null
+  // Whether it was taken from a guard without a suit, and so fools nobody in the vacuum.
+  suitlessUniform: boolean
   // From 0 to 1, how close an officer is to seeing through the uniform.
   exposure: number
   // Seconds during which their weapon still shows.
   armedFor: number
 }
 
-export const newSpecialist = (kind: SpecialistKind, start: Spot, supplies: Supplies = {}): Specialist => ({
+export const newSpecialist = (
+  kind: SpecialistKind,
+  start: Spot,
+  supplies: Supplies = {},
+  supply = VACUUM.supply,
+  era: MissionJson['era'] = '1943',
+): Specialist => ({
   ...bodyAt(start),
   kind,
   condition: 'up',
@@ -52,15 +76,17 @@ export const newSpecialist = (kind: SpecialistKind, start: Spot, supplies: Suppl
   crawling: false,
   wet: false,
   air: AIR.seconds,
+  supply,
   rose: false,
   running: false,
   carrying: null,
   order: null,
   repath: 0,
   worked: 0,
-  supplies: { ...SUPPLIES, ...supplies },
+  supplies: { ...suppliesOf(era), ...supplies },
   loot: lootOf(kind, supplies),
   uniform: null,
+  suitlessUniform: false,
   exposure: 0,
   armedFor: 0,
 })

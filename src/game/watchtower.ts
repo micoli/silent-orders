@@ -50,7 +50,7 @@ export const createWatchtower = (mission: Mission, level: Level, floor: Point[])
   const [y0, y1] = [top + POST.inset, top + depth - POST.inset]
   const corners: Point[] = [{ x: x0, y: y0 }, { x: x1, y: y0 }, { x: x1, y: y1 }, { x: x0, y: y1 }] // biome-ignore format: a square
   const at = ({ x, y }: Point, height: number) => new THREE.Vector3(x, height, y)
-  const ladders = mission.links.filter(({ to }) => to.level === index && insidePolygon(floor, to)).map(({ from, to }) => ({ x: (from.x + to.x) / 2, y: (from.y + to.y) / 2 })) // biome-ignore format: a list
+  const ladders = mission.links.filter(({ kind, to }) => kind !== 'airlock' && to.level === index && insidePolygon(floor, to)).map(({ from, to }) => ({ x: (from.x + to.x) / 2, y: (from.y + to.y) / 2 })) // biome-ignore format: a list
 
   const ground = base - LEVEL_HEIGHT
   corners.forEach((a, i) => {
