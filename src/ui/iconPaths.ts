@@ -1,3 +1,4 @@
+import type { MissionJson } from '../shared/mission/schema'
 import type { Ability } from '../shared/world/commands'
 import type { Medal } from '../shared/world/medals'
 
@@ -38,7 +39,12 @@ type Tool =
   | 'leave'
   | 'airLow'
   | 'airOut'
+  | 'dragOut'
 export type IconName = Ability | Medal | Tool
+
+// Open space has no water: the diver of 2350 drags out through a hatch.
+export const abilityIcon = <Name extends IconName>(name: Name, era: MissionJson['era']): Name | 'dragOut' =>
+  name === 'drown' && era === '2350' ? 'dragOut' : name
 
 // Strokes on a 24 by 24 grid.
 export const ICON_PATHS: Record<IconName, string> = {
@@ -69,6 +75,7 @@ export const ICON_PATHS: Record<IconName, string> = {
   snipe: `${circle(12, 7, 4.5)}M12 1v3.500M12 9.500V13M6 7h3.500M14.500 7H18M2.500 17.500H15l2-1.500h4.500M2.500 17.500v3.500h4l2-3.500`,
   disable: 'M13 2.500L6.500 12H11l-1 7 6.500-9.500H12zM3 3.500l18 17',
   drown: `${circle(12, 6, 2.5)}M12 8.500V13M8 5.500L5.500 9M16 5.500L18.500 9M2.500 15c2-2 4-2 6.300 0s4.300 2 6.400 0 4.300-2 6.300 0M2.500 19.500c2-2 4-2 6.300 0s4.300 2 6.400 0 4.300-2 6.300 0`,
+  dragOut: `M15 3h6v18h-6${circle(10, 6, 2.3)}M10 9l1.500 6 5.500 1M10.500 11.500L6 10M9 19H3M6 16l-3 3 3 3`,
   railgun:
     'M2.500 8.500h14M2.500 15h14M2.500 8.500V18h4l2-3M6.500 8.500V15M10 8.500V15M13.500 8.500V15M17.500 11.750h4.500M19 8.500l2 1.500M19 15l2-1.500',
   pulse: `${circle(12, 12, 2.5)}M8 8a5.700 5.700 0 0 0 0 8M16 8a5.700 5.700 0 0 1 0 8M4.800 4.800a10.200 10.200 0 0 0 0 14.400M19.200 4.800a10.200 10.200 0 0 1 0 14.400`,

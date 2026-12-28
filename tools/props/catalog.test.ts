@@ -3,6 +3,7 @@ import { DATED, inEra } from '../../src/game/eras'
 import { VARIANTS, variantName } from '../../src/game/variants'
 import { CATALOG, GROUPS, ITEMS } from '../../src/shared/mission/catalog'
 import { ERAS } from '../../src/shared/mission/schema'
+import { triangleCount } from './mesh'
 import { FURNITURE, MODELS } from './models'
 
 // Every drawing of every piece of furniture, for each era and each variant.
@@ -50,5 +51,32 @@ describe('the catalogue', () => {
 
   it('has a model of each dated one for every era', () => {
     for (const name of DATED) for (const era of ERAS) expect(MODELS[inEra(name, era)], `${name} in ${era}`).toBeDefined()
+  })
+})
+
+describe('the drawings of 2350', () => {
+  const OWN = ['airlock', 'air-station', 'hull-panel', 'hull-panel-broken', 'crater', 'dome', 'shuttle', 'greenhouse', 'torus-reactor', 'rover'] // biome-ignore format: a list
+
+  it('are within the budget', () => {
+    for (const name of OWN) expect(triangleCount(MODELS[name]!()), name).toBeLessThanOrEqual(4000)
+  })
+
+  it('hides behind the shuttle as much as behind the plane it replaces', () => {
+    const { width, depth, cover, solid } = CATALOG.get('jet')!
+    expect(CATALOG.get('shuttle')).toMatchObject({ width, depth, cover, solid })
+  })
+
+  it('has the parts of the airlock the game moves, its front hatch at -Y', () => {
+    const at = new Map(MODELS.airlock!().flatMap(({ node }) => (node ? [[node.name, node.pivot]] : [])))
+    expect([...at.keys()].sort()).toEqual(['bar', 'beacon', 'hatch-back', 'hatch-front'])
+    expect(at.get('hatch-front')![1]).toBeLessThan(0)
+    expect(at.get('hatch-back')![1]).toBeGreaterThan(0)
+  })
+
+  it('stretches panels from two cells and one unit of height, and leaves a hole in a broken one', () => {
+    expect(extent('hull-panel', 0)).toEqual([expect.closeTo(-1), expect.closeTo(1)])
+    expect(extent('hull-panel', 2)).toEqual([expect.closeTo(0), expect.closeTo(1)])
+    const tall = MODELS['hull-panel-broken']!().flatMap(({ vertices }) => vertices.filter(([x, , z]) => Math.abs(x) < 0.3 && z > 0.45))
+    expect(tall).toEqual([])
   })
 })

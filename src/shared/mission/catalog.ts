@@ -1,4 +1,4 @@
-export const GROUPS = ['containers', 'office', 'military', 'vehicles', 'industry', 'outdoors', 'city', 'tropics'] as const
+export const GROUPS = ['containers', 'office', 'military', 'vehicles', 'industry', 'outdoors', 'city', 'tropics', 'space'] as const
 
 export interface Model {
   group: (typeof GROUPS)[number]
@@ -212,6 +212,22 @@ const ROWS: Record<Model['group'], Record<string, Row>> = {
     llama: [0.7, 2, 1.3],
     carpets: [2.2, 1.4, 0, false],
   },
+  space: {
+    dome: [3.6, 3.6, 2],
+    shuttle: [1.6, 7.6, 1.5],
+    greenhouse: [4, 3, 1.1],
+    'torus-reactor': [3, 3, 1.55],
+    rover: [1.8, 3, 1.3],
+  },
+}
+
+// What the editor says of a model, for those whose name alone says little.
+export const MODEL_NAMES: Partial<Record<string, { fr: string; en: string }>> = {
+  dome: { fr: 'Dôme', en: 'Dome' },
+  shuttle: { fr: 'Navette', en: 'Shuttle' },
+  greenhouse: { fr: 'Serre', en: 'Greenhouse' },
+  'torus-reactor': { fr: 'Réacteur à fusion', en: 'Fusion reactor' },
+  rover: { fr: 'Véhicule d’exploration', en: 'Rover' },
 }
 
 export const CATALOG = new Map<string, Model>(

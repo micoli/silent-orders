@@ -11,7 +11,7 @@ import { PatrolFields } from './PatrolFields'
 import { ShapeFields } from './ShapeFields'
 import { SuppliesFields } from './SuppliesFields'
 import { TextField } from './TextField'
-import { FLOORS, linksFor, surfacesFor } from './tools'
+import { floorsFor, linksFor, surfacesFor } from './tools'
 
 interface Props {
   json: MissionJson
@@ -32,7 +32,7 @@ export const Inspector = ({ json, selection: { list, index }, element, onChange,
         {list} {index + 1}
       </h3>
       {list === 'rooms' && <TextField label="Name" value={element.name} onChange={(name) => set({ name })} />}
-      {list === 'rooms' && <Choice label="Floor" value={element.floor} values={FLOORS} onChange={(floor) => set({ floor })} />}
+      {list === 'rooms' && <Choice label="Floor" value={element.floor} values={floorsFor(json)} onChange={(floor) => set({ floor })} />}
       {list === 'surfaces' && <Choice label="Kind" value={element.kind} values={surfacesFor(json)} onChange={(kind) => set({ kind })} />}
       {list === 'furniture' && (
         <Choice label="Model" value={element.model} values={[...CATALOG.keys()].sort()} onChange={(model) => set({ model })} />

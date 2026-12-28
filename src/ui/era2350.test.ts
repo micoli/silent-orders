@@ -3,7 +3,7 @@ import { abilityName, helpOf, texts } from '../i18n/texts'
 import draft from '../shared/mission/drafts/deimos-yard.json'
 import { missionById } from '../shared/mission/missions'
 import { type MissionJson, missionSchema } from '../shared/mission/schema'
-import { ICON_PATHS } from './iconPaths'
+import { abilityIcon, ICON_PATHS } from './iconPaths'
 import { orderReference } from './orderReference'
 
 describe('the words of 2350', () => {
@@ -35,4 +35,11 @@ describe('the reference of a mission', () => {
 it('draws the abilities of 2350 apart from those they replace', () => {
   const pairs = [['railgun', 'snipe'], ['pulse', 'grenade'], ['hologram', 'uniform'], ['hologram', 'stone'], ['hack', 'disable']] as const // biome-ignore format: pairs
   for (const [now, before] of pairs) expect(ICON_PATHS[now]).not.toBe(ICON_PATHS[before])
+})
+
+it('draws the dragging out of 2350 without water', () => {
+  expect(abilityIcon('drown', '2350')).toBe('dragOut')
+  expect(ICON_PATHS.dragOut).not.toBe(ICON_PATHS.drown)
+  for (const era of ['1943', 'cold-war', '2020s'] as const) expect(abilityIcon('drown', era)).toBe('drown')
+  expect(abilityIcon('knife', '2350')).toBe('knife')
 })

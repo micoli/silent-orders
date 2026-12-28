@@ -22,6 +22,7 @@ const EDGES: Partial<Record<SurfaceKind, Edge>> = {
   grass: LOOSE,
   dirt: LOOSE,
   sand: LOOSE,
+  regolith: LOOSE,
   snow: LOOSE,
   // People stop at the real edge, hence so close to it.
   water: { stray: 0.1, corner: 8, feather: 0.06 },

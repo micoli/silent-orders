@@ -6,7 +6,7 @@ import { NumberField } from './NumberField'
 import { ObjectiveFields } from './ObjectiveFields'
 import { ParagraphsField } from './ParagraphsField'
 import { TextField } from './TextField'
-import { FLOORS } from './tools'
+import { floorsFor } from './tools'
 
 interface Props {
   json: MissionJson
@@ -40,7 +40,7 @@ export const MissionFields = ({ json, onChange }: Props) => {
       />
       <Choice label="Era" value={json.era} values={ERAS} onChange={(era) => onChange(withEra(json, era))} />
       {json.era === '2350' && <EraFields json={json} onChange={onChange} />}
-      <Choice label="Ground" value={json.ground} values={FLOORS} onChange={(ground) => onChange({ ...json, ground })} />
+      <Choice label="Ground" value={json.ground} values={floorsFor(json)} onChange={(ground) => onChange({ ...json, ground })} />
       <Choice label="Light" value={json.light} values={LIGHTS} onChange={(light) => onChange({ ...json, light })} />
       <TextField
         label="French briefing"

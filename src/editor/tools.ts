@@ -54,9 +54,13 @@ export const isOffered = (tool: Tool, json: MissionJson): boolean => {
   return true
 }
 
+const OF_2350: SurfaceKind[] = ['regolith', 'deck']
+
 // Open space is painted over the ground, never the ground or a floor itself.
-export const FLOORS = SURFACES.filter((surface) => surface !== 'space')
-export const surfacesFor = (json: MissionJson): readonly SurfaceKind[] => (hasVacuum(json) ? SURFACES : FLOORS)
+export const floorsFor = ({ era }: MissionJson): readonly SurfaceKind[] =>
+  SURFACES.filter((surface) => surface !== 'space' && (era === '2350' || !OF_2350.includes(surface)))
+export const surfacesFor = (json: MissionJson): readonly SurfaceKind[] =>
+  hasVacuum(json) ? [...floorsFor(json), 'space'] : floorsFor(json)
 export const linksFor = (json: MissionJson) => (hasVacuum(json) ? LINKS : LINKS.filter((link) => link !== 'airlock'))
 
 const GOAL = { name: { fr: 'Objectif', en: 'Objective' }, optional: false }

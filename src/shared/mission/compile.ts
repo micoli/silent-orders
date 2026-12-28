@@ -312,6 +312,10 @@ export const withBreach = (mission: Mission, panel: number): Mission => {
 
 export const airlocksOf = ({ links }: Pick<Mission, 'links'>): Link[] => links.filter(({ kind }) => kind === 'airlock')
 
+// Whether someone on their way through is in this airlock, told from where they are alone, which guests know too.
+export const isThrough = ({ from, to }: Link, at: Spot): boolean =>
+  from.level === at.level && distance(from, at) + distance(at, to) - distance(from, to) < 0.05
+
 // The map with these airlocks locked, by their place among them, and all the others open.
 export const withAirlocks = (mission: Mission, locked: number[]): Mission => {
   const airlocks = airlocksOf(mission)

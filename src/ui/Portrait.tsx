@@ -5,6 +5,7 @@ import type { MissionJson } from '../shared/mission/schema'
 import { AIR } from '../shared/world/rules'
 import { Face } from './Face'
 import { Icon } from './Icon'
+import { abilityIcon } from './iconPaths'
 import { useLongPress } from './useLongPress'
 import { useSpecialistNames } from './useSpecialistNames'
 
@@ -68,7 +69,7 @@ export const Portrait = ({ member, era, selected, lead, shortcut, player, onSele
       )}
       {planned && (
         <span className="badge planned">
-          <Icon name={planned} />
+          <Icon name={abilityIcon(planned, era)} />
         </span>
       )}
       {isWarned && (

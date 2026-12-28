@@ -3,6 +3,7 @@ import type { PlanState } from '../game/play'
 import { abilityName, language, texts } from '../i18n/texts'
 import type { MissionJson, ObjectiveJson } from '../shared/mission/schema'
 import { Icon } from './Icon'
+import { abilityIcon } from './iconPaths'
 import { useSpecialistNames } from './useSpecialistNames'
 
 type ShownStep = Exclude<PlanState['items'][number], { rendezvous: true }>
@@ -52,7 +53,7 @@ export const PlanStep = ({ step, number, name, objectives, era, chosen, classNam
       onClick={onChoose}
     >
       <b>{state === 'done' ? '✓' : number}</b>
-      <Icon name={action} />
+      <Icon name={abilityIcon(action, era)} />
       <span>
         {actionOf(step, era)}
         {target && <small>{target}</small>}

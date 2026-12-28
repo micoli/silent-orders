@@ -1,6 +1,7 @@
 import type { Play, PlayState } from '../game/play'
 import { abilityName, texts } from '../i18n/texts'
 import { ActionButton } from './ActionButton'
+import { abilityIcon } from './iconPaths'
 import { ABILITY_KEYS, CRAWL_KEY } from './keys'
 
 const postureLabel = (crawling: boolean, wet: boolean, adrift: boolean): string => {
@@ -32,7 +33,7 @@ export const ActionBar = ({ play, state }: { play: Play; state: PlayState }) => 
       {state.abilities.map(({ ability, able, left }) => (
         <ActionButton
           key={ability}
-          icon={ability}
+          icon={abilityIcon(ability, play.mission.era)}
           label={abilityName(ability, play.mission.era)}
           left={left}
           shortcut={ABILITY_KEYS[ability]}

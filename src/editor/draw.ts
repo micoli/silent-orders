@@ -21,11 +21,13 @@ export const SURFACE_COLORS: Record<string, string> = {
   tile: '#cdd0ca',
   carpet: '#8e504c',
   metal: '#8f959b',
+  regolith: '#a9765a',
+  deck: '#6e7884',
   water: '#4f86a6',
   space: '#141a2b',
 }
 export const SPECIALIST_COLORS: Record<string, string> = { infiltrator: '#2f6b46', marksman: '#6b6a2f', sapper: '#c46a28', diver: '#28527a', spy: '#5c3d28', technician: '#2f6f9a' } // biome-ignore format: a list
-const GROUP_COLORS: Record<string, string> = { containers: '#a0733f', office: '#8d6a9a', military: '#5f6b3a', vehicles: '#46566b', industry: '#99702f', outdoors: '#3f7a45' } // biome-ignore format: a list
+const GROUP_COLORS: Record<string, string> = { containers: '#a0733f', office: '#8d6a9a', military: '#5f6b3a', vehicles: '#46566b', industry: '#99702f', outdoors: '#3f7a45', space: '#3f7f8f' } // biome-ignore format: a list
 
 export interface Picture {
   json: MissionJson

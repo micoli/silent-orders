@@ -7,6 +7,7 @@ import { at, sentry, worldOf } from '../shared/world/world.fixture'
 import { ambienceOf } from './ambience'
 import { EFFECTS_OF_2350, SOUNDS } from './catalog'
 import { type Cue, Cues } from './cues'
+import { groundAt } from './ground'
 import { isMuffled } from './muffling'
 import { RadioWatch } from './radio'
 
@@ -211,4 +212,13 @@ describe('what is muffled', () => {
 it('has no birds nor wind in 2350', () => {
   const levels = [{ furniture: [{ model: 'tree' }] }] as never
   expect(ambienceOf({ era: '2350', ground: 'snow', light: 'day', levels })).toEqual({ calls: [], wind: false })
+})
+
+it('steps on regolith as on sand, and on a deck as on metal', () => {
+  for (const [ground, sound] of [
+    ['regolith', 'sand'],
+    ['deck', 'metal'],
+  ] as const) {
+    expect(groundAt(missionOf({ ...AIRLESS, ground }), at(3, 3))).toBe(sound)
+  }
 })

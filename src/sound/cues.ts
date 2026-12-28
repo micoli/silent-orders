@@ -1,5 +1,5 @@
 import { distance } from '../shared/geometry/polygon'
-import { airlocksOf, isInSpace, LEVEL_HEIGHT, type Link } from '../shared/mission/compile'
+import { airlocksOf, isInSpace, isThrough, LEVEL_HEIGHT, type Link } from '../shared/mission/compile'
 import type { SpecialistKind } from '../shared/mission/schema'
 import { type Body, heightOf, near } from '../shared/world/body'
 import type { Guard, GuardState } from '../shared/world/guard'
@@ -205,10 +205,7 @@ const drownings = (world: World, before: Snapshot): Cue[] =>
 
 const levelOf = ({ z }: Place): number => Math.round(z / LEVEL_HEIGHT)
 
-const airlockAt = (world: World, body: Body) =>
-  airlocksOf(world.mission).find(
-    ({ from, to }) => from.level === body.level && distance(from, body) + distance(body, to) - distance(from, to) < 0.05,
-  )
+const airlockAt = (world: World, body: Body) => airlocksOf(world.mission).find((link) => isThrough(link, body))
 
 const middleOf = ({ from, to }: Link): Place => ({ x: (from.x + to.x) / 2, y: (from.y + to.y) / 2, z: heightOf(from.level) })
 

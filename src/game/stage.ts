@@ -18,9 +18,9 @@ import { Figure } from './figure'
 import { GuardMark } from './guardMark'
 import { Label } from './labels'
 import { createCeilings, createLevelMesh, type LevelMesh } from './levelMesh'
-import { LIGHTING } from './lighting'
+import { lightingOf } from './lighting'
 import { Machine } from './machine'
-import { dashedRing, isUnheard, noiseRing } from './noiseRings'
+import { dashedRing, isUnheard, noiseRing, RingClip } from './noiseRings'
 import { PlanMarks, type ShownStep } from './planMarks'
 import { RadioSigns } from './radioSigns'
 import { guardStanceOf, stanceOf } from './stances'
@@ -134,6 +134,7 @@ export class Stage {
   private readonly goalLabel = new Label({ x: 0.1, y: 0.5 })
   private readonly peekLabel = new Label({ x: 0.5, y: -1.3 })
   private readonly radioSigns: RadioSigns | null
+  private readonly ringClip: RingClip | null
   private readonly solidRing: THREE.BufferGeometry
   private readonly silentRing = dashedRing()
   private readonly blasts = Array.from({ length: 3 }, blast)
@@ -154,7 +155,7 @@ export class Stage {
     this.shownMission = mission
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true })
     this.renderer.shadowMap.enabled = true
-    const { background, sky, ground, ambient } = LIGHTING[mission.light]
+    const { background, sky, ground, ambient } = lightingOf(mission)
     this.scene.background = new THREE.Color(background)
     this.scene.add(new THREE.HemisphereLight(sky, ground, ambient), ...this.sun())
     this.layers = [
@@ -166,6 +167,8 @@ export class Stage {
     this.ripples = this.figures.map(() => ring(0.6, 0xdff3ff, true))
     this.airMarks = mission.airRooms ? mission.team.map(() => new Label({ x: 0.5, y: 1.15 })) : []
     this.radioSigns = mission.airRooms ? new RadioSigns() : null
+    const ringMaterials = this.noiseRings.map(({ material }) => material)
+    this.ringClip = mission.airRooms ? new RingClip(mission, ringMaterials) : null
     this.solidRing = this.noiseRings[0]!.geometry
     this.cones = new Cones(mission)
     this.sight = new VisibleArea(mission)
@@ -183,8 +186,9 @@ export class Stage {
   }
 
   private sun(): THREE.Object3D[] {
-    const { width, height, light } = this.mission
-    const sun = new THREE.DirectionalLight(LIGHTING[light].sun, LIGHTING[light].strength)
+    const { width, height } = this.mission
+    const { sun: colour, strength } = lightingOf(this.mission)
+    const sun = new THREE.DirectionalLight(colour, strength)
     const reach = Math.hypot(width, height) / 2 + 2
     sun.position.set(width / 2 - 12, 30, height / 2 + 8)
     sun.target.position.set(width / 2, 0, height / 2)
@@ -275,6 +279,7 @@ export class Stage {
     const { world, specialists, selection, viewed, sightShown, time } = scene
     this.showCuts(world.mission)
     this.things.update(world, viewed, time)
+    for (const layer of this.layers) layer.update?.(world)
     this.placeCamera(seconds)
     if (viewed !== this.shownViewed) for (const layer of this.layers) layer.view(viewed)
     const who = specialists[selection[0]!]!
@@ -326,9 +331,10 @@ export class Stage {
   private showCuts(mission: Mission): void {
     if (mission === this.shownMission) return
     this.shownMission = mission
+    this.ringClip?.show(mission)
     this.cones.mission = mission
     this.sight.mission = mission
-    mission.levels.forEach((level, i) => this.layers[i]!.refence?.(level, mission.links))
+    mission.levels.forEach((level, i) => this.layers[i]!.refence?.(level, mission))
     this.shownViewed = -1
   }
 
@@ -459,6 +465,7 @@ export class Stage {
       mesh.visible = !!noise
       if (!noise) return
       mesh.geometry = isUnheard(mission, noise) ? this.silentRing : this.solidRing
+      this.ringClip?.keep(mesh.material, noise)
       mesh.position.set(noise.x, noise.z + 0.05, noise.y)
       mesh.scale.setScalar(noise.radius * Math.min(1, 0.4 + noise.age * 2))
       mesh.material.opacity = Math.max(0, 0.8 - noise.age)
@@ -501,10 +508,11 @@ export class Stage {
     this.planMarks.dispose()
     for (const label of [this.goalLabel, this.peekLabel, ...this.airMarks]) label.dispose()
     this.radioSigns?.dispose()
+    this.ringClip?.dispose()
     this.solidRing.dispose()
     this.silentRing.dispose()
     this.scene.traverse((object) => {
-      if (!(object instanceof THREE.Mesh)) return
+      if (!(object instanceof THREE.Mesh || object instanceof THREE.Points)) return
       object.geometry.dispose()
       ;(object.material as THREE.Material).dispose()
     })

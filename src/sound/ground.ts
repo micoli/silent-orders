@@ -14,6 +14,8 @@ const GROUND_OF: Record<SurfaceKind, Ground> = {
   tile: 'hard',
   carpet: 'dirt',
   metal: 'metal',
+  regolith: 'sand',
+  deck: 'metal',
   water: 'sand',
   space: 'sand',
 }

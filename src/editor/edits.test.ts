@@ -1,10 +1,11 @@
 import { describe, expect, it } from 'vitest'
 import { formatMission } from '../shared/mission/format'
+import { planOf } from '../shared/mission/mission.fixture'
 import { TRAINING_YARD } from '../shared/mission/missions'
 import { missionSchema } from '../shared/mission/schema'
 import { add, addLevel, copy, move, paste, remove, withAirless, withEra } from './edits'
 import { elementAt, elementsOf, pick, pickWithin, type Selection } from './elements'
-import { drawn, isOffered, type Options, placed, surfacesFor } from './tools'
+import { drawn, floorsFor, isOffered, type Options, placed, surfacesFor } from './tools'
 
 const yard = TRAINING_YARD
 const options: Options = { model: 'crate', turn: 1, surface: 'road', guard: 'sentry', vehicle: 'jeep', item: 'documents' }
@@ -95,4 +96,17 @@ describe('editing a mission of 2350', () => {
     expect(surfacesFor(yard)).not.toContain('space')
     expect(surfacesFor(orbital)).toContain('space')
   })
+})
+
+it('offers the grounds of 2350 to its missions only', () => {
+  const grounds = ['regolith', 'deck'] as const
+  for (const era of ['1943', 'cold-war', '2020s'] as const) {
+    for (const ground of grounds) expect(floorsFor(planOf({ era }))).not.toContain(ground)
+  }
+  const dome = planOf({ era: '2350', faction: 'tharsis' })
+  for (const ground of grounds) {
+    expect(floorsFor(dome)).toContain(ground)
+    expect(surfacesFor(dome)).toContain(ground)
+    expect(planOf({ era: '2350', faction: 'tharsis', ground }).ground).toBe(ground)
+  }
 })

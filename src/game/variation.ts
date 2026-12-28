@@ -21,6 +21,7 @@ const TURNS: Record<string, number> = {
   bush: BARELY,
   'big-rock': BARELY,
   snowdrift: BARELY,
+  crater: FREE,
 }
 
 export const isWild = (model: string) => model in TURNS

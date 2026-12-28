@@ -5,7 +5,7 @@
   "era": "2350",
   "faction": "alliance",
   "airless": true,
-  "ground": "metal",
+  "ground": "deck",
   "light": "night",
   "width": 56,
   "height": 28,
@@ -47,7 +47,7 @@
         { "from": [50, 14], "to": [51.5, 14] }
       ],
       "furniture": [
-        { "model": "jet", "x": 7, "y": 16.5, "turn": 1 },
+        { "model": "shuttle", "x": 7, "y": 16.5, "turn": 1 },
         { "model": "crate-stack", "x": 12, "y": 8, "turn": 0 },
         { "model": "container", "x": 24, "y": 14, "turn": 0 },
         { "model": "crate-long", "x": 32, "y": 10.5, "turn": 0 },
