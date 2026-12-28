@@ -37,14 +37,18 @@ export const inAirlock = ({ climbed, legs }: Body): boolean => climbed > 0 && le
 
 const isSameSpot = (a: Spot, b: Spot) => a.level === b.level && a.x === b.x && a.y === b.y
 
+const isSameAirlock = (a: Link, { from, to }: Link): boolean => {
+  if (isSameSpot(a.from, from)) return isSameSpot(a.to, to)
+  return isSameSpot(a.from, to) && isSameSpot(a.to, from)
+}
+
 // Whether one of these is going through an airlock, either way.
-export const isTaken = ({ from, to }: Link, bodies: Body[]): boolean =>
-  bodies.some((body) => {
-    if (!inAirlock(body)) return false
-    const held = body.legs[0]!.link!
-    if (isSameSpot(held.from, from)) return isSameSpot(held.to, to)
-    return isSameSpot(held.from, to) && isSameSpot(held.to, from)
-  })
+export const isTaken = (link: Link, bodies: Body[]): boolean =>
+  bodies.some((body) => inAirlock(body) && isSameAirlock(body.legs[0]!.link!, link))
+
+// Whether a body still has to enter an airlock on its way.
+export const isBoundFor = (body: Body, airlock: Link): boolean =>
+  body.legs.some(({ link }, i) => (i > 0 || !body.climbed) && link?.kind === 'airlock' && isSameAirlock(link, airlock))
 
 export const halt = (body: Body): void => {
   body.legs = climbing(body)
@@ -59,13 +63,13 @@ export const sendTo = (mission: Mission, body: Body, goal: Spot, ways?: Ways): b
   return true
 }
 
-// The same for a guard: without a suit, they stop at the airlock that would take them out.
+// The same for a guard: they stop at a locked airlock, and without a suit at the one that would take them out.
 export const approach = (mission: Mission, guard: Body & { suit: boolean }, goal: Spot): boolean => {
   if (sendTo(mission, guard, goal, { suit: guard.suit })) return true
-  if (guard.suit || !mission.airRooms) return false
+  if (!mission.links.some(({ kind }) => kind === 'airlock')) return false
   const first = climbing(guard)
-  const legs = findPath(mission, first[0]?.to ?? guard, goal)
-  const out = legs.findIndex(({ link }) => link?.kind === 'airlock' && isInVacuum(mission, link.to))
+  const legs = findPath(mission, first[0]?.to ?? guard, goal, { ignoresLocks: true })
+  const out = legs.findIndex(({ link }) => link?.kind === 'airlock' && (link.locked || (!guard.suit && isInVacuum(mission, link.to))))
   if (out < 0) return false
   guard.legs = [...first, ...legs.slice(0, out)]
   return true

@@ -69,6 +69,7 @@ export const PlanPanel = ({ play, state, objectives }: Props) => {
                   number={i + 1}
                   name={names[kind]}
                   objectives={objectives}
+                  era={play.mission.era}
                   chosen={plan.chosen === step.id}
                   className={look}
                   style={{ ...place(row, cells.find(({ id }) => id === step.id)!.column), ...colour }}

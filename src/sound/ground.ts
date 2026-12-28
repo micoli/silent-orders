@@ -15,6 +15,7 @@ const GROUND_OF: Record<SurfaceKind, Ground> = {
   carpet: 'dirt',
   metal: 'metal',
   water: 'sand',
+  space: 'sand',
 }
 
 // What someone walks on: what is drawn on top wins.

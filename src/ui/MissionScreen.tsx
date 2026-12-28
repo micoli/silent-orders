@@ -1,6 +1,6 @@
 import { type ReactNode, useState, useSyncExternalStore } from 'react'
 import type { Play } from '../game/play'
-import { language, texts } from '../i18n/texts'
+import { aimHint, language, texts } from '../i18n/texts'
 import { numberInEra } from '../shared/mission/missions'
 import type { SpecialistKind } from '../shared/mission/schema'
 import { ABILITIES } from '../shared/world/commands'
@@ -99,7 +99,13 @@ export const MissionScreen = ({ play, onReplay, onQuit, onShow, players, extra, 
           </div>
         </div>
         <p className="notice" role="status">
-          {state.notice ? texts.notices[state.notice] : state.found ? texts.found(state.found) : aimed ? texts.aim[aimed] : ''}
+          {state.notice
+            ? texts.notices[state.notice]
+            : state.found
+              ? texts.found(state.found, json.era)
+              : aimed
+                ? aimHint(aimed, json.era)
+                : ''}
         </p>
         <LevelSwitch play={play} viewed={state.viewed} levels={state.levels} team={state.team} />
         {(state.planning || state.plan.items.length > 0) && <PlanPanel play={play} state={state} objectives={json.objectives} />}

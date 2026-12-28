@@ -9,6 +9,8 @@ import { useSpecialistNames } from './useSpecialistNames'
 
 type Member = PlayState['team'][number]
 
+const LOW_SUPPLY = 0.25
+
 interface Props {
   member: Member
   era: MissionJson['era']
@@ -22,16 +24,19 @@ interface Props {
   onToggle: () => void
 }
 
-const stateOf = ({ condition, downLeft, level, waiting, wet, crawling, air }: Member) => {
+const stateOf = ({ condition, downLeft, level, waiting, wet, adrift, crawling, air, supply }: Member) => {
   if (condition === 'dead') return texts.dead
   if (condition === 'down') return texts.down(downLeft)
   if (waiting) return texts.waiting
-  if (wet) return crawling ? texts.underWater(Math.ceil(air)) : texts.swimming
+  if (adrift && crawling) return texts.era2350.drifting(Math.ceil(air))
+  if (wet && !adrift) return crawling ? texts.underWater(Math.ceil(air)) : texts.swimming
+  if (supply !== null && supply < 1) return texts.airLeft(Math.round(supply * 100))
+  if (adrift) return texts.era2350.inSpace
   return level ? texts.level(level) : ''
 }
 
 export const Portrait = ({ member, era, selected, lead, shortcut, player, onSelect, onToggle }: Props) => {
-  const { kind, uniform, exposure, planned, condition, mine, health, air } = member
+  const { kind, uniform, exposure, planned, condition, mine, health, air, supply } = member
   const names = useSpecialistNames()
   const { wasHeld, handlers } = useLongPress(onToggle)
   return (
@@ -65,6 +70,11 @@ export const Portrait = ({ member, era, selected, lead, shortcut, player, onSele
       {air < AIR.seconds && (
         <span className="air">
           <span style={{ width: `${(air / AIR.seconds) * 100}%` }} />
+        </span>
+      )}
+      {supply !== null && supply < 1 && (
+        <span className={`supply ${supply <= LOW_SUPPLY ? 'low' : ''}`}>
+          <span style={{ width: `${supply * 100}%` }} />
         </span>
       )}
       <span className="health">

@@ -6,7 +6,7 @@ export const ERAS = ['1943', 'cold-war', '2020s', '2350'] as const
 export const FACTIONS = ['alliance', 'tharsis'] as const
 export const SPECIALISTS = ['infiltrator', 'marksman', 'sapper', 'diver', 'spy', 'technician'] as const
 export const GUARDS = ['sentry', 'patroller', 'officer'] as const
-export const SURFACES = ['grass', 'dirt', 'sand', 'snow', 'road', 'concrete', 'wood', 'tile', 'carpet', 'metal', 'water'] as const
+export const SURFACES = ['grass', 'dirt', 'sand', 'snow', 'road', 'concrete', 'wood', 'tile', 'carpet', 'metal', 'water', 'space'] as const
 export const LANGUAGES = ['fr', 'en'] as const
 export const LIGHTS = ['day', 'dusk', 'night'] as const
 // Only the infiltrator climbs a marked wall.

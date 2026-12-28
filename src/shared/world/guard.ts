@@ -64,6 +64,12 @@ export interface Guard extends Body {
   weary: number
   // Called by an alarm: they leave once calm again.
   reinforcement: boolean
+  // Seconds during which they ignore holograms, once calm.
+  jaded: number
+  // Said of a camera: it calls nobody, and the team sees through it.
+  hacked: boolean
+  // Seconds during which a camera or a drone sees nothing.
+  blind: number
 }
 
 export const newGuard = (id: number, kind: Guard['kind'], patrol: Stop[], leader: number | null = null): Guard => {
@@ -103,6 +109,9 @@ export const newGuard = (id: number, kind: Guard['kind'], patrol: Stop[], leader
     glance: null,
     weary: 0,
     reinforcement: false,
+    jaded: 0,
+    hacked: false,
+    blind: 0,
   }
 }
 

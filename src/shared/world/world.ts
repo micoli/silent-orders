@@ -1,5 +1,6 @@
 import { distance, insidePolygon } from '../geometry/polygon'
 import {
+  airlocksOf,
   type Cut,
   carries,
   compartmentAt,
@@ -8,6 +9,7 @@ import {
   type Mission,
   needsSuit,
   pointsOf,
+  withAirlocks,
   withBreach,
   withCut,
   withUnlocked,
@@ -15,9 +17,9 @@ import {
 import type { SpecialistKind, Spot } from '../mission/schema'
 import { groundNear, isInWater, nearestFree } from '../space/path'
 import { canSee, type Eye } from '../space/sight'
-import { advance, approach, type Body, halt, heightOf, inAirlock, isTaken, near, sendTo, spotOf } from './body'
+import { advance, approach, type Body, halt, heightOf, inAirlock, isBoundFor, isTaken, near, sendTo, spotOf } from './body'
 import type { Ability, Command } from './commands'
-import { type Guard, guardsOf, newGuard } from './guard'
+import { type Guard, guardsOf, newGuard, zoneOf } from './guard'
 import { hear, hearSteps, startSearch, stepGuard } from './guardMind'
 import { type Loot, lootOf } from './loot'
 import { stepMachine } from './machineMind'
@@ -115,6 +117,11 @@ export interface Doomed {
   left: number
 }
 
+export interface Hologram extends Spot {
+  // Seconds it still stands.
+  left: number
+}
+
 export interface DeadAlarm {
   // Its place among the alarms of the mission.
   alarm: number
@@ -148,7 +155,9 @@ const newWatch = (mission: Mission) => {
 
 const newState = (mission: Mission, seed: number) => ({
   seed,
-  specialists: mission.team.map(({ specialist, start, supplies }) => newSpecialist(specialist, start, supplies, mission.airSupply)),
+  specialists: mission.team.map(({ specialist, start, supplies }) =>
+    newSpecialist(specialist, start, supplies, mission.airSupply, mission.era),
+  ),
   ...newWatch(mission),
   // One flag per objective of the mission.
   done: mission.objectives.map(() => false),
@@ -156,6 +165,11 @@ const newState = (mission: Mission, seed: number) => ({
   // By their place among the locks of the mission.
   unlocked: [] as number[],
   deadAlarms: [] as DeadAlarm[],
+  // By their place among the airlocks of the mission.
+  lockedAirlocks: [] as number[],
+  holograms: [] as Hologram[],
+  // Where a pulse just went off.
+  pulses: [] as Blast[],
   // By their place among the panels of the mission.
   breaches: [] as number[],
   doomed: [] as Doomed[],
@@ -199,6 +213,9 @@ export class World {
   cuts!: Cut[]
   unlocked!: number[]
   deadAlarms!: DeadAlarm[]
+  lockedAirlocks!: number[]
+  holograms!: Hologram[]
+  pulses!: Blast[]
   breaches!: number[]
   doomed!: Doomed[]
   traps!: Spot[]
@@ -225,7 +242,7 @@ export class World {
   private footstep!: number
 
   constructor(
-    // Replaced when a fence is cut, a door unlocked or a panel blown.
+    // Replaced when a fence is cut, a door unlocked, an airlock locked or a panel blown.
     public mission: Mission,
     seed = 1,
     saved?: WorldState,
@@ -237,7 +254,7 @@ export class World {
     this.look()
   }
 
-  // `mission` as compiled, without the fences cut, the doors unlocked and the panels blown since.
+  // `mission` as compiled, without the fences cut, the doors unlocked, the airlocks locked and the panels blown since.
   static restore(mission: Mission, saved: WorldState): World {
     return new World(mission, 0, structuredClone(saved))
   }
@@ -251,6 +268,9 @@ export class World {
     this.unlocked = state.unlocked ?? []
     this.deadAlarms = state.deadAlarms ?? []
     this.breaches = state.breaches ?? []
+    this.lockedAirlocks = state.lockedAirlocks ?? []
+    this.holograms = state.holograms ?? []
+    this.pulses = state.pulses ?? []
     this.doomed = state.doomed ?? []
     this.finds = state.finds ?? []
     for (const who of this.specialists) {
@@ -270,18 +290,22 @@ export class World {
       machine: guard.machine ?? false,
       suit: guard.suit ?? (guard.reinforcement ? !!this.original.airRooms : needsSuit(this.original, guard.patrol ?? [])),
       sweep: guard.sweep ?? 0,
+      jaded: guard.jaded ?? 0,
+      hacked: guard.hacked ?? false,
+      blind: guard.blind ?? 0,
       ride: guard.ride ?? null,
     }))
     this.sightings.clear()
     // Older saves do not tell when guards were seen.
     for (const [id, sighting] of sightings) this.sightings.set(id, { ...sighting, since: sighting.since ?? state.time })
     if (this.openings === openings) return
-    this.mission = this.breaches.reduce(withBreach, this.unlocked.reduce(withUnlocked, this.cuts.reduce(withCut, this.original)))
+    const opened = this.breaches.reduce(withBreach, this.unlocked.reduce(withUnlocked, this.cuts.reduce(withCut, this.original)))
+    this.mission = this.lockedAirlocks.length ? withAirlocks(opened, this.lockedAirlocks) : opened
   }
 
   // Tells apart two states of the map.
   private get openings(): string {
-    return JSON.stringify([this.cuts ?? [], this.unlocked ?? [], this.breaches ?? []])
+    return JSON.stringify([this.cuts ?? [], this.unlocked ?? [], this.breaches ?? [], this.lockedAirlocks ?? []])
   }
 
   save(): WorldState {
@@ -478,6 +502,8 @@ export class World {
     this.noises = aged(this.noises, seconds, NOISE_SECONDS)
     this.blasts = aged(this.blasts, seconds, BLAST_SECONDS)
     this.finds = aged(this.finds, seconds, FOUND_SECONDS)
+    this.pulses = aged(this.pulses, seconds, BLAST_SECONDS)
+    this.holograms = this.holograms.filter((hologram) => (hologram.left -= seconds) > 0)
     this.stepPlan()
     for (const who of this.specialists) this.stepSpecialist(who, seconds)
     this.stepNoise(seconds)
@@ -577,6 +603,45 @@ export class World {
       called.suit = !!this.mission.airRooms
       this.guards.push(called)
       startSearch(this, called, focus)
+    }
+  }
+
+  // Locks an airlock, or unlocks it when it already is. Whoever is inside finishes crossing.
+  toggleAirlock(airlock: number): void {
+    const isLocking = !this.lockedAirlocks.includes(airlock)
+    this.lockedAirlocks = isLocking ? [...this.lockedAirlocks, airlock] : this.lockedAirlocks.filter((each) => each !== airlock)
+    this.mission = withAirlocks(this.mission, this.lockedAirlocks)
+    const link = airlocksOf(this.mission)[airlock]!
+    if (!isLocking) return this.resumeThrough(link)
+    this.turnBack((guard) => isBoundFor(guard, link))
+    this.replan(link)
+  }
+
+  // Whether a specialist sees a guard at this very moment, which neither a memory nor a hacked camera does.
+  isWitnessed(guard: Guard): boolean {
+    if (inAirlock(guard)) return false
+    return this.specialists.some(
+      (who) => who.condition === 'up' && !inAirlock(who) && this.isInSight(eyeOf(who), guard, Number.POSITIVE_INFINITY),
+    )
+  }
+
+  private replan(airlock: Link): void {
+    for (const who of this.specialists) {
+      if (who.condition !== 'up' || !isBoundFor(who, airlock)) continue
+      const goal = who.legs.at(-1)!.to
+      halt(who)
+      // A walk with no way left fails; an ability looks for its own way again.
+      if (!this.send(who, goal) && !who.order) this.endStep(who.kind, false)
+    }
+  }
+
+  // Guards who had stopped at an airlock go on their way once it is unlocked. Those on alert look again by themselves.
+  private resumeThrough({ from, to }: Link): void {
+    for (const guard of this.guards) {
+      if (guard.machine || guard.condition !== 'up' || guard.state === 'alert' || guard.ride?.aboard) continue
+      const stand = guard.legs.at(-1)?.to ?? guard
+      if (!near(stand, from, 0.1) && !near(stand, to, 0.1)) continue
+      approach(this.mission, guard, groundNear(this.mission, guard.state === 'calm' ? guard.patrol[guard.stop]! : guard.focus))
     }
   }
 
@@ -793,17 +858,18 @@ export class World {
     if (hadAir) this.doomed.push(...exposed.map(({ id }) => ({ guard: id, left: VACUUM.venting })))
     this.breaches.push(panel)
     this.mission = withBreach(this.mission, panel)
-    this.turnBack()
+    // A way planned while there was air may now lead someone without a suit out.
+    this.turnBack((guard) => !guard.suit)
     if (isAlarmed) this.ringAlarm({ focus: inside })
   }
 
-  // A way planned while there was air may now lead someone without a suit out.
-  private turnBack(): void {
+  // Looks again for the way of the guards whose own no longer holds.
+  private turnBack(isAffected: (guard: Guard) => boolean): void {
     for (const guard of this.guards) {
-      if (guard.machine || guard.suit || !guard.legs.length) continue
+      if (guard.machine || !guard.legs.length || !isAffected(guard)) continue
       const goal = guard.legs.at(-1)!.to
       halt(guard)
-      if (sendTo(this.mission, guard, goal, { suit: false })) continue
+      if (sendTo(this.mission, guard, goal, { suit: guard.suit })) continue
       // Or they would ring from the airlock an alarm they can no longer reach.
       guard.errand = null
       approach(this.mission, guard, goal)
@@ -841,13 +907,17 @@ export class World {
     const eyes = this.specialists
       .filter((who) => who.condition === 'up' && !inAirlock(who))
       .map((who) => ({ ...eyeOf(who), range: sightOf(who) }))
+    const cameras = this.guards.filter(({ hacked, condition, blind }) => hacked && condition === 'up' && blind <= 0)
     for (const guard of this.guards) {
       const known = this.sightings.get(guard.id)
       if (inAirlock(guard)) {
         if (known) known.visible = false
         continue
       }
-      const seen = guard.carried || eyes.some((eye) => this.isInSight(eye, guard, known ? Number.POSITIVE_INFINITY : eye.range))
+      const seen =
+        guard.carried ||
+        eyes.some((eye) => this.isInSight(eye, guard, known ? Number.POSITIVE_INFINITY : eye.range)) ||
+        cameras.some((camera) => camera !== guard && zoneOf(this.mission, camera, guard, guard.condition !== 'up') !== null)
       if (!seen && !known) continue
       const since = seen ? this.time : known!.since
       const lost = this.time - since - FOLLOW_SECONDS

@@ -21,6 +21,7 @@ const LOOKS: Record<SurfaceKind, Look> = {
   carpet: { base: '#7d3f3c', specks: ['#743834', '#874744'] },
   metal: { base: '#7e858c', specks: ['#777e85', '#878e95'], joints: { every: 1, color: '#626970' } },
   water: { base: '#3d6f8c', specks: ['#4a7f9c', '#36657f'] },
+  space: { base: '#0c0f1a', specks: ['#141a2b', '#0a0c14', '#2a3148'] },
 }
 const CELLS = 4
 const PIXELS_PER_CELL = 48

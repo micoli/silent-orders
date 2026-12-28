@@ -1,10 +1,16 @@
 import type { Play, PlayState } from '../game/play'
-import { texts } from '../i18n/texts'
+import { abilityName, texts } from '../i18n/texts'
 import { ActionButton } from './ActionButton'
 import { ABILITY_KEYS, CRAWL_KEY } from './keys'
 
+const postureLabel = (crawling: boolean, wet: boolean, adrift: boolean): string => {
+  if (adrift) return crawling ? texts.era2350.thrustersOn : texts.era2350.thrustersOff
+  if (wet) return crawling ? texts.surface : texts.dive
+  return texts.crawl
+}
+
 export const ActionBar = ({ play, state }: { play: Play; state: PlayState }) => {
-  const { condition, crawling, wet, mine } = state.team[state.selected]!
+  const { condition, crawling, wet, adrift, mine } = state.team[state.selected]!
   const unable = condition !== 'up' || !mine
   if (state.laden) {
     return (
@@ -17,7 +23,7 @@ export const ActionBar = ({ play, state }: { play: Play; state: PlayState }) => 
     <div className="actions">
       <ActionButton
         icon="crawl"
-        label={wet ? (crawling ? texts.surface : texts.dive) : texts.crawl}
+        label={postureLabel(crawling, wet, adrift)}
         shortcut={CRAWL_KEY}
         on={crawling}
         disabled={unable}
@@ -27,7 +33,7 @@ export const ActionBar = ({ play, state }: { play: Play; state: PlayState }) => 
         <ActionButton
           key={ability}
           icon={ability}
-          label={texts.abilities[ability]}
+          label={abilityName(ability, play.mission.era)}
           left={left}
           shortcut={ABILITY_KEYS[ability]}
           on={state.armed === ability}

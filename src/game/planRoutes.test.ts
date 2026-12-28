@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import type { SpecialistKind } from '../shared/mission/schema'
 import type { Command } from '../shared/world/commands'
 import { at, worldOf } from '../shared/world/world.fixture'
 import { PlanRoutes } from './planRoutes'
@@ -29,5 +30,24 @@ describe('the ways of a plan', () => {
     world.prepare('sapper', { do: 'cut', target: { at: at(9, 10) } })
     const steps = new PlanRoutes().stepsOf(world)
     expect(steps.map(({ cutOff }) => cutOff)).toEqual([false, false])
+  })
+
+  it.each<[string, SpecialistKind, Command]>([
+    ['hacking its door', 'technician', { do: 'hack', target: { lock: 0 } }],
+    ['breaching its hull', 'sapper', { do: 'charge', target: { panel: 0 } }],
+  ])('tell that a closed room may be opened by %s', (_, kind, opening) => {
+    const shape = { x: 10, y: 4, width: 6, height: 6 }
+    const world = worldOf({
+      era: '2350',
+      faction: 'tharsis',
+      airless: true,
+      levels: [{ rooms: [{ name: 'store', shape }], doors: [{ from: [10, 5], to: [10, 6.5], locked: true }] }],
+      panels: [{ level: 0, from: [12, 10], to: [14, 10] }],
+      team: [{ specialist: 'spy', start: at(5, 5) }, { specialist: kind, start: at(5, 8) }], // biome-ignore format: a list
+    })
+    world.prepare('spy', walk(13, 7))
+    expect(new PlanRoutes().stepsOf(world)[0]!.cutOff).toBe(true)
+    world.prepare(kind, opening)
+    expect(new PlanRoutes().stepsOf(world).map(({ cutOff }) => cutOff)).toEqual([false, false])
   })
 })

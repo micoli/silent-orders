@@ -25,4 +25,9 @@ export const ABILITY_KEYS: Record<Ability, string> = {
   snipe: 'i',
   disable: 'o',
   drown: 'j',
+  // Each takes the key of the one it replaces in 2350.
+  railgun: 'i',
+  pulse: 's',
+  hologram: 'z',
+  hack: 'o',
 }

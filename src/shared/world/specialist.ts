@@ -1,4 +1,4 @@
-import type { SpecialistKind, Spot, Supplies } from '../mission/schema'
+import type { MissionJson, SpecialistKind, Spot, Supplies } from '../mission/schema'
 import type { Ways } from '../space/path'
 import type { Eye } from '../space/sight'
 import { type Body, bodyAt, heightOf } from './body'
@@ -13,8 +13,8 @@ import {
   HEALTH,
   RIFLE,
   RUN_SPEED,
-  SUPPLIES,
   SWIM_SPEED,
+  suppliesOf,
   TEAM_SIGHT,
   VACUUM,
   WALK_SPEED,
@@ -60,7 +60,13 @@ export interface Specialist extends Body {
   armedFor: number
 }
 
-export const newSpecialist = (kind: SpecialistKind, start: Spot, supplies: Supplies = {}, supply = VACUUM.supply): Specialist => ({
+export const newSpecialist = (
+  kind: SpecialistKind,
+  start: Spot,
+  supplies: Supplies = {},
+  supply = VACUUM.supply,
+  era: MissionJson['era'] = '1943',
+): Specialist => ({
   ...bodyAt(start),
   kind,
   condition: 'up',
@@ -77,7 +83,7 @@ export const newSpecialist = (kind: SpecialistKind, start: Spot, supplies: Suppl
   order: null,
   repath: 0,
   worked: 0,
-  supplies: { ...SUPPLIES, ...supplies },
+  supplies: { ...suppliesOf(era), ...supplies },
   loot: lootOf(kind, supplies),
   uniform: null,
   suitlessUniform: false,

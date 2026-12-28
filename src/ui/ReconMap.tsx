@@ -16,6 +16,7 @@ const TONES: Record<SurfaceKind, string> = {
   carpet: '#a8a08b',
   metal: '#a39d8b',
   water: '#4b4c46',
+  space: '#1d1e1c',
 }
 const TREES = [
   'tree',

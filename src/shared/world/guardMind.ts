@@ -1,10 +1,10 @@
 import { angleGap, angleTo, radians } from '../geometry/angle'
 import { distance, insidePolygon } from '../geometry/polygon'
-import { carries, isInVacuum, sameSide } from '../mission/compile'
+import { airlocksOf, carries, isInVacuum, sameSide } from '../mission/compile'
 import type { Spot } from '../mission/schema'
-import { groundNear, isInWater, nearestFree } from '../space/path'
+import { findPath, groundNear, isInWater, nearestFree } from '../space/path'
 import { canSee } from '../space/sight'
-import { advance, approach, halt, inAirlock, near, sendTo, spotOf } from './body'
+import { advance, approach, bodyAt, halt, inAirlock, near, sendTo, spotOf } from './body'
 import { type Guard, guardEye, TOUCHING, zoneOf } from './guard'
 import {
   ALARM_REACH,
@@ -14,6 +14,7 @@ import {
   FORGET_SECONDS,
   GUARD_FIRE,
   GUARD_SPEED,
+  HOLOGRAM,
   LOOK_SECONDS,
   LOST_SECONDS,
   NOISE,
@@ -280,16 +281,15 @@ const lookAround = (guard: Guard, seconds: number) => {
   guard.facing += Math.sin(guard.timer * 2.5) * seconds * 1.4
 }
 
-// The far side of the airlock that keeps someone without a suit from what they are after.
-const barringSide = ({ mission }: World, guard: Guard): Spot | null => {
-  if (guard.suit || !mission.airRooms || sameSide(mission, guard, guard.focus)) return null
-  const sides = mission.links
-    .filter(({ kind }) => kind === 'airlock')
-    .flatMap(({ from, to }) => [
-      { here: from, there: to },
-      { here: to, there: from },
-    ])
-  return sides.find(({ here, there }) => near(guard, here, 0.1) && isInVacuum(mission, there))?.there ?? null
+// The far side of the airlock that keeps a guard from where they are going: locked, or out when they have no suit.
+const barringSide = ({ mission }: World, guard: Guard, goal: Spot): Spot | null => {
+  const sides = airlocksOf(mission).flatMap(({ from, to, locked }) => [
+    { here: from, there: to, locked },
+    { here: to, there: from, locked },
+  ])
+  const side = sides.find(({ here, there, locked }) => near(guard, here, 0.1) && (locked || (!guard.suit && isInVacuum(mission, there))))
+  if (!side || findPath(mission, guard, groundNear(mission, goal), { suit: guard.suit }).length) return null
+  return side.there
 }
 
 const investigate = (world: World, guard: Guard, seen: boolean, seconds: number): void => {
@@ -300,7 +300,7 @@ const investigate = (world: World, guard: Guard, seen: boolean, seconds: number)
   }
   if (!go(world, guard, seconds)) return
   guard.timer -= seconds
-  const barred = barringSide(world, guard)
+  const barred = barringSide(world, guard, guard.focus)
   if (barred) turnTo(guard, angleTo(guard, barred), seconds)
   else lookAround(guard, seconds)
   if (guard.timer <= 0) resume(world, guard)
@@ -314,7 +314,7 @@ const search = (world: World, guard: Guard, seconds: number): void => {
   }
   if (guard.timer <= 0 && !guard.climbed) return resume(world, guard)
   if (!go(world, guard, seconds)) return
-  const barred = barringSide(world, guard)
+  const barred = barringSide(world, guard, guard.focus)
   if (barred) {
     turnTo(guard, angleTo(guard, barred), seconds)
     return
@@ -364,12 +364,28 @@ const patrol = (world: World, guard: Guard, seconds: number): void => {
   }
   guard.moving = false
   const only = guard.patrol.length === 1
-  if (here.facing !== undefined && (only || guard.wait > 0)) turnTo(guard, radians(here.facing), seconds)
+  const barred = barringSide(world, guard, here)
+  if (barred) turnTo(guard, angleTo(guard, barred), seconds)
+  else if (here.facing !== undefined && (only || guard.wait > 0)) turnTo(guard, radians(here.facing), seconds)
   if (only) return
   guard.wait -= seconds
   if (guard.wait > 0) return
   guard.stop = (guard.stop + 1) % guard.patrol.length
   approach(world.mission, guard, guard.patrol[guard.stop]!)
+}
+
+// A hologram a guard can see takes them to it.
+const isDrawn = (world: World, guard: Guard): boolean => {
+  if (guard.jaded > 0) return false
+  const seen = world.holograms.find((each) => zoneOf(world.mission, guard, bodyAt(each), false) !== null)
+  if (!seen) return false
+  const { mission } = world
+  guard.state = 'suspicion'
+  guard.jaded = HOLOGRAM.weary
+  guard.timer = LOOK_SECONDS
+  guard.focus = spotOf(seen)
+  if (!approach(mission, guard, isInWater(mission, seen) ? groundNear(mission, seen) : (nearestFree(mission, seen) ?? seen))) halt(guard)
+  return true
 }
 
 const speakerTo = (world: World, { id }: Guard) =>
@@ -423,6 +439,8 @@ export const stepGuard = (world: World, guard: Guard, seconds: number): void => 
   }
   if (guard.condition === 'crying') return cry(world, guard, seconds)
   guard.weary = Math.max(0, guard.weary - seconds)
+  // Counted from when they are done looking.
+  if (guard.state === 'calm') guard.jaded = Math.max(0, guard.jaded - seconds)
   const seen = closestSeen(world, guard, seconds)
   detect(guard, seen?.zone ?? null, seconds)
   if (seen) {
@@ -448,6 +466,6 @@ export const stepGuard = (world: World, guard: Guard, seconds: number): void => 
   else if (isFreeing(world, guard, seconds)) return
   if (guard.state === 'suspicion') return investigate(world, guard, !!seen, seconds)
   if (guard.state === 'search') return search(world, guard, seconds)
-  if (isDistracted(world, guard, seconds)) return
+  if (isDistracted(world, guard, seconds) || isDrawn(world, guard)) return
   patrol(world, guard, seconds)
 }

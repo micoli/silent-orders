@@ -1,10 +1,10 @@
 import { z } from 'zod'
 import { type MissionJson, SPECIALISTS, type SpecialistKind } from '../mission/schema'
-import { ARM_REACH, DROWN_REACH, REFILL_SECONDS, RIFLE, type SUPPLIES, TAKE_REACH } from './rules'
+import { ARM_REACH, DROWN_REACH, HACK, HOLOGRAM, PULSE, REFILL_SECONDS, RIFLE, type SUPPLIES, TAKE_REACH } from './rules'
 
 const spot = z.strictObject({ level: z.number().int().min(0).max(2), x: z.number().min(0).max(80), y: z.number().min(0).max(80) })
 
-export const ABILITY_NAMES = ['knife', 'stun', 'tie', 'gag', 'carry', 'shoot', 'take', 'loot', 'heal', 'revive', 'uniform', 'talk', 'stone', 'cut', 'trap', 'charge', 'grenade', 'snipe', 'disable', 'drown', 'refill'] as const // biome-ignore format: a list
+export const ABILITY_NAMES = ['knife', 'stun', 'tie', 'gag', 'carry', 'shoot', 'take', 'loot', 'heal', 'revive', 'uniform', 'talk', 'stone', 'cut', 'trap', 'charge', 'grenade', 'snipe', 'disable', 'drown', 'refill', 'railgun', 'pulse', 'hologram', 'hack'] as const // biome-ignore format: a list
 export type Ability = (typeof ABILITY_NAMES)[number]
 
 const targetSchema = z.union([
@@ -13,6 +13,7 @@ const targetSchema = z.union([
   z.strictObject({ objective: z.number().int().min(0) }),
   z.strictObject({ alarm: z.number().int().min(0) }),
   z.strictObject({ lock: z.number().int().min(0) }),
+  z.strictObject({ airlock: z.number().int().min(0) }),
   z.strictObject({ station: z.number().int().min(0) }),
   z.strictObject({ panel: z.number().int().min(0) }),
   z.strictObject({ at: spot }),
@@ -80,6 +81,19 @@ export const ABILITIES: Record<Ability, AbilityRule> = {
   heal: { on: 'teammate', reach: ARM_REACH, seconds: 2, supply: 'medkits' },
   revive: { on: 'teammate', reach: ARM_REACH, seconds: 4 },
   refill: { eras: ['2350'], on: 'station', reach: ARM_REACH, seconds: REFILL_SECONDS },
+  railgun: {
+    only: 'marksman',
+    eras: ['2350'],
+    on: 'guard',
+    reach: RIFLE.reach,
+    far: true,
+    seconds: 1.5,
+    supply: 'cartridges',
+    confirm: true,
+  },
+  pulse: { only: 'sapper', eras: ['2350'], on: 'ground', reach: PULSE.reach, far: true, seconds: 0.3, supply: 'grenades' },
+  hologram: { only: 'spy', eras: ['2350'], on: 'ground', reach: HOLOGRAM.reach, far: true, seconds: 0 },
+  hack: { only: 'technician', eras: ['2350'], on: 'device', reach: HACK.reach, far: true, seconds: 3 },
 }
 
 export const isOfEra = (ability: Ability, era: MissionJson['era']): boolean => ABILITIES[ability].eras?.includes(era) ?? true

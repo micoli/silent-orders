@@ -10,6 +10,8 @@ const SIGNS = {
 }
 const SILENT = { text: '', color: '#ffd08a' }
 const CRYING = { text: '!!', color: '#ffd08a' }
+const BLINDED = { text: '✕', color: '#9cc7ff' }
+const HACKED = { text: '✓', color: '#8fe08a' }
 const SIZE = 64
 const STEPS = 16
 
@@ -29,16 +31,17 @@ export class GuardMark {
     this.sprite.renderOrder = 5
   }
 
-  update({ x, y, z, condition, state, detection, wakesIn, carried, gagged }: Guard, doubt: number): void {
+  update({ x, y, z, condition, state, detection, wakesIn, carried, gagged, hacked, blind }: Guard, doubt: number): void {
     const stunned = condition === 'stunned'
     const crying = condition === 'crying'
-    const { text, color } = stunned
-      ? { text: 'z', color: '#9cc7ff' }
-      : crying
-        ? gagged
-          ? SILENT
-          : CRYING
-        : SIGNS[state === 'calm' && doubt > 0 ? 'suspicion' : state]
+    const disabled = condition !== 'up' ? null : blind > 0 ? BLINDED : hacked ? HACKED : null
+    const sign = () => {
+      if (disabled) return disabled
+      if (stunned) return { text: 'z', color: '#9cc7ff' }
+      if (crying) return gagged ? SILENT : CRYING
+      return SIGNS[state === 'calm' && doubt > 0 ? 'suspicion' : state]
+    }
+    const { text, color } = sign()
     const gauge = Math.round((stunned ? wakesIn / STUN_SECONDS : crying ? 0 : Math.max(detection, doubt)) * STEPS)
     this.sprite.visible = condition !== 'dead' && (text !== '' || gauge > 0)
     this.sprite.position.set(x, z + (carried ? 2.2 : stunned || crying ? 1 : 1.8), y)

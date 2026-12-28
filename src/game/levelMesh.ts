@@ -23,6 +23,8 @@ const COLOURS = {
   ivyLight: 0x5d9a55,
   panel: 0xd9822b,
   debris: 0x2b2622,
+  airlock: 0x2a9d9d,
+  lockedAirlock: 0xc8402e,
 }
 const SLAB = 0.16
 // Walls of the level in view are cut low, so that they hide nobody behind them.
@@ -177,7 +179,7 @@ const stairs = ({ from, to }: Link) => {
   return group
 }
 
-// Nothing to show of an airlock yet.
+// An airlock is drawn with what changes during a mission.
 const LINK_MESHES = { ladder, stairs, climb: climbable, airlock: () => new THREE.Group() }
 
 const DOOR_HEIGHT = 1.1
@@ -222,7 +224,19 @@ const panelsOf = (mission: Mission, { index, barriers }: Level) =>
       return { top: LEVEL_HEIGHT, mesh: boxAlong(opening, LEVEL_HEIGHT, WALL_HALF + 0.03, COLOURS.panel) }
     })
 
-// What changes during a mission: fences are cut, doors unlocked and panels blown.
+// A plate across the middle of the passage, red once locked. Rough, until airlocks are drawn.
+const airlocksOn = (mission: Mission, { index }: Level) =>
+  mission.links
+    .filter(({ kind, from }) => kind === 'airlock' && from.level === index)
+    .map(({ from, to, locked }) => {
+      const middle = lerp(from, to, 0.5)
+      const length = distance(from, to)
+      const across = { x: ((to.y - from.y) / length) * 0.6, y: ((from.x - to.x) / length) * 0.6 }
+      const opening = { a: { x: middle.x + across.x, y: middle.y + across.y }, b: { x: middle.x - across.x, y: middle.y - across.y } }
+      return boxAlong(opening, DOOR_HEIGHT, WALL_HALF + 0.08, locked ? COLOURS.lockedAirlock : COLOURS.airlock)
+    })
+
+// What changes during a mission: fences are cut, doors unlocked, airlocks locked and panels blown.
 const openablesOf = (mission: Mission, level: Level) => {
   const { barriers } = level
   const group = new THREE.Group()
@@ -233,6 +247,7 @@ const openablesOf = (mission: Mission, level: Level) => {
     ...panelsOf(mission, level),
   ]
   for (const door of doorsOf(mission, level)) group.add(door)
+  for (const airlock of airlocksOn(mission, level)) group.add(airlock)
   for (const barrier of barriers) if (barrier.kind === 'fence') group.add(fenceAlong(barrier))
   for (const { mesh } of walls) group.add(mesh)
   group.traverse((object) => {
@@ -245,8 +260,8 @@ export interface LevelMesh {
   group: THREE.Group
   // Shows the level as seen while `viewed` is the level in view.
   view: (viewed: number) => void
-  // Shows the fences and the doors as they are now that some were cut or unlocked.
-  refence?: (level: Level) => void
+  // Shows the fences, doors and airlocks as they are now that some were cut, unlocked or locked.
+  refence?: (level: Level, links: Link[]) => void
 }
 
 export const fade = (group: THREE.Group, opacity: number) =>
@@ -304,9 +319,9 @@ export const createLevelMesh = (level: Level, mission: Mission): LevelMesh => {
 
   return {
     group,
-    refence: (cut) => {
+    refence: (cut, links) => {
       group.remove(openables.group)
-      openables = openablesOf(mission, cut)
+      openables = openablesOf({ ...mission, links }, cut)
       group.add(openables.group)
     },
     view: (viewed) => {

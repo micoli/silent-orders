@@ -1,10 +1,10 @@
 import { angleTo } from '../geometry/angle'
 import { distance, insideAny, type Point } from '../geometry/polygon'
 import { closestOn, edgesOf, lerp, meetingAt } from '../geometry/segment'
-import { carries, cutAt, footprintOf, isInVacuum, sameSide, withCut, withUnlocked } from '../mission/compile'
+import { airlocksOf, carries, cutAt, footprintOf, isInVacuum, type Link, sameSide, withCut, withUnlocked } from '../mission/compile'
 import type { Spot } from '../mission/schema'
 import { nearestFree, watersAround } from '../space/path'
-import { canSee } from '../space/sight'
+import { canPierce, canSee } from '../space/sight'
 import { halt, heightOf, spotOf } from './body'
 import { ABILITIES, type Ability, hasAbility, type Target, type Use } from './commands'
 import type { Guard } from './guard'
@@ -17,9 +17,11 @@ import {
   GRENADE,
   HEAL,
   HEALTH,
+  HOLOGRAM,
   LUNGE,
   NOISE,
   PISTOL,
+  PULSE,
   REVIVED_HEALTH,
   RIFLE,
   STONE,
@@ -48,6 +50,7 @@ const GUARD_IS_FIT: Partial<Record<Ability, (guard: Guard) => boolean>> = {
   loot: ({ condition, carried, tied, looted, machine }) => (condition === 'dead' || tied) && !carried && !looted && !machine,
   shoot: (guard) => isAwake(guard),
   snipe: (guard) => isAwake(guard),
+  railgun: (guard) => isAwake(guard),
   drown: (guard) => isOnFoot(guard) && isAwake(guard) && guard.state !== 'alert',
   carry: ({ condition, carried, machine }) => condition !== 'up' && !carried && !machine,
   uniform: ({ condition, carried, stripped, machine }) => condition !== 'up' && !carried && !stripped && !machine,
@@ -64,6 +67,7 @@ const COULD_BE_FIT: Partial<Record<Ability, (guard: Guard) => boolean>> = {
   loot: ({ looted, machine }) => !looted && !machine,
   shoot: ({ condition }) => condition !== 'dead',
   snipe: ({ condition }) => condition !== 'dead',
+  railgun: ({ condition }) => condition !== 'dead',
   drown: (guard) => isOnFoot(guard) && guard.condition !== 'dead',
   carry: ({ machine }) => !machine,
   uniform: ({ stripped, machine }) => !stripped && !machine,
@@ -89,9 +93,12 @@ const isAtBank = ({ mission }: World, guard: Spot): boolean =>
     ),
   )
 
+// Drones are left to the pulse.
+const isHackable = ({ kind, condition, hacked }: Guard) => kind === 'camera' && condition === 'up' && !hacked
+
 const devicesOf = ({ mission, guards, sightings, deadAlarms, unlocked }: World): Candidate[] => [
   ...guards
-    .filter(({ id, kind, condition }) => kind === 'camera' && condition === 'up' && sightings.get(id)?.visible)
+    .filter((guard) => isHackable(guard) && sightings.get(guard.id)?.visible)
     .map((camera) => ({ ...spotOf(camera), z: camera.z, target: { guard: camera.id } })),
   ...mission.alarms.flatMap((at, alarm) =>
     deadAlarms.some((dead) => dead.alarm === alarm) ? [] : [{ ...spotOf(at), z: heightOf(at.level), target: { alarm } }],
@@ -99,7 +106,11 @@ const devicesOf = ({ mission, guards, sightings, deadAlarms, unlocked }: World):
   ...mission.locks.flatMap(({ level, door }, lock) =>
     unlocked.includes(lock) ? [] : [{ level, ...lerp(door.a, door.b, 0.5), z: heightOf(level), target: { lock } }],
   ),
+  // Locked and unlocked at will, so always there.
+  ...airlocksOf(mission).map((link, airlock) => ({ ...middleOf(link), z: heightOf(link.from.level), target: { airlock } })),
 ]
+
+const middleOf = ({ from, to }: Link): Spot => ({ level: from.level, ...lerp(from, to, 0.5) })
 
 const matesFor = ({ specialists }: World, ability: Ability): Candidate[] =>
   specialists
@@ -138,7 +149,10 @@ export const candidatesFor = (world: World, who: Specialist, ability: Ability): 
       .filter((guard) => ability !== 'talk' || !isInVacuum(world.mission, guard))
       .map((guard) => ({ ...spotOf(guard), z: guard.z, target: { guard: guard.id } }))
     // The marksman never walks to find an angle.
-    return ability === 'snipe' ? candidates.filter((aim) => isAimable(world, who, aim)) : candidates
+    if (ability === 'snipe') return candidates.filter((aim) => isAimable(world, who, ability, aim))
+    // Nor shoots at what is only remembered, or seen through a camera.
+    if (ability !== 'railgun') return candidates
+    return candidates.filter((aim) => world.isWitnessed(guardOf(world, aim)) && isAimable(world, who, ability, aim))
   }
   if (on === 'device') return devicesOf(world)
   if (on === 'station') return stationsOf(world)
@@ -171,10 +185,7 @@ export const isProspect = (world: World, { do: ability, target }: Use): boolean 
   // Someone out of sight for now may be seen again by then.
   if ('guard' in target) {
     const guard = world.guards.find(({ id }) => id === target.guard)
-    return (
-      !!guard &&
-      (ABILITIES[ability].on === 'device' ? guard.kind === 'camera' && guard.condition === 'up' : !!COULD_BE_FIT[ability]?.(guard))
-    )
+    return !!guard && (ABILITIES[ability].on === 'device' ? isHackable(guard) : !!COULD_BE_FIT[ability]?.(guard))
   }
   return prospectsFor(world, ability).some((each) => JSON.stringify(each.target) === JSON.stringify(target))
 }
@@ -186,6 +197,10 @@ export const placeOf = ({ mission, sightings, specialists }: World, target: Targ
   if ('lock' in target) {
     const { level, door } = mission.locks[target.lock]!
     return { level, ...lerp(door.a, door.b, 0.5), z: heightOf(level) }
+  }
+  if ('airlock' in target) {
+    const link = airlocksOf(mission)[target.airlock]
+    return link ? { ...middleOf(link), z: heightOf(link.from.level) } : null
   }
   if ('panel' in target) {
     const { level, opening } = mission.panels[target.panel]!
@@ -221,6 +236,10 @@ const standsAt = (world: World, who: Specialist, aim: Candidate): Spot[] => {
   const { mission } = world
   const { level, target } = aim
   if (who.order?.do === 'drown') return watersAround(mission, aim, DROWN_REACH).sort((a, b) => distance(a, who) - distance(b, who))
+  if ('airlock' in target) {
+    const { from, to } = airlocksOf(mission)[target.airlock]!
+    return [from, to].sort((a, b) => distance(a, who) - distance(b, who))
+  }
   const objective = 'objective' in target ? mission.objectives[target.objective] : undefined
   const around =
     objective?.kind === 'destroy'
@@ -254,20 +273,48 @@ const isInReach = (world: World, who: Specialist, ability: Ability, aim: Candida
     const isThrough = !('panel' in aim.target || 'lock' in aim.target) && !sameSide(world.mission, who, aim)
     return !isThrough && who.level === aim.level && distance(who, surfaceOf(world, who, aim)) <= reach
   }
+  if (ability === 'hack') return isInHackReach(world, who, aim)
   const height = 'guard' in aim.target ? CHEST.standing : CHEST.crawling
-  return distance(who, aim) <= reach && canSee(world.mission, eyeOf(who), { x: aim.x, y: aim.y, z: aim.z + height })
+  if (distance(who, aim) > reach) return false
+  // A machine is aimed at where it is, not above.
+  if (ability === 'railgun') {
+    const isMachine = 'guard' in aim.target && guardOf(world, aim).machine
+    return canPierce(world.mission, eyeOf(who), { x: aim.x, y: aim.y, z: aim.z + (isMachine ? 0 : height) })
+  }
+  return canSee(world.mission, eyeOf(who), { x: aim.x, y: aim.y, z: aim.z + height })
 }
 
-const isAimable = (world: World, who: Specialist, aim: Candidate): boolean =>
-  [who, { ...who, crawling: false }].some((each) => isInReach(world, each, 'snipe', aim))
+// An airlock is hacked from either of its sides; a camera is looked at where it is.
+const isInHackReach = (world: World, who: Specialist, aim: Candidate): boolean => {
+  const { target } = aim
+  const link = 'airlock' in target ? airlocksOf(world.mission)[target.airlock]! : null
+  const points = link ? [link.from, link.to].map((end) => ({ ...end, z: heightOf(end.level) })) : [aim]
+  const height = 'guard' in target ? 0 : CHEST.standing
+  return points.some(
+    (point) =>
+      who.level === point.level &&
+      distance(who, point) <= ABILITIES.hack.reach &&
+      canSee(world.mission, eyeOf(who), { x: point.x, y: point.y, z: point.z + height }),
+  )
+}
 
-const fire = (world: World, who: Specialist, aim: Candidate, weapon: 'pistol' | 'rifle'): void => {
+const isAimable = (world: World, who: Specialist, ability: Ability, aim: Candidate): boolean =>
+  [who, { ...who, crawling: false }].some((each) => isInReach(world, each, ability, aim))
+
+const fire = (world: World, who: Specialist, aim: Candidate, weapon: 'pistol' | 'rifle', noise: number): void => {
   const { damage, drawnSeconds } = weapon === 'rifle' ? RIFLE : PISTOL
   const guard = guardOf(world, aim)
   who.armedFor = drawnSeconds
   world.shots.push({ from: { ...spotOf(who), z: who.z }, to: { ...spotOf(guard), z: guard.z }, weapon, age: 0 })
   hurtGuard(world, guard, damage, who)
-  world.makeNoise(who, weapon === 'rifle' ? NOISE.rifle : NOISE.shot)
+  world.makeNoise(who, noise)
+}
+
+const disableDevice = (world: World, target: Target): void => {
+  if ('alarm' in target) world.deadAlarms.push({ alarm: target.alarm, known: false })
+  if (!('lock' in target)) return
+  world.unlocked.push(target.lock)
+  world.mission = withUnlocked(world.mission, target.lock)
 }
 
 const EFFECTS: Record<Ability, (world: World, who: Specialist, aim: Candidate) => void> = {
@@ -284,14 +331,30 @@ const EFFECTS: Record<Ability, (world: World, who: Specialist, aim: Candidate) =
     guard.carried = true
     Object.assign(who, { carrying: guard.id, crawling: false })
   },
-  shoot: (world, who, aim) => fire(world, who, aim, 'pistol'),
-  snipe: (world, who, aim) => fire(world, who, aim, 'rifle'),
+  shoot: (world, who, aim) => fire(world, who, aim, 'pistol', NOISE.shot),
+  snipe: (world, who, aim) => fire(world, who, aim, 'rifle', NOISE.rifle),
+  railgun: (world, who, aim) => fire(world, who, aim, 'rifle', NOISE.railgun),
   disable: (world, _, { target }) => {
     if ('guard' in target) return world.fell(guardOf(world, { target }), 'dead')
-    if ('alarm' in target) world.deadAlarms.push({ alarm: target.alarm, known: false })
-    if (!('lock' in target)) return
-    world.unlocked.push(target.lock)
-    world.mission = withUnlocked(world.mission, target.lock)
+    disableDevice(world, target)
+  },
+  hack: (world, _, { target }) => {
+    if ('airlock' in target) return world.toggleAirlock(target.airlock)
+    if (!('guard' in target)) return disableDevice(world, target)
+    Object.assign(guardOf(world, { target }), { hacked: true, state: 'calm', detection: 0 })
+  },
+  hologram: (world, _, aim) => {
+    world.holograms.push({ ...spotOf(aim), left: HOLOGRAM.seconds })
+  },
+  // Nobody is hurt: machines within reach see nothing for a while.
+  pulse: (world, who, aim) => {
+    who.armedFor = PISTOL.drawnSeconds
+    for (const machine of world.guards) {
+      if (!machine.machine || machine.level !== aim.level || distance(machine, aim) > PULSE.radius) continue
+      Object.assign(machine, { blind: PULSE.seconds, state: 'calm', detection: 0, moving: false })
+    }
+    world.pulses.push({ ...spotOf(aim), z: aim.z, radius: PULSE.radius, age: 0 })
+    world.makeNoise(aim, NOISE.pulse)
   },
   // Nobody ever finds the body.
   drown: (world, _, aim) => {

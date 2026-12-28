@@ -66,6 +66,8 @@ export interface Link {
   from: Spot
   to: Spot
   seconds: number
+  // Only said of an airlock.
+  locked?: boolean
 }
 
 export interface Zone {
@@ -162,6 +164,9 @@ const topAlong = ({ rooms, walls }: LevelJson, door: Segment): number => {
 const locksOf = (json: LevelJson, level: number): Lock[] =>
   json.doors.filter(({ locked }) => locked).map((door) => ({ level, door: segmentOf(door), top: topAlong(json, segmentOf(door)) }))
 
+// Open space is swum as water is.
+const isSwum = (kind: SurfaceKind) => kind === 'water' || kind === 'space'
+
 const barriersOf = (json: LevelJson, solids: FurnitureJson[], floors: Point[][], stairs: Barrier[]): Barrier[] => {
   const doors = json.doors.map(segmentOf)
   const built = (segments: Segment[], kind: BarrierKind, half: number, top: number): Barrier[] =>
@@ -180,7 +185,7 @@ const barriersOf = (json: LevelJson, solids: FurnitureJson[], floors: Point[][],
       edgesOf(footprintOf(piece)).map((edge) => ({ ...edge, kind: 'furniture' as const, half: 0, top: CATALOG.get(piece.model)!.cover })),
     ),
     ...json.surfaces
-      .filter(({ kind }) => kind === 'water')
+      .filter(({ kind }) => isSwum(kind))
       .flatMap(({ shape }) => edgesOf(pointsOf(shape)).map((edge) => ({ ...edge, kind: 'water' as const, half: 0, top: 0 }))),
     ...outlineOf(floors).map((edge) => ({ ...edge, kind: 'edge' as const, half: 0, top: 0 })),
     ...stairs,
@@ -217,7 +222,7 @@ const levelOf = (json: LevelJson, index: number, mission: MissionJson, columns: 
   const floors = index === 0 ? [outdoors] : [...json.floors.map(pointsOf), ...rooms.map(({ points }) => points)]
   const targets = mission.objectives.flatMap((each) => (each.kind === 'destroy' && each.target.level === index ? [each.target] : []))
   const solids = [...json.furniture, ...targets].filter(isSolid)
-  const water = surfaces.filter(({ kind }) => kind === 'water').map(({ points }) => points)
+  const water = surfaces.filter(({ kind }) => isSwum(kind)).map(({ points }) => points)
   const level = {
     index,
     base: index * LEVEL_HEIGHT,
@@ -304,6 +309,20 @@ export const withBreach = (mission: Mission, panel: number): Mission => {
   const airRooms = mission.airRooms!.map((room) => (room.compartment === compartment ? { ...room, compartment: null } : room))
   return { ...withOpening(mission, level, barriers, opening), airRooms }
 }
+
+export const airlocksOf = ({ links }: Pick<Mission, 'links'>): Link[] => links.filter(({ kind }) => kind === 'airlock')
+
+// The map with these airlocks locked, by their place among them, and all the others open.
+export const withAirlocks = (mission: Mission, locked: number[]): Mission => {
+  const airlocks = airlocksOf(mission)
+  const links = mission.links.map((link) => (link.kind === 'airlock' ? { ...link, locked: locked.includes(airlocks.indexOf(link)) } : link))
+  return { ...mission, links }
+}
+
+export const isInSpace = ({ levels }: Mission, { level, x, y }: Spot): boolean =>
+  !!levels[level]?.surfaces.some(({ kind, points }) => kind === 'space' && insidePolygon(points, { x, y }))
+
+export const isIndoors = ({ airRooms }: Mission, spot: Spot): boolean => !!airRooms && !!roomAt(airRooms, spot)
 
 // The smallest room around a spot, its walls included, so that a room within another is told from it.
 const roomAt = (rooms: AirRoom[], { level, x, y }: Spot): AirRoom | undefined =>

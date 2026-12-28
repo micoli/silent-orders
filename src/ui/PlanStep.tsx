@@ -1,7 +1,7 @@
 import type { CSSProperties } from 'react'
 import type { PlanState } from '../game/play'
-import { language, texts } from '../i18n/texts'
-import type { ObjectiveJson } from '../shared/mission/schema'
+import { abilityName, language, texts } from '../i18n/texts'
+import type { MissionJson, ObjectiveJson } from '../shared/mission/schema'
 import { Icon } from './Icon'
 import { useSpecialistNames } from './useSpecialistNames'
 
@@ -13,19 +13,20 @@ interface Props {
   // Whose step it is.
   name: string
   objectives: ObjectiveJson[]
+  era: MissionJson['era']
   chosen: boolean
   className: string
   style: CSSProperties
   onChoose: () => void
 }
 
-const actionOf = ({ action, running }: ShownStep): string => {
+const actionOf = ({ action, running }: ShownStep, era: MissionJson['era']): string => {
   if (action === 'walk') return running ? texts.run : texts.walk
   if (action === 'crawl' || action === 'drop') return texts[action]
-  return texts.abilities[action]
+  return abilityName(action, era)
 }
 
-export const PlanStep = ({ step, number, name, objectives, chosen, className, style, onChoose }: Props) => {
+export const PlanStep = ({ step, number, name, objectives, era, chosen, className, style, onChoose }: Props) => {
   const names = useSpecialistNames()
   const { action, on, state, wrong } = step
   const targetOf = () => {
@@ -34,10 +35,13 @@ export const PlanStep = ({ step, number, name, objectives, chosen, className, st
     if ('objective' in on) return objectives[on.objective]!.name[language]
     if ('station' in on) return texts.targets.station
     if ('panel' in on) return texts.targets.panel
+    if ('airlock' in on) return texts.targets.airlock
+    // Only a camera is hacked among those who watch.
+    if ('guard' in on && action === 'hack') return texts.targets.camera
     return 'alarm' in on ? texts.targets.alarm : 'lock' in on ? texts.targets.lock : texts.targets.guard
   }
   const target = targetOf()
-  const label = `${actionOf(step)} ${target}`.trim()
+  const label = `${actionOf(step, era)} ${target}`.trim()
   return (
     <button
       className={`plan-step ${className} ${state} ${wrong ? 'wrong' : ''} ${chosen ? 'chosen' : ''}`}
@@ -50,7 +54,7 @@ export const PlanStep = ({ step, number, name, objectives, chosen, className, st
       <b>{state === 'done' ? '✓' : number}</b>
       <Icon name={action} />
       <span>
-        {actionOf(step)}
+        {actionOf(step, era)}
         {target && <small>{target}</small>}
       </span>
     </button>

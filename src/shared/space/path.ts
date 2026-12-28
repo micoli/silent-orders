@@ -19,6 +19,8 @@ export interface Ways {
   swims?: boolean
   // Never leaves the water on the way.
   afloat?: boolean
+  // As if no airlock were locked.
+  ignoresLocks?: boolean
 }
 const ON_FOOT: Ways = {}
 
@@ -116,17 +118,22 @@ interface Hop {
   node: number
   cost: number
   link: Link
+  // Whether it ends in the water.
+  swum: boolean
 }
 
 const hopsOf = (mission: Mission): Map<number, Hop[]> => {
   const hops = new Map<number, Hop[]>()
   for (const link of mission.links) {
-    const [from, to] = [entryNode(mission, link.from), entryNode(mission, link.to)]
-    if (from === null || to === null) continue
+    const dry = [entryNode(mission, link.from), entryNode(mission, link.to)] as const
+    // An airlock may open onto open space, where only swimmers go.
+    const swum = link.kind === 'airlock' && dry.includes(null)
+    const [from, to] = swum ? [link.from, link.to].map((end) => entryNode(mission, end, { swims: true })) : dry
+    if (from === null || from === undefined || to === null || to === undefined) continue
     // Never cheaper than the distance it covers, so that the straight distance stays a lower bound.
     const cost = Math.max(link.seconds * WALK_SPEED, distance(link.from, link.to) + 2)
-    hops.set(from, [...(hops.get(from) ?? []), { node: to, cost, link }])
-    hops.set(to, [...(hops.get(to) ?? []), { node: from, cost, link: { ...link, from: link.to, to: link.from } }])
+    hops.set(from, [...(hops.get(from) ?? []), { node: to, cost, link, swum }])
+    hops.set(to, [...(hops.get(to) ?? []), { node: from, cost, link: { ...link, from: link.to, to: link.from }, swum }])
   }
   return hops
 }
@@ -141,7 +148,7 @@ const cachedHops = (mission: Mission) => {
 
 // The legs to walk, in order; empty when the goal cannot be reached.
 export const findPath = (mission: Mission, from: Spot, goal: Spot, ways = ON_FOOT): Leg[] => {
-  const { climbs, suit = true, swims } = ways
+  const { climbs, suit = true, swims, ignoresLocks } = ways
   if (
     from.level === goal.level &&
     fits(mission.levels[goal.level]!, goal, swims) &&
@@ -192,6 +199,7 @@ export const findPath = (mission: Mission, from: Spot, goal: Spot, ways = ON_FOO
     for (const hop of hops.get(node) ?? []) {
       const { kind, to } = hop.link
       if ((kind === 'climb' && !climbs) || (kind === 'airlock' && !suit && isInVacuum(mission, to))) continue
+      if ((hop.swum && !swims) || (hop.link.locked && !ignoresLocks)) continue
       reach(hop.node, node, costs[node]! + hop.cost, hop.link)
     }
   }

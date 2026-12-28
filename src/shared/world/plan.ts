@@ -170,7 +170,7 @@ export const canFollow = (
   return !supply || who.supplies[supply] + found > before.filter((each) => supplyOf(each) === supply).length
 }
 
-const DEADLY: Action[] = ['knife', 'shoot', 'snipe']
+const DEADLY: Action[] = ['knife', 'shoot', 'snipe', 'railgun']
 const SNARES: Action[] = ['trap', 'grenade', 'charge']
 
 const isDoneTo = (command: Command, guard: number, actions: Action[]): boolean =>

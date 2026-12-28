@@ -2,7 +2,7 @@ import { language } from '../i18n/texts'
 import { countStarted, countWon } from '../monitoring/missionMetrics'
 import { angleGap } from '../shared/geometry/angle'
 import { distance, type Point } from '../shared/geometry/polygon'
-import { compile, type Mission, sameSide } from '../shared/mission/compile'
+import { compile, isInSpace, type Mission, sameSide } from '../shared/mission/compile'
 import { withoutIntonation } from '../shared/mission/intonation'
 import type { MissionJson, SpecialistKind, Spot } from '../shared/mission/schema'
 import { spreadAround } from '../shared/space/spread'
@@ -87,7 +87,11 @@ export interface PlayState {
     downLeft: number
     crawling: boolean
     wet: boolean
+    // Whether they are swimming in open space rather than in water.
+    adrift: boolean
     air: number
+    // The share of their air supply left, null when there is air everywhere.
+    supply: number | null
     carrying: boolean
     uniform: Uniform | null
     exposure: number
@@ -914,8 +918,9 @@ export class Play {
     return { x, y, z: heightOf(level) }
   }
 
-  private hasCone({ id, condition }: Guard): boolean {
-    if (condition !== 'up' || !this.world.sightings.get(id)?.visible) return false
+  private hasCone({ id, condition, hacked, blind }: Guard): boolean {
+    // A hacked or blinded machine is no danger.
+    if (condition !== 'up' || hacked || blind > 0 || !this.world.sightings.get(id)?.visible) return false
     return this.watched === null ? this.conesShown : id === this.watched
   }
 
@@ -924,22 +929,27 @@ export class Play {
     const { specialists, outcome, played, alerts, alarms, alarmLeft, sealed, killed, stunned, saves } = world
     const { kind: own, supplies } = this.current
     return {
-      team: specialists.map(({ kind, level, condition, health, downLeft, crawling, wet, air, carrying, uniform, exposure, waiting }) => ({
-        kind,
-        level,
-        condition,
-        health,
-        downLeft: Math.ceil(downLeft),
-        crawling,
-        wet,
-        air: Math.round(air * 10) / 10,
-        carrying: carrying !== null,
-        uniform,
-        waiting,
-        exposure: Math.round(exposure * 10) / 10,
-        planned: stepsOf(world.plan, kind).find(isAhead)?.command.do ?? null,
-        mine: this.driver.owns(kind),
-      })),
+      team: specialists.map((who) => {
+        const { kind, level, condition, health, downLeft, crawling, wet, air, carrying, uniform, exposure, waiting } = who
+        return {
+          kind,
+          level,
+          condition,
+          health,
+          downLeft: Math.ceil(downLeft),
+          crawling,
+          wet,
+          adrift: wet && isInSpace(world.mission, who),
+          air: Math.round(air * 10) / 10,
+          supply: world.mission.airRooms ? Math.round((who.supply / world.mission.airSupply) * 100) / 100 : null,
+          carrying: carrying !== null,
+          uniform,
+          waiting,
+          exposure: Math.round(exposure * 10) / 10,
+          planned: stepsOf(world.plan, kind).find(isAhead)?.command.do ?? null,
+          mine: this.driver.owns(kind),
+        }
+      }),
       selected: this.selected,
       selection: this.selection,
       abilities: (this.grouped ? [] : abilitiesOf(own, this.mission.era))

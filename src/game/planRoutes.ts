@@ -27,6 +27,9 @@ const MOST_KEPT = 200
 const highOf = (spot: Spot): High => ({ ...spotOf(spot), z: heightOf(spot.level) })
 const rounded = ({ level, x, y }: Spot): Spot => ({ level, x: Math.round(x * 2) / 2, y: Math.round(y * 2) / 2 })
 
+const mayOpen = ({ command }: Step): boolean =>
+  ['cut', 'disable', 'hack'].includes(command.do) || ('target' in command && 'panel' in command.target)
+
 // Where the steps of a plan lead, along the ways the specialists would take now.
 export class PlanRoutes {
   private readonly known = new Map<string, High[]>()
@@ -49,7 +52,7 @@ export class PlanRoutes {
     const all = stepsOf(world.plan, kind)
     // The way is not looked for again at each stride.
     let stand: High = who.moving ? { ...who, ...rounded(who) } : who
-    const opens = stepsOf(world.plan).some(({ command }) => command.do === 'cut' || command.do === 'disable')
+    const opens = stepsOf(world.plan).some(mayOpen)
     return ahead.map((step) => {
       const { at, route, stand: after } = this.next(world, step, stand)
       stand = after

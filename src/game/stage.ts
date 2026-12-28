@@ -1,12 +1,12 @@
 import * as THREE from 'three'
 import { insideAny, type Point } from '../shared/geometry/polygon'
-import type { Mission } from '../shared/mission/compile'
+import { isInSpace, type Mission } from '../shared/mission/compile'
 import { SPECIALISTS, type Spot } from '../shared/mission/schema'
 import { VEHICLES } from '../shared/mission/vehicles'
 import { heightOf, near } from '../shared/world/body'
 import type { Guard } from '../shared/world/guard'
 import { doubtOf } from '../shared/world/guardMind'
-import { ARM_REACH, FOLLOW_SECONDS, MEMORY_SECONDS } from '../shared/world/rules'
+import { ARM_REACH, FOLLOW_SECONDS, HOLOGRAM, MEMORY_SECONDS } from '../shared/world/rules'
 import { isLow, isUnderWater, type Specialist } from '../shared/world/specialist'
 import type { Vehicle } from '../shared/world/vehicle'
 import type { World } from '../shared/world/world'
@@ -58,7 +58,17 @@ const blast = () => {
   return mesh
 }
 
+// A translucent shape of someone, until holograms are drawn.
+const hologram = () => {
+  const geometry = new THREE.CapsuleGeometry(0.22, 1.1, 4, 12).translate(0, 0.8, 0)
+  const mesh = new THREE.Mesh(geometry, new THREE.MeshBasicMaterial({ color: 0x6fe8ff, transparent: true, depthWrite: false }))
+  mesh.visible = false
+  return mesh
+}
+
 const TRACERS = 6
+const HOLOGRAMS = 3
+const PULSES = 3
 const NOISES = 4
 
 export interface Scene {
@@ -100,6 +110,8 @@ export class Stage {
   private readonly cones: Cones
   private readonly targetRings = Array.from({ length: 12 }, () => ring(0.55, 0xd9a441))
   private readonly noiseRings = Array.from({ length: NOISES }, noiseRing)
+  private readonly holograms = Array.from({ length: HOLOGRAMS }, hologram)
+  private readonly pulseRings = Array.from({ length: PULSES }, noiseRing)
   private readonly tracers = Array.from(
     { length: TRACERS },
     () => new THREE.Line(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ color: 0xffe9a0 })),
@@ -148,7 +160,7 @@ export class Stage {
     this.scene.add(...this.layers.map(({ group }) => group), ...this.figures.map(({ group }) => group))
     this.scene.add(this.selection, ...this.followers, this.goal, this.sight.mesh, ...this.cones.meshes)
     this.scene.add(this.things.group, this.vehicles.group, this.rangeRing, this.planMarks.group, ...this.blasts, ...this.ripples)
-    this.scene.add(...this.targetRings, ...this.noiseRings, ...this.tracers)
+    this.scene.add(...this.targetRings, ...this.noiseRings, ...this.tracers, ...this.holograms, ...this.pulseRings)
     for (const tracer of this.tracers) tracer.frustumCulled = false
     this.resizing = new ResizeObserver(() => this.resize())
     this.resizing.observe(canvas)
@@ -255,7 +267,7 @@ export class Stage {
       this.figures[i]!.wear(LOOKS[each.uniform ?? 'none'] ?? each.kind)
       this.figures[i]!.pose(each.wet ? { ...each, z: each.z - DRAUGHT } : each, stanceOf(each), each.running, time)
       this.figures[i]!.fade(isUnderWater(each) ? DIVED : 1, isUnderWater(each))
-      this.drawRipple(this.ripples[i]!, each, time)
+      this.drawRipple(this.ripples[i]!, each, isInSpace(world.mission, each), time)
     })
     this.selection.visible = true
     this.selection.position.set(who.x, who.z + 0.05, who.y)
@@ -271,6 +283,7 @@ export class Stage {
     this.drawGuards(scene)
     this.cones.update(scene.coned, viewed, isLow(who), seconds)
     this.drawEvents(scene)
+    this.drawDevices(scene)
     this.shownViewed = viewed
     this.renderer.render(this.scene, this.camera)
   }
@@ -284,8 +297,8 @@ export class Stage {
   }
 
   // Around a swimmer at the surface, wider and fainter as it goes.
-  private drawRipple(mesh: THREE.Mesh<THREE.RingGeometry, THREE.MeshBasicMaterial>, who: Specialist, time: number): void {
-    mesh.visible = who.wet && !who.crawling
+  private drawRipple(mesh: THREE.Mesh<THREE.RingGeometry, THREE.MeshBasicMaterial>, who: Specialist, adrift: boolean, time: number): void {
+    mesh.visible = who.wet && !who.crawling && !adrift
     if (!mesh.visible) return
     const age = (time * (who.moving ? 1.2 : 0.5)) % 1
     mesh.position.set(who.x, who.z + 0.04, who.y)
@@ -298,7 +311,7 @@ export class Stage {
     this.shownMission = mission
     this.cones.mission = mission
     this.sight.mission = mission
-    mission.levels.forEach((level, i) => this.layers[i]!.refence?.(level))
+    mission.levels.forEach((level, i) => this.layers[i]!.refence?.(level, mission.links))
     this.shownViewed = -1
   }
 
@@ -353,6 +366,25 @@ export class Stage {
     this.guards.set(id, shown)
     this.scene.add(shown.figure.group, shown.mark.sprite)
     return shown
+  }
+
+  // Holograms flicker, the more as they are about to go; a pulse is a ring that spreads.
+  private drawDevices({ world: { holograms, pulses }, time }: Scene): void {
+    this.holograms.forEach((mesh, i) => {
+      const each = holograms[i]
+      mesh.visible = !!each
+      if (!each) return
+      mesh.position.set(each.x, heightOf(each.level), each.y)
+      mesh.material.opacity = (0.35 + 0.15 * Math.sin(time * 9)) * Math.min(1, 0.3 + (each.left / HOLOGRAM.seconds) * 2)
+    })
+    this.pulseRings.forEach((mesh, i) => {
+      const each = pulses[i]
+      mesh.visible = !!each
+      if (!each) return
+      mesh.position.set(each.x, each.z + 0.07, each.y)
+      mesh.scale.setScalar(each.radius * Math.min(1, 0.2 + each.age * 3))
+      mesh.material.opacity = Math.max(0, 1 - each.age * 1.8)
+    })
   }
 
   private drawEvents({ world: { noises, shots, blasts }, targets, planned, range }: Scene): void {

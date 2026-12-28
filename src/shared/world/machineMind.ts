@@ -59,7 +59,13 @@ const sweep = (world: World, machine: Guard, seconds: number): void => {
 export const stepMachine = (world: World, machine: Guard, seconds: number): void => {
   machine.moving = false
   if (machine.condition !== 'up') return
+  if (machine.blind > 0) {
+    machine.blind = Math.max(0, machine.blind - seconds)
+    return
+  }
   machine.reload = Math.max(0, machine.reload - seconds)
+  // Hacked, a camera only goes on turning.
+  if (machine.hacked) return sweep(world, machine, seconds)
   const seen = closestSeen(world, machine, seconds)
   detect(machine, seen?.zone ?? null, seconds)
   noticeBodies(world, machine)

@@ -57,13 +57,15 @@ interface Snapshot {
   grenades: number
   cuts: number
   disabled: number
+  airlocks: string
   done: boolean[]
   outcome: World['outcome']
 }
 
 const placeOf = ({ x, y, z }: Place): Place => ({ x, y, z })
 
-const disabledIn = ({ unlocked, deadAlarms }: World) => unlocked.length + deadAlarms.length
+const disabledIn = ({ unlocked, deadAlarms, guards }: World) =>
+  unlocked.length + deadAlarms.length + guards.filter(({ hacked }) => hacked).length
 
 const chargeKey = ({ objective, panel }: World['charges'][number]) => `${objective}-${panel}`
 
@@ -87,6 +89,7 @@ const snapshotOf = (world: World, before: Snapshot | null): Snapshot => ({
   grenades: world.grenades.length,
   cuts: world.cuts.length,
   disabled: disabledIn(world),
+  airlocks: world.lockedAirlocks.join(),
   done: [...world.done],
   outcome: world.outcome,
 })
@@ -199,7 +202,7 @@ const specialistCues = (world: World, before: Snapshot): Cue[] =>
     const started = who.worked > 0 && was.worked === 0
     const everySecond = Math.floor(who.worked) !== Math.floor(was.worked)
     if (who.order?.do === 'cut' && (started || everySecond)) cues.push(sound('cut', who))
-    if (who.order?.do === 'disable' && (started || everySecond)) cues.push(sound('cut', who))
+    if ((who.order?.do === 'disable' || who.order?.do === 'hack') && (started || everySecond)) cues.push(sound('cut', who))
     if ((who.order?.do === 'heal' || who.order?.do === 'revive') && started) cues.push(sound('heal', who))
     return cues
   })
@@ -211,7 +214,7 @@ const deviceCues = (world: World, before: Snapshot): Cue[] => {
     const { level, opening } = world.cuts.at(-1)!
     cues.push(sound('cut', { ...opening.a, z: heightOf(level) }))
   }
-  if (disabledIn(world) > before.disabled) {
+  if (disabledIn(world) > before.disabled || world.lockedAirlocks.join() !== before.airlocks) {
     const technician = world.specialists.find(({ kind }) => kind === 'technician')
     if (technician) cues.push(sound('unlock', technician))
   }
@@ -233,6 +236,7 @@ const eventCues = (world: World, before: Snapshot): Cue[] => {
     ...world.shots.filter(isNew).map(({ from, weapon }) => sound(weapon, from)),
     ...world.blasts.filter(isNew).map((blast) => sound('explosion', blast)),
     ...world.noises.filter((noise) => noise.radius === STONE.heard && isNew(noise)).map((noise) => sound('stone', noise)),
+    ...world.pulses.filter(isNew).map((pulse) => sound('beep', pulse)),
   ]
 }
 

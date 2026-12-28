@@ -5,7 +5,20 @@ import { canSee } from '../space/sight'
 import { ARM_REACH, TAKE_REACH } from '../world/rules'
 import { chestAt, waysOf } from '../world/specialist'
 import { CATALOG } from './catalog'
-import { compartmentAt, compile, doorSides, fits, footprintOf, type Mission, needsSuit, pointsOf, segmentOf, WALL_HALF } from './compile'
+import {
+  compartmentAt,
+  compile,
+  doorSides,
+  fits,
+  footprintOf,
+  isInSpace,
+  isInVacuum,
+  type Mission,
+  needsSuit,
+  pointsOf,
+  segmentOf,
+  WALL_HALF,
+} from './compile'
 import {
   type LevelJson,
   MAX_GUARDS,
@@ -120,9 +133,11 @@ const problemsOfPanelReach = (json: MissionJson, mission: Mission, someone: (spo
 
 const problemsOfReach = (json: MissionJson, mission: Mission): string[] => {
   const stands = ({ level, x, y }: Spot) => fits(mission.levels[level]!, { x, y })
+  // An airlock may open onto open space, which only swimmers reach.
+  const opens = (spot: Spot) => stands(spot) || (isInSpace(mission, spot) && fits(mission.levels[spot.level]!, spot, true))
   const starts = json.team.filter(({ start }) => !stands(start)).map(({ specialist }) => `The ${specialist} does not fit at their start`)
   const links = mission.links.flatMap(({ kind, from, to }, i) =>
-    stands(from) && stands(to) ? [] : [`An end of ${kind} ${i + 1} is blocked`],
+    (kind === 'airlock' ? opens(from) && opens(to) : stands(from) && stands(to)) ? [] : [`An end of ${kind} ${i + 1} is blocked`],
   )
   const stations = mission.airStations.flatMap((station, i) => (stands(station) ? [] : [`Air station ${i + 1} is blocked`]))
   if (starts.length || links.length || stations.length) return [...starts, ...links, ...stations]
@@ -188,6 +203,15 @@ const problemsOfGuards = (json: MissionJson, mission: Mission): string[] => {
   return [...patrols, ...alarms, ...(alarms.length ? [] : cutOff)]
 }
 
+const problemsOfSpaceRooms = (mission: Mission): string[] =>
+  mission.levels.flatMap(({ index, wet, swim }) => {
+    const isInRoom = wet.some((isWet, node) => {
+      const spot = { level: index, x: (node % mission.columns) / 2, y: Math.floor(node / mission.columns) / 2 }
+      return !!isWet && !!swim[node] && isInSpace(mission, spot) && !isInVacuum(mission, spot)
+    })
+    return isInRoom ? [`Open space of level ${index} reaches into a room`] : []
+  })
+
 const problemsOfAir = (json: MissionJson, mission: Mission): string[] => {
   const { levels, links } = json
   const { airRooms } = mission
@@ -205,7 +229,7 @@ const problemsOfAir = (json: MissionJson, mission: Mission): string[] => {
     if (kind === 'airlock') return a === b ? [`${name} must join a compartment to the vacuum or to another one`] : []
     return (a === null) === (b === null) ? [] : [`${name} opens a room onto the vacuum: it takes an airlock`]
   })
-  return [...doors, ...passages, ...problemsOfPanels(json, mission)]
+  return [...doors, ...passages, ...problemsOfSpaceRooms(mission), ...problemsOfPanels(json, mission)]
 }
 
 const problemsOfPanels = ({ levels, panels }: MissionJson, mission: Mission): string[] =>
@@ -222,6 +246,17 @@ const problemsOfPanels = ({ levels, panels }: MissionJson, mission: Mission): st
     const outside = { x: 2 * middle.x - inside.x, y: 2 * middle.y - inside.y }
     return insideAny(mission.levels[level]!.floors, outside) ? [] : [`${name} opens onto no floor`]
   })
+
+// Open space is where there is no air, and no ground: outside the rooms of an airless mission, painted over it.
+const problemsOfOpenSpace = ({ airless, era, ground, levels }: MissionJson): string[] => {
+  const painted = levels.some(({ surfaces }) => surfaces.some(({ kind }) => kind === 'space'))
+  return [
+    ...(painted && !(era === '2350' && airless) ? ['Only an airless mission of 2350 has open space'] : []),
+    ...(ground === 'space' || levels.some(({ rooms }) => rooms.some(({ floor }) => floor === 'space'))
+      ? ['Open space is only painted as a surface, neither as the ground nor as the floor of a room']
+      : []),
+  ]
+}
 
 const problemsOfSpace = ({ era, airless, air, airStations, panels, links }: MissionJson): string[] => {
   if (era === '2350') return panels.length && !airless ? ['Only an airless mission has hull panels'] : []
@@ -318,6 +353,7 @@ export const missionProblems = (json: MissionJson): string[] => {
     ...(machines > MAX_MACHINES ? [`${machines} cameras and drones, for at most ${MAX_MACHINES}`] : []),
     ...problemsOfEra(json),
     ...problemsOfSpace(json),
+    ...problemsOfOpenSpace(json),
     ...problemsOfShapes(json),
     ...problemsOfFurniture(json),
     ...problemsOfLevels(json),
