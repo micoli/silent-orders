@@ -7,6 +7,7 @@ const NARROW = 40
 const LONGER = [4, 8]
 const COVER = ['crate-stack', 'crate']
 const BLAMED = 3
+const EXIT = 4.5
 
 const gapOf = (a, b) => (a.level === b.level ? Math.hypot(a.x - b.x, a.y - b.y) : 99)
 const rounded = (value) => Math.round(value * 2) / 2
@@ -122,3 +123,12 @@ export const originalNames =
     for (let left = Number(index) + 1; left; ) if (!drop.includes(`${kind} ${++place}`)) left--
     return `${kind} ${place}`
   }
+
+// The corners of the map far from the team. None where they are in the vacuum, since nobody can wait there.
+export const exitsOf = ({ airless, width, height, team }) => {
+  if (airless) return []
+  const corners = [[1, 1], [width - 5.5, 1], [1, height - 5.5], [width - 5.5, height - 5.5]] // biome-ignore format: a table
+  return corners
+    .filter(([x, y]) => team.every(({ start }) => Math.hypot(start.x - x - 2, start.y - y - 2) > 9))
+    .map(([x, y]) => ({ level: 0, shape: { x, y, width: EXIT, height: EXIT } }))
+}

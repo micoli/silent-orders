@@ -1,0 +1,151 @@
+{
+  "format": 1,
+  "id": "last-connection",
+  "name": { "fr": "La dernière correspondance", "en": "The last connection" },
+  "era": "2350",
+  "faction": "alliance",
+  "airless": true,
+  "ground": "deck",
+  "light": "night",
+  "width": 56,
+  "height": 30,
+  "rank": 75,
+  "briefing": {
+    "fr": "Un courrier en transit porte le plan d’un accrochage à la frontière, et il dort à la douane. La relève arrive par le sas du poste de garde, et l’alarme fait venir le reste par le même chemin. Une porte verrouillée n’a pas d’opinion.",
+    "en": "A courier in transit is carrying the plan for a border clash, and sleeps at customs. The relief comes through the guard post airlock, and an alarm brings everyone else the same way. A locked door has no opinion."
+  },
+  "context": {
+    "fr": "Annonces enregistrées à la station de transit Halte Sept, service de nuit.\n\n« Les voyageurs en provenance de la Terre sont priés de ne pas s’attacher à leurs bagages, la douane s’en charge. La correspondance de quatre heures est retardée sine die. »\n\n« Il est rappelé au personnel de relève que le sas du poste de garde ne doit pas rester ouvert. Il est aussi rappelé qu’il ne s’agit pas d’une suggestion, contrairement à la dernière fois. »",
+    "en": "Announcements recorded at the Halt Seven transit station, night shift.\n\n“Passengers arriving from Earth are asked not to grow attached to their luggage, customs will see to it. The four o’clock connection is delayed indefinitely.”\n\n“Relief staff are reminded that the guard post airlock is not to be left open. They are also reminded that this is not a suggestion, unlike last time.”"
+  },
+  "par": 360,
+  "team": [
+    { "specialist": "technician", "start": { "level": 0, "x": 4, "y": 14 } },
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 4, "y": 17 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "name": "arrivals", "shape": { "x": 2, "y": 10, "width": 10, "height": 12 }, "floor": "tile" },
+        { "name": "customs", "shape": { "x": 24, "y": 4, "width": 16, "height": 14 }, "floor": "carpet" },
+        { "name": "guard post", "shape": { "x": 40, "y": 4, "width": 12, "height": 14 }, "floor": "wood" }
+      ],
+      "surfaces": [{ "kind": "space", "shape": { "x": 0, "y": 26, "width": 56, "height": 4 } }],
+      "furniture": [
+        { "model": "shuttle", "x": 8, "y": 3.5, "turn": 1 },
+        { "model": "container", "x": 18, "y": 11, "turn": 1 },
+        { "model": "crate-stack", "x": 17, "y": 20, "turn": 0 },
+        { "model": "forklift", "x": 22, "y": 22, "turn": 1 },
+        { "model": "metal-shelf", "x": 31, "y": 10, "turn": 1 },
+        { "model": "metal-shelf", "x": 34, "y": 13, "turn": 0 },
+        { "model": "desk", "x": 34, "y": 6, "turn": 0 },
+        { "model": "plant", "x": 3.2, "y": 10.4, "turn": 0 },
+        { "model": "plant", "x": 8.6, "y": 10.4, "turn": 0 },
+        { "model": "sofa", "x": 9.9, "y": 10.55, "turn": 0 },
+        { "model": "bench", "x": 11.6, "y": 12.55, "turn": 1 },
+        { "model": "sofa", "x": 11.45, "y": 20.5, "turn": 1 },
+        { "model": "armchair", "x": 2.85, "y": 21.45, "turn": 2 },
+        { "model": "sofa", "x": 4.3, "y": 21.45, "turn": 2 },
+        { "model": "sofa", "x": 7.2, "y": 21.45, "turn": 2 },
+        { "model": "plant", "x": 9.45, "y": 21.6, "turn": 2 },
+        { "model": "board", "x": 2.3, "y": 18.65, "turn": 3 },
+        { "model": "plant", "x": 2.4, "y": 19.9, "turn": 3 },
+        { "model": "planter", "x": 7.5, "y": 18.5, "turn": 1 },
+        { "model": "shelf", "x": 25.7, "y": 4.35, "turn": 0 },
+        { "model": "computer-desk", "x": 27.6, "y": 4.55, "turn": 0 },
+        { "model": "plant", "x": 30.55, "y": 4.4, "turn": 0 },
+        { "model": "shelf", "x": 34.4, "y": 4.35, "turn": 0 },
+        { "model": "cabinet", "x": 38.75, "y": 4.4, "turn": 0 },
+        { "model": "board", "x": 39.7, "y": 6.35, "turn": 1 },
+        { "model": "cabinet", "x": 39.6, "y": 7.85, "turn": 1 },
+        { "model": "plant", "x": 39.6, "y": 8.65, "turn": 1 },
+        { "model": "plant", "x": 39.6, "y": 10.2, "turn": 1 },
+        { "model": "computer-desk", "x": 25.2, "y": 17.45, "turn": 2 },
+        { "model": "plant", "x": 26.45, "y": 17.6, "turn": 2 },
+        { "model": "board", "x": 27.7, "y": 17.7, "turn": 2 },
+        { "model": "shelf", "x": 29.65, "y": 17.65, "turn": 2 },
+        { "model": "board", "x": 33.95, "y": 17.7, "turn": 2 },
+        { "model": "plant", "x": 36.1, "y": 17.6, "turn": 2 },
+        { "model": "cabinet", "x": 37.9, "y": 17.6, "turn": 2 },
+        { "model": "shelf", "x": 24.35, "y": 6.75, "turn": 3 },
+        { "model": "cabinet", "x": 24.4, "y": 12.25, "turn": 3 },
+        { "model": "shelf", "x": 24.35, "y": 14.65, "turn": 3 },
+        { "model": "computer-desk", "x": 36.5, "y": 15.5, "turn": 0 },
+        { "model": "computer-desk", "x": 36, "y": 9, "turn": 1 },
+        { "model": "computer-desk", "x": 32, "y": 16, "turn": 1 },
+        { "model": "computer-desk", "x": 26.5, "y": 11.5, "turn": 3 },
+        { "model": "lockers", "x": 42.7, "y": 4.4, "turn": 0 },
+        { "model": "stove", "x": 44.9, "y": 4.55, "turn": 0 },
+        { "model": "stove", "x": 46.7, "y": 4.55, "turn": 0 },
+        { "model": "lockers", "x": 48.85, "y": 4.4, "turn": 0 },
+        { "model": "lockers", "x": 50.5, "y": 4.4, "turn": 0 },
+        { "model": "bunk", "x": 51.4, "y": 8.05, "turn": 1 },
+        { "model": "stove", "x": 51.45, "y": 9.5, "turn": 1 },
+        { "model": "lockers", "x": 51.6, "y": 10.8, "turn": 1 },
+        { "model": "lockers", "x": 51.6, "y": 14.95, "turn": 1 },
+        { "model": "bunk", "x": 41.4, "y": 17.4, "turn": 2 },
+        { "model": "bunk", "x": 43.45, "y": 17.4, "turn": 2 },
+        { "model": "lockers", "x": 46.15, "y": 17.6, "turn": 2 },
+        { "model": "bunk", "x": 49.8, "y": 17.4, "turn": 2 },
+        { "model": "big-table", "x": 47.5, "y": 8.5, "turn": 2 },
+        { "model": "big-table", "x": 44.5, "y": 9, "turn": 2 },
+        { "model": "big-table", "x": 49, "y": 11.5, "turn": 2 },
+        { "model": "big-table", "x": 46.5, "y": 15, "turn": 0 },
+        { "model": "big-table", "x": 44, "y": 12, "turn": 1 },
+        { "model": "big-table", "x": 44, "y": 7, "turn": 0 },
+        { "model": "crate", "x": 53.5, "y": 11, "turn": 2 },
+        { "model": "crate", "x": 47.5, "y": 20, "turn": 3 },
+        { "model": "crate", "x": 21.5, "y": 18.5, "turn": 3 },
+        { "model": "crate", "x": 17.5, "y": 15.5, "turn": 3 },
+        { "model": "crate", "x": 34.5, "y": 23.5, "turn": 0 },
+        { "model": "crate", "x": 54, "y": 19.5, "turn": 1 },
+        { "model": "crate", "x": 39, "y": 21, "turn": 0 },
+        { "model": "crate", "x": 25.5, "y": 20.5, "turn": 3 },
+        { "model": "barrels", "x": 9.5, "y": 25.5, "turn": 2 },
+        { "model": "barrels", "x": 50, "y": 24, "turn": 3 },
+        { "model": "barrels", "x": 27, "y": 24, "turn": 0 },
+        { "model": "barrels", "x": 22.5, "y": 16, "turn": 1 },
+        { "model": "pallet", "x": 29.5, "y": 21, "turn": 0 },
+        { "model": "pallet", "x": 23.5, "y": 25, "turn": 1 },
+        { "model": "pallet", "x": 54, "y": 13.5, "turn": 2 },
+        { "model": "pallet", "x": 6.5, "y": 24.5, "turn": 0 }
+      ]
+    }
+  ],
+  "links": [
+    { "kind": "airlock", "from": { "level": 0, "x": 11, "y": 15 }, "to": { "level": 0, "x": 13, "y": 15 } },
+    { "kind": "airlock", "from": { "level": 0, "x": 23, "y": 9 }, "to": { "level": 0, "x": 25, "y": 9 } },
+    { "kind": "airlock", "from": { "level": 0, "x": 39, "y": 15 }, "to": { "level": 0, "x": 41, "y": 15 } }
+  ],
+  "guards": [
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 16, "y": 6, "wait": 5 }, { "level": 0, "x": 16, "y": 24, "wait": 5 }],
+      "followers": 0
+    },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 28, "y": 6, "wait": 7, "facing": 0 }, { "level": 0, "x": 28, "y": 15, "wait": 5, "facing": 0 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 43, "y": 15, "wait": 1 }, { "level": 0, "x": 34, "y": 10, "wait": 45, "facing": 270 }],
+      "followers": 1
+    }
+  ],
+  "cameras": [{ "level": 0, "x": 23.6, "y": 7, "facing": 180, "sweep": 80 }],
+  "alarms": [{ "level": 0, "x": 37, "y": 5.5 }],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "La mallette du courrier", "en": "The courier’s briefcase" },
+      "optional": false,
+      "item": "briefcase",
+      "at": { "level": 0, "x": 34, "y": 6 }
+    },
+    { "kind": "quiet", "name": { "fr": "Aucune alarme", "en": "No alarm" }, "optional": true }
+  ],
+  "reinforcements": { "entry": { "level": 0, "x": 49, "y": 13 }, "count": 3 },
+  "extraction": { "level": 0, "shape": { "x": 2.5, "y": 11, "width": 6, "height": 6 } }
+}

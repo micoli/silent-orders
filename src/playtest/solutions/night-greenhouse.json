@@ -1,0 +1,16 @@
+[
+  { "tick": 12, "who": "technician", "command": { "do": "walk", "to": { "level": 0, "x": 3.95, "y": 19.42 }, "running": false } },
+  { "tick": 115, "who": "technician", "command": { "do": "hack", "target": { "guard": 3 } } },
+  { "tick": 187, "who": "technician", "command": { "do": "walk", "to": { "level": 0, "x": 3.87, "y": 17.64 }, "running": false } },
+  { "tick": 218, "who": "technician", "command": { "do": "hack", "target": { "lock": 0 } } },
+  { "tick": 291, "who": "technician", "command": { "do": "walk", "to": { "level": 0, "x": 14.11, "y": 12.01 }, "running": false } },
+  { "tick": 302, "who": "spy", "command": { "do": "crawl" } },
+  { "tick": 421, "who": "technician", "command": { "do": "walk", "to": { "level": 0, "x": 14.63, "y": 12.14 }, "running": false } },
+  { "tick": 440, "who": "technician", "command": { "do": "crawl" } },
+  { "tick": 449, "who": "technician", "command": { "do": "walk", "to": { "level": 0, "x": 19.09, "y": 11.93 }, "running": false } },
+  { "tick": 540, "who": "technician", "command": { "do": "crawl" } },
+  { "tick": 550, "who": "technician", "command": { "do": "walk", "to": { "level": 0, "x": 23.45, "y": 7.99 }, "running": false } },
+  { "tick": 614, "who": "technician", "command": { "do": "take", "target": { "objective": 0 } } },
+  { "tick": 636, "who": "technician", "command": { "do": "walk", "to": { "level": 0, "x": 4.09, "y": 25.47 }, "running": false } },
+  { "tick": 919, "who": "technician", "command": { "do": "walk", "to": { "level": 0, "x": 4.01, "y": 27.37 }, "running": false } }
+]

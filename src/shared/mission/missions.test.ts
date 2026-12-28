@@ -24,7 +24,7 @@ it.each(MISSIONS.filter((mission) => !INVENTED.includes(mission.era) && mission 
 )
 
 it('offers only the eras that have a mission', () => {
-  expect(PLAYABLE_ERAS).toEqual(['1943', 'cold-war', '2020s'])
+  expect(PLAYABLE_ERAS).toEqual(['1943', 'cold-war', '2020s', '2350'])
 })
 
 it('gives no number to the training yard', () => {

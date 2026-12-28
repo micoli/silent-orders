@@ -1,0 +1,154 @@
+{
+  "format": 1,
+  "id": "white-shaft",
+  "name": { "fr": "Le puits blanc", "en": "The white shaft" },
+  "era": "2350",
+  "faction": "tharsis",
+  "airless": true,
+  "air": 45,
+  "ground": "regolith",
+  "light": "day",
+  "width": 60,
+  "height": 32,
+  "rank": 53,
+  "briefing": {
+    "fr": "La mine de glace chauffe de l’eau pour personne : elle remplit des réservoirs de guerre. Prenez le registre des livraisons au bureau et faites sauter la pompe. Du sas à là-bas, aucune réserve d’air ne fait l’aller et le retour. La borne du milieu, si.",
+    "en": "The ice mine is not melting water for anyone: it is filling tanks for a war. Take the delivery log from the office and blow the pump. No air supply lasts from the airlock over there and back. The station halfway makes it last."
+  },
+  "context": {
+    "fr": "Rapport de poste d’un foreur, mine de glace de la calotte nord.\n\n« Pompe principale à plein régime depuis onze jours. Le contremaître dit que c’est pour les serres. Les serres ont répondu qu’elles n’avaient rien demandé. »\n\n« La borne du milieu fuit toujours. Personne ne la répare parce que personne ne s’y arrête, sauf ceux qui n’ont pas le choix. »",
+    "en": "Shift report from a driller at the north cap ice mine.\n\n“Main pump flat out for eleven days. The foreman says it is for the greenhouses. The greenhouses say they asked for nothing.”\n\n“The station halfway still leaks. Nobody mends it because nobody stops there, except those with no choice.”"
+  },
+  "par": 210,
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 4, "y": 14 } },
+    { "specialist": "sapper", "start": { "level": 0, "x": 4, "y": 17 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "name": "habitat", "shape": { "x": 2, "y": 12, "width": 10, "height": 11 }, "floor": "wood" },
+        { "name": "gallery", "shape": { "x": 12, "y": 20, "width": 34, "height": 3 }, "floor": "concrete" },
+        { "name": "mine office", "shape": { "x": 46, "y": 6, "width": 12, "height": 17 }, "floor": "wood" }
+      ],
+      "doors": [{ "from": [12, 20.75], "to": [12, 22.25] }],
+      "furniture": [
+        { "model": "crate-stack", "x": 27, "y": 11, "turn": 0 },
+        { "model": "container", "x": 29, "y": 17, "turn": 0 },
+        { "model": "rover", "x": 19, "y": 8, "turn": 0 },
+        { "model": "big-rock", "x": 21, "y": 16, "turn": 0 },
+        { "model": "big-rock", "x": 38, "y": 9, "turn": 0 },
+        { "model": "derrick", "x": 36, "y": 5, "turn": 0 },
+        { "model": "mine-cart", "x": 34, "y": 13, "turn": 0 },
+        { "model": "pipes", "x": 34, "y": 19, "turn": 0 },
+        { "model": "desk", "x": 56, "y": 9, "turn": 0 },
+        { "model": "lockers", "x": 11.6, "y": 17.15, "turn": 1 },
+        { "model": "bunk", "x": 4.6, "y": 22.4, "turn": 2 },
+        { "model": "lockers", "x": 6.4, "y": 22.6, "turn": 2 },
+        { "model": "lockers", "x": 8.95, "y": 22.6, "turn": 2 },
+        { "model": "stove", "x": 2.55, "y": 19.45, "turn": 3 },
+        { "model": "big-table", "x": 7, "y": 20, "turn": 0 },
+        { "model": "board", "x": 47.25, "y": 6.3, "turn": 0 },
+        { "model": "shelf", "x": 49.2, "y": 6.35, "turn": 0 },
+        { "model": "plant", "x": 52.4, "y": 6.4, "turn": 0 },
+        { "model": "lockers", "x": 55.85, "y": 6.4, "turn": 0 },
+        { "model": "board", "x": 57.7, "y": 10.9, "turn": 1 },
+        { "model": "board", "x": 57.7, "y": 12.85, "turn": 1 },
+        { "model": "board", "x": 57.7, "y": 17.1, "turn": 1 },
+        { "model": "board", "x": 57.7, "y": 19, "turn": 1 },
+        { "model": "safe", "x": 57.45, "y": 20.5, "turn": 1 },
+        { "model": "lockers", "x": 48.75, "y": 22.6, "turn": 2 },
+        { "model": "shelf", "x": 51.45, "y": 22.65, "turn": 2 },
+        { "model": "lockers", "x": 54.2, "y": 22.6, "turn": 2 },
+        { "model": "cabinet", "x": 55.5, "y": 22.6, "turn": 2 },
+        { "model": "cabinet", "x": 56.5, "y": 22.6, "turn": 2 },
+        { "model": "lockers", "x": 46.4, "y": 8.2, "turn": 3 },
+        { "model": "lockers", "x": 46.4, "y": 15.4, "turn": 3 },
+        { "model": "lockers", "x": 46.4, "y": 19.4, "turn": 3 },
+        { "model": "desk", "x": 50.5, "y": 18.5, "turn": 0 },
+        { "model": "desk", "x": 53.5, "y": 13.5, "turn": 3 },
+        { "model": "desk", "x": 51, "y": 8.5, "turn": 2 },
+        { "model": "desk", "x": 53.5, "y": 20.5, "turn": 0 },
+        { "model": "desk", "x": 52.5, "y": 10.5, "turn": 0 },
+        { "model": "rock", "x": 32, "y": 4, "turn": 3 },
+        { "model": "rock", "x": 24, "y": 27, "turn": 3 },
+        { "model": "rock", "x": 4.5, "y": 31, "turn": 1 },
+        { "model": "rock", "x": 40.5, "y": 5, "turn": 2 },
+        { "model": "rock", "x": 17.5, "y": 1, "turn": 3 },
+        { "model": "rock", "x": 1, "y": 5, "turn": 2 },
+        { "model": "rock", "x": 19.5, "y": 3, "turn": 1 },
+        { "model": "rock", "x": 48.5, "y": 28, "turn": 0 },
+        { "model": "rock", "x": 2.5, "y": 24.5, "turn": 0 },
+        { "model": "rock", "x": 53.5, "y": 1, "turn": 2 },
+        { "model": "rock", "x": 45, "y": 28, "turn": 3 },
+        { "model": "rock", "x": 16.5, "y": 15, "turn": 1 },
+        { "model": "rock", "x": 19.5, "y": 27.5, "turn": 1 },
+        { "model": "rock", "x": 40.5, "y": 30.5, "turn": 2 },
+        { "model": "big-rock", "x": 30.5, "y": 7.5, "turn": 0 },
+        { "model": "big-rock", "x": 55, "y": 3.5, "turn": 2 },
+        { "model": "big-rock", "x": 42.5, "y": 1.5, "turn": 2 },
+        { "model": "big-rock", "x": 11.5, "y": 3, "turn": 0 },
+        { "model": "crate", "x": 36, "y": 30.5, "turn": 3 },
+        { "model": "crate", "x": 1, "y": 28.5, "turn": 1 },
+        { "model": "crate", "x": 21.5, "y": 24.5, "turn": 1 },
+        { "model": "crate", "x": 11, "y": 5.5, "turn": 1 },
+        { "model": "crate", "x": 27.5, "y": 25.5, "turn": 3 },
+        { "model": "barrels", "x": 32, "y": 10, "turn": 2 },
+        { "model": "barrels", "x": 29, "y": 31, "turn": 1 },
+        { "model": "barrels", "x": 14.5, "y": 31, "turn": 1 },
+        { "model": "barrels", "x": 13, "y": 10.5, "turn": 2 }
+      ]
+    }
+  ],
+  "links": [
+    { "kind": "airlock", "from": { "level": 0, "x": 11, "y": 15 }, "to": { "level": 0, "x": 13, "y": 15 } },
+    { "kind": "airlock", "from": { "level": 0, "x": 45, "y": 11 }, "to": { "level": 0, "x": 47, "y": 11 } },
+    { "kind": "airlock", "from": { "level": 0, "x": 45, "y": 21.5 }, "to": { "level": 0, "x": 47, "y": 21.5 } }
+  ],
+  "guards": [
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 24, "y": 5, "wait": 5 }, { "level": 0, "x": 24, "y": 18, "wait": 5 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 42, "y": 16, "wait": 5 }, { "level": 0, "x": 42, "y": 5, "wait": 5 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 17, "y": 21.5, "wait": 3 }, { "level": 0, "x": 30, "y": 21.5, "wait": 3 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 43, "y": 21.5, "wait": 4 }, { "level": 0, "x": 32, "y": 21.5, "wait": 4 }],
+      "followers": 0
+    },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 50, "y": 14, "wait": 8, "facing": 90 }, { "level": 0, "x": 54, "y": 18, "wait": 6, "facing": 180 }],
+      "followers": 0
+    }
+  ],
+  "alarms": [{ "level": 0, "x": 50, "y": 21 }],
+  "airStations": [{ "level": 0, "x": 29, "y": 12 }],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Le registre des livraisons", "en": "The delivery log" },
+      "optional": false,
+      "item": "documents",
+      "at": { "level": 0, "x": 56, "y": 9 }
+    },
+    {
+      "kind": "destroy",
+      "name": { "fr": "La pompe à glace", "en": "The ice pump" },
+      "optional": false,
+      "target": { "level": 0, "x": 37, "y": 17, "model": "turbine", "turn": 0 }
+    },
+    { "kind": "quiet", "name": { "fr": "Aucune alarme", "en": "No alarm" }, "optional": true }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 2.5, "y": 12.5, "width": 6, "height": 6 } }
+}

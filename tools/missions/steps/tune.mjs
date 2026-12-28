@@ -3,14 +3,13 @@ import { formatMission } from '../../../src/shared/mission/format.ts'
 import { watchersOf, watchNames } from '../../../src/shared/mission/watch.ts'
 import { buildMission, tweaked } from '../author.mjs'
 import { DEFINITIONS, fileOf, readJson, tidy } from '../game.mjs'
-import { blamedOf, gentleTweaks, originalNames } from './tweaks.mjs'
+import { blamedOf, exitsOf, gentleTweaks, originalNames } from './tweaks.mjs'
 
 const SECONDS = Number(process.env.SECONDS ?? 200)
 const GENTLE_ROUNDS = 4
 const ROUGH_ROUNDS = 5
 const MILDER = [0, 0.3, 0.6]
 const SEEDS = [1, 2]
-const EXIT = 4.5
 const GUARD_STEPS = ['stun', 'knife', 'uniform', 'hide', 'snipe', 'drown', 'railgun']
 
 const attempt = async (pool, id, tweak) => {
@@ -28,13 +27,6 @@ const attempt = async (pool, id, tweak) => {
   }
   console.log(`${id} ${JSON.stringify(tweak)}: ${texts.join(', ')}`)
   return { tweak, score, diagnosis, ok: score === 100 * SEEDS.length }
-}
-
-const exitsOf = ({ width, height, team }) => {
-  const corners = [[1, 1], [width - 5.5, 1], [1, height - 5.5], [width - 5.5, height - 5.5]] // biome-ignore format: a table
-  return corners
-    .filter(([x, y]) => team.every(({ start }) => Math.hypot(start.x - x - 2, start.y - y - 2) > 9))
-    .map(([x, y]) => ({ level: 0, shape: { x, y, width: EXIT, height: EXIT } }))
 }
 
 // How watched the way that was lost is once changed, without playing. Null when the mission no longer holds together.

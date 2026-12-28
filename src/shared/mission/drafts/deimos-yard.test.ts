@@ -4,7 +4,7 @@ import { TICK_SECONDS, VACUUM } from '../../world/rules'
 import { World } from '../../world/world'
 import { missionProblems } from '../check'
 import { compile } from '../compile'
-import { MISSIONS, PLAYABLE_ERAS } from '../missions'
+import { MISSIONS } from '../missions'
 import { missionSchema, type SpecialistKind } from '../schema'
 import json from './deimos-yard.json'
 
@@ -57,7 +57,6 @@ describe('the Deimos yard', () => {
 
   it('stays hidden from players', () => {
     expect(MISSIONS.map((m) => m.id)).not.toContain(json.id)
-    expect(PLAYABLE_ERAS).not.toContain(json.era)
   })
 
   it('is won by the quay, without a death or an alert, and nobody gets short of air', () => {

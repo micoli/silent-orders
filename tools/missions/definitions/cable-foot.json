@@ -1,0 +1,83 @@
+{
+  "id": "cable-foot",
+  "name": { "fr": "Le pied du câble", "en": "The foot of the cable" },
+  "era": "2350",
+  "faction": "alliance",
+  "airless": true,
+  "ground": "concrete",
+  "light": "dusk",
+  "width": 56,
+  "height": 34,
+  "briefing": {
+    "fr": "La clé qui fait monter des armes par l’ascenseur est dans une guérite, sous le nez d’un officier adossé au fond, qui ne quitte pas l’entrée des yeux. Une cloison n’arrête pas tout, à condition qu’un équipier voie ce que l’on vise.",
+    "en": "The key that sends weapons up the elevator sits in a booth, right under the eyes of an officer who has his back to the far wall and never looks away from the entrance. A partition does not stop everything, as long as a teammate can see the target."
+  },
+  "context": {
+    "fr": "Procès-verbal d’un comité d’usagers de l’ascenseur, ancrage équatorial.\n\n« Point trois : la cabine de fret numéro deux est réservée “pour maintenance” depuis un mois. Aucune maintenance n’a été constatée, mais plusieurs caisses très lourdes, oui. »\n\n« Point quatre : l’officier de la guérite refuse toujours de tourner le dos à la porte. Le comité propose de lui offrir un fauteuil plus confortable. Le point est ajourné. »",
+    "en": "Minutes of the elevator users’ committee, equatorial anchor.\n\n“Item three: freight car number two has been reserved ‘for maintenance’ for a month. No maintenance has been observed, though several very heavy crates have.”\n\n“Item four: the officer in the booth still refuses to turn his back to the door. The committee proposes offering him a more comfortable chair. Item adjourned.”"
+  },
+  "team": [
+    { "specialist": "marksman", "start": { "level": 0, "x": 4, "y": 27 } },
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 6, "y": 29 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "type": "hall", "name": "shelter", "shape": { "x": 2, "y": 22, "width": 10, "height": 10 } },
+        { "type": "empty", "name": "anchor hall", "shape": { "x": 22, "y": 4, "width": 24, "height": 20 }, "floor": "tile" }
+      ],
+      "walls": [{ "from": [35, 4], "to": [35, 14] }, { "from": [39, 4], "to": [39, 14] }],
+      "furniture": [
+        { "model": "torus-reactor", "x": 26, "y": 7 },
+        { "model": "crane", "x": 26, "y": 14 },
+        { "model": "container", "x": 43, "y": 18, "turn": 1 },
+        { "model": "console", "x": 42, "y": 6 },
+        { "model": "silo", "x": 50, "y": 8 },
+        { "model": "silo", "x": 50, "y": 14 },
+        { "model": "truck", "x": 16, "y": 14, "turn": 1 },
+        { "model": "container", "x": 30, "y": 29 },
+        { "model": "rover", "x": 17, "y": 7 }
+      ],
+      "scatter": [
+        { "model": "crate", "count": 8 },
+        { "model": "big-rock", "count": 3 },
+        { "model": "rock", "count": 6 },
+        { "model": "cable-reel", "count": 4 }
+      ]
+    }
+  ],
+  "links": [
+    { "kind": "airlock", "from": { "level": 0, "x": 11, "y": 25 }, "to": { "level": 0, "x": 13, "y": 25 } },
+    { "kind": "airlock", "from": { "level": 0, "x": 23, "y": 21 }, "to": { "level": 0, "x": 21, "y": 21 } }
+  ],
+  "guards": [
+    { "kind": "officer", "patrol": [{ "level": 0, "x": 37, "y": 5, "facing": 90 }] },
+    {
+      "kind": "patroller",
+      "followers": 1,
+      "patrol": [{ "level": 0, "x": 19, "y": 6, "wait": 6 }, { "level": 0, "x": 19, "y": 22, "wait": 6 }]
+    },
+    {
+      "kind": "patroller",
+      "followers": 1,
+      "patrol": [{ "level": 0, "x": 16, "y": 30, "wait": 5 }, { "level": 0, "x": 40, "y": 27, "wait": 5 }]
+    },
+    {
+      "kind": "patroller",
+      "followers": 2,
+      "patrol": [{ "level": 0, "x": 48, "y": 26, "wait": 6 }, { "level": 0, "x": 48, "y": 4, "wait": 6 }]
+    },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 45, "y": 27.5, "wait": 7 }, { "level": 0, "x": 26, "y": 25.5, "wait": 7 }] }
+  ],
+  "alarms": [{ "level": 0, "x": 44, "y": 10 }],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "La clé du monte-charge", "en": "The freight key" },
+      "item": "key",
+      "at": { "level": 0, "x": 37, "y": 7.5 }
+    }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 2.5, "y": 25, "width": 6, "height": 6 } },
+  "walkthrough": [{ "who": "infiltrator", "go": [37, 19] }, { "who": "marksman", "railgun": 0 }, { "who": "infiltrator", "take": 0 }]
+}

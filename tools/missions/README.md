@@ -85,7 +85,7 @@ A definition also takes the fields of a mission of that era: `faction`, `airless
 - `refill` and `breach` count the air stations and the panels from 0. After a breach, the simulated player waits in a room that kept its air.
 - It plays neither the pulse nor the hologram.
 
-In an airless mission, the player plans to keep 35 % of the supply at all times, waits inside, goes back inside after each order unless it was a `go`, and fills up on its own when it finds no way with the air left. A game is won only if nobody ever had less than 25 %. An extraction out in the vacuum does not work well: whoever waits there goes back inside.
+In an airless mission, the player plans to keep 35 % of the supply at all times, waits inside, goes back inside after each order unless it was a `go`, and fills up on its own when it finds no way with the air left. A game is won only if nobody ever had less than 25 %. An extraction out in the vacuum does not work well: whoever waits there goes back inside, and `missions:tune` proposes none.
 
 ## Drafts
 

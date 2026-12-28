@@ -1,0 +1,88 @@
+{
+  "id": "white-shaft",
+  "name": { "fr": "Le puits blanc", "en": "The white shaft" },
+  "era": "2350",
+  "faction": "tharsis",
+  "airless": true,
+  "air": 45,
+  "ground": "regolith",
+  "light": "day",
+  "width": 60,
+  "height": 32,
+  "briefing": {
+    "fr": "La mine de glace chauffe de l’eau pour personne : elle remplit des réservoirs de guerre. Prenez le registre des livraisons au bureau et faites sauter la pompe. Du sas à là-bas, aucune réserve d’air ne fait l’aller et le retour. La borne du milieu, si.",
+    "en": "The ice mine is not melting water for anyone: it is filling tanks for a war. Take the delivery log from the office and blow the pump. No air supply lasts from the airlock over there and back. The station halfway makes it last."
+  },
+  "context": {
+    "fr": "Rapport de poste d’un foreur, mine de glace de la calotte nord.\n\n« Pompe principale à plein régime depuis onze jours. Le contremaître dit que c’est pour les serres. Les serres ont répondu qu’elles n’avaient rien demandé. »\n\n« La borne du milieu fuit toujours. Personne ne la répare parce que personne ne s’y arrête, sauf ceux qui n’ont pas le choix. »",
+    "en": "Shift report from a driller at the north cap ice mine.\n\n“Main pump flat out for eleven days. The foreman says it is for the greenhouses. The greenhouses say they asked for nothing.”\n\n“The station halfway still leaks. Nobody mends it because nobody stops there, except those with no choice.”"
+  },
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 4, "y": 14 } },
+    { "specialist": "sapper", "start": { "level": 0, "x": 4, "y": 17 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "type": "barracks", "name": "habitat", "shape": { "x": 2, "y": 12, "width": 10, "height": 11 } },
+        { "type": "empty", "name": "gallery", "shape": { "x": 12, "y": 20, "width": 34, "height": 3 } },
+        { "type": "office", "name": "mine office", "shape": { "x": 46, "y": 6, "width": 12, "height": 17 } }
+      ],
+      "doors": [{ "from": [12, 20.75], "to": [12, 22.25] }],
+      "furniture": [
+        { "model": "crate-stack", "x": 27, "y": 11, "turn": 0 },
+        { "model": "container", "x": 29, "y": 17, "turn": 0 },
+        { "model": "rover", "x": 19, "y": 8 },
+        { "model": "big-rock", "x": 21, "y": 16 },
+        { "model": "big-rock", "x": 38, "y": 9 },
+        { "model": "derrick", "x": 36, "y": 5 },
+        { "model": "mine-cart", "x": 34, "y": 13 },
+        { "model": "pipes", "x": 34, "y": 19 },
+        { "model": "desk", "x": 56, "y": 9 }
+      ],
+      "scatter": [
+        { "model": "rock", "count": 14 },
+        { "model": "big-rock", "count": 4 },
+        { "model": "crate", "count": 5 },
+        { "model": "barrels", "count": 4 }
+      ]
+    }
+  ],
+  "links": [
+    { "kind": "airlock", "from": { "level": 0, "x": 11, "y": 15 }, "to": { "level": 0, "x": 13, "y": 15 } },
+    { "kind": "airlock", "from": { "level": 0, "x": 45, "y": 11 }, "to": { "level": 0, "x": 47, "y": 11 } },
+    { "kind": "airlock", "from": { "level": 0, "x": 45, "y": 21.5 }, "to": { "level": 0, "x": 47, "y": 21.5 } }
+  ],
+  "guards": [
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 24, "y": 5, "wait": 5 }, { "level": 0, "x": 24, "y": 18, "wait": 5 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 42, "y": 16, "wait": 5 }, { "level": 0, "x": 42, "y": 5, "wait": 5 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 17, "y": 21.5, "wait": 3 }, { "level": 0, "x": 30, "y": 21.5, "wait": 3 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 43, "y": 21.5, "wait": 4 }, { "level": 0, "x": 32, "y": 21.5, "wait": 4 }] },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 50, "y": 14, "wait": 8, "facing": 90 }, { "level": 0, "x": 54, "y": 18, "wait": 6, "facing": 180 }]
+    }
+  ],
+  "airStations": [{ "level": 0, "x": 29, "y": 12 }],
+  "alarms": [{ "level": 0, "x": 50, "y": 21 }],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Le registre des livraisons", "en": "The delivery log" },
+      "item": "documents",
+      "at": { "level": 0, "x": 56, "y": 9 }
+    },
+    {
+      "kind": "destroy",
+      "name": { "fr": "La pompe à glace", "en": "The ice pump" },
+      "target": { "level": 0, "x": 37, "y": 17, "model": "turbine" }
+    }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 2.5, "y": 12.5, "width": 6, "height": 6 } },
+  "walkthrough": [
+    { "who": "infiltrator", "refill": 0 },
+    { "who": "infiltrator", "take": 0 },
+    { "who": "sapper", "refill": 0 },
+    { "who": "sapper", "charge": 1 }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "format": 1,
+  "id": "cable-foot",
+  "name": { "fr": "Le pied du câble", "en": "The foot of the cable" },
+  "era": "2350",
+  "faction": "alliance",
+  "airless": true,
+  "ground": "concrete",
+  "light": "dusk",
+  "width": 56,
+  "height": 34,
+  "rank": 94,
+  "briefing": {
+    "fr": "La clé qui fait monter des armes par l’ascenseur est dans une guérite, sous le nez d’un officier adossé au fond, qui ne quitte pas l’entrée des yeux. Une cloison n’arrête pas tout, à condition qu’un équipier voie ce que l’on vise.",
+    "en": "The key that sends weapons up the elevator sits in a booth, right under the eyes of an officer who has his back to the far wall and never looks away from the entrance. A partition does not stop everything, as long as a teammate can see the target."
+  },
+  "context": {
+    "fr": "Procès-verbal d’un comité d’usagers de l’ascenseur, ancrage équatorial.\n\n« Point trois : la cabine de fret numéro deux est réservée “pour maintenance” depuis un mois. Aucune maintenance n’a été constatée, mais plusieurs caisses très lourdes, oui. »\n\n« Point quatre : l’officier de la guérite refuse toujours de tourner le dos à la porte. Le comité propose de lui offrir un fauteuil plus confortable. Le point est ajourné. »",
+    "en": "Minutes of the elevator users’ committee, equatorial anchor.\n\n“Item three: freight car number two has been reserved ‘for maintenance’ for a month. No maintenance has been observed, though several very heavy crates have.”\n\n“Item four: the officer in the booth still refuses to turn his back to the door. The committee proposes offering him a more comfortable chair. Item adjourned.”"
+  },
+  "par": 240,
+  "team": [
+    { "specialist": "marksman", "start": { "level": 0, "x": 4, "y": 27 } },
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 6, "y": 29 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "name": "shelter", "shape": { "x": 2, "y": 22, "width": 10, "height": 10 }, "floor": "tile" },
+        { "name": "anchor hall", "shape": { "x": 22, "y": 4, "width": 24, "height": 20 }, "floor": "tile" }
+      ],
+      "walls": [{ "from": [35, 4], "to": [35, 14] }, { "from": [39, 4], "to": [39, 14] }],
+      "furniture": [
+        { "model": "torus-reactor", "x": 26, "y": 7, "turn": 0 },
+        { "model": "crane", "x": 26, "y": 14, "turn": 0 },
+        { "model": "container", "x": 43, "y": 18, "turn": 1 },
+        { "model": "console", "x": 42, "y": 6, "turn": 0 },
+        { "model": "silo", "x": 50, "y": 8, "turn": 0 },
+        { "model": "silo", "x": 50, "y": 14, "turn": 0 },
+        { "model": "truck", "x": 16, "y": 14, "turn": 1 },
+        { "model": "container", "x": 30, "y": 29, "turn": 0 },
+        { "model": "rover", "x": 17, "y": 7, "turn": 0 },
+        { "model": "plant", "x": 2.8, "y": 22.4, "turn": 0 },
+        { "model": "bench", "x": 4.95, "y": 22.4, "turn": 0 },
+        { "model": "board", "x": 6.8, "y": 22.3, "turn": 0 },
+        { "model": "board", "x": 8.75, "y": 22.3, "turn": 0 },
+        { "model": "bench", "x": 11.6, "y": 26.8, "turn": 1 },
+        { "model": "board", "x": 11.7, "y": 28.65, "turn": 1 },
+        { "model": "armchair", "x": 11.45, "y": 31, "turn": 1 },
+        { "model": "plant", "x": 4.5, "y": 31.6, "turn": 2 },
+        { "model": "planter", "x": 5, "y": 24, "turn": 2 },
+        { "model": "planter", "x": 9.5, "y": 25.5, "turn": 1 },
+        { "model": "crate", "x": 11.5, "y": 14, "turn": 3 },
+        { "model": "crate", "x": 13.5, "y": 7, "turn": 2 },
+        { "model": "crate", "x": 16.5, "y": 11, "turn": 2 },
+        { "model": "crate", "x": 19, "y": 1, "turn": 1 },
+        { "model": "crate", "x": 17, "y": 32.5, "turn": 1 },
+        { "model": "crate", "x": 9, "y": 20.5, "turn": 2 },
+        { "model": "crate", "x": 8.5, "y": 16.5, "turn": 0 },
+        { "model": "crate", "x": 18, "y": 24, "turn": 2 },
+        { "model": "big-rock", "x": 51.5, "y": 32, "turn": 0 },
+        { "model": "big-rock", "x": 11, "y": 9, "turn": 3 },
+        { "model": "big-rock", "x": 51.5, "y": 29, "turn": 2 },
+        { "model": "rock", "x": 14, "y": 23, "turn": 1 },
+        { "model": "rock", "x": 23, "y": 2, "turn": 3 },
+        { "model": "rock", "x": 7.5, "y": 10.5, "turn": 3 },
+        { "model": "rock", "x": 6.5, "y": 7.5, "turn": 3 },
+        { "model": "rock", "x": 34, "y": 2.5, "turn": 2 },
+        { "model": "rock", "x": 37, "y": 30, "turn": 0 },
+        { "model": "cable-reel", "x": 10.5, "y": 1, "turn": 2 },
+        { "model": "cable-reel", "x": 6, "y": 2.5, "turn": 2 },
+        { "model": "cable-reel", "x": 53, "y": 23.5, "turn": 1 },
+        { "model": "cable-reel", "x": 8.5, "y": 5, "turn": 2 }
+      ]
+    }
+  ],
+  "links": [
+    { "kind": "airlock", "from": { "level": 0, "x": 11, "y": 25 }, "to": { "level": 0, "x": 13, "y": 25 } },
+    { "kind": "airlock", "from": { "level": 0, "x": 23, "y": 21 }, "to": { "level": 0, "x": 21, "y": 21 } }
+  ],
+  "guards": [
+    { "kind": "officer", "patrol": [{ "level": 0, "x": 37, "y": 5, "wait": 0, "facing": 90 }], "followers": 0 },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 19, "y": 6, "wait": 6 }, { "level": 0, "x": 19, "y": 22, "wait": 6 }],
+      "followers": 1
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 16, "y": 30, "wait": 5 }, { "level": 0, "x": 40, "y": 27, "wait": 5 }],
+      "followers": 1
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 48, "y": 26, "wait": 6 }, { "level": 0, "x": 48, "y": 4, "wait": 6 }],
+      "followers": 2
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 45, "y": 27.5, "wait": 7 }, { "level": 0, "x": 26, "y": 25.5, "wait": 7 }],
+      "followers": 0
+    }
+  ],
+  "alarms": [{ "level": 0, "x": 44, "y": 10 }],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "La clé du monte-charge", "en": "The freight key" },
+      "optional": false,
+      "item": "key",
+      "at": { "level": 0, "x": 37, "y": 7.5 }
+    },
+    { "kind": "quiet", "name": { "fr": "Aucune alarme", "en": "No alarm" }, "optional": true }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 2.5, "y": 25, "width": 6, "height": 6 } }
+}
