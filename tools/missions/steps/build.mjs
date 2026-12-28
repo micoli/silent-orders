@@ -2,7 +2,7 @@ import { existsSync, writeFileSync } from 'node:fs'
 import { buildMission } from '../author.mjs'
 import { DEFINITIONS, fileOf, MISSIONS, readJson, tidy, WALKTHROUGHS } from '../game.mjs'
 
-const problemOf = (game, { json, walk, problems }) => {
+export const problemOf = (game, { json, walk, problems }) => {
   if (problems.length) return problems.join(' | ')
   const world = game.rushThrough(game.compile(json), walk)
   return world.outcome === 'won' && world.alerts === 0 ? 'is won without looking at the guards' : null

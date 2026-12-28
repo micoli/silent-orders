@@ -15,6 +15,7 @@
     "narration": "nice tools/qwen3-tts-apple-silicon/.venv/bin/python tools/narration/generate.py",
     "playtest": "node tools/missions/play.mjs",
     "missions:make": "node tools/missions/make.mjs",
+    "missions:check": "node tools/missions/check.mjs",
     "missions:build": "node tools/missions/build.mjs",
     "missions:tune": "node tools/missions/tune.mjs",
     "missions:review": "node tools/missions/review.mjs",

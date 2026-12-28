@@ -2,15 +2,19 @@
 //   npm run missions:make -- bank museum
 //   npm run missions:make -- --aim=40 bank     tells when it ranks far from the 40th
 //   npm run missions:make -- --no-tune bank    leaves the definition as it is when the mission is lost
+//   npm run missions:make -- --fast bank       while writing: checks, then plays one game, 60 s of computing or SECONDS
 
 import { writeFileSync } from 'node:fs'
 import { constants, setPriority } from 'node:os'
 import { fileOf, loadGame, REPORTS } from './game.mjs'
 import { openPool } from './pool.mjs'
 import { buildFiles } from './steps/build.mjs'
+import { checkDefinition } from './steps/check.mjs'
 import { measure, summaryOf } from './steps/play.mjs'
 import { reviewMission } from './steps/review.mjs'
 import { tuneDefinition } from './steps/tune.mjs'
+
+const FAST_SECONDS = Number(process.env.SECONDS ?? 60)
 
 const words = process.argv.slice(2)
 const ids = words.filter((word) => !word.startsWith('--'))
@@ -26,6 +30,17 @@ const pool = openPool()
 const buildAndTry = async (id) => {
   const problem = buildFiles(game, id)
   return problem ? { problem } : measure(pool, id, { quick: true })
+}
+
+// Neither tunes, ranks nor keeps a solution: only tells whether the way the definition is going holds.
+const sketch = async (id) => {
+  const blocked = checkDefinition(game, id)
+  if (blocked.length) return [`✗ ${id}`, ...blocked.map((line) => `    ${line}`)].join('\n')
+  const problem = buildFiles(game, id)
+  if (problem) return `✗ ${id}: ${problem}`
+  const { won, time, error, why } = await pool.play({ id, seed: 1, seconds: FAST_SECONDS })
+  if (won) return `✓ ${id}: won one game in ${Math.round(time)} s, still to prove`
+  return [`✗ ${id}`, ...(why ?? [error]).map((line) => `    ${line}`)].join('\n')
 }
 
 const make = async (id) => {
@@ -51,7 +66,7 @@ const make = async (id) => {
 }
 
 for (const id of ids) {
-  const text = await make(id)
+  const text = await (words.includes('--fast') ? sketch(id) : make(id))
   if (text.startsWith('✗')) process.exitCode = 1
   console.log(text)
 }

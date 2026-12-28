@@ -20,7 +20,7 @@ const MODULES = ['mission/compile', 'mission/check', 'mission/schema', 'mission/
   (name) => `/src/shared/${name}.ts`,
 )
 
-const PLAYTEST = ['player', 'rush', 'routes', 'forecast', 'diagnosis', 'review'].map((name) => `/src/playtest/${name}.ts`)
+const PLAYTEST = ['player', 'rush', 'routes', 'forecast', 'diagnosis', 'review', 'precheck'].map((name) => `/src/playtest/${name}.ts`)
 
 export const readJson = (path) => JSON.parse(readFileSync(path, 'utf8'))
 export const fileOf = (folder, id) => join(folder, `${id}.json`)
