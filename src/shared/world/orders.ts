@@ -1,7 +1,7 @@
 import { angleTo } from '../geometry/angle'
 import { distance, insideAny, type Point } from '../geometry/polygon'
 import { closestOn, edgesOf, lerp, meetingAt } from '../geometry/segment'
-import { carries, cutAt, footprintOf, isInVacuum, withCut, withUnlocked } from '../mission/compile'
+import { carries, cutAt, footprintOf, isInVacuum, sameSide, withCut, withUnlocked } from '../mission/compile'
 import type { Spot } from '../mission/schema'
 import { nearestFree, watersAround } from '../space/path'
 import { canSee } from '../space/sight'
@@ -106,12 +106,22 @@ const matesFor = ({ specialists }: World, ability: Ability): Candidate[] =>
     .filter((mate) => (ability === 'revive' ? mate.condition === 'down' : mate.condition === 'up' && mate.health < HEALTH))
     .map((mate) => ({ ...spotOf(mate), z: mate.z, target: { teammate: mate.kind } }))
 
-const objectivesOf = ({ mission, done, charges }: World, ability: Ability): Candidate[] =>
-  mission.objectives.flatMap((objective, index) => {
+// The panels not blown yet, which only take a charge.
+const panelsOf = ({ mission, breaches, charges }: World): Candidate[] =>
+  mission.panels.flatMap(({ level, opening }, panel) => {
+    if (breaches.includes(panel) || charges.some((charge) => charge.panel === panel)) return []
+    return [{ level, ...lerp(opening.a, opening.b, 0.5), z: heightOf(level), target: { panel } }]
+  })
+
+const objectivesOf = (world: World, ability: Ability): Candidate[] => {
+  const { mission, done, charges } = world
+  const objectives = mission.objectives.flatMap((objective, index) => {
     const at = ability === 'take' && objective.kind === 'take' ? objective.at : ability === 'charge' && objective.kind === 'destroy' ? objective.target : null // biome-ignore format: a choice
     if (!at || done[index] || charges.some((charge) => charge.objective === index)) return []
     return [{ ...spotOf(at), z: heightOf(at.level), target: { objective: index } }]
   })
+  return ability === 'charge' ? [...objectives, ...panelsOf(world)] : objectives
+}
 
 const stationsOf = ({ mission }: World): Candidate[] =>
   mission.airStations.map((at, station) => ({ ...spotOf(at), z: heightOf(at.level), target: { station } }))
@@ -177,6 +187,10 @@ export const placeOf = ({ mission, sightings, specialists }: World, target: Targ
     const { level, door } = mission.locks[target.lock]!
     return { level, ...lerp(door.a, door.b, 0.5), z: heightOf(level) }
   }
+  if ('panel' in target) {
+    const { level, opening } = mission.panels[target.panel]!
+    return { level, ...lerp(opening.a, opening.b, 0.5), z: heightOf(level) }
+  }
   const objective = 'objective' in target ? mission.objectives[target.objective] : null
   const at = 'at' in target ? target.at : 'station' in target ? mission.airStations[target.station] : 'alarm' in target ? mission.alarms[target.alarm] : objective?.kind === 'take' ? objective.at : objective?.kind === 'destroy' ? objective.target : null // biome-ignore format: a choice
   return at ? { ...spotOf(at), z: heightOf(at.level) } : null
@@ -195,6 +209,7 @@ export const isPossible = (world: World, who: Specialist, use: Use): boolean => 
 // The closest point of what stands there: the side of a large target, or its centre.
 const surfaceOf = (world: World, who: Point, { target, ...at }: Candidate): Point => {
   if ('lock' in target) return closestOn(world.mission.locks[target.lock]!.door, who)
+  if ('panel' in target) return closestOn(world.mission.panels[target.panel]!.opening, who)
   const objective = 'objective' in target ? world.mission.objectives[target.objective] : undefined
   if (objective?.kind !== 'destroy') return at
   const sides = edgesOf(footprintOf(objective.target)).map((edge) => closestOn(edge, who))
@@ -217,7 +232,7 @@ const standsAt = (world: World, who: Specialist, aim: Candidate): Spot[] => {
       const gap = Math.max(distance(centre, point), 0.01)
       return [lerp(centre, point, 1 + STAND_OFF / gap)]
     }
-    if ('lock' in target || ('at' in target && cutAt(mission, target.at))) {
+    if ('lock' in target || 'panel' in target || ('at' in target && cutAt(mission, target.at))) {
       return [0, 1, 2, 3].map((quarter) => ({ x: point.x + Math.cos((quarter * Math.PI) / 2) / 2, y: point.y + Math.sin((quarter * Math.PI) / 2) / 2 })) // biome-ignore format: a circle
     }
     return [point]
@@ -234,7 +249,11 @@ const isInReach = (world: World, who: Specialist, ability: Ability, aim: Candida
   if (ability === 'disable' && 'guard' in aim.target && !canSee(world.mission, chestAt(who), aim)) return false
   if ((ability === 'take' || ability === 'refill') && !canSee(world.mission, chestAt(who), chestAt(aim))) return false
   if (ability === 'talk' && !carries(world.mission, who, aim)) return false
-  if (!far) return who.level === aim.level && distance(who, surfaceOf(world, who, aim)) <= reach
+  if (!far) {
+    // A panel is acted on from either side, and a locked door only stands within a compartment.
+    const isThrough = !('panel' in aim.target || 'lock' in aim.target) && !sameSide(world.mission, who, aim)
+    return !isThrough && who.level === aim.level && distance(who, surfaceOf(world, who, aim)) <= reach
+  }
   const height = 'guard' in aim.target ? CHEST.standing : CHEST.crawling
   return distance(who, aim) <= reach && canSee(world.mission, eyeOf(who), { x: aim.x, y: aim.y, z: aim.z + height })
 }
@@ -308,7 +327,8 @@ const EFFECTS: Record<Ability, (world: World, who: Specialist, aim: Candidate) =
   uniform: (world, who, aim) => {
     const guard = guardOf(world, aim)
     guard.stripped = true
-    Object.assign(who, { uniform: guard.kind === 'officer' ? 'officer' : 'guard', exposure: 0 })
+    const uniform = guard.kind === 'officer' ? 'officer' : 'guard'
+    Object.assign(who, { uniform, suitlessUniform: !guard.suit, exposure: 0 })
   },
   // Goes on for as long as the spy stays.
   talk: () => {},
@@ -323,7 +343,7 @@ const EFFECTS: Record<Ability, (world: World, who: Specialist, aim: Candidate) =
     world.mission = withCut(world.mission, cut)
   },
   trap: (world, _, aim) => world.traps.push(spotOf(aim)),
-  charge: (world, _, aim) => world.charges.push({ ...spotOf(aim), objective: (aim.target as { objective: number }).objective, left: CHARGE.fuse }), // biome-ignore format: a call
+  charge: (world, _, aim) => world.charges.push({ ...spotOf(aim), ...(aim.target as { objective: number } | { panel: number }), left: CHARGE.fuse }), // biome-ignore format: a call
   grenade: (world, who, aim) => {
     who.armedFor = PISTOL.drawnSeconds
     world.grenades.push({ from: { ...spotOf(who), z: who.z }, to: spotOf(aim), left: GRENADE.flight })

@@ -73,10 +73,18 @@ export interface Zone {
   points: Point[]
 }
 
-// A room of an airless mission: the rooms of one compartment share its number.
+// A room of an airless mission: the rooms of one compartment share its number, null once it lost its air.
 export interface AirRoom {
   level: number
   points: Point[]
+  compartment: number | null
+}
+
+export interface Panel {
+  level: number
+  opening: Segment
+  // Just off the panel, on the side of the compartment.
+  inside: Spot
   compartment: number
 }
 
@@ -109,6 +117,7 @@ export interface Mission {
   airRooms: AirRoom[] | null
   airSupply: number
   airStations: Spot[]
+  panels: Panel[]
   reinforcements: MissionJson['reinforcements']
   objectives: ObjectiveJson[]
   restricted: Zone[]
@@ -287,6 +296,15 @@ const withOpening = (mission: Mission, level: number, barriers: Barrier[], openi
   return { ...mission, levels }
 }
 
+export const withBreach = (mission: Mission, panel: number): Mission => {
+  const { level, opening, compartment } = mission.panels[panel]!
+  const barriers = mission.levels[level]!.barriers.flatMap((barrier) =>
+    barrier.kind === 'wall' ? withoutOpenings(barrier, [opening]).map((segment) => ({ ...barrier, ...segment })) : [barrier],
+  )
+  const airRooms = mission.airRooms!.map((room) => (room.compartment === compartment ? { ...room, compartment: null } : room))
+  return { ...withOpening(mission, level, barriers, opening), airRooms }
+}
+
 // The smallest room around a spot, its walls included, so that a room within another is told from it.
 const roomAt = (rooms: AirRoom[], { level, x, y }: Spot): AirRoom | undefined =>
   rooms.find((room) => room.level === level && insidePolygon(room.points, { x, y }))
@@ -324,11 +342,48 @@ const airRoomsOf = ({ levels, links }: MissionJson): AirRoom[] => {
   return rooms
 }
 
+const PANEL_INSIDE = 0.3
+
+const panelOf = (rooms: AirRoom[], json: MissionJson['panels'][number]): Panel => {
+  const { level } = json
+  const opening = segmentOf(json)
+  const { a, b } = opening
+  const middle = lerp(a, b, 0.5)
+  const length = distance(a, b) || 1
+  const [dx, dy] = [(-(b.y - a.y) / length) * PANEL_INSIDE, ((b.x - a.x) / length) * PANEL_INSIDE]
+  const sides = [1, -1].map((side) => ({ level, x: middle.x + dx * side, y: middle.y + dy * side }))
+  const inside = sides.find((spot) => roomAt(rooms, spot)) ?? sides[0]!
+  return { level, opening, inside, compartment: roomAt(rooms, inside)?.compartment ?? -1 }
+}
+
 // Null in the vacuum, and everywhere in a mission which has none.
 export const compartmentAt = ({ airRooms }: Mission, spot: Spot): number | null =>
   airRooms ? (roomAt(airRooms, spot)?.compartment ?? null) : null
 
-export const isInVacuum = ({ airRooms }: Mission, spot: Spot): boolean => !!airRooms && !roomAt(airRooms, spot)
+export const isInVacuum = (mission: Mission, spot: Spot): boolean => !!mission.airRooms && compartmentAt(mission, spot) === null
+
+// Whether nothing airtight stands between two spots: always in a mission without vacuum.
+export const sameSide = (mission: Mission, a: Spot, b: Spot): boolean => compartmentAt(mission, a) === compartmentAt(mission, b)
+
+// Whether someone going from stop to stop has to go out.
+export const needsSuit = (mission: Pick<Mission, 'airRooms' | 'links'>, stops: Spot[]): boolean => {
+  const { airRooms, links } = mission
+  if (!airRooms) return false
+  const at = (spot: Spot) => roomAt(airRooms, spot)?.compartment ?? null
+  const compartments = stops.map(at)
+  if (compartments.includes(null)) return true
+  const reached = new Set(compartments.slice(0, 1))
+  // A set also goes through what is added to it on the way.
+  for (const compartment of reached) {
+    for (const { kind, from, to } of links) {
+      if (kind !== 'airlock') continue
+      const [a, b] = [at(from), at(to)]
+      if (a === compartment && b !== null) reached.add(b)
+      if (b === compartment && a !== null) reached.add(a)
+    }
+  }
+  return !compartments.every((each) => reached.has(each))
+}
 
 // Whether a noise made at a spot can be heard at another, however far.
 export const carries = (mission: Mission, from: Spot, to: Spot): boolean => {
@@ -346,6 +401,7 @@ export const compile = (json: MissionJson): Mission => {
   const ceilings = levels
     .filter(({ rooms }) => rooms.length)
     .map(({ base, rooms }) => ({ z: base + LEVEL_HEIGHT, polygons: rooms.map(({ points }) => points) }))
+  const airRooms = json.airless ? airRoomsOf(json) : null
   return {
     id: json.id,
     era: json.era,
@@ -365,9 +421,10 @@ export const compile = (json: MissionJson): Mission => {
     drones: json.drones,
     vehicles: json.vehicles,
     alarms: json.alarms,
-    airRooms: json.airless ? airRoomsOf(json) : null,
+    airRooms,
     airSupply: json.air ?? VACUUM.supply,
     airStations: json.airStations,
+    panels: json.panels.map((panel) => panelOf(airRooms ?? [], panel)),
     reinforcements: json.reinforcements,
     objectives: json.objectives,
     restricted: json.restricted.map(zoneOf),

@@ -53,7 +53,7 @@ interface Snapshot {
   guards: Map<number, HeardGuard>
   specialists: Map<SpecialistKind, HeardSpecialist>
   traps: number
-  charges: Map<number, number>
+  charges: Map<string, number>
   grenades: number
   cuts: number
   disabled: number
@@ -64,6 +64,8 @@ interface Snapshot {
 const placeOf = ({ x, y, z }: Place): Place => ({ x, y, z })
 
 const disabledIn = ({ unlocked, deadAlarms }: World) => unlocked.length + deadAlarms.length
+
+const chargeKey = ({ objective, panel }: World['charges'][number]) => `${objective}-${panel}`
 
 const snapshotOf = (world: World, before: Snapshot | null): Snapshot => ({
   time: world.time,
@@ -81,7 +83,7 @@ const snapshotOf = (world: World, before: Snapshot | null): Snapshot => ({
     }),
   ),
   traps: world.traps.length,
-  charges: new Map(world.charges.map(({ objective, left }) => [objective, left])),
+  charges: new Map(world.charges.map((charge) => [chargeKey(charge), charge.left])),
   grenades: world.grenades.length,
   cuts: world.cuts.length,
   disabled: disabledIn(world),
@@ -216,7 +218,7 @@ const deviceCues = (world: World, before: Snapshot): Cue[] => {
   if (world.traps.length > before.traps) cues.push(sound('trap-set', highOf(world.traps.at(-1)!)))
   if (flying && world.grenades.length > before.grenades) cues.push(sound('throw', flying.from))
   for (const charge of world.charges) {
-    const left = before.charges.get(charge.objective)
+    const left = before.charges.get(chargeKey(charge))
     if (left === undefined) cues.push(sound('charge-set', highOf(charge)))
     else if (Math.floor(left) !== Math.floor(charge.left)) cues.push(sound('beep', highOf(charge)))
   }

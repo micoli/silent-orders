@@ -14,6 +14,7 @@ const targetSchema = z.union([
   z.strictObject({ alarm: z.number().int().min(0) }),
   z.strictObject({ lock: z.number().int().min(0) }),
   z.strictObject({ station: z.number().int().min(0) }),
+  z.strictObject({ panel: z.number().int().min(0) }),
   z.strictObject({ at: spot }),
 ])
 export type Target = z.infer<typeof targetSchema>

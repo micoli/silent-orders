@@ -62,6 +62,9 @@ const level = z.strictObject({
     .default([]),
 })
 
+// A part of a hull, between a compartment and the vacuum, that a charge blows open.
+const panel = z.strictObject({ level: z.number().int().min(0), from: pair, to: pair })
+
 const goal = { name: text, optional: z.boolean().default(false) }
 
 const objective = z.discriminatedUnion('kind', [
@@ -138,6 +141,7 @@ export const missionSchema = z.strictObject({
     .default([]),
   alarms: z.array(spot).default([]),
   airStations: z.array(spot).default([]),
+  panels: z.array(panel).default([]),
   // On top of the extraction, always required.
   objectives: z.array(objective).default([]),
   // Where only an officer's uniform is allowed.

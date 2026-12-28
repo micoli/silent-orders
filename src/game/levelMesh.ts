@@ -1,6 +1,6 @@
 import * as THREE from 'three'
 import { distance, type Point, withoutConvex } from '../shared/geometry/polygon'
-import type { Segment } from '../shared/geometry/segment'
+import { distanceToSegment, lerp, type Segment } from '../shared/geometry/segment'
 import { LEVEL_HEIGHT, type Level, type Link, type Mission, pointsOf, STAIRS_HALF, WALL_HALF } from '../shared/mission/compile'
 import type { SurfaceKind } from '../shared/mission/schema'
 import { inEra } from './eras'
@@ -21,6 +21,8 @@ const COLOURS = {
   restricted: 0xc8402e,
   ivy: 0x3f7a45,
   ivyLight: 0x5d9a55,
+  panel: 0xd9822b,
+  debris: 0x2b2622,
 }
 const SLAB = 0.16
 // Walls of the level in view are cut low, so that they hide nobody behind them.
@@ -209,13 +211,34 @@ const doorsOf = (mission: Mission, { index, barriers }: Level) =>
       ),
     )
 
-// What changes during a mission: fences are cut and doors unlocked.
+// A plate over the wall while whole, debris on the ground once blown.
+const panelsOf = (mission: Mission, { index, barriers }: Level) =>
+  mission.panels
+    .filter(({ level }) => level === index)
+    .map(({ opening }) => {
+      const middle = lerp(opening.a, opening.b, 0.5)
+      const isWhole = barriers.some((barrier) => barrier.kind === 'wall' && distanceToSegment(barrier, middle) < 0.05)
+      if (!isWhole) return { top: 0.08, mesh: boxAlong(opening, 0.08, 0.35, COLOURS.debris) }
+      return { top: LEVEL_HEIGHT, mesh: boxAlong(opening, LEVEL_HEIGHT, WALL_HALF + 0.03, COLOURS.panel) }
+    })
+
+// What changes during a mission: fences are cut, doors unlocked and panels blown.
 const openablesOf = (mission: Mission, level: Level) => {
   const { barriers } = level
   const group = new THREE.Group()
+  const walls = [
+    ...barriers
+      .filter(({ kind }) => kind === 'wall')
+      .map((wall) => ({ top: wall.top, mesh: boxAlong(wall, wall.top, WALL_HALF, COLOURS.wall) })),
+    ...panelsOf(mission, level),
+  ]
   for (const door of doorsOf(mission, level)) group.add(door)
   for (const barrier of barriers) if (barrier.kind === 'fence') group.add(fenceAlong(barrier))
-  return group
+  for (const { mesh } of walls) group.add(mesh)
+  group.traverse((object) => {
+    object.userData.casts = object.castShadow
+  })
+  return { group, walls }
 }
 
 export interface LevelMesh {
@@ -261,12 +284,8 @@ export const createLevelMesh = (level: Level, mission: Mission): LevelMesh => {
   }
   for (const zone of mission.restricted) if (zone.level === level.index) group.add(outline(zone.points, COLOURS.restricted))
 
-  const walls = level.barriers
-    .filter(({ kind }) => kind === 'wall')
-    .map((wall) => ({ top: wall.top, mesh: boxAlong(wall, wall.top, WALL_HALF, COLOURS.wall) }))
-  for (const { mesh } of walls) group.add(mesh)
   let openables = openablesOf(mission, level)
-  group.add(openables)
+  group.add(openables.group)
   for (const link of mission.links) {
     if (link.from.level === level.index) group.add(LINK_MESHES[link.kind](link))
   }
@@ -286,14 +305,14 @@ export const createLevelMesh = (level: Level, mission: Mission): LevelMesh => {
   return {
     group,
     refence: (cut) => {
-      group.remove(openables)
+      group.remove(openables.group)
       openables = openablesOf(mission, cut)
-      group.add(openables)
+      group.add(openables.group)
     },
     view: (viewed) => {
       opacity = level.index > viewed ? 0.16 : 1
       fade(group, opacity)
-      for (const { top, mesh } of walls) {
+      for (const { top, mesh } of openables.walls) {
         // Just short of the floor above, which would otherwise show their tops.
         const height = level.index < viewed ? top - 0.02 : Math.min(top, CUT_HEIGHT)
         mesh.scale.y = height

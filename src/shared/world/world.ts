@@ -1,9 +1,21 @@
 import { distance, insidePolygon } from '../geometry/polygon'
-import { type Cut, carries, isInVacuum, type Link, type Mission, pointsOf, withCut, withUnlocked } from '../mission/compile'
+import {
+  type Cut,
+  carries,
+  compartmentAt,
+  isInVacuum,
+  type Link,
+  type Mission,
+  needsSuit,
+  pointsOf,
+  withBreach,
+  withCut,
+  withUnlocked,
+} from '../mission/compile'
 import type { SpecialistKind, Spot } from '../mission/schema'
 import { groundNear, isInWater, nearestFree } from '../space/path'
 import { canSee, type Eye } from '../space/sight'
-import { advance, type Body, halt, heightOf, inAirlock, isTaken, near, sendTo, spotOf } from './body'
+import { advance, approach, type Body, halt, heightOf, inAirlock, isTaken, near, sendTo, spotOf } from './body'
 import type { Ability, Command } from './commands'
 import { type Guard, guardsOf, newGuard } from './guard'
 import { hear, hearSteps, startSearch, stepGuard } from './guardMind'
@@ -90,8 +102,16 @@ export interface Grenade {
   left: number
 }
 
+// Set on the target of an objective or on a hull panel.
 export interface Charge extends Spot {
-  objective: number
+  objective?: number
+  panel?: number
+  left: number
+}
+
+// A guard without a suit whose compartment was breached.
+export interface Doomed {
+  guard: number
   left: number
 }
 
@@ -136,6 +156,9 @@ const newState = (mission: Mission, seed: number) => ({
   // By their place among the locks of the mission.
   unlocked: [] as number[],
   deadAlarms: [] as DeadAlarm[],
+  // By their place among the panels of the mission.
+  breaches: [] as number[],
+  doomed: [] as Doomed[],
   traps: [] as Spot[],
   charges: [] as Charge[],
   grenades: [] as Grenade[],
@@ -176,6 +199,8 @@ export class World {
   cuts!: Cut[]
   unlocked!: number[]
   deadAlarms!: DeadAlarm[]
+  breaches!: number[]
+  doomed!: Doomed[]
   traps!: Spot[]
   charges!: Charge[]
   grenades!: Grenade[]
@@ -200,7 +225,7 @@ export class World {
   private footstep!: number
 
   constructor(
-    // Replaced when a fence is cut or a door unlocked.
+    // Replaced when a fence is cut, a door unlocked or a panel blown.
     public mission: Mission,
     seed = 1,
     saved?: WorldState,
@@ -212,7 +237,7 @@ export class World {
     this.look()
   }
 
-  // `mission` as compiled, without the fences cut and the doors unlocked since.
+  // `mission` as compiled, without the fences cut, the doors unlocked and the panels blown since.
   static restore(mission: Mission, saved: WorldState): World {
     return new World(mission, 0, structuredClone(saved))
   }
@@ -225,11 +250,14 @@ export class World {
     this.plan = state.plan ? { ...emptyPlan(), ...state.plan } : planFromPrepared(prepared)
     this.unlocked = state.unlocked ?? []
     this.deadAlarms = state.deadAlarms ?? []
+    this.breaches = state.breaches ?? []
+    this.doomed = state.doomed ?? []
     this.finds = state.finds ?? []
     for (const who of this.specialists) {
       const given = this.original.team.find(({ specialist }) => specialist === who.kind)?.supplies
       const supply = who.supply ?? this.original.airSupply
-      Object.assign(who, { wet: who.wet ?? false, air: who.air ?? AIR.seconds, supply, loot: lootOf(who.kind, given) })
+      const suitlessUniform = who.suitlessUniform ?? false
+      Object.assign(who, { wet: who.wet ?? false, air: who.air ?? AIR.seconds, supply, suitlessUniform, loot: lootOf(who.kind, given) })
     }
     this.vehicles = state.vehicles ?? []
     this.guards = state.guards.map((guard) => ({
@@ -240,18 +268,20 @@ export class World {
       cryIn: guard.cryIn ?? 0,
       untying: guard.untying ?? 0,
       machine: guard.machine ?? false,
+      suit: guard.suit ?? (guard.reinforcement ? !!this.original.airRooms : needsSuit(this.original, guard.patrol ?? [])),
       sweep: guard.sweep ?? 0,
       ride: guard.ride ?? null,
     }))
     this.sightings.clear()
     // Older saves do not tell when guards were seen.
     for (const [id, sighting] of sightings) this.sightings.set(id, { ...sighting, since: sighting.since ?? state.time })
-    if (this.openings !== openings) this.mission = this.unlocked.reduce(withUnlocked, this.cuts.reduce(withCut, this.original))
+    if (this.openings === openings) return
+    this.mission = this.breaches.reduce(withBreach, this.unlocked.reduce(withUnlocked, this.cuts.reduce(withCut, this.original)))
   }
 
   // Tells apart two states of the map.
   private get openings(): string {
-    return JSON.stringify([this.cuts ?? [], this.unlocked ?? []])
+    return JSON.stringify([this.cuts ?? [], this.unlocked ?? [], this.breaches ?? []])
   }
 
   save(): WorldState {
@@ -536,7 +566,7 @@ export class World {
     }
   }
 
-  ringAlarm(guard: Guard): void {
+  ringAlarm({ focus }: Pick<Guard, 'focus'>): void {
     this.alarms++
     this.alarmLeft = ALARM_SECONDS
     const { reinforcements } = this.mission
@@ -544,8 +574,9 @@ export class World {
     for (let i = 0; i < reinforcements.count; i++) {
       const called = newGuard(this.nextGuard++, 'patroller', [{ ...reinforcements.entry, wait: 0 }])
       called.reinforcement = true
+      called.suit = !!this.mission.airRooms
       this.guards.push(called)
-      startSearch(this, called, guard.focus)
+      startSearch(this, called, focus)
     }
   }
 
@@ -722,13 +753,61 @@ export class World {
       if (grenade.left <= 0) this.explode(grenade.to, GRENADE, true)
     }
     this.grenades = this.grenades.filter(({ left }) => left > 0)
+    // Before the charges, so that whoever one of them dooms gets all of their time.
+    this.stepDoomed(seconds)
     for (const charge of this.charges) {
       charge.left -= seconds
       if (charge.left > 0) continue
-      this.done[charge.objective] = true
+      if (charge.panel !== undefined) {
+        this.breach(charge.panel)
+        continue
+      }
+      this.done[charge.objective!] = true
       this.explode(charge, CHARGE, false)
     }
     this.charges = this.charges.filter(({ left }) => left > 0)
+  }
+
+  private stepDoomed(seconds: number): void {
+    for (const doomed of this.doomed) {
+      doomed.left -= seconds
+      if (doomed.left > 0) continue
+      const guard = this.guards.find(({ id }) => id === doomed.guard)
+      if (guard && guard.condition !== 'dead') this.fell(guard, 'dead')
+    }
+    this.doomed = this.doomed.filter(({ left }) => left > 0)
+  }
+
+  // Blows a panel open: its compartment, if it still has air, loses it for good.
+  private breach(panel: number): void {
+    const { inside, compartment } = this.mission.panels[panel]!
+    // Heard while there is still air to carry it.
+    this.explode(inside, CHARGE, false)
+    const isLost = (spot: Spot) => compartmentAt(this.mission, spot) === compartment
+    const hadAir = isLost(inside)
+    const isAlarmed = hadAir && this.mission.alarms.some((at, i) => isLost(at) && !this.deadAlarms.some(({ alarm }) => alarm === i))
+    const exposed = this.guards.filter(
+      // Whoever is in an airlock counts for the side they are heading to.
+      (guard) => !guard.machine && !guard.suit && guard.condition !== 'dead' && isLost(inAirlock(guard) ? guard.legs[0]!.to : guard),
+    )
+    if (hadAir) this.doomed.push(...exposed.map(({ id }) => ({ guard: id, left: VACUUM.venting })))
+    this.breaches.push(panel)
+    this.mission = withBreach(this.mission, panel)
+    this.turnBack()
+    if (isAlarmed) this.ringAlarm({ focus: inside })
+  }
+
+  // A way planned while there was air may now lead someone without a suit out.
+  private turnBack(): void {
+    for (const guard of this.guards) {
+      if (guard.machine || guard.suit || !guard.legs.length) continue
+      const goal = guard.legs.at(-1)!.to
+      halt(guard)
+      if (sendTo(this.mission, guard, goal, { suit: false })) continue
+      // Or they would ring from the airlock an alarm they can no longer reach.
+      guard.errand = null
+      approach(this.mission, guard, goal)
+    }
   }
 
   private explode(at: Spot, { radius, damage }: { radius: number; damage: number }, sheltered: boolean): void {

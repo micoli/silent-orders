@@ -2,7 +2,7 @@ import { language } from '../i18n/texts'
 import { countStarted, countWon } from '../monitoring/missionMetrics'
 import { angleGap } from '../shared/geometry/angle'
 import { distance, type Point } from '../shared/geometry/polygon'
-import { compile, type Mission } from '../shared/mission/compile'
+import { compile, type Mission, sameSide } from '../shared/mission/compile'
 import { withoutIntonation } from '../shared/mission/intonation'
 import type { MissionJson, SpecialistKind, Spot } from '../shared/mission/schema'
 import { spreadAround } from '../shared/space/spread'
@@ -639,7 +639,8 @@ export class Play {
   private isOffered(ability: Ability): boolean {
     const candidates = this.candidatesFor(ability)
     if (ability !== 'refill' || this.planning) return candidates.length > 0
-    return candidates.some((station) => near(this.standing, station, ABILITIES.refill.reach))
+    const { mission } = this.world
+    return candidates.some((at) => near(this.standing, at, ABILITIES.refill.reach) && sameSide(mission, this.standing, at))
   }
 
   private reply(situation: Situation): void {

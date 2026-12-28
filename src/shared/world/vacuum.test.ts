@@ -59,6 +59,8 @@ describe('noise in a mission with a vacuum', () => {
   it('leaves a shot fired outside unheard', () => {
     const marksman = { specialist: 'marksman', start: at(2, 15) }
     const world = worldOf({ ...base, team: [marksman, team([2, 2])[1]!], guards: [sentry(8, 15, 0), sentry(11, 9, 0)] })
+    // Killed at once, or they would call the other by radio.
+    world.guards[0]!.health = 50
     world.step(TICK_SECONDS)
     expect(world.order('marksman', { do: 'shoot', target: { guard: 0 } })).toBe(true)
     run(world, 2, () => world.shots.length > 0)

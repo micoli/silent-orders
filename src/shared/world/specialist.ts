@@ -52,6 +52,8 @@ export interface Specialist extends Body {
   // What they find on a body, null when the mission leaves nothing for them.
   loot: Loot | null
   uniform: Uniform | null
+  // Whether it was taken from a guard without a suit, and so fools nobody in the vacuum.
+  suitlessUniform: boolean
   // From 0 to 1, how close an officer is to seeing through the uniform.
   exposure: number
   // Seconds during which their weapon still shows.
@@ -78,6 +80,7 @@ export const newSpecialist = (kind: SpecialistKind, start: Spot, supplies: Suppl
   supplies: { ...SUPPLIES, ...supplies },
   loot: lootOf(kind, supplies),
   uniform: null,
+  suitlessUniform: false,
   exposure: 0,
   armedFor: 0,
 })

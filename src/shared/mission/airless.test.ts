@@ -64,3 +64,58 @@ describe('the check of an airless mission', () => {
     ])
   })
 })
+
+describe('the check of hull panels', () => {
+  const sapper = [
+    { specialist: 'sapper', start: at(2, 2) },
+    { specialist: 'spy', start: at(2, 4) },
+  ]
+  const panel = { level: 0, from: [14, 4], to: [14, 6] }
+  const breached = (plan: object) => problems({ team: sapper, panels: [panel], ...plan })
+
+  it('accepts one on a hull', () => {
+    expect(breached({})).toEqual([])
+  })
+
+  it('refuses one which is not on a hull, or too narrow', () => {
+    const annex = { name: 'annex', shape: { x: 14, y: 2, width: 2, height: 6 } }
+    const off = { level: 0, from: [3, 2], to: [3, 4] }
+    const narrow = { level: 0, from: [14, 4], to: [14, 4.5] }
+    expect(breached({ levels: [{ rooms: [post, annex] }], panels: [panel, off, narrow] })).toEqual([
+      'The panel at 14, 4 of level 0 is not on a hull between a compartment and the vacuum',
+      'The panel at 3, 2 of level 0 is not on a hull between a compartment and the vacuum',
+      'The panel at 14, 4 of level 0 is narrower than a cell',
+    ])
+  })
+
+  it('refuses one out of reach, or with nothing on its other side', () => {
+    const up = { level: 1, from: [14, 4], to: [14, 6] }
+    const floor = { x: 6, y: 1, width: 10, height: 10 }
+    expect(breached({ levels: [{}, { floors: [floor], rooms: [post] }], links: [], panels: [up] })).toEqual(['Nobody can reach panel 1'])
+    expect(breached({ levels: [{}, { rooms: [post] }], links: [], panels: [up] })).toContain(
+      'The panel at 14, 4 of level 1 opens onto no floor',
+    )
+  })
+
+  it('refuses one without a sapper', () => {
+    expect(problems({ panels: [panel] })).toEqual(['Only a sapper can breach a panel, and there is none'])
+  })
+
+  it('refuses one where there is air everywhere, or in another era', () => {
+    expect(breached({ airless: false, links: [] })).toEqual(['Only an airless mission has hull panels'])
+    expect(breached({ era: '2020s', faction: undefined, airless: undefined, links: [] })).toEqual([
+      'Only a mission of 2350 has hull panels',
+    ])
+  })
+
+  it('refuses a patrol which a locked door sends through the vacuum', () => {
+    const annex = { name: 'annex', shape: { x: 14, y: 2, width: 2, height: 6 } }
+    const levels = [{ rooms: [post, annex], doors: [{ from: [14, 4], to: [14, 6], locked: true }] }]
+    const other = { kind: 'airlock', from: at(15, 7), to: at(15, 9) }
+    const patrol = [at(11, 5), at(15, 5)]
+    expect(problems({ levels, links: [airlock, other], guards: [{ kind: 'patroller', patrol }] })).toEqual([
+      'Guard 1 cannot walk from stop 1 to stop 2 without going into the vacuum',
+      'Guard 1 cannot walk from stop 2 to stop 1 without going into the vacuum',
+    ])
+  })
+})

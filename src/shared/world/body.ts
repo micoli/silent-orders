@@ -1,6 +1,6 @@
 import { angleTo } from '../geometry/angle'
 import { distance } from '../geometry/polygon'
-import { LEVEL_HEIGHT, type Link, type Mission } from '../mission/compile'
+import { isInVacuum, LEVEL_HEIGHT, type Link, type Mission } from '../mission/compile'
 import type { Spot } from '../mission/schema'
 import { findPath, type Leg, type Ways } from '../space/path'
 
@@ -56,6 +56,18 @@ export const sendTo = (mission: Mission, body: Body, goal: Spot, ways?: Ways): b
   const legs = findPath(mission, first[0]?.to ?? body, goal, ways)
   if (!legs.length) return false
   body.legs = [...first, ...legs]
+  return true
+}
+
+// The same for a guard: without a suit, they stop at the airlock that would take them out.
+export const approach = (mission: Mission, guard: Body & { suit: boolean }, goal: Spot): boolean => {
+  if (sendTo(mission, guard, goal, { suit: guard.suit })) return true
+  if (guard.suit || !mission.airRooms) return false
+  const first = climbing(guard)
+  const legs = findPath(mission, first[0]?.to ?? guard, goal)
+  const out = legs.findIndex(({ link }) => link?.kind === 'airlock' && isInVacuum(mission, link.to))
+  if (out < 0) return false
+  guard.legs = [...first, ...legs.slice(0, out)]
   return true
 }
 

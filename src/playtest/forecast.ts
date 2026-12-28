@@ -85,7 +85,7 @@ export class Forecast {
     const speakers = copy.specialists.filter(({ order }) => order?.do === 'talk')
     copy.specialists.splice(0, copy.specialists.length, ...speakers)
     this.start = world.time
-    this.charges = world.charges.map(({ objective }) => objective)
+    this.charges = world.charges.flatMap(({ objective }) => objective ?? [])
     for (let i = 0; i <= HORIZON / FRAME; i++) {
       this.frames.push(copy.guards.map(({ id, kind, level, x, y, z, facing, condition, state, machine, ride }) => ({ id, kind, level, x, y, z, facing, condition, state, machine, ride: ride && { ...ride } }))) // biome-ignore format: a copy
       for (let k = 0; k < TICKS; k++) copy.step(TICK_SECONDS)
@@ -101,7 +101,7 @@ export class Forecast {
       index > this.frames.length / 2 ||
       frame.length !== world.guards.length ||
       this.unlocked !== world.unlocked.length ||
-      world.charges.some(({ objective }) => !this.charges.includes(objective))
+      world.charges.some(({ objective }) => objective !== undefined && !this.charges.includes(objective))
     )
       return false
     return world.guards.every((guard, i) => {

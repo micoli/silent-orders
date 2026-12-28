@@ -1,11 +1,11 @@
 import { distance, insideAny, insidePolygon, polygonProblem } from '../geometry/polygon'
-import { distanceBetween, distanceToSegment, edgesOf, runsAlong, type Segment } from '../geometry/segment'
+import { distanceBetween, distanceToSegment, edgesOf, lerp, runsAlong, type Segment } from '../geometry/segment'
 import { findPath } from '../space/path'
 import { canSee } from '../space/sight'
 import { ARM_REACH, TAKE_REACH } from '../world/rules'
 import { chestAt, waysOf } from '../world/specialist'
 import { CATALOG } from './catalog'
-import { compartmentAt, compile, doorSides, fits, footprintOf, type Mission, pointsOf, segmentOf, WALL_HALF } from './compile'
+import { compartmentAt, compile, doorSides, fits, footprintOf, type Mission, needsSuit, pointsOf, segmentOf, WALL_HALF } from './compile'
 import {
   type LevelJson,
   MAX_GUARDS,
@@ -86,6 +86,7 @@ const problemsOfLevels = (json: MissionJson): string[] => {
     ...json.cameras.map((camera, i): [string, Spot] => [`Camera ${i + 1}`, camera]),
     ...json.alarms.map((alarm, i): [string, Spot] => [`Alarm ${i + 1}`, alarm]),
     ...json.airStations.map((station, i): [string, Spot] => [`Air station ${i + 1}`, station]),
+    ...json.panels.map((panel, i): [string, { level: number }] => [`Panel ${i + 1}`, panel]),
     ...(json.reinforcements ? [['The entry of the reinforcements', json.reinforcements.entry] as [string, Spot]] : []),
     ['The extraction', json.extraction],
     ...json.restricted.map((zone, i): [string, { level: number }] => [`Restricted zone ${i + 1}`, zone]),
@@ -104,6 +105,18 @@ const problemsOfLinks = (json: MissionJson): string[] =>
     if (kind === 'airlock') return to.level === from.level ? [] : [`Link ${i + 1} (${kind}) must stay on one level`]
     return to.level === from.level + 1 ? [] : [`Link ${i + 1} (${kind}) must go up by one level`]
   })
+
+const problemsOfPanelReach = (json: MissionJson, mission: Mission, someone: (spot: Spot, only: SpecialistKind) => boolean): string[] => {
+  if (!mission.panels.length) return []
+  if (!json.team.some(({ specialist }) => specialist === 'sapper')) return ['Only a sapper can breach a panel, and there is none']
+  return mission.panels.flatMap(({ level, opening }, i) => {
+    const isReached = Array.from({ length: mission.columns * mission.rows }, (_, node) => node)
+      .filter((node) => mission.levels[level]!.free[node])
+      .map((node) => ({ level, x: (node % mission.columns) / 2, y: Math.floor(node / mission.columns) / 2 }))
+      .some((spot) => distanceToSegment(opening, spot) <= ARM_REACH && someone(spot, 'sapper'))
+    return isReached ? [] : [`Nobody can reach panel ${i + 1}`]
+  })
+}
 
 const problemsOfReach = (json: MissionJson, mission: Mission): string[] => {
   const stands = ({ level, x, y }: Spot) => fits(mission.levels[level]!, { x, y })
@@ -129,6 +142,7 @@ const problemsOfReach = (json: MissionJson, mission: Mission): string[] => {
       .filter(({ to }) => !someone(to))
       .map(({ kind, to }) => `The ${kind} at ${to.x}, ${to.y} leads to a place nobody can reach`),
     ...mission.airStations.flatMap((station, i) => (someone(station) ? [] : [`Nobody can reach air station ${i + 1}`])),
+    ...problemsOfPanelReach(json, mission, someone),
     ...json.objectives.flatMap((objective, i) => {
       if (objective.kind === 'quiet') return []
       const only = objective.kind === 'destroy' ? 'sapper' : undefined
@@ -155,9 +169,12 @@ const problemsOfGuards = (json: MissionJson, mission: Mission): string[] => {
   const patrols = json.guards.flatMap(({ patrol }, i) => {
     const blocked = patrol.flatMap((stop, k) => (stands(stop) ? [] : [`Stop ${k + 1} of guard ${i + 1} is blocked`]))
     if (blocked.length || patrol.length < 2) return blocked
+    const suit = needsSuit(mission, patrol)
     return patrol.flatMap((stop, k) => {
       const next = (k + 1) % patrol.length
-      return findPath(mission, stop, patrol[next]!).length ? [] : [`Guard ${i + 1} cannot walk from stop ${k + 1} to stop ${next + 1}`]
+      if (findPath(mission, stop, patrol[next]!, { suit }).length) return []
+      const problem = `Guard ${i + 1} cannot walk from stop ${k + 1} to stop ${next + 1}`
+      return findPath(mission, stop, patrol[next]!).length ? [`${problem} without going into the vacuum`] : [problem]
     })
   })
   const alarms = json.alarms.flatMap((alarm, i) => (stands(alarm) ? [] : [`Alarm ${i + 1} is blocked`]))
@@ -171,7 +188,8 @@ const problemsOfGuards = (json: MissionJson, mission: Mission): string[] => {
   return [...patrols, ...alarms, ...(alarms.length ? [] : cutOff)]
 }
 
-const problemsOfAir = ({ levels, links }: MissionJson, mission: Mission): string[] => {
+const problemsOfAir = (json: MissionJson, mission: Mission): string[] => {
+  const { levels, links } = json
   const { airRooms } = mission
   if (!airRooms) return []
   const doors = levels.flatMap((each, level) =>
@@ -187,15 +205,31 @@ const problemsOfAir = ({ levels, links }: MissionJson, mission: Mission): string
     if (kind === 'airlock') return a === b ? [`${name} must join a compartment to the vacuum or to another one`] : []
     return (a === null) === (b === null) ? [] : [`${name} opens a room onto the vacuum: it takes an airlock`]
   })
-  return [...doors, ...passages]
+  return [...doors, ...passages, ...problemsOfPanels(json, mission)]
 }
 
-const problemsOfSpace = ({ era, airless, air, airStations, links }: MissionJson): string[] => {
-  if (era === '2350') return []
+const problemsOfPanels = ({ levels, panels }: MissionJson, mission: Mission): string[] =>
+  panels.flatMap((panel, i) => {
+    const { level, from } = panel
+    const name = `The panel at ${from.join(', ')} of level ${level}`
+    const opening = segmentOf(panel)
+    if (Math.hypot(opening.b.x - opening.a.x, opening.b.y - opening.a.y) < MIN_DOOR) return [`${name} is narrower than a cell`]
+    const walls = levels[level]!.rooms.flatMap(({ shape }) => edgesOf(pointsOf(shape)))
+    const isHull = doorSides(mission.airRooms!, level, opening).every(([a, b]) => !a !== !b)
+    if (!isHull || !runsAlong(walls, opening)) return [`${name} is not on a hull between a compartment and the vacuum`]
+    const { inside } = mission.panels[i]!
+    const middle = lerp(opening.a, opening.b, 0.5)
+    const outside = { x: 2 * middle.x - inside.x, y: 2 * middle.y - inside.y }
+    return insideAny(mission.levels[level]!.floors, outside) ? [] : [`${name} opens onto no floor`]
+  })
+
+const problemsOfSpace = ({ era, airless, air, airStations, panels, links }: MissionJson): string[] => {
+  if (era === '2350') return panels.length && !airless ? ['Only an airless mission has hull panels'] : []
   return [
     ...(airless ? ['Only a mission of 2350 can be airless'] : []),
     ...(air !== undefined ? ['Only a mission of 2350 has an air supply'] : []),
     ...(airStations.length ? ['Only a mission of 2350 has air stations'] : []),
+    ...(panels.length ? ['Only a mission of 2350 has hull panels'] : []),
     ...(links.some(({ kind }) => kind === 'airlock') ? ['Only a mission of 2350 has airlocks'] : []),
   ]
 }
