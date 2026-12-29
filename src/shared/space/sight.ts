@@ -1,6 +1,6 @@
 import { insideAny, type Point } from '../geometry/polygon'
 import { distanceToSegment, edgesOf, lerp, meetingAt } from '../geometry/segment'
-import { compartmentAt, isIndoors, LEVEL_HEIGHT, type Mission } from '../mission/compile'
+import { type Barrier, compartmentAt, isIndoors, LEVEL_HEIGHT, type Mission } from '../mission/compile'
 
 export interface Eye extends Point {
   // Height above the lowest level.
@@ -8,6 +8,26 @@ export interface Eye extends Point {
 }
 
 const EPSILON = 1e-6
+// Side, in cells, of the squares by which barriers are sorted.
+const TILE = 4
+
+// The barriers of a level which hide something, by the squares a ray spans. A level gets new barriers when they change.
+const sorted = new WeakMap<Barrier[], Map<number, Barrier[]>>()
+
+const hidingIn = (barriers: Barrier[], left: number, right: number, near: number, far: number): Barrier[] => {
+  const [west, east, north, south] = [left, right, near, far].map((value) => Math.floor(value / TILE))
+  const key = ((west! * 64 + east!) * 64 + north!) * 64 + south!
+  const areas = sorted.get(barriers) ?? new Map<number, Barrier[]>()
+  sorted.set(barriers, areas)
+  const known = areas.get(key)
+  if (known) return known
+  const [minX, maxX, minY, maxY] = [west! * TILE, (east! + 1) * TILE, north! * TILE, (south! + 1) * TILE]
+  const found = barriers.filter(
+    ({ a, b, top }) => top && Math.max(a.x, b.x) >= minX && Math.min(a.x, b.x) <= maxX && Math.max(a.y, b.y) >= minY && Math.min(a.y, b.y) <= maxY, // biome-ignore format: a condition
+  )
+  areas.set(key, found)
+  return found
+}
 
 const goesThroughSlab = ({ slabs }: Mission, from: Eye, to: Eye): boolean =>
   slabs.some(({ z, polygons }) => (from.z - z) * (to.z - z) < 0 && insideAny(polygons, lerp(from, to, (z - from.z) / (to.z - from.z))))
@@ -24,9 +44,9 @@ export const canSee = (mission: Mission, from: Eye, to: Eye, range = Number.POSI
   const [near, far] = [Math.min(from.y, to.y), Math.max(from.y, to.y)]
   for (const { base, barriers } of levels) {
     if (high < base) continue
-    for (const barrier of barriers) {
+    for (const barrier of hidingIn(barriers, left, right, near, far)) {
       const { a, b, top } = barrier
-      if (!top || low > base + top) continue
+      if (low > base + top) continue
       if ((a.x < left && b.x < left) || (a.x > right && b.x > right) || (a.y < near && b.y < near) || (a.y > far && b.y > far)) continue
       const t = meetingAt(ray, barrier)
       if (t === null || t < EPSILON || t > 1 - EPSILON) continue

@@ -60,6 +60,8 @@ const widened = (guard: Watcher): Pose['cone'] => {
   return { near, far, cosine: Math.cos(radians(degrees) / 2 + SPARE.angle) }
 }
 const EYE_GRID = 8
+// Side, in cells, of the squares by which the poses are sorted.
+const AREA = 4
 
 // The same whichever way it is taken.
 const airlockKey = ({ from, to }: Link): string =>
@@ -68,7 +70,8 @@ const airlockKey = ({ from, to }: Link): string =>
     .sort()
     .join()
 
-const openingsOf = ({ breaches, lockedAirlocks }: World): string => `${breaches.join()}/${lockedAirlocks.join()}`
+const openingsOf = ({ breaches, lockedAirlocks, events, guards }: World): string =>
+  `${breaches.join()}/${lockedAirlocks.join()}/${events.map(({ fired }) => fired).join()}/${guards.length}`
 // A click lands beside a spot, where a corner may no longer hide anyone.
 const AROUND = [[0, 0], [-0.25, -0.25], [0.25, -0.25], [-0.25, 0.25], [0.25, 0.25]] // biome-ignore format: offsets
 
@@ -86,6 +89,8 @@ export class Forecast {
   private readonly mission: Mission
   private readonly frames: Watcher[][] = []
   private readonly poses: Pose[]
+  // The poses which reach into a square, filled when first asked.
+  private readonly areas = new Map<number, Pose[]>()
   private readonly start: number
   private readonly charges: number[]
   private readonly unlocked: number
@@ -102,8 +107,12 @@ export class Forecast {
     private readonly caution: number,
   ) {
     const copy = World.restore(original, world.save())
+    // Nobody foresees an event: in the forecast, what has not happened never does.
+    for (const event of copy.events) if (!event.fired) Object.assign(event, { warned: Number.MAX_VALUE })
     // A cut fence hid nothing, a door did.
-    this.mission = world.unlocked.length || world.breaches.length || world.lockedAirlocks.length ? world.mission : original
+    const isChanged =
+      world.unlocked.length || world.breaches.length || world.lockedAirlocks.length || world.events.some(({ fired }) => fired)
+    this.mission = isChanged ? world.mission : original
     this.unlocked = world.unlocked.length
     this.openings = openingsOf(world)
     this.panels = world.charges.flatMap(({ panel }) => panel ?? [])
@@ -233,11 +242,27 @@ export class Forecast {
     return shares
   }
 
+  // Those which can reach a spot, so that the others are not looked at each time.
+  private posesAround({ x, y }: Spot): Pose[] {
+    const [column, row] = [Math.floor(x / AREA), Math.floor(y / AREA)]
+    const key = row * 1024 + column
+    const known = this.areas.get(key)
+    if (known) return known
+    const around = this.poses.filter(({ guard, cone }) => {
+      const reach = Math.max(cone.near, cone.far, OFFICER_EXPOSES.reach) + SPARE.cells
+      const dx = Math.max(column * AREA - guard.x, 0, guard.x - (column + 1) * AREA)
+      const dy = Math.max(row * AREA - guard.y, 0, guard.y - (row + 1) * AREA)
+      return dx * dx + dy * dy <= reach * reach
+    })
+    this.areas.set(key, around)
+    return around
+  }
+
   // `key` names the spot and the posture, to look only once from each place.
   private posesNoticing(spot: Spot & { z: number }, look: Look, key?: number): Pose[] {
     const disguised = look.uniform !== null && (look.uniform === 'officer' || !this.isRestricted(spot))
     const chest = { x: spot.x, y: spot.y, z: spot.z + (look.crawling ? CHEST.crawling : CHEST.standing) }
-    return this.poses.filter(({ guard, ahead, cone, sight }) => {
+    return this.posesAround(spot).filter(({ guard, ahead, cone, sight }) => {
       if (disguised && guard.kind !== 'officer') return false
       const reach = (disguised ? OFFICER_EXPOSES.reach : look.crawling ? cone.near : cone.far) + SPARE.cells
       const [dx, dy] = [spot.x - guard.x, spot.y - guard.y]
