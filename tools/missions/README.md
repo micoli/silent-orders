@@ -21,6 +21,28 @@ For a new mission: write its definition, `make --fast` until it wins, make, rank
 
 A training ground, such as `practice-quarry`, has `"order": 0` in [stats.json](stats.json): `missions:rank` gives it rank 0, keeps its `par`, and counts the other missions from 1. Set both by hand before the first ranking. Its demonstration is written by hand in [src/game/lessons](../../src/game/lessons), with each order at the step of the world it is given, and listed in [lesson.ts](../../src/game/lesson.ts).
 
+## On GitHub
+
+The [Missions workflow](../../.github/workflows/missions.yml) runs `make`, `playtest` or `tune` on GitHub, one job a mission, all at once. It reads what is pushed on the branch, and commits nothing. GitHub only starts it once the workflow file is on `main`.
+
+```sh
+gh workflow run missions.yml --ref my-branch -f command=make -f missions="bank museum"
+gh run list --workflow=missions.yml
+gh run watch <run-id>
+```
+
+Each job leaves an artifact, even when the mission is lost: a patch of the files it changed, and `.playtest`. A job stops after 5 h 30. Download them out of the repository, then apply the patches one after the other, from its root, with nothing uncommitted in the files they change:
+
+```sh
+gh run download <run-id> --dir /tmp/missions-run
+for patch in $(find /tmp/missions-run -name '*.patch' | sort); do git apply --3way --allow-empty "$patch" || break; done
+mkdir -p .playtest && find /tmp/missions-run -path '*/.playtest/*.json' -exec cp {} .playtest/ \;
+```
+
+`--3way` stages what it applies, and merges the changes that the missions make to [stats.json](stats.json). It leaves a conflict there for two missions that had no stats yet, as both are added at its end: keep both entries, then `git add` the file and apply the patches that are left. Two runs of the same mission can conflict too: apply only one of them. Then `npm run missions:rank` and `npm test`.
+
+A game gives up after a time of computing: on a runner slower than your computer, one that wins here may be lost there.
+
 ## When a mission is lost
 
 `playtest` and `missions:make` tell why, and write the details of each game in `.playtest/bank.json`, which is not committed. The [diagnosis](../../src/playtest/diagnosis.ts) is worked out from the calm patrols and the most direct way to the step that failed: which parts of it are watched, by which guards and how much of the time, and the longest time nobody looks. Guards, vehicles, cameras and drones are numbered from 0, each in their own list, as in the definition: `camera 1`. The player may have tried other ways, which it does not tell. A game lost for air says so, with the air that was left and how far the nearest was.

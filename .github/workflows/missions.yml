@@ -1,0 +1,93 @@
+name: Missions
+
+on:
+  workflow_dispatch:
+    inputs:
+      command:
+        description: What to run on each mission
+        type: choice
+        options: [make, playtest, tune]
+        default: make
+      missions:
+        description: Mission ids, separated by spaces
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  ids:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      matrix: ${{ steps.ids.outputs.matrix }}
+    steps:
+      - id: ids
+        env:
+          MISSIONS: ${{ inputs.missions }}
+          LC_ALL: C
+        run: |
+          set -f
+          ids=()
+          for id in $MISSIONS; do
+            # A leading hyphen would be read as an option by the scripts.
+            if [[ ! $id =~ ^[a-z0-9-]+$ || $id == -* ]]; then
+              echo '::error::A mission id holds lowercase letters, digits and hyphens, and does not start with a hyphen'
+              exit 1
+            fi
+            ids+=("$id")
+          done
+          if (( ${#ids[@]} == 0 )); then
+            echo '::error::Name at least one mission'
+            exit 1
+          fi
+          echo "matrix=$(printf '%s\n' "${ids[@]}" | jq -Rnc '[inputs] | unique')" >> "$GITHUB_OUTPUT"
+
+  mission:
+    needs: ids
+    name: ${{ inputs.command }} ${{ matrix.mission }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        mission: ${{ fromJSON(needs.ids.outputs.matrix) }}
+    env:
+      MISSION: ${{ matrix.mission }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      # Shorter than the job's, to leave time to keep what was done.
+      - timeout-minutes: 330
+        env:
+          COMMAND: ${{ inputs.command }}
+          # One for each processor of the runner.
+          WORKERS: 4
+        run: |
+          case $COMMAND in
+            make) script=missions:make ;;
+            playtest) script=playtest ;;
+            tune) script=missions:tune ;;
+            *) exit 1 ;;
+          esac
+          npm run "$script" -- "$MISSION"
+      - if: always()
+        run: |
+          result="$RUNNER_TEMP/result"
+          mkdir -p "$result"
+          git add --all
+          git diff --cached --binary --full-index > "$result/$MISSION.patch"
+          if [ -d .playtest ]; then cp -R .playtest "$result/"; fi
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: mission-${{ matrix.mission }}
+          path: ${{ runner.temp }}/result
+          include-hidden-files: true
