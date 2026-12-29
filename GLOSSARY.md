@@ -61,6 +61,14 @@ _Avoid_: CCTV
 A machine which flies along a patrol, over walls and fences.
 _Avoid_: UAV
 
+**Ward**:
+Someone who is neither specialist nor guard, whom the team must take somewhere safe, such as an ambassador, a banker or a hostage. A ward may start free, tied or locked in, and goes with the specialist who has taken them in charge, their escort.
+_Avoid_: Civilian, VIP, hostage (as the general term), NPC
+
+**Ward group**:
+One to ten wards taken in charge together, who follow in file and never split.
+_Avoid_: Crowd, party
+
 ### Specialists
 
 **Infiltrator**:
@@ -110,7 +118,7 @@ One of the two or three discrete heights of a map, linked to the others by ladde
 _Avoid_: Floor, storey, layer
 
 **Objective**:
-A goal the team must reach to win a mission: take an item, destroy a target, reach a zone or extract the team. A secondary objective is optional.
+A goal the team must reach to win a mission: take an item, destroy a target, reach a zone, escort wards to a zone or extract the team. A secondary objective is optional.
 _Avoid_: Task, quest
 
 **Extraction**:
