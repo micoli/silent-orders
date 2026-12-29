@@ -34,7 +34,14 @@ export const LessonScreen = ({ json, onPlay, onQuit }: Props) => {
       <StageCanvas key={round} play={play} />
       <div className={`hud showing ${summary ? 'resting' : ''}`} inert>
         <div className="hud-top">
-          <Status alarm={state.alarm} sealed={state.sealed} objectives={state.objectives} goals={json.objectives} />
+          <Status
+            alarm={state.alarm}
+            sealed={state.sealed}
+            objectives={state.objectives}
+            goals={json.objectives}
+            radio={state.radio}
+            events={json.events}
+          />
         </div>
         <div className="hud-bottom">
           <TeamBar play={play} era={json.era} faction={json.faction} team={state.team} selection={state.selection} />

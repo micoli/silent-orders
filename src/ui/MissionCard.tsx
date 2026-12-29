@@ -1,6 +1,6 @@
 import { medalsWon } from '../game/medalBox'
 import { language, texts } from '../i18n/texts'
-import { numberInEra } from '../shared/mission/missions'
+import { numberInEra, variantOf } from '../shared/mission/missions'
 import type { MissionJson } from '../shared/mission/schema'
 import { Danger } from './Danger'
 import { Medals } from './Medals'
@@ -18,6 +18,7 @@ export const MissionCard = ({ mission, chosen, onChoose }: Props) => {
   return (
     <button className={`mission ${chosen ? 'on' : ''}`} aria-pressed={chosen} onClick={onChoose}>
       <ReconMap mission={mission} />
+      {variantOf(mission.id) && <span className="evolved-mark">{texts.evolved}</span>}
       <span className="caption">
         <strong>{mission.name[language]}</strong>
         <small>

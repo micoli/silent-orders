@@ -154,21 +154,36 @@ class Player {
       if (!('go' in step) && steps[i + 1]?.who !== step.who) this.takeCover(step.who)
     })
     this.step = steps.length
-    const { level, points } = this.mission.extraction
-    const towards = { level, x: (points[0]!.x + points[2]!.x) / 2, y: (points[0]!.y + points[2]!.y) / 2 }
-    const arrived = (who: Specialist) => who.level === level && insidePolygon(points, who)
-    const leave: Phase = {
-      towards,
-      finish: (spot, from, to) =>
-        spot.level === level && to >= from + REST && [[0.4, 0], [-0.4, 0], [0, 0.4], [0, -0.4]].every(([dx, dy]) => insidePolygon(points, { x: spot.x + dx!, y: spot.y + dy! })) ? from : null, // biome-ignore format: a condition
-    }
     while (this.world.outcome === 'playing') {
+      const { extraction } = this.world.mission
+      const { level, points } = extraction
+      const arrived = (who: Specialist) => who.level === level && insidePolygon(points, who)
       const next = this.world.specialists.find((who) => !arrived(who))
-      if (next) this.walk(next.kind, [leave], () => arrived(next))
+      if (next) this.walk(next.kind, [this.leaving()], () => arrived(next) || this.world.mission.extraction !== extraction)
       else this.pass(1)
       const down = this.world.specialists.find(({ condition }) => condition !== 'up')
       if (down) throw new GivenUp('is down', down.kind)
       if (this.world.time > LIMIT) throw new GivenUp('the extraction stays closed')
+    }
+  }
+
+  private leaving(): Phase {
+    const { level, points } = this.world.mission.extraction
+    const towards = { level, x: (points[0]!.x + points[2]!.x) / 2, y: (points[0]!.y + points[2]!.y) / 2 }
+    return {
+      towards,
+      finish: (spot, from, to) =>
+        spot.level === level && to >= from + REST && [[0.4, 0], [-0.4, 0], [0, 0.4], [0, -0.4]].every(([dx, dy]) => insidePolygon(points, { x: spot.x + dx!, y: spot.y + dy! })) ? from : null, // biome-ignore format: a condition
+    }
+  }
+
+  // Waits, out of sight, for an event to reveal what comes next.
+  private await(objective: number): void {
+    const started = this.world.time
+    while (!this.world.isShown(objective)) {
+      if (this.world.outcome !== 'playing' || this.world.time > started + LIMIT / 8) throw new GivenUp('it is never revealed')
+      for (const { kind } of this.world.specialists) this.hide(kind, 6)
+      this.pass(0.5)
     }
   }
 
@@ -191,6 +206,7 @@ class Player {
       return this.act(who, 'cut', { at }, [{ ...phase, opens: withCut(this.world.mission, cut) }, this.resting()], () => this.world.cuts.length > before) // biome-ignore format: a call
     }
     if ('take' in step) {
+      this.await(step.take)
       const objective = this.mission.objectives[step.take]!
       if (objective.kind !== 'take') throw new GivenUp('nothing to take')
       const { at } = objective
@@ -198,6 +214,7 @@ class Player {
       return this.act(who, 'take', { objective: step.take }, [phase, this.resting()], () => this.world.done[step.take]!)
     }
     if ('charge' in step) {
+      this.await(step.charge)
       const objective = this.mission.objectives[step.charge]!
       if (objective.kind !== 'destroy') throw new GivenUp('nothing to destroy')
       const { target } = objective

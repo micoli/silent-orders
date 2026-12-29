@@ -363,7 +363,12 @@ export const createLevelMesh = (level: Level, mission: Mission): LevelMesh => {
   for (const { points, floor } of level.rooms) {
     for (const piece of openedOver(points, mission, level.index)) group.add(slab(piece, floor, 0.03))
   }
-  if (mission.extraction.level === level.index) group.add(slab(mission.extraction.points, COLOURS.extraction, 0.035))
+  const exitOf = ({ extraction }: Mission) =>
+    extraction.level === level.index ? slab(extraction.points, COLOURS.extraction, 0.035) : new THREE.Group()
+  // An event may move it.
+  let shownExit = mission.extraction
+  let exit: THREE.Object3D = exitOf(mission)
+  group.add(exit)
 
   for (const objective of mission.objectives) {
     if (objective.kind === 'reach' && objective.level === level.index) group.add(outline(pointsOf(objective.shape), COLOURS.reach))
@@ -401,6 +406,13 @@ export const createLevelMesh = (level: Level, mission: Mission): LevelMesh => {
   return {
     group,
     refence: (cut, now) => {
+      if (now.extraction !== shownExit) {
+        shownExit = now.extraction
+        group.remove(exit)
+        exit = exitOf(now)
+        group.add(exit)
+        catchUp()
+      }
       group.remove(openables.group)
       release(openables.group)
       openables = openablesOf(now, cut, catchUp)

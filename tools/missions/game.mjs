@@ -8,6 +8,9 @@ export const MISSIONS = join(REPO, 'src/shared/mission/missions')
 export const WALKTHROUGHS = join(REPO, 'src/playtest/walkthroughs')
 export const SOLUTIONS = join(REPO, 'src/playtest/solutions')
 export const DEFINITIONS = join(import.meta.dirname, 'definitions')
+export const VARIANTS = join(REPO, 'src/shared/mission/variants')
+export const VARIANT_WALKTHROUGHS = join(REPO, 'src/playtest/variants/walkthroughs')
+export const VARIANT_SOLUTIONS = join(REPO, 'src/playtest/variants/solutions')
 // Missions being tried out, which the game does not show: kept apart, with no rank nor stats.
 export const DRAFTS = join(REPO, 'src/shared/mission/drafts')
 export const DRAFT_WALKTHROUGHS = join(REPO, 'src/playtest/drafts/walkthroughs')
@@ -16,7 +19,7 @@ export const DRAFT_SOLUTIONS = join(REPO, 'src/playtest/drafts/solutions')
 export const REPORTS = join(REPO, '.playtest')
 export const STATS = join(import.meta.dirname, 'stats.json')
 
-const MODULES = ['mission/compile', 'mission/check', 'mission/schema', 'mission/format', 'mission/catalog'].map(
+const MODULES = ['mission/compile', 'mission/check', 'mission/schema', 'mission/format', 'mission/catalog', 'mission/variant'].map(
   (name) => `/src/shared/${name}.ts`,
 )
 
@@ -25,10 +28,13 @@ const PLAYTEST = ['player', 'rush', 'routes', 'forecast', 'diagnosis', 'review',
 export const readJson = (path) => JSON.parse(readFileSync(path, 'utf8'))
 export const fileOf = (folder, id) => join(folder, `${id}.json`)
 export const isDraft = (id) => !existsSync(fileOf(MISSIONS, id)) && existsSync(fileOf(DRAFTS, id))
+export const isVariant = (id) => id.endsWith('-evolved')
 export const filesOf = (id) =>
-  isDraft(id)
-    ? { mission: fileOf(DRAFTS, id), walkthrough: fileOf(DRAFT_WALKTHROUGHS, id), solution: fileOf(DRAFT_SOLUTIONS, id) }
-    : { mission: fileOf(MISSIONS, id), walkthrough: fileOf(WALKTHROUGHS, id), solution: fileOf(SOLUTIONS, id) }
+  isVariant(id)
+    ? { walkthrough: fileOf(VARIANT_WALKTHROUGHS, id), solution: fileOf(VARIANT_SOLUTIONS, id) }
+    : isDraft(id)
+      ? { mission: fileOf(DRAFTS, id), walkthrough: fileOf(DRAFT_WALKTHROUGHS, id), solution: fileOf(DRAFT_SOLUTIONS, id) }
+      : { mission: fileOf(MISSIONS, id), walkthrough: fileOf(WALKTHROUGHS, id), solution: fileOf(SOLUTIONS, id) }
 
 export const tidy = (files) => {
   if (files.length) execFileSync(join(REPO, 'node_modules/.bin/biome'), ['format', '--write', ...files], { cwd: REPO, stdio: 'ignore' })

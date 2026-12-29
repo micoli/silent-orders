@@ -6,11 +6,13 @@ import { gameOf } from '../game/saves'
 import { texts } from '../i18n/texts'
 import { MISSIONS, missionById } from '../shared/mission/missions'
 import type { MissionJson } from '../shared/mission/schema'
+import { baseIdOf } from '../shared/mission/variant'
 import { BackButton } from './BackButton'
 import { Dossier } from './Dossier'
 import { MissionList } from './MissionList'
 import { SavesPanel } from './SavesPanel'
 import { useKeptSaves } from './useKeptSaves'
+import { VariantSwitch } from './VariantSwitch'
 
 interface Props {
   // The mission of the address, whose file is open.
@@ -42,7 +44,14 @@ export const Operations = ({ picked, era, onEra, unfinished, onUnfinished, onPic
         <BackButton onUse={picked ? onUnpick : onBack} />
         <h1>{texts.operations}</h1>
       </header>
-      <MissionList chosen={chosen} era={era} onEra={onEra} unfinished={unfinished} onUnfinished={onUnfinished} onChoose={onPick} />
+      <MissionList
+        chosen={baseIdOf(chosen)}
+        era={era}
+        onEra={onEra}
+        unfinished={unfinished}
+        onUnfinished={onUnfinished}
+        onChoose={onPick}
+      />
       <Dossier
         key={chosen}
         mission={mission}
@@ -52,6 +61,7 @@ export const Operations = ({ picked, era, onEra, unfinished, onUnfinished, onPic
           setExtras((changes) => changes + 1)
         }}
       >
+        <VariantSwitch chosen={chosen} onChoose={onPick} />
         <button className="main" onClick={() => onPlay(chosen)}>
           {saves.current !== null ? texts.resumeMission : texts.launchMission}
         </button>

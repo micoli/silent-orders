@@ -190,6 +190,16 @@
   top: 12px;
   right: 12px;
 }
+.evolved-mark {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 2px 6px;
+  color: var(--paper);
+  background: var(--red);
+  font: 14px / 1.3 var(--stencil);
+  text-transform: uppercase;
+}
 .mission .stamp {
   top: 42px;
   right: auto;

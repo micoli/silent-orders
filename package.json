@@ -20,6 +20,7 @@
     "missions:tune": "node tools/missions/tune.mjs",
     "missions:review": "node tools/missions/review.mjs",
     "missions:rank": "node tools/missions/rank.mjs",
+    "missions:variant": "node tools/missions/variant.mjs",
     "prepare": "git config core.hooksPath .githooks",
     "glb-viewer": "vite --config tools/glb-viewer/vite.config.ts"
   },

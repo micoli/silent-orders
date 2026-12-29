@@ -9,6 +9,7 @@ import type { MissionJson, SpecialistKind, Spot } from '../shared/mission/schema
 import { spreadAround } from '../shared/space/spread'
 import { type Body, heightOf, near } from '../shared/world/body'
 import { ABILITIES, type Ability, abilitiesOf, type Command, type Target, type Use } from '../shared/world/commands'
+import { announcedBy } from '../shared/world/events'
 import type { Guard } from '../shared/world/guard'
 import type { Loot } from '../shared/world/loot'
 import { type Medal, medalsOf } from '../shared/world/medals'
@@ -135,6 +136,8 @@ export interface PlayState {
   alarm: boolean
   sealed: boolean
   objectives: { index: number; done: boolean }[]
+  // What the radio announces, with the seconds left.
+  radio: { index: number; seconds: number }[]
   outcome: Outcome
   // What a lesson is showing.
   lesson: { step: LessonStep | null; number: number; count: number; reading: boolean; hurried: boolean; crawling: boolean } | null
@@ -1059,7 +1062,8 @@ export class Play {
       notice: this.notice && this.clock < this.notice.until ? this.notice.text : null,
       alarm: alarmLeft > 0,
       sealed,
-      objectives: world.mission.objectives.map((_, index) => ({ index, done: world.isDone(index) })),
+      objectives: world.mission.objectives.flatMap((_, index) => (world.isShown(index) ? [{ index, done: world.isDone(index) }] : [])),
+      radio: announcedBy(world),
       outcome,
       lesson: this.guide && this.describeLesson(this.guide),
       summary:

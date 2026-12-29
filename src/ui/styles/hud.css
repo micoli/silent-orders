@@ -163,6 +163,12 @@
 .alert.alarm {
   background: var(--red);
 }
+.alert.radio {
+  display: flex;
+  flex-direction: column;
+  max-width: min(360px, 60vw);
+  background: #1f4f66;
+}
 .alarm-edge {
   position: fixed;
   inset: 0;

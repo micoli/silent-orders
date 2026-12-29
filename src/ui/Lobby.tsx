@@ -3,12 +3,14 @@ import type { GameSession } from '../net/gameSession'
 import type { Snapshot } from '../net/protocol'
 import { missionById } from '../shared/mission/missions'
 import type { MissionJson } from '../shared/mission/schema'
+import { baseIdOf } from '../shared/mission/variant'
 import { BackButton } from './BackButton'
 import { ExtraPicker } from './ExtraPicker'
 import { Invite } from './Invite'
 import { MissionCard } from './MissionCard'
 import { MissionList } from './MissionList'
 import { SpecialistChoice } from './SpecialistChoice'
+import { VariantSwitch } from './VariantSwitch'
 
 interface Props {
   code: string
@@ -65,9 +67,10 @@ export const Lobby = ({ code, session, snapshot, era, onEra, onLeave }: Props) =
             {hosting ? texts.start : texts.waitStart}
           </button>
           <h2>{texts.chooseMission}</h2>
+          {hosting && <VariantSwitch chosen={mission.id} onChoose={(id) => session.act({ do: 'choose', mission: id })} />}
           {hosting ? (
             <MissionList
-              chosen={mission.id}
+              chosen={baseIdOf(mission.id)}
               era={era ?? mission.era}
               onEra={onEra}
               onChoose={(id) => session.act({ do: 'choose', mission: id })}

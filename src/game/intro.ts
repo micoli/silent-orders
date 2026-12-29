@@ -58,7 +58,7 @@ export const shotsOf = (json: MissionJson, readingLength: number): Shot[] => {
   const goals = objectives
     .flatMap((objective, index) => {
       const place = placeOf(objective)
-      return place ? [{ index, place, optional: objective.optional }] : []
+      return place && !objective.hidden ? [{ index, place, optional: objective.optional }] : []
     })
     .sort((a, b) => Number(a.optional) - Number(b.optional))
     .slice(0, MOST_OBJECTIVES)

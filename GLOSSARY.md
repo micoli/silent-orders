@@ -129,6 +129,14 @@ _Avoid_: Cutscene, trailer
 A short document of the time enclosed in the file of a mission (a letter, an intercept, a testimony), for the mood only. What the players need to know is in the briefing.
 _Avoid_: Lore, story
 
+**Variant**:
+The evolved version of a mission, on the same map, with events. It has its own medals and saves and is not another entry of the list.
+_Avoid_: Remix, hard mode
+
+**Event**:
+What happens during a variant once its trigger is met, after a radio message has announced it.
+_Avoid_: Script, cutscene
+
 **Historical reference**:
 An article about a real event, place or practice that a mission draws on or stands close to, listed under its context. A novel or film the mission nods to may stand beside it, never alone. Nothing in it helps to play.
 _Avoid_: Source, link, attachment
@@ -239,7 +247,7 @@ What keeps a door shut for everyone, guards included, until a technician disable
 _Avoid_: Key, code
 
 **Disabled**:
-Said of an alarm, a camera or a lock put out of use for good by a technician. Guards only find out about an alarm by reaching it.
+Said of an alarm, a camera or a lock put out of use by a technician, for good unless an event rearms it. Guards only find out about an alarm by reaching it.
 _Avoid_: Hacked, broken
 
 **Under water**:

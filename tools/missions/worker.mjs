@@ -1,6 +1,6 @@
 import { constants, setPriority } from 'node:os'
 import { buildMission } from './author.mjs'
-import { DEFINITIONS, fileOf, filesOf, loadGame, readJson } from './game.mjs'
+import { DEFINITIONS, fileOf, filesOf, isVariant, loadGame, MISSIONS, readJson, VARIANTS } from './game.mjs'
 
 setPriority(constants.priority.PRIORITY_LOW)
 process.on('disconnect', () => process.exit(0))
@@ -11,8 +11,14 @@ const now = Date.now
 let end = Number.POSITIVE_INFINITY
 Date.now = () => now() + (now() > end ? 1e7 : 0)
 
-const missionOf = ({ id, tweak }) => {
+const variantMission = (id) => {
+  const variant = game.variantSchema.parse(readJson(fileOf(VARIANTS, game.baseIdOf(id))))
+  return game.applyVariant(game.missionSchema.parse(readJson(fileOf(MISSIONS, variant.base))), variant)
+}
+
+const missionOf = ({ id, tweak, walk: given }) => {
   const files = filesOf(id)
+  if (isVariant(id)) return { json: variantMission(id), walk: given ?? readJson(files.walkthrough) }
   if (!tweak) return { json: game.missionSchema.parse(readJson(files.mission)), walk: readJson(files.walkthrough) }
   const { json, walk, problems } = buildMission(game, readJson(fileOf(DEFINITIONS, id)), tweak)
   if (problems.length) throw new Error(problems[0])
@@ -31,6 +37,7 @@ const play = ({ seed = 1, sloppy = false, seconds = 300, ...task }) => {
     clicks,
     alarms: world.alarms,
     done: world.done.filter(Boolean).length,
+    unfired: world.events.filter(({ fired }) => !fired).length,
     // The least air anyone had, as a share of the supply.
     ...(air.length && { lowestAir: Math.round((Math.min(...air) / world.mission.airSupply) * 100) }),
   }
