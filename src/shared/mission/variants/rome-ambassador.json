@@ -1,0 +1,42 @@
+{
+  "base": "rome-ambassador",
+  "briefing": {
+    "fr": "Rome, fin septembre 1943. L’ambassadeur Sartori est toujours gardé dans sa villa hors les murs, et le salon est maintenant fermé à clé. Reprenez le chiffre, puis menez l’ambassadeur à la voiture de la route ouest. Restez à l’écoute de la radio.",
+    "en": "Rome, late September 1943. Ambassador Sartori is still held in the villa outside the walls, and the drawing room is now locked. Recover the cipher book, then walk the ambassador to the car on the west road. Stay by the radio."
+  },
+  "par": 600,
+  "guards": [{ "kind": "sentry", "patrol": [{ "level": 0, "x": 28.5, "y": 23.5, "facing": 180 }] }],
+  "locked": [{ "level": 0, "from": [30, 13], "to": [30, 14.5] }, { "level": 0, "from": [38, 11], "to": [38, 12.5] }],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre la liste des hôtes au corps de garde", "en": "Take the list of the hosts from the guardroom" },
+      "item": "documents",
+      "at": { "level": 0, "x": 23.5, "y": 23.5 },
+      "hidden": true
+    }
+  ],
+  "events": [
+    {
+      "trigger": { "kind": "objective", "objective": 1 },
+      "warning": 30,
+      "message": {
+        "fr": "Les Allemands ont la liste des familles qui devaient cacher l’ambassadeur. Elle est au corps de garde : emportez-la.",
+        "en": "The Germans have the list of the families who were to hide the ambassador. It is in the guardroom: take it with you."
+      },
+      "effects": [{ "kind": "objective", "objective": 3 }]
+    },
+    {
+      "trigger": { "kind": "objective", "objective": 0 },
+      "warning": 30,
+      "message": {
+        "fr": "La voiture part avec l’ambassadeur, et une patrouille arrive par le sud. Repliez-vous au nord-ouest.",
+        "en": "The car is leaving with the ambassador, and a patrol is coming up from the south. Fall back to the north-west."
+      },
+      "effects": [
+        { "kind": "extraction", "level": 0, "shape": { "x": 1, "y": 1, "width": 6, "height": 7 } },
+        { "kind": "reinforcements", "count": 1, "focus": { "level": 0, "x": 12, "y": 27 } }
+      ]
+    }
+  ]
+}

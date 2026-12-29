@@ -1,0 +1,9 @@
+[
+  { "who": "infiltrator", "knife": 0 },
+  { "who": "spy", "uniform": 0 },
+  { "who": "infiltrator", "hide": 0, "at": [15, 30] },
+  { "who": "spy", "take": 1 },
+  { "who": "technician", "disable": { "lock": 0 } },
+  { "who": "spy", "escort": 0 },
+  { "who": "spy", "go": [4, 29] }
+]
