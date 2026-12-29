@@ -264,7 +264,7 @@
 .details .briefing {
   grid-column: 1 / -1;
 }
-:is(.dossier, .panel.file) :is(.objectives, .facts) {
+:is(.dossier, .panel.file, .panel.field) :is(.objectives, .facts) {
   font-size: calc(17px * var(--text-size));
 }
 .objectives li {

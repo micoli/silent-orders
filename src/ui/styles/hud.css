@@ -121,7 +121,7 @@
   max-width: min(54vw, 380px);
 }
 .goals {
-  font-size: 17px;
+  font-size: calc(17px * var(--text-size));
   text-shadow: 0 1px 4px #000;
 }
 .goals li {
@@ -520,7 +520,7 @@
     width: 60px;
   }
   .goals {
-    font-size: 15px;
+    font-size: calc(15px * var(--text-size));
   }
 }
 /* On a phone the actions stay on one line: they shrink down to a finger's width, then scroll. */
