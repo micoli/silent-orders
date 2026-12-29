@@ -3,6 +3,10 @@
   flex-direction: column;
   min-height: 0;
 }
+.mission-list input {
+  flex: none;
+  margin-bottom: 6px;
+}
 .mission-list .missions {
   flex: 1;
   min-height: 0;
@@ -27,7 +31,9 @@
   color: var(--paper);
   border-color: var(--red);
 }
-.eras .unfinished {
+.list-tools {
+  display: flex;
+  gap: 18px;
   margin-left: auto;
 }
 .eras small {
@@ -40,10 +46,10 @@
 }
 /* Four eras on a phone, upright or lying down: two on a line, or nearly. */
 @media (max-width: 480px), (max-height: 480px) {
-  .eras:has(> button:nth-child(4):not(.unfinished)) {
+  .eras:has(> button:nth-child(4)) {
     column-gap: 12px;
   }
-  .eras:has(> button:nth-child(4):not(.unfinished)) button {
+  .eras:has(> button:nth-child(4)) button {
     font-size: 17px;
   }
 }

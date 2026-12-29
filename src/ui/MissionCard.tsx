@@ -14,11 +14,13 @@ interface Props {
 
 export const MissionCard = ({ mission, chosen, onChoose }: Props) => {
   const won = medalsWon(mission.id)
+  const variant = variantOf(mission.id)
+  const evolvedWon = variant && medalsWon(variant.id)
   const number = numberInEra(mission)
   return (
     <button className={`mission ${chosen ? 'on' : ''}`} aria-pressed={chosen} onClick={onChoose}>
       <ReconMap mission={mission} />
-      {variantOf(mission.id) && <span className="evolved-mark">{texts.evolved}</span>}
+      {variant && <span className="evolved-mark">{texts.evolved}</span>}
       <span className="caption">
         <strong>{mission.name[language]}</strong>
         <small>
@@ -31,6 +33,7 @@ export const MissionCard = ({ mission, chosen, onChoose }: Props) => {
         </small>
       </span>
       {won && <span className="stamp won">{texts.done}</span>}
+      {evolvedWon && <span className="stamp evolved-won">{texts.done}</span>}
       {won && <Medals earned={won} small />}
     </button>
   )

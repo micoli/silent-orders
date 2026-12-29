@@ -41,6 +41,7 @@ type Tool =
   | 'airLow'
   | 'airOut'
   | 'dragOut'
+  | 'search'
 export type IconName = Ability | Medal | Tool
 
 // Open space has no water: the diver of 2350 drags out through a hatch.
@@ -109,6 +110,7 @@ export const ICON_PATHS: Record<IconName, string> = {
   sound: 'M4 9.500h3.500L12 5.500v13l-4.500-4H4zM15.500 9a4.500 4.500 0 0 1 0 6M18 6a8.500 8.500 0 0 1 0 12',
   muted: 'M4 9.500h3.500L12 5.500v13l-4.500-4H4zM16 9.500l5 5M21 9.500l-5 5',
   rename: 'M4 20l1-4.500L16.500 4l3.500 3.500L8.500 19zM14 6.500l3.500 3.500',
+  search: `${circle(10, 10, 6.5)}M15 15l6 6`,
   file: 'M3 19.500V5h6.500l2 2.500H21v12zM3 11h18',
   restart: 'M20 4v6h-6M19.500 10a8 8 0 1 0-.5 5.500',
   leave: 'M13.500 7.500V4H4v16h9.500v-3.500M9 12h12M17.500 8.500L21 12l-3.500 3.500',

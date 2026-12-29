@@ -212,6 +212,11 @@
   mix-blend-mode: normal;
   opacity: 1;
 }
+.mission .stamp.evolved-won {
+  top: 52px;
+  left: 22px;
+  transform: rotate(5deg);
+}
 
 .dossier {
   --edge: 28px;
