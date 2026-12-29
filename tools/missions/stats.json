@@ -484,10 +484,10 @@
   },
   "havana-harbour": {
     "games": 4,
-    "steady": 3,
-    "sloppy": 6,
-    "time": 139.74999999999753,
-    "pace": 14.168157423971628
+    "steady": 4,
+    "sloppy": 4,
+    "time": 134.44999999999632,
+    "pace": 19.1892896987733
   },
   "amazon-strip": {
     "games": 4,
