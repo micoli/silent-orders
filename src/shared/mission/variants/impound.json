@@ -1,0 +1,117 @@
+{
+  "base": "impound",
+  "briefing": {
+    "fr": "La voiture part demain à la casse et la grille de la cour est verrouillée. La technicienne ouvre, le tireur couvre, l’infiltré fouille. Gardez l’oreillette.",
+    "en": "The car goes to the crusher tomorrow and the yard gate is locked. The technician opens, the marksman covers, the infiltrator searches. Keep your earpiece in."
+  },
+  "par": 360,
+  "team": [
+    {
+      "specialist": "infiltrator",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 30
+      }
+    },
+    {
+      "specialist": "marksman",
+      "start": {
+        "level": 0,
+        "x": 3.5,
+        "y": 30.5
+      }
+    },
+    {
+      "specialist": "technician",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 28
+      }
+    }
+  ],
+  "locked": [
+    {
+      "level": 0,
+      "from": [20, 24],
+      "to": [24, 24]
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": {
+        "fr": "Prendre la carte mémoire du gardien",
+        "en": "Take the keeper’s memory card"
+      },
+      "item": "documents",
+      "at": {
+        "level": 0,
+        "x": 42,
+        "y": 14
+      },
+      "hidden": true
+    }
+  ],
+  "events": [
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 0
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Ce qui était cousu dans le siège est chiffré. La clé est sur une carte, dans le cabanon du gardien, à l’est de la cour.",
+        "en": "What was sewn into the seat is encrypted. The key is on a card, in the keeper’s hut east of the yard."
+      },
+      "effects": [
+        {
+          "kind": "objective",
+          "objective": 2
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 2
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Une dépanneuse arrive par le nord-est, et la ronde change. Sortez par le sud-est.",
+        "en": "A tow truck is pulling in from the north-east, and the rounds are changing. Leave by the south-east."
+      },
+      "effects": [
+        {
+          "kind": "extraction",
+          "level": 0,
+          "shape": {
+            "x": 40.5,
+            "y": 27,
+            "width": 4.5,
+            "height": 4
+          }
+        },
+        {
+          "kind": "relief",
+          "guard": 5,
+          "patrol": [
+            {
+              "level": 0,
+              "x": 30,
+              "y": 27,
+              "wait": 3
+            },
+            {
+              "level": 0,
+              "x": 42,
+              "y": 22,
+              "wait": 3
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

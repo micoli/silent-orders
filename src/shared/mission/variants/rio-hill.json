@@ -1,0 +1,117 @@
+{
+  "base": "rio-hill",
+  "briefing": {
+    "fr": "Rio de Janeiro, 1968. La police monte vers la radio étudiante et les voisins ont tout fermé à clé. La technicienne ouvre, l’infiltré sort les bandes, l’espion sait passer pour un des leurs. Gardez l’oreille sur la fréquence.",
+    "en": "Rio de Janeiro, 1968. The police are climbing toward the student radio and the neighbours have locked their doors. The technician opens, the infiltrator brings the tapes out, the spy can pass for one of theirs. Keep an ear on the frequency."
+  },
+  "par": 480,
+  "team": [
+    {
+      "specialist": "infiltrator",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 33.5
+      }
+    },
+    {
+      "specialist": "spy",
+      "start": {
+        "level": 0,
+        "x": 3,
+        "y": 34.5
+      }
+    },
+    {
+      "specialist": "technician",
+      "start": {
+        "level": 0,
+        "x": 1.5,
+        "y": 30
+      }
+    }
+  ],
+  "locked": [
+    {
+      "level": 0,
+      "from": [8, 24],
+      "to": [9.5, 24]
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": {
+        "fr": "Récupérer la liste des étudiants",
+        "en": "Recover the students’ list"
+      },
+      "item": "documents",
+      "at": {
+        "level": 0,
+        "x": 9,
+        "y": 27
+      },
+      "hidden": true
+    }
+  ],
+  "events": [
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 0
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Ici Radio Libre : les bandes sont sauves, mais la liste des étudiants est restée dans la maison bleue. Qu’un uniforme aille la chercher avant eux.",
+        "en": "Free Radio here: the tapes are safe, but the students’ list is still in the blue house. Let a uniform fetch it before they do."
+      },
+      "effects": [
+        {
+          "kind": "objective",
+          "objective": 2
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 2
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Les camions bouclent la route du nord. La coccinelle des camarades attend au sud-est, moteur chaud.",
+        "en": "The trucks are sealing off the north road. Our friends’ Beetle is waiting to the south-east, engine warm."
+      },
+      "effects": [
+        {
+          "kind": "extraction",
+          "level": 0,
+          "shape": {
+            "x": 39,
+            "y": 31,
+            "width": 4,
+            "height": 4
+          }
+        },
+        {
+          "kind": "relief",
+          "guard": 2,
+          "patrol": [
+            {
+              "level": 0,
+              "x": 25,
+              "y": 15,
+              "wait": 3
+            },
+            {
+              "level": 0,
+              "x": 25,
+              "y": 31.5,
+              "wait": 3
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

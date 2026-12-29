@@ -1,0 +1,10 @@
+[
+  { "who": "marksman", "snipe": 0 },
+  { "who": "marksman", "snipe": 4 },
+  { "who": "marksman", "snipe": 5 },
+  { "who": "diver", "drown": 1 },
+  { "who": "technician", "disable": { "lock": 0 } },
+  { "who": "technician", "go": [2.5, 28] },
+  { "who": "diver", "take": 0 },
+  { "who": "sapper", "charge": 2 }
+]

@@ -1,0 +1,117 @@
+{
+  "base": "brewery",
+  "briefing": {
+    "fr": "Liège, de nos jours. La brasserie lave l’argent de onze pays. L’infiltré prend le grand livre, le technicien coupe l’alarme et tient les serrures, le sapeur reste en réserve avec ses charges. Gardez l’oreillette.",
+    "en": "Liège, today. The brewery launders money for eleven countries. The infiltrator takes the ledger, the technician cuts the alarm and handles the locks, the sapper stays in reserve with the charges. Keep your earpiece in."
+  },
+  "par": 360,
+  "team": [
+    {
+      "specialist": "infiltrator",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 30
+      }
+    },
+    {
+      "specialist": "sapper",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 28.5
+      }
+    },
+    {
+      "specialist": "technician",
+      "start": {
+        "level": 0,
+        "x": 3.5,
+        "y": 30.5
+      }
+    }
+  ],
+  "locked": [
+    {
+      "level": 1,
+      "from": [26, 14],
+      "to": [26, 15.5]
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "destroy",
+      "name": {
+        "fr": "Détruire le serveur des doubles comptes",
+        "en": "Destroy the server with the second books"
+      },
+      "target": {
+        "level": 1,
+        "x": 31,
+        "y": 9.5,
+        "model": "servers"
+      },
+      "hidden": true
+    }
+  ],
+  "events": [
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 0
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Le grand livre n’est que la version polie. Les vrais comptes tournent sur un serveur dans le grenier à malt, à l’étage, porte verrouillée. Faites-le sauter.",
+        "en": "The ledger is only the polite version. The real books run on a server in the malt loft upstairs, behind a locked door. Blow it up."
+      },
+      "effects": [
+        {
+          "kind": "objective",
+          "objective": 2
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 2
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Le brasseur a appelé ses livreurs : ils bouclent le coin nord-est. Sortez par le nord-ouest.",
+        "en": "The brewer has called the delivery men: they are sealing off the north-east corner. Leave by the north-west."
+      },
+      "effects": [
+        {
+          "kind": "extraction",
+          "level": 0,
+          "shape": {
+            "x": 1,
+            "y": 1,
+            "width": 4,
+            "height": 4
+          }
+        },
+        {
+          "kind": "relief",
+          "guard": 5,
+          "patrol": [
+            {
+              "level": 0,
+              "x": 30,
+              "y": 4,
+              "wait": 3
+            },
+            {
+              "level": 0,
+              "x": 43,
+              "y": 4,
+              "wait": 3
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "base": "hospital",
+  "briefing": {
+    "fr": "Un lanceur d’alerte est soigné sous bonne garde, dans une salle fermée à clé. L’infiltré fait tomber une tenue, l’espionne la porte, le technicien ouvre. Restez à l’écoute de la radio.",
+    "en": "A whistleblower is treated under close guard, in a locked ward. The infiltrator frees an outfit, the spy wears it, the technician opens. Stay by the radio."
+  },
+  "par": 480,
+  "team": [
+    {
+      "specialist": "infiltrator",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 32
+      }
+    },
+    {
+      "specialist": "spy",
+      "start": {
+        "level": 0,
+        "x": 3.5,
+        "y": 32.5
+      }
+    },
+    {
+      "specialist": "technician",
+      "start": {
+        "level": 0,
+        "x": 1,
+        "y": 31
+      }
+    }
+  ],
+  "locked": [
+    {
+      "level": 0,
+      "from": [28, 8],
+      "to": [28, 9.5]
+    },
+    {
+      "level": 0,
+      "from": [24, 12],
+      "to": [25.5, 12]
+    },
+    {
+      "level": 0,
+      "from": [16, 8],
+      "to": [16, 9.5]
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": {
+        "fr": "Prendre l’ordre de transfert",
+        "en": "Take the transfer order"
+      },
+      "item": "documents",
+      "at": {
+        "level": 0,
+        "x": 33,
+        "y": 18.5
+      },
+      "hidden": true
+    }
+  ],
+  "events": [
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 0
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Le lanceur d’alerte est transféré ailleurs cette nuit. L’ordre de transfert est au service est : il dit où on l’emmène.",
+        "en": "The whistleblower is being moved tonight. The transfer order is in the east ward: it says where."
+      },
+      "effects": [
+        {
+          "kind": "objective",
+          "objective": 3
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 3
+      },
+      "warning": 30,
+      "message": {
+        "fr": "L’ambulance du transfert bloque la sortie prévue. Repartez par le sud-ouest.",
+        "en": "The transfer ambulance blocks the planned exit. Leave by the south-west."
+      },
+      "effects": [
+        {
+          "kind": "extraction",
+          "level": 0,
+          "shape": {
+            "x": 1,
+            "y": 30.3,
+            "width": 6,
+            "height": 3.2
+          }
+        },
+        {
+          "kind": "relief",
+          "guard": 1,
+          "patrol": [
+            {
+              "level": 0,
+              "x": 44,
+              "y": 18,
+              "wait": 3
+            },
+            {
+              "level": 0,
+              "x": 44,
+              "y": 30,
+              "wait": 3
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

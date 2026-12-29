@@ -1,0 +1,108 @@
+{
+  "base": "congo-mine",
+  "briefing": {
+    "fr": "Katanga, 1943. Le minerai qu’on détourne part bien quelque part. La technicienne ouvre la salle du concasseur, le sapeur le brise, l’infiltré rapporte un échantillon. Gardez l’écoute.",
+    "en": "Katanga, 1943. The stolen ore is going somewhere. The technician opens the crusher room, the sapper breaks it, the infiltrator brings back a sample. Stay tuned."
+  },
+  "par": 480,
+  "team": [
+    {
+      "specialist": "infiltrator",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 32
+      }
+    },
+    {
+      "specialist": "sapper",
+      "start": {
+        "level": 0,
+        "x": 3.5,
+        "y": 32.5
+      }
+    },
+    {
+      "specialist": "technician",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 30
+      }
+    }
+  ],
+  "locked": [
+    {
+      "level": 0,
+      "from": [22, 13],
+      "to": [23.5, 13]
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": {
+        "fr": "Prendre le registre des expéditions",
+        "en": "Take the shipping ledger"
+      },
+      "item": "codebook",
+      "at": {
+        "level": 0,
+        "x": 34,
+        "y": 31
+      },
+      "hidden": true
+    }
+  ],
+  "events": [
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 0
+      },
+      "warning": 30,
+      "message": {
+        "fr": "L’échantillon ne dit pas qui achète. Le contremaître garde le registre des expéditions près des baraques du sud. Prenez-le.",
+        "en": "The sample does not say who is buying. The foreman keeps the shipping ledger by the southern sheds. Take it."
+      },
+      "effects": [
+        {
+          "kind": "objective",
+          "objective": 3
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 3
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Un convoi arrive par la piste de l’est. La pirogue vous attendra au nord-ouest.",
+        "en": "A convoy is coming up the east track. The canoe will wait for you to the north-west."
+      },
+      "effects": [
+        {
+          "kind": "extraction",
+          "level": 0,
+          "shape": {
+            "x": 1,
+            "y": 1,
+            "width": 4,
+            "height": 4
+          }
+        },
+        {
+          "kind": "reinforcements",
+          "count": 2,
+          "focus": {
+            "level": 0,
+            "x": 25,
+            "y": 24
+          }
+        }
+      ]
+    }
+  ]
+}

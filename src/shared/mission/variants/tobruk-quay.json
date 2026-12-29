@@ -1,0 +1,122 @@
+{
+  "base": "tobruk-quay",
+  "briefing": {
+    "fr": "Tobrouk, 1943. Sans la cuve du quai, les blindés de l’Afrika Korps resteront à sec. L’entrepôt ferme désormais à clé : l’infiltré fouille le port, au technicien d’ouvrir, au sapeur de brûler.",
+    "en": "Tobruk, 1943. Without the tank on the quay, the Afrika Korps armour runs dry. The warehouse is now locked: the infiltrator searches the harbour, the technician opens, the sapper burns."
+  },
+  "par": 420,
+  "team": [
+    {
+      "specialist": "infiltrator",
+      "start": {
+        "level": 0,
+        "x": 3,
+        "y": 28
+      }
+    },
+    {
+      "specialist": "sapper",
+      "start": {
+        "level": 0,
+        "x": 4.5,
+        "y": 28.5
+      }
+    },
+    {
+      "specialist": "technician",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 26
+      }
+    }
+  ],
+  "locked": [
+    {
+      "level": 0,
+      "from": [12, 18],
+      "to": [13.5, 18]
+    },
+    {
+      "level": 0,
+      "from": [18, 13],
+      "to": [18, 14.5]
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "destroy",
+      "name": {
+        "fr": "Détruire les obus du cargo à l’entrepôt",
+        "en": "Destroy the freighter’s shells in the warehouse"
+      },
+      "target": {
+        "level": 0,
+        "x": 13,
+        "y": 13,
+        "model": "crate"
+      },
+      "hidden": true
+    }
+  ],
+  "events": [
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 0
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Un docker nous prévient : le cargo a débarqué ses obus avant le carburant. Ils sont dans l’entrepôt, à l’ouest. Personne ne doit les tirer.",
+        "en": "A docker warns us: the freighter landed its shells before the fuel. They are in the warehouse, to the west. Nobody must ever fire them."
+      },
+      "effects": [
+        {
+          "kind": "objective",
+          "objective": 3
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 3
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Les projecteurs fouillent la route de l’est. Le canot change de crique : partez par le sud-ouest.",
+        "en": "Searchlights are sweeping the east road. The boat is changing coves: leave by the south-west."
+      },
+      "effects": [
+        {
+          "kind": "extraction",
+          "level": 0,
+          "shape": {
+            "x": 1,
+            "y": 25,
+            "width": 4.5,
+            "height": 4
+          }
+        },
+        {
+          "kind": "relief",
+          "guard": 3,
+          "patrol": [
+            {
+              "level": 0,
+              "x": 10,
+              "y": 20.5,
+              "wait": 3
+            },
+            {
+              "level": 0,
+              "x": 23.5,
+              "y": 22,
+              "wait": 3
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

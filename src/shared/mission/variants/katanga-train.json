@@ -1,0 +1,136 @@
+{
+  "base": "katanga-train",
+  "briefing": {
+    "fr": "Katanga, 1961. Le sac diplomatique est sous clé au hangar postal, et une sentinelle en garde la porte. L’infiltré l’écarte, la technicienne ouvre. Le train repart bientôt, restez à l’écoute de la radio.",
+    "en": "Katanga, 1961. The diplomatic bag is locked in the mail shed, and a sentry guards its door. The infiltrator removes him, the technician opens. The train leaves soon, stay by the radio."
+  },
+  "par": 540,
+  "team": [
+    {
+      "specialist": "infiltrator",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 3
+      }
+    },
+    {
+      "specialist": "technician",
+      "start": {
+        "level": 0,
+        "x": 3.5,
+        "y": 2.5
+      }
+    },
+    {
+      "specialist": "sapper",
+      "start": {
+        "level": 0,
+        "x": 5,
+        "y": 3
+      }
+    }
+  ],
+  "locked": [
+    {
+      "level": 0,
+      "from": [42, 10],
+      "to": [43.5, 10]
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "destroy",
+      "name": {
+        "fr": "Détruire le matériel d’aiguillage",
+        "en": "Destroy the switching gear"
+      },
+      "target": {
+        "level": 0,
+        "x": 20,
+        "y": 24,
+        "model": "metal-shelf"
+      },
+      "item": "blueprints",
+      "hidden": true
+    }
+  ],
+  "events": [
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 0
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Le train part avec des renforts à bord. Faites sauter le poste d’aiguillage, au sud de la voie, avant qu’il passe.",
+        "en": "The train is leaving with more men aboard. Blow up the switching gear, south of the track, before it gets through."
+      },
+      "effects": [
+        {
+          "kind": "objective",
+          "objective": 2
+        },
+        {
+          "kind": "relief",
+          "guard": 3,
+          "patrol": [
+            {
+              "level": 0,
+              "x": 12,
+              "y": 22,
+              "wait": 4
+            },
+            {
+              "level": 0,
+              "x": 26,
+              "y": 25,
+              "wait": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 2
+      },
+      "warning": 30,
+      "message": {
+        "fr": "La relève des mercenaires occupe l’ouest. Un camion ami vous attend à l’est, au bout de la voie.",
+        "en": "The mercenaries’ relief holds the west. A friendly truck waits for you in the east, at the end of the track."
+      },
+      "effects": [
+        {
+          "kind": "extraction",
+          "level": 0,
+          "shape": {
+            "x": 51,
+            "y": 21,
+            "width": 4,
+            "height": 5
+          }
+        },
+        {
+          "kind": "relief",
+          "guard": 4,
+          "patrol": [
+            {
+              "level": 0,
+              "x": 6,
+              "y": 8,
+              "wait": 3
+            },
+            {
+              "level": 0,
+              "x": 6,
+              "y": 20,
+              "wait": 3
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "base": "saigon-hotel",
+  "briefing": {
+    "fr": "Saigon, 1966. Le correspondant travaille pour trois agences, dont deux secrètes. Son film est à la 12. L’infiltré grimpe, l’espionne fait le service, la technicienne a le passe qui manque. Radio ouverte.",
+    "en": "Saigon, 1966. The correspondent works for three agencies, two of them secret. His film is in room 12. The infiltrator climbs, the spy does room service, the technician is the missing pass key. Radio open."
+  },
+  "par": 390,
+  "team": [
+    {
+      "specialist": "infiltrator",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 30
+      }
+    },
+    {
+      "specialist": "spy",
+      "start": {
+        "level": 0,
+        "x": 3.5,
+        "y": 30.5
+      }
+    },
+    {
+      "specialist": "technician",
+      "start": {
+        "level": 0,
+        "x": 5,
+        "y": 30
+      }
+    }
+  ],
+  "locked": [
+    {
+      "level": 1,
+      "from": [19, 16],
+      "to": [20.5, 16]
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": {
+        "fr": "Prendre la liste des informateurs",
+        "en": "Take the list of informers"
+      },
+      "item": "documents",
+      "at": {
+        "level": 1,
+        "x": 18,
+        "y": 18.3
+      },
+      "hidden": true
+    }
+  ],
+  "events": [
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 0
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Le film cite une liste. Le concierge la sait à la chambre 14, fermée à double tour. Elle vaut plus que le film.",
+        "en": "The film mentions a list. The porter says it is in room 14, double locked. It is worth more than the film."
+      },
+      "effects": [
+        {
+          "kind": "objective",
+          "objective": 2
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 2
+      },
+      "warning": 30,
+      "message": {
+        "fr": "La police militaire arrive rue Catinat. Sortez par le nord-est, derrière la blanchisserie.",
+        "en": "The military police are coming up Rue Catinat. Leave by the north-east, behind the laundry."
+      },
+      "effects": [
+        {
+          "kind": "extraction",
+          "level": 0,
+          "shape": {
+            "x": 41,
+            "y": 0.5,
+            "width": 4.5,
+            "height": 3
+          }
+        },
+        {
+          "kind": "relief",
+          "guard": 2,
+          "patrol": [
+            {
+              "level": 0,
+              "x": 12.5,
+              "y": 20,
+              "wait": 3
+            },
+            {
+              "level": 0,
+              "x": 12.5,
+              "y": 4,
+              "wait": 3
+            },
+            {
+              "level": 0,
+              "x": 22,
+              "y": 4,
+              "wait": 3
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

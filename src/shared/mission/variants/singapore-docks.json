@@ -1,0 +1,113 @@
+{
+  "base": "singapore-docks",
+  "briefing": {
+    "fr": "Singapour, 1943. La quinine saisie est au hangar 3, désormais cadenassé. La technicienne ouvre, l’infiltré emporte, l’espionne parle comme un docker ou un caporal. La radio reste allumée.",
+    "en": "Singapore, 1943. The seized quinine is in shed 3, now padlocked. The technician opens, the infiltrator carries, the spy talks like a docker or a corporal. The radio stays on."
+  },
+  "par": 450,
+  "team": [
+    {
+      "specialist": "infiltrator",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 1.5
+      }
+    },
+    {
+      "specialist": "spy",
+      "start": {
+        "level": 0,
+        "x": 3.5,
+        "y": 1.5
+      }
+    },
+    {
+      "specialist": "technician",
+      "start": {
+        "level": 0,
+        "x": 5,
+        "y": 1.5
+      }
+    }
+  ],
+  "locked": [
+    {
+      "level": 0,
+      "from": [35, 15],
+      "to": [35, 16.5]
+    },
+    {
+      "level": 0,
+      "from": [40, 20],
+      "to": [41.5, 20]
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": {
+        "fr": "Relever le manifeste du navire-prison",
+        "en": "Copy the manifest of the prison ship"
+      },
+      "item": "documents",
+      "at": {
+        "level": 0,
+        "x": 25,
+        "y": 16
+      },
+      "hidden": true
+    }
+  ],
+  "events": [
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 0
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Un coolie nous prévient : un navire emmène des prisonniers à l’aube. Son manifeste est au hangar 2.",
+        "en": "A dock hand warns us: a ship takes prisoners away at dawn. Its manifest is in shed 2."
+      },
+      "effects": [
+        {
+          "kind": "objective",
+          "objective": 2
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 2
+      },
+      "warning": 30,
+      "message": {
+        "fr": "La vedette de la douane accoste à l’ouest. Filez par le nord-est.",
+        "en": "The customs launch is docking to the west. Get out by the north-east."
+      },
+      "effects": [
+        {
+          "kind": "extraction",
+          "level": 0,
+          "shape": {
+            "x": 47,
+            "y": 0.5,
+            "width": 4.5,
+            "height": 4
+          }
+        },
+        {
+          "kind": "reinforcements",
+          "count": 2,
+          "focus": {
+            "level": 0,
+            "x": 20,
+            "y": 9
+          }
+        }
+      ]
+    }
+  ]
+}

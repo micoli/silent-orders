@@ -1,0 +1,117 @@
+{
+  "base": "mandalay",
+  "briefing": {
+    "fr": "Mandalay, 1943. Un aviateur se terre derrière les pagodes, les cartes de ceux qui le traquent attirent l’œil, et la salle des moines est fermée. L’infiltré le rejoint, l’espionne emprunte un uniforme, la technicienne ouvre. La radio vous suivra.",
+    "en": "Mandalay, 1943. An airman lies low behind the pagodas, the maps of his hunters are worth having, and the monks’ hall is locked. The infiltrator reaches him, the spy borrows a uniform, the technician opens. The radio goes with you."
+  },
+  "par": 480,
+  "team": [
+    {
+      "specialist": "infiltrator",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 3
+      }
+    },
+    {
+      "specialist": "spy",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 5
+      }
+    },
+    {
+      "specialist": "technician",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 7
+      }
+    }
+  ],
+  "locked": [
+    {
+      "level": 0,
+      "from": [28, 13],
+      "to": [28, 14.5]
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": {
+        "fr": "Récupérer le carnet de vol",
+        "en": "Recover the flight log"
+      },
+      "item": "documents",
+      "at": {
+        "level": 0,
+        "x": 24,
+        "y": 13.5
+      },
+      "hidden": true
+    }
+  ],
+  "events": [
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 0
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Le pilote parle : les moines ont rangé son carnet de vol dans leur salle, et il nomme tous les villages qui l’ont caché.",
+        "en": "The pilot talks: the monks put his flight log away in their hall, and it names every village that hid him."
+      },
+      "effects": [
+        {
+          "kind": "objective",
+          "objective": 3
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 3
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Les gongs sonnent hors de l’heure : quelqu’un donne l’alerte en ville. Le sampan vous attend au nord-est.",
+        "en": "The gongs are ringing at the wrong hour: someone is rousing the town. The sampan waits to the north-east."
+      },
+      "effects": [
+        {
+          "kind": "extraction",
+          "level": 0,
+          "shape": {
+            "x": 42,
+            "y": 1,
+            "width": 4.5,
+            "height": 4
+          }
+        },
+        {
+          "kind": "relief",
+          "guard": 3,
+          "patrol": [
+            {
+              "level": 0,
+              "x": 38,
+              "y": 8,
+              "wait": 3
+            },
+            {
+              "level": 0,
+              "x": 20,
+              "y": 8,
+              "wait": 3
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

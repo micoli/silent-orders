@@ -1,0 +1,99 @@
+{
+  "base": "dmz",
+  "briefing": {
+    "fr": "Corée, 1968. La salle d’écoute est fermée à clé. Le sapeur coupe le câble, le technicien ouvre, l’infiltré prend les enregistrements. Gardez la radio allumée.",
+    "en": "Korea, 1968. The listening room is locked. The sapper cuts the cable, the technician opens, the infiltrator takes the recordings. Keep the radio on."
+  },
+  "par": 420,
+  "team": [
+    {
+      "specialist": "infiltrator",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 35.5
+      }
+    },
+    {
+      "specialist": "sapper",
+      "start": {
+        "level": 0,
+        "x": 3.5,
+        "y": 36
+      }
+    },
+    {
+      "specialist": "technician",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 33.5
+      }
+    }
+  ],
+  "locked": [
+    {
+      "level": 0,
+      "from": [30, 6],
+      "to": [30, 7.5]
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "destroy",
+      "name": {
+        "fr": "Détruire l’émetteur caché au sud",
+        "en": "Destroy the transmitter hidden in the south"
+      },
+      "target": {
+        "level": 0,
+        "x": 8,
+        "y": 33.5,
+        "model": "radio"
+      },
+      "hidden": true
+    }
+  ],
+  "events": [
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 0
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Le câble est coupé, mais un émetteur de secours s’est réveillé près de votre point de départ, au sud. Détruisez-le.",
+        "en": "The cable is cut, but a standby transmitter has woken near where you started, to the south. Destroy it."
+      },
+      "effects": [
+        {
+          "kind": "objective",
+          "objective": 3
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 3
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Le poste du nord est en alerte. Repassez par le sud, là d’où vous êtes venus.",
+        "en": "The northern post is on alert. Go back out by the south, the way you came."
+      },
+      "effects": [
+        {
+          "kind": "extraction",
+          "level": 0,
+          "shape": {
+            "x": 1,
+            "y": 32,
+            "width": 6,
+            "height": 5
+          }
+        }
+      ]
+    }
+  ]
+}

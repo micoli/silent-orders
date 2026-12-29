@@ -1,0 +1,117 @@
+{
+  "base": "atlas-train",
+  "briefing": {
+    "fr": "Atlas, 1943. La locomotive attend la nuit sous le feu des sentinelles, et les hangars sont verrouillés. Le sapeur s’occupe de la machine, l’infiltré des sentinelles, la technicienne des serrures. Restez à l’écoute de la radio.",
+    "en": "Atlas, 1943. The locomotive waits for night under the sentries’ guns, and the sheds are locked. The sapper takes the engine, the infiltrator the sentries, the technician the locks. Stay by the radio."
+  },
+  "par": 450,
+  "team": [
+    {
+      "specialist": "infiltrator",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 3
+      }
+    },
+    {
+      "specialist": "sapper",
+      "start": {
+        "level": 0,
+        "x": 3.5,
+        "y": 2.5
+      }
+    },
+    {
+      "specialist": "technician",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 5
+      }
+    }
+  ],
+  "locked": [
+    {
+      "level": 0,
+      "from": [37, 20],
+      "to": [38.5, 20]
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": {
+        "fr": "Emporter les ordres de route",
+        "en": "Take the routing orders"
+      },
+      "item": "documents",
+      "at": {
+        "level": 0,
+        "x": 36,
+        "y": 22
+      },
+      "hidden": true
+    }
+  ],
+  "events": [
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 0
+      },
+      "warning": 30,
+      "message": {
+        "fr": "La locomotive est hors d’usage, mais le chef de gare va faire venir une autre machine. Ses ordres de route sont dans les hangars fermés : prenez-les.",
+        "en": "The locomotive is finished, but the stationmaster will call another engine. His routing orders are in the locked sheds: take them."
+      },
+      "effects": [
+        {
+          "kind": "objective",
+          "objective": 3
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 3
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Une patrouille remonte la voie depuis le sud-ouest. Les muletiers vous attendent au nord-est.",
+        "en": "A patrol is coming up the line from the south-west. The muleteers wait for you in the north-east."
+      },
+      "effects": [
+        {
+          "kind": "extraction",
+          "level": 0,
+          "shape": {
+            "x": 48,
+            "y": 2,
+            "width": 4,
+            "height": 4
+          }
+        },
+        {
+          "kind": "relief",
+          "guard": 4,
+          "patrol": [
+            {
+              "level": 0,
+              "x": 10,
+              "y": 20,
+              "wait": 3
+            },
+            {
+              "level": 0,
+              "x": 10,
+              "y": 14,
+              "wait": 3
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

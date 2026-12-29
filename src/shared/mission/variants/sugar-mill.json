@@ -1,0 +1,127 @@
+{
+  "base": "sugar-mill",
+  "briefing": {
+    "fr": "Matanzas, 1960. L’émetteur du saboteur est enfermé dans la sucrerie. La technicienne ouvre, le sapeur le réduit au silence, l’infiltré couvre leurs pas entre les cannes. La radio, pour une fois, est la nôtre.",
+    "en": "Matanzas, 1960. The saboteur’s transmitter is locked inside the mill. The technician opens, the sapper silences it, the infiltrator covers their steps among the canes. For once the radio is ours."
+  },
+  "par": 360,
+  "team": [
+    {
+      "specialist": "infiltrator",
+      "start": {
+        "level": 0,
+        "x": 1.5,
+        "y": 32
+      }
+    },
+    {
+      "specialist": "sapper",
+      "start": {
+        "level": 0,
+        "x": 3,
+        "y": 32.5
+      }
+    },
+    {
+      "specialist": "technician",
+      "start": {
+        "level": 0,
+        "x": 1.5,
+        "y": 30
+      }
+    }
+  ],
+  "locked": [
+    {
+      "level": 0,
+      "from": [31, 13],
+      "to": [33, 13]
+    },
+    {
+      "level": 0,
+      "from": [39, 8],
+      "to": [39, 9.5]
+    },
+    {
+      "level": 0,
+      "from": [41, 24],
+      "to": [41, 25.5]
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": {
+        "fr": "Prendre la liste des contacts du saboteur",
+        "en": "Take the saboteur’s list of contacts"
+      },
+      "item": "codebook",
+      "at": {
+        "level": 0,
+        "x": 45,
+        "y": 26.5
+      },
+      "hidden": true
+    }
+  ],
+  "events": [
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 0
+      },
+      "warning": 30,
+      "message": {
+        "fr": "L’émetteur se tait, mais ses correspondants attendent toujours. La liste est à la bascule, chez le peseur, sous clé.",
+        "en": "The transmitter is silent, but its listeners are still waiting. The list is locked in the weigh house."
+      },
+      "effects": [
+        {
+          "kind": "objective",
+          "objective": 3
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 3
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Les coupeurs rentrent avec la milice par le sud. La barque vous attend au nord-ouest.",
+        "en": "The cutters are coming home with the militia from the south. The boat is waiting to the north-west."
+      },
+      "effects": [
+        {
+          "kind": "extraction",
+          "level": 0,
+          "shape": {
+            "x": 1,
+            "y": 1,
+            "width": 4,
+            "height": 4
+          }
+        },
+        {
+          "kind": "relief",
+          "guard": 5,
+          "patrol": [
+            {
+              "level": 0,
+              "x": 38,
+              "y": 19,
+              "wait": 3
+            },
+            {
+              "level": 0,
+              "x": 14,
+              "y": 19,
+              "wait": 3
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

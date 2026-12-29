@@ -1,0 +1,108 @@
+{
+  "base": "kabul-depot",
+  "briefing": {
+    "fr": "Kaboul, 1983. Les hélicoptères partent de cette cour. La technicienne coupe l’alarme, l’infiltré ouvre la voie, le sapeur brûle le carburant : la vallée respirera une semaine. Restez à l’écoute de la radio.",
+    "en": "Kabul, 1983. The helicopters leave from this yard. The technician cuts the alarm, the infiltrator clears the way, the sapper burns the fuel: the valley will breathe for a week. Stay by the radio."
+  },
+  "par": 540,
+  "team": [
+    {
+      "specialist": "infiltrator",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 32
+      }
+    },
+    {
+      "specialist": "sapper",
+      "start": {
+        "level": 0,
+        "x": 3.5,
+        "y": 32.5
+      }
+    },
+    {
+      "specialist": "technician",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 30
+      }
+    }
+  ],
+  "locked": [
+    {
+      "level": 0,
+      "from": [15, 13],
+      "to": [16.5, 13]
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": {
+        "fr": "Saisir le carnet de codes des pilotes",
+        "en": "Seize the pilots’ codebook"
+      },
+      "item": "codebook",
+      "at": {
+        "level": 0,
+        "x": 15.5,
+        "y": 10.5
+      },
+      "hidden": true
+    }
+  ],
+  "events": [
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 0
+      },
+      "warning": 30,
+      "message": {
+        "fr": "D’autres appareils arriveront de Bagram. Les codes des pilotes sont dans leur dortoir, fermé à clé.",
+        "en": "More aircraft will come from Bagram. The pilots’ codes are in their locked quarters."
+      },
+      "effects": [
+        {
+          "kind": "objective",
+          "objective": 3
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 3
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Le convoi de relève entre par l’est. Quittez la ville par le sud-ouest.",
+        "en": "The relief convoy is coming in from the east. Leave town by the south-west."
+      },
+      "effects": [
+        {
+          "kind": "extraction",
+          "level": 0,
+          "shape": {
+            "x": 1,
+            "y": 29,
+            "width": 5,
+            "height": 4
+          }
+        },
+        {
+          "kind": "reinforcements",
+          "count": 2,
+          "focus": {
+            "level": 0,
+            "x": 30,
+            "y": 18
+          }
+        }
+      ]
+    }
+  ]
+}

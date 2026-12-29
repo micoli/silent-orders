@@ -1,0 +1,110 @@
+{
+  "base": "paddies",
+  "briefing": {
+    "fr": "Tonkin, 1943. Un officier ne quitte pas l’or du percepteur, et l’alarme est à sa porte. La technicienne la coupe, l’infiltré écarte l’officier, le sapeur suit avec ses charges. Restez à l’écoute de la radio.",
+    "en": "Tonkin, 1943. An officer never leaves the collector’s gold, and the alarm is at the door. The technician cuts it, the infiltrator removes the officer, the sapper follows with the charges. Stay by the radio."
+  },
+  "par": 360,
+  "team": [
+    {
+      "specialist": "infiltrator",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 29.5
+      }
+    },
+    {
+      "specialist": "technician",
+      "start": {
+        "level": 0,
+        "x": 3.5,
+        "y": 30
+      }
+    },
+    {
+      "specialist": "sapper",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 27.5
+      }
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "destroy",
+      "name": {
+        "fr": "Détruire le matériel radio",
+        "en": "Destroy the radio gear"
+      },
+      "target": {
+        "level": 0,
+        "x": 16,
+        "y": 1.5,
+        "model": "metal-shelf"
+      },
+      "hidden": true
+    }
+  ],
+  "events": [
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 0
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Le percepteur a donné l’alerte par radio avant de partir dîner. Son matériel est caché au nord des rizières : faites-le sauter.",
+        "en": "The collector raised the alarm by radio before going to dinner. His gear is hidden north of the paddies: blow it up."
+      },
+      "effects": [
+        {
+          "kind": "objective",
+          "objective": 2
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 2
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Une colonne approche par la piste du sud. Les bateliers vous attendent au nord-ouest.",
+        "en": "A column is coming up the south track. The boatmen wait for you in the north-west."
+      },
+      "effects": [
+        {
+          "kind": "extraction",
+          "level": 0,
+          "shape": {
+            "x": 2,
+            "y": 2,
+            "width": 4,
+            "height": 4
+          }
+        },
+        {
+          "kind": "relief",
+          "guard": 3,
+          "patrol": [
+            {
+              "level": 0,
+              "x": 28,
+              "y": 24.5,
+              "wait": 3
+            },
+            {
+              "level": 0,
+              "x": 39.5,
+              "y": 24,
+              "wait": 3
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

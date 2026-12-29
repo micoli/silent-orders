@@ -1,0 +1,122 @@
+{
+  "base": "santiago-archive",
+  "briefing": {
+    "fr": "Santiago, 1974. Des dossiers disent où sont les disparus. On les brûle demain matin, et la salle des archives est fermée à clé. La technicienne ouvre, l’infiltré écarte la sentinelle, l’espionne emporte les dossiers. Restez à l’écoute de la radio.",
+    "en": "Santiago, 1974. Files tell where the missing are. They will be burnt tomorrow morning, and the archive room is locked. The technician opens, the infiltrator removes the sentry, the spy carries the files out. Stay by the radio."
+  },
+  "par": 540,
+  "team": [
+    {
+      "specialist": "infiltrator",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 30
+      }
+    },
+    {
+      "specialist": "spy",
+      "start": {
+        "level": 0,
+        "x": 3.5,
+        "y": 30.5
+      }
+    },
+    {
+      "specialist": "technician",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 28
+      }
+    }
+  ],
+  "locked": [
+    {
+      "level": 0,
+      "from": [24, 14],
+      "to": [25.5, 14]
+    },
+    {
+      "level": 0,
+      "from": [30, 10],
+      "to": [30, 11.5]
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": {
+        "fr": "Prendre la liste des transferts",
+        "en": "Take the list of transfers"
+      },
+      "item": "briefcase",
+      "at": {
+        "level": 1,
+        "x": 26.5,
+        "y": 9.5
+      },
+      "hidden": true
+    }
+  ],
+  "events": [
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 0
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Il manque des noms : les transferts de la nuit sont dans le bureau du colonel, à l’étage.",
+        "en": "Names are missing: last night’s transfers are in the colonel’s office, upstairs."
+      },
+      "effects": [
+        {
+          "kind": "objective",
+          "objective": 3
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 3
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Un fourgon s’arrête devant l’entrée nord. La voiture vous reprend au sud-ouest.",
+        "en": "A van is stopping at the north entrance. The car will pick you up in the south-west."
+      },
+      "effects": [
+        {
+          "kind": "extraction",
+          "level": 0,
+          "shape": {
+            "x": 1,
+            "y": 27,
+            "width": 5,
+            "height": 4
+          }
+        },
+        {
+          "kind": "relief",
+          "guard": 6,
+          "patrol": [
+            {
+              "level": 0,
+              "x": 6,
+              "y": 3,
+              "wait": 3
+            },
+            {
+              "level": 0,
+              "x": 20,
+              "y": 2,
+              "wait": 3
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

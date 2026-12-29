@@ -1,0 +1,127 @@
+{
+  "base": "angkor",
+  "briefing": {
+    "fr": "Cambodge, 1943. Un poste radio s’abrite au cœur des ruines, derrière les portes closes de l’enceinte. La technicienne ouvre, l’infiltré écarte la garde, le sapeur fait taire l’émetteur. Restez à l’écoute de la radio.",
+    "en": "Cambodia, 1943. A radio station shelters in the heart of the ruins, behind the locked doors of the inner wall. The technician opens, the infiltrator removes the guard, the sapper silences the transmitter. Stay by the radio."
+  },
+  "par": 540,
+  "team": [
+    {
+      "specialist": "infiltrator",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 37
+      }
+    },
+    {
+      "specialist": "sapper",
+      "start": {
+        "level": 0,
+        "x": 3.5,
+        "y": 37.5
+      }
+    },
+    {
+      "specialist": "technician",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 35
+      }
+    }
+  ],
+  "locked": [
+    {
+      "level": 0,
+      "from": [25, 26],
+      "to": [27, 26]
+    },
+    {
+      "level": 0,
+      "from": [17, 16],
+      "to": [17, 17.5]
+    },
+    {
+      "level": 0,
+      "from": [35, 21],
+      "to": [35, 22.5]
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": {
+        "fr": "Saisir les codes radio",
+        "en": "Seize the radio codes"
+      },
+      "item": "codebook",
+      "at": {
+        "level": 0,
+        "x": 21.5,
+        "y": 23.5
+      },
+      "hidden": true
+    }
+  ],
+  "events": [
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 0
+      },
+      "warning": 30,
+      "message": {
+        "fr": "L’émetteur s’est tu, mais son opérateur avait un carnet de codes. Il est dans la cour intérieure, à l’ouest du sanctuaire.",
+        "en": "The transmitter is silent, but its operator kept a codebook. It is in the inner court, west of the sanctuary."
+      },
+      "effects": [
+        {
+          "kind": "objective",
+          "objective": 3
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 3
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Une patrouille revient par la chaussée de l’est. Retirez-vous par le sud-ouest.",
+        "en": "A patrol is coming back along the east causeway. Fall back to the south-west."
+      },
+      "effects": [
+        {
+          "kind": "extraction",
+          "level": 0,
+          "shape": {
+            "x": 1,
+            "y": 35,
+            "width": 5,
+            "height": 4
+          }
+        },
+        {
+          "kind": "relief",
+          "guard": 4,
+          "patrol": [
+            {
+              "level": 0,
+              "x": 44,
+              "y": 37,
+              "wait": 3
+            },
+            {
+              "level": 0,
+              "x": 44,
+              "y": 30,
+              "wait": 3
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "base": "castle",
+  "briefing": {
+    "fr": "Le château, 1943. Le plan est sous l’oreiller du général, la clé de la poterne à la chapelle, fermée à double tour. L’infiltré monte, la technicienne ouvre, le sapeur attend son heure. Écoutez Londres.",
+    "en": "The castle, 1943. The plan is under the general’s pillow, the postern key in the chapel, double-locked. The infiltrator climbs, the technician opens, the sapper bides his time. Listen for London."
+  },
+  "par": 540,
+  "team": [
+    {
+      "specialist": "infiltrator",
+      "start": {
+        "level": 0,
+        "x": 4,
+        "y": 38
+      }
+    },
+    {
+      "specialist": "sapper",
+      "start": {
+        "level": 0,
+        "x": 3,
+        "y": 36
+      }
+    },
+    {
+      "specialist": "technician",
+      "start": {
+        "level": 0,
+        "x": 5.5,
+        "y": 39
+      }
+    }
+  ],
+  "locked": [
+    {
+      "level": 0,
+      "from": [20, 27],
+      "to": [20, 28.5]
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "destroy",
+      "name": {
+        "fr": "Détruire le poste radio de l’état-major",
+        "en": "Destroy the staff radio"
+      },
+      "target": {
+        "level": 0,
+        "x": 39,
+        "y": 30,
+        "model": "radio"
+      },
+      "hidden": true
+    }
+  ],
+  "events": [
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 0
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Au réveil, le général fera changer le plan par radio. Son poste est aux écuries : réduisez-le en miettes.",
+        "en": "When he wakes, the general will change the plan by radio. His set is in the stables: smash it."
+      },
+      "effects": [
+        {
+          "kind": "objective",
+          "objective": 3
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 3
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Le château s’éveille et la poterne est gardée. Sortez par le verger, au sud-ouest.",
+        "en": "The castle is waking and the postern is guarded. Leave through the orchard, to the south-west."
+      },
+      "effects": [
+        {
+          "kind": "extraction",
+          "level": 0,
+          "shape": {
+            "x": 1,
+            "y": 37,
+            "width": 4,
+            "height": 4
+          }
+        },
+        {
+          "kind": "reinforcements",
+          "count": 2,
+          "focus": {
+            "level": 0,
+            "x": 39,
+            "y": 28
+          }
+        }
+      ]
+    }
+  ]
+}

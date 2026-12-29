@@ -1,0 +1,144 @@
+{
+  "base": "museum",
+  "briefing": {
+    "fr": "Le tableau volé est exposé dans la rotonde, et la ronde tient la maison. L’infiltré écarte le veilleur du nord, l’espionne prend sa tenue, la technicienne coupe les alarmes. Restez à l’écoute de la radio.",
+    "en": "The stolen painting hangs in the rotunda, and the night round holds the house. The infiltrator removes the northern watchman, the spy takes his uniform, the technician cuts the alarms. Stay by the radio."
+  },
+  "par": 660,
+  "team": [
+    {
+      "specialist": "infiltrator",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 2
+      }
+    },
+    {
+      "specialist": "spy",
+      "start": {
+        "level": 0,
+        "x": 3.5,
+        "y": 1.5
+      }
+    },
+    {
+      "specialist": "technician",
+      "start": {
+        "level": 0,
+        "x": 5,
+        "y": 2
+      }
+    }
+  ],
+  "locked": [
+    {
+      "level": 0,
+      "from": [31, 15],
+      "to": [31, 17]
+    },
+    {
+      "level": 0,
+      "from": [35, 18],
+      "to": [36.5, 18]
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": {
+        "fr": "Emporter le registre des prêts",
+        "en": "Take the loan register"
+      },
+      "item": "documents",
+      "at": {
+        "level": 0,
+        "x": 33,
+        "y": 11
+      },
+      "hidden": true
+    }
+  ],
+  "events": [
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 0
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Le tableau seul ne prouve rien : le registre des prêts est dans la galerie est, fermée à clé. La ronde est avancée et les alarmes sont réarmées.",
+        "en": "The painting alone proves nothing: the loan register is in the east gallery, which is locked. The night round is early and the alarms are armed again."
+      },
+      "effects": [
+        {
+          "kind": "objective",
+          "objective": 3
+        },
+        {
+          "kind": "rearm",
+          "alarm": 0
+        },
+        {
+          "kind": "relief",
+          "guard": 1,
+          "patrol": [
+            {
+              "level": 0,
+              "x": 22,
+              "y": 27,
+              "wait": 3
+            },
+            {
+              "level": 0,
+              "x": 36,
+              "y": 27,
+              "wait": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 3
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Une patrouille attend devant la sortie prévue. La camionnette s’est garée au sud-ouest.",
+        "en": "A patrol waits at the planned exit. The van has parked to the south-west."
+      },
+      "effects": [
+        {
+          "kind": "extraction",
+          "level": 0,
+          "shape": {
+            "x": 1,
+            "y": 30.5,
+            "width": 5,
+            "height": 4.5
+          }
+        },
+        {
+          "kind": "relief",
+          "guard": 5,
+          "patrol": [
+            {
+              "level": 0,
+              "x": 46,
+              "y": 28,
+              "wait": 3
+            },
+            {
+              "level": 0,
+              "x": 46,
+              "y": 33,
+              "wait": 3
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

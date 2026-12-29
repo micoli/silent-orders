@@ -1,0 +1,118 @@
+{
+  "base": "stasi-archive",
+  "briefing": {
+    "fr": "Leipzig, 1989. Volez la liste et les bandes avant les broyeurs. Le tireur couche un garde, l’espion prend son uniforme, le technicien ouvre, l’artificier attend son heure. La radio de l’Ouest vous suit.",
+    "en": "Leipzig, 1989. Steal the list and the tapes before the shredders do. The marksman drops a guard, the spy takes his uniform, the technician opens, the sapper waits for his moment. West radio is with you."
+  },
+  "par": 480,
+  "team": [
+    {
+      "specialist": "technician",
+      "start": {
+        "level": 0,
+        "x": 2.5,
+        "y": 40
+      }
+    },
+    {
+      "specialist": "spy",
+      "start": {
+        "level": 0,
+        "x": 4.5,
+        "y": 41
+      }
+    },
+    {
+      "specialist": "marksman",
+      "start": {
+        "level": 0,
+        "x": 2.5,
+        "y": 42.5
+      }
+    },
+    {
+      "specialist": "sapper",
+      "start": {
+        "level": 0,
+        "x": 5,
+        "y": 43
+      }
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "destroy",
+      "name": {
+        "fr": "Détruire la déchiqueteuse industrielle",
+        "en": "Destroy the industrial shredder"
+      },
+      "target": {
+        "level": 0,
+        "x": 34,
+        "y": 19.5,
+        "model": "machine"
+      },
+      "hidden": true
+    }
+  ],
+  "events": [
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 0
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Un camion vient de livrer les dossiers des manifestants au broyage. Faites sauter la grande déchiqueteuse.",
+        "en": "A truck has just brought the demonstrators’ files to be shredded. Blow up the big shredder."
+      },
+      "effects": [
+        {
+          "kind": "objective",
+          "objective": 4
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 4
+      },
+      "warning": 30,
+      "message": {
+        "fr": "La foule marche sur le Ring et la police barre le sud-est. Filez par le nord-ouest.",
+        "en": "The crowd is marching on the Ring and the police block the south-east. Slip out to the north-west."
+      },
+      "effects": [
+        {
+          "kind": "extraction",
+          "level": 0,
+          "shape": {
+            "x": 1,
+            "y": 1,
+            "width": 5,
+            "height": 4.5
+          }
+        },
+        {
+          "kind": "relief",
+          "guard": 1,
+          "patrol": [
+            {
+              "level": 0,
+              "x": 12,
+              "y": 29.5,
+              "wait": 3
+            },
+            {
+              "level": 0,
+              "x": 45,
+              "y": 29.5,
+              "wait": 3
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

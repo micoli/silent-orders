@@ -1,0 +1,117 @@
+{
+  "base": "laos-trail",
+  "briefing": {
+    "fr": "Laos, 1969. Une route qu’aucune carte ne montre. Comptez les camions, détruisez le dépôt, désormais sous clé. L’infiltré, le sapeur et la technicienne. La fréquence du bombardier reste ouverte.",
+    "en": "Laos, 1969. A road no map shows. Count the trucks, destroy the dump, now under lock. The infiltrator, the sapper and the technician. The spotter plane’s frequency stays open."
+  },
+  "par": 390,
+  "team": [
+    {
+      "specialist": "infiltrator",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 29.5
+      }
+    },
+    {
+      "specialist": "sapper",
+      "start": {
+        "level": 0,
+        "x": 3,
+        "y": 30.5
+      }
+    },
+    {
+      "specialist": "technician",
+      "start": {
+        "level": 0,
+        "x": 5,
+        "y": 30
+      }
+    }
+  ],
+  "locked": [
+    {
+      "level": 0,
+      "from": [29, 21],
+      "to": [30.5, 21]
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": {
+        "fr": "Saisir la carte des relais de la piste",
+        "en": "Seize the map of the trail’s way stations"
+      },
+      "item": "documents",
+      "at": {
+        "level": 0,
+        "x": 8,
+        "y": 23
+      },
+      "hidden": true
+    }
+  ],
+  "events": [
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 1
+      },
+      "warning": 30,
+      "message": {
+        "fr": "L’avion d’observation a vu un porteur cacher une sacoche au sud-ouest, sous les bambous. La carte des relais est dedans.",
+        "en": "The spotter plane saw a porter hide a satchel to the south-west, under the bamboo. The map of the way stations is in it."
+      },
+      "effects": [
+        {
+          "kind": "objective",
+          "objective": 3
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 3
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Un bataillon redescend la piste depuis le nord. L’hélicoptère vous reprend au sud-ouest.",
+        "en": "A battalion is coming down the trail from the north. The helicopter picks you up in the south-west."
+      },
+      "effects": [
+        {
+          "kind": "extraction",
+          "level": 0,
+          "shape": {
+            "x": 1,
+            "y": 26,
+            "width": 4.5,
+            "height": 5
+          }
+        },
+        {
+          "kind": "relief",
+          "guard": 0,
+          "patrol": [
+            {
+              "level": 0,
+              "x": 10,
+              "y": 11,
+              "wait": 3
+            },
+            {
+              "level": 0,
+              "x": 30,
+              "y": 11,
+              "wait": 3
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,126 @@
+{
+  "base": "bank",
+  "briefing": {
+    "fr": "L’agence du centre blanchit l’argent d’un cartel, et la salle des coffres est désormais verrouillée. L’infiltré fait tomber un uniforme, l’espionne le porte, le technicien ouvre. Restez à l’écoute de la radio.",
+    "en": "The downtown branch launders a cartel’s money, and the vault is now locked. The infiltrator frees a uniform, the spy wears it, the technician opens. Stay by the radio."
+  },
+  "par": 480,
+  "team": [
+    {
+      "specialist": "infiltrator",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 30
+      }
+    },
+    {
+      "specialist": "spy",
+      "start": {
+        "level": 0,
+        "x": 3,
+        "y": 30.7
+      }
+    },
+    {
+      "specialist": "technician",
+      "start": {
+        "level": 0,
+        "x": 4.5,
+        "y": 30
+      }
+    }
+  ],
+  "locked": [
+    {
+      "level": 0,
+      "from": [21, 11],
+      "to": [22.5, 11]
+    },
+    {
+      "level": 0,
+      "from": [25, 7],
+      "to": [25, 8.5]
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": {
+        "fr": "Saisir les comptes du cartel",
+        "en": "Seize the cartel’s accounts"
+      },
+      "item": "drive",
+      "at": {
+        "level": 0,
+        "x": 22.8,
+        "y": 7
+      },
+      "hidden": true
+    }
+  ],
+  "events": [
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 0
+      },
+      "warning": 30,
+      "message": {
+        "fr": "L’ouverture du coffre a réarmé l’alarme. Les comptes du cartel sont aussi dans le coffre : ne partez pas sans eux.",
+        "en": "Opening the vault has armed the alarm again. The cartel’s accounts are in the vault too: do not leave without them."
+      },
+      "effects": [
+        {
+          "kind": "objective",
+          "objective": 3
+        },
+        {
+          "kind": "rearm",
+          "alarm": 0
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 3
+      },
+      "warning": 30,
+      "message": {
+        "fr": "La police arrive par le nord-ouest. Sortez par la rue, au sud-ouest.",
+        "en": "The police are coming in from the north-west. Leave by the street, to the south-west."
+      },
+      "effects": [
+        {
+          "kind": "extraction",
+          "level": 0,
+          "shape": {
+            "x": 1,
+            "y": 28,
+            "width": 6,
+            "height": 3.5
+          }
+        },
+        {
+          "kind": "relief",
+          "guard": 2,
+          "patrol": [
+            {
+              "level": 0,
+              "x": 14,
+              "y": 3,
+              "wait": 3
+            },
+            {
+              "level": 0,
+              "x": 33.5,
+              "y": 3,
+              "wait": 3
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "base": "fuel-cache",
+  "briefing": {
+    "fr": "Fezzan, 1943. La colonne a branché une sirène au milieu de ses citernes. La technicienne la coupe, l’infiltré écarte la sentinelle, le sapeur met le feu au voyage. La radio reste ouverte.",
+    "en": "Fezzan, 1943. The column has wired a siren in among its tankers. The technician cuts it, the infiltrator removes the sentry, the sapper sets the journey alight. The radio stays on."
+  },
+  "par": 420,
+  "team": [
+    {
+      "specialist": "infiltrator",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 27
+      }
+    },
+    {
+      "specialist": "sapper",
+      "start": {
+        "level": 0,
+        "x": 3.5,
+        "y": 27.5
+      }
+    },
+    {
+      "specialist": "technician",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 25.5
+      }
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": {
+        "fr": "Prendre la carte des puits",
+        "en": "Take the map of the wells"
+      },
+      "item": "blueprints",
+      "at": {
+        "level": 0,
+        "x": 37,
+        "y": 11
+      },
+      "hidden": true
+    }
+  ],
+  "events": [
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 0
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Un prisonnier a lâché le morceau : leur officier a la carte des puits secrets, dans le campement de l’est. Sans elle, ils mourront de soif avant le printemps.",
+        "en": "A prisoner let it slip: their officer keeps the map of the secret wells, in the eastern camp. Without it their next column goes thirsty."
+      },
+      "effects": [
+        {
+          "kind": "objective",
+          "objective": 3
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 3
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Les flammes se voient à vingt kilomètres. L’avion se pose au nord-ouest, pas ailleurs.",
+        "en": "The flames can be seen twenty kilometres off. The plane is putting down to the north-west, nowhere else."
+      },
+      "effects": [
+        {
+          "kind": "extraction",
+          "level": 0,
+          "shape": {
+            "x": 1,
+            "y": 1,
+            "width": 4,
+            "height": 4
+          }
+        },
+        {
+          "kind": "relief",
+          "guard": 1,
+          "patrol": [
+            {
+              "level": 0,
+              "x": 36,
+              "y": 22,
+              "wait": 3
+            },
+            {
+              "level": 0,
+              "x": 36,
+              "y": 12,
+              "wait": 3
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

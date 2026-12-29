@@ -1,0 +1,122 @@
+{
+  "base": "havana-casino",
+  "briefing": {
+    "fr": "La Havane, 1958. La recette monte chez le gérant, mais le vrai trésor est ailleurs. L’infiltré grimpe, l’espion se fond dans le personnel, la technicienne ouvre les réserves. L’orchestre joue : écoutez la radio.",
+    "en": "Havana, 1958. The takings go up to the manager, but the real treasure lies elsewhere. The infiltrator climbs, the spy blends in with the staff, the technician opens the storerooms. The band is playing: mind the radio."
+  },
+  "par": 240,
+  "team": [
+    {
+      "specialist": "infiltrator",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 30
+      }
+    },
+    {
+      "specialist": "spy",
+      "start": {
+        "level": 0,
+        "x": 3.5,
+        "y": 30
+      }
+    },
+    {
+      "specialist": "technician",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 28
+      }
+    }
+  ],
+  "locked": [
+    {
+      "level": 0,
+      "from": [26, 15.5],
+      "to": [26, 17]
+    },
+    {
+      "level": 0,
+      "from": [34, 15.5],
+      "to": [34, 17]
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": {
+        "fr": "Prendre le carnet des pots-de-vin",
+        "en": "Take the book of bribes"
+      },
+      "item": "documents",
+      "at": {
+        "level": 0,
+        "x": 30,
+        "y": 16.5
+      },
+      "hidden": true
+    }
+  ],
+  "events": [
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 0
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Notre croupière parle : le gérant cache son carnet des pots-de-vin aux cuisines, derrière les caisses de rhum. La police entière y figure.",
+        "en": "Our croupier has talked: the manager hides his book of bribes in the kitchen, behind the rum crates. The whole police force is in it."
+      },
+      "effects": [
+        {
+          "kind": "objective",
+          "objective": 2
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 2
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Des voitures de la police s’arrêtent au nord. Une Buick vous attend au bout de l’avenue, au sud-est.",
+        "en": "Police cars are pulling up to the north. A Buick is waiting at the end of the avenue, to the south-east."
+      },
+      "effects": [
+        {
+          "kind": "extraction",
+          "level": 0,
+          "shape": {
+            "x": 42,
+            "y": 27,
+            "width": 4,
+            "height": 4
+          }
+        },
+        {
+          "kind": "relief",
+          "guard": 1,
+          "patrol": [
+            {
+              "level": 0,
+              "x": 12,
+              "y": 3,
+              "wait": 3
+            },
+            {
+              "level": 0,
+              "x": 40,
+              "y": 3,
+              "wait": 3
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

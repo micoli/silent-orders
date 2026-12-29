@@ -1,0 +1,118 @@
+{
+  "base": "cairo-tower",
+  "briefing": {
+    "fr": "Le Caire, 1961. La grande antenne parle à tout un continent. Le tireur couche le planton, l’espion prend sa tenue, la technicienne ouvre l’étage, l’artificier se tient prêt. Nous vous écoutons aussi.",
+    "en": "Cairo, 1961. The great aerial speaks to a continent. The marksman drops the doorman, the spy takes the uniform, the technician opens the way upstairs, the sapper stands by. We are listening too."
+  },
+  "par": 540,
+  "team": [
+    {
+      "specialist": "technician",
+      "start": {
+        "level": 0,
+        "x": 3,
+        "y": 43
+      }
+    },
+    {
+      "specialist": "spy",
+      "start": {
+        "level": 0,
+        "x": 5,
+        "y": 43
+      }
+    },
+    {
+      "specialist": "marksman",
+      "start": {
+        "level": 0,
+        "x": 3,
+        "y": 41
+      }
+    },
+    {
+      "specialist": "sapper",
+      "start": {
+        "level": 0,
+        "x": 5,
+        "y": 41
+      }
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "destroy",
+      "name": {
+        "fr": "Détruire le groupe électrogène de secours",
+        "en": "Destroy the backup generator"
+      },
+      "target": {
+        "level": 0,
+        "x": 44,
+        "y": 29,
+        "model": "generator"
+      },
+      "hidden": true
+    }
+  ],
+  "events": [
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 1
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Le message repasse à minuit, et la régie a un groupe de secours dans la cour sud-est. Détruisez-le.",
+        "en": "The message goes out again at midnight, and the station has a backup generator in the south-east yard. Destroy it."
+      },
+      "effects": [
+        {
+          "kind": "objective",
+          "objective": 4
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 4
+      },
+      "warning": 30,
+      "message": {
+        "fr": "La rue du Nil est barrée à l’ouest. Une felouque vous attend au sud-ouest.",
+        "en": "The Nile road is closed to the west. A felucca is waiting to the south-west."
+      },
+      "effects": [
+        {
+          "kind": "extraction",
+          "level": 0,
+          "shape": {
+            "x": 1,
+            "y": 41,
+            "width": 7,
+            "height": 4.5
+          }
+        },
+        {
+          "kind": "relief",
+          "guard": 11,
+          "patrol": [
+            {
+              "level": 0,
+              "x": 26,
+              "y": 36,
+              "wait": 3
+            },
+            {
+              "level": 0,
+              "x": 12,
+              "y": 42,
+              "wait": 3
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

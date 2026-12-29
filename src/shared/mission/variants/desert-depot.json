@@ -1,0 +1,108 @@
+{
+  "base": "desert-depot",
+  "briefing": {
+    "fr": "Tobrouk, 1943. Deux citernes à percer, et pas un abri. Le sapeur pose les charges, la technicienne fait taire les alarmes et ouvre ce qui est fermé, l’infiltré veille au couteau. Radio ouverte.",
+    "en": "Tobruk, 1943. Two tanks to blow and no cover. The sapper lays the charges, the technician silences the alarms and opens what is shut, the infiltrator keeps watch with a knife. Radio on."
+  },
+  "par": 480,
+  "team": [
+    {
+      "specialist": "infiltrator",
+      "start": {
+        "level": 0,
+        "x": 3,
+        "y": 32
+      }
+    },
+    {
+      "specialist": "sapper",
+      "start": {
+        "level": 0,
+        "x": 4.5,
+        "y": 33
+      }
+    },
+    {
+      "specialist": "technician",
+      "start": {
+        "level": 0,
+        "x": 3,
+        "y": 34
+      }
+    }
+  ],
+  "locked": [
+    {
+      "level": 0,
+      "from": [33, 20],
+      "to": [34.5, 20]
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": {
+        "fr": "Prendre le code radio de la garnison",
+        "en": "Take the garrison’s radio code"
+      },
+      "item": "codebook",
+      "at": {
+        "level": 0,
+        "x": 35,
+        "y": 23.5
+      },
+      "hidden": true
+    }
+  ],
+  "events": [
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 1
+      },
+      "warning": 30,
+      "message": {
+        "fr": "La garnison appelle Benghazi. Le code radio est enfermé au cantonnement : avec lui, nous répondrons à leur place.",
+        "en": "The garrison is calling Benghazi. The radio code is locked in the quarters: with it, we will answer in their place."
+      },
+      "effects": [
+        {
+          "kind": "objective",
+          "objective": 4
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 4
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Une colonne de secours approche malgré tout. Le camion du désert vous reprendra au nord-ouest.",
+        "en": "A relief column is coming anyway. The desert truck will pick you up to the north-west."
+      },
+      "effects": [
+        {
+          "kind": "extraction",
+          "level": 0,
+          "shape": {
+            "x": 1,
+            "y": 1,
+            "width": 4,
+            "height": 3.5
+          }
+        },
+        {
+          "kind": "reinforcements",
+          "count": 2,
+          "focus": {
+            "level": 0,
+            "x": 30,
+            "y": 21
+          }
+        }
+      ]
+    }
+  ]
+}

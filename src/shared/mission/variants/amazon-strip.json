@@ -1,0 +1,117 @@
+{
+  "base": "amazon-strip",
+  "briefing": {
+    "fr": "Amazonie, 1971. L’infiltré prend le carnet de vol, le sapeur cloue l’avion au sol. La technicienne s’occupe des cadenas. La radio grésille, mais elle tient.",
+    "en": "Amazonia, 1971. The infiltrator takes the logbook, the sapper keeps the plane on the ground. The technician sees to the padlocks. The radio crackles, but it holds."
+  },
+  "par": 420,
+  "team": [
+    {
+      "specialist": "infiltrator",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 32
+      }
+    },
+    {
+      "specialist": "sapper",
+      "start": {
+        "level": 0,
+        "x": 3.5,
+        "y": 32.5
+      }
+    },
+    {
+      "specialist": "technician",
+      "start": {
+        "level": 0,
+        "x": 5,
+        "y": 32.5
+      }
+    }
+  ],
+  "locked": [
+    {
+      "level": 0,
+      "from": [15, 21],
+      "to": [16.5, 21]
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": {
+        "fr": "Prendre le manifeste de la cargaison",
+        "en": "Take the cargo manifest"
+      },
+      "item": "documents",
+      "at": {
+        "level": 0,
+        "x": 15.5,
+        "y": 24
+      },
+      "hidden": true
+    }
+  ],
+  "events": [
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 1
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Bien joué, mais la cargaison a déjà été déchargée. Le manifeste qui dit où elle va est dans la remise, sous clé.",
+        "en": "Well done, but the cargo has already been unloaded. The manifest saying where it goes is locked in the shed."
+      },
+      "effects": [
+        {
+          "kind": "objective",
+          "objective": 3
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 3
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Les trafiquants remontent la piste. L’hydravion se posera sur le bras nord-ouest : allez-y.",
+        "en": "The traffickers are coming up the strip. The seaplane will set down on the north-western arm: get there."
+      },
+      "effects": [
+        {
+          "kind": "extraction",
+          "level": 0,
+          "shape": {
+            "x": 1,
+            "y": 1,
+            "width": 4.5,
+            "height": 4.5
+          }
+        },
+        {
+          "kind": "relief",
+          "guard": 3,
+          "patrol": [
+            {
+              "level": 0,
+              "x": 6,
+              "y": 9,
+              "wait": 3
+            },
+            {
+              "level": 0,
+              "x": 20,
+              "y": 9,
+              "wait": 3
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

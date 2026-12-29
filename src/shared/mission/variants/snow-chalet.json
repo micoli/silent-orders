@@ -1,0 +1,104 @@
+{
+  "base": "snow-chalet",
+  "briefing": {
+    "fr": "Valais, l’hiver dernier. L’infiltré prend le carnet, le sapeur coupe la parabole, la technicienne garde ses crochets pour le garage. Silence sur la neige, oreille à la radio.",
+    "en": "Valais, last winter. The infiltrator takes the notebook, the sapper cuts the dish, the technician saves the picks for the garage. Silence on the snow, ear on the radio."
+  },
+  "par": 480,
+  "team": [
+    {
+      "specialist": "infiltrator",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 3
+      }
+    },
+    {
+      "specialist": "sapper",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 5
+      }
+    },
+    {
+      "specialist": "technician",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 7
+      }
+    }
+  ],
+  "locked": [
+    {
+      "level": 0,
+      "from": [16, 20],
+      "to": [16, 22]
+    },
+    {
+      "level": 0,
+      "from": [23, 20],
+      "to": [23, 21.5]
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": {
+        "fr": "Prendre la copie cachée au garage",
+        "en": "Take the copy hidden in the garage"
+      },
+      "item": "codebook",
+      "at": {
+        "level": 0,
+        "x": 18,
+        "y": 22
+      },
+      "hidden": true
+    }
+  ],
+  "events": [
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 1
+      },
+      "warning": 30,
+      "message": {
+        "fr": "La parabole est morte, mais il manque six mots au carnet. Il en garde la fin au garage, sous clé. Allez la chercher.",
+        "en": "The dish is dead, but six words are missing from the notebook. He keeps the end in the locked garage. Go and get it."
+      },
+      "effects": [
+        {
+          "kind": "objective",
+          "objective": 3
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 3
+      },
+      "warning": 30,
+      "message": {
+        "fr": "La jeep fait demi-tour, ils ont vu vos traces. Le traîneau vous attend un peu plus à l’ouest.",
+        "en": "The jeep is turning back, they have seen your tracks. The sledge is waiting a little further west."
+      },
+      "effects": [
+        {
+          "kind": "extraction",
+          "level": 0,
+          "shape": {
+            "x": 30,
+            "y": 31.5,
+            "width": 5,
+            "height": 4
+          }
+        }
+      ]
+    }
+  ]
+}

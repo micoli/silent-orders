@@ -1,0 +1,122 @@
+{
+  "base": "consulate",
+  "briefing": {
+    "fr": "Un valet du consulat a laissé une clé au premier étage, et le consul ferme désormais ses portes. L’infiltré grimpe, l’espionne sert à table, la technicienne s’occupe des serrures. Restez sur la fréquence.",
+    "en": "A footman left a key on the first floor of the consulate, and the consul now locks his doors. The infiltrator climbs, the spy can wait at table, the technician minds the locks. Stay on the channel."
+  },
+  "par": 450,
+  "team": [
+    {
+      "specialist": "infiltrator",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 2
+      }
+    },
+    {
+      "specialist": "spy",
+      "start": {
+        "level": 0,
+        "x": 3.5,
+        "y": 1.5
+      }
+    },
+    {
+      "specialist": "technician",
+      "start": {
+        "level": 0,
+        "x": 5,
+        "y": 3
+      }
+    }
+  ],
+  "locked": [
+    {
+      "level": 0,
+      "from": [23, 13],
+      "to": [23, 14.5]
+    },
+    {
+      "level": 0,
+      "from": [27, 19],
+      "to": [28.5, 19]
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": {
+        "fr": "Photographier le plan de table",
+        "en": "Photograph the seating plan"
+      },
+      "item": "documents",
+      "at": {
+        "level": 0,
+        "x": 27,
+        "y": 12
+      },
+      "hidden": true
+    }
+  ],
+  "events": [
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 0
+      },
+      "warning": 30,
+      "message": {
+        "fr": "La clé ouvre un coffre, mais on ignore qui doit le recevoir. Le plan de table du dîner le dit : salle à manger, fermée.",
+        "en": "The key opens a safe deposit, but we do not know who is meant to get it. Tonight’s seating plan says: dining room, locked."
+      },
+      "effects": [
+        {
+          "kind": "objective",
+          "objective": 3
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 3
+      },
+      "warning": 30,
+      "message": {
+        "fr": "La limousine du consul rentre plus tôt que prévu. Sortez par le sud-est, derrière les arbres.",
+        "en": "The consul’s limousine is back early. Leave by the south-east, behind the trees."
+      },
+      "effects": [
+        {
+          "kind": "extraction",
+          "level": 0,
+          "shape": {
+            "x": 40,
+            "y": 29,
+            "width": 4.5,
+            "height": 4
+          }
+        },
+        {
+          "kind": "relief",
+          "guard": 5,
+          "patrol": [
+            {
+              "level": 0,
+              "x": 4,
+              "y": 27,
+              "wait": 3
+            },
+            {
+              "level": 0,
+              "x": 19.5,
+              "y": 27,
+              "wait": 3
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

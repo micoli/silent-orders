@@ -1,0 +1,108 @@
+{
+  "base": "desert-airstrip",
+  "briefing": {
+    "fr": "El Agheila, 1943. Les deux chasseurs dorment sur la piste, sous l’œil d’une sirène. La technicienne la fait taire, le sapeur s’occupe des avions, l’infiltré surveille le sable. Gardez une oreille sur le poste radio.",
+    "en": "El Agheila, 1943. The two fighters sleep on the strip under the eye of a siren. The technician silences it, the sapper sees to the aircraft, the infiltrator watches the sand. Keep an ear on the wireless."
+  },
+  "par": 420,
+  "team": [
+    {
+      "specialist": "infiltrator",
+      "start": {
+        "level": 0,
+        "x": 3,
+        "y": 31
+      }
+    },
+    {
+      "specialist": "sapper",
+      "start": {
+        "level": 0,
+        "x": 4.5,
+        "y": 32
+      }
+    },
+    {
+      "specialist": "technician",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 29
+      }
+    }
+  ],
+  "locked": [
+    {
+      "level": 0,
+      "from": [43, 21],
+      "to": [44.5, 21]
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": {
+        "fr": "Prendre le tableau des convois",
+        "en": "Take the convoy board"
+      },
+      "item": "documents",
+      "at": {
+        "level": 0,
+        "x": 43.5,
+        "y": 24
+      },
+      "hidden": true
+    }
+  ],
+  "events": [
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 0
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Ici Le Caire. La tour de contrôle tient l’horaire des convois alliés repérés : il ne doit pas rester chez eux. La porte est fermée à clé.",
+        "en": "Cairo calling. The control hut holds the timetable of the Allied convoys they have spotted: it must not stay with them. The door is locked."
+      },
+      "effects": [
+        {
+          "kind": "objective",
+          "objective": 3
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 3
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Poussière à l’est : une patrouille revient. Le camion vous attend désormais au sud-ouest.",
+        "en": "Dust to the east: a patrol is coming back. The lorry now waits for you to the south-west."
+      },
+      "effects": [
+        {
+          "kind": "extraction",
+          "level": 0,
+          "shape": {
+            "x": 1,
+            "y": 29,
+            "width": 4,
+            "height": 4
+          }
+        },
+        {
+          "kind": "reinforcements",
+          "count": 2,
+          "focus": {
+            "level": 0,
+            "x": 30,
+            "y": 6
+          }
+        }
+      ]
+    }
+  ]
+}

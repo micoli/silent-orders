@@ -1,0 +1,117 @@
+{
+  "base": "water-plant",
+  "briefing": {
+    "fr": "Lorraine, 2024. La station empoisonne la rivière et falsifie ses propres mesures. Le technicien ouvre la salle des pompes, l’infiltré écarte le gardien du portail, le sapeur coupe le dosage. Les riverains écoutent sur la même fréquence.",
+    "en": "Lorraine, 2024. The plant poisons the river and forges its own readings. The technician opens the pump room, the infiltrator removes the gatekeeper, the sapper stops the dosing. The riverside folk listen on the same frequency."
+  },
+  "par": 480,
+  "team": [
+    {
+      "specialist": "infiltrator",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 34.5
+      }
+    },
+    {
+      "specialist": "sapper",
+      "start": {
+        "level": 0,
+        "x": 3.5,
+        "y": 34.5
+      }
+    },
+    {
+      "specialist": "technician",
+      "start": {
+        "level": 0,
+        "x": 5,
+        "y": 34.5
+      }
+    }
+  ],
+  "locked": [
+    {
+      "level": 0,
+      "from": [35, 22],
+      "to": [36.5, 22]
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "destroy",
+      "name": {
+        "fr": "Détruire la réserve de produit",
+        "en": "Destroy the chemical stock"
+      },
+      "target": {
+        "level": 0,
+        "x": 21.5,
+        "y": 25,
+        "model": "barrels"
+      },
+      "hidden": true
+    }
+  ],
+  "events": [
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 0
+      },
+      "warning": 30,
+      "message": {
+        "fr": "D’après ces mesures, il reste de quoi empoisonner la vallée tout l’hiver. Les fûts sont entre les bassins, au sud. Détruisez-les.",
+        "en": "By these readings, there is enough left to poison the valley all winter. The drums are between the basins, to the south. Destroy them."
+      },
+      "effects": [
+        {
+          "kind": "objective",
+          "objective": 3
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 3
+      },
+      "warning": 30,
+      "message": {
+        "fr": "La relève arrive par le portail sud et le chemin du haut est surveillé. Une voiture vous attend au sud-est.",
+        "en": "The relief is coming through the south gate and the upper path is watched. A car is waiting to the south-east."
+      },
+      "effects": [
+        {
+          "kind": "extraction",
+          "level": 0,
+          "shape": {
+            "x": 44,
+            "y": 31,
+            "width": 5,
+            "height": 4.5
+          }
+        },
+        {
+          "kind": "relief",
+          "guard": 5,
+          "patrol": [
+            {
+              "level": 0,
+              "x": 6,
+              "y": 6,
+              "wait": 3
+            },
+            {
+              "level": 0,
+              "x": 20,
+              "y": 2,
+              "wait": 3
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

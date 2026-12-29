@@ -1,0 +1,130 @@
+{
+  "base": "trieste",
+  "briefing": {
+    "fr": "Trieste, 1950. L’arrière-salle du café ferme désormais à clé. Le plongeur vient par le môle, le technicien ouvre, l’infiltré désarme la police et l’espionne porte son uniforme. Le consul écoute.",
+    "en": "Trieste, 1950. The café’s back room is locked now. The diver comes in by the mole, the technician opens, the infiltrator deals with the police and the spy wears their uniform. The consul is listening."
+  },
+  "par": 480,
+  "team": [
+    {
+      "specialist": "diver",
+      "start": {
+        "level": 0,
+        "x": 3,
+        "y": 41
+      }
+    },
+    {
+      "specialist": "spy",
+      "start": {
+        "level": 0,
+        "x": 5,
+        "y": 41
+      }
+    },
+    {
+      "specialist": "technician",
+      "start": {
+        "level": 0,
+        "x": 3,
+        "y": 42.5
+      }
+    },
+    {
+      "specialist": "infiltrator",
+      "start": {
+        "level": 0,
+        "x": 5,
+        "y": 42.5
+      }
+    }
+  ],
+  "locked": [
+    {
+      "level": 0,
+      "from": [30, 13],
+      "to": [30, 14.5]
+    },
+    {
+      "level": 0,
+      "from": [33, 18],
+      "to": [34.5, 18]
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": {
+        "fr": "Prendre le registre des paiements à la police alliée",
+        "en": "Take the payment ledger from the Allied police"
+      },
+      "item": "documents",
+      "at": {
+        "level": 0,
+        "x": 44,
+        "y": 25.5
+      },
+      "hidden": true
+    }
+  ],
+  "events": [
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 0
+      },
+      "warning": 30,
+      "message": {
+        "fr": "La mallette ne nomme personne. Le registre des paiements, lui, est au poste de la police alliée.",
+        "en": "The briefcase names nobody. The payment ledger does, and it is at the Allied police post."
+      },
+      "effects": [
+        {
+          "kind": "objective",
+          "objective": 5
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 5
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Le traître a donné l’alerte à la frontière. Le bateau revient vous prendre au sud-ouest, là où vous avez débarqué.",
+        "en": "The traitor has warned the border post. The boat is coming back to the south-west, where you landed."
+      },
+      "effects": [
+        {
+          "kind": "extraction",
+          "level": 0,
+          "shape": {
+            "x": 11,
+            "y": 41.5,
+            "width": 7,
+            "height": 2.5
+          }
+        },
+        {
+          "kind": "relief",
+          "guard": 8,
+          "patrol": [
+            {
+              "level": 0,
+              "x": 12,
+              "y": 31.4,
+              "wait": 3
+            },
+            {
+              "level": 0,
+              "x": 34,
+              "y": 31.4,
+              "wait": 3
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

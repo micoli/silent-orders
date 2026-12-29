@@ -1,0 +1,122 @@
+{
+  "base": "dakar-fort",
+  "briefing": {
+    "fr": "Dakar, 1943. La chambre forte du vieux fort est verrouillée et une sentinelle en garde la porte. L’infiltré l’écarte, la technicienne ouvre, le sapeur garde ses charges prêtes. Restez à l’écoute de la radio.",
+    "en": "Dakar, 1943. The vault of the old fort is locked and a sentry guards its door. The infiltrator removes him, the technician opens, the sapper keeps the charges ready. Stay by the radio."
+  },
+  "par": 450,
+  "team": [
+    {
+      "specialist": "infiltrator",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 13
+      }
+    },
+    {
+      "specialist": "sapper",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 15
+      }
+    },
+    {
+      "specialist": "technician",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 11
+      }
+    }
+  ],
+  "locked": [
+    {
+      "level": 0,
+      "from": [26, 12],
+      "to": [26, 13.5]
+    },
+    {
+      "level": 0,
+      "from": [28, 18],
+      "to": [29.5, 18]
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "destroy",
+      "name": {
+        "fr": "Détruire l’émetteur de la garnison",
+        "en": "Destroy the garrison’s transmitter"
+      },
+      "target": {
+        "level": 0,
+        "x": 31,
+        "y": 22.5,
+        "model": "metal-shelf"
+      },
+      "hidden": true
+    }
+  ],
+  "events": [
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 0
+      },
+      "warning": 30,
+      "message": {
+        "fr": "L’officier de quart doit appeler la marine dans l’heure. L’émetteur est dans le casernement fermé : détruisez-le.",
+        "en": "The duty officer is to call the navy within the hour. The transmitter is in the locked quarters: destroy it."
+      },
+      "effects": [
+        {
+          "kind": "objective",
+          "objective": 2
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 2
+      },
+      "warning": 30,
+      "message": {
+        "fr": "La relève débarque au sud. Une pirogue vous attend au nord-ouest.",
+        "en": "The relief is landing to the south. A canoe waits for you in the north-west."
+      },
+      "effects": [
+        {
+          "kind": "extraction",
+          "level": 0,
+          "shape": {
+            "x": 1,
+            "y": 1,
+            "width": 4,
+            "height": 4
+          }
+        },
+        {
+          "kind": "relief",
+          "guard": 4,
+          "patrol": [
+            {
+              "level": 0,
+              "x": 40,
+              "y": 20,
+              "wait": 3
+            },
+            {
+              "level": 0,
+              "x": 39,
+              "y": 28,
+              "wait": 3
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

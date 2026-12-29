@@ -1,0 +1,135 @@
+{
+  "base": "rail-yard",
+  "briefing": {
+    "fr": "Un convoi part à l’aube. L’infiltré ouvre la voie, le technicien force la gare, le sapeur détruit la locomotive, et l’espionne saura circuler sous un uniforme emprunté. Londres écoute, écoutez Londres.",
+    "en": "A convoy leaves at dawn. The infiltrator clears the way, the technician forces the station, the sapper wrecks the locomotive, and the spy can walk about in a borrowed uniform. London listens: listen to London."
+  },
+  "par": 720,
+  "team": [
+    {
+      "specialist": "infiltrator",
+      "start": {
+        "level": 0,
+        "x": 3,
+        "y": 28
+      }
+    },
+    {
+      "specialist": "sapper",
+      "start": {
+        "level": 0,
+        "x": 4.5,
+        "y": 29
+      }
+    },
+    {
+      "specialist": "spy",
+      "start": {
+        "level": 0,
+        "x": 3,
+        "y": 26
+      }
+    },
+    {
+      "specialist": "technician",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 24
+      }
+    }
+  ],
+  "locked": [
+    {
+      "level": 0,
+      "from": [22, 7],
+      "to": [23.5, 7]
+    },
+    {
+      "level": 0,
+      "from": [28, 3.5],
+      "to": [28, 5]
+    },
+    {
+      "level": 0,
+      "from": [40, 9],
+      "to": [42, 9]
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": {
+        "fr": "Emporter la liste des cheminots arrêtés",
+        "en": "Take the list of arrested railwaymen"
+      },
+      "item": "documents",
+      "at": {
+        "level": 0,
+        "x": 43,
+        "y": 4
+      },
+      "hidden": true
+    }
+  ],
+  "events": [
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 1
+      },
+      "warning": 30,
+      "message": {
+        "fr": "La Gestapo a dressé la liste des cheminots à arrêter à midi. Elle est à l’atelier, sous clé. Prévenons-les avant.",
+        "en": "The Gestapo has drawn up the list of railwaymen to arrest at noon. It is locked in the workshop. Let us warn them first."
+      },
+      "effects": [
+        {
+          "kind": "objective",
+          "objective": 3
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 3
+      },
+      "warning": 30,
+      "message": {
+        "fr": "La colonne de secours arrive par la route de l’est. Le maquis vous attend à l’ouest, à la lisière du bois.",
+        "en": "The breakdown column is coming by the east road. The maquis is waiting to the west, at the edge of the wood."
+      },
+      "effects": [
+        {
+          "kind": "extraction",
+          "level": 0,
+          "shape": {
+            "x": 1,
+            "y": 12,
+            "width": 5,
+            "height": 4.5
+          }
+        },
+        {
+          "kind": "relief",
+          "guard": 0,
+          "patrol": [
+            {
+              "level": 0,
+              "x": 8,
+              "y": 21.5,
+              "wait": 3
+            },
+            {
+              "level": 0,
+              "x": 30,
+              "y": 22,
+              "wait": 3
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

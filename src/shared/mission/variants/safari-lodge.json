@@ -1,0 +1,117 @@
+{
+  "base": "safari-lodge",
+  "briefing": {
+    "fr": "Rhodésie, 1966. Un marchand d’armes chasse le buffle et signe des contrats entre deux battues. La technicienne coupe l’alarme, l’infiltré écarte l’officier, l’espionne prend les contrats sous son uniforme. Restez à l’écoute de la radio.",
+    "en": "Rhodesia, 1966. An arms dealer hunts buffalo and signs contracts between two drives. The technician cuts the alarm, the infiltrator removes the officer, the spy takes the contracts in uniform. Stay by the radio."
+  },
+  "par": 480,
+  "team": [
+    {
+      "specialist": "infiltrator",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 31.5
+      }
+    },
+    {
+      "specialist": "spy",
+      "start": {
+        "level": 0,
+        "x": 3.5,
+        "y": 32
+      }
+    },
+    {
+      "specialist": "technician",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 29.5
+      }
+    }
+  ],
+  "locked": [
+    {
+      "level": 0,
+      "from": [12, 14],
+      "to": [13.5, 14]
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": {
+        "fr": "Saisir le carnet de livraisons",
+        "en": "Seize the delivery book"
+      },
+      "item": "codebook",
+      "at": {
+        "level": 0,
+        "x": 12,
+        "y": 11.8
+      },
+      "hidden": true
+    }
+  ],
+  "events": [
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 0
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Un porteur nous prévient : les routes de livraison sont notées dans un carnet, au bungalow de l’ouest, fermé à clé.",
+        "en": "A porter warns us: the delivery routes are written in a book, in the locked west bungalow."
+      },
+      "effects": [
+        {
+          "kind": "objective",
+          "objective": 2
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 2
+      },
+      "warning": 30,
+      "message": {
+        "fr": "La chasse rentre par la piste du nord. L’avion se posera au sud-est.",
+        "en": "The hunting party is coming back along the north track. The plane will land in the south-east."
+      },
+      "effects": [
+        {
+          "kind": "extraction",
+          "level": 0,
+          "shape": {
+            "x": 42,
+            "y": 29,
+            "width": 5,
+            "height": 4
+          }
+        },
+        {
+          "kind": "relief",
+          "guard": 5,
+          "patrol": [
+            {
+              "level": 0,
+              "x": 6,
+              "y": 3,
+              "wait": 3
+            },
+            {
+              "level": 0,
+              "x": 20,
+              "y": 3,
+              "wait": 3
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

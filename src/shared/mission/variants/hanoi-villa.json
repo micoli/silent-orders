@@ -1,0 +1,122 @@
+{
+  "base": "hanoi-villa",
+  "briefing": {
+    "fr": "Hanoï, 1943. Le conseiller reçoit au salon, son coffre est à l’étage et la glycine monte jusqu’au balcon. L’infiltré grimpe, l’espionne passe sous l’uniforme, la technicienne ouvre. Restez à l’écoute de la radio.",
+    "en": "Hanoi, 1943. The adviser entertains in the drawing room, his safe is upstairs and the wisteria climbs to the balcony. The infiltrator climbs, the spy passes in uniform, the technician opens. Stay by the radio."
+  },
+  "par": 540,
+  "team": [
+    {
+      "specialist": "infiltrator",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 3
+      }
+    },
+    {
+      "specialist": "spy",
+      "start": {
+        "level": 0,
+        "x": 3,
+        "y": 2
+      }
+    },
+    {
+      "specialist": "technician",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 5
+      }
+    }
+  ],
+  "locked": [
+    {
+      "level": 1,
+      "from": [16, 16],
+      "to": [17.5, 16]
+    },
+    {
+      "level": 1,
+      "from": [21, 11],
+      "to": [21, 12.5]
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": {
+        "fr": "Prendre le carnet du conseiller",
+        "en": "Take the adviser’s notebook"
+      },
+      "item": "codebook",
+      "at": {
+        "level": 1,
+        "x": 17.5,
+        "y": 13.5
+      },
+      "hidden": true
+    }
+  ],
+  "events": [
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 0
+      },
+      "warning": 30,
+      "message": {
+        "fr": "L’or ne suffit pas : le carnet des informateurs est resté dans la chambre, à l’étage, et elle est fermée à clé.",
+        "en": "The gold is not enough: the notebook of informers stayed in the bedroom upstairs, and it is locked."
+      },
+      "effects": [
+        {
+          "kind": "objective",
+          "objective": 3
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 3
+      },
+      "warning": 30,
+      "message": {
+        "fr": "La voiture de l’état-major s’arrête devant le perron. Ressortez par le nord-ouest.",
+        "en": "The staff car is pulling up at the front steps. Get out by the north-west."
+      },
+      "effects": [
+        {
+          "kind": "extraction",
+          "level": 0,
+          "shape": {
+            "x": 1,
+            "y": 1,
+            "width": 5,
+            "height": 4
+          }
+        },
+        {
+          "kind": "relief",
+          "guard": 4,
+          "patrol": [
+            {
+              "level": 0,
+              "x": 38,
+              "y": 29,
+              "wait": 3
+            },
+            {
+              "level": 0,
+              "x": 38,
+              "y": 18,
+              "wait": 3
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

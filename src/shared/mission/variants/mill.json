@@ -1,0 +1,127 @@
+{
+  "base": "mill",
+  "briefing": {
+    "fr": "Le vieux moulin alimente tout le secteur, et la salle des turbines ferme désormais à clé. Le technicien ouvre, le sapeur pose sa charge, l’infiltré surveille le meunier et ses hôtes. Gardez l’écoute.",
+    "en": "The old mill powers the whole sector, and the turbine hall is now locked. The technician opens, the sapper sets the charge, the infiltrator watches the miller and his guests. Keep listening."
+  },
+  "par": 480,
+  "team": [
+    {
+      "specialist": "infiltrator",
+      "start": {
+        "level": 0,
+        "x": 3,
+        "y": 18
+      }
+    },
+    {
+      "specialist": "sapper",
+      "start": {
+        "level": 0,
+        "x": 3,
+        "y": 20
+      }
+    },
+    {
+      "specialist": "technician",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 16
+      }
+    }
+  ],
+  "locked": [
+    {
+      "level": 0,
+      "from": [22, 8.5],
+      "to": [22, 10]
+    },
+    {
+      "level": 0,
+      "from": [25, 13],
+      "to": [26.5, 13]
+    },
+    {
+      "level": 0,
+      "from": [28, 17],
+      "to": [28, 18.5]
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": {
+        "fr": "Emporter le plan du réseau électrique",
+        "en": "Take the plan of the power grid"
+      },
+      "item": "blueprints",
+      "at": {
+        "level": 0,
+        "x": 23.8,
+        "y": 18.8
+      },
+      "hidden": true
+    }
+  ],
+  "events": [
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 0
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Ici le meunier : l’ingénieur allemand a laissé le plan du réseau chez moi, sous clé. Avec lui, Londres saura où frapper ensuite.",
+        "en": "The miller here: the German engineer left the grid plan in my house, under lock. With it, London will know where to strike next."
+      },
+      "effects": [
+        {
+          "kind": "objective",
+          "objective": 2
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 2
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Une patrouille remonte la route du sud pour voir d’où vient la fumée. Décrochez par le nord.",
+        "en": "A patrol is coming up the south road to see where the smoke comes from. Pull out to the north."
+      },
+      "effects": [
+        {
+          "kind": "extraction",
+          "level": 0,
+          "shape": {
+            "x": 1,
+            "y": 1,
+            "width": 4,
+            "height": 4
+          }
+        },
+        {
+          "kind": "relief",
+          "guard": 3,
+          "patrol": [
+            {
+              "level": 0,
+              "x": 20,
+              "y": 24,
+              "wait": 3
+            },
+            {
+              "level": 0,
+              "x": 34,
+              "y": 24,
+              "wait": 3
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

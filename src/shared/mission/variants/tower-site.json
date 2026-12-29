@@ -1,0 +1,117 @@
+{
+  "base": "tower-site",
+  "briefing": {
+    "fr": "Le promoteur vend des appartements dans une tour qui se fissure. L’infiltré récupère le vrai rapport, le sapeur découpe la clôture, le technicien s’occupe de l’alarme et des serrures. Le chef de chantier a votre numéro.",
+    "en": "The developer is selling flats in a tower that is already cracking. The infiltrator recovers the true report, the sapper cuts the fence, the technician handles the alarm and the locks. The site foreman has your number."
+  },
+  "par": 420,
+  "team": [
+    {
+      "specialist": "infiltrator",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 33
+      }
+    },
+    {
+      "specialist": "sapper",
+      "start": {
+        "level": 0,
+        "x": 3,
+        "y": 28.8
+      }
+    },
+    {
+      "specialist": "technician",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 30.5
+      }
+    }
+  ],
+  "locked": [
+    {
+      "level": 1,
+      "from": [27, 10],
+      "to": [27, 11.5]
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "destroy",
+      "name": {
+        "fr": "Détruire le serveur des essais truqués",
+        "en": "Destroy the server with the rigged test results"
+      },
+      "target": {
+        "level": 1,
+        "x": 30,
+        "y": 10.5,
+        "model": "servers"
+      },
+      "hidden": true
+    }
+  ],
+  "events": [
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 0
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Le chef de chantier rappelle : le promoteur a des résultats d’essais truqués sur un serveur, au premier étage, dans la gaine fermée à clé. Sans lui, il n’a plus d’alibi.",
+        "en": "The foreman calls back: the developer keeps rigged test results on a server, first floor, in the locked shaft room. Without it there is no alibi left."
+      },
+      "effects": [
+        {
+          "kind": "objective",
+          "objective": 3
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 3
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Les toupies du matin arrivent par le sud avec les vigiles. Sortez par le nord, derrière la palissade.",
+        "en": "The morning mixers are coming in from the south with the watchmen. Leave by the north, behind the hoarding."
+      },
+      "effects": [
+        {
+          "kind": "extraction",
+          "level": 0,
+          "shape": {
+            "x": 23,
+            "y": 0,
+            "width": 4,
+            "height": 4
+          }
+        },
+        {
+          "kind": "relief",
+          "guard": 1,
+          "patrol": [
+            {
+              "level": 0,
+              "x": 10,
+              "y": 18,
+              "wait": 3
+            },
+            {
+              "level": 0,
+              "x": 10,
+              "y": 27,
+              "wait": 3
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

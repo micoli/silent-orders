@@ -1,0 +1,117 @@
+{
+  "base": "ksar",
+  "briefing": {
+    "fr": "Sud marocain, 1943. La radio de la tour émet toujours, et le grenier du ksar est désormais fermé à clé. L’infiltré grimpe aux chiffres, la technicienne ouvre, le sapeur attend son heure. Écoutez la radio.",
+    "en": "Southern Morocco, 1943. The tower radio is still sending, and the ksar’s granary is now locked. The infiltrator climbs for the ciphers, the technician opens, the sapper bides his time. Listen to the radio."
+  },
+  "par": 450,
+  "team": [
+    {
+      "specialist": "infiltrator",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 31
+      }
+    },
+    {
+      "specialist": "sapper",
+      "start": {
+        "level": 0,
+        "x": 3.5,
+        "y": 31.5
+      }
+    },
+    {
+      "specialist": "technician",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 29
+      }
+    }
+  ],
+  "locked": [
+    {
+      "level": 0,
+      "from": [16, 14],
+      "to": [17.5, 14]
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "destroy",
+      "name": {
+        "fr": "Détruire le poste de secours",
+        "en": "Destroy the spare set"
+      },
+      "target": {
+        "level": 0,
+        "x": 15,
+        "y": 10,
+        "model": "radio"
+      },
+      "hidden": true
+    }
+  ],
+  "events": [
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 0
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Ils ont un poste de secours. Un berger l’a vu entrer au grenier, sous la tour, avec deux caisses de piles. Qu’il n’émette jamais.",
+        "en": "They keep a spare set. A shepherd saw it carried into the granary with two crates of batteries. It must never go on air."
+      },
+      "effects": [
+        {
+          "kind": "objective",
+          "objective": 2
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 2
+      },
+      "warning": 30,
+      "message": {
+        "fr": "La détonation a réveillé toute la palmeraie. Les mules vous attendent au sud-ouest.",
+        "en": "The blast has woken the whole palm grove. The mules are waiting to the south-west."
+      },
+      "effects": [
+        {
+          "kind": "extraction",
+          "level": 0,
+          "shape": {
+            "x": 1,
+            "y": 29,
+            "width": 4,
+            "height": 4
+          }
+        },
+        {
+          "kind": "relief",
+          "guard": 1,
+          "patrol": [
+            {
+              "level": 0,
+              "x": 9.5,
+              "y": 5,
+              "wait": 3
+            },
+            {
+              "level": 0,
+              "x": 9.5,
+              "y": 12,
+              "wait": 3
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

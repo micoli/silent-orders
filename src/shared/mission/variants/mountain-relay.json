@@ -1,0 +1,108 @@
+{
+  "base": "mountain-relay",
+  "briefing": {
+    "fr": "Alpes, aujourd’hui. Le relais privé qui écoute la vallée a changé ses serrures. La tireuse abat le drone, le technicien coupe l’alarme et ouvre, le sapeur porte de quoi faire du bruit. Fréquence de montagne ouverte.",
+    "en": "The Alps, today. The private relay that listens to the valley has changed its locks. The marksman brings down the drone, the technician cuts the alarm and opens, the sapper carries something loud. Mountain frequency open."
+  },
+  "par": 360,
+  "team": [
+    {
+      "specialist": "marksman",
+      "start": {
+        "level": 0,
+        "x": 3,
+        "y": 17
+      }
+    },
+    {
+      "specialist": "sapper",
+      "start": {
+        "level": 0,
+        "x": 3,
+        "y": 18.5
+      }
+    },
+    {
+      "specialist": "technician",
+      "start": {
+        "level": 0,
+        "x": 3,
+        "y": 20
+      }
+    }
+  ],
+  "locked": [
+    {
+      "level": 0,
+      "from": [26, 15],
+      "to": [26, 16.5]
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "destroy",
+      "name": {
+        "fr": "Abattre l’antenne d’écoute",
+        "en": "Bring down the listening antenna"
+      },
+      "target": {
+        "level": 0,
+        "x": 20,
+        "y": 6.5,
+        "model": "antenna"
+      },
+      "hidden": true
+    }
+  ],
+  "events": [
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 0
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Le disque ne suffit pas : l’antenne continue d’écouter et envoie tout ailleurs. Elle est au nord-ouest du bâtiment. Couchez-la.",
+        "en": "The drive is not enough: the antenna is still listening and sends it all elsewhere. It stands north-west of the building. Bring it down."
+      },
+      "effects": [
+        {
+          "kind": "objective",
+          "objective": 2
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 2
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Une équipe d’intervention monte par la route de l’est. Ne redescendez pas par le même sentier : passez par l’alpage, au nord-ouest.",
+        "en": "A response team is coming up the east road. Do not go down the same path: cross the high pasture to the north-west."
+      },
+      "effects": [
+        {
+          "kind": "extraction",
+          "level": 0,
+          "shape": {
+            "x": 1.5,
+            "y": 1.5,
+            "width": 4,
+            "height": 4
+          }
+        },
+        {
+          "kind": "reinforcements",
+          "count": 2,
+          "focus": {
+            "level": 0,
+            "x": 30,
+            "y": 16
+          }
+        }
+      ]
+    }
+  ]
+}

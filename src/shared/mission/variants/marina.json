@@ -1,0 +1,93 @@
+{
+  "base": "marina",
+  "briefing": {
+    "fr": "Monaco, 2025. Un yacht de cent mètres appartient à une société qui n’existe pas. Le plongeur prend le ponton, le tireur éteint les yeux du port, l’espionne prend l’addition. Canal 72, à voix basse.",
+    "en": "Monaco, 2025. A hundred-metre yacht belongs to a company which does not exist. The diver takes the pontoon, the marksman puts out the harbour’s eyes, the spy takes the bill. Channel 72, voices low."
+  },
+  "par": 420,
+  "team": [
+    {
+      "specialist": "diver",
+      "start": {
+        "level": 0,
+        "x": 3,
+        "y": 3
+      }
+    },
+    {
+      "specialist": "marksman",
+      "start": {
+        "level": 0,
+        "x": 3,
+        "y": 42
+      }
+    },
+    {
+      "specialist": "spy",
+      "start": {
+        "level": 0,
+        "x": 5,
+        "y": 42
+      }
+    }
+  ],
+  "locked": [],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": {
+        "fr": "Récupérer les images du ponton E",
+        "en": "Recover the footage on pontoon E"
+      },
+      "item": "film",
+      "at": {
+        "level": 0,
+        "x": 51.5,
+        "y": 8.8
+      },
+      "hidden": true
+    }
+  ],
+  "events": [
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 1
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Le propriétaire a un second nom, et il est monté à bord hier soir. La caméra du ponton E l’a filmé. Que le plongeur récupère la bobine.",
+        "en": "The owner has a second name, and boarded last night. The camera on pontoon E filmed it. Let the diver fetch the recording."
+      },
+      "effects": [
+        {
+          "kind": "objective",
+          "objective": 4
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 4
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Les hommes du yacht débarquent sur les quais est. Repliez-vous plus au nord, vers la cale.",
+        "en": "The yacht’s crew is landing on the eastern quays. Fall back further north, towards the slipway."
+      },
+      "effects": [
+        {
+          "kind": "extraction",
+          "level": 0,
+          "shape": {
+            "x": 1.5,
+            "y": 13,
+            "width": 6,
+            "height": 6
+          }
+        }
+      ]
+    }
+  ]
+}

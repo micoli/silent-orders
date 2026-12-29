@@ -1,0 +1,99 @@
+{
+  "base": "cienfuegos",
+  "briefing": {
+    "fr": "Cuba, octobre 1962. Les plans sont sous clé dans la baraque d’arpentage. L’infiltré écarte la sentinelle, le technicien ouvre, le sapeur découpe le grillage. Washington écoute cette fréquence.",
+    "en": "Cuba, October 1962. The plans are locked in the survey hut. The infiltrator removes the sentry, the technician opens, the sapper cuts the wire. Washington is on this frequency."
+  },
+  "par": 420,
+  "team": [
+    {
+      "specialist": "infiltrator",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 33
+      }
+    },
+    {
+      "specialist": "sapper",
+      "start": {
+        "level": 0,
+        "x": 3.5,
+        "y": 33.5
+      }
+    },
+    {
+      "specialist": "technician",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 31
+      }
+    }
+  ],
+  "locked": [
+    {
+      "level": 0,
+      "from": [20, 7],
+      "to": [20, 8.5]
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "destroy",
+      "name": {
+        "fr": "Détruire le camion de tir",
+        "en": "Destroy the launch truck"
+      },
+      "target": {
+        "level": 0,
+        "x": 26,
+        "y": 15,
+        "model": "truck"
+      },
+      "hidden": true
+    }
+  ],
+  "events": [
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 0
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Washington : les plans montrent une rampe prête à tirer. Le président n’a plus le temps de négocier. Détruisez le camion qui le met à feu.",
+        "en": "Washington: the plans show a launcher ready to fire. The president has no time left to talk. Destroy the truck that fires it."
+      },
+      "effects": [
+        {
+          "kind": "objective",
+          "objective": 3
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 3
+      },
+      "warning": 30,
+      "message": {
+        "fr": "La colonne cubaine rentre par la piste du sud-est. Le sous-marin change de crique : repartez par le sud-ouest.",
+        "en": "The Cuban column is coming back along the south-east track. The submarine has changed coves: head back south-west."
+      },
+      "effects": [
+        {
+          "kind": "extraction",
+          "level": 0,
+          "shape": {
+            "x": 1,
+            "y": 30,
+            "width": 4.5,
+            "height": 4.5
+          }
+        }
+      ]
+    }
+  ]
+}

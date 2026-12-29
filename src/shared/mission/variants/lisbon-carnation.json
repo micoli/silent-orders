@@ -1,0 +1,104 @@
+{
+  "base": "lisbon-carnation",
+  "briefing": {
+    "fr": "Lisbonne, 25 avril 1974. La police politique brûle ses dossiers et a fait poser des verrous. L’espionne les sauve, le sapeur fait taire l’émetteur, le technicien ouvre la cellule. Restez à l’écoute.",
+    "en": "Lisbon, 25 April 1974. The secret police are burning their files and have fitted new locks. The spy saves them, the sapper silences the transmitter, the technician opens the cell. Stay tuned."
+  },
+  "par": 420,
+  "team": [
+    {
+      "specialist": "spy",
+      "start": {
+        "level": 0,
+        "x": 3,
+        "y": 3
+      }
+    },
+    {
+      "specialist": "sapper",
+      "start": {
+        "level": 0,
+        "x": 5,
+        "y": 3
+      }
+    },
+    {
+      "specialist": "technician",
+      "start": {
+        "level": 0,
+        "x": 3,
+        "y": 5
+      }
+    }
+  ],
+  "locked": [
+    {
+      "level": 0,
+      "from": [21, 24],
+      "to": [22.5, 24]
+    },
+    {
+      "level": 0,
+      "from": [26, 26],
+      "to": [26, 27.5]
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": {
+        "fr": "Prendre la liste des arrestations",
+        "en": "Take the list of arrests"
+      },
+      "item": "documents",
+      "at": {
+        "level": 0,
+        "x": 20,
+        "y": 28
+      },
+      "hidden": true
+    }
+  ],
+  "events": [
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 1
+      },
+      "warning": 30,
+      "message": {
+        "fr": "L’émetteur est muet, mais une liste d’arrestations pour l’aube est restée dans la cellule du poète. Prenez-la.",
+        "en": "The transmitter is dumb, but a list of dawn arrests was left in the poet’s cell. Take it."
+      },
+      "effects": [
+        {
+          "kind": "objective",
+          "objective": 5
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 5
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Les capitaines ferment le bas de la rue. La voiture vous attend un peu plus à l’est.",
+        "en": "The captains are closing the foot of the street. The car is waiting a little further east."
+      },
+      "effects": [
+        {
+          "kind": "extraction",
+          "level": 0,
+          "shape": {
+            "x": 10,
+            "y": 35,
+            "width": 6,
+            "height": 6
+          }
+        }
+      ]
+    }
+  ]
+}

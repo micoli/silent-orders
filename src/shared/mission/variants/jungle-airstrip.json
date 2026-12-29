@@ -1,0 +1,108 @@
+{
+  "base": "jungle-airstrip",
+  "briefing": {
+    "fr": "Nouvelle-Guinée, 1943. La jungle s’arrête au bord de la piste. Trois avions, un seul compte : celui de l’amiral. La technicienne coupe l’alarme, l’infiltré ouvre la voie, le sapeur pose la charge. Restez à l’écoute de la radio.",
+    "en": "New Guinea, 1943. The jungle stops at the edge of the strip. Three planes, only one that matters: the admiral’s. The technician cuts the alarm, the infiltrator clears the way, the sapper lays the charge. Stay by the radio."
+  },
+  "par": 540,
+  "team": [
+    {
+      "specialist": "infiltrator",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 34
+      }
+    },
+    {
+      "specialist": "sapper",
+      "start": {
+        "level": 0,
+        "x": 3.5,
+        "y": 34.5
+      }
+    },
+    {
+      "specialist": "technician",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 32
+      }
+    }
+  ],
+  "locked": [
+    {
+      "level": 0,
+      "from": [27, 24],
+      "to": [28.5, 24]
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": {
+        "fr": "Saisir le plan de vol",
+        "en": "Seize the flight plan"
+      },
+      "item": "documents",
+      "at": {
+        "level": 0,
+        "x": 28,
+        "y": 26
+      },
+      "hidden": true
+    }
+  ],
+  "events": [
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 0
+      },
+      "warning": 30,
+      "message": {
+        "fr": "L’amiral n’était qu’une étape. Le plan de vol de l’escadre est sur la table des cartes, dans la cabane de la tour, fermée à clé.",
+        "en": "The admiral was only one stop. The flight plan of the squadron is on the map table, in the locked tower hut."
+      },
+      "effects": [
+        {
+          "kind": "objective",
+          "objective": 2
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 2
+      },
+      "warning": 30,
+      "message": {
+        "fr": "La colonne de relève remonte la piste par l’est. La pirogue vous attend au sud-ouest.",
+        "en": "The relief column is coming up the strip from the east. The canoe waits for you in the south-west."
+      },
+      "effects": [
+        {
+          "kind": "extraction",
+          "level": 0,
+          "shape": {
+            "x": 1,
+            "y": 30,
+            "width": 5,
+            "height": 5
+          }
+        },
+        {
+          "kind": "reinforcements",
+          "count": 2,
+          "focus": {
+            "level": 0,
+            "x": 30,
+            "y": 18
+          }
+        }
+      ]
+    }
+  ]
+}

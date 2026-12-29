@@ -1,0 +1,117 @@
+{
+  "base": "patagonia",
+  "briefing": {
+    "fr": "Patagonie, 1960. L’homme de confiance du vieil homme ne quitte pas la maison, et la grange est fermée à clé. L’infiltré fait tomber une tenue, l’espionne la porte, le technicien ouvre. Restez à l’écoute de la radio.",
+    "en": "Patagonia, 1960. The old man’s right-hand man never leaves the house, and the barn is locked. The infiltrator frees an outfit, the spy wears it, the technician opens. Stay by the radio."
+  },
+  "par": 480,
+  "team": [
+    {
+      "specialist": "infiltrator",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 29
+      }
+    },
+    {
+      "specialist": "spy",
+      "start": {
+        "level": 0,
+        "x": 3.5,
+        "y": 29.5
+      }
+    },
+    {
+      "specialist": "technician",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 31
+      }
+    }
+  ],
+  "locked": [
+    {
+      "level": 0,
+      "from": [35, 18],
+      "to": [35, 19.5]
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": {
+        "fr": "Prendre le faux passeport",
+        "en": "Take the forged passport"
+      },
+      "item": "documents",
+      "at": {
+        "level": 0,
+        "x": 40,
+        "y": 20
+      },
+      "hidden": true
+    }
+  ],
+  "events": [
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 0
+      },
+      "warning": 30,
+      "message": {
+        "fr": "L’album ne suffira pas au juge. Le faux passeport est dans la grange fermée, à l’est : rapportez-le.",
+        "en": "The album will not be enough for the judge. The forged passport is in the locked barn, to the east: bring it back."
+      },
+      "effects": [
+        {
+          "kind": "objective",
+          "objective": 2
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 2
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Des cavaliers arrivent par le nord-est. Repartez par le nord-ouest.",
+        "en": "Riders are coming in from the north-east. Leave by the north-west."
+      },
+      "effects": [
+        {
+          "kind": "extraction",
+          "level": 0,
+          "shape": {
+            "x": 0.5,
+            "y": 0.5,
+            "width": 4,
+            "height": 4
+          }
+        },
+        {
+          "kind": "relief",
+          "guard": 3,
+          "patrol": [
+            {
+              "level": 0,
+              "x": 40,
+              "y": 6,
+              "wait": 3
+            },
+            {
+              "level": 0,
+              "x": 44,
+              "y": 12,
+              "wait": 3
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

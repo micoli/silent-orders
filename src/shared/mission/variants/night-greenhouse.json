@@ -1,0 +1,121 @@
+{
+  "base": "night-greenhouse",
+  "briefing": {
+    "fr": "Sous le dôme agricole, quelqu’un garde la clé qui signe les ordres de la flotte, derrière des portes verrouillées. L’infiltré fait tomber une tenue, l’espion la porte, le technicien pirate. Restez à l’écoute de la radio.",
+    "en": "Under the farm dome, someone keeps the key that signs fleet orders, behind locked doors. The infiltrator frees an outfit, the spy wears it, the technician hacks. Stay by the radio."
+  },
+  "par": 420,
+  "team": [
+    {
+      "specialist": "technician",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 30
+      }
+    },
+    {
+      "specialist": "spy",
+      "start": {
+        "level": 0,
+        "x": 3.5,
+        "y": 30
+      }
+    },
+    {
+      "specialist": "infiltrator",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 28
+      }
+    }
+  ],
+  "locked": [
+    {
+      "level": 0,
+      "from": [21.2, 20],
+      "to": [22.8, 20]
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": {
+        "fr": "Emporter le registre des ordres",
+        "en": "Take the order register"
+      },
+      "item": "documents",
+      "at": {
+        "level": 0,
+        "x": 9,
+        "y": 13
+      },
+      "hidden": true
+    }
+  ],
+  "events": [
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 0
+      },
+      "warning": 30,
+      "message": {
+        "fr": "La clé a verrouillé la porte de service derrière vous. Et le registre des ordres est resté au local technique : emportez-le.",
+        "en": "Taking the key has locked the service door behind you. And the order register is still in the service room: take it."
+      },
+      "effects": [
+        {
+          "kind": "objective",
+          "objective": 2
+        },
+        {
+          "kind": "rearm",
+          "lock": 1
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 2
+      },
+      "warning": 30,
+      "message": {
+        "fr": "La relève arrive par le sud. La navette vous attend au nord-est.",
+        "en": "The relief watch is coming from the south. The shuttle waits to the north-east."
+      },
+      "effects": [
+        {
+          "kind": "extraction",
+          "level": 0,
+          "shape": {
+            "x": 36,
+            "y": 1.5,
+            "width": 6,
+            "height": 4
+          }
+        },
+        {
+          "kind": "relief",
+          "guard": 2,
+          "patrol": [
+            {
+              "level": 0,
+              "x": 4,
+              "y": 26,
+              "wait": 3
+            },
+            {
+              "level": 0,
+              "x": 18,
+              "y": 28,
+              "wait": 3
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

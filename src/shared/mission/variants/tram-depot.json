@@ -1,0 +1,122 @@
+{
+  "base": "tram-depot",
+  "briefing": {
+    "fr": "Un tramway transporte autre chose que des passagers, et part à cinq heures. L’infiltré ouvre la marche, le sapeur immobilise la rame, la technicienne tient l’atelier et ses serrures. Restez connectés.",
+    "en": "One tram carries something other than passengers, and leaves at five. The infiltrator leads, the sapper disables the car, the technician handles the workshop and its locks. Stay connected."
+  },
+  "par": 390,
+  "team": [
+    {
+      "specialist": "infiltrator",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 31
+      }
+    },
+    {
+      "specialist": "sapper",
+      "start": {
+        "level": 0,
+        "x": 3.5,
+        "y": 31
+      }
+    },
+    {
+      "specialist": "technician",
+      "start": {
+        "level": 0,
+        "x": 5,
+        "y": 31
+      }
+    }
+  ],
+  "locked": [
+    {
+      "level": 0,
+      "from": [34, 9],
+      "to": [34, 11]
+    },
+    {
+      "level": 0,
+      "from": [38, 14],
+      "to": [40, 14]
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": {
+        "fr": "Récupérer le terminal du destinataire",
+        "en": "Recover the recipient’s terminal"
+      },
+      "item": "documents",
+      "at": {
+        "level": 0,
+        "x": 41,
+        "y": 9
+      },
+      "hidden": true
+    }
+  ],
+  "events": [
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 0
+      },
+      "warning": 30,
+      "message": {
+        "fr": "La rame est clouée au sol, mais son destinataire suit tout depuis un terminal laissé à l’atelier. Prenez-le.",
+        "en": "The car is going nowhere, but its recipient follows everything from a terminal left in the workshop. Take it."
+      },
+      "effects": [
+        {
+          "kind": "objective",
+          "objective": 3
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 3
+      },
+      "warning": 30,
+      "message": {
+        "fr": "La relève de cinq heures entre par la grille du nord. Repartez par le sud-ouest.",
+        "en": "The five o’clock shift is coming in by the north gate. Leave by the south-west."
+      },
+      "effects": [
+        {
+          "kind": "extraction",
+          "level": 0,
+          "shape": {
+            "x": 1,
+            "y": 26.5,
+            "width": 5,
+            "height": 4.5
+          }
+        },
+        {
+          "kind": "relief",
+          "guard": 3,
+          "patrol": [
+            {
+              "level": 0,
+              "x": 32.5,
+              "y": 3,
+              "wait": 3
+            },
+            {
+              "level": 0,
+              "x": 12,
+              "y": 3,
+              "wait": 3
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

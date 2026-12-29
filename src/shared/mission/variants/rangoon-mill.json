@@ -1,0 +1,92 @@
+{
+  "base": "rangoon-mill",
+  "briefing": {
+    "fr": "Rangoon, 1943. Le riz de toute une province part nourrir l’occupant. L’infiltré fait tomber un uniforme, l’espionne le porte, le sapeur arrête la machine. Restez à l’écoute de la radio.",
+    "en": "Rangoon, 1943. The rice of a whole province leaves to feed the occupier. The infiltrator frees a uniform, the spy wears it, the sapper stops the machine. Stay by the radio."
+  },
+  "par": 420,
+  "team": [
+    {
+      "specialist": "infiltrator",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 21
+      }
+    },
+    {
+      "specialist": "sapper",
+      "start": {
+        "level": 0,
+        "x": 3,
+        "y": 22
+      }
+    },
+    {
+      "specialist": "spy",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 18.5
+      }
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": {
+        "fr": "Saisir le registre des réquisitions",
+        "en": "Seize the requisition ledger"
+      },
+      "item": "documents",
+      "at": {
+        "level": 0,
+        "x": 5,
+        "y": 24.5
+      },
+      "hidden": true
+    }
+  ],
+  "events": [
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 0
+      },
+      "warning": 30,
+      "message": {
+        "fr": "La machine est condamnée, mais les villages restent sur les listes. Le registre des réquisitions est au sud-ouest.",
+        "en": "The machine is doomed, but the villages are still on the lists. The requisition ledger is in the south-west."
+      },
+      "effects": [
+        {
+          "kind": "objective",
+          "objective": 3
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 3
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Des camions arrivent au quai par le nord-est. La barque vous attend au sud-ouest.",
+        "en": "Trucks are coming to the quay from the north-east. The boat waits for you in the south-west."
+      },
+      "effects": [
+        {
+          "kind": "extraction",
+          "level": 0,
+          "shape": {
+            "x": 0.5,
+            "y": 23,
+            "width": 5,
+            "height": 5
+          }
+        }
+      ]
+    }
+  ]
+}

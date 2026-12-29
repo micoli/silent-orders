@@ -1,0 +1,132 @@
+{
+  "base": "mall",
+  "briefing": {
+    "fr": "Le rideau de la boutique de téléphones est verrouillé. La technicienne l’ouvre, l’infiltré prend la carte, l’espion fait un vigile très convaincant. Restez à l’écoute.",
+    "en": "The phone shop’s shutter is locked. The technician opens it, the infiltrator takes the card, the spy makes a very convincing watchman. Stay on the line."
+  },
+  "par": 540,
+  "team": [
+    {
+      "specialist": "infiltrator",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 33.5
+      }
+    },
+    {
+      "specialist": "spy",
+      "start": {
+        "level": 0,
+        "x": 3.5,
+        "y": 34
+      }
+    },
+    {
+      "specialist": "technician",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 31.5
+      }
+    }
+  ],
+  "locked": [
+    {
+      "level": 0,
+      "from": [33, 14],
+      "to": [34.5, 14]
+    },
+    {
+      "level": 0,
+      "from": [34, 20],
+      "to": [35.5, 20]
+    },
+    {
+      "level": 0,
+      "from": [34, 27],
+      "to": [35.5, 27]
+    },
+    {
+      "level": 0,
+      "from": [33, 7],
+      "to": [34.5, 7]
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": {
+        "fr": "Prendre les téléphones piégés",
+        "en": "Take the bugged phones"
+      },
+      "item": "briefcase",
+      "at": {
+        "level": 0,
+        "x": 35.5,
+        "y": 23
+      },
+      "hidden": true
+    }
+  ],
+  "events": [
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 0
+      },
+      "warning": 30,
+      "message": {
+        "fr": "La carte liste des numéros écoutés. Les appareils piégés attendent leur livraison dans la réserve : récupérez la mallette avant le camion.",
+        "en": "The card lists tapped numbers. The bugged handsets wait in the stockroom for delivery: grab the case before the truck does."
+      },
+      "effects": [
+        {
+          "kind": "objective",
+          "objective": 2
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 2
+      },
+      "warning": 30,
+      "message": {
+        "fr": "La ronde de relève entre par le quai du nord-est. Ressortez par le parking du sud-ouest.",
+        "en": "The relief shift is coming in by the north-east dock. Leave through the south-west car park."
+      },
+      "effects": [
+        {
+          "kind": "extraction",
+          "level": 0,
+          "shape": {
+            "x": 1,
+            "y": 29,
+            "width": 4,
+            "height": 4
+          }
+        },
+        {
+          "kind": "relief",
+          "guard": 2,
+          "patrol": [
+            {
+              "level": 0,
+              "x": 40,
+              "y": 4.5,
+              "wait": 3
+            },
+            {
+              "level": 0,
+              "x": 40,
+              "y": 29,
+              "wait": 3
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "base": "angola-diamonds",
+  "briefing": {
+    "fr": "Lunda, 1975. Les pierres sont au tri, près de la rivière. L’infiltré les prend, le technicien a ses crochets, le sapeur attend son heure. Restez à l’écoute.",
+    "en": "Lunda, 1975. The stones are at the sorting house by the river. The infiltrator takes them, the technician brings the picks, the sapper bides their time. Stay tuned."
+  },
+  "par": 420,
+  "team": [
+    {
+      "specialist": "infiltrator",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 31.5
+      }
+    },
+    {
+      "specialist": "sapper",
+      "start": {
+        "level": 0,
+        "x": 3.5,
+        "y": 32
+      }
+    },
+    {
+      "specialist": "technician",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 29.5
+      }
+    }
+  ],
+  "locked": [
+    {
+      "level": 0,
+      "from": [37, 9],
+      "to": [37, 10.5]
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "destroy",
+      "name": {
+        "fr": "Détruire la radio des gardes",
+        "en": "Destroy the guards’ radio"
+      },
+      "target": {
+        "level": 0,
+        "x": 40,
+        "y": 10,
+        "model": "radio"
+      },
+      "hidden": true
+    }
+  ],
+  "events": [
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 0
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Les pierres manqueront à la pesée. Avant cela, brisez la radio des gardes : elle est sous clé, dans la réserve à l’est.",
+        "en": "The stones will be missed at the weigh-in. Before then, break the guards’ radio: it is locked in the store to the east."
+      },
+      "effects": [
+        {
+          "kind": "objective",
+          "objective": 3
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 3
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Une patrouille attend à la piste du nord-ouest. La pirogue vous prendra plus haut sur la berge.",
+        "en": "A patrol is waiting by the north-western track. The canoe will pick you up further along the bank."
+      },
+      "effects": [
+        {
+          "kind": "extraction",
+          "level": 0,
+          "shape": {
+            "x": 14,
+            "y": 1,
+            "width": 4.5,
+            "height": 3
+          }
+        }
+      ]
+    }
+  ]
+}

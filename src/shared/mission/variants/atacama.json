@@ -1,0 +1,117 @@
+{
+  "base": "atacama",
+  "briefing": {
+    "fr": "Désert d’Atacama, 1969. Le calculateur ne dort jamais. La technicienne coupe l’alarme, le sapeur fait taire la machine, l’infiltré veille dans la nuit la plus claire du monde. La radio grésille : écoutez-la.",
+    "en": "Atacama desert, 1969. The computer never sleeps. The technician cuts the alarm, the sapper silences the machine, the infiltrator watches over the clearest night on earth. The radio crackles: listen to it."
+  },
+  "par": 510,
+  "team": [
+    {
+      "specialist": "infiltrator",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 31.5
+      }
+    },
+    {
+      "specialist": "sapper",
+      "start": {
+        "level": 0,
+        "x": 3.5,
+        "y": 32
+      }
+    },
+    {
+      "specialist": "technician",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 29.5
+      }
+    }
+  ],
+  "locked": [
+    {
+      "level": 0,
+      "from": [37, 20],
+      "to": [38.5, 20]
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": {
+        "fr": "Prendre le carnet des passages",
+        "en": "Take the pass log"
+      },
+      "item": "codebook",
+      "at": {
+        "level": 0,
+        "x": 36,
+        "y": 24
+      },
+      "hidden": true
+    }
+  ],
+  "events": [
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 0
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Le calculateur est détruit, mais un astronome a tout noté à la main : les heures de passage des satellites. Le carnet est au dortoir, fermé à clé.",
+        "en": "The computer is gone, but an astronomer wrote it all down by hand: the satellites’ pass times. The log is in the locked dormitory."
+      },
+      "effects": [
+        {
+          "kind": "objective",
+          "objective": 3
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 3
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Des phares sur la piste du nord. Filez au sud-est : la mule des mineurs vous attend.",
+        "en": "Headlights on the north track. Slip away south-east: the miners’ mule is waiting."
+      },
+      "effects": [
+        {
+          "kind": "extraction",
+          "level": 0,
+          "shape": {
+            "x": 45,
+            "y": 29,
+            "width": 4,
+            "height": 4
+          }
+        },
+        {
+          "kind": "relief",
+          "guard": 3,
+          "patrol": [
+            {
+              "level": 0,
+              "x": 42,
+              "y": 8,
+              "wait": 3
+            },
+            {
+              "level": 0,
+              "x": 42,
+              "y": 18,
+              "wait": 3
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

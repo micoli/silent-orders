@@ -1,0 +1,117 @@
+{
+  "base": "logistics-hub",
+  "briefing": {
+    "fr": "Le rayon des retours est désormais sous clé. La technicienne ouvre, l’infiltré monte chercher le colis, l’espion sait porter le gilet de la sécurité. La radio suit le tri.",
+    "en": "The returns bay is now locked. The technician opens, the infiltrator climbs for the parcel, the spy knows how to wear the security vest. The radio follows the sorting."
+  },
+  "par": 570,
+  "team": [
+    {
+      "specialist": "infiltrator",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 34.5
+      }
+    },
+    {
+      "specialist": "spy",
+      "start": {
+        "level": 0,
+        "x": 3.5,
+        "y": 35
+      }
+    },
+    {
+      "specialist": "technician",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 32.5
+      }
+    }
+  ],
+  "locked": [
+    {
+      "level": 1,
+      "from": [31, 13],
+      "to": [32.5, 13]
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": {
+        "fr": "Effacer la trace du colis",
+        "en": "Wipe the parcel’s trail"
+      },
+      "item": "drive",
+      "at": {
+        "level": 0,
+        "x": 42,
+        "y": 12.8
+      },
+      "hidden": true
+    }
+  ],
+  "events": [
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 0
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Colis en main, mais le système l’a scanné. L’historique est sur le serveur de la supervision : copiez-le, en tenue de la maison.",
+        "en": "You have the parcel, but the system scanned it. The history is on the supervision server: pull it, dressed as staff."
+      },
+      "effects": [
+        {
+          "kind": "objective",
+          "objective": 2
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 2
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Les camions de nuit manœuvrent devant l’entrée ouest. Sortez par le sud-est.",
+        "en": "The night trucks are backing up to the west entrance. Get out by the south-east."
+      },
+      "effects": [
+        {
+          "kind": "extraction",
+          "level": 0,
+          "shape": {
+            "x": 50,
+            "y": 30,
+            "width": 5,
+            "height": 5
+          }
+        },
+        {
+          "kind": "relief",
+          "guard": 6,
+          "patrol": [
+            {
+              "level": 0,
+              "x": 52,
+              "y": 27,
+              "wait": 3
+            },
+            {
+              "level": 0,
+              "x": 5,
+              "y": 27,
+              "wait": 3
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

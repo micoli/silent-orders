@@ -1,0 +1,111 @@
+{
+  "base": "babelsberg",
+  "briefing": {
+    "fr": "Babelsberg, 1943. On tourne des victoires en carton. La bobine interdite dort dans un coffre que la technicienne ouvrira ; l’infiltré prend les clés et le scénario, le sapeur reste en coulisse. Silence, on écoute la radio.",
+    "en": "Babelsberg, 1943. They shoot cardboard victories here. The forbidden reel sleeps in a vault the technician will open; the infiltrator takes the keys and the script, the sapper waits in the wings. Quiet on set, mind the radio."
+  },
+  "par": 540,
+  "team": [
+    {
+      "specialist": "infiltrator",
+      "start": {
+        "level": 0,
+        "x": 3,
+        "y": 41
+      }
+    },
+    {
+      "specialist": "technician",
+      "start": {
+        "level": 0,
+        "x": 5,
+        "y": 41.5
+      }
+    },
+    {
+      "specialist": "sapper",
+      "start": {
+        "level": 0,
+        "x": 4,
+        "y": 39.5
+      }
+    }
+  ],
+  "locked": [],
+  "objectives": [
+    {
+      "kind": "destroy",
+      "name": {
+        "fr": "Détruire la caméra du prochain mensonge",
+        "en": "Destroy the camera for the next lie"
+      },
+      "target": {
+        "level": 0,
+        "x": 20,
+        "y": 11,
+        "model": "film-camera"
+      },
+      "hidden": true
+    }
+  ],
+  "events": [
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 1
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Le scénario prévoit un tournage à l’aube. Sans la grande caméra du plateau un, pas de victoire sur pellicule. Détruisez-la.",
+        "en": "The script calls for a shoot at dawn. Without the big camera on stage one, no victory goes on film. Destroy it."
+      },
+      "effects": [
+        {
+          "kind": "objective",
+          "objective": 5
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 5
+      },
+      "warning": 30,
+      "message": {
+        "fr": "La production rapplique par la porte sud. Une camionnette de décors vous attend au nord-ouest.",
+        "en": "The producers are storming in by the south gate. A scenery van is waiting to the north-west."
+      },
+      "effects": [
+        {
+          "kind": "extraction",
+          "level": 0,
+          "shape": {
+            "x": 1,
+            "y": 1,
+            "width": 5,
+            "height": 5
+          }
+        },
+        {
+          "kind": "relief",
+          "guard": 8,
+          "patrol": [
+            {
+              "level": 0,
+              "x": 16,
+              "y": 34,
+              "wait": 3
+            },
+            {
+              "level": 0,
+              "x": 40,
+              "y": 34,
+              "wait": 3
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

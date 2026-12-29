@@ -1,0 +1,117 @@
+{
+  "base": "macau",
+  "briefing": {
+    "fr": "Macao, 1966. L’or entre par les jonques et repart en lingots neufs. La technicienne coupe l’alarme, l’infiltré écarte le surveillant, l’espionne se sert sous son uniforme. Restez à l’écoute de la radio.",
+    "en": "Macau, 1966. Gold comes by junk and leaves as new ingots. The technician cuts the alarm, the infiltrator removes the overseer, the spy helps themself in uniform. Stay by the radio."
+  },
+  "par": 480,
+  "team": [
+    {
+      "specialist": "infiltrator",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 32
+      }
+    },
+    {
+      "specialist": "spy",
+      "start": {
+        "level": 0,
+        "x": 3.5,
+        "y": 32.5
+      }
+    },
+    {
+      "specialist": "technician",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 30
+      }
+    }
+  ],
+  "locked": [
+    {
+      "level": 0,
+      "from": [36, 17],
+      "to": [36, 18.5]
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": {
+        "fr": "Saisir le manifeste de la jonque",
+        "en": "Seize the junk’s manifest"
+      },
+      "item": "documents",
+      "at": {
+        "level": 0,
+        "x": 39.5,
+        "y": 18
+      },
+      "hidden": true
+    }
+  ],
+  "events": [
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 0
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Une autre cargaison prend la mer cette nuit. Son manifeste est dans l’arrière-salle de la taverne, fermée à clé.",
+        "en": "Another cargo sails tonight. Its manifest is in the locked back room of the tavern."
+      },
+      "effects": [
+        {
+          "kind": "objective",
+          "objective": 3
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 3
+      },
+      "warning": 30,
+      "message": {
+        "fr": "La police du port garde la jetée de l’ouest. Le sampan vous attend au sud-est.",
+        "en": "The harbour police hold the west pier. The sampan waits for you in the south-east."
+      },
+      "effects": [
+        {
+          "kind": "extraction",
+          "level": 0,
+          "shape": {
+            "x": 40,
+            "y": 28,
+            "width": 5,
+            "height": 4
+          }
+        },
+        {
+          "kind": "relief",
+          "guard": 4,
+          "patrol": [
+            {
+              "level": 0,
+              "x": 4,
+              "y": 10,
+              "wait": 3
+            },
+            {
+              "level": 0,
+              "x": 4,
+              "y": 20,
+              "wait": 3
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "base": "scrapyard",
+  "briefing": {
+    "fr": "Tout disparaît à la casse, les gens aussi. La technicienne fait taire la sirène du patron, l’infiltré vide sa cabane, le sapeur coupe le grillage et garde ses charges.",
+    "en": "Everything vanishes in the scrapyard, people too. The technician silences the boss’s siren, the infiltrator empties the cabin, the sapper cuts the fence and keeps the charges."
+  },
+  "par": 420,
+  "team": [
+    {
+      "specialist": "infiltrator",
+      "start": {
+        "level": 0,
+        "x": 1.5,
+        "y": 29
+      }
+    },
+    {
+      "specialist": "sapper",
+      "start": {
+        "level": 0,
+        "x": 3.5,
+        "y": 31.8
+      }
+    },
+    {
+      "specialist": "technician",
+      "start": {
+        "level": 0,
+        "x": 1.5,
+        "y": 31.8
+      }
+    }
+  ],
+  "locked": [],
+  "objectives": [
+    {
+      "kind": "destroy",
+      "name": {
+        "fr": "Détruire le groupe électrogène",
+        "en": "Destroy the generator"
+      },
+      "target": {
+        "level": 0,
+        "x": 40,
+        "y": 28,
+        "model": "generator"
+      },
+      "hidden": true
+    }
+  ],
+  "events": [
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 0
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Dans la boîte, une clé des broyeurs : ils tournent cette nuit. Coupez le courant, faites sauter le groupe près de la sortie.",
+        "en": "In the box, a key to the crushers: they run tonight. Cut the power, blow up the generator by the way out."
+      },
+      "effects": [
+        {
+          "kind": "objective",
+          "objective": 3
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 3
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Les chiens sont lâchés au nord. La dépanneuse vous attend tout en bas, au sud-est.",
+        "en": "The dogs are loose to the north. The tow truck is waiting right down in the south-east."
+      },
+      "effects": [
+        {
+          "kind": "extraction",
+          "level": 0,
+          "shape": {
+            "x": 42.5,
+            "y": 29,
+            "width": 4.5,
+            "height": 4
+          }
+        }
+      ]
+    }
+  ]
+}

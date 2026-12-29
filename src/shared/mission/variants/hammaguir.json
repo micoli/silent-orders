@@ -1,0 +1,108 @@
+{
+  "base": "hammaguir",
+  "briefing": {
+    "fr": "Hammaguir, 1965. Le journal de bord est au poste de tir, les enregistrements dorment au cantonnement, fermé à clé. L’infiltré, le sapeur, la technicienne : chacun son métier. Fréquence ouverte.",
+    "en": "Hammaguir, 1965. The firing log is at the firing post, the recordings sleep in the locked quarters. Infiltrator, sapper, technician: each to their trade. Frequency open."
+  },
+  "par": 420,
+  "team": [
+    {
+      "specialist": "infiltrator",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 30
+      }
+    },
+    {
+      "specialist": "sapper",
+      "start": {
+        "level": 0,
+        "x": 3.5,
+        "y": 31
+      }
+    },
+    {
+      "specialist": "technician",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 28
+      }
+    }
+  ],
+  "locked": [
+    {
+      "level": 0,
+      "from": [14, 27],
+      "to": [15.5, 27]
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "destroy",
+      "name": {
+        "fr": "Détruire les enregistrements de télémesure",
+        "en": "Destroy the telemetry recordings"
+      },
+      "target": {
+        "level": 0,
+        "x": 17,
+        "y": 30,
+        "model": "tape-recorder"
+      },
+      "hidden": true
+    }
+  ],
+  "events": [
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 0
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Le journal ne suffit pas : la télémesure du tir est enregistrée au cantonnement. Effacez-la à la charge.",
+        "en": "The log is not enough: the launch telemetry is recorded in the quarters. Wipe it with a charge."
+      },
+      "effects": [
+        {
+          "kind": "objective",
+          "objective": 3
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 3
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Les half-tracks sortent sur la piste de l’est. La jeep vous attendra au nord-ouest.",
+        "en": "The half-tracks are out on the eastern track. The jeep will wait to the north-west."
+      },
+      "effects": [
+        {
+          "kind": "extraction",
+          "level": 0,
+          "shape": {
+            "x": 1,
+            "y": 1,
+            "width": 4.5,
+            "height": 4.5
+          }
+        },
+        {
+          "kind": "reinforcements",
+          "count": 2,
+          "focus": {
+            "level": 0,
+            "x": 15,
+            "y": 25
+          }
+        }
+      ]
+    }
+  ]
+}

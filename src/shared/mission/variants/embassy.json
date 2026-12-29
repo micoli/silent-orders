@@ -1,0 +1,117 @@
+{
+  "base": "embassy",
+  "briefing": {
+    "fr": "Vienne, 1956. Le livre de codes dort au premier étage, où un officier fait les cent pas, et les archives sont sous clé. L’infiltré, l’espionne et la technicienne se partagent la maison. Restez à l’écoute de la radio.",
+    "en": "Vienna, 1956. The codebook sleeps on the first floor, where an officer paces, and the archives are locked. The infiltrator, the spy and the technician share the house between them. Stay by the radio."
+  },
+  "par": 540,
+  "team": [
+    {
+      "specialist": "infiltrator",
+      "start": {
+        "level": 0,
+        "x": 38,
+        "y": 29
+      }
+    },
+    {
+      "specialist": "spy",
+      "start": {
+        "level": 0,
+        "x": 39.5,
+        "y": 28
+      }
+    },
+    {
+      "specialist": "technician",
+      "start": {
+        "level": 0,
+        "x": 36,
+        "y": 29
+      }
+    }
+  ],
+  "locked": [
+    {
+      "level": 1,
+      "from": [19, 16],
+      "to": [19, 17.5]
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": {
+        "fr": "Saisir la copie du code",
+        "en": "Seize the copy of the code"
+      },
+      "item": "documents",
+      "at": {
+        "level": 1,
+        "x": 21,
+        "y": 17
+      },
+      "hidden": true
+    }
+  ],
+  "events": [
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 0
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Un employé a parlé : le code a été copié. La copie est aux archives, à l’étage. Ne la laissez pas.",
+        "en": "A clerk has talked: the code was copied. The copy is in the archives, upstairs. Do not leave it."
+      },
+      "effects": [
+        {
+          "kind": "objective",
+          "objective": 3
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 3
+      },
+      "warning": 30,
+      "message": {
+        "fr": "L’ambassadeur rentre par le portail ouest. Sortez par la rue, au sud-est.",
+        "en": "The ambassador is coming back through the west gate. Leave by the street, to the south-east."
+      },
+      "effects": [
+        {
+          "kind": "extraction",
+          "level": 0,
+          "shape": {
+            "x": 36,
+            "y": 27,
+            "width": 5,
+            "height": 4
+          }
+        },
+        {
+          "kind": "relief",
+          "guard": 4,
+          "patrol": [
+            {
+              "level": 0,
+              "x": 3,
+              "y": 10,
+              "wait": 3
+            },
+            {
+              "level": 0,
+              "x": 3,
+              "y": 22,
+              "wait": 3
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
