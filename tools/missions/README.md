@@ -13,6 +13,8 @@ They write missions from definitions, play them with the simulated player of [AD
 | `npm run missions:review -- bank`      | Without playing: guards, vehicles, cameras and drones that watch nothing of use, objectives nobody watches, closed rooms, and what looks like other missions                                                |
 | `npm run missions:rank`                | Sets ranks and fast times from `stats.json`, and writes the table of `docs/playtest.md`                                                                                                                     |
 
+`missions:make` works on the missions it is given at once, on the same workers. When a quick game is lost, the other is stopped and the mission is tuned, unless `--no-tune`. While tuning, a change that `missions:check` rules out is only played when none of the others wins.
+
 Without a name, `missions:build`, `playtest` and `missions:review` take every mission: hours for `playtest`. The long missions take minutes a game.
 
 For a new mission: write its definition, `make --fast` until it wins, make, rank, then `npm test`. While writing, `npx vitest run src/playtest/proof -t bank` proves one mission alone. The skill `new-mission` does it from an idea. Building again overwrites what the editor changed in a mission. The first twenty missions and the training yard have no definition: they are only edited by hand, or in the editor.

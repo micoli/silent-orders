@@ -1,5 +1,6 @@
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { fileOf, filesOf, isDraft, isVariant, REPORTS, readJson, STATS, tidy } from '../game.mjs'
+import { playGames } from './games.mjs'
 
 const CALM_PACE = 28
 const QUICK = [1, 2].map((seed) => ({ seed, sloppy: false }))
@@ -35,15 +36,12 @@ const keep = (id, kept, steady, sloppy) => {
 }
 
 // Plays a mission, keeps a won game and writes what was learned in .playtest. `known` are games of the same mission already played.
-export const measure = async (pool, id, { quick = false, known = [] } = {}) => {
-  const games = await Promise.all(
-    (quick ? QUICK : FULL).map(
-      async (hand) =>
-        known.find(({ seed, sloppy }) => seed === hand.seed && sloppy === hand.sloppy) ?? {
-          ...hand,
-          ...(await pool.play({ id, ...hand })),
-        },
-    ),
+export const measure = async (pool, id, { quick = false, untilLost = false, known = [] } = {}) => {
+  const games = await playGames(
+    quick ? QUICK : FULL,
+    (hand, signal) =>
+      known.find(({ seed, sloppy }) => seed === hand.seed && sloppy === hand.sloppy) ?? pool.play({ id, ...hand }, { signal }),
+    { untilLost },
   )
   const [steady, sloppy] = [false, true].map((is) => games.filter((game) => game.sloppy === is))
   const calm = steady.filter((game) => verdictOf(game) === null).sort((a, b) => a.time - b.time)
