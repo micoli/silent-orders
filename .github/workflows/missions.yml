@@ -1,9 +1,6 @@
 name: Missions
 
 on:
-  # Temporary: tries the workflow before it reaches main. Remove before merging.
-  pull_request:
-    paths: [.github/workflows/missions.yml]
   workflow_dispatch:
     inputs:
       command:
@@ -32,7 +29,7 @@ jobs:
           sparse-checkout: src/playtest/walkthroughs
       - id: ids
         env:
-          MISSIONS: ${{ inputs.missions || 'all' }}
+          MISSIONS: ${{ inputs.missions }}
           LC_ALL: C
         run: |
           # Every mission that has a walkthrough, as `playtest` takes them without a name.
@@ -58,7 +55,7 @@ jobs:
 
   mission:
     needs: ids
-    name: ${{ inputs.command || 'playtest' }} ${{ matrix.mission }}
+    name: ${{ inputs.command }} ${{ matrix.mission }}
     runs-on: ubuntu-latest
     timeout-minutes: 350
     strategy:
@@ -79,7 +76,7 @@ jobs:
       # Shorter than the job's, to leave time to keep what was done.
       - timeout-minutes: 330
         env:
-          COMMAND: ${{ inputs.command || 'playtest' }}
+          COMMAND: ${{ inputs.command }}
           # One for each processor of the runner.
           WORKERS: 4
         run: |
