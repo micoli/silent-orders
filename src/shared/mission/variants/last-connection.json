@@ -1,0 +1,101 @@
+{
+  "base": "last-connection",
+  "briefing": {
+    "fr": "Un courrier en transit porte le plan d’un accrochage à la frontière, et il dort à la douane. La technicienne ouvre, l’infiltré prend, le sapeur ne laisse rien derrière. Restez à l’écoute de la radio.",
+    "en": "A courier in transit is carrying the plan for a border clash, and sleeps at customs. The technician opens, the infiltrator takes, the sapper leaves nothing behind. Stay by the radio."
+  },
+  "par": 600,
+  "team": [
+    {
+      "specialist": "technician",
+      "start": {
+        "level": 0,
+        "x": 4,
+        "y": 14
+      }
+    },
+    {
+      "specialist": "infiltrator",
+      "start": {
+        "level": 0,
+        "x": 4,
+        "y": 17
+      }
+    },
+    {
+      "specialist": "sapper",
+      "start": {
+        "level": 0,
+        "x": 4,
+        "y": 19
+      }
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "destroy",
+      "name": {
+        "fr": "Détruire la copie des douanes",
+        "en": "Destroy the customs copy"
+      },
+      "target": {
+        "level": 0,
+        "x": 37,
+        "y": 13,
+        "model": "metal-shelf"
+      },
+      "hidden": true
+    }
+  ],
+  "events": [
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 0
+      },
+      "warning": 30,
+      "message": {
+        "fr": "La douane a fait une copie du plan. Elle est sur une étagère, faites-la sauter.",
+        "en": "Customs made a copy of the plan. It is on a shelf, blow it up."
+      },
+      "effects": [
+        {
+          "kind": "objective",
+          "objective": 2
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 1
+      },
+      "warning": 30,
+      "message": {
+        "fr": "L’explosion a réveillé la station. La relève arrive, sortez par le quai du bas.",
+        "en": "The blast has woken the station. The relief is coming, leave by the lower dock."
+      },
+      "effects": [
+        {
+          "kind": "extraction",
+          "level": 0,
+          "shape": {
+            "x": 2.5,
+            "y": 18,
+            "width": 6,
+            "height": 4
+          }
+        },
+        {
+          "kind": "reinforcements",
+          "count": 1,
+          "focus": {
+            "level": 0,
+            "x": 32,
+            "y": 12
+          }
+        }
+      ]
+    }
+  ]
+}

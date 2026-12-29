@@ -1,0 +1,121 @@
+{
+  "base": "vienna-wheel",
+  "briefing": {
+    "fr": "Vienne, 1951. Le trafiquant se méfie : la caisse est fermée à clé. Ouvrez, prenez la pénicilline, la liste et le masque. Le tireur couvre, les autres se relaient. Restez à l’écoute de la radio.",
+    "en": "Vienna, 1951. The racketeer is wary: the cash office is locked. Open it, take the penicillin, the list and the mask. The marksman covers, the others take turns. Stay by the radio."
+  },
+  "par": 720,
+  "team": [
+    {
+      "specialist": "marksman",
+      "start": {
+        "level": 0,
+        "x": 3,
+        "y": 3
+      }
+    },
+    {
+      "specialist": "spy",
+      "start": {
+        "level": 0,
+        "x": 5,
+        "y": 3
+      }
+    },
+    {
+      "specialist": "infiltrator",
+      "start": {
+        "level": 0,
+        "x": 3,
+        "y": 5.5
+      }
+    },
+    {
+      "specialist": "technician",
+      "start": {
+        "level": 0,
+        "x": 7,
+        "y": 3
+      }
+    }
+  ],
+  "locked": [
+    {
+      "level": 0,
+      "from": [38, 10],
+      "to": [38, 11.5]
+    },
+    {
+      "level": 0,
+      "from": [41, 15],
+      "to": [42.5, 15]
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": {
+        "fr": "Récupérer le second jeu de microfilms",
+        "en": "Recover the second set of microfilm"
+      },
+      "item": "documents",
+      "at": {
+        "level": 0,
+        "x": 24,
+        "y": 31.5
+      },
+      "hidden": true
+    }
+  ],
+  "events": [
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 1
+      },
+      "warning": 30,
+      "message": {
+        "fr": "La liste est incomplète. Le reste est sur un microfilm caché à la brasserie.",
+        "en": "The list is incomplete. The rest is on a microfilm hidden in the beer hall."
+      },
+      "effects": [
+        {
+          "kind": "objective",
+          "objective": 5
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 0
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Le trafiquant a donné l’alerte à ses hommes. La sortie prévue est surveillée, repartez par le nord-ouest.",
+        "en": "The racketeer has called his men. The planned way out is watched, leave by the north-west."
+      },
+      "effects": [
+        {
+          "kind": "extraction",
+          "level": 0,
+          "shape": {
+            "x": 1,
+            "y": 1,
+            "width": 8,
+            "height": 7
+          }
+        },
+        {
+          "kind": "reinforcements",
+          "count": 1,
+          "focus": {
+            "level": 0,
+            "x": 44,
+            "y": 27
+          }
+        }
+      ]
+    }
+  ]
+}
