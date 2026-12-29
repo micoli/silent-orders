@@ -13,6 +13,8 @@ export interface SoundSettings {
   // From 0 to 1.
   volumes: Record<Channel, number>
   talk: Record<Talker, TalkLevel>
+  // Whether steps and guards' voices only carry a short way around the team.
+  localized: boolean
 }
 
 const KEY = 'silent-orders/sound'
@@ -20,6 +22,7 @@ const USUAL: SoundSettings = {
   muted: false,
   volumes: { effects: 0.8, voices: 0.8, ambience: 0.6 },
   talk: { guards: 'little', team: 'little' },
+  localized: true,
 }
 
 const isShare = (value: unknown): value is number => typeof value === 'number' && value >= 0 && value <= 1
@@ -28,7 +31,7 @@ const isTalkLevel = (value: unknown): value is TalkLevel => TALK_LEVELS.some((le
 
 export const readSettings = (kept: string | null): SoundSettings => {
   try {
-    const { muted, volumes, talk } = JSON.parse(kept ?? '{}') ?? {}
+    const { muted, volumes, talk, localized } = JSON.parse(kept ?? '{}') ?? {}
     return {
       muted: muted === true,
       volumes: Object.fromEntries(
@@ -37,6 +40,7 @@ export const readSettings = (kept: string | null): SoundSettings => {
       talk: Object.fromEntries(
         TALKERS.map((talker) => [talker, isTalkLevel(talk?.[talker]) ? talk[talker] : USUAL.talk[talker]]),
       ) as SoundSettings['talk'],
+      localized: localized !== false,
     }
   } catch {
     return USUAL

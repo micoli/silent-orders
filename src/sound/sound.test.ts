@@ -75,7 +75,9 @@ describe('kept settings', () => {
       muted: true,
       volumes: { effects: 0.8, voices: 0.2, ambience: 0.6 },
       talk: { guards: 'none', team: 'little' },
+      localized: true,
     })
+    expect(readSettings('{"localized":false}').localized).toBe(false)
     expect(readSettings('oops').muted).toBe(false)
     expect(readSettings('null').muted).toBe(false)
   })

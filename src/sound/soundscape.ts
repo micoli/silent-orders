@@ -20,6 +20,7 @@ import { type Cue, Cues, type Place } from './cues'
 import { EARSHOT, isHeard } from './earshot'
 import { GuardTalkPace } from './guardTalkPace'
 import { isMuffled, spotAt } from './muffling'
+import { gapTo, levelAt } from './reach'
 import { ReplyPace } from './replies'
 import { soundSettings } from './settings'
 import { type Ear, type Speaker, speaker } from './speaker'
@@ -41,6 +42,8 @@ const CHATTER_REST = { least: 30, most: 70 }
 // Each guard has a pitch of their own, and no two steps are quite the same.
 const GUARD_PITCHES = [1, 0.93, 1.06, 0.97, 1.1]
 const STEP_SPREAD = 0.12
+// Lower than the team's, to tell the two apart.
+const GUARD_STEP_PITCH = 0.8
 // Machines that hum: how long their sound lasts before it is played over itself, and how far it carries, in cells.
 const HUMS: Partial<Record<string, { name: EffectName; seconds: number; reach: number }>> = {
   generator: { name: 'generator', seconds: 3.5, reach: 14 },
@@ -73,6 +76,8 @@ export class Soundscape {
   private broken = false
   // What is looked at, and the walls as they now are, to tell what is muffled.
   private listener: Place = { x: 0, y: 0, z: 0 }
+  // The player's own specialists still standing.
+  private team: Place[] = []
   private walls: Mission
 
   constructor(
@@ -99,6 +104,7 @@ export class Soundscape {
     this.out.listen(ear)
     this.listener = centre
     this.walls = world.mission
+    this.team = world.specialists.filter(({ kind, condition }) => condition === 'up' && owns(kind))
     const over = world.outcome !== 'playing'
     if (paused || over) this.hush()
     for (const cue of cues) if (!hurried || !isStep(cue)) this.play(cue, world, owns)
@@ -161,8 +167,13 @@ export class Soundscape {
 
   private play(cue: Cue, world: World, owns: Moment['owns']): void {
     if (cue.kind === 'sound') {
-      const rate = isStep(cue) ? 1 + (Math.random() - 0.5) * STEP_SPREAD : 1
-      return void this.out.play(cue.name, cue.at, rate, !cue.direct && !!cue.at && this.isMuffled(cue.at))
+      const pitch = cue.gait === 'guard' ? GUARD_STEP_PITCH : 1
+      const rate = isStep(cue) ? pitch * (1 + (Math.random() - 0.5) * STEP_SPREAD) : 1
+      const muffled = !cue.direct && !!cue.at && this.isMuffled(cue.at)
+      // One's own steps would always be next to oneself, so they are heard from what is looked at.
+      const listeners = cue.gait === 'team' ? [this.listener] : this.team
+      const gap = cue.gait && cue.at ? this.gapOf(listeners, cue.at) : undefined
+      return void this.out.play(cue.name, cue.at, rate, muffled, gap)
     }
     if (cue.kind === 'cry') return this.cry(cue.guard, cue.at)
     if (cue.kind === 'talk') return this.talk(cue.guard, cue.situation, cue.at)
@@ -172,6 +183,8 @@ export class Soundscape {
 
   // A guard who has something new to say stops what they were saying.
   private talk(guard: number, situation: GuardSituation, at: Place): void {
+    // What is not heard must not hold back what others say.
+    if (!this.isInReach(at)) return
     if (this.talkPace.allows(guard, situation, this.clock, soundSettings().talk.guards)) this.speak(guard, situation, at)
   }
 
@@ -183,13 +196,19 @@ export class Soundscape {
   private speak(guard: number, situation: GuardSituation, at: Place): void {
     this.stopTalk.get(guard)?.()
     const pitch = GUARD_PITCHES[guard % GUARD_PITCHES.length]
-    const stop = this.out.play(guardTalkOf(guard, situation), { ...at, z: at.z + 1.5 }, pitch, this.isMuffled(at))
+    const stop = this.out.play(
+      guardTalkOf(guard, situation),
+      { ...at, z: at.z + 1.5 },
+      pitch,
+      this.isMuffled(at),
+      this.gapOf(this.team, at),
+    )
     if (stop) this.stopTalk.set(guard, stop)
   }
 
   private chat(world: World, seconds: number): void {
     const talkers = world.guards.filter(
-      (guard) => guard.condition === 'up' && !guard.machine && guard.state === 'calm' && isHeard(world, guard),
+      (guard) => guard.condition === 'up' && !guard.machine && guard.state === 'calm' && isHeard(world, guard) && this.isInReach(guard),
     )
     const entertained = talkers.find((guard) => isListening(world, guard))
     this.untilChatter -= seconds
@@ -198,6 +217,16 @@ export class Soundscape {
     this.untilChatter = chatterRest()
     const guard = entertained ?? talkers[Math.floor(Math.random() * talkers.length)]
     if (guard) this.talk(guard.id, 'chatter', guard)
+  }
+
+  // Undefined when sounds are not localized, and fade with the distance to the camera.
+  private gapOf(listeners: Place[], source: Place): number | undefined {
+    return soundSettings().localized ? gapTo(listeners, source) : undefined
+  }
+
+  private isInReach(source: Place): boolean {
+    const gap = this.gapOf(this.team, source)
+    return gap === undefined || levelAt(gap) > 0
   }
 
   private isMuffled(source: Place): boolean {
