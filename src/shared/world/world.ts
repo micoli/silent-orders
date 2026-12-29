@@ -972,8 +972,9 @@ export class World {
     }
   }
 
-  private hasLeft({ reinforcement, condition, state, legs, patrol, ...at }: Guard): boolean {
-    return reinforcement && condition === 'up' && state === 'calm' && !legs.length && near(at, patrol[0]!, 0.5)
+  private hasLeft(guard: Guard): boolean {
+    const { reinforcement, condition, state, legs, patrol } = guard
+    return reinforcement && condition === 'up' && state === 'calm' && !legs.length && near(guard, patrol[0]!, 0.5)
   }
 
   // The team shares what each of its members sees, all around them.
