@@ -1,0 +1,37 @@
+import { z } from 'zod'
+
+const coordinate = z.number().min(0)
+const spot = z.strictObject({ level: z.number().int().min(0), x: coordinate, y: coordinate })
+const rectangle = z.strictObject({ x: coordinate, y: coordinate, width: z.number().positive(), height: z.number().positive() })
+const zone = z.strictObject({ level: z.number().int().min(0), shape: rectangle })
+const stop = spot.extend({ wait: z.number().min(0).default(0), facing: z.number().min(-360).max(360).optional() })
+const index = z.number().int().min(0)
+const text = z.strictObject({ fr: z.string().min(1), en: z.string().min(1) })
+
+const trigger = z.discriminatedUnion('kind', [
+  z.strictObject({ kind: z.literal('objective'), objective: index }),
+  zone.extend({ kind: z.literal('zone') }),
+  // Since the first order.
+  z.strictObject({ kind: z.literal('time'), seconds: z.number().positive() }),
+])
+
+const effect = z.discriminatedUnion('kind', [
+  // They come in where those of the alarm do, and search around `focus`.
+  z.strictObject({ kind: z.literal('reinforcements'), count: z.number().int().min(1).max(6), focus: spot }),
+  // A guard, by their number in the game, takes another patrol.
+  z.strictObject({ kind: z.literal('relief'), guard: index, patrol: z.array(stop).min(1) }),
+  z.strictObject({ kind: z.literal('objective'), objective: index }),
+  zone.extend({ kind: z.literal('extraction') }),
+  z.strictObject({ kind: z.literal('rearm'), alarm: index.optional(), lock: index.optional() }),
+])
+
+export const eventSchema = z.strictObject({
+  trigger,
+  // Seconds between the radio message and what it announces.
+  warning: z.number().min(0).default(30),
+  message: text,
+  effects: z.array(effect).min(1),
+})
+
+export type MissionEvent = z.infer<typeof eventSchema>
+export type Effect = MissionEvent['effects'][number]

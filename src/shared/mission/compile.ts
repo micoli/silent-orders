@@ -12,6 +12,7 @@ import {
 } from '../geometry/segment'
 import { AIRLOCK_SECONDS, VACUUM } from '../world/rules'
 import { CATALOG } from './catalog'
+import type { MissionEvent } from './events'
 import type { FurnitureJson, LevelJson, LinkKind, MissionJson, ObjectiveJson, ShapeJson, Spot, SurfaceKind } from './schema'
 
 export const LEVEL_HEIGHT = 3
@@ -125,6 +126,7 @@ export interface Mission {
   objectives: ObjectiveJson[]
   restricted: Zone[]
   extraction: Zone
+  events: MissionEvent[]
 }
 
 export const pointsOf = (shape: ShapeJson): Point[] => {
@@ -454,5 +456,6 @@ export const compile = (json: MissionJson): Mission => {
     objectives: json.objectives,
     restricted: json.restricted.map(zoneOf),
     extraction: zoneOf(json.extraction),
+    events: json.events ?? [],
   }
 }

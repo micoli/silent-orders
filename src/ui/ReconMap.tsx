@@ -56,7 +56,9 @@ interface Props {
 export const ReconMap = memo(({ mission, marked = false }: Props) => {
   const { width, height, ground, objectives, extraction, team } = mission
   const outside = mission.levels[0]!
-  const targets = objectives.flatMap((each) => (each.kind === 'take' ? [each.at] : each.kind === 'destroy' ? [each.target] : []))
+  const targets = objectives
+    .filter(({ hidden }) => !hidden)
+    .flatMap((each) => (each.kind === 'take' ? [each.at] : each.kind === 'destroy' ? [each.target] : []))
   const start = team[0]!.start
   return (
     <svg

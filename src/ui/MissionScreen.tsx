@@ -92,7 +92,14 @@ export const MissionScreen = ({ play, onReplay, onQuit, onShow, players, extra, 
       {state.alarm && <div className="alarm-edge" />}
       <div className={`hud ${state.paused || state.intro || summary ? 'resting' : ''}`}>
         <div className="hud-top">
-          <Status alarm={state.alarm} sealed={state.sealed} objectives={state.objectives} goals={json.objectives} />
+          <Status
+            alarm={state.alarm}
+            sealed={state.sealed}
+            objectives={state.objectives}
+            goals={json.objectives}
+            radio={state.radio}
+            events={json.events}
+          />
           <div className="hud-corner">
             <SaveButtons play={play} empty={!state.saves.saves.length} onBrowse={browse} />
             <ViewButtons play={play} onPause={pause} />

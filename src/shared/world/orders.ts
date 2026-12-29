@@ -128,7 +128,7 @@ const objectivesOf = (world: World, ability: Ability): Candidate[] => {
   const { mission, done, charges } = world
   const objectives = mission.objectives.flatMap((objective, index) => {
     const at = ability === 'take' && objective.kind === 'take' ? objective.at : ability === 'charge' && objective.kind === 'destroy' ? objective.target : null // biome-ignore format: a choice
-    if (!at || done[index] || charges.some((charge) => charge.objective === index)) return []
+    if (!at || !world.isShown(index) || done[index] || charges.some((charge) => charge.objective === index)) return []
     return [{ ...spotOf(at), z: heightOf(at.level), target: { objective: index } }]
   })
   return ability === 'charge' ? [...objectives, ...panelsOf(world)] : objectives

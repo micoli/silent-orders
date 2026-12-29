@@ -215,7 +215,19 @@ export const planWalk = (
   const best = new Map<number, number>()
   const fronts = new Map<number, State[]>()
   const memory = breath ? null : memoryOf(forecast, mission, phases, walker)
-  const isOutside = (phase: number, spot: Spot) => !!breath && isInVacuum(maps[phase]!, spot)
+  // Asked of every step, so kept for the spots of the grid: 0 unknown, 1 inside, 2 outside.
+  const vacuum = new Map<Mission, Uint8Array>()
+  const isOutside = (phase: number, spot: Spot) => {
+    if (!breath) return false
+    const map = maps[phase]!
+    const [column, row] = [spot.x / NODE_STEP, spot.y / NODE_STEP]
+    if (!Number.isInteger(column) || !Number.isInteger(row)) return isInVacuum(map, spot)
+    let known = vacuum.get(map)
+    if (!known) vacuum.set(map, (known = new Uint8Array(mission.columns * mission.rows * mission.levels.length)))
+    const node = nodeOf(mission, spot)
+    known[node] ||= isInVacuum(map, spot) ? 2 : 1
+    return known[node] === 2
+  }
   const toAir = (phase: number, spot: Spot) => secondsToAir(maps[phase]!, spot, ways)
   // Whoever already has less may still get back to air.
   let floor = breath?.floor ?? 0
@@ -237,10 +249,23 @@ export const planWalk = (
     }
     const outside = isOutside(state.phase, state.spot)
     const covers = (a: State, b: State) => a.time <= b.time && after(a.air, outside ? b.time - a.time : 0) >= b.air - 1e-9
-    const front = fronts.get(key) ?? []
-    if (front.some((other) => covers(other, state))) return true
-    for (const other of front) other.beaten = covers(state, other)
-    fronts.set(key, [...front.filter((other) => !other.beaten), state])
+    const front = fronts.get(key)
+    if (!front) {
+      fronts.set(key, [state])
+      return false
+    }
+    // None covers another, so the later of two has more to offer: the last one no later than `state` is the only one to ask.
+    let [first, end] = [0, front.length]
+    while (first < end) {
+      const middle = (first + end) >> 1
+      if (front[middle]!.time <= state.time) first = middle + 1
+      else end = middle
+    }
+    if (first && covers(front[first - 1]!, state)) return true
+    while (first && front[first - 1]!.time === state.time) first--
+    let last = first
+    while (last < front.length && covers(state, front[last]!)) front[last++]!.beaten = true
+    front.splice(first, last - first, state)
     return false
   }
 

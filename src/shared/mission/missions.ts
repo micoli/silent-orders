@@ -1,4 +1,5 @@
 import { ERAS, type MissionJson, missionSchema } from './schema'
+import { applyVariant, baseIdOf, type VariantJson, variantSchema } from './variant'
 
 const files = import.meta.glob<MissionJson>('./missions/*.json', { eager: true, import: 'default' })
 
@@ -10,7 +11,17 @@ export const MISSIONS: MissionJson[] = Object.values(files)
 // An era without a mission is not shown to the players.
 export const PLAYABLE_ERAS = ERAS.filter((era) => MISSIONS.some((mission) => mission.era === era))
 
-export const missionById = (id: string): MissionJson | undefined => MISSIONS.find((mission) => mission.id === id)
+const changes = import.meta.glob<VariantJson>('./variants/*.json', { eager: true, import: 'default' })
+
+// The evolved versions, which are not entries of the list.
+export const VARIANTS: MissionJson[] = Object.values(changes).map((file) => {
+  const variant = variantSchema.parse(file)
+  return applyVariant(MISSIONS.find(({ id }) => id === variant.base)!, variant)
+})
+
+export const missionById = (id: string): MissionJson | undefined => [...MISSIONS, ...VARIANTS].find((mission) => mission.id === id)
+
+export const variantOf = (id: string): MissionJson | undefined => VARIANTS.find((mission) => baseIdOf(mission.id) === baseIdOf(id))
 
 // Its place among the missions of its era, from 1; a training ground has none and gets 0.
 export const numberInEra = ({ era, rank }: MissionJson): number =>

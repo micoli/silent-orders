@@ -1,5 +1,6 @@
 import { z } from 'zod'
 import { ITEMS } from './catalog.ts'
+import { eventSchema } from './events.ts'
 
 export const ERAS = ['1943', 'cold-war', '2020s', '2350'] as const
 // Whose side the guards are on, in 2350 only.
@@ -80,7 +81,8 @@ const level = z.strictObject({
 // A part of a hull, between a compartment and the vacuum, that a charge blows open.
 const panel = z.strictObject({ level: z.number().int().min(0), from: pair, to: pair })
 
-const goal = { name: text, optional: z.boolean().default(false) }
+// A hidden objective is unknown to the players until an event reveals it.
+const goal = { name: text, optional: z.boolean().default(false), hidden: z.boolean().optional() }
 
 const objective = z.discriminatedUnion('kind', [
   z.strictObject({ kind: z.literal('take'), ...goal, item: z.enum(ITEMS), at: spot }),
@@ -164,6 +166,8 @@ export const missionSchema = z.strictObject({
   // The guards an alarm calls, and where they come in.
   reinforcements: z.strictObject({ entry: spot, count: z.number().int().min(1).max(6) }).optional(),
   extraction: z.strictObject({ level: z.number().int().min(0), shape }),
+  // What happens during the game.
+  events: z.array(eventSchema).optional(),
 })
 
 export type MissionJson = z.infer<typeof missionSchema>

@@ -15,10 +15,12 @@
     "narration": "nice tools/qwen3-tts-apple-silicon/.venv/bin/python tools/narration/generate.py",
     "playtest": "node tools/missions/play.mjs",
     "missions:make": "node tools/missions/make.mjs",
+    "missions:check": "node tools/missions/check.mjs",
     "missions:build": "node tools/missions/build.mjs",
     "missions:tune": "node tools/missions/tune.mjs",
     "missions:review": "node tools/missions/review.mjs",
     "missions:rank": "node tools/missions/rank.mjs",
+    "missions:variant": "node tools/missions/variant.mjs",
     "prepare": "git config core.hooksPath .githooks",
     "glb-viewer": "vite --config tools/glb-viewer/vite.config.ts"
   },

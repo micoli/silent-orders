@@ -23,6 +23,8 @@ export interface Guard extends Body {
   // The seat they have in a vehicle, and where they look from it, in radians from its front.
   ride: { vehicle: number; seat: number; facing: number; aboard: boolean } | null
   // Crying is said of a tied guard who is awake.
+  // Said of reinforcements brought by an event, which do not count as those of the alarm.
+  scripted?: boolean
   condition: 'up' | 'stunned' | 'crying' | 'dead'
   state: GuardState
   // From 0 to 1, how close they are to recognising someone.

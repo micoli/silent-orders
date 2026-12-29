@@ -340,6 +340,19 @@ const withLevels = (json: MissionJson, change: (level: LevelJson) => LevelJson):
 })
 
 // Everything that keeps a mission from being played, empty when it can be.
+const eventProblems = ({ events = [], objectives, levels }: MissionJson): string[] => {
+  const revealed = events.flatMap(({ effects }) => effects.flatMap((each) => (each.kind === 'objective' ? [each.objective] : [])))
+  const named = events.flatMap(({ trigger }) => (trigger.kind === 'objective' ? [trigger.objective] : []))
+  const locks = levels.flatMap(({ doors }) => doors.filter(({ locked }) => locked)).length
+  return [
+    ...[...revealed, ...named].filter((i) => !objectives[i]).map((i) => `An event names objective ${i}, which does not exist`),
+    ...objectives.flatMap(({ hidden }, i) => (hidden && !revealed.includes(i) ? [`Objective ${i + 1} is never revealed`] : [])),
+    ...events
+      .flatMap(({ effects }) => effects)
+      .flatMap((each) => (each.kind === 'rearm' && (each.lock ?? 0) >= Math.max(1, locks) ? ['An event rearms a missing lock'] : [])),
+  ]
+}
+
 export const missionProblems = (json: MissionJson): string[] => {
   const kinds = json.team.map(({ specialist }) => specialist)
   const twice = new Set(kinds).size < kinds.length ? ['A specialist is in the team twice'] : []
@@ -360,6 +373,7 @@ export const missionProblems = (json: MissionJson): string[] => {
     ...problemsOfLinks(json),
     ...problemsOfDoors(json),
     ...problemsOfTargets(json),
+    ...eventProblems(json),
   ]
   if (plan.length) return plan
   // A sapper opens every fence to the team and a technician every lock; the guards still go around.

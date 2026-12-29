@@ -14,11 +14,13 @@ import {
   withCut,
   withUnlocked,
 } from '../mission/compile'
+import type { Effect } from '../mission/events'
 import type { SpecialistKind, Spot } from '../mission/schema'
 import { groundNear, isInWater, nearestFree } from '../space/path'
 import { canSee, type Eye } from '../space/sight'
 import { advance, approach, type Body, halt, heightOf, inAirlock, isBoundFor, isTaken, near, sendTo, spotOf } from './body'
 import type { Ability, Command } from './commands'
+import { type EventState, isRevealed, isWinPending, movedExtraction, newEvents, stepEvents } from './events'
 import { type Guard, guardsOf, newGuard, zoneOf } from './guard'
 import { hear, hearSteps, startSearch, stepGuard } from './guardMind'
 import { type Loot, lootOf } from './loot'
@@ -161,6 +163,7 @@ const newState = (mission: Mission, seed: number) => ({
   ...newWatch(mission),
   // One flag per objective of the mission.
   done: mission.objectives.map(() => false),
+  events: newEvents(mission),
   cuts: [] as Cut[],
   // By their place among the locks of the mission.
   unlocked: [] as number[],
@@ -210,6 +213,7 @@ export class World {
   guards!: Guard[]
   vehicles!: Vehicle[]
   done!: boolean[]
+  events!: EventState[]
   cuts!: Cut[]
   unlocked!: number[]
   deadAlarms!: DeadAlarm[]
@@ -272,6 +276,7 @@ export class World {
     this.holograms = state.holograms ?? []
     this.pulses = state.pulses ?? []
     this.doomed = state.doomed ?? []
+    this.events = state.events ?? newEvents(this.original)
     this.finds = state.finds ?? []
     for (const who of this.specialists) {
       const given = this.original.team.find(({ specialist }) => specialist === who.kind)?.supplies
@@ -298,14 +303,20 @@ export class World {
     this.sightings.clear()
     // Older saves do not tell when guards were seen.
     for (const [id, sighting] of sightings) this.sightings.set(id, { ...sighting, since: sighting.since ?? state.time })
-    if (this.openings === openings) return
+    if (this.openings !== openings) this.rebuild()
+  }
+
+  private rebuild(): void {
     const opened = this.breaches.reduce(withBreach, this.unlocked.reduce(withUnlocked, this.cuts.reduce(withCut, this.original)))
-    this.mission = this.lockedAirlocks.length ? withAirlocks(opened, this.lockedAirlocks) : opened
+    const locked = this.lockedAirlocks.length ? withAirlocks(opened, this.lockedAirlocks) : opened
+    const extraction = movedExtraction(this.original, this.events)
+    this.mission = extraction ? { ...locked, extraction } : locked
   }
 
   // Tells apart two states of the map.
   private get openings(): string {
-    return JSON.stringify([this.cuts ?? [], this.unlocked ?? [], this.breaches ?? [], this.lockedAirlocks ?? []])
+    const fired = this.events?.map((event) => event.fired) ?? []
+    return JSON.stringify([this.cuts ?? [], this.unlocked ?? [], this.breaches ?? [], this.lockedAirlocks ?? [], fired])
   }
 
   save(): WorldState {
@@ -333,6 +344,36 @@ export class World {
 
   isDone(objective: number): boolean {
     return this.mission.objectives[objective]!.kind === 'quiet' ? this.alarms === 0 : this.done[objective]!
+  }
+
+  // Whether the players know of an objective.
+  isShown(objective: number): boolean {
+    return !this.mission.objectives[objective]!.hidden || isRevealed(this.mission, this.events, objective)
+  }
+
+  apply(effect: Effect): void {
+    switch (effect.kind) {
+      case 'reinforcements':
+        this.callIn(effect.count, effect.focus, true)
+        break
+      case 'relief': {
+        const guard = this.guards.find(({ id }) => id === effect.guard)
+        if (!guard) break
+        halt(guard)
+        Object.assign(guard, { patrol: effect.patrol, stop: 0, wait: 0, leader: null })
+        approach(this.mission, guard, effect.patrol[0]!)
+        break
+      }
+      case 'extraction':
+        this.rebuild()
+        break
+      case 'rearm':
+        this.deadAlarms = this.deadAlarms.filter(({ alarm }) => alarm !== effect.alarm)
+        this.unlocked = this.unlocked.filter((lock) => lock !== effect.lock)
+        this.rebuild()
+        if (effect.lock !== undefined) this.turnBack(() => true)
+        break
+    }
   }
 
   // Asks a specialist for something now, which takes them out of the plan under way. Returns whether they can try.
@@ -512,6 +553,7 @@ export class World {
     for (const guard of [...this.guards]) (guard.machine ? stepMachine : stepGuard)(this, guard, seconds)
     this.guards = this.guards.filter((guard) => !this.hasLeft(guard))
     this.look()
+    stepEvents(this)
     this.settle()
   }
 
@@ -596,10 +638,17 @@ export class World {
     this.alarms++
     this.alarmLeft = ALARM_SECONDS
     const { reinforcements } = this.mission
-    if (!reinforcements || this.guards.some(({ reinforcement }) => reinforcement)) return
-    for (let i = 0; i < reinforcements.count; i++) {
+    if (!reinforcements || this.guards.some(({ reinforcement, scripted }) => reinforcement && !scripted)) return
+    this.callIn(reinforcements.count, focus)
+  }
+
+  private callIn(count: number, focus: Spot, scripted = false): void {
+    const { reinforcements } = this.mission
+    if (!reinforcements) return
+    for (let i = 0; i < count; i++) {
       const called = newGuard(this.nextGuard++, 'patroller', [{ ...reinforcements.entry, wait: 0 }])
       called.reinforcement = true
+      if (scripted) called.scripted = true
       called.suit = !!this.mission.airRooms
       this.guards.push(called)
       startSearch(this, called, focus)
@@ -959,7 +1008,10 @@ export class World {
         this.done[i] = true
       }
     })
-    if (this.mission.objectives.some(({ optional, kind }, i) => !optional && kind !== 'quiet' && !this.done[i])) return
+    const isLeft = this.mission.objectives.some(
+      ({ optional, kind }, i) => !optional && kind !== 'quiet' && !this.done[i] && this.isShown(i),
+    )
+    if (isLeft || isWinPending(this.mission, this.events)) return
     const { level, points } = this.mission.extraction
     const inside = (who: Specialist) => who.condition === 'up' && who.level === level && !who.climbed && insidePolygon(points, who)
     if (!this.sealed && this.specialists.every(inside)) this.outcome = 'won'
