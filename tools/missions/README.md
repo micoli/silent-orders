@@ -27,6 +27,7 @@ The [Missions workflow](../../.github/workflows/missions.yml) runs `make`, `play
 
 ```sh
 gh workflow run missions.yml --ref my-branch -f command=make -f missions="bank museum"
+gh workflow run missions.yml --ref my-branch -f command=playtest -f missions=all
 gh run list --workflow=missions.yml
 gh run watch <run-id>
 ```

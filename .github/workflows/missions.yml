@@ -9,7 +9,7 @@ on:
         options: [make, playtest, tune]
         default: make
       missions:
-        description: Mission ids, separated by spaces
+        description: Mission ids separated by spaces, or all
         type: string
         required: true
 
@@ -23,11 +23,20 @@ jobs:
     outputs:
       matrix: ${{ steps.ids.outputs.matrix }}
     steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: src/playtest/walkthroughs
       - id: ids
         env:
           MISSIONS: ${{ inputs.missions }}
           LC_ALL: C
         run: |
+          # Every mission that has a walkthrough, as `playtest` takes them without a name.
+          if [[ $MISSIONS == all ]]; then
+            MISSIONS=$(cd src/playtest/walkthroughs && printf '%s ' *.json)
+            MISSIONS=${MISSIONS//.json/}
+          fi
           set -f
           ids=()
           for id in $MISSIONS; do
