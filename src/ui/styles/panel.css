@@ -79,6 +79,9 @@
 .rules li + li {
   border-top: 1px solid #28241b2e;
 }
+.news li {
+  font-size: calc(17px * var(--text-size));
+}
 .stamp.big {
   position: static;
   align-self: start;
@@ -124,7 +127,8 @@
     gap: 8px;
     padding-top: 14px;
   }
-  .panel .briefing {
+  .panel .briefing,
+  .news li {
     font-size: calc(15px * var(--text-size));
   }
   .report {

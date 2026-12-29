@@ -38,7 +38,7 @@
 .news code {
   padding: 0 5px;
   border: 1px solid #28241b66;
-  font: 15px var(--typed);
+  font: 0.9em var(--typed);
 }
 .panel > .paper > .history {
   position: static;
