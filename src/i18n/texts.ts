@@ -147,7 +147,7 @@ const fr = {
   takeOver: 'Prendre en main',
   handOver: 'Confier ce spécialiste',
   medals: { fast: 'Rapide', ghost: 'Fantôme', bloodless: 'Sans mort' } satisfies Record<Medal, string>,
-  eras: { '1943': '1943', 'cold-war': 'Guerre froide', '2020s': 'Années 2020', '2350': '2350' },
+  eras: { '1943': '1943', 'cold-war': 'Guerre froide', '2020s': '2020', '2350': '2350' },
   votes: (save: string, count: number, present: number) => `Recharger « ${save} » ? ${count}/${present}`,
   won: 'Mission accomplie',
   done: 'Réussie',
