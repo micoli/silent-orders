@@ -91,6 +91,8 @@ const objective = z.discriminatedUnion('kind', [
     kind: z.literal('destroy'),
     ...goal,
     target: spot.extend({ model: z.string().min(1), turn: z.number().int().min(0).max(3).default(0) }),
+    // Floats above the target from the moment the objective is known.
+    item: z.string().min(1).optional(),
   }),
   z.strictObject({ kind: z.literal('reach'), ...goal, level: z.number().int().min(0), shape }),
   // No alarm rung from start to end.
