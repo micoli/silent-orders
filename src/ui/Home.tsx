@@ -3,7 +3,7 @@ import { medalsWon } from '../game/medalBox'
 import { texts } from '../i18n/texts'
 import { arrivalOf, invitedTo, knownName } from '../net/identity'
 import type { Arrival } from '../net/protocol'
-import { MISSIONS } from '../shared/mission/missions'
+import { MISSIONS, missionById } from '../shared/mission/missions'
 import { playTitleAmbience } from '../sound/titleAmbience'
 import { BackButton } from './BackButton'
 import { Backdrop } from './Backdrop'
@@ -72,7 +72,7 @@ export const Home = ({ route, onHost, onJoin, newRelease, releaseNotes }: Props)
           unfinished={route.unfinished}
           onEra={(era) => swap({ ...route, era })}
           onUnfinished={(unfinished) => swap({ ...route, unfinished })}
-          onPick={(mission) => (route.mission ? swap : open)({ ...route, mission })}
+          onPick={(mission) => (route.mission ? swap : open)({ ...route, era: missionById(mission)!.era, mission })}
           onPlay={play}
           onShow={(mission) => open({ screen: 'lesson', mission })}
           onUnpick={() => close({ ...route, mission: undefined })}
