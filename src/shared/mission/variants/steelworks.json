@@ -1,0 +1,123 @@
+{
+  "base": "steelworks",
+  "briefing": {
+    "fr": "Aujourd’hui. Des armes déclarées détruites sont fondues ici pour en refaire des neuves, derrière des portes closes. La technicienne ouvre, l’infiltré écarte la garde, le sapeur éteint le four. Restez à l’écoute de la radio.",
+    "en": "Today. Weapons declared destroyed are melted here to make new ones, behind locked doors. The technician opens, the infiltrator removes the guard, the sapper puts the furnace out. Stay by the radio."
+  },
+  "par": 540,
+  "team": [
+    {
+      "specialist": "infiltrator",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 31.5
+      }
+    },
+    {
+      "specialist": "sapper",
+      "start": {
+        "level": 0,
+        "x": 3.5,
+        "y": 32
+      }
+    },
+    {
+      "specialist": "technician",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 29.5
+      }
+    }
+  ],
+  "locked": [
+    {
+      "level": 0,
+      "from": [20, 19],
+      "to": [24, 19]
+    },
+    {
+      "level": 0,
+      "from": [32, 11],
+      "to": [32, 12.5]
+    },
+    {
+      "level": 0,
+      "from": [14, 11],
+      "to": [14, 14]
+    },
+    {
+      "level": 0,
+      "from": [27, 7],
+      "to": [29, 7]
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": {
+        "fr": "Copier le registre des clients",
+        "en": "Copy the client register"
+      },
+      "item": "laptop",
+      "at": {
+        "level": 0,
+        "x": 35.5,
+        "y": 11
+      },
+      "hidden": true
+    }
+  ],
+  "events": [
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 0
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Le four est mort, mais les clients en trouveront un autre. Leur registre est en salle de contrôle : emportez-le.",
+        "en": "The furnace is dead, but the buyers will find another. Their register is in the control room: bring it out."
+      },
+      "effects": [
+        {
+          "kind": "objective",
+          "objective": 3
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 3
+      },
+      "warning": 30,
+      "message": {
+        "fr": "La sécurité privée arrive par la route de l’est. Sortez par le sud-ouest.",
+        "en": "Private security is coming up the east road. Leave by the south-west."
+      },
+      "effects": [
+        {
+          "kind": "extraction",
+          "level": 0,
+          "shape": {
+            "x": 1,
+            "y": 29,
+            "width": 5,
+            "height": 4
+          }
+        },
+        {
+          "kind": "reinforcements",
+          "count": 2,
+          "focus": {
+            "level": 0,
+            "x": 30,
+            "y": 18
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,132 @@
+{
+  "base": "car-factory",
+  "briefing": {
+    "fr": "La salle de contrôle ne s’ouvre plus qu’avec un badge. La technicienne force les serrures, l’infiltré prend le programme, l’espion sait se faire passer pour l’équipe de nuit. Canal ouvert.",
+    "en": "The control room now opens only by badge. The technician forces the locks, the infiltrator takes the program, the spy can pass for the night shift. Channel open."
+  },
+  "par": 540,
+  "team": [
+    {
+      "specialist": "infiltrator",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 32
+      }
+    },
+    {
+      "specialist": "spy",
+      "start": {
+        "level": 0,
+        "x": 3.5,
+        "y": 32.5
+      }
+    },
+    {
+      "specialist": "technician",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 30
+      }
+    }
+  ],
+  "locked": [
+    {
+      "level": 0,
+      "from": [37, 10],
+      "to": [37, 11.5]
+    },
+    {
+      "level": 0,
+      "from": [37, 17],
+      "to": [37, 18.5]
+    },
+    {
+      "level": 0,
+      "from": [40, 22],
+      "to": [41.5, 22]
+    },
+    {
+      "level": 0,
+      "from": [45, 9],
+      "to": [45, 10.5]
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": {
+        "fr": "Copier le carnet de commandes",
+        "en": "Copy the order book"
+      },
+      "item": "drive",
+      "at": {
+        "level": 0,
+        "x": 42,
+        "y": 19.5
+      },
+      "hidden": true
+    }
+  ],
+  "events": [
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 0
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Le programme n’a pas de destinataire. Le carnet de commandes le nomme, sur un poste des bureaux. Entrez-y en uniforme.",
+        "en": "The program names no buyer. The order book does, on a computer in the offices. Walk in wearing their uniform."
+      },
+      "effects": [
+        {
+          "kind": "objective",
+          "objective": 2
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 2
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Un camion vient charger les drones par la porte nord-ouest. Sortez par le sud-est.",
+        "en": "A truck is coming to load the drones at the north-west gate. Get out by the south-east."
+      },
+      "effects": [
+        {
+          "kind": "extraction",
+          "level": 0,
+          "shape": {
+            "x": 50,
+            "y": 28,
+            "width": 5,
+            "height": 5
+          }
+        },
+        {
+          "kind": "relief",
+          "guard": 7,
+          "patrol": [
+            {
+              "level": 0,
+              "x": 52,
+              "y": 25.7,
+              "wait": 3
+            },
+            {
+              "level": 0,
+              "x": 30,
+              "y": 25.7,
+              "wait": 3
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

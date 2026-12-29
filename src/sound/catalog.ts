@@ -1,4 +1,4 @@
-import type { SpecialistKind } from '../shared/mission/schema'
+import type { SpecialistKind, WardVoice } from '../shared/mission/schema'
 import script from './lines.json'
 
 export type Channel = 'effects' | 'voices' | 'ambience'
@@ -89,6 +89,7 @@ export const EFFECTS_OF_2350: ReadonlySet<string> = new Set([
 export type AnimalName = keyof typeof AMBIENCE
 export type Situation = keyof (typeof script.specialists)['spy']['lines']
 export type GuardSituation = keyof typeof script.guards.lines
+export type WardSituation = keyof (typeof script.wards)['man']['lines']
 export type SoundName = string
 
 const soundsOf = (channel: Channel, rows: Record<string, Row>): [SoundName, Sound][] =>
@@ -114,6 +115,12 @@ const REPLIES = Object.entries(script.specialists).flatMap(([who, { lines }]): [
   ]),
 )
 
+const WARD_TALK = Object.entries(script.wards).flatMap(([voice, { lines }]) =>
+  Object.entries(lines).map(([situation, said]): [SoundName, Row] => [`ward-${voice}-${situation}`, [said.length, VOICE]]),
+)
+
+export const wardTalkOf = (voice: WardVoice, situation: WardSituation): SoundName => `ward-${voice}-${situation}`
+
 export const GUARD_VOICES = script.guards.voices.length
 
 const GUARD_TALK = script.guards.voices.flatMap((_, i) =>
@@ -126,7 +133,7 @@ const GUARD_TALK = script.guards.voices.flatMap((_, i) =>
 export const SOUNDS = new Map<SoundName, Sound>([
   ...soundsOf('effects', EFFECTS),
   ...soundsOf('ambience', AMBIENCE),
-  ...soundsOf('voices', Object.fromEntries([...REPLIES, ...GUARD_TALK])),
+  ...soundsOf('voices', Object.fromEntries([...REPLIES, ...WARD_TALK, ...GUARD_TALK])),
 ])
 
 export const fileOf = (name: SoundName, variant: number): string =>

@@ -1,0 +1,93 @@
+{
+  "base": "container-port",
+  "briefing": {
+    "fr": "Anvers, 2021. L’infiltré prend la mallette, le tireur surveille les quais, le sapeur règle le sort du drone. Canal 9.",
+    "en": "Antwerp, 2021. The infiltrator takes the briefcase, the marksman watches the quays, the sapper deals with the drone. Channel 9."
+  },
+  "par": 540,
+  "team": [
+    {
+      "specialist": "infiltrator",
+      "start": {
+        "level": 0,
+        "x": 3,
+        "y": 34
+      }
+    },
+    {
+      "specialist": "sapper",
+      "start": {
+        "level": 0,
+        "x": 4.5,
+        "y": 35
+      }
+    },
+    {
+      "specialist": "marksman",
+      "start": {
+        "level": 0,
+        "x": 3,
+        "y": 32
+      }
+    }
+  ],
+  "locked": [],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": {
+        "fr": "Saisir le manifeste en douane",
+        "en": "Seize the customs manifest"
+      },
+      "item": "documents",
+      "at": {
+        "level": 0,
+        "x": 46,
+        "y": 32
+      },
+      "hidden": true
+    }
+  ],
+  "events": [
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 0
+      },
+      "warning": 30,
+      "message": {
+        "fr": "La mallette ne contient qu’un bon de retrait. Le manifeste est dans une sacoche, sur le quai sud. Prenez-le.",
+        "en": "The briefcase only holds a collection slip. The manifest is in a bag on the south quay. Take it."
+      },
+      "effects": [
+        {
+          "kind": "objective",
+          "objective": 3
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 3
+      },
+      "warning": 30,
+      "message": {
+        "fr": "La police portuaire boucle l’est du quai. La camionnette vous attend un peu plus à l’ouest.",
+        "en": "The port police are sealing the east of the quay. The van is waiting a little further west."
+      },
+      "effects": [
+        {
+          "kind": "extraction",
+          "level": 0,
+          "shape": {
+            "x": 36,
+            "y": 33.6,
+            "width": 7,
+            "height": 2.6
+          }
+        }
+      ]
+    }
+  ]
+}

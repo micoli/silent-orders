@@ -1,0 +1,127 @@
+{
+  "base": "brest-jetty",
+  "briefing": {
+    "fr": "Brest, 1943. Les codes du sous-marin attendent au bout de la jetée. Le plongeur vient par l’eau, le technicien et le sapeur restent à terre, prêts à suivre. Restez à l’écoute de la radio.",
+    "en": "Brest, 1943. The submarine codes wait at the end of the jetty. The diver comes by water, the technician and the sapper stay ashore, ready to follow. Stay by the radio."
+  },
+  "par": 480,
+  "team": [
+    {
+      "specialist": "diver",
+      "start": {
+        "level": 0,
+        "x": 4,
+        "y": 5
+      }
+    },
+    {
+      "specialist": "technician",
+      "start": {
+        "level": 0,
+        "x": 4,
+        "y": 8
+      }
+    },
+    {
+      "specialist": "sapper",
+      "start": {
+        "level": 0,
+        "x": 6,
+        "y": 6
+      }
+    }
+  ],
+  "locked": [
+    {
+      "level": 0,
+      "from": [36, 24],
+      "to": [36, 25.5]
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": {
+        "fr": "Prendre les réglages des rotors",
+        "en": "Take the rotor settings"
+      },
+      "item": "documents",
+      "at": {
+        "level": 0,
+        "x": 40.5,
+        "y": 23.5
+      },
+      "hidden": true
+    },
+    {
+      "kind": "destroy",
+      "name": {
+        "fr": "Détruire la grue de chargement",
+        "en": "Destroy the loading crane"
+      },
+      "target": {
+        "level": 0,
+        "x": 15,
+        "y": 22,
+        "model": "generator"
+      },
+      "item": "blueprints",
+      "hidden": true
+    }
+  ],
+  "events": [
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 0
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Les codes sont inutiles sans les réglages des rotors. La capitainerie les garde sous clé, à l’est.",
+        "en": "The codes are useless without the rotor settings. The harbour office keeps them locked up, to the east."
+      },
+      "effects": [
+        {
+          "kind": "objective",
+          "objective": 2
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 2
+      },
+      "warning": 30,
+      "message": {
+        "fr": "La vedette de minuit ne doit pas partir : faites sauter la grue qui la charge. Puis filez au nord-ouest, la route du sud est tenue.",
+        "en": "The midnight launch must not leave: blow up the crane that loads it. Then get out to the north-west, the southern road is held."
+      },
+      "effects": [
+        {
+          "kind": "objective",
+          "objective": 3
+        },
+        {
+          "kind": "extraction",
+          "level": 0,
+          "shape": {
+            "x": 1,
+            "y": 1,
+            "width": 6,
+            "height": 4
+          }
+        },
+        {
+          "kind": "reinforcements",
+          "count": 2,
+          "focus": {
+            "level": 0,
+            "x": 30,
+            "y": 22
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "base": "listening-post",
+  "briefing": {
+    "fr": "Harz, 1974. La salle des bandes est désormais fermée à clé. Le technicien l’ouvre, l’infiltré prend, le sapeur fait taire l’antenne. Gardez une oreille sur la radio.",
+    "en": "Harz, 1974. The tape room is locked now. The technician opens it, the infiltrator takes, the sapper silences the antenna. Keep an ear on the radio."
+  },
+  "par": 420,
+  "team": [
+    {
+      "specialist": "infiltrator",
+      "start": {
+        "level": 0,
+        "x": 4,
+        "y": 32
+      }
+    },
+    {
+      "specialist": "technician",
+      "start": {
+        "level": 0,
+        "x": 5.5,
+        "y": 33
+      }
+    },
+    {
+      "specialist": "sapper",
+      "start": {
+        "level": 0,
+        "x": 3,
+        "y": 30.5
+      }
+    }
+  ],
+  "locked": [
+    {
+      "level": 1,
+      "from": [27, 15],
+      "to": [27, 16.5]
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": {
+        "fr": "Prendre le carnet des indicateurs",
+        "en": "Take the book of informers"
+      },
+      "item": "codebook",
+      "at": {
+        "level": 0,
+        "x": 35,
+        "y": 26
+      },
+      "hidden": true
+    }
+  ],
+  "events": [
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 0
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Les bandes citent des noms. Le carnet des indicateurs est dans la sacoche d’un technicien, au pied de l’antenne. Ne partez pas sans lui.",
+        "en": "The tapes mention names. The book of informers is in a bag at the foot of the antenna. Do not leave without it."
+      },
+      "effects": [
+        {
+          "kind": "objective",
+          "objective": 3
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 3
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Les gardes-frontières ferment la lisière sud. Le passeur vous attend plus au nord, à l’est.",
+        "en": "The border guards are closing the southern edge. The guide is waiting further north, to the east."
+      },
+      "effects": [
+        {
+          "kind": "extraction",
+          "level": 0,
+          "shape": {
+            "x": 43,
+            "y": 23,
+            "width": 4,
+            "height": 4
+          }
+        }
+      ]
+    }
+  ]
+}

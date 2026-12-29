@@ -30,6 +30,7 @@ import {
 } from './rules'
 import { chestOf, isLow, isUnderWater, type Specialist } from './specialist'
 import { doorOf, stepOff } from './vehicle'
+import { isExposed, type Ward } from './ward'
 import type { World } from './world'
 
 const TURN = { calm: 4, suspicion: 5, alert: 8, search: 7 }
@@ -111,8 +112,9 @@ export const hear = (world: World, guard: Guard, at: Spot): void => {
 }
 
 // Someone upright right beside a guard is heard, wherever the guard looks. A last leap to act is too quick for that.
-export const hearSteps = (world: World, who: Specialist): void => {
-  if (!who.moving || who.running || isLow(who) || who.rose || who.climbed || (who.uniform && !isGivenAway(world, who))) return
+export const hearSteps = (world: World, who: Specialist | Ward): void => {
+  if (!who.moving || who.running || isLow(who) || who.rose || who.climbed || ('kind' in who && who.uniform && !isGivenAway(world, who)))
+    return
   const heard = world.guards.filter(
     (guard) =>
       guard.condition === 'up' &&
@@ -165,15 +167,24 @@ const isFooled = (world: World, guard: Guard, who: Specialist, seconds: number):
 }
 
 // How far a guard notices someone without looking at them.
-const feltFrom = (guard: Guard, who: Specialist): number =>
+const feltFrom = (guard: Guard, who: Specialist | Ward): number =>
   who.moving && !isLow(who) && !who.rose && Math.abs(guard.z - who.z) < 1 ? CLOSE : TOUCHING
 
 export const closestSeen = (world: World, guard: Guard, seconds: number) => {
-  let seen: { target: Specialist; zone: 'near' | 'far'; gap: number } | null = null
+  let seen: { target: Specialist | Ward; zone: 'near' | 'far'; gap: number } | null = null
   for (const target of world.specialists) {
     if (target.condition !== 'up' || target.waiting || isUnderWater(target) || inAirlock(target)) continue
     const zone = zoneOf(world.mission, guard, target, isLow(target), feltFrom(guard, target))
     if (!zone || (zone === 'far' && isLow(target)) || isFooled(world, guard, target, seconds)) continue
+    const gap = distance(guard, target)
+    if (!seen || gap < seen.gap) seen = { target, zone, gap }
+  }
+  // Wards only draw attention with no specialist in sight.
+  if (seen) return seen
+  for (const target of world.wards) {
+    if (!isExposed(world, target)) continue
+    const zone = zoneOf(world.mission, guard, target, isLow(target), feltFrom(guard, target))
+    if (!zone || (zone === 'far' && isLow(target))) continue
     const gap = distance(guard, target)
     if (!seen || gap < seen.gap) seen = { target, zone, gap }
   }
@@ -203,7 +214,7 @@ const runToAlarm = (world: World, guard: Guard): boolean => {
   return true
 }
 
-const fight = (world: World, guard: Guard, target: Specialist, seconds: number): void => {
+const fight = (world: World, guard: Guard, target: Specialist | Ward, seconds: number): void => {
   guard.unseen = 0
   guard.errand = null
   guard.repath -= seconds
@@ -218,7 +229,8 @@ const fight = (world: World, guard: Guard, target: Specialist, seconds: number):
   guard.reload -= seconds
   if (!close || !aimed || guard.climbed || guard.reload > 0) return
   guard.reload = GUARD_FIRE.seconds
-  world.hurt(target, GUARD_FIRE.damage)
+  if ('kind' in target) world.hurt(target, GUARD_FIRE.damage)
+  else world.hurtWard(target, GUARD_FIRE.damage)
   world.shots.push({ from: { ...spotOf(guard), z: guard.z }, to: { ...spotOf(target), z: target.z }, weapon: 'rifle', age: 0 })
   world.makeNoise(guard, NOISE.shot)
 }
@@ -446,7 +458,7 @@ export const stepGuard = (world: World, guard: Guard, seconds: number): void => 
   if (seen) {
     guard.focus = spotOf(seen.target)
     if (guard.detection >= 1) {
-      world.expose(seen.target)
+      if ('kind' in seen.target) world.expose(seen.target)
       raise(world, guard, seen.target)
     } else if (guard.detection >= SUSPICION_AT && guard.state !== 'alert') {
       if (guard.state === 'calm') guard.state = 'suspicion'

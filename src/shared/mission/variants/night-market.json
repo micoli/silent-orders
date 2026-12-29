@@ -1,0 +1,117 @@
+{
+  "base": "night-market",
+  "briefing": {
+    "fr": "Le clan a fait poser des serrures électroniques dans tout le marché. La technicienne s’en charge, l’infiltré prend le sceau, l’espion sait porter les couleurs du clan. Gardez l’oreillette.",
+    "en": "The clan has fitted electronic locks all over the market. The technician handles them, the infiltrator takes the seal, the spy knows how to wear the clan’s colours. Keep your earpiece in."
+  },
+  "par": 480,
+  "team": [
+    {
+      "specialist": "infiltrator",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 31
+      }
+    },
+    {
+      "specialist": "spy",
+      "start": {
+        "level": 0,
+        "x": 2.5,
+        "y": 32.5
+      }
+    },
+    {
+      "specialist": "technician",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 29
+      }
+    }
+  ],
+  "locked": [
+    {
+      "level": 0,
+      "from": [9, 14],
+      "to": [10.5, 14]
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": {
+        "fr": "Récupérer le registre des faux passeports",
+        "en": "Recover the fake passport ledger"
+      },
+      "item": "documents",
+      "at": {
+        "level": 0,
+        "x": 9,
+        "y": 9.5
+      },
+      "hidden": true
+    }
+  ],
+  "events": [
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 0
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Joli travail. Le faussaire vient d’écrire : le registre de ses clients dort dans le salon de thé. Il n’y entre que des hommes du clan.",
+        "en": "Nice work. The forger just texted: the list of clients sits in the tea room. Only clan men walk in there."
+      },
+      "effects": [
+        {
+          "kind": "objective",
+          "objective": 2
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 2
+      },
+      "warning": 30,
+      "message": {
+        "fr": "La police ferme l’avenue du nord-est pour un contrôle. Le scooter vous attend au nord-ouest.",
+        "en": "The police are closing the north-east avenue for a check. The scooter is waiting to the north-west."
+      },
+      "effects": [
+        {
+          "kind": "extraction",
+          "level": 0,
+          "shape": {
+            "x": 1,
+            "y": 5,
+            "width": 4,
+            "height": 4
+          }
+        },
+        {
+          "kind": "relief",
+          "guard": 6,
+          "patrol": [
+            {
+              "level": 0,
+              "x": 8,
+              "y": 30.5,
+              "wait": 3
+            },
+            {
+              "level": 0,
+              "x": 4,
+              "y": 6,
+              "wait": 3
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

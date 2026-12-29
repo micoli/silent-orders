@@ -12,6 +12,7 @@ import { ShapeFields } from './ShapeFields'
 import { SuppliesFields } from './SuppliesFields'
 import { TextField } from './TextField'
 import { floorsFor, linksFor, surfacesFor } from './tools'
+import { WardFields } from './WardFields'
 
 interface Props {
   json: MissionJson
@@ -49,6 +50,7 @@ export const Inspector = ({ json, selection: { list, index }, element, onChange,
       )}
       {list === 'team' && <SuppliesFields era={json.era} supplies={element.supplies} onChange={(supplies) => set({ supplies })} />}
       {list === 'objectives' && <ObjectiveFields objective={element} onChange={onChange} />}
+      {list === 'wards' && <WardFields group={element} onChange={onChange} />}
       {list === 'reinforcements' && <NumberField label="Count" step={1} value={element.count} onChange={(count = 1) => set({ count })} />}
       {['furniture', 'alarms', 'airStations', 'cameras', 'team', 'reinforcements'].includes(list) && (
         <>

@@ -26,8 +26,10 @@ import {
   RIFLE,
   STONE,
   TALK_SECONDS,
+  WARD,
 } from './rules'
 import { chestAt, eyeOf, lieBack, type Specialist } from './specialist'
+import { isLeadable } from './ward'
 import type { World } from './world'
 
 export interface Candidate extends Spot {
@@ -118,6 +120,11 @@ const matesFor = ({ specialists }: World, ability: Ability): Candidate[] =>
     .map((mate) => ({ ...spotOf(mate), z: mate.z, target: { teammate: mate.kind } }))
 
 // The panels not blown yet, which only take a charge.
+const wardsFor = ({ wards, escorts }: World, who?: Specialist): Candidate[] =>
+  wards
+    .filter((ward) => isLeadable(ward) && (!who || escorts[ward.group]!.by !== who.kind))
+    .map((ward) => ({ ...spotOf(ward), z: ward.z, target: { ward: ward.id } }))
+
 const panelsOf = ({ mission, breaches, charges }: World): Candidate[] =>
   mission.panels.flatMap(({ level, opening }, panel) => {
     if (breaches.includes(panel) || charges.some((charge) => charge.panel === panel)) return []
@@ -157,6 +164,7 @@ export const candidatesFor = (world: World, who: Specialist, ability: Ability): 
   if (on === 'device') return devicesOf(world)
   if (on === 'station') return stationsOf(world)
   if (on === 'teammate') return matesFor(world, ability)
+  if (on === 'ward') return wardsFor(world, who)
   return on === 'objective' ? objectivesOf(world, ability) : []
 }
 
@@ -174,6 +182,7 @@ export const prospectsFor = (world: World, ability: Ability): Candidate[] => {
   if (on === 'station') return stationsOf(world)
   if (on === 'objective') return objectivesOf(world, ability)
   if (on === 'teammate') return matesFor(world, ability)
+  if (on === 'ward') return wardsFor(world)
   if (on !== 'guard') return []
   return world.guards
     .filter((guard) => world.sightings.get(guard.id)?.visible && COULD_BE_FIT[ability]!(guard))
@@ -191,9 +200,10 @@ export const isProspect = (world: World, { do: ability, target }: Use): boolean 
 }
 
 // Where a target is as far as the team knows, null when it is lost.
-export const placeOf = ({ mission, sightings, specialists }: World, target: Target): (Spot & { z: number }) | null => {
+export const placeOf = ({ mission, sightings, specialists, wards }: World, target: Target): (Spot & { z: number }) | null => {
   if ('guard' in target) return sightings.get(target.guard) ?? null
   if ('teammate' in target) return specialists.find(({ kind }) => kind === target.teammate) ?? null
+  if ('ward' in target) return wards.find(({ id }) => id === target.ward) ?? null
   if ('lock' in target) {
     const { level, door } = mission.locks[target.lock]!
     return { level, ...lerp(door.a, door.b, 0.5), z: heightOf(level) }
@@ -266,7 +276,8 @@ const isInReach = (world: World, who: Specialist, ability: Ability, aim: Candida
   const { reach, far } = ABILITIES[ability]
   if (who.climbed || (ability === 'drown' ? !who.wet : who.wet && ability !== 'take')) return false
   if (ability === 'disable' && 'guard' in aim.target && !canSee(world.mission, chestAt(who), aim)) return false
-  if ((ability === 'take' || ability === 'refill') && !canSee(world.mission, chestAt(who), chestAt(aim))) return false
+  if ((ability === 'take' || ability === 'refill' || ability === 'escort') && !canSee(world.mission, chestAt(who), chestAt(aim)))
+    return false
   if (ability === 'talk' && !carries(world.mission, who, aim)) return false
   if (!far) {
     // A panel is acted on from either side, and a locked door only stands within a compartment.
@@ -318,6 +329,10 @@ const disableDevice = (world: World, target: Target): void => {
 }
 
 const EFFECTS: Record<Ability, (world: World, who: Specialist, aim: Candidate) => void> = {
+  escort: (world, who, { target }) => {
+    const { group } = world.wards.find(({ id }) => id === (target as { ward: number }).ward)!
+    Object.assign(world.escorts[group]!, { by: who.kind, taken: true, tied: false })
+  },
   knife: (world, _, aim) => world.fell(guardOf(world, aim), 'dead'),
   stun: (world, _, aim) => world.fell(guardOf(world, aim), 'stunned'),
   tie: (world, _, aim) => {
@@ -439,6 +454,11 @@ const giveUp = (who: Specialist): Ending => {
   return 'failed'
 }
 
+const secondsOf = ({ wards, escorts }: World, { target }: Use, seconds: number): number => {
+  if (!('ward' in target)) return seconds
+  return escorts[wards.find(({ id }) => id === target.ward)!.group]!.tied ? WARD.untie : seconds
+}
+
 const work = (world: World, who: Specialist, use: Use, aim: Candidate, seconds: number): Ending => {
   const rule = ABILITIES[use.do]
   if (distance(who, aim) > 0.05) who.facing = angleTo(who, aim)
@@ -448,7 +468,7 @@ const work = (world: World, who: Specialist, use: Use, aim: Candidate, seconds: 
     dropOrder(who)
     return 'done'
   }
-  if (who.worked < rule.seconds) return null
+  if (who.worked < secondsOf(world, use, rule.seconds)) return null
   if (rule.supply) who.supplies[rule.supply]--
   EFFECTS[use.do](world, who, aim)
   dropOrder(who)
@@ -479,6 +499,6 @@ export const pursue = (world: World, who: Specialist, use: Use, seconds: number)
   if (who.repath > 0) return null
   who.repath = REPATH_SECONDS
   // What does not move only needs one look at the way.
-  if (who.legs.length && !('guard' in use.target)) return null
+  if (who.legs.length && !('guard' in use.target) && !('ward' in use.target)) return null
   return standsAt(world, who, aim).some((spot) => world.send(who, spot)) ? null : giveUp(who)
 }

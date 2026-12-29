@@ -38,6 +38,12 @@ export const goalsOf = (mission: Mission, step: Step | undefined): Spot[] => {
     const goal = mission.objectives[objective]
     return goal && goal.kind !== 'quiet' ? spotsAround(mission, goal) : []
   }
+  if ('wait' in step) return []
+  if ('escort' in step) {
+    const goal = mission.objectives[step.escort]
+    const at = goal?.kind === 'escort' ? mission.wards[goal.group]?.members[0] : undefined
+    return at ? nodesWhere(mission, at.level, (each) => distance(each, at) <= ARM_REACH) : []
+  }
   if ('go' in step || 'hide' in step || 'cut' in step) {
     const spot = spotAt('go' in step ? step.go : 'hide' in step ? step.at : step.cut)
     return nodesWhere(mission, spot.level, (each) => distance(each, spot) <= ('cut' in step ? ARM_REACH : NODE_STEP))

@@ -1,0 +1,108 @@
+{
+  "base": "mig-base",
+  "briefing": {
+    "fr": "Nord-Vietnam, 1967. L’appareil inconnu est presque assemblé. Le sapeur le détruit, l’infiltré veille, la technicienne ouvre la baraque que les conseillers ferment désormais à clé. La radio reste allumée.",
+    "en": "North Vietnam, 1967. The unknown aircraft is almost assembled. The sapper destroys it, the infiltrator keeps watch, the technician opens the hut the advisers now lock. The radio stays on."
+  },
+  "par": 390,
+  "team": [
+    {
+      "specialist": "infiltrator",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 33.5
+      }
+    },
+    {
+      "specialist": "sapper",
+      "start": {
+        "level": 0,
+        "x": 3.5,
+        "y": 34
+      }
+    },
+    {
+      "specialist": "technician",
+      "start": {
+        "level": 0,
+        "x": 5,
+        "y": 33.5
+      }
+    }
+  ],
+  "locked": [
+    {
+      "level": 0,
+      "from": [39, 23],
+      "to": [40.5, 23]
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": {
+        "fr": "Saisir les bandes des essais moteur",
+        "en": "Seize the engine test tapes"
+      },
+      "item": "tapes",
+      "at": {
+        "level": 0,
+        "x": 42.5,
+        "y": 26
+      },
+      "hidden": true
+    }
+  ],
+  "events": [
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 0
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Washington veut plus que des débris : les bandes des essais moteur sont chez les pilotes, porte fermée. Rapportez-les.",
+        "en": "Washington wants more than wreckage: the engine test tapes are in the pilots’ locked hut. Bring them back."
+      },
+      "effects": [
+        {
+          "kind": "objective",
+          "objective": 3
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 3
+      },
+      "warning": 30,
+      "message": {
+        "fr": "L’hélicoptère ne peut plus se poser au nord-ouest, la DCA s’est réveillée. Rejoignez la rizière au sud-ouest.",
+        "en": "The helicopter can no longer set down to the north-west, the flak is awake. Make for the paddy to the south-west."
+      },
+      "effects": [
+        {
+          "kind": "extraction",
+          "level": 0,
+          "shape": {
+            "x": 1,
+            "y": 29,
+            "width": 5,
+            "height": 4.5
+          }
+        },
+        {
+          "kind": "reinforcements",
+          "count": 2,
+          "focus": {
+            "level": 0,
+            "x": 36,
+            "y": 12
+          }
+        }
+      ]
+    }
+  ]
+}

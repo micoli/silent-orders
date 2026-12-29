@@ -42,6 +42,10 @@ def script(lines: dict):
                 continue
             for i, (words, _) in enumerate(said):
                 yield f"{who}-{situation}-low-{i + 1}", words, part["voice"], TUNES["whisper"]
+    for voiced, part in lines["wards"].items():
+        for situation, said in part["lines"].items():
+            for i, (words, tune) in enumerate(said):
+                yield f"ward-{voiced}-{situation}-{i + 1}", words, part["voice"], TUNES[tune]
     for number, voice in enumerate(lines["guards"]["voices"]):
         for situation, said in lines["guards"]["lines"].items():
             for i, (words, tune) in enumerate(said):

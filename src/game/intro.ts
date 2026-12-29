@@ -37,7 +37,7 @@ const middleOf = (points: Point[]): Point => ({
 export const placeOf = (objective: ObjectiveJson): Spot | null => {
   if (objective.kind === 'take') return objective.at
   if (objective.kind === 'destroy') return { level: objective.target.level, x: objective.target.x, y: objective.target.y }
-  if (objective.kind === 'reach') return { level: objective.level, ...middleOf(pointsOf(objective.shape)) }
+  if (objective.kind === 'reach' || objective.kind === 'escort') return { level: objective.level, ...middleOf(pointsOf(objective.shape)) }
   return null
 }
 

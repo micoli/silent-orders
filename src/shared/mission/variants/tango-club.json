@@ -1,0 +1,132 @@
+{
+  "base": "tango-club",
+  "briefing": {
+    "fr": "Buenos Aires, 1955. La loge du diplomate est fermée à clé et un officier danse tard. L’infiltré fait tomber une tenue, l’espionne la porte, la technicienne ouvre. Restez à l’écoute de la radio.",
+    "en": "Buenos Aires, 1955. The diplomat’s dressing room is locked and an officer dances late. The infiltrator frees an outfit, the spy wears it, the technician opens. Stay by the radio."
+  },
+  "par": 420,
+  "team": [
+    {
+      "specialist": "infiltrator",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 28.3
+      }
+    },
+    {
+      "specialist": "spy",
+      "start": {
+        "level": 0,
+        "x": 3.5,
+        "y": 28.5
+      }
+    },
+    {
+      "specialist": "technician",
+      "start": {
+        "level": 0,
+        "x": 5,
+        "y": 28.5
+      }
+    }
+  ],
+  "locked": [
+    {
+      "level": 0,
+      "from": [25, 9],
+      "to": [25, 10.5]
+    },
+    {
+      "level": 0,
+      "from": [25, 14],
+      "to": [25, 15.5]
+    },
+    {
+      "level": 0,
+      "from": [32, 14],
+      "to": [32, 15.5]
+    },
+    {
+      "level": 0,
+      "from": [28, 7],
+      "to": [29.5, 7]
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": {
+        "fr": "Prendre le carnet de contacts",
+        "en": "Take the contact book"
+      },
+      "item": "documents",
+      "at": {
+        "level": 0,
+        "x": 29,
+        "y": 16
+      },
+      "hidden": true
+    }
+  ],
+  "events": [
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 0
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Le diplomate se vante au bar : son carnet de contacts est caché aux cuisines. La porte en est fermée.",
+        "en": "The diplomat is boasting at the bar: the contact book is hidden in the kitchen. Its door is locked."
+      },
+      "effects": [
+        {
+          "kind": "objective",
+          "objective": 2
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 2
+      },
+      "warning": 30,
+      "message": {
+        "fr": "La police militaire se gare devant le club, au sud. Sortez par la cour du nord-ouest.",
+        "en": "The military police are pulling up in front of the club, to the south. Leave by the north-west yard."
+      },
+      "effects": [
+        {
+          "kind": "extraction",
+          "level": 0,
+          "shape": {
+            "x": 1,
+            "y": 1,
+            "width": 4,
+            "height": 4
+          }
+        },
+        {
+          "kind": "relief",
+          "guard": 5,
+          "patrol": [
+            {
+              "level": 0,
+              "x": 30,
+              "y": 27.5,
+              "wait": 3
+            },
+            {
+              "level": 0,
+              "x": 40,
+              "y": 27.5,
+              "wait": 3
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

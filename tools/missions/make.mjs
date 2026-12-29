@@ -1,5 +1,5 @@
 // From definitions to missions proved and reviewed: builds, plays, tunes those that are lost, plays them in full and reviews them.
-//   npm run missions:make -- bank museum
+//   npm run missions:make -- bank museum       both at once, on the same two workers
 //   npm run missions:make -- --aim=40 bank     tells when it ranks far from the 40th
 //   npm run missions:make -- --no-tune bank    leaves the definition as it is when the mission is lost
 //   npm run missions:make -- --fast bank       while writing: checks, then plays one game, 60 s of computing or SECONDS
@@ -27,9 +27,12 @@ setPriority(constants.priority.PRIORITY_LOW)
 const { game, close } = await loadGame()
 const pool = openPool()
 
+// A mission about to be tuned has no use for its other quick game once one is lost.
+const untilLost = !words.includes('--no-tune')
+
 const buildAndTry = async (id) => {
   const problem = buildFiles(game, id)
-  return problem ? { problem } : measure(pool, id, { quick: true })
+  return problem ? { problem } : measure(pool, id, { quick: true, untilLost })
 }
 
 // Neither tunes, ranks nor keeps a solution: only tells whether the way the definition is going holds.
@@ -65,10 +68,13 @@ const make = async (id) => {
   ].join('\n')
 }
 
-for (const id of ids) {
-  const text = await (words.includes('--fast') ? sketch(id) : make(id))
-  if (text.startsWith('✗')) process.exitCode = 1
-  console.log(text)
-}
+// Each is told as soon as it is done.
+await Promise.all(
+  [...new Set(ids)].map(async (id) => {
+    const text = await (words.includes('--fast') ? sketch(id) : make(id))
+    if (text.startsWith('✗')) process.exitCode = 1
+    console.log(text)
+  }),
+)
 pool.close()
 await close()

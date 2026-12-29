@@ -106,3 +106,16 @@ export const TALK_SECONDS = 20
 // How long a guard then ignores more talk, or more stones.
 export const WEARY_SECONDS = { talk: 30, stone: 8 }
 export const OFFICER_EXPOSES = { reach: 4, seconds: 2 }
+
+export const WARD = {
+  health: HEALTH,
+  // Behind whoever a ward follows.
+  gap: 1,
+  // Further than this, a ward hurries to catch up.
+  lagging: 3,
+  hurry: 1.25,
+  repath: 0.4,
+  // To take a group in charge, or to untie it on the way.
+  take: 1,
+  untie: 3,
+}

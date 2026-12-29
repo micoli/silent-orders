@@ -1,0 +1,122 @@
+{
+  "base": "opera-square",
+  "briefing": {
+    "fr": "Prague, 1968. Les fichiers sont aux archives, sous clé, et la sentinelle voit toute la place. Le tireur ouvre la voie, la technicienne les portes, l’infiltré emporte. Écoutez Radio Prague.",
+    "en": "Prague, 1968. The files are locked in the archives, and the sentry sees the whole square. The marksman opens the way, the technician the doors, the infiltrator carries off. Listen to Radio Prague."
+  },
+  "par": 360,
+  "team": [
+    {
+      "specialist": "marksman",
+      "start": {
+        "level": 0,
+        "x": 4,
+        "y": 28
+      }
+    },
+    {
+      "specialist": "infiltrator",
+      "start": {
+        "level": 0,
+        "x": 6.5,
+        "y": 29
+      }
+    },
+    {
+      "specialist": "technician",
+      "start": {
+        "level": 0,
+        "x": 4,
+        "y": 30
+      }
+    }
+  ],
+  "locked": [
+    {
+      "level": 0,
+      "from": [22, 10],
+      "to": [24, 10]
+    },
+    {
+      "level": 0,
+      "from": [10, 14],
+      "to": [10, 15.5]
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": {
+        "fr": "Prendre les bandes d’écoute au café",
+        "en": "Take the wiretap tapes from the café"
+      },
+      "item": "tapes",
+      "at": {
+        "level": 0,
+        "x": 5,
+        "y": 15
+      },
+      "hidden": true
+    }
+  ],
+  "events": [
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 0
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Les fichiers citent des écoutes : les bandes sont dans l’arrière-salle du café, fermée. Des amis y parlent trop.",
+        "en": "The files mention wiretaps: the tapes are in the locked back room of the café. Friends of ours are on them."
+      },
+      "effects": [
+        {
+          "kind": "objective",
+          "objective": 2
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 2
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Des blindés débouchent à l’est de la place. Filez par les ruelles de l’ouest.",
+        "en": "Armoured cars are rolling into the east side of the square. Slip out through the western lanes."
+      },
+      "effects": [
+        {
+          "kind": "extraction",
+          "level": 0,
+          "shape": {
+            "x": 1,
+            "y": 22,
+            "width": 5,
+            "height": 4
+          }
+        },
+        {
+          "kind": "relief",
+          "guard": 1,
+          "patrol": [
+            {
+              "level": 0,
+              "x": 30,
+              "y": 22,
+              "wait": 3
+            },
+            {
+              "level": 0,
+              "x": 14,
+              "y": 22,
+              "wait": 3
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

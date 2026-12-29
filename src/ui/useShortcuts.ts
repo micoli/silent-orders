@@ -1,7 +1,7 @@
 import { useEffect, useEffectEvent } from 'react'
 import type { Play } from '../game/play'
 import { ABILITY_NAMES, isOfEra } from '../shared/world/commands'
-import { ABILITY_KEYS, CRAWL_KEY } from './keys'
+import { ABILITY_KEYS, CRAWL_KEY, WAIT_KEY } from './keys'
 
 const useOrDrop = (play: Play, key: string) => {
   const [ability, ...others] = ABILITY_NAMES.filter((each) => ABILITY_KEYS[each] === key && isOfEra(each, play.mission.era))
@@ -18,6 +18,7 @@ export const useShortcuts = (play: Play, listening: boolean, onEscape: () => voi
     const actions: Record<string, () => void> = {
       [CRAWL_KEY]: () => play.toggleCrawl(),
       v: () => play.toggleSight(),
+      [WAIT_KEY]: () => play.holdWards(),
       b: () => play.toggleCones(),
       ...Object.fromEntries(Object.values(ABILITY_KEYS).map((key) => [key, () => useOrDrop(play, key)])),
       l: () => play.togglePlanning(),

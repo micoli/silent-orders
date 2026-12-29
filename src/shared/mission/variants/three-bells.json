@@ -1,0 +1,108 @@
+{
+  "base": "three-bells",
+  "briefing": {
+    "fr": "Sfax, 1943. Les plans du port dorment à l’intendance, et les deux portes en sont fermées. La mécanicienne est venue cette fois, l’infiltré aussi, avec un sapeur. Ne coupez pas la radio.",
+    "en": "Sfax, 1943. The harbour plans sleep at the quartermaster’s, and both of its doors are locked. This time the mechanic came, so did the infiltrator, with a sapper. Do not switch off the radio."
+  },
+  "par": 360,
+  "team": [
+    {
+      "specialist": "technician",
+      "start": {
+        "level": 0,
+        "x": 2.5,
+        "y": 2.5
+      }
+    },
+    {
+      "specialist": "infiltrator",
+      "start": {
+        "level": 0,
+        "x": 2.5,
+        "y": 5
+      }
+    },
+    {
+      "specialist": "sapper",
+      "start": {
+        "level": 0,
+        "x": 4.5,
+        "y": 2.5
+      }
+    }
+  ],
+  "locked": [
+    {
+      "level": 0,
+      "from": [31, 14],
+      "to": [32.5, 14]
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "destroy",
+      "name": {
+        "fr": "Saboter les munitions de la batterie",
+        "en": "Sabotage the battery’s ammunition"
+      },
+      "target": {
+        "level": 0,
+        "x": 9,
+        "y": 9,
+        "model": "ammo-crate"
+      },
+      "hidden": true
+    }
+  ],
+  "events": [
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 0
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Les plans montrent une batterie cachée. Ses obus attendent à l’ouest de la caserne. Faites-les sauter.",
+        "en": "The plans show a hidden battery. Its shells are waiting west of the barracks. Blow them up."
+      },
+      "effects": [
+        {
+          "kind": "objective",
+          "objective": 2
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 2
+      },
+      "warning": 30,
+      "message": {
+        "fr": "La caserne se réveille et barre la route du sud. Ralliez l’angle nord-ouest.",
+        "en": "The barracks are up and the south road is barred. Make for the north-west corner."
+      },
+      "effects": [
+        {
+          "kind": "extraction",
+          "level": 0,
+          "shape": {
+            "x": 1,
+            "y": 1,
+            "width": 4.5,
+            "height": 4.5
+          }
+        },
+        {
+          "kind": "reinforcements",
+          "count": 2,
+          "focus": {
+            "level": 0,
+            "x": 22,
+            "y": 20
+          }
+        }
+      ]
+    }
+  ]
+}

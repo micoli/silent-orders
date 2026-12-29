@@ -1,0 +1,127 @@
+{
+  "base": "timbuktu",
+  "briefing": {
+    "fr": "Tombouctou, 1943. Le pilleur a fermé la bibliothèque à clé et un officier veille sur les manuscrits. La technicienne ouvre, l’infiltré neutralise, l’espionne prend sous l’uniforme. Restez à l’écoute de la radio.",
+    "en": "Timbuktu, 1943. The looter has locked the library and an officer watches over the manuscripts. The technician opens, the infiltrator neutralises, the spy takes them in uniform. Stay by the radio."
+  },
+  "par": 540,
+  "team": [
+    {
+      "specialist": "infiltrator",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 29.5
+      }
+    },
+    {
+      "specialist": "spy",
+      "start": {
+        "level": 0,
+        "x": 3.5,
+        "y": 30
+      }
+    },
+    {
+      "specialist": "technician",
+      "start": {
+        "level": 0,
+        "x": 5,
+        "y": 29.5
+      }
+    }
+  ],
+  "locked": [
+    {
+      "level": 0,
+      "from": [21, 19],
+      "to": [22.5, 19]
+    },
+    {
+      "level": 0,
+      "from": [16, 13],
+      "to": [16, 14.5]
+    },
+    {
+      "level": 0,
+      "from": [30, 9],
+      "to": [30, 10.5]
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": {
+        "fr": "Arrêter le second envoi",
+        "en": "Stop the second batch"
+      },
+      "item": "documents",
+      "at": {
+        "level": 0,
+        "x": 32,
+        "y": 7.8
+      },
+      "hidden": true
+    }
+  ],
+  "events": [
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 0
+      },
+      "warning": 30,
+      "message": {
+        "fr": "La famille a parlé à la radio : le pilleur a préparé un second envoi. Les caisses attendent dans la maison, ne les laissez pas partir.",
+        "en": "The family is on the radio: the looter has packed a second batch. The crates wait in the house, do not let them leave."
+      },
+      "effects": [
+        {
+          "kind": "objective",
+          "objective": 3
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 3
+      },
+      "warning": 30,
+      "message": {
+        "fr": "La caravane du pilleur arrive par le sud. Les chameaux vous attendent au nord-est.",
+        "en": "The looter’s caravan is coming from the south. The camels wait for you in the north-east."
+      },
+      "effects": [
+        {
+          "kind": "extraction",
+          "level": 0,
+          "shape": {
+            "x": 34,
+            "y": 1,
+            "width": 6,
+            "height": 4
+          }
+        },
+        {
+          "kind": "relief",
+          "guard": 4,
+          "patrol": [
+            {
+              "level": 0,
+              "x": 36,
+              "y": 24.5,
+              "wait": 3
+            },
+            {
+              "level": 0,
+              "x": 37.5,
+              "y": 28,
+              "wait": 3
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

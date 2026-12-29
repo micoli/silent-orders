@@ -1,0 +1,92 @@
+{
+  "base": "oasis",
+  "briefing": {
+    "fr": "Désert de Libye, 1943. Le carnet de codes d’un officier de liaison est resté sous la tente. La technicienne fait taire l’alarme, l’infiltré fait tomber un uniforme, l’espionne le porte. Restez à l’écoute de la radio.",
+    "en": "Libyan desert, 1943. A liaison officer’s codebook was left in the tent. The technician silences the alarm, the infiltrator frees a uniform, the spy wears it. Stay by the radio."
+  },
+  "par": 420,
+  "team": [
+    {
+      "specialist": "infiltrator",
+      "start": {
+        "level": 0,
+        "x": 3,
+        "y": 24
+      }
+    },
+    {
+      "specialist": "spy",
+      "start": {
+        "level": 0,
+        "x": 4.5,
+        "y": 25
+      }
+    },
+    {
+      "specialist": "technician",
+      "start": {
+        "level": 0,
+        "x": 3,
+        "y": 21.5
+      }
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": {
+        "fr": "Prendre le plan de route du convoi",
+        "en": "Take the convoy’s route plan"
+      },
+      "item": "documents",
+      "at": {
+        "level": 0,
+        "x": 8,
+        "y": 24
+      },
+      "hidden": true
+    }
+  ],
+  "events": [
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 0
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Le carnet annonce un convoi à l’aube. Son plan de route est resté au sud-ouest : prenez-le.",
+        "en": "The codebook announces a convoy at dawn. Its route plan was left in the south-west: take it."
+      },
+      "effects": [
+        {
+          "kind": "objective",
+          "objective": 2
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 2
+      },
+      "warning": 30,
+      "message": {
+        "fr": "La fumée se voit de loin. Le camion vous reprendra là où il vous a déposés, au sud-ouest.",
+        "en": "The smoke can be seen for miles. The truck will pick you up where it dropped you, in the south-west."
+      },
+      "effects": [
+        {
+          "kind": "extraction",
+          "level": 0,
+          "shape": {
+            "x": 1.5,
+            "y": 22.5,
+            "width": 4,
+            "height": 4
+          }
+        }
+      ]
+    }
+  ]
+}

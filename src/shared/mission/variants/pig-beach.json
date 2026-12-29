@@ -1,0 +1,100 @@
+{
+  "base": "pig-beach",
+  "briefing": {
+    "fr": "Côte sud de Cuba, 1961. La balise doit s’éteindre avant minuit. L’infiltré fait tomber un uniforme, l’espionne le porte, le sapeur s’occupe de la lumière. La radio reste ouverte. La technicienne fait taire l’alarme.",
+    "en": "Southern coast of Cuba, 1961. The beacon must go dark before midnight. The infiltrator frees a uniform, the spy wears it, the sapper sees to the light. The radio stays on. The technician silences the alarm."
+  },
+  "par": 420,
+  "team": [
+    {
+      "specialist": "infiltrator",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 2
+      }
+    },
+    {
+      "specialist": "sapper",
+      "start": {
+        "level": 0,
+        "x": 3.5,
+        "y": 1.5
+      }
+    },
+    {
+      "specialist": "spy",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 0.5
+      }
+    },
+    {
+      "specialist": "technician",
+      "start": {
+        "level": 0,
+        "x": 0.5,
+        "y": 0.5
+      }
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": {
+        "fr": "Prendre l’ordre d’alerte",
+        "en": "Take the alert order"
+      },
+      "item": "documents",
+      "at": {
+        "level": 0,
+        "x": 6,
+        "y": 2.5
+      },
+      "hidden": true
+    }
+  ],
+  "events": [
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 0
+      },
+      "warning": 30,
+      "message": {
+        "fr": "La balise est condamnée, mais un ordre d’alerte attend l’estafette au nord-ouest. Prenez-le.",
+        "en": "The beacon is doomed, but an alert order is waiting for the courier in the north-west. Take it."
+      },
+      "effects": [
+        {
+          "kind": "objective",
+          "objective": 3
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 3
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Une jeep remonte par l’est. Le canot viendra au nord-ouest.",
+        "en": "A jeep is coming up from the east. The boat will come in to the north-west."
+      },
+      "effects": [
+        {
+          "kind": "extraction",
+          "level": 0,
+          "shape": {
+            "x": 0.5,
+            "y": 0.5,
+            "width": 5,
+            "height": 4.5
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "base": "oil-terminal",
+  "briefing": {
+    "fr": "Mer du Nord, aujourd’hui. Le registre des cargaisons fantômes est dans la salle de contrôle, désormais verrouillée et surveillée. La tireuse dégage la jetée et aveugle la caméra, le plongeur passe par la mer, le technicien ouvre, le sapeur garde ses charges au sec. Veille sur le canal 16.",
+    "en": "North Sea, today. The register of ghost cargoes is in the control room, now locked and watched. The marksman clears the jetty and blinds the camera, the diver comes by sea, the technician opens, the sapper keeps the charges dry. Monitor channel 16."
+  },
+  "par": 420,
+  "team": [
+    {
+      "specialist": "diver",
+      "start": {
+        "level": 0,
+        "x": 4,
+        "y": 27
+      }
+    },
+    {
+      "specialist": "sapper",
+      "start": {
+        "level": 0,
+        "x": 4,
+        "y": 29.5
+      }
+    },
+    {
+      "specialist": "technician",
+      "start": {
+        "level": 0,
+        "x": 2.5,
+        "y": 28
+      }
+    },
+    {
+      "specialist": "marksman",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 30.5
+      }
+    }
+  ],
+  "locked": [
+    {
+      "level": 0,
+      "from": [42, 16],
+      "to": [43.5, 16]
+    },
+    {
+      "level": 0,
+      "from": [40, 12],
+      "to": [40, 13.5]
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "destroy",
+      "name": {
+        "fr": "Détruire la pompe de chargement",
+        "en": "Destroy the loading pump"
+      },
+      "target": {
+        "level": 0,
+        "x": 39,
+        "y": 9.5,
+        "model": "generator"
+      },
+      "hidden": true
+    }
+  ],
+  "events": [
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 0
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Un pétrolier sans transpondeur s’annonce pour minuit. Sans la pompe de chargement, au nord de la plateforme, il repartira à vide. Détruisez-la.",
+        "en": "A tanker with no transponder is due at midnight. Without the loading pump, north on the platform, it will sail away empty. Destroy it."
+      },
+      "effects": [
+        {
+          "kind": "objective",
+          "objective": 2
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 2
+      },
+      "warning": 30,
+      "message": {
+        "fr": "La vedette de sécurité revient vers votre point de sortie, et elle débarque du monde. Repliez-vous au nord, au bout du parc à conteneurs.",
+        "en": "The security launch is heading back to your exit point, with men aboard. Fall back north, to the far end of the container yard."
+      },
+      "effects": [
+        {
+          "kind": "extraction",
+          "level": 0,
+          "shape": {
+            "x": 7,
+            "y": 1,
+            "width": 4,
+            "height": 4
+          }
+        },
+        {
+          "kind": "reinforcements",
+          "count": 2,
+          "focus": {
+            "level": 0,
+            "x": 20,
+            "y": 14.5
+          }
+        }
+      ]
+    }
+  ]
+}

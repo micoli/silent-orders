@@ -1,0 +1,92 @@
+{
+  "base": "stilt-village",
+  "briefing": {
+    "fr": "Philippines, 1943. Le carnet pris aux pêcheurs est chez le chef. L’infiltré désarme un garde, l’espionne prend sa tenue, le sapeur attend son heure. Restez à l’écoute de la radio.",
+    "en": "Philippines, 1943. The notebook taken from the fishermen is in the chief’s house. The infiltrator takes down a guard, the spy takes the uniform, the sapper waits. Stay by the radio."
+  },
+  "par": 420,
+  "team": [
+    {
+      "specialist": "infiltrator",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 27.5
+      }
+    },
+    {
+      "specialist": "spy",
+      "start": {
+        "level": 0,
+        "x": 3.5,
+        "y": 28
+      }
+    },
+    {
+      "specialist": "sapper",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 25
+      }
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "destroy",
+      "name": {
+        "fr": "Détruire le matériel de signalisation",
+        "en": "Destroy the signalling gear"
+      },
+      "target": {
+        "level": 0,
+        "x": 4.5,
+        "y": 21.5,
+        "model": "crate-stack"
+      },
+      "hidden": true
+    }
+  ],
+  "events": [
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 0
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Ici la résistance. Le garde-côte doit signaler au large cette nuit. Son matériel est au sud-ouest : faites-le sauter.",
+        "en": "Resistance here. The coastguard is to signal offshore tonight. The gear is in the south-west: blow it up."
+      },
+      "effects": [
+        {
+          "kind": "objective",
+          "objective": 2
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 2
+      },
+      "warning": 30,
+      "message": {
+        "fr": "La marée descend : la pirogue ne peut plus accoster à l’est. Elle vous attend au sud-ouest.",
+        "en": "The tide is going out: the canoe can no longer land in the east. It waits for you in the south-west."
+      },
+      "effects": [
+        {
+          "kind": "extraction",
+          "level": 0,
+          "shape": {
+            "x": 1,
+            "y": 24,
+            "width": 5,
+            "height": 4
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -6,7 +6,7 @@ const GAME = 'silent-orders'
 const FORMAT = 1
 const MEDALS = 'medals/'
 const SAVES = 'saves/'
-const SETTINGS = ['name', 'sound', 'text-size', 'specialist-names']
+const SETTINGS = ['name', 'sound', 'text-size', 'rules-open', 'specialist-names']
 const FAMILIES = [MEDALS, SAVES, 'extra/']
 
 // What the device keeps, by key without its root, as it is stored.

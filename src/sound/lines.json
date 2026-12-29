@@ -79,6 +79,28 @@
       }
     }
   },
+  "wards": {
+    "man": {
+      "voice": "bm_george",
+      "lines": {
+        "follow": [["*Lead* the way.", "ready"], ["I'm *with* you.", "firm"], ["*Very* well.", "firm"]],
+        "wait": [["I'll *wait* here.", "firm"], ["*Don't* be long.", "doubtful"]],
+        "spotted": [["They've *seen* us!", "shout"], ["*Look* out!", "shout"]],
+        "hurt": [["*Ah!* I'm hit!", "hurt"], ["*Help* me!", "hurt"]],
+        "safe": [["*Thank* God.", "relieved"], ["We *made* it.", "relieved"]]
+      }
+    },
+    "woman": {
+      "voice": "bf_emma",
+      "lines": {
+        "follow": [["*Lead* the way.", "ready"], ["I'm *with* you.", "firm"], ["*Very* well.", "firm"]],
+        "wait": [["I'll *wait* here.", "firm"], ["*Don't* be long.", "doubtful"]],
+        "spotted": [["They've *seen* us!", "shout"], ["*Look* out!", "shout"]],
+        "hurt": [["*Ah!* I'm hit!", "hurt"], ["*Help* me!", "hurt"]],
+        "safe": [["*Thank* God.", "relieved"], ["We *made* it.", "relieved"]]
+      }
+    }
+  },
   "guards": {
     "voices": ["am_michael", "bm_george", "bm_fable"],
     "lines": {

@@ -1,0 +1,119 @@
+{
+  "base": "cable-foot",
+  "briefing": {
+    "fr": "La clé qui envoie les armes dans l’ascenseur dort dans une cabine, sous l’œil d’un officier. Le tireur tire à travers la cloison, l’infiltré prend la clé, le sapeur se tient prêt. Restez à l’écoute de la radio.",
+    "en": "The key that sends weapons up the elevator sits in a booth, under an officer’s eye. The marksman shoots through the partition, the infiltrator takes the key, the sapper stands by. Stay by the radio."
+  },
+  "par": 540,
+  "team": [
+    {
+      "specialist": "marksman",
+      "start": {
+        "level": 0,
+        "x": 4,
+        "y": 27
+      }
+    },
+    {
+      "specialist": "infiltrator",
+      "start": {
+        "level": 0,
+        "x": 6,
+        "y": 29
+      }
+    },
+    {
+      "specialist": "sapper",
+      "start": {
+        "level": 0,
+        "x": 4,
+        "y": 30
+      }
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "destroy",
+      "name": {
+        "fr": "Saboter le treuil de l’ascenseur",
+        "en": "Sabotage the lift winch"
+      },
+      "target": {
+        "level": 0,
+        "x": 30,
+        "y": 19,
+        "model": "generator"
+      },
+      "item": "blueprints",
+      "hidden": true
+    }
+  ],
+  "events": [
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 0
+      },
+      "warning": 30,
+      "message": {
+        "fr": "La cabine descend déjà avec des hommes à bord. Faites sauter le treuil de l’ascenseur avant qu’elle n’arrive.",
+        "en": "The lift is already coming down with men aboard. Blow up its winch before it lands."
+      },
+      "effects": [
+        {
+          "kind": "objective",
+          "objective": 2
+        },
+        {
+          "kind": "relief",
+          "guard": 3,
+          "patrol": [
+            {
+              "level": 0,
+              "x": 24,
+              "y": 18,
+              "wait": 3
+            },
+            {
+              "level": 0,
+              "x": 33,
+              "y": 18,
+              "wait": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 2
+      },
+      "warning": 30,
+      "message": {
+        "fr": "La cabine est bloquée, mais la relève du hall vient inspecter les sas. Repliez-vous sans vous montrer.",
+        "en": "The car is stuck, but the hall watch is coming to inspect the airlocks. Fall back without being seen."
+      },
+      "effects": [
+        {
+          "kind": "relief",
+          "guard": 2,
+          "patrol": [
+            {
+              "level": 0,
+              "x": 8,
+              "y": 27,
+              "wait": 3
+            },
+            {
+              "level": 0,
+              "x": 20,
+              "y": 30,
+              "wait": 3
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

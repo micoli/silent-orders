@@ -1,0 +1,99 @@
+{
+  "base": "missile-silo",
+  "briefing": {
+    "fr": "Pologne, 1983. La salle des codes est verrouillée. Le technicien l’ouvre, l’infiltré prend les codes, le sapeur fait sauter les deux missiles. Écoutez la radio.",
+    "en": "Poland, 1983. The code room is locked. The technician opens it, the infiltrator takes the codes, the sapper blows up both missiles. Listen to the radio."
+  },
+  "par": 540,
+  "team": [
+    {
+      "specialist": "infiltrator",
+      "start": {
+        "level": 0,
+        "x": 3,
+        "y": 4
+      }
+    },
+    {
+      "specialist": "sapper",
+      "start": {
+        "level": 0,
+        "x": 4.5,
+        "y": 3
+      }
+    },
+    {
+      "specialist": "technician",
+      "start": {
+        "level": 0,
+        "x": 3,
+        "y": 6
+      }
+    }
+  ],
+  "locked": [
+    {
+      "level": 1,
+      "from": [40, 33],
+      "to": [41.5, 33]
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": {
+        "fr": "Prendre le calendrier des convois",
+        "en": "Take the convoy timetable"
+      },
+      "item": "documents",
+      "at": {
+        "level": 0,
+        "x": 50,
+        "y": 39
+      },
+      "hidden": true
+    }
+  ],
+  "events": [
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 0
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Les codes ne disent pas quand partent les autres missiles. Le calendrier des convois est dans une sacoche, près de la sortie.",
+        "en": "The codes do not say when the other missiles leave. The convoy timetable is in a bag near the way out."
+      },
+      "effects": [
+        {
+          "kind": "objective",
+          "objective": 4
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 4
+      },
+      "warning": 30,
+      "message": {
+        "fr": "La route du sud-est est coupée plus bas. Le camion vous attend un peu plus au nord.",
+        "en": "The south-eastern road is cut further down. The truck is waiting a little further north."
+      },
+      "effects": [
+        {
+          "kind": "extraction",
+          "level": 0,
+          "shape": {
+            "x": 54,
+            "y": 27,
+            "width": 4,
+            "height": 6
+          }
+        }
+      ]
+    }
+  ]
+}

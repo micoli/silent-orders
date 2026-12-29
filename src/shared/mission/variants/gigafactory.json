@@ -1,0 +1,113 @@
+{
+  "base": "gigafactory",
+  "briefing": {
+    "fr": "Leurs batteries brûlent et ils les expédient. Le rapport, la salle blanche, et une ligne de cellules derrière des portes verrouillées. L’infiltré, le sapeur, la technicienne. Canal chiffré ouvert.",
+    "en": "Their batteries catch fire and they ship them anyway. The report, the clean room, and a cell line behind locked doors. Infiltrator, sapper, technician. Encrypted channel open."
+  },
+  "par": 420,
+  "team": [
+    {
+      "specialist": "infiltrator",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 33.5
+      }
+    },
+    {
+      "specialist": "sapper",
+      "start": {
+        "level": 0,
+        "x": 3.5,
+        "y": 34
+      }
+    },
+    {
+      "specialist": "technician",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 31.5
+      }
+    }
+  ],
+  "locked": [
+    {
+      "level": 0,
+      "from": [16, 19],
+      "to": [18.5, 19]
+    },
+    {
+      "level": 0,
+      "from": [12, 12],
+      "to": [12, 13.5]
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "destroy",
+      "name": {
+        "fr": "Détruire la machine à électrolyte",
+        "en": "Destroy the electrolyte filler"
+      },
+      "target": {
+        "level": 0,
+        "x": 14,
+        "y": 10,
+        "model": "machine"
+      },
+      "hidden": true
+    }
+  ],
+  "events": [
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 1
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Un lot défectueux sort encore de la ligne de cellules. Entrez-y et détruisez la machine à électrolyte.",
+        "en": "A faulty batch is still coming off the cell line. Get in and destroy the electrolyte filler."
+      },
+      "effects": [
+        {
+          "kind": "objective",
+          "objective": 3
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 3
+      },
+      "warning": 30,
+      "message": {
+        "fr": "La sécurité ratisse le nord du site. Un camion de livraison vous attend au sud-ouest.",
+        "en": "Security is sweeping the north of the site. A delivery truck is waiting to the south-west."
+      },
+      "effects": [
+        {
+          "kind": "extraction",
+          "level": 0,
+          "shape": {
+            "x": 1,
+            "y": 27,
+            "width": 4.5,
+            "height": 4.5
+          }
+        },
+        {
+          "kind": "reinforcements",
+          "count": 2,
+          "focus": {
+            "level": 0,
+            "x": 19,
+            "y": 20
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "base": "inca-terraces",
+  "briefing": {
+    "fr": "Pérou, 1965. Les pilleurs ont enfermé le masque d’or dans le temple du soleil, sous la garde d’une sentinelle. L’infiltré l’écarte, la technicienne ouvre, le sapeur attend son heure. Restez à l’écoute de la radio.",
+    "en": "Peru, 1965. The looters have locked the golden mask in the sun temple, under a sentry’s eye. The infiltrator removes him, the technician opens, the sapper bides the time. Stay by the radio."
+  },
+  "par": 420,
+  "team": [
+    {
+      "specialist": "infiltrator",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 33.5
+      }
+    },
+    {
+      "specialist": "sapper",
+      "start": {
+        "level": 0,
+        "x": 3.5,
+        "y": 34
+      }
+    },
+    {
+      "specialist": "technician",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 31.5
+      }
+    }
+  ],
+  "locked": [
+    {
+      "level": 0,
+      "from": [22, 8],
+      "to": [24, 8]
+    },
+    {
+      "level": 0,
+      "from": [28, 4],
+      "to": [28, 5.5]
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "destroy",
+      "name": {
+        "fr": "Détruire le carburant de l’hélicoptère",
+        "en": "Destroy the helicopter’s fuel"
+      },
+      "target": {
+        "level": 0,
+        "x": 41,
+        "y": 4,
+        "model": "metal-shelf"
+      },
+      "hidden": true
+    }
+  ],
+  "events": [
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 0
+      },
+      "warning": 30,
+      "message": {
+        "fr": "L’hélicoptère des pilleurs est attendu quand même. Sa réserve de carburant est au nord-est : faites-la sauter.",
+        "en": "The looters’ helicopter is still due. Its fuel store is in the north-east: blow it up."
+      },
+      "effects": [
+        {
+          "kind": "objective",
+          "objective": 3
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 3
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Les pilleurs remontent vers les terrasses du haut. Redescendez par le sud-ouest.",
+        "en": "The looters are climbing to the upper terraces. Go back down by the south-west."
+      },
+      "effects": [
+        {
+          "kind": "extraction",
+          "level": 0,
+          "shape": {
+            "x": 1,
+            "y": 30,
+            "width": 4,
+            "height": 4
+          }
+        },
+        {
+          "kind": "relief",
+          "guard": 5,
+          "patrol": [
+            {
+              "level": 0,
+              "x": 33,
+              "y": 3,
+              "wait": 3
+            },
+            {
+              "level": 0,
+              "x": 40,
+              "y": 8,
+              "wait": 3
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

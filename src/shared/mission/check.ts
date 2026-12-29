@@ -43,7 +43,9 @@ const problemsOfShapes = (json: MissionJson): string[] => {
     ]),
     ['The extraction', json.extraction.shape],
     ...json.restricted.map(({ shape }, i): [string, ShapeJson] => [`Restricted zone ${i + 1}`, shape]),
-    ...json.objectives.flatMap((each, i): [string, ShapeJson][] => (each.kind === 'reach' ? [[`Objective ${i + 1}`, each.shape]] : [])),
+    ...json.objectives.flatMap((each, i): [string, ShapeJson][] =>
+      each.kind === 'reach' || each.kind === 'escort' ? [[`Objective ${i + 1}`, each.shape]] : [],
+    ),
   ]
   return shapes.flatMap(([name, shape]) => {
     const points = pointsOf(shape)
@@ -75,6 +77,21 @@ const problemsOfTargets = (json: MissionJson): string[] =>
       : ['Only a sapper can destroy a target, and there is none']
   })
 
+const problemsOfWards = ({ wards = [], objectives, airless, links }: MissionJson): string[] => {
+  if (!wards.length && !objectives.some(({ kind }) => kind === 'escort')) return []
+  const groups = objectives.flatMap((each) => (each.kind === 'escort' ? [each.group] : []))
+  return [
+    ...(airless || links.some(({ kind }) => kind === 'airlock') ? ['Wards cannot be held in a mission with a vacuum'] : []),
+    ...wards.flatMap((_, i) => (groups.includes(i) ? [] : [`No objective escorts ward group ${i + 1}`])),
+    ...objectives.flatMap((each, i) => {
+      if (each.kind !== 'escort') return []
+      const group = wards[each.group]
+      if (!group) return [`Objective ${i + 1} escorts a ward group which does not exist`]
+      return (each.minimum ?? 0) > group.members.length ? [`Objective ${i + 1} asks for more wards than the group holds`] : []
+    }),
+  ]
+}
+
 const problemsOfDoors = (json: MissionJson): string[] =>
   json.levels.flatMap(({ rooms, walls, fences, doors }, i) => {
     const barriers = [...rooms.flatMap(({ shape }) => edgesOf(pointsOf(shape))), ...[...walls, ...fences].map(segmentOf)]
@@ -103,6 +120,7 @@ const problemsOfLevels = (json: MissionJson): string[] => {
     ...(json.reinforcements ? [['The entry of the reinforcements', json.reinforcements.entry] as [string, Spot]] : []),
     ['The extraction', json.extraction],
     ...json.restricted.map((zone, i): [string, { level: number }] => [`Restricted zone ${i + 1}`, zone]),
+    ...(json.wards ?? []).flatMap(({ members }, i) => members.map((at, k): [string, Spot] => [`Ward ${k + 1} of group ${i + 1}`, at])),
     ...json.objectives.flatMap((each, i): [string, { level: number }][] => {
       const at = spotOfObjective(each)
       return at ? [[`Objective ${i + 1}`, at]] : []
@@ -140,7 +158,10 @@ const problemsOfReach = (json: MissionJson, mission: Mission): string[] => {
     (kind === 'airlock' ? opens(from) && opens(to) : stands(from) && stands(to)) ? [] : [`An end of ${kind} ${i + 1} is blocked`],
   )
   const stations = mission.airStations.flatMap((station, i) => (stands(station) ? [] : [`Air station ${i + 1} is blocked`]))
-  if (starts.length || links.length || stations.length) return [...starts, ...links, ...stations]
+  const wards = mission.wards.flatMap(({ members }, i) =>
+    members.flatMap((at, k) => (stands(at) ? [] : [`Ward ${k + 1} of group ${i + 1} is blocked`])),
+  )
+  if (starts.length || links.length || stations.length || wards.length) return [...starts, ...links, ...stations, ...wards]
   const { level, points } = mission.extraction
   const goals = Array.from({ length: mission.columns * mission.rows }, (_, i) => ({
     level,
@@ -160,6 +181,12 @@ const problemsOfReach = (json: MissionJson, mission: Mission): string[] => {
     ...problemsOfPanelReach(json, mission, someone),
     ...json.objectives.flatMap((objective, i) => {
       if (objective.kind === 'quiet') return []
+      if (objective.kind === 'escort') {
+        // Wards neither climb nor swim.
+        const zone = spotsAround(mission, objective)
+        const isLed = mission.wards[objective.group]!.members.every((at) => zone.some((spot) => findPath(mission, at, spot).length > 0))
+        return isLed ? [] : [`The wards of objective ${i + 1} cannot walk to their zone`]
+      }
       const only = objective.kind === 'destroy' ? 'sapper' : undefined
       return spotsAround(mission, objective).some((spot) => someone(spot, only)) ? [] : [`Nobody can reach objective ${i + 1}`]
     }),
@@ -168,11 +195,12 @@ const problemsOfReach = (json: MissionJson, mission: Mission): string[] => {
 
 // Where someone can stand to deal with an objective.
 export const spotsAround = (mission: Mission, objective: Exclude<ObjectiveJson, { kind: 'quiet' }>): Spot[] => {
-  const { level } = objective.kind === 'reach' ? objective : objective.kind === 'take' ? objective.at : objective.target
+  const { level } = objective.kind === 'take' ? objective.at : objective.kind === 'destroy' ? objective.target : objective
   const points = Array.from({ length: mission.columns * mission.rows }, (_, i) => i)
     .filter((i) => mission.levels[level]!.free[i])
     .map((i) => ({ level, x: (i % mission.columns) / 2, y: Math.floor(i / mission.columns) / 2 }))
-  if (objective.kind === 'reach') return points.filter((point) => insidePolygon(pointsOf(objective.shape), point)).slice(0, 3)
+  if (objective.kind === 'reach' || objective.kind === 'escort')
+    return points.filter((point) => insidePolygon(pointsOf(objective.shape), point)).slice(0, 3)
   if (objective.kind === 'take')
     return points.filter((point) => distance(point, objective.at) <= TAKE_REACH && canSee(mission, chestAt(point), chestAt(objective.at)))
   const sides = edgesOf(footprintOf(objective.target))
@@ -373,6 +401,7 @@ export const missionProblems = (json: MissionJson): string[] => {
     ...problemsOfLinks(json),
     ...problemsOfDoors(json),
     ...problemsOfTargets(json),
+    ...problemsOfWards(json),
     ...eventProblems(json),
   ]
   if (plan.length) return plan

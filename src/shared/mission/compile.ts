@@ -13,7 +13,7 @@ import {
 import { AIRLOCK_SECONDS, VACUUM } from '../world/rules'
 import { CATALOG } from './catalog'
 import type { MissionEvent } from './events'
-import type { FurnitureJson, LevelJson, LinkKind, MissionJson, ObjectiveJson, ShapeJson, Spot, SurfaceKind } from './schema'
+import type { FurnitureJson, LevelJson, LinkKind, MissionJson, ObjectiveJson, ShapeJson, Spot, SurfaceKind, WardGroupJson } from './schema'
 
 export const LEVEL_HEIGHT = 3
 export const BODY_RADIUS = 0.3
@@ -117,6 +117,7 @@ export interface Mission {
   drones: MissionJson['drones']
   vehicles: MissionJson['vehicles']
   alarms: Spot[]
+  wards: WardGroupJson[]
   // Null when there is air everywhere.
   airRooms: AirRoom[] | null
   airSupply: number
@@ -448,6 +449,7 @@ export const compile = (json: MissionJson): Mission => {
     drones: json.drones,
     vehicles: json.vehicles,
     alarms: json.alarms,
+    wards: json.wards ?? [],
     airRooms,
     airSupply: json.air ?? VACUUM.supply,
     airStations: json.airStations,

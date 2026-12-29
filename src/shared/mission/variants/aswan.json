@@ -1,0 +1,113 @@
+{
+  "base": "aswan",
+  "briefing": {
+    "fr": "Assouan, 1962. Les vrais calculs sont au bureau d’études. L’infiltré les sort, la technicienne se charge des serrures, le sapeur se tient prêt : un barrage attire bien des mains. Restez à l’écoute.",
+    "en": "Aswan, 1962. The true figures are in the drawing office. The infiltrator brings them out, the technician sees to the locks, the sapper stands by: a dam draws many hands. Stay tuned."
+  },
+  "par": 480,
+  "team": [
+    {
+      "specialist": "infiltrator",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 34
+      }
+    },
+    {
+      "specialist": "sapper",
+      "start": {
+        "level": 0,
+        "x": 3.5,
+        "y": 34.5
+      }
+    },
+    {
+      "specialist": "technician",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 32
+      }
+    }
+  ],
+  "locked": [
+    {
+      "level": 0,
+      "from": [16, 16],
+      "to": [18, 16]
+    },
+    {
+      "level": 0,
+      "from": [22, 18.5],
+      "to": [22, 20]
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "destroy",
+      "name": {
+        "fr": "Détruire la presse des faussaires",
+        "en": "Destroy the forgers’ press"
+      },
+      "target": {
+        "level": 0,
+        "x": 17,
+        "y": 19,
+        "model": "machine"
+      },
+      "hidden": true
+    }
+  ],
+  "events": [
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 0
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Les vrais chiffres ne suffisent pas : les faux s’impriment encore dans le hangar à ciment. Brisez leur presse.",
+        "en": "The true figures are not enough: the false ones are still being printed in the cement shed. Break their press."
+      },
+      "effects": [
+        {
+          "kind": "objective",
+          "objective": 3
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 3
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Le bruit a porté jusqu’au poste de garde. Des renforts arrivent par la route de l’est : la felouque vous prendra à l’ouest.",
+        "en": "The noise carried to the guard post. Reinforcements are coming along the east road: the felucca will pick you up to the west."
+      },
+      "effects": [
+        {
+          "kind": "extraction",
+          "level": 0,
+          "shape": {
+            "x": 1,
+            "y": 22,
+            "width": 4,
+            "height": 4
+          }
+        },
+        {
+          "kind": "reinforcements",
+          "count": 2,
+          "focus": {
+            "level": 0,
+            "x": 24,
+            "y": 23
+          }
+        }
+      ]
+    }
+  ]
+}

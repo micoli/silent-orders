@@ -1,0 +1,193 @@
+{
+  "format": 1,
+  "id": "rome-ambassador",
+  "name": { "fr": "L’ambassadeur de Rome", "en": "The ambassador in Rome" },
+  "era": "1943",
+  "ground": "grass",
+  "light": "night",
+  "width": 44,
+  "height": 34,
+  "rank": 86,
+  "briefing": {
+    "fr": "Rome, fin septembre 1943. L’ambassadeur Sartori a refusé de servir le nouveau régime ; les Allemands le gardent dans une villa hors les murs. Ouvrez sa chambre, reprenez son chiffre et menez-le à la voiture, sur la route de l’ouest, qui le conduira au Vatican.",
+    "en": "Rome, late September 1943. Ambassador Sartori has refused to serve the new regime, and the Germans are holding him in a villa outside the walls. Open the room, recover the cipher book and walk the ambassador to the car on the west road, bound for the Vatican."
+  },
+  "context": {
+    "fr": "Billet glissé dans un panier de linge et remis à la lingère de la villa, sans date.\n\n« Ils sont polis. Un officier m’apporte le journal chaque matin et me demande si j’ai réfléchi. Je réponds que je réfléchis beaucoup, ce qui est vrai.\n\nLa porte de ma chambre ferme de l’extérieur. Le livre du chiffre est resté au salon : ils le prennent pour un dictionnaire. Ne le leur laissez pas le temps d’apprendre à lire. »",
+    "en": "Note slipped into a laundry basket and handed to the woman who washes for the villa, undated.\n\n“They are courteous. An officer brings me the newspaper every morning and asks whether I have thought it over. I answer that I am thinking very hard, which is true.\n\nMy bedroom door locks from outside. The cipher book was left in the drawing room: they take it for a dictionary. Do not give them time to learn to read it.”"
+  },
+  "references": [
+    {
+      "article": { "fr": "Opération Achse", "en": "Operation Achse" },
+      "note": {
+        "fr": "La période de la mission : après l’armistice italien de septembre 1943, l’armée allemande désarme les troupes italiennes et occupe Rome. L’ambassadeur Sartori et son évasion sont inventés.",
+        "en": "The period of the mission: after the Italian armistice of September 1943, the German army disarms the Italian forces and occupies Rome. Ambassador Sartori and this escape are invented."
+      }
+    },
+    {
+      "article": { "fr": "Hugh O'Flaherty", "en": "Hugh O'Flaherty" },
+      "note": {
+        "fr": "Un prêtre irlandais du Vatican qui, dans Rome occupée, a caché des soldats alliés et des Juifs. La mission ne retrace pas son action : elle partage la ville et le refuge.",
+        "en": "An Irish priest of the Vatican who hid Allied soldiers and Jews in occupied Rome. The mission does not retell this work: it shares the city and the idea of a refuge."
+      }
+    },
+    {
+      "article": { "fr": "République sociale italienne", "en": "Italian Social Republic" },
+      "note": {
+        "fr": "Le « nouveau régime » que refuse l’ambassadeur : l’État fasciste rétabli en septembre 1943 sous la tutelle allemande.",
+        "en": "The “new regime” the ambassador refuses: the Fascist state set up again in September 1943 under German control."
+      }
+    }
+  ],
+  "par": 240,
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 2.5, "y": 3 } },
+    { "specialist": "spy", "start": { "level": 0, "x": 4.5, "y": 3 } },
+    { "specialist": "technician", "start": { "level": 0, "x": 2.5, "y": 5 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "name": "hall", "shape": { "x": 24, "y": 12, "width": 6, "height": 10 }, "floor": "tile" },
+        { "name": "drawing room", "shape": { "x": 30, "y": 9, "width": 8, "height": 8 }, "floor": "carpet" },
+        { "name": "ambassador's room", "shape": { "x": 30, "y": 17, "width": 8, "height": 6 }, "floor": "wood" },
+        { "name": "guardroom", "shape": { "x": 22, "y": 22, "width": 8, "height": 6 }, "floor": "wood" }
+      ],
+      "surfaces": [
+        { "kind": "road", "shape": { "x": 7, "y": 0, "width": 4, "height": 34 } },
+        { "kind": "road", "shape": { "x": 14, "y": 15, "width": 10, "height": 3 } }
+      ],
+      "walls": [
+        { "from": [14, 4], "to": [42, 4] },
+        { "from": [42, 4], "to": [42, 31] },
+        { "from": [42, 31], "to": [14, 31] },
+        { "from": [14, 31], "to": [14, 4] }
+      ],
+      "doors": [
+        { "from": [14, 15], "to": [14, 18] },
+        { "from": [25, 4], "to": [27, 4] },
+        { "from": [14, 27], "to": [14, 29] },
+        { "from": [24, 15.5], "to": [24, 17] },
+        { "from": [30, 13], "to": [30, 14.5] },
+        { "from": [38, 11], "to": [38, 12.5] },
+        { "from": [30, 19], "to": [30, 20.5], "locked": true },
+        { "from": [26, 22], "to": [27.5, 22] }
+      ],
+      "furniture": [
+        { "model": "black-car", "x": 9, "y": 31, "turn": 0 },
+        { "model": "hedge", "x": 18, "y": 12, "turn": 0 },
+        { "model": "hedge", "x": 18, "y": 21, "turn": 0 },
+        { "model": "hedge", "x": 34, "y": 6.5, "turn": 0 },
+        { "model": "crate-stack", "x": 40, "y": 20, "turn": 1 },
+        { "model": "bench", "x": 25.35, "y": 12.4, "turn": 0 },
+        { "model": "bench", "x": 27.15, "y": 12.4, "turn": 0 },
+        { "model": "sofa", "x": 29.45, "y": 16.95, "turn": 1 },
+        { "model": "board", "x": 24.3, "y": 19.25, "turn": 3 },
+        { "model": "shelf", "x": 31.45, "y": 9.35, "turn": 0 },
+        { "model": "armchair", "x": 32.9, "y": 9.55, "turn": 0 },
+        { "model": "armchair", "x": 34.75, "y": 9.55, "turn": 0 },
+        { "model": "sofa", "x": 37.45, "y": 14.55, "turn": 1 },
+        { "model": "shelf", "x": 32, "y": 16.65, "turn": 2 },
+        { "model": "cabinet", "x": 35.15, "y": 16.6, "turn": 2 },
+        { "model": "shelf", "x": 36.65, "y": 16.65, "turn": 2 },
+        { "model": "armchair", "x": 35, "y": 13.5, "turn": 0 },
+        { "model": "armchair", "x": 32, "y": 14, "turn": 0 },
+        { "model": "kitchen", "x": 37.5, "y": 20.2, "turn": 1 },
+        { "model": "cabinet", "x": 37.6, "y": 22.3, "turn": 1 },
+        { "model": "bed", "x": 31.6, "y": 22.4, "turn": 2 },
+        { "model": "plant", "x": 33.8, "y": 22.6, "turn": 2 },
+        { "model": "plant", "x": 34.9, "y": 22.6, "turn": 2 },
+        { "model": "bunk", "x": 23.5, "y": 22.6, "turn": 0 },
+        { "model": "bunk", "x": 29.4, "y": 24.35, "turn": 1 },
+        { "model": "lockers", "x": 29.6, "y": 26.15, "turn": 1 },
+        { "model": "bunk", "x": 24.5, "y": 27.4, "turn": 2 },
+        { "model": "bunk", "x": 26.5, "y": 27.4, "turn": 2 },
+        { "model": "bunk", "x": 22.6, "y": 25.2, "turn": 3 },
+        { "model": "tree", "x": 4.5, "y": 19, "turn": 1 },
+        { "model": "tree", "x": 36.5, "y": 27.5, "turn": 1 },
+        { "model": "tree", "x": 1, "y": 2, "turn": 0 },
+        { "model": "tree", "x": 3, "y": 8, "turn": 2 },
+        { "model": "tree", "x": 1.5, "y": 23, "turn": 1 },
+        { "model": "tree", "x": 26.5, "y": 1, "turn": 1 },
+        { "model": "tree", "x": 6, "y": 1, "turn": 0 },
+        { "model": "tree", "x": 39, "y": 27, "turn": 0 },
+        { "model": "tree", "x": 15.5, "y": 6.5, "turn": 3 },
+        { "model": "tree", "x": 6, "y": 4, "turn": 3 },
+        { "model": "tree", "x": 19, "y": 10, "turn": 0 },
+        { "model": "tree", "x": 17.5, "y": 26.5, "turn": 0 },
+        { "model": "tree", "x": 19, "y": 24, "turn": 1 },
+        { "model": "tree", "x": 22, "y": 9.5, "turn": 1 },
+        { "model": "tree", "x": 21, "y": 14.5, "turn": 0 },
+        { "model": "tree", "x": 2, "y": 19.5, "turn": 2 },
+        { "model": "tree", "x": 35.5, "y": 1.5, "turn": 3 },
+        { "model": "tree", "x": 29, "y": 8, "turn": 1 },
+        { "model": "planter", "x": 5.5, "y": 22.5, "turn": 0 },
+        { "model": "planter", "x": 6.5, "y": 12, "turn": 3 },
+        { "model": "planter", "x": 3.5, "y": 11.5, "turn": 1 },
+        { "model": "planter", "x": 21.5, "y": 7.5, "turn": 0 },
+        { "model": "bench", "x": 32, "y": 26, "turn": 1 },
+        { "model": "bench", "x": 4.5, "y": 5.5, "turn": 3 },
+        { "model": "bench", "x": 20, "y": 1.5, "turn": 3 }
+      ]
+    }
+  ],
+  "guards": [
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 15.5, "y": 16.5, "wait": 0, "facing": 180 }], "followers": 0 },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 27, "y": 14, "wait": 8, "facing": 270 }, { "level": 0, "x": 25, "y": 26, "wait": 20, "facing": 180 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 24, "y": 6, "wait": 4 }, { "level": 0, "x": 39, "y": 6, "wait": 4 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 40, "y": 10, "wait": 4 }, { "level": 0, "x": 40, "y": 28, "wait": 4 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 29, "y": 29.5, "wait": 8 }, { "level": 0, "x": 38, "y": 29.5, "wait": 6 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 12.5, "y": 4, "wait": 4 }, { "level": 0, "x": 12.5, "y": 16, "wait": 6 }],
+      "followers": 0
+    }
+  ],
+  "alarms": [{ "level": 0, "x": 22.5, "y": 19.5 }],
+  "wards": [
+    {
+      "name": { "fr": "Ambassadeur", "en": "Ambassador" },
+      "look": "ambassador",
+      "voice": "man",
+      "tied": false,
+      "members": [{ "level": 0, "x": 34, "y": 20 }]
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "escort",
+      "name": { "fr": "Escorter l’ambassadeur jusqu’à la voiture", "en": "Escort the ambassador to the car" },
+      "optional": false,
+      "group": 0,
+      "level": 0,
+      "shape": { "x": 1, "y": 26, "width": 6, "height": 6 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Reprendre le livre du chiffre", "en": "Recover the cipher book" },
+      "optional": false,
+      "item": "codebook",
+      "at": { "level": 0, "x": 36.5, "y": 10 }
+    },
+    { "kind": "quiet", "name": { "fr": "Aucune alarme", "en": "No alarm" }, "optional": true }
+  ],
+  "restricted": [{ "level": 0, "shape": { "x": 30, "y": 9, "width": 8, "height": 8 } }],
+  "reinforcements": { "entry": { "level": 0, "x": 9, "y": 2 }, "count": 2 },
+  "extraction": { "level": 0, "shape": { "x": 1, "y": 25, "width": 6, "height": 8 } }
+}

@@ -1,0 +1,127 @@
+{
+  "base": "incinerator",
+  "briefing": {
+    "fr": "Les archives d’un procès brûlent à l’aube, et la salle d’attente a été fermée à clé. L’infiltré sauve les cartons, le sapeur arrête la chaîne, la technicienne ouvre. La journaliste vous rappellera.",
+    "en": "The records of a trial burn at dawn, and the waiting room has been locked. The infiltrator saves the boxes, the sapper stops the line, the technician opens. The journalist will call you back."
+  },
+  "par": 360,
+  "team": [
+    {
+      "specialist": "infiltrator",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 32
+      }
+    },
+    {
+      "specialist": "sapper",
+      "start": {
+        "level": 0,
+        "x": 3.5,
+        "y": 32.5
+      }
+    },
+    {
+      "specialist": "technician",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 30
+      }
+    }
+  ],
+  "locked": [
+    {
+      "level": 0,
+      "from": [18, 16],
+      "to": [20.5, 16]
+    },
+    {
+      "level": 0,
+      "from": [26, 11],
+      "to": [26, 13]
+    },
+    {
+      "level": 0,
+      "from": [14, 11],
+      "to": [14, 12.5]
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "destroy",
+      "name": {
+        "fr": "Détruire le camion qui emporte les copies",
+        "en": "Destroy the truck taking the copies away"
+      },
+      "target": {
+        "level": 0,
+        "x": 6.5,
+        "y": 15.5,
+        "model": "van"
+      },
+      "hidden": true
+    }
+  ],
+  "events": [
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 0
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Le conducteur du four vient de parler : une copie des archives attend dans une camionnette, à l’ouest de la salle d’attente. Personne ne doit la revendre.",
+        "en": "The furnace operator has just talked: a copy of the records is waiting in a van, west of the waiting room. Nobody must get to sell it."
+      },
+      "effects": [
+        {
+          "kind": "objective",
+          "objective": 3
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 3
+      },
+      "warning": 30,
+      "message": {
+        "fr": "L’huissier est de retour par la route avec une escorte. Ne revenez pas vers lui : sortez par le nord-est.",
+        "en": "The bailiff is back on the road with an escort. Do not go back towards him: leave by the north-east."
+      },
+      "effects": [
+        {
+          "kind": "extraction",
+          "level": 0,
+          "shape": {
+            "x": 44,
+            "y": 1,
+            "width": 4,
+            "height": 4
+          }
+        },
+        {
+          "kind": "relief",
+          "guard": 4,
+          "patrol": [
+            {
+              "level": 0,
+              "x": 7,
+              "y": 25,
+              "wait": 3
+            },
+            {
+              "level": 0,
+              "x": 25,
+              "y": 24.5,
+              "wait": 3
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

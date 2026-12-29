@@ -1,0 +1,101 @@
+{
+  "base": "solar-farm",
+  "briefing": {
+    "fr": "Andalousie, 2023. Sous les panneaux, une société privée écoute tout un pays. L’infiltré prend l’ordinateur, le sapeur grille les serveurs, l’espionne passe pour un vigile. La radio reste ouverte.",
+    "en": "Andalusia, 2023. Under the panels, a private firm listens to a whole country. The infiltrator takes the laptop, the sapper fries the servers, the spy passes for a guard. The radio stays on."
+  },
+  "par": 420,
+  "team": [
+    {
+      "specialist": "infiltrator",
+      "start": {
+        "level": 0,
+        "x": 3,
+        "y": 4
+      }
+    },
+    {
+      "specialist": "sapper",
+      "start": {
+        "level": 0,
+        "x": 3,
+        "y": 6
+      }
+    },
+    {
+      "specialist": "spy",
+      "start": {
+        "level": 0,
+        "x": 4.5,
+        "y": 3
+      }
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": {
+        "fr": "Emporter le fichier des clients",
+        "en": "Carry off the client file"
+      },
+      "item": "documents",
+      "at": {
+        "level": 0,
+        "x": 27.6,
+        "y": 15.6
+      },
+      "hidden": true
+    }
+  ],
+  "events": [
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 0
+      },
+      "warning": 30,
+      "message": {
+        "fr": "L’ordinateur ne contient que des numéros. Les noms des clients sont sur papier, dans la salle de contrôle. Que l’espionne les ramasse.",
+        "en": "The laptop only holds numbers. The client names are on paper, in the control room. Let the spy pick them up."
+      },
+      "effects": [
+        {
+          "kind": "objective",
+          "objective": 3
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 3
+      },
+      "warning": 30,
+      "message": {
+        "fr": "La société a appelé ses hommes par la route du nord. Sortez par le sud-ouest, derrière les panneaux.",
+        "en": "The firm has called its men in by the north road. Leave by the south-west, behind the panels."
+      },
+      "effects": [
+        {
+          "kind": "extraction",
+          "level": 0,
+          "shape": {
+            "x": 1,
+            "y": 27.5,
+            "width": 4.5,
+            "height": 4
+          }
+        },
+        {
+          "kind": "reinforcements",
+          "count": 1,
+          "focus": {
+            "level": 0,
+            "x": 36,
+            "y": 12
+          }
+        }
+      ]
+    }
+  ]
+}

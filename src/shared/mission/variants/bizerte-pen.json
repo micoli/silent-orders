@@ -1,0 +1,131 @@
+{
+  "base": "bizerte-pen",
+  "briefing": {
+    "fr": "Bizerte, 1943. Un sous-marin charge ses torpilles avant l’aube. L’infiltré écarte les gêneurs, le sapeur coule le sous-marin, le technicien se charge des serrures. Restez à l’écoute de la radio.",
+    "en": "Bizerte, 1943. A submarine loads its torpedoes before dawn. The infiltrator removes whoever is in the way, the sapper sinks the submarine, the technician handles the locks. Stay by the radio."
+  },
+  "par": 420,
+  "team": [
+    {
+      "specialist": "infiltrator",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 30
+      }
+    },
+    {
+      "specialist": "sapper",
+      "start": {
+        "level": 0,
+        "x": 3.5,
+        "y": 30.5
+      }
+    },
+    {
+      "specialist": "technician",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 28
+      }
+    }
+  ],
+  "locked": [
+    {
+      "level": 0,
+      "from": [15, 13],
+      "to": [17, 13]
+    },
+    {
+      "level": 0,
+      "from": [21, 16],
+      "to": [21, 17.5]
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": {
+        "fr": "Saisir les ordres du second sous-marin",
+        "en": "Seize the second submarine’s orders"
+      },
+      "item": "documents",
+      "at": {
+        "level": 0,
+        "x": 17,
+        "y": 18.5
+      },
+      "hidden": true
+    }
+  ],
+  "events": [
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 0
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Un second sous-marin attend ses ordres au large. Ils sont à l’atelier, fermé à clé : prenez-les avant qu’on les envoie.",
+        "en": "A second submarine waits offshore for its orders. They are in the locked workshop: take them before they are sent."
+      },
+      "effects": [
+        {
+          "kind": "objective",
+          "objective": 3
+        },
+        {
+          "kind": "relief",
+          "guard": 4,
+          "patrol": [
+            {
+              "level": 0,
+              "x": 38,
+              "y": 20,
+              "wait": 3
+            },
+            {
+              "level": 0,
+              "x": 30,
+              "y": 20,
+              "wait": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 3
+      },
+      "warning": 30,
+      "message": {
+        "fr": "La garnison arrive par la route de l’est. Repartez par le sud-ouest.",
+        "en": "The garrison is coming along the eastern road. Leave by the south-west."
+      },
+      "effects": [
+        {
+          "kind": "extraction",
+          "level": 0,
+          "shape": {
+            "x": 1,
+            "y": 27,
+            "width": 5,
+            "height": 4
+          }
+        },
+        {
+          "kind": "reinforcements",
+          "count": 2,
+          "focus": {
+            "level": 0,
+            "x": 36,
+            "y": 21
+          }
+        }
+      ]
+    }
+  ]
+}

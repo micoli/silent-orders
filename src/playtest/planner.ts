@@ -3,7 +3,7 @@ import { isInVacuum, type Link, type Mission, NODE_STEP } from '../shared/missio
 import type { SpecialistKind, Spot } from '../shared/mission/schema'
 import { Heap } from '../shared/space/heap'
 import { canWalkStraight, gridOf, type Ways } from '../shared/space/path'
-import { CARRY_SPEED, CRAWL_SPEED, SWIM_SPEED, WALK_SPEED } from '../shared/world/rules'
+import { CARRY_SPEED, CRAWL_SPEED, SWIM_SPEED, WALK_SPEED, WARD } from '../shared/world/rules'
 import type { Uniform } from '../shared/world/specialist'
 import { breathRate, floorAir, leastAir, secondsToAir } from './air'
 import type { Forecast, Interval, SafeInterval } from './forecast'
@@ -30,6 +30,8 @@ export interface Walker extends Spot {
   kind?: SpecialistKind
   supply?: number
   suitlessUniform?: boolean
+  // The wards who follow, first of the file first.
+  followers?: Spot[]
 }
 
 export interface Waypoint {
@@ -84,7 +86,7 @@ const freeNodeNear = (mission: Mission, spot: Spot, ways: Ways): Spot | null => 
   return closest ?? null
 }
 
-const linksFrom = (mission: Mission, ways: Ways) => {
+const findLinks = (mission: Mission, ways: Ways) => {
   const found = new Map<number, { to: Spot; link: Link }[]>()
   for (const link of mission.links) {
     if ((link.kind === 'climb' && !ways.climbs) || link.locked) continue
@@ -93,6 +95,17 @@ const linksFrom = (mission: Mission, ways: Ways) => {
     for (const [from, to] of [[bottom, top], [top, bottom]] as const) found.set(nodeOf(mission, from), [...(found.get(nodeOf(mission, from)) ?? []), { to, link }]) // biome-ignore format: both ways
   }
   return found
+}
+
+const linked = new WeakMap<Mission, Map<string, ReturnType<typeof findLinks>>>()
+
+const linksFrom = (mission: Mission, ways: Ways) => {
+  const known = linked.get(mission) ?? new Map<string, ReturnType<typeof findLinks>>()
+  linked.set(mission, known)
+  const key = `${!!ways.climbs}/${!!ways.swims}/${ways.suit ?? true}/${!!ways.afloat}/${!!ways.ignoresLocks}`
+  const links = known.get(key) ?? findLinks(mission, ways)
+  known.set(key, links)
+  return links
 }
 
 const isWet = ({ levels }: Mission, level: number, node: number, { swims }: Ways) => !!swims && levels[level]!.wet[node] === 1
@@ -209,12 +222,19 @@ export const planWalk = (
   // In the water they stay at the surface, where only a head shows.
   const suitless = walker.suitlessUniform
   const lookAt = (spot: Spot, crawling: boolean) => ({ crawling: crawling || isSwum(spot), uniform, suitless })
-  const linked = linksFrom(mission, ways)
+  const onFoot = linksFrom(mission, ways)
+  const followers = walker.followers ?? []
+  const trail = (followers.length * WARD.gap) / WALK_SPEED
+  const safeAt = (spot: Spot, look: Parameters<Forecast['safeAt']>[1], bold = false) => {
+    const found = forecast.safeAt(spot, look, bold)
+    return trail ? found.map((each) => ({ ...each, to: each.to - trail })).filter(({ from, to }) => to >= from) : found
+  }
   // Airlocks are locked and unlocked on the way.
-  const links = maps.map((map) => (breath && map !== mission ? linksFrom(map, ways) : linked))
+  const links = maps.map((map) => (breath && map !== mission ? linksFrom(map, ways) : onFoot))
   const best = new Map<number, number>()
   const fronts = new Map<number, State[]>()
-  const memory = breath ? null : memoryOf(forecast, mission, phases, walker)
+  // A known way tells nothing of where those who follow would stand.
+  const memory = breath || followers.length ? null : memoryOf(forecast, mission, phases, walker)
   // Asked of every step, so kept for the spots of the grid: 0 unknown, 1 inside, 2 outside.
   const vacuum = new Map<Mission, Uint8Array>()
   const isOutside = (phase: number, spot: Spot) => {
@@ -277,11 +297,33 @@ export const planWalk = (
     if (left === Number.POSITIVE_INFINITY) return
     open.push(states.push(state) - 1, state.time + (EAGERNESS * left) / WALK_SPEED)
   }
+  // Where those who follow stand when someone stops: one gap apart along the way walked, then where they were at the start.
+  const behind = (state: State): Spot[] => {
+    const spots: Spot[] = []
+    let walked = 0
+    for (let each = state; each.parent && spots.length < followers.length; each = each.parent) {
+      walked += distance(each.spot, each.parent.spot)
+      while (walked >= (spots.length + 1) * WARD.gap && spots.length < followers.length) spots.push(each.parent.spot)
+    }
+    return [...spots, ...followers.slice(0, followers.length - spots.length)]
+  }
+
+  // How long someone may stay where they are, without them or those behind being noticed.
+  const stayOf = (state: State): number => {
+    if (!followers.length) return state.safe.to
+    const ends = behind(state).map((spot) => {
+      const look = { crawling: state.crawling, uniform: null }
+      return forecast.safeAt(spot, look).find(({ from, to }) => state.time >= from && state.time <= to)?.to ?? state.time
+    })
+    return Math.max(state.time, Math.min(state.safe.to, ...ends))
+  }
+
   // Goes to a spot in `seconds`, once it is safe there.
   const move = (parent: State, spot: Spot, crawling: boolean, seconds: number) => {
-    for (const safe of forecast.safeAt(spot, lookAt(spot, crawling))) {
+    const stay = stayOf(parent)
+    for (const safe of safeAt(spot, lookAt(spot, crawling))) {
       const arrival = Math.max(parent.time + seconds, safe.from)
-      if (arrival - seconds > parent.safe.to) return
+      if (arrival - seconds > stay) return
       if (arrival > safe.to) continue
       let air = parent.air
       if (breath) {
@@ -299,12 +341,13 @@ export const planWalk = (
     const airlock = link.kind === 'airlock'
     const outside = isOutside(parent.phase, parent.spot)
     const delays = airlock && breath && !outside && isOutside(parent.phase, spot) ? DELAYS : [0]
+    const stay = stayOf(parent)
     for (const during of forecast.safeOn(link, look)) {
-      for (const safe of forecast.safeAt(spot, look)) {
+      for (const safe of safeAt(spot, look)) {
         for (const delay of delays) {
           const leaving = Math.max(parent.time + delay, during.from, safe.from - link.seconds)
           const arrival = leaving + link.seconds
-          if (leaving > parent.safe.to || arrival > during.to || arrival > safe.to) continue
+          if (leaving > stay || arrival > during.to || arrival > safe.to) continue
           let air = parent.air
           if (breath) {
             const crossing = !airlock && (outside || isOutside(parent.phase, spot)) ? link.seconds : 0
@@ -319,9 +362,9 @@ export const planWalk = (
 
   const holdsNow = ({ from, to }: Interval) => time >= from && time <= to
   const look = lookAt(start, walker.crawling)
-  const calmNow = forecast.safeAt(start, look).find(holdsNow)
+  const calmNow = safeAt(start, look).find(holdsNow)
   if (ahead && !calmNow) return null
-  const safeNow = calmNow ?? forecast.safeAt(start, look, true).find(holdsNow)
+  const safeNow = calmNow ?? safeAt(start, look, true).find(holdsNow)
   // Someone already in sight has a moment to leave.
   const safe = safeNow ?? { id: 0, from: time, to: time + 1.5 }
   if (breath) floor = Math.min(floor, supply - breath.rate * toAir(0, start))
@@ -335,13 +378,13 @@ export const planWalk = (
 
   while (open.size && states.length < MAX_STATES) {
     const state = states[open.pop()!]!
-    const { spot, crawling, phase, safe } = state
+    const { spot, crawling, phase } = state
     if (breath ? state.beaten : best.get(keyOf(state))! < state.time) continue
     const known = memory?.get(keyOf(state))
     const rest = known && follow(phases, state, known)
     if (rest) return wayTo(state, rest)
     const { upright, refills } = phases[phase]!
-    const finished = upright && crawling ? null : phases[phase]!.finish(spot, state.time, safe.to)
+    const finished = upright && crawling ? null : phases[phase]!.finish(spot, state.time, stayOf(state))
     if (finished !== null) {
       const next = { ...state, phase: phase + 1, time: finished, parent: state, seconds: 0, during: null }
       let fits = true

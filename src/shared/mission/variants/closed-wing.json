@@ -1,0 +1,99 @@
+{
+  "base": "closed-wing",
+  "briefing": {
+    "fr": "Novossibirsk, 1974. L’aile fermée porte bien son nom : deux serrures au lieu d’une. Le technicien s’en charge, l’infiltré écarte la sentinelle, le sapeur patiente dans la neige. Silence radio, sauf urgence.",
+    "en": "Novosibirsk, 1974. The closed wing lives up to its name: two locks now, not one. The technician sees to them, the infiltrator removes the sentry, the sapper waits in the snow. Radio silence, barring emergencies."
+  },
+  "par": 360,
+  "team": [
+    {
+      "specialist": "technician",
+      "start": {
+        "level": 0,
+        "x": 2.5,
+        "y": 30
+      }
+    },
+    {
+      "specialist": "infiltrator",
+      "start": {
+        "level": 0,
+        "x": 4.5,
+        "y": 31.5
+      }
+    },
+    {
+      "specialist": "sapper",
+      "start": {
+        "level": 0,
+        "x": 2.5,
+        "y": 32
+      }
+    }
+  ],
+  "locked": [
+    {
+      "level": 0,
+      "from": [34, 12],
+      "to": [34, 13.5]
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "destroy",
+      "name": {
+        "fr": "Couper le générateur des incubateurs",
+        "en": "Destroy the incubator generator"
+      },
+      "target": {
+        "level": 0,
+        "x": 23,
+        "y": 19,
+        "model": "generator"
+      },
+      "hidden": true
+    }
+  ],
+  "events": [
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 0
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Urgence : l’échantillon n’est qu’une souche parmi cent. Sans courant, les autres meurent. Le générateur est au pied de l’aile ouverte.",
+        "en": "Emergency: the sample is one strain out of a hundred. Without power the rest die. The generator stands below the open wing."
+      },
+      "effects": [
+        {
+          "kind": "objective",
+          "objective": 2
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 2
+      },
+      "warning": 30,
+      "message": {
+        "fr": "La caserne envoie ses camions par la route de l’est. Nous déplaçons le rendez-vous au sud-ouest.",
+        "en": "The barracks are sending trucks along the eastern road. We are moving the rendezvous to the south-west."
+      },
+      "effects": [
+        {
+          "kind": "extraction",
+          "level": 0,
+          "shape": {
+            "x": 2,
+            "y": 28,
+            "width": 4.5,
+            "height": 4.5
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -16,20 +16,14 @@
   },
   "references": [
     {
-      "article": {
-        "fr": "Opération Anadyr",
-        "en": "Operation Anadyr"
-      },
+      "article": { "fr": "Opération Anadyr", "en": "Operation Anadyr" },
       "note": {
         "fr": "A inspiré la mission : des cargos soviétiques apportent des missiles à Cuba, sous couvert d’aide agricole.",
         "en": "Inspired the mission: Soviet freighters brought missiles to Cuba under cover of farming aid."
       }
     },
     {
-      "article": {
-        "fr": "Crise des missiles de Cuba",
-        "en": "Cuban Missile Crisis"
-      },
+      "article": { "fr": "Crise des missiles de Cuba", "en": "Cuban Missile Crisis" },
       "note": {
         "fr": "Les treize jours d’octobre 1962 où ces cargaisons mènent le monde au bord de la guerre.",
         "en": "The thirteen days of October 1962 when those cargoes took the world to the brink of war."
@@ -93,7 +87,7 @@
     { "kind": "patroller", "patrol": [{ "level": 0, "x": 22, "y": 17.5, "wait": 3 }, { "level": 0, "x": 22, "y": 25, "wait": 3 }] },
     {
       "kind": "officer",
-      "patrol": [{ "level": 0, "x": 38, "y": 19, "wait": 5, "facing": 0 }, { "level": 0, "x": 41, "y": 25, "wait": 5, "facing": 90 }]
+      "patrol": [{ "level": 0, "x": 38, "y": 19, "wait": 5, "facing": 0 }, { "level": 0, "x": 41, "y": 25, "wait": 13, "facing": 90 }]
     },
     { "kind": "patroller", "patrol": [{ "level": 0, "x": 48, "y": 16, "wait": 2 }, { "level": 0, "x": 48, "y": 22.5, "wait": 2 }] },
     { "kind": "patroller", "patrol": [{ "level": 0, "x": 50, "y": 32.5, "wait": 2 }, { "level": 0, "x": 20, "y": 32.5, "wait": 2 }] }

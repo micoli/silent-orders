@@ -1,0 +1,127 @@
+{
+  "base": "paper-mill",
+  "briefing": {
+    "fr": "Le papier filigrané de trois banques sort par la porte de derrière, et la réserve aux rouleaux est bouclée. L’infiltré prend les plaques, la technicienne fait taire la sirène, le sapeur attend le signal. Restez à l’écoute.",
+    "en": "Watermarked paper for three banks leaves by the back door, and the roll store is shut tight. The infiltrator takes the plates, the technician hushes the siren, the sapper waits for the word. Stay tuned."
+  },
+  "par": 420,
+  "team": [
+    {
+      "specialist": "infiltrator",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 32
+      }
+    },
+    {
+      "specialist": "technician",
+      "start": {
+        "level": 0,
+        "x": 3.5,
+        "y": 32.5
+      }
+    },
+    {
+      "specialist": "sapper",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 30
+      }
+    }
+  ],
+  "locked": [
+    {
+      "level": 0,
+      "from": [16, 18],
+      "to": [18.5, 18]
+    },
+    {
+      "level": 0,
+      "from": [24, 12],
+      "to": [24, 14]
+    },
+    {
+      "level": 0,
+      "from": [11, 11],
+      "to": [11, 12.5]
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "destroy",
+      "name": {
+        "fr": "Saboter le cylindre à filigrane",
+        "en": "Wreck the watermark roller"
+      },
+      "target": {
+        "level": 0,
+        "x": 20,
+        "y": 12,
+        "model": "machine"
+      },
+      "hidden": true
+    }
+  ],
+  "events": [
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 0
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Les plaques se regravent en une semaine, pas le cylindre à filigrane. Il dort dans la réserve fermée : brisez-le.",
+        "en": "Plates can be engraved again in a week, the watermark roller cannot. It sleeps in the locked store: break it."
+      },
+      "effects": [
+        {
+          "kind": "objective",
+          "objective": 3
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 3
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Le camion du faussaire arrive par la route. Sortez par le sud-est, derrière lui.",
+        "en": "The forger’s lorry is coming along the road. Slip out behind it, to the south-east."
+      },
+      "effects": [
+        {
+          "kind": "extraction",
+          "level": 0,
+          "shape": {
+            "x": 43,
+            "y": 29,
+            "width": 4,
+            "height": 4
+          }
+        },
+        {
+          "kind": "relief",
+          "guard": 4,
+          "patrol": [
+            {
+              "level": 0,
+              "x": 5,
+              "y": 25,
+              "wait": 3
+            },
+            {
+              "level": 0,
+              "x": 20,
+              "y": 25,
+              "wait": 3
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

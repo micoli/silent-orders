@@ -1,0 +1,108 @@
+{
+  "base": "mareth",
+  "briefing": {
+    "fr": "Mareth, 1943. Le plan des mines est dans le bunker de commandement et le dépôt de mines ferme à clé. Le sapeur coupe les barbelés, le technicien tient les serrures, l’infiltré emporte le tiroir. Radio ouverte.",
+    "en": "Mareth, 1943. The minefield map is in the command bunker, and the mine depot is locked. The sapper cuts the wire, the technician sees to the locks, the infiltrator empties the drawer. Radio open."
+  },
+  "par": 420,
+  "team": [
+    {
+      "specialist": "infiltrator",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 31
+      }
+    },
+    {
+      "specialist": "sapper",
+      "start": {
+        "level": 0,
+        "x": 3.5,
+        "y": 31.5
+      }
+    },
+    {
+      "specialist": "technician",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 29
+      }
+    }
+  ],
+  "locked": [
+    {
+      "level": 0,
+      "from": [28, 9],
+      "to": [29.5, 9]
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "destroy",
+      "name": {
+        "fr": "Faire sauter la réserve de mines",
+        "en": "Blow up the stock of mines"
+      },
+      "target": {
+        "level": 0,
+        "x": 30.5,
+        "y": 6,
+        "model": "crate"
+      },
+      "hidden": true
+    }
+  ],
+  "events": [
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 0
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Le plan montre un second champ pas encore posé. Les mines attendent dans le dépôt au nord : la Huitième Armée passe à l’aube.",
+        "en": "The map shows a second field not yet laid. The mines wait in the north depot: the Eighth Army moves at dawn."
+      },
+      "effects": [
+        {
+          "kind": "objective",
+          "objective": 2
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 2
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Le bruit a réveillé toute la ligne. Nos chars légers vous attendent au nord-est, pas au sud.",
+        "en": "The blast has woken the whole line. Our light tanks will meet you to the north-east, not the south."
+      },
+      "effects": [
+        {
+          "kind": "extraction",
+          "level": 0,
+          "shape": {
+            "x": 48.5,
+            "y": 1,
+            "width": 5,
+            "height": 4.5
+          }
+        },
+        {
+          "kind": "reinforcements",
+          "count": 2,
+          "focus": {
+            "level": 0,
+            "x": 28,
+            "y": 9
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -75,7 +75,7 @@ export const stepMachine = (world: World, machine: Guard, seconds: number): void
     if (machine.detection >= 1 && machine.state !== 'alert') {
       machine.state = 'alert'
       world.alerts++
-      world.expose(seen.target)
+      if ('kind' in seen.target) world.expose(seen.target)
     } else if (machine.detection >= SUSPICION_AT && machine.state === 'calm') machine.state = 'suspicion'
     if (machine.state === 'alert' && machine.reload <= 0) call(world, machine)
   } else machine.timer -= seconds

@@ -1,0 +1,9 @@
+[
+  { "who": "sapper", "cut": [16, 24] },
+  { "who": "sapper", "cut": [20, 24] },
+  { "who": "technician", "disable": { "alarm": 0 } },
+  { "who": "infiltrator", "take": 0 },
+  { "who": "technician", "disable": { "lock": 0 } },
+  { "who": "technician", "go": [2, 29] },
+  { "who": "sapper", "charge": 2 }
+]

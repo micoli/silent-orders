@@ -24,7 +24,16 @@ const thingsOf = (world: World): Thing[] => [
     }
     if (objective.kind !== 'destroy') return []
     const { level, x, y, turn, model } = objective.target
-    return [{ key: `target-${i}-${done[i]}`, model: done[i] ? 'rubble' : inEra(model, mission.era), x, y, z: level * LEVEL_HEIGHT, turn }]
+    const target = {
+      key: `target-${i}-${done[i]}`,
+      model: done[i] ? 'rubble' : inEra(model, mission.era),
+      x,
+      y,
+      z: level * LEVEL_HEIGHT,
+      turn,
+    }
+    if (!objective.item || done[i] || !world.isShown(i)) return [target]
+    return [target, { key: `item-${i}`, model: objective.item, x, y, z: target.z + ABOVE_TARGET, turn: 0 }]
   }),
   ...world.traps.map(({ level, x, y }) => ({ key: `trap-${level}-${x}-${y}`, model: 'trap', x, y, z: level * LEVEL_HEIGHT, turn: 0 })),
   ...world.charges.map(({ level, x, y, objective, panel }) => ({
@@ -46,6 +55,9 @@ const thingsOf = (world: World): Thing[] => [
     return { key: `grenade-${i}`, model: 'grenade', x: from.x + (to.x - from.x) * t, y: from.y + (to.y - from.y) * t, z, turn: 0 }
   }),
 ]
+
+// Clears the tallest shelf.
+const ABOVE_TARGET = 2.1
 
 // An item left on a table is drawn on top of it.
 const heightAt = ({ levels }: Mission, { level, x, y }: { level: number; x: number; y: number }): number => {

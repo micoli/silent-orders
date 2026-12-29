@@ -1,0 +1,131 @@
+{
+  "base": "saint-nazaire-lock",
+  "briefing": {
+    "fr": "Saint-Nazaire, 1943. L’écluse doit sauter, mais les plans dorment sous clé chez le capitaine. Le tireur fait taire la jetée, le plongeur le quai, le technicien ouvre, le sapeur noie les pompes. Londres écoute.",
+    "en": "Saint-Nazaire, 1943. The lock must blow, but the plans are locked away with the harbour master. The marksman silences the jetty, the diver the quay, the technician opens, the sapper drowns the pumps. London is listening."
+  },
+  "par": 540,
+  "team": [
+    {
+      "specialist": "diver",
+      "start": {
+        "level": 0,
+        "x": 2.5,
+        "y": 41
+      }
+    },
+    {
+      "specialist": "sapper",
+      "start": {
+        "level": 0,
+        "x": 4.5,
+        "y": 41
+      }
+    },
+    {
+      "specialist": "marksman",
+      "start": {
+        "level": 0,
+        "x": 6.5,
+        "y": 42
+      }
+    },
+    {
+      "specialist": "technician",
+      "start": {
+        "level": 0,
+        "x": 4.5,
+        "y": 43
+      }
+    }
+  ],
+  "locked": [
+    {
+      "level": 0,
+      "from": [27, 15],
+      "to": [28.5, 15]
+    },
+    {
+      "level": 0,
+      "from": [32, 10],
+      "to": [32, 11.5]
+    },
+    {
+      "level": 0,
+      "from": [52, 29],
+      "to": [52, 30.5]
+    },
+    {
+      "level": 0,
+      "from": [56, 26],
+      "to": [57.5, 26]
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": {
+        "fr": "Prendre le carnet des convois",
+        "en": "Take the convoy schedule"
+      },
+      "item": "codebook",
+      "at": {
+        "level": 0,
+        "x": 60,
+        "y": 28
+      },
+      "hidden": true
+    }
+  ],
+  "events": [
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 2
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Ici Londres. Les plans citent un convoi. Son carnet est au magasin à filets, sous clé. Rapportez-le.",
+        "en": "London calling. The plans mention a convoy. Its schedule is locked in the net store. Bring it back."
+      },
+      "effects": [
+        {
+          "kind": "objective",
+          "objective": 4
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 4
+      },
+      "warning": 30,
+      "message": {
+        "fr": "La garnison est alertée par la radio du port. Repliez-vous sur la cale du sud-ouest, là où vous avez débarqué.",
+        "en": "The harbour radio has roused the garrison. Fall back to the south-west slip, where you came ashore."
+      },
+      "effects": [
+        {
+          "kind": "extraction",
+          "level": 0,
+          "shape": {
+            "x": 1,
+            "y": 38,
+            "width": 7,
+            "height": 5
+          }
+        },
+        {
+          "kind": "reinforcements",
+          "count": 2,
+          "focus": {
+            "level": 0,
+            "x": 55,
+            "y": 24
+          }
+        }
+      ]
+    }
+  ]
+}

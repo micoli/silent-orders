@@ -1,0 +1,117 @@
+{
+  "base": "car-park",
+  "briefing": {
+    "fr": "Un échange doit se faire au premier niveau du parking, sous des caméras bien tenues. L’infiltré monte chercher la mallette, la technicienne gère l’électronique, l’espionne sait se faire passer pour le gardien. Restez sur la fréquence.",
+    "en": "A handover is due on the first floor of the car park, under well-kept cameras. The infiltrator goes up for the briefcase, the technician handles the electronics, the spy can pass for the attendant. Stay on the channel."
+  },
+  "par": 420,
+  "team": [
+    {
+      "specialist": "infiltrator",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 30
+      }
+    },
+    {
+      "specialist": "spy",
+      "start": {
+        "level": 0,
+        "x": 3.5,
+        "y": 30.5
+      }
+    },
+    {
+      "specialist": "technician",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 28
+      }
+    }
+  ],
+  "locked": [
+    {
+      "level": 0,
+      "from": [17, 17],
+      "to": [17, 18.5]
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": {
+        "fr": "Récupérer l’enregistrement de la caisse",
+        "en": "Recover the booth recording"
+      },
+      "item": "drive",
+      "at": {
+        "level": 0,
+        "x": 14,
+        "y": 18
+      },
+      "hidden": true
+    }
+  ],
+  "events": [
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 0
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Mauvaise nouvelle : la guérite a tout filmé, votre visage compris. Le disque est dans la cabine fermée du rez-de-chaussée.",
+        "en": "Bad news: the booth filmed everything, your faces included. The drive is in the locked cabin on the ground floor."
+      },
+      "effects": [
+        {
+          "kind": "objective",
+          "objective": 2
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 2
+      },
+      "warning": 30,
+      "message": {
+        "fr": "La voiture de l’acheteur s’engage sur la rampe. On vous ramasse au nord-est.",
+        "en": "The buyer’s car is turning into the ramp. Pickup is now to the north-east."
+      },
+      "effects": [
+        {
+          "kind": "extraction",
+          "level": 0,
+          "shape": {
+            "x": 43,
+            "y": 1,
+            "width": 4.5,
+            "height": 4
+          }
+        },
+        {
+          "kind": "relief",
+          "guard": 3,
+          "patrol": [
+            {
+              "level": 0,
+              "x": 9.8,
+              "y": 3.8,
+              "wait": 3
+            },
+            {
+              "level": 0,
+              "x": 9.8,
+              "y": 21,
+              "wait": 3
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

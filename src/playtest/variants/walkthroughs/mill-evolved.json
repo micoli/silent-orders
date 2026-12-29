@@ -1,0 +1,10 @@
+[
+  { "who": "technician", "disable": { "alarm": 0 } },
+  { "who": "technician", "disable": { "lock": 0 } },
+  { "who": "technician", "go": [2, 16] },
+  { "who": "sapper", "charge": 0 },
+  { "who": "infiltrator", "knife": 3 },
+  { "who": "technician", "disable": { "lock": 2 } },
+  { "who": "technician", "go": [2, 16] },
+  { "who": "infiltrator", "take": 2 }
+]

@@ -1,0 +1,112 @@
+{
+  "base": "syracuse-guns",
+  "briefing": {
+    "fr": "Sicile, juillet 1943. À l’aube, on débarque sous ces canons. Les tables de tir sont sous clé : le technicien ouvre, l’infiltré grimpe, le plongeur contourne la pointe, le sapeur garde ses charges au sec.",
+    "en": "Sicily, July 1943. At dawn men will land under these guns. The firing tables are locked away: the technician opens, the infiltrator climbs, the diver rounds the point, the sapper keeps the charges dry."
+  },
+  "par": 540,
+  "team": [
+    {
+      "specialist": "infiltrator",
+      "start": {
+        "level": 0,
+        "x": 3,
+        "y": 41
+      }
+    },
+    {
+      "specialist": "diver",
+      "start": {
+        "level": 0,
+        "x": 5,
+        "y": 42
+      }
+    },
+    {
+      "specialist": "technician",
+      "start": {
+        "level": 0,
+        "x": 3,
+        "y": 38.5
+      }
+    },
+    {
+      "specialist": "sapper",
+      "start": {
+        "level": 0,
+        "x": 5,
+        "y": 39
+      }
+    }
+  ],
+  "locked": [
+    {
+      "level": 0,
+      "from": [26, 18],
+      "to": [26, 19.5]
+    },
+    {
+      "level": 0,
+      "from": [30, 23],
+      "to": [31.5, 23]
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "destroy",
+      "name": {
+        "fr": "Enclouer le canon de réserve",
+        "en": "Spike the reserve gun"
+      },
+      "target": {
+        "level": 0,
+        "x": 39,
+        "y": 18,
+        "model": "field-gun"
+      },
+      "hidden": true
+    }
+  ],
+  "events": [
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 0
+      },
+      "warning": 30,
+      "message": {
+        "fr": "La flotte a changé d’heure : elle sera sous les canons avant que les tables servent. Faites sauter la pièce de réserve.",
+        "en": "The fleet has moved its timing: it will be under the guns before the tables are of use. Blow up the reserve gun."
+      },
+      "effects": [
+        {
+          "kind": "objective",
+          "objective": 4
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 4
+      },
+      "warning": 30,
+      "message": {
+        "fr": "La détonation a réveillé la caserne. La falaise ouest n’est plus sûre : le canot vous reprend au pied du sentier, au sud-ouest.",
+        "en": "The blast has woken the barracks. The western cliff is no longer safe: the dinghy will pick you up at the foot of the path, to the south-west."
+      },
+      "effects": [
+        {
+          "kind": "extraction",
+          "level": 0,
+          "shape": {
+            "x": 1,
+            "y": 33,
+            "width": 7,
+            "height": 6
+          }
+        }
+      ]
+    }
+  ]
+}

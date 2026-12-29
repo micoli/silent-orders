@@ -1,0 +1,122 @@
+{
+  "base": "hong-kong-peak",
+  "briefing": {
+    "fr": "Hong Kong, 1943. L’observatoire guide les bombardiers et ses archives sont sous clé. Le technicien ouvre, l’infiltré emporte les registres, le sapeur fait taire l’antenne. Restez sur la fréquence.",
+    "en": "Hong Kong, 1943. The observatory guides the bombers and its records are under lock. The technician opens, the infiltrator carries off the records, the sapper silences the antenna. Stay on frequency."
+  },
+  "par": 330,
+  "team": [
+    {
+      "specialist": "infiltrator",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 33.5
+      }
+    },
+    {
+      "specialist": "sapper",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 35
+      }
+    },
+    {
+      "specialist": "technician",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 31.5
+      }
+    }
+  ],
+  "locked": [
+    {
+      "level": 0,
+      "from": [24, 11],
+      "to": [24, 12.5]
+    },
+    {
+      "level": 0,
+      "from": [19, 15],
+      "to": [20.5, 15]
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": {
+        "fr": "Prendre le chiffre de l’officier météo",
+        "en": "Take the weather officer’s cipher"
+      },
+      "item": "codebook",
+      "at": {
+        "level": 0,
+        "x": 38,
+        "y": 11.5
+      },
+      "hidden": true
+    }
+  ],
+  "events": [
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 0
+      },
+      "warning": 30,
+      "message": {
+        "fr": "L’antenne est muette, mais l’officier météo émettra depuis Kowloon. Son chiffre est dans le pavillon, à l’est.",
+        "en": "The antenna is silent, but the weather officer will transmit from Kowloon. His cipher is in the lodge, to the east."
+      },
+      "effects": [
+        {
+          "kind": "objective",
+          "objective": 3
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 3
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Le funiculaire monte avec une section entière. La jonque vous prendra par le versant sud-est.",
+        "en": "The funicular is bringing up a whole section. The junk will pick you up from the south-east slope."
+      },
+      "effects": [
+        {
+          "kind": "extraction",
+          "level": 0,
+          "shape": {
+            "x": 40,
+            "y": 30,
+            "width": 4.5,
+            "height": 4.5
+          }
+        },
+        {
+          "kind": "relief",
+          "guard": 1,
+          "patrol": [
+            {
+              "level": 0,
+              "x": 34,
+              "y": 23,
+              "wait": 3
+            },
+            {
+              "level": 0,
+              "x": 43,
+              "y": 22.5,
+              "wait": 3
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

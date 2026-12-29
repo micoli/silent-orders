@@ -13,11 +13,36 @@ They write missions from definitions, play them with the simulated player of [AD
 | `npm run missions:review -- bank`      | Without playing: guards, vehicles, cameras and drones that watch nothing of use, objectives nobody watches, closed rooms, and what looks like other missions                                                |
 | `npm run missions:rank`                | Sets ranks and fast times from `stats.json`, and writes the table of `docs/playtest.md`                                                                                                                     |
 
+`missions:make` works on the missions it is given at once, on the same workers. When a quick game is lost, the other is stopped and the mission is tuned, unless `--no-tune`. While tuning, a change that `missions:check` rules out is only played when none of the others wins.
+
 Without a name, `missions:build`, `playtest` and `missions:review` take every mission: hours for `playtest`. The long missions take minutes a game.
 
-For a new mission: write its definition, `make --fast` until it wins, make, rank, then `npm test`. While writing, `npx vitest run src/playtest/proof -t bank` proves one mission alone. The skill `new-mission` does it from an idea. Building again overwrites what the editor changed in a mission. The first twenty missions and the training yard have no definition: they are only edited by hand, or in the editor.
+For a new mission: write its definition, `make --fast` until it wins, make, rank, then `npm test`. While writing, `npx vitest run src/playtest/proof -t bank` proves one mission alone. The skill `new-mission` does it from an idea. Building again refuses a mission changed by hand, in the editor or not, since its last build ([built.json](built.json) keeps its fingerprint): put the changes in the definition, or overwrite them with `npm run missions:build -- --force bank`. The first twenty missions and the training yard have no definition: they are only edited by hand, or in the editor.
 
 A training ground, such as `practice-quarry`, has `"order": 0` in [stats.json](stats.json): `missions:rank` gives it rank 0, keeps its `par`, and counts the other missions from 1. Set both by hand before the first ranking. Its demonstration is written by hand in [src/game/lessons](../../src/game/lessons), with each order at the step of the world it is given, and listed in [lesson.ts](../../src/game/lesson.ts).
+
+## On GitHub
+
+The [Missions workflow](../../.github/workflows/missions.yml) runs `make`, `playtest` or `tune` on GitHub, one job a mission, all at once. It reads what is pushed on the branch, and commits nothing. GitHub only starts it once the workflow file is on `main`.
+
+```sh
+gh workflow run missions.yml --ref my-branch -f command=make -f missions="bank museum"
+gh workflow run missions.yml --ref my-branch -f command=playtest -f missions=all
+gh run list --workflow=missions.yml
+gh run watch <run-id>
+```
+
+Each job leaves an artifact, even when the mission is lost: a patch of the files it changed, and `.playtest`. A job stops after 5 h 30. Download them out of the repository, then apply the patches one after the other, from its root, with nothing uncommitted in the files they change:
+
+```sh
+gh run download <run-id> --dir /tmp/missions-run
+for patch in $(find /tmp/missions-run -name '*.patch' | sort); do git apply --3way --allow-empty "$patch" || break; done
+mkdir -p .playtest && find /tmp/missions-run -path '*/.playtest/*.json' -exec cp {} .playtest/ \;
+```
+
+`--3way` stages what it applies, and merges the changes that the missions make to [stats.json](stats.json). It leaves a conflict there for two missions that had no stats yet, as both are added at its end: keep both entries, then `git add` the file and apply the patches that are left. Two runs of the same mission can conflict too: apply only one of them. Then `npm run missions:rank` and `npm test`.
+
+A game gives up after a time of computing: on a runner slower than your computer, one that wins here may be lost there.
 
 ## When a mission is lost
 
@@ -97,6 +122,17 @@ What the first missions of the era taught:
 - Refills written in the walkthrough, one before each long trip out, say more clearly than the player's own what the mission intends.
 - A way that needs a hologram or a pulse is shown by a test of `src/playtest`, as [greenhouse.test.ts](../../src/playtest/greenhouse.test.ts) does.
 - A game has 300 s of computing, 200 when tuning, and is then lost as `out of time`: large maps take longer to search.
+
+## Wards
+
+```json
+"wards": [{ "name": { "fr": "Ambassadeur", "en": "Ambassador" }, "look": "ambassador", "voice": "man", "tied": true, "members": [{ "level": 0, "x": 20, "y": 6 }] }],
+"objectives": [{ "kind": "escort", "name": { "fr": "Escorter l'ambassadeur", "en": "Escort the ambassador" }, "group": 0, "level": 0, "shape": { "x": 2, "y": 14, "width": 6, "height": 6 } }]
+```
+
+- `look` is `ambassador`, `banker` or `captive`. `minimum` on the objective lets some of a group be lost.
+- In a walkthrough, `{ "who": "spy", "escort": 0 }` takes in charge the group of objective 0, and `{ "who": "spy", "wait": true }` leaves whoever follows where they are. A `go` step ends once the wards have caught up.
+- The simulated player asks every spot to stay safe for as long as the file takes to pass: keep cover long enough for the whole group, and groups small.
 
 ## Drafts
 

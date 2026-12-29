@@ -1,0 +1,125 @@
+{
+  "base": "arctic-station",
+  "briefing": {
+    "fr": "Nouvelle-Zemble, 1962. La salle radar est désormais sous clé. L’infiltré met un garde à terre, l’espionne enfile sa capote, le technicien ouvre, le sapeur aveugle le radar. Écoutez la fréquence.",
+    "en": "Novaya Zemlya, 1962. The radar room is locked now. The infiltrator floors a guard, the spy borrows his greatcoat, the technician opens, the sapper blinds the radar. Listen to the frequency."
+  },
+  "par": 450,
+  "team": [
+    {
+      "specialist": "infiltrator",
+      "start": {
+        "level": 0,
+        "x": 4,
+        "y": 4
+      }
+    },
+    {
+      "specialist": "sapper",
+      "start": {
+        "level": 0,
+        "x": 5.5,
+        "y": 3
+      }
+    },
+    {
+      "specialist": "spy",
+      "start": {
+        "level": 0,
+        "x": 3,
+        "y": 6
+      }
+    },
+    {
+      "specialist": "technician",
+      "start": {
+        "level": 0,
+        "x": 3,
+        "y": 4.5
+      }
+    }
+  ],
+  "locked": [
+    {
+      "level": 0,
+      "from": [40, 19],
+      "to": [41.5, 19]
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": {
+        "fr": "Prendre le carnet de codes du radio",
+        "en": "Take the radio operator’s code book"
+      },
+      "item": "codebook",
+      "at": {
+        "level": 0,
+        "x": 30,
+        "y": 25
+      },
+      "hidden": true
+    }
+  ],
+  "events": [
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 0
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Vos bandes sont chiffrées. Le carnet du radio est au dortoir : sans lui, elles ne valent rien.",
+        "en": "Your recordings are enciphered. The radio operator’s book is in the dormitory: without it they are worthless."
+      },
+      "effects": [
+        {
+          "kind": "objective",
+          "objective": 3
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 3
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Le brise-glace est pris dans la banquise à l’est. Un traîneau vous attend au sud-ouest.",
+        "en": "The icebreaker is stuck in the pack ice to the east. A sledge is waiting to the south-west."
+      },
+      "effects": [
+        {
+          "kind": "extraction",
+          "level": 0,
+          "shape": {
+            "x": 1,
+            "y": 31,
+            "width": 5,
+            "height": 4.5
+          }
+        },
+        {
+          "kind": "relief",
+          "guard": 3,
+          "patrol": [
+            {
+              "level": 0,
+              "x": 37,
+              "y": 32,
+              "wait": 3
+            },
+            {
+              "level": 0,
+              "x": 23,
+              "y": 32,
+              "wait": 3
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

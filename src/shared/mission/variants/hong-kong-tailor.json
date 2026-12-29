@@ -1,0 +1,117 @@
+{
+  "base": "hong-kong-tailor",
+  "briefing": {
+    "fr": "Hong Kong, 1972. Le tailleur coud les messages dans les doublures, à l’étage. L’infiltré monte, l’espionne essaie les costumes, la technicienne s’occupe des boutiques fermées. Gardez la ligne.",
+    "en": "Hong Kong, 1972. The tailor sews messages into linings, upstairs. The infiltrator climbs, the spy tries the suits on, the technician sees to shut shops. Hold the line."
+  },
+  "par": 390,
+  "team": [
+    {
+      "specialist": "infiltrator",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 26
+      }
+    },
+    {
+      "specialist": "spy",
+      "start": {
+        "level": 0,
+        "x": 3,
+        "y": 27.5
+      }
+    },
+    {
+      "specialist": "technician",
+      "start": {
+        "level": 0,
+        "x": 5,
+        "y": 27.5
+      }
+    }
+  ],
+  "locked": [
+    {
+      "level": 0,
+      "from": [22, 16],
+      "to": [23.5, 16]
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": {
+        "fr": "Photographier le carnet du bijoutier",
+        "en": "Photograph the jeweller’s order book"
+      },
+      "item": "documents",
+      "at": {
+        "level": 0,
+        "x": 22,
+        "y": 11
+      },
+      "hidden": true
+    }
+  ],
+  "events": [
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 0
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Le film n’a qu’une moitié des noms. L’autre est dans le carnet de commandes du bijoutier, rideau baissé.",
+        "en": "The film holds only half the names. The other half is in the jeweller’s order book, behind a shut door."
+      },
+      "effects": [
+        {
+          "kind": "objective",
+          "objective": 2
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 2
+      },
+      "warning": 30,
+      "message": {
+        "fr": "La police royale ferme Nathan Road au nord-est. Sortez par le nord-ouest.",
+        "en": "The Royal Police is closing Nathan Road to the north-east. Leave by the north-west."
+      },
+      "effects": [
+        {
+          "kind": "extraction",
+          "level": 0,
+          "shape": {
+            "x": 1,
+            "y": 1,
+            "width": 4,
+            "height": 4
+          }
+        },
+        {
+          "kind": "relief",
+          "guard": 1,
+          "patrol": [
+            {
+              "level": 0,
+              "x": 37,
+              "y": 6.5,
+              "wait": 3
+            },
+            {
+              "level": 0,
+              "x": 20,
+              "y": 6,
+              "wait": 3
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

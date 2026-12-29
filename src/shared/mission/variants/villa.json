@@ -1,0 +1,127 @@
+{
+  "base": "villa",
+  "briefing": {
+    "fr": "Côte ligure, 2024. Le collectionneur a fait poser une serrure sur son bureau. L’infiltré reprend le tableau, la technicienne fait taire les alarmes et ouvre, le sapeur surveille la retraite. Votre contact écoute la police.",
+    "en": "Ligurian coast, 2024. The collector has had a lock put on the study. The infiltrator takes the painting back, the technician silences the alarms and opens, the sapper covers the way out. Your contact is listening to the police."
+  },
+  "par": 360,
+  "team": [
+    {
+      "specialist": "infiltrator",
+      "start": {
+        "level": 0,
+        "x": 3,
+        "y": 31
+      }
+    },
+    {
+      "specialist": "sapper",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 29.5
+      }
+    },
+    {
+      "specialist": "technician",
+      "start": {
+        "level": 0,
+        "x": 4.5,
+        "y": 30
+      }
+    }
+  ],
+  "locked": [
+    {
+      "level": 2,
+      "from": [23, 12],
+      "to": [23, 13.5]
+    },
+    {
+      "level": 0,
+      "from": [17, 16],
+      "to": [19, 16]
+    },
+    {
+      "level": 0,
+      "from": [14, 18],
+      "to": [14, 20.5]
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "destroy",
+      "name": {
+        "fr": "Détruire l’établi du faussaire",
+        "en": "Destroy the forger’s workbench"
+      },
+      "target": {
+        "level": 0,
+        "x": 18,
+        "y": 19,
+        "model": "workbench"
+      },
+      "hidden": true
+    }
+  ],
+  "events": [
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 0
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Ce n’est pas tout : le collectionneur fait copier ses toiles volées pour les vendre deux fois. L’atelier du faussaire est dans le garage, fermé. Mettez l’établi hors d’usage.",
+        "en": "That is not all: the collector has the stolen canvases copied to sell them twice. The forger’s workshop is in the locked garage. Put the workbench out of use."
+      },
+      "effects": [
+        {
+          "kind": "objective",
+          "objective": 3
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 3
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Un voisin a vu de la lumière : la ronde remonte garder l’allée du nord. Repartez par la pinède, au nord-ouest.",
+        "en": "A neighbour has seen a light: the rounds are moving up to watch the north drive. Leave through the pine grove, north-west."
+      },
+      "effects": [
+        {
+          "kind": "extraction",
+          "level": 0,
+          "shape": {
+            "x": 1,
+            "y": 1,
+            "width": 4,
+            "height": 4
+          }
+        },
+        {
+          "kind": "relief",
+          "guard": 4,
+          "patrol": [
+            {
+              "level": 0,
+              "x": 30,
+              "y": 3,
+              "wait": 3
+            },
+            {
+              "level": 0,
+              "x": 12,
+              "y": 3,
+              "wait": 3
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

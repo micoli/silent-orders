@@ -1,0 +1,108 @@
+{
+  "base": "substation",
+  "briefing": {
+    "fr": "Nuit sur la zone industrielle. Deux transformateurs alimentent un quartier général qui n’existe sur aucune carte. Le sapeur les fait taire, l’infiltré fait tomber une tenue que l’espionne enfile. La suite viendra par radio. La technicienne fait taire l’alarme.",
+    "en": "Night over the industrial estate. Two transformers feed a headquarters that is on no map. The sapper silences them, the infiltrator frees an outfit that the spy puts on. The rest will come over the radio. The technician silences the alarm."
+  },
+  "par": 420,
+  "team": [
+    {
+      "specialist": "infiltrator",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 30.5
+      }
+    },
+    {
+      "specialist": "sapper",
+      "start": {
+        "level": 0,
+        "x": 3.5,
+        "y": 31
+      }
+    },
+    {
+      "specialist": "spy",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 28
+      }
+    },
+    {
+      "specialist": "technician",
+      "start": {
+        "level": 0,
+        "x": 1,
+        "y": 27
+      }
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": {
+        "fr": "Copier le plan de la ligne de secours",
+        "en": "Copy the plan of the backup line"
+      },
+      "item": "blueprints",
+      "at": {
+        "level": 0,
+        "x": 4,
+        "y": 31
+      },
+      "hidden": true
+    }
+  ],
+  "events": [
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 0
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Il y a une seconde ligne, enterrée. Son plan est resté dans un coffret au sud-ouest : copiez-le avant de partir.",
+        "en": "There is a second line, underground. Its plan was left in a box in the south-west: copy it before you leave."
+      },
+      "effects": [
+        {
+          "kind": "objective",
+          "objective": 3
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 3
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Une camionnette d’astreinte arrive à l’est : la ronde y retourne. Repartez comme prévu.",
+        "en": "A repair crew pulls up in the east: the patrol heads back there. Leave as planned."
+      },
+      "effects": [
+        {
+          "kind": "relief",
+          "guard": 5,
+          "patrol": [
+            {
+              "level": 0,
+              "x": 40.5,
+              "y": 25.5,
+              "wait": 3
+            },
+            {
+              "level": 0,
+              "x": 40.5,
+              "y": 8,
+              "wait": 3
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

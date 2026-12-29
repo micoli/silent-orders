@@ -1,0 +1,117 @@
+{
+  "base": "berbera",
+  "briefing": {
+    "fr": "Somalie, 1977. Les alliances changent cette semaine et le radar n’a pas encore choisi. Le sapeur choisit pour lui, l’infiltré fouille, le technicien ouvre. Gardez une oreille sur la radio.",
+    "en": "Somalia, 1977. Alliances change this week and the radar has not chosen yet. The sapper chooses for it, the infiltrator searches, the technician opens. Keep an ear on the radio."
+  },
+  "par": 330,
+  "team": [
+    {
+      "specialist": "infiltrator",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 2
+      }
+    },
+    {
+      "specialist": "sapper",
+      "start": {
+        "level": 0,
+        "x": 3.5,
+        "y": 1.5
+      }
+    },
+    {
+      "specialist": "technician",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 4
+      }
+    }
+  ],
+  "locked": [
+    {
+      "level": 0,
+      "from": [15, 14],
+      "to": [16.5, 14]
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": {
+        "fr": "Prendre la mallette du conseiller soviétique",
+        "en": "Take the Soviet adviser’s briefcase"
+      },
+      "item": "briefcase",
+      "at": {
+        "level": 0,
+        "x": 14,
+        "y": 10
+      },
+      "hidden": true
+    }
+  ],
+  "events": [
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 0
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Le conseiller soviétique fait ses valises ce soir. Sa mallette, au logement de l’ouest, dit qui sera armé demain.",
+        "en": "The Soviet adviser packs tonight. His briefcase, in the western quarters, says who gets armed tomorrow."
+      },
+      "effects": [
+        {
+          "kind": "objective",
+          "objective": 3
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 3
+      },
+      "warning": 30,
+      "message": {
+        "fr": "L’avion d’évacuation est détourné. Un camion de chameliers vous prendra à l’ouest, sous la route.",
+        "en": "The evacuation plane has been diverted. A camel drovers’ truck will collect you to the west, below the road."
+      },
+      "effects": [
+        {
+          "kind": "extraction",
+          "level": 0,
+          "shape": {
+            "x": 1,
+            "y": 22.5,
+            "width": 5,
+            "height": 4
+          }
+        },
+        {
+          "kind": "relief",
+          "guard": 3,
+          "patrol": [
+            {
+              "level": 0,
+              "x": 45,
+              "y": 26.5,
+              "wait": 3
+            },
+            {
+              "level": 0,
+              "x": 45,
+              "y": 22,
+              "wait": 3
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

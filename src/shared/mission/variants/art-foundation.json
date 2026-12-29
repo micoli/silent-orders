@@ -1,0 +1,92 @@
+{
+  "base": "art-foundation",
+  "briefing": {
+    "fr": "Genève, 2022. Une milliardaire expose des tableaux pillés sous l’étiquette « provenance inconnue ». La tireuse ouvre le chemin, l’infiltré écarte un vigile, le technicien fait sauter les verrous. Reprenez la toile, l’esquisse et la facture.",
+    "en": "Geneva, 2022. A billionaire shows looted paintings labelled “provenance unknown”. The marksman clears the way, the infiltrator removes a guard, the technician beats the locks. Take back the canvas, the sketch and the invoice."
+  },
+  "par": 570,
+  "locked": [
+    {
+      "level": 0,
+      "from": [38, 24],
+      "to": [38, 25.5]
+    },
+    {
+      "level": 0,
+      "from": [40, 21],
+      "to": [41.5, 21]
+    },
+    {
+      "level": 0,
+      "from": [48, 23],
+      "to": [48, 24.5]
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": {
+        "fr": "Prendre le carnet des héritiers",
+        "en": "Take the register of heirs"
+      },
+      "item": "codebook",
+      "at": {
+        "level": 0,
+        "x": 45,
+        "y": 26
+      },
+      "hidden": true
+    }
+  ],
+  "events": [
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 0
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Au dos de la toile, un nom effacé. La conservatrice garde la liste des familles spoliées dans son bureau, sous clé. Elles l’attendent depuis quatre-vingts ans.",
+        "en": "On the back of the canvas, a scratched-out name. The curator locks away the list of robbed families in her office. They have waited eighty years for it."
+      },
+      "effects": [
+        {
+          "kind": "objective",
+          "objective": 4
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 4
+      },
+      "warning": 30,
+      "message": {
+        "fr": "La sécurité privée arrive par le nord-est et la pelouse ouest est éclairée. La camionnette de livraison vous attend au sud-ouest, près de la route.",
+        "en": "Private security is coming from the north-east and the west lawn is lit. The delivery van is waiting to the south-west, by the road."
+      },
+      "effects": [
+        {
+          "kind": "extraction",
+          "level": 0,
+          "shape": {
+            "x": 1.5,
+            "y": 39,
+            "width": 6,
+            "height": 5
+          }
+        },
+        {
+          "kind": "reinforcements",
+          "count": 2,
+          "focus": {
+            "level": 0,
+            "x": 30,
+            "y": 24
+          }
+        }
+      ]
+    }
+  ]
+}

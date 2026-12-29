@@ -5,6 +5,7 @@ import type { PlanChange } from '../shared/world/planChange'
 import type { SaveOutline } from '../shared/world/saveTree'
 import type { Specialist } from '../shared/world/specialist'
 import type { Vehicle } from '../shared/world/vehicle'
+import type { Ward } from '../shared/world/ward'
 import type { World } from '../shared/world/world'
 
 export type Request =
@@ -16,6 +17,7 @@ export type Request =
   | { do: 'remove'; save: number }
 
 export interface Bodies {
+  wards: Map<number, Ward>
   specialists: Specialist[]
   guards: Map<number, Guard>
   vehicles: Vehicle[]
@@ -43,7 +45,8 @@ export interface Driver {
   abandon?: () => void
 }
 
-export const bodiesOf = ({ specialists, guards, vehicles }: World): Bodies => ({
+export const bodiesOf = ({ specialists, guards, vehicles, wards }: World): Bodies => ({
+  wards: new Map(wards.map((ward) => [ward.id, { ...ward }])),
   specialists: specialists.map((who) => ({ ...who })),
   guards: new Map(guards.map((guard) => [guard.id, { ...guard }])),
   vehicles: vehicles.map((each) => ({ ...each })),

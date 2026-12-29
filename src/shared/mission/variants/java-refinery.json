@@ -1,0 +1,108 @@
+{
+  "base": "java-refinery",
+  "briefing": {
+    "fr": "Java, 1943. Le pétrole de l’île nourrit une flotte entière. Le sapeur fait sauter la cuve et le derrick, l’infiltré veille, la technicienne ouvre ce qui résiste. Radio ouverte.",
+    "en": "Java, 1943. The oil of the island feeds a whole fleet. The sapper blows the tank and the derrick, the infiltrator watches, the technician opens what resists. Radio open."
+  },
+  "par": 480,
+  "team": [
+    {
+      "specialist": "infiltrator",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 32
+      }
+    },
+    {
+      "specialist": "sapper",
+      "start": {
+        "level": 0,
+        "x": 3.5,
+        "y": 32.5
+      }
+    },
+    {
+      "specialist": "technician",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 30
+      }
+    }
+  ],
+  "locked": [
+    {
+      "level": 0,
+      "from": [41, 21],
+      "to": [42.5, 21]
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": {
+        "fr": "Voler les formules du carburant d’aviation",
+        "en": "Steal the aviation fuel formulas"
+      },
+      "item": "documents",
+      "at": {
+        "level": 0,
+        "x": 43,
+        "y": 24
+      },
+      "hidden": true
+    }
+  ],
+  "events": [
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 0
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Le chimiste néerlandais parle : ses formules d’essence d’avion sont restées au laboratoire, sous clé. Ne les leur laissez pas.",
+        "en": "The Dutch chemist has talked: his aviation fuel formulas are still in the laboratory, under lock. Do not leave them."
+      },
+      "effects": [
+        {
+          "kind": "objective",
+          "objective": 3
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 3
+      },
+      "warning": 30,
+      "message": {
+        "fr": "La colonne d’incendie arrive de Surabaya par l’est. Sortez par le nord-ouest.",
+        "en": "The fire column from Surabaya is coming in from the east. Leave by the north-west."
+      },
+      "effects": [
+        {
+          "kind": "extraction",
+          "level": 0,
+          "shape": {
+            "x": 1,
+            "y": 1.5,
+            "width": 4.5,
+            "height": 5
+          }
+        },
+        {
+          "kind": "reinforcements",
+          "count": 2,
+          "focus": {
+            "level": 0,
+            "x": 35,
+            "y": 18
+          }
+        }
+      ]
+    }
+  ]
+}

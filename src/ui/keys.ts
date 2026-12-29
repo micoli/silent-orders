@@ -1,6 +1,7 @@
 import type { Ability } from '../shared/world/commands'
 
 export const CRAWL_KEY = 'c'
+export const WAIT_KEY = ','
 export const ABILITY_KEYS: Record<Ability, string> = {
   knife: 'k',
   stun: 't',
@@ -30,4 +31,5 @@ export const ABILITY_KEYS: Record<Ability, string> = {
   pulse: 's',
   hologram: 'z',
   hack: 'o',
+  escort: '.',
 }

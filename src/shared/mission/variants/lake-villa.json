@@ -1,0 +1,111 @@
+{
+  "base": "lake-villa",
+  "briefing": {
+    "fr": "Lac de Côme, 1961. Le banquier s’est enfermé sur son île, et seul un plongeur y aborde. Le tireur le couvre depuis la rive, le sapeur attend ses ordres. Restez à l’écoute de la radio.",
+    "en": "Lake Como, 1961. The banker has shut himself on his island, and only a diver can land there. The marksman covers from the shore, the sapper waits for orders. Stay by the radio."
+  },
+  "par": 480,
+  "team": [
+    {
+      "specialist": "diver",
+      "start": {
+        "level": 0,
+        "x": 3,
+        "y": 25
+      }
+    },
+    {
+      "specialist": "marksman",
+      "start": {
+        "level": 0,
+        "x": 3,
+        "y": 27.5
+      }
+    },
+    {
+      "specialist": "sapper",
+      "start": {
+        "level": 0,
+        "x": 5,
+        "y": 27
+      }
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "destroy",
+      "name": {
+        "fr": "Détruire la réserve de la vedette",
+        "en": "Destroy the launch’s fuel store"
+      },
+      "target": {
+        "level": 0,
+        "x": 43,
+        "y": 14,
+        "model": "metal-shelf"
+      },
+      "item": "blueprints",
+      "hidden": true
+    }
+  ],
+  "events": [
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 0
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Le banquier attend une vedette. Sa réserve de carburant est sur la rive est : faites-la sauter avant qu’elle accoste.",
+        "en": "The banker is expecting a launch. Its fuel store is on the east shore: blow it up before the launch lands."
+      },
+      "effects": [
+        {
+          "kind": "objective",
+          "objective": 2
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 2
+      },
+      "warning": 30,
+      "message": {
+        "fr": "La vedette a débarqué ses hommes, la rive nord-ouest est tenue. Repartez par la rive sud-ouest.",
+        "en": "The launch has landed its men, the north-west shore is held. Leave by the south-west shore."
+      },
+      "effects": [
+        {
+          "kind": "extraction",
+          "level": 0,
+          "shape": {
+            "x": 1.5,
+            "y": 24,
+            "width": 4,
+            "height": 4
+          }
+        },
+        {
+          "kind": "relief",
+          "guard": 3,
+          "patrol": [
+            {
+              "level": 0,
+              "x": 5,
+              "y": 5,
+              "wait": 4
+            },
+            {
+              "level": 0,
+              "x": 5,
+              "y": 15,
+              "wait": 4
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

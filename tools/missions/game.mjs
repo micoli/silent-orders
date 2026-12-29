@@ -18,6 +18,8 @@ export const DRAFT_SOLUTIONS = join(REPO, 'src/playtest/drafts/solutions')
 // What the last games of each mission taught, for whoever writes it. Not committed.
 export const REPORTS = join(REPO, '.playtest')
 export const STATS = join(import.meta.dirname, 'stats.json')
+// What each mission was when last built, to tell the ones changed by hand since.
+export const BUILT = join(import.meta.dirname, 'built.json')
 
 const MODULES = ['mission/compile', 'mission/check', 'mission/schema', 'mission/format', 'mission/catalog', 'mission/variant'].map(
   (name) => `/src/shared/${name}.ts`,

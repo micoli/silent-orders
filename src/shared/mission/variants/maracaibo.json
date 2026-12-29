@@ -1,0 +1,122 @@
+{
+  "base": "maracaibo",
+  "briefing": {
+    "fr": "Maracaibo, 1963. Le contrat des incendiaires est chez leur chef. L’infiltré le prend, la technicienne tient les serrures, le sapeur garde ses charges : le lac pourrait en réclamer. Écoutez la radio.",
+    "en": "Maracaibo, 1963. The arsonists’ contract is in their boss’s cabin. The infiltrator takes it, the technician minds the locks, the sapper holds the charges: the lake may call for them. Listen to the radio."
+  },
+  "par": 480,
+  "team": [
+    {
+      "specialist": "infiltrator",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 29.5
+      }
+    },
+    {
+      "specialist": "sapper",
+      "start": {
+        "level": 0,
+        "x": 3.5,
+        "y": 30
+      }
+    },
+    {
+      "specialist": "technician",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 27.5
+      }
+    }
+  ],
+  "locked": [
+    {
+      "level": 0,
+      "from": [15, 18],
+      "to": [17, 18]
+    },
+    {
+      "level": 0,
+      "from": [20, 14],
+      "to": [20, 15.5]
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "destroy",
+      "name": {
+        "fr": "Détruire le groupe de mise à feu",
+        "en": "Destroy the ignition rig"
+      },
+      "target": {
+        "level": 0,
+        "x": 17,
+        "y": 14,
+        "model": "generator"
+      },
+      "hidden": true
+    }
+  ],
+  "events": [
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 0
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Le contrat donne une date : ce soir. Leur matériel de mise à feu est enfermé dans la station de pompage. Faites-le sauter avant qu’il ne serve.",
+        "en": "The contract gives a date: tonight. Their ignition rig is locked in the pump house. Blow it up before it is used."
+      },
+      "effects": [
+        {
+          "kind": "objective",
+          "objective": 3
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 3
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Deux barques accostent au sud-est avec des hommes de la compagnie. Repartez par le sud-ouest, à travers les roseaux.",
+        "en": "Two boats are landing company men to the south-east. Leave by the south-west, through the reeds."
+      },
+      "effects": [
+        {
+          "kind": "extraction",
+          "level": 0,
+          "shape": {
+            "x": 1,
+            "y": 26,
+            "width": 5,
+            "height": 5
+          }
+        },
+        {
+          "kind": "relief",
+          "guard": 4,
+          "patrol": [
+            {
+              "level": 0,
+              "x": 36.5,
+              "y": 12,
+              "wait": 3
+            },
+            {
+              "level": 0,
+              "x": 46,
+              "y": 21,
+              "wait": 3
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

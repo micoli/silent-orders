@@ -11,7 +11,7 @@ const LINES = ['walls', 'fences', 'doors', 'panels'] as const
 const ON_LEVEL = ['floors', 'surfaces', 'rooms', 'walls', 'fences', 'doors', 'furniture'] as const
 const SINGLES = ['extraction', 'reinforcements'] as const
 // From the last drawn, and first picked, to the first drawn.
-export const LISTS = ['guards', 'cameras', 'drones', 'vehicles', 'team', 'objectives', 'airStations', 'alarms', 'reinforcements', 'links', 'furniture', 'panels', 'doors', 'walls', 'fences', 'rooms', 'surfaces', 'extraction', 'restricted', 'floors'] as const // biome-ignore format: a list
+export const LISTS = ['guards', 'cameras', 'drones', 'vehicles', 'team', 'wards', 'objectives', 'airStations', 'alarms', 'reinforcements', 'links', 'furniture', 'panels', 'doors', 'walls', 'fences', 'rooms', 'surfaces', 'extraction', 'restricted', 'floors'] as const // biome-ignore format: a list
 
 export type ListName = (typeof LISTS)[number]
 
@@ -35,6 +35,7 @@ export const elementsOf = (json: MissionJson, level: number, list: ListName): El
   if (isOneOf(ON_LEVEL, list)) return json.levels[level]?.[list] ?? []
   if (list === 'extraction') return [json.extraction]
   if (list === 'reinforcements') return json.reinforcements ? [json.reinforcements] : []
+  if (list === 'wards') return json.wards ?? []
   return json[
     list as
       | 'guards'
@@ -71,6 +72,7 @@ export const isShown = (list: ListName, element: Element, level: number): boolea
   if (isOnLevel(list)) return true
   if (hasPatrol(list)) return element.patrol.some((stop: Stop) => stop.level === level)
   if (list === 'team') return element.start.level === level
+  if (list === 'wards') return element.members.some((member: Spot) => member.level === level)
   if (list === 'links') return element.from.level === level || element.to.level === level
   if (list === 'reinforcements') return element.entry.level === level
   if (list === 'objectives') return placeOf(element)?.level === level
@@ -105,7 +107,7 @@ const mapSpot = <T extends Spot>(spot: T, map: (point: Pair, part: number) => Pa
 const mapObjective = (objective: ObjectiveJson, map: (point: Pair, part: number) => Pair): ObjectiveJson => {
   if (objective.kind === 'take') return { ...objective, at: mapSpot(objective.at, map, 0) }
   if (objective.kind === 'destroy') return { ...objective, target: mapSpot(objective.target, map, 0) }
-  return objective.kind === 'reach' ? { ...objective, shape: mapShape(objective.shape, map) } : objective
+  return objective.kind === 'reach' || objective.kind === 'escort' ? { ...objective, shape: mapShape(objective.shape, map) } : objective
 }
 
 // Applies a change to every point of an element, or to the one named by `part`.
@@ -114,6 +116,7 @@ export const mapPoints = (list: ListName, element: Element, map: (point: Pair, p
   if (isOneOf(SHAPES, list)) return { ...element, ...shapeWith(list, mapShape(shapeOf(list, element), map)) }
   if (isOneOf(LINES, list)) return { ...element, from: map(element.from, 0), to: map(element.to, 1) }
   if (hasPatrol(list)) return { ...element, patrol: element.patrol.map((stop: Stop, i: number) => mapSpot(stop, map, i)) }
+  if (list === 'wards') return { ...element, members: element.members.map((member: Spot, i: number) => mapSpot(member, map, i)) }
   if (list === 'team') return { ...element, start: mapSpot(element.start, map, 0) }
   if (list === 'reinforcements') return { ...element, entry: mapSpot(element.entry, map, 0) }
   if (list === 'links') return { ...element, from: mapSpot(element.from, map, 0), to: mapSpot(element.to, map, 1) }

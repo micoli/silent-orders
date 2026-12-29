@@ -1,0 +1,127 @@
+{
+  "base": "freeport",
+  "briefing": {
+    "fr": "Genève, aujourd’hui. L’entrepôt est fermé de tous les côtés et la caméra ne cligne jamais des yeux. La technicienne ouvre, l’infiltré écarte le gardien, le sapeur couvre leurs traces. Restez à l’écoute de la radio.",
+    "en": "Geneva, today. The storeroom is locked on every side and the camera never blinks. The technician opens, the infiltrator removes the guard, the sapper covers their tracks. Stay by the radio."
+  },
+  "par": 540,
+  "team": [
+    {
+      "specialist": "technician",
+      "start": {
+        "level": 0,
+        "x": 3,
+        "y": 28
+      }
+    },
+    {
+      "specialist": "infiltrator",
+      "start": {
+        "level": 0,
+        "x": 5,
+        "y": 29.5
+      }
+    },
+    {
+      "specialist": "sapper",
+      "start": {
+        "level": 0,
+        "x": 7,
+        "y": 28
+      }
+    }
+  ],
+  "locked": [
+    {
+      "level": 0,
+      "from": [27.5, 15],
+      "to": [29, 15]
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "destroy",
+      "name": {
+        "fr": "Détruire le serveur des douanes",
+        "en": "Destroy the customs server"
+      },
+      "target": {
+        "level": 0,
+        "x": 8.5,
+        "y": 11,
+        "model": "servers"
+      },
+      "item": "film",
+      "hidden": true
+    }
+  ],
+  "events": [
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 0
+      },
+      "warning": 30,
+      "message": {
+        "fr": "L’acheteur est en avance. La vente est enregistrée sur le serveur des douanes, à l’ouest : détruisez-le.",
+        "en": "The buyer is early. The sale is recorded on the customs server, in the west: destroy it."
+      },
+      "effects": [
+        {
+          "kind": "objective",
+          "objective": 2
+        },
+        {
+          "kind": "relief",
+          "guard": 0,
+          "patrol": [
+            {
+              "level": 0,
+              "x": 40,
+              "y": 20,
+              "wait": 3
+            },
+            {
+              "level": 0,
+              "x": 30,
+              "y": 27,
+              "wait": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 2
+      },
+      "warning": 30,
+      "message": {
+        "fr": "L’acheteur arrive avec ses hommes par l’est. Sortez par le sud-ouest.",
+        "en": "The buyer is coming in from the east with his men. Leave by the south-west."
+      },
+      "effects": [
+        {
+          "kind": "extraction",
+          "level": 0,
+          "shape": {
+            "x": 1,
+            "y": 27,
+            "width": 6,
+            "height": 4
+          }
+        },
+        {
+          "kind": "reinforcements",
+          "count": 2,
+          "focus": {
+            "level": 0,
+            "x": 30,
+            "y": 18
+          }
+        }
+      ]
+    }
+  ]
+}

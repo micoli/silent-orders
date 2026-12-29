@@ -1,6 +1,6 @@
 import { distance, insideAny, type Point } from '../geometry/polygon'
 import { areFurther, distanceBetween, meetingAt } from '../geometry/segment'
-import { BODY_RADIUS, fits, isInVacuum, type Link, type Mission, NODE_STEP } from '../mission/compile'
+import { type Barrier, BODY_RADIUS, fits, isInVacuum, type Link, type Mission, NODE_STEP } from '../mission/compile'
 import type { Spot } from '../mission/schema'
 import { SWIM_SPEED, WALK_SPEED } from '../world/rules'
 import { Heap } from './heap'
@@ -37,9 +37,31 @@ const isOpen = (level: Mission['levels'][number], node: number, ways: Ways) =>
 const isFreeNode = ({ levels, columns, rows }: Mission, level: number, column: number, row: number, ways = ON_FOOT) =>
   column >= 0 && row >= 0 && column < columns && row < rows && !!levels[level] && isOpen(levels[level], row * columns + column, ways)
 
+// Side, in cells, of the squares by which barriers are sorted.
+const TILE = 4
+
+// The barriers of a level which may stop a walk, by the squares it spans. A level gets new barriers when they change.
+const sorted = new WeakMap<Barrier[], Map<number, Barrier[]>>()
+
+const inTheWay = (barriers: Barrier[], a: Point, b: Point): Barrier[] => {
+  const west = Math.floor(Math.min(a.x, b.x) / TILE)
+  const east = Math.floor(Math.max(a.x, b.x) / TILE)
+  const north = Math.floor(Math.min(a.y, b.y) / TILE)
+  const south = Math.floor(Math.max(a.y, b.y) / TILE)
+  const key = ((west * 64 + east) * 64 + north) * 64 + south
+  const areas = sorted.get(barriers) ?? new Map<number, Barrier[]>()
+  sorted.set(barriers, areas)
+  const known = areas.get(key)
+  if (known) return known
+  const [from, to] = [{ x: west * TILE, y: north * TILE }, { x: (east + 1) * TILE, y: (south + 1) * TILE }] // biome-ignore format: corners
+  const found = barriers.filter((barrier) => !areFurther(barrier, from, to, barrier.half + BODY_RADIUS))
+  areas.set(key, found)
+  return found
+}
+
 // Someone who swims goes straight on land or in the water, never from one to the other, since they go at different speeds.
 export const canWalkStraight = (mission: Mission, level: number, a: Point, b: Point, { swims } = ON_FOOT): boolean =>
-  mission.levels[level]!.barriers.every((barrier) => {
+  inTheWay(mission.levels[level]!.barriers, a, b).every((barrier) => {
     if (swims && barrier.kind === 'water') {
       const t = meetingAt({ a, b }, barrier)
       return t === null || t < 1e-6 || t > 1 - 1e-6

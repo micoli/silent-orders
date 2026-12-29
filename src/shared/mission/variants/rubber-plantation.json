@@ -1,0 +1,145 @@
+{
+  "base": "rubber-plantation",
+  "briefing": {
+    "fr": "Malaisie, 1943. Le contremaître enferme son registre, et les gardes surveillent les allées. L’infiltré fait tomber une tenue, l’espion la porte, le technicien ouvre. Restez à l’écoute de la radio.",
+    "en": "Malaya, 1943. The foreman locks away a ledger, and the guards watch the rows. The infiltrator frees an outfit, the spy wears it, the technician opens. Stay by the radio."
+  },
+  "par": 420,
+  "team": [
+    {
+      "specialist": "infiltrator",
+      "start": {
+        "level": 0,
+        "x": 1.5,
+        "y": 32
+      }
+    },
+    {
+      "specialist": "spy",
+      "start": {
+        "level": 0,
+        "x": 2.5,
+        "y": 32.5
+      }
+    },
+    {
+      "specialist": "technician",
+      "start": {
+        "level": 0,
+        "x": 1.5,
+        "y": 30
+      }
+    }
+  ],
+  "locked": [
+    {
+      "level": 0,
+      "from": [33, 14],
+      "to": [33, 15.5]
+    },
+    {
+      "level": 0,
+      "from": [28, 26],
+      "to": [30, 26]
+    },
+    {
+      "level": 0,
+      "from": [36, 18],
+      "to": [37.5, 18]
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": {
+        "fr": "Prendre les fréquences de l’émetteur",
+        "en": "Take the transmitter frequencies"
+      },
+      "item": "codebook",
+      "at": {
+        "level": 0,
+        "x": 29,
+        "y": 29
+      },
+      "hidden": true
+    }
+  ],
+  "events": [
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 0
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Le registre renvoie à un émetteur caché : ses fréquences sont dans le hangar de séchage, fermé à clé, au sud.",
+        "en": "The ledger points to a hidden transmitter: its frequencies are in the locked drying shed, to the south."
+      },
+      "effects": [
+        {
+          "kind": "objective",
+          "objective": 2
+        },
+        {
+          "kind": "relief",
+          "guard": 4,
+          "patrol": [
+            {
+              "level": 0,
+              "x": 30,
+              "y": 7,
+              "wait": 3
+            },
+            {
+              "level": 0,
+              "x": 40,
+              "y": 7,
+              "wait": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 2
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Le contremaître a posté ses hommes sur la piste. Repartez par le nord-ouest.",
+        "en": "The foreman has turned out his men by the airstrip. Leave by the north-west."
+      },
+      "effects": [
+        {
+          "kind": "extraction",
+          "level": 0,
+          "shape": {
+            "x": 1,
+            "y": 1,
+            "width": 4,
+            "height": 4
+          }
+        },
+        {
+          "kind": "relief",
+          "guard": 2,
+          "patrol": [
+            {
+              "level": 0,
+              "x": 36,
+              "y": 6.5,
+              "wait": 3
+            },
+            {
+              "level": 0,
+              "x": 43,
+              "y": 20,
+              "wait": 3
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "base": "casablanca",
+  "briefing": {
+    "fr": "Casablanca, 1943. La mallette dort toujours au premier, mais l’agent au piano n’y met pas tout. Prenez-la, et restez à l’écoute de la radio.",
+    "en": "Casablanca, 1943. The briefcase still sleeps upstairs, but the agent at the piano does not keep everything in it. Take it, and stay by the radio."
+  },
+  "par": 300,
+  "objectives": [
+    {
+      "kind": "take",
+      "name": {
+        "fr": "Prendre le carnet de contacts",
+        "en": "Take the contact book"
+      },
+      "item": "documents",
+      "at": {
+        "level": 1,
+        "x": 15.5,
+        "y": 9.5
+      },
+      "hidden": true
+    }
+  ],
+  "events": [
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 0
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Ici Londres. La mallette ne contient que des partitions. Le carnet de ses contacts est resté au salon, à l’étage.",
+        "en": "London calling. The briefcase holds nothing but sheet music. His contact book was left in the salon, upstairs."
+      },
+      "effects": [
+        {
+          "kind": "objective",
+          "objective": 2
+        }
+      ]
+    }
+  ]
+}

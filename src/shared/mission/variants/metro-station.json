@@ -1,0 +1,117 @@
+{
+  "base": "metro-station",
+  "briefing": {
+    "fr": "Après la dernière rame, les boutiques baissent leurs rideaux. L’infiltré reprend le portable à la consigne, la technicienne tient les serrures, l’espion peut jouer les agents de la régie. Écoutez bien le réseau.",
+    "en": "After the last train the shops pull their shutters down. The infiltrator recovers the laptop from the locker room, the technician minds the locks, the spy can play a transit officer. Listen to the network."
+  },
+  "par": 510,
+  "team": [
+    {
+      "specialist": "infiltrator",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 27
+      }
+    },
+    {
+      "specialist": "spy",
+      "start": {
+        "level": 0,
+        "x": 3.5,
+        "y": 28
+      }
+    },
+    {
+      "specialist": "technician",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 25
+      }
+    }
+  ],
+  "locked": [
+    {
+      "level": 0,
+      "from": [11, 19],
+      "to": [12.5, 19]
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": {
+        "fr": "Prendre la clé du portable",
+        "en": "Take the laptop’s key"
+      },
+      "item": "key",
+      "at": {
+        "level": 0,
+        "x": 9.5,
+        "y": 21.5
+      },
+      "hidden": true
+    }
+  ],
+  "events": [
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 0
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Le portable est chiffré. L’informaticien a laissé sa clé au kiosque, rideau baissé. Un uniforme n’y étonnera personne.",
+        "en": "The laptop is encrypted. The programmer left the key at the kiosk, shutter down. A uniform will surprise nobody there."
+      },
+      "effects": [
+        {
+          "kind": "objective",
+          "objective": 2
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 2
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Une des autres équipes descend par les portillons du nord. Remontez par la bouche du sud-est.",
+        "en": "One of the other crews is coming down through the north turnstiles. Surface by the south-east exit."
+      },
+      "effects": [
+        {
+          "kind": "extraction",
+          "level": 0,
+          "shape": {
+            "x": 47,
+            "y": 25,
+            "width": 4,
+            "height": 4
+          }
+        },
+        {
+          "kind": "relief",
+          "guard": 4,
+          "patrol": [
+            {
+              "level": 0,
+              "x": 15,
+              "y": 3.5,
+              "wait": 3
+            },
+            {
+              "level": 0,
+              "x": 36,
+              "y": 3.5,
+              "wait": 3
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

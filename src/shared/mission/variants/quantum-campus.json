@@ -1,0 +1,93 @@
+{
+  "base": "quantum-campus",
+  "briefing": {
+    "fr": "Delft, 2024. Au labo quantique, un sponsor efface les résultats qui le dérangent. La technicienne ouvre, l’infiltré monte chercher la clé, le sapeur coupe le refroidisseur.",
+    "en": "Delft, 2024. At the quantum lab, a sponsor wipes the results he dislikes. The technician opens, the infiltrator climbs for the key, the sapper shuts down the cooler."
+  },
+  "par": 450,
+  "team": [
+    {
+      "specialist": "infiltrator",
+      "start": {
+        "level": 0,
+        "x": 3,
+        "y": 43
+      }
+    },
+    {
+      "specialist": "technician",
+      "start": {
+        "level": 0,
+        "x": 5,
+        "y": 43
+      }
+    },
+    {
+      "specialist": "sapper",
+      "start": {
+        "level": 0,
+        "x": 3,
+        "y": 41
+      }
+    }
+  ],
+  "locked": [],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": {
+        "fr": "Prendre la sauvegarde du doyen",
+        "en": "Take the dean’s backup"
+      },
+      "item": "film",
+      "at": {
+        "level": 0,
+        "x": 8,
+        "y": 34
+      },
+      "hidden": true
+    }
+  ],
+  "events": [
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 2
+      },
+      "warning": 30,
+      "message": {
+        "fr": "La clé ne suffit pas : une sauvegarde des résultats effacés attend dans une sacoche, au sud-ouest. Prenez-la.",
+        "en": "The key is not enough: a backup of the wiped results is waiting in a bag to the south-west. Take it."
+      },
+      "effects": [
+        {
+          "kind": "objective",
+          "objective": 5
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 5
+      },
+      "warning": 30,
+      "message": {
+        "fr": "La sécurité du campus ferme l’allée du nord. Le taxi autonome vous attend un peu plus au sud.",
+        "en": "Campus security is closing the northern path. The driverless cab is waiting a little further south."
+      },
+      "effects": [
+        {
+          "kind": "extraction",
+          "level": 0,
+          "shape": {
+            "x": 2,
+            "y": 20,
+            "width": 6,
+            "height": 7
+          }
+        }
+      ]
+    }
+  ]
+}

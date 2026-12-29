@@ -1,0 +1,108 @@
+{
+  "base": "borneo-camp",
+  "briefing": {
+    "fr": "Bornéo, 1943. Les prisonniers attendent un signe, et le projecteur une panne. L’infiltré se montre, le sapeur coupe le courant, la technicienne sait les serrures. Gardez l’oreille sur le poste.",
+    "en": "Borneo, 1943. The prisoners are waiting for a sign, and the searchlight for a failure. The infiltrator shows up, the sapper cuts the power, the technician knows locks. Keep an ear on the set."
+  },
+  "par": 360,
+  "team": [
+    {
+      "specialist": "infiltrator",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 34
+      }
+    },
+    {
+      "specialist": "sapper",
+      "start": {
+        "level": 0,
+        "x": 3.5,
+        "y": 34.5
+      }
+    },
+    {
+      "specialist": "technician",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 32
+      }
+    }
+  ],
+  "locked": [
+    {
+      "level": 0,
+      "from": [31, 15],
+      "to": [32.5, 15]
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": {
+        "fr": "Emporter le registre des prisonniers",
+        "en": "Carry off the roll of prisoners"
+      },
+      "item": "documents",
+      "at": {
+        "level": 0,
+        "x": 34,
+        "y": 11
+      },
+      "hidden": true
+    }
+  ],
+  "events": [
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 1
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Un détenu a glissé un mot : le registre des noms est dans la baraque B, verrouillée. Sans lui, personne ne saura qui est vivant.",
+        "en": "A prisoner slipped us a note: the roll of names is in hut B, locked. Without it nobody will know who is alive."
+      },
+      "effects": [
+        {
+          "kind": "objective",
+          "objective": 3
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 3
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Des camions de la Kempeitai arrivent par le nord. Repliez-vous vers le sud-ouest, côté rivière.",
+        "en": "Kempeitai trucks are coming from the north. Fall back to the south-west, towards the river."
+      },
+      "effects": [
+        {
+          "kind": "extraction",
+          "level": 0,
+          "shape": {
+            "x": 1,
+            "y": 30.5,
+            "width": 4.5,
+            "height": 4
+          }
+        },
+        {
+          "kind": "reinforcements",
+          "count": 2,
+          "focus": {
+            "level": 0,
+            "x": 28,
+            "y": 18
+          }
+        }
+      ]
+    }
+  ]
+}

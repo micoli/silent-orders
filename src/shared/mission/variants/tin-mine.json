@@ -1,0 +1,127 @@
+{
+  "base": "tin-mine",
+  "briefing": {
+    "fr": "Potosí, 1967. La liste de la milice est sous clé dans son poste, avec une sentinelle devant. L’infiltré l’écarte, la technicienne ouvre, le sapeur garde la dynamite. Restez à l’écoute de la radio.",
+    "en": "Potosí, 1967. The militia’s list is locked in their post, with a sentry outside. The infiltrator removes him, the technician opens, the sapper keeps the dynamite. Stay by the radio."
+  },
+  "par": 420,
+  "team": [
+    {
+      "specialist": "infiltrator",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 31.5
+      }
+    },
+    {
+      "specialist": "sapper",
+      "start": {
+        "level": 0,
+        "x": 3.5,
+        "y": 32
+      }
+    },
+    {
+      "specialist": "technician",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 29.5
+      }
+    }
+  ],
+  "locked": [
+    {
+      "level": 0,
+      "from": [32, 19],
+      "to": [32, 20.5]
+    },
+    {
+      "level": 0,
+      "from": [35, 23],
+      "to": [36.5, 23]
+    },
+    {
+      "level": 0,
+      "from": [14, 19],
+      "to": [14, 20.5]
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "destroy",
+      "name": {
+        "fr": "Détruire les armes de la milice",
+        "en": "Destroy the militia’s weapons"
+      },
+      "target": {
+        "level": 0,
+        "x": 10,
+        "y": 19,
+        "model": "metal-shelf"
+      },
+      "hidden": true
+    }
+  ],
+  "events": [
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 0
+      },
+      "warning": 30,
+      "message": {
+        "fr": "La liste a un double : la milice s’arme pour cette nuit. Ses caisses sont dans la poudrière, à l’ouest. Détruisez-les.",
+        "en": "The list has a twin: the militia is arming for tonight. Their crates are in the powder store, to the west. Destroy them."
+      },
+      "effects": [
+        {
+          "kind": "objective",
+          "objective": 3
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 3
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Les mineurs signalent la milice sur la route de l’est. Repartez par le nord-ouest.",
+        "en": "The miners report the militia on the east road. Leave by the north-west."
+      },
+      "effects": [
+        {
+          "kind": "extraction",
+          "level": 0,
+          "shape": {
+            "x": 1,
+            "y": 1,
+            "width": 4,
+            "height": 4
+          }
+        },
+        {
+          "kind": "relief",
+          "guard": 3,
+          "patrol": [
+            {
+              "level": 0,
+              "x": 34,
+              "y": 26,
+              "wait": 3
+            },
+            {
+              "level": 0,
+              "x": 43,
+              "y": 26,
+              "wait": 3
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

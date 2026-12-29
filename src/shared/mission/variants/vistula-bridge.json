@@ -1,0 +1,92 @@
+{
+  "base": "vistula-bridge",
+  "briefing": {
+    "fr": "Pologne, 1943. Le carnet du chiffre est de l’autre côté du seul pont. Le tireur ouvre le pont, l’infiltré écarte une ronde, le sapeur garde ses charges. Restez à l’écoute de la radio.",
+    "en": "Poland, 1943. The codebook is across the only bridge. The marksman opens the bridge, the infiltrator takes down a patrol, the sapper keeps the charges ready. Stay by the radio."
+  },
+  "par": 420,
+  "team": [
+    {
+      "specialist": "marksman",
+      "start": {
+        "level": 0,
+        "x": 3,
+        "y": 20
+      }
+    },
+    {
+      "specialist": "infiltrator",
+      "start": {
+        "level": 0,
+        "x": 3,
+        "y": 23
+      }
+    },
+    {
+      "specialist": "sapper",
+      "start": {
+        "level": 0,
+        "x": 3,
+        "y": 17.5
+      }
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "destroy",
+      "name": {
+        "fr": "Détruire les munitions de la berge ouest",
+        "en": "Destroy the ammunition on the west bank"
+      },
+      "target": {
+        "level": 0,
+        "x": 8,
+        "y": 14,
+        "model": "crate-stack"
+      },
+      "hidden": true
+    }
+  ],
+  "events": [
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 0
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Ici Londres. Une colonne doit se ravitailler à l’aube sur la berge ouest. Faites sauter les munitions.",
+        "en": "London calling. A column is to resupply at dawn on the west bank. Blow up the ammunition."
+      },
+      "effects": [
+        {
+          "kind": "objective",
+          "objective": 2
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 2
+      },
+      "warning": 30,
+      "message": {
+        "fr": "L’explosion va les attirer. Rejoignez la barque, en aval au sud-ouest.",
+        "en": "The blast will draw them. Make for the boat, downstream in the south-west."
+      },
+      "effects": [
+        {
+          "kind": "extraction",
+          "level": 0,
+          "shape": {
+            "x": 1.5,
+            "y": 24,
+            "width": 4,
+            "height": 4
+          }
+        }
+      ]
+    }
+  ]
+}

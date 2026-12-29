@@ -1,0 +1,92 @@
+{
+  "base": "saigon-warehouse",
+  "briefing": {
+    "fr": "Cholon, 1943. Un trafiquant vend aux deux camps. L’infiltré fait tomber un uniforme, l’espionne le porte, le sapeur brûle le stock. Restez à l’écoute de la radio.",
+    "en": "Cholon, 1943. A dealer sells to both sides. The infiltrator frees a uniform, the spy wears it, the sapper burns the stock. Stay by the radio."
+  },
+  "par": 420,
+  "team": [
+    {
+      "specialist": "infiltrator",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 29.5
+      }
+    },
+    {
+      "specialist": "sapper",
+      "start": {
+        "level": 0,
+        "x": 3.5,
+        "y": 30
+      }
+    },
+    {
+      "specialist": "spy",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 27
+      }
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": {
+        "fr": "Saisir le second registre",
+        "en": "Seize the second ledger"
+      },
+      "item": "codebook",
+      "at": {
+        "level": 0,
+        "x": 8,
+        "y": 28.5
+      },
+      "hidden": true
+    }
+  ],
+  "events": [
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 0
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Notre contact est formel : les noms vendus sont dans un second registre, caché au sud-ouest.",
+        "en": "Our contact is certain: the names he sold are in a second ledger, hidden in the south-west."
+      },
+      "effects": [
+        {
+          "kind": "objective",
+          "objective": 3
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 3
+      },
+      "warning": 30,
+      "message": {
+        "fr": "La police militaire boucle la route de l’est. Repartez par le sud-ouest.",
+        "en": "The military police are closing the east road. Leave by the south-west."
+      },
+      "effects": [
+        {
+          "kind": "extraction",
+          "level": 0,
+          "shape": {
+            "x": 0.5,
+            "y": 27,
+            "width": 5,
+            "height": 4.5
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "base": "checkpoint",
+  "briefing": {
+    "fr": "Berlin, 1961. La mallette du passeur est dans la douane. L’infiltré trouve un uniforme, l’espionne le porte, le sapeur les accompagne. Restez à l’écoute de la radio.",
+    "en": "Berlin, 1961. The courier’s briefcase is in the customs office. The infiltrator finds a uniform, the spy wears it, the sapper comes along. Stay by the radio."
+  },
+  "par": 420,
+  "team": [
+    {
+      "specialist": "infiltrator",
+      "start": {
+        "level": 0,
+        "x": 3,
+        "y": 24
+      }
+    },
+    {
+      "specialist": "spy",
+      "start": {
+        "level": 0,
+        "x": 4.5,
+        "y": 25
+      }
+    },
+    {
+      "specialist": "sapper",
+      "start": {
+        "level": 0,
+        "x": 3,
+        "y": 21.5
+      }
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "destroy",
+      "name": {
+        "fr": "Détruire les fiches du poste",
+        "en": "Destroy the checkpoint’s card file"
+      },
+      "target": {
+        "level": 0,
+        "x": 8,
+        "y": 17,
+        "model": "metal-shelf"
+      },
+      "hidden": true
+    }
+  ],
+  "events": [
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 0
+      },
+      "warning": 30,
+      "message": {
+        "fr": "La mallette est à nous, mais le poste a fiché le passeur. Les fiches ont été portées de ce côté du mur : détruisez-les.",
+        "en": "The briefcase is ours, but the post has a file on the courier. The cards were carried to this side of the wall: destroy them."
+      },
+      "effects": [
+        {
+          "kind": "objective",
+          "objective": 2
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 2
+      },
+      "warning": 30,
+      "message": {
+        "fr": "La barrière de l’est ferme. Repliez-vous d’où vous êtes venus, au sud-ouest.",
+        "en": "The eastern barrier is closing. Fall back the way you came, to the south-west."
+      },
+      "effects": [
+        {
+          "kind": "extraction",
+          "level": 0,
+          "shape": {
+            "x": 1.5,
+            "y": 22.5,
+            "width": 4,
+            "height": 4
+          }
+        }
+      ]
+    }
+  ]
+}

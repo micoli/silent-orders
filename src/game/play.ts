@@ -17,6 +17,7 @@ import { type Candidate, isProspect } from '../shared/world/orders'
 import { isAhead, isFinished, isStep, type Step, stepsOf } from '../shared/world/plan'
 import { isFull, lastNamed, type SaveOutline } from '../shared/world/saveTree'
 import type { Specialist, Uniform } from '../shared/world/specialist'
+import { isLedBy } from '../shared/world/ward'
 import type { Outcome, World } from '../shared/world/world'
 import type { Situation } from '../sound/catalog'
 import { Soundscape } from '../sound/soundscape'
@@ -42,7 +43,7 @@ const NOTICE_SECONDS = 2.5
 // Alone, time slows down while choosing a target.
 const AIM_PACE = 0.3
 // Shown only when there is someone or something to use them on.
-const OCCASIONAL: Ability[] = ['tie', 'gag', 'take', 'loot', 'heal', 'revive', 'drown', 'refill']
+const OCCASIONAL: Ability[] = ['tie', 'gag', 'take', 'loot', 'heal', 'revive', 'drown', 'refill', 'escort']
 
 // The pointer is not worked out at each frame, since it may look for a way.
 const POINTER_PERIOD = 0.1
@@ -118,6 +119,8 @@ export interface PlayState {
   // Whether what the player asks is kept for the plan.
   planning: boolean
   plan: PlanState
+  // Whether wards follow the selected specialist, or will by the step being prepared.
+  escorting: boolean
   // Whether the selected specialist carries a body, or will by the step being prepared.
   laden: boolean
   saves: SaveOutline
@@ -412,7 +415,7 @@ export class Play {
 
   retarget(): void {
     const step = this.chosenStep
-    if (!step || step.command.do === 'crawl' || step.command.do === 'drop') return
+    if (!step || step.command.do === 'crawl' || step.command.do === 'drop' || step.command.do === 'wait') return
     this.disarm()
     this.retargeting = true
     if ('target' in step.command) this.armed = step.command.do
@@ -521,6 +524,12 @@ export class Play {
   skip(): void {
     if (this.paused) this.resume()
     this.guide?.skip()
+  }
+
+  holdWards(): void {
+    if (this.paused || !this.driver.owns(this.current.kind)) return
+    this.perform({ do: 'wait' })
+    this.refresh()
   }
 
   dropBody(): void {
@@ -695,6 +704,11 @@ export class Play {
     if (marked) return this.chooseItem(marked.id)
     const mate = this.mateAt(at, SELECT_REACH[pointer])
     if (mate && !double && !this.retargeting) return this.select(mate.id)
+    const ward = !double && !this.retargeting && this.wardAt(at, SELECT_REACH[pointer])
+    if (ward) {
+      this.choose({ do: 'escort', target: ward.target })
+      return this.refresh()
+    }
     const spot = this.stage!.spotAt(at, this.viewed)
     if (!spot || this.current.condition !== 'up') return
     if (!this.driver.owns(this.current.kind)) {
@@ -755,6 +769,12 @@ export class Play {
     return this.closest(at, mates, Math.min(reach, REACH_IN_CELLS / this.stage!.unitsPerPixel))
   }
 
+  // A tap on a ward takes their group in charge.
+  private wardAt(at: Point, reach: number): Candidate | undefined {
+    if (this.grouped || !this.driver.owns(this.current.kind) || !this.canUse('escort')) return
+    return this.targetAt(at, 'escort', reach)
+  }
+
   private targetAt(at: Point, ability: Ability, reach: number): Candidate | undefined {
     const targets = this.candidatesFor(ability).map((body) => ({ body }))
     return this.closest(at, targets, reach)?.body
@@ -772,7 +792,7 @@ export class Play {
     if (this.onTapAside || !this.takesOrders) return 'default'
     if (this.armed !== null) return this.aimShape(at, this.armed)
     if (this.planning && !this.retargeting && this.stepAt(at, SELECT_REACH.mouse)) return 'pointer'
-    if (!this.retargeting && this.mateAt(at, SELECT_REACH.mouse)) return 'pointer'
+    if (!this.retargeting && (this.mateAt(at, SELECT_REACH.mouse) || this.wardAt(at, SELECT_REACH.mouse))) return 'pointer'
     return this.canWalkAt(at) ? 'default' : 'not-allowed'
   }
 
@@ -914,6 +934,7 @@ export class Play {
         world,
         specialists: world.specialists.map((who, i) => blend(before.specialists[i], who, t)),
         guards,
+        wards: world.wards.map((ward) => blend(before.wards.get(ward.id), ward, t)),
         vehicles: world.vehicles.map((vehicle, i) => blend(before.vehicles[i], vehicle, t)),
         coned: guards.filter((guard) => this.hasCone(guard)),
         targets: this.targets(),
@@ -1048,6 +1069,7 @@ export class Play {
       confirming: this.pending !== null && !!ABILITIES[this.pending.do].confirm,
       planning: this.planning,
       plan: this.describePlan(),
+      escorting: !this.grouped && (this.planning ? world.canPlan(own, 'wait', this.chosen) : isLedBy(world, own)),
       laden: !this.grouped && (this.planning ? world.isLadenAfter(own, this.chosen) : this.current.carrying !== null),
       saves: this.driver.saves,
       shared: this.driver.shared,

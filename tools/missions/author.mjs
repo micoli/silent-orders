@@ -146,6 +146,7 @@ const build = (m, definition, salt = 0, thin = 1) => {
     const spots = [
       ...team.map((t) => [t.start, 1]),
       ...alarms.map((a) => [a, 0.8]),
+      ...(d.wards ?? []).flatMap(({ members }) => members.map((a) => [a, 0.8])),
       ...(d.airStations ?? []).map((a) => [a, 0.8]),
       ...links.flatMap((k) => [
         [k.from, 1],

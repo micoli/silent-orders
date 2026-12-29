@@ -1,0 +1,122 @@
+{
+  "base": "himalaya",
+  "briefing": {
+    "fr": "Himalaya, 1965. La fiole de la sonde est enfermée dans la bergerie. L’infiltré la reprend, la technicienne ouvre, le sapeur a de quoi faire taire le col. Restez à l’écoute, par ce froid.",
+    "en": "Himalaya, 1965. The probe’s vial is locked in the sheepfold. The infiltrator takes it back, the technician opens, the sapper has what it takes to silence the pass. Stay tuned, in this cold."
+  },
+  "par": 390,
+  "team": [
+    {
+      "specialist": "infiltrator",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 31.5
+      }
+    },
+    {
+      "specialist": "sapper",
+      "start": {
+        "level": 0,
+        "x": 3.5,
+        "y": 32
+      }
+    },
+    {
+      "specialist": "technician",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 29
+      }
+    }
+  ],
+  "locked": [
+    {
+      "level": 0,
+      "from": [34, 21],
+      "to": [34, 22.5]
+    },
+    {
+      "level": 0,
+      "from": [37, 19],
+      "to": [38.5, 19]
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "destroy",
+      "name": {
+        "fr": "Détruire le relais de la sonde",
+        "en": "Destroy the probe’s relay"
+      },
+      "target": {
+        "level": 0,
+        "x": 8,
+        "y": 21,
+        "model": "radio"
+      },
+      "hidden": true
+    }
+  ],
+  "events": [
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 0
+      },
+      "warning": 30,
+      "message": {
+        "fr": "La fiole est à nous, mais le relais de la sonde émet encore au sud-ouest. Il ne doit rien rester à analyser.",
+        "en": "The vial is ours, but the probe’s relay is still transmitting to the south-west. Nothing must be left to study."
+      },
+      "effects": [
+        {
+          "kind": "objective",
+          "objective": 3
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 3
+      },
+      "warning": 30,
+      "message": {
+        "fr": "La neige ferme le col du nord-est. Redescendez par la vallée du nord-ouest.",
+        "en": "Snow is closing the north-east pass. Go down by the north-west valley."
+      },
+      "effects": [
+        {
+          "kind": "extraction",
+          "level": 0,
+          "shape": {
+            "x": 1,
+            "y": 1,
+            "width": 4.5,
+            "height": 4.5
+          }
+        },
+        {
+          "kind": "relief",
+          "guard": 2,
+          "patrol": [
+            {
+              "level": 0,
+              "x": 14,
+              "y": 11.5,
+              "wait": 3
+            },
+            {
+              "level": 0,
+              "x": 14,
+              "y": 26,
+              "wait": 3
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

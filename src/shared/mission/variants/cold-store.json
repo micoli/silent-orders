@@ -1,0 +1,127 @@
+{
+  "base": "cold-store",
+  "briefing": {
+    "fr": "Des vaccins détournés dorment dans une chambre froide verrouillée. La technicienne l’ouvre, l’infiltré les reprend, le sapeur garde de quoi arrêter le trafic. Écoutez la radio.",
+    "en": "Stolen vaccines sit in a locked cold room. The technician opens it, the infiltrator takes them back, the sapper carries what it takes to stop the trade. Listen to the radio."
+  },
+  "par": 420,
+  "team": [
+    {
+      "specialist": "infiltrator",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 30
+      }
+    },
+    {
+      "specialist": "technician",
+      "start": {
+        "level": 0,
+        "x": 3.5,
+        "y": 30.5
+      }
+    },
+    {
+      "specialist": "sapper",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 28
+      }
+    }
+  ],
+  "locked": [
+    {
+      "level": 0,
+      "from": [21, 10],
+      "to": [21, 12]
+    },
+    {
+      "level": 0,
+      "from": [31, 10],
+      "to": [31, 11.5]
+    },
+    {
+      "level": 0,
+      "from": [25, 15],
+      "to": [27, 15]
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "destroy",
+      "name": {
+        "fr": "Saboter le camion frigorifique",
+        "en": "Disable the refrigerated van"
+      },
+      "target": {
+        "level": 0,
+        "x": 40.5,
+        "y": 22,
+        "model": "van"
+      },
+      "hidden": true
+    }
+  ],
+  "events": [
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 0
+      },
+      "warning": 30,
+      "message": {
+        "fr": "L’inspectrice a suivi les factures : un second lot est déjà chargé dans la camionnette, à l’est. Elle ne doit pas partir.",
+        "en": "The inspector traced the invoices: a second batch is already loaded in the van, to the east. It must not leave."
+      },
+      "effects": [
+        {
+          "kind": "objective",
+          "objective": 2
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 2
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Les acheteurs arrivent avec leurs phares sur le quai. Votre relais s’est déplacé au sud-est.",
+        "en": "The buyers are swinging their headlights onto the loading bay. Your contact has moved to the south-east."
+      },
+      "effects": [
+        {
+          "kind": "extraction",
+          "level": 0,
+          "shape": {
+            "x": 41,
+            "y": 29,
+            "width": 4,
+            "height": 4
+          }
+        },
+        {
+          "kind": "relief",
+          "guard": 4,
+          "patrol": [
+            {
+              "level": 0,
+              "x": 4,
+              "y": 23,
+              "wait": 3
+            },
+            {
+              "level": 0,
+              "x": 22,
+              "y": 23,
+              "wait": 3
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

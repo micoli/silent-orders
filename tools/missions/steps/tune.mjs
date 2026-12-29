@@ -3,6 +3,7 @@ import { formatMission } from '../../../src/shared/mission/format.ts'
 import { watchNames } from '../../../src/shared/mission/watch.ts'
 import { buildMission, tweaked } from '../author.mjs'
 import { DEFINITIONS, fileOf, readJson, tidy } from '../game.mjs'
+import { tryCandidates } from './candidates.mjs'
 import { blamedOf, exitsOf, gentleTweaks, neededOf, originalNames } from './tweaks.mjs'
 
 const SECONDS = Number(process.env.SECONDS ?? 200)
@@ -28,6 +29,11 @@ const attempt = async (pool, id, tweak) => {
   return { tweak, score, diagnosis, ok: score === 100 * SEEDS.length }
 }
 
+const isRuledOut = (game, definition, tweak) => {
+  const { json, walk, problems } = buildMission(game, definition, tweak)
+  return problems.length > 0 || game.precheck(game.compile(json), walk).length > 0
+}
+
 // How watched the way that was lost is once changed, without playing. Null when the mission no longer holds together.
 const exposureOf = (game, definition, tweak, failure) => {
   const { json, walk, problems } = buildMission(game, definition, tweak)
@@ -51,13 +57,19 @@ export const tuneDefinition = async (game, pool, id) => {
   const definition = readJson(fileOf(DEFINITIONS, id))
   const needed = neededOf(definition)
   let best = await attempt(pool, id, {})
-  const closest = async (tweaks) =>
-    (await Promise.all(tweaks.map((tweak) => attempt(pool, id, tweak)))).sort((a, b) => b.score - a.score)[0]
+  const tryAll = (tweaks) =>
+    tryCandidates(
+      tweaks,
+      (tweak) => isRuledOut(game, definition, tweak),
+      (tweak) => attempt(pool, id, tweak),
+    )
+  const closest = async (tweaks) => (await tryAll(tweaks)).sort((a, b) => b.score - a.score)[0]
 
   for (let round = 0; round < GENTLE_ROUNDS && !best.ok && best.diagnosis; round++) {
     const tweaks = gentleTweaks(tweaked(definition, best.tweak), best.tweak, best.diagnosis, originalNames(best.tweak.drop))
     const hopeful = mostHopeful(game, definition, tweaks, best.diagnosis)
-    const tries = await Promise.all(hopeful.map(async ({ tweak, exposure }) => ({ ...(await attempt(pool, id, tweak)), exposure })))
+    const exposures = new Map(hopeful.map(({ tweak, exposure }) => [tweak, exposure]))
+    const tries = (await tryAll([...exposures.keys()])).map((each) => ({ ...each, exposure: exposures.get(each.tweak) }))
     // Among those that win, the one that leaves the most to avoid.
     const [next] = tries.sort((a, b) => b.score - a.score || b.exposure - a.exposure)
     if (!next || next.score <= best.score) break

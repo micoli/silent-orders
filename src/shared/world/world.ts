@@ -71,6 +71,7 @@ import {
 import { chestOf, eyeOf, isLow, isUnderWater, lieBack, newSpecialist, paceOf, type Specialist, sightOf, waysOf } from './specialist'
 import { seatCrew, stepOff, type Vehicle, vehiclesOf } from './vehicle'
 import { stepVehicle } from './vehicleMind'
+import { type Escort, escortsOf, isEscortLost, isExposed, isLedBy, release, settleWards, stepWards, type Ward, wardsOf } from './ward'
 
 export type Outcome = 'playing' | 'won' | 'lost'
 
@@ -161,6 +162,8 @@ const newState = (mission: Mission, seed: number) => ({
     newSpecialist(specialist, start, supplies, mission.airSupply, mission.era),
   ),
   ...newWatch(mission),
+  wards: wardsOf(mission),
+  escorts: escortsOf(mission),
   // One flag per objective of the mission.
   done: mission.objectives.map(() => false),
   events: newEvents(mission),
@@ -212,6 +215,8 @@ export class World {
   readonly specialists!: Specialist[]
   guards!: Guard[]
   vehicles!: Vehicle[]
+  wards!: Ward[]
+  escorts!: Escort[]
   done!: boolean[]
   events!: EventState[]
   cuts!: Cut[]
@@ -285,6 +290,8 @@ export class World {
       Object.assign(who, { wet: who.wet ?? false, air: who.air ?? AIR.seconds, supply, suitlessUniform, loot: lootOf(who.kind, given) })
     }
     this.vehicles = state.vehicles ?? []
+    this.wards = state.wards ?? wardsOf(this.original)
+    this.escorts = state.escorts ?? escortsOf(this.original)
     this.guards = state.guards.map((guard) => ({
       ...guard,
       tied: guard.tied ?? false,
@@ -464,7 +471,7 @@ export class World {
   canPlan(kind: SpecialistKind, action: Command['do'], after: number | null): boolean {
     const who = this.ready(kind)
     if (!who || stepsOf(this.plan, kind).filter(isAhead).length >= MAX_STEPS) return false
-    return canFollow(who, this.mission.era, this.actionsUntil(kind, after), action)
+    return canFollow(who, this.mission.era, this.actionsUntil(kind, after), action, isLedBy(this, kind))
   }
 
   // Whether a specialist will be carrying a body by then.
@@ -547,6 +554,7 @@ export class World {
     this.holograms = this.holograms.filter((hologram) => (hologram.left -= seconds) > 0)
     this.stepPlan()
     for (const who of this.specialists) this.stepSpecialist(who, seconds)
+    stepWards(this, seconds)
     this.stepNoise(seconds)
     this.stepDevices(seconds)
     for (const vehicle of this.vehicles) stepVehicle(this, vehicle, seconds)
@@ -555,6 +563,13 @@ export class World {
     this.look()
     stepEvents(this)
     this.settle()
+  }
+
+  hurtWard(ward: Ward, damage: number): void {
+    ward.health = Math.max(0, ward.health - damage)
+    if (ward.health > 0 || ward.condition !== 'up') return
+    ward.condition = 'dead'
+    halt(ward)
   }
 
   // A lack of air does not interrupt what someone is doing, or they could never fill up.
@@ -714,6 +729,10 @@ export class World {
       case 'drop':
         this.putDown(who)
         return true
+      case 'wait':
+        if (!isLedBy(this, kind)) return false
+        release(this, kind)
+        return true
       default:
         if (!isPossible(this, who, command)) return false
         lieBack(who)
@@ -738,7 +757,7 @@ export class World {
     const ahead = stepsOf(plan, step.kind).filter(isAhead)
     const before = ahead.slice(0, ahead.indexOf(step)).map(({ command }) => command.do)
     const { command } = step
-    if (!canFollow(who, this.mission.era, before, command.do)) return false
+    if (!canFollow(who, this.mission.era, before, command.do, isLedBy(this, who.kind))) return false
     if (command.do === 'walk') return this.canPlanWalkTo(who.kind, command.to)
     return !('target' in command) || isProspect(this, command)
   }
@@ -792,7 +811,7 @@ export class World {
   private isReached({ legs, order, worked }: Specialist, command: Command): boolean {
     if (command.do === 'walk') return !legs.length
     if (command.do === 'talk') return order?.do === 'talk' && worked > 0
-    return command.do === 'crawl' || command.do === 'drop'
+    return command.do === 'crawl' || command.do === 'drop' || command.do === 'wait'
   }
 
   private endStep(kind: SpecialistKind, done: boolean): void {
@@ -934,6 +953,7 @@ export class World {
     this.blasts.push({ ...centre, radius, age: 0 })
     for (const guard of this.guards) if (guard.condition !== 'dead' && isHit(guard, false)) hurtGuard(this, guard, damage, null)
     for (const who of this.specialists) if (who.condition === 'up' && isHit(who, isLow(who))) this.hurt(who, damage)
+    for (const ward of this.wards) if (ward.condition === 'up' && !ward.safe && isHit(ward, ward.crawling)) this.hurtWard(ward, damage)
     this.makeNoise(centre, NOISE.blast)
   }
 
@@ -944,6 +964,11 @@ export class World {
     for (const who of this.specialists) {
       if (who.running && who.moving && !who.wet && !inAirlock(who)) this.makeNoise(who, NOISE.run)
       hearSteps(this, who)
+    }
+    for (const ward of this.wards) {
+      if (!isExposed(this, ward)) continue
+      if (ward.running && ward.moving) this.makeNoise(ward, NOISE.run)
+      hearSteps(this, ward)
     }
   }
 
@@ -996,6 +1021,11 @@ export class World {
   private settle(): void {
     if (!this.specialists.length) return
     if (this.specialists.some(({ condition }) => condition === 'dead') || this.specialists.every(({ condition }) => condition !== 'up')) {
+      this.outcome = 'lost'
+      return
+    }
+    settleWards(this)
+    if (isEscortLost(this)) {
       this.outcome = 'lost'
       return
     }

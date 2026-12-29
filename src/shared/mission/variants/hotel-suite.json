@@ -1,0 +1,122 @@
+{
+  "base": "hotel-suite",
+  "briefing": {
+    "fr": "Le négociateur dort au deuxième étage, porte désormais verrouillée. La technicienne ouvre, l’infiltré monte par l’escalier de service, l’espion se sert dans le vestiaire des gardes. Canal chiffré ouvert.",
+    "en": "The negotiator sleeps on the second floor, behind a door now locked. The technician opens, the infiltrator takes the service stairs, the spy helps himself to the guards’ wardrobe. Encrypted channel open."
+  },
+  "par": 390,
+  "team": [
+    {
+      "specialist": "infiltrator",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 32
+      }
+    },
+    {
+      "specialist": "spy",
+      "start": {
+        "level": 0,
+        "x": 3.5,
+        "y": 32.5
+      }
+    },
+    {
+      "specialist": "technician",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 30
+      }
+    }
+  ],
+  "locked": [
+    {
+      "level": 1,
+      "from": [25, 18],
+      "to": [25, 19.5]
+    },
+    {
+      "level": 2,
+      "from": [25, 15],
+      "to": [25, 16.5]
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": {
+        "fr": "Récupérer la clé de chiffrement chambre 12",
+        "en": "Recover the encryption key in room 12"
+      },
+      "item": "key",
+      "at": {
+        "level": 1,
+        "x": 31,
+        "y": 18.5
+      },
+      "hidden": true
+    }
+  ],
+  "events": [
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 0
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Le portable est chiffré. La clé physique est restée dans la chambre 12, au premier : son aide dort ailleurs, mais la porte est fermée.",
+        "en": "The laptop is encrypted. The hardware key stayed in room 12 on the first floor: the aide is elsewhere, but the door is locked."
+      },
+      "effects": [
+        {
+          "kind": "objective",
+          "objective": 2
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 2
+      },
+      "warning": 30,
+      "message": {
+        "fr": "La sécurité du sommet boucle la rue au nord. Notre taxi passe au sud-est.",
+        "en": "Summit security is closing the north side. Our taxi comes by to the south-east."
+      },
+      "effects": [
+        {
+          "kind": "extraction",
+          "level": 0,
+          "shape": {
+            "x": 40,
+            "y": 28,
+            "width": 4.5,
+            "height": 4
+          }
+        },
+        {
+          "kind": "relief",
+          "guard": 2,
+          "patrol": [
+            {
+              "level": 0,
+              "x": 4,
+              "y": 23,
+              "wait": 3
+            },
+            {
+              "level": 0,
+              "x": 40,
+              "y": 23,
+              "wait": 3
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -41,6 +41,8 @@ export interface Diagnosis extends Failure {
   barrages: Barrage[]
   // How watched the way and the goal are, to compare two versions of a mission: 0 when nobody ever looks.
   exposure: number
+  // Who sees where the ward was killed.
+  wardWatchers?: Watcher[]
   // Said of a game lost for air: the seconds they had left, those a careful player keeps, and those of vacuum between them and air.
   lack?: { left: number; least: number; back: number }
 }
@@ -120,6 +122,7 @@ export const diagnose = (mission: Mission, steps: Walkthrough, failure: Failure)
   return {
     ...failure,
     ...(lack && { lack }),
+    ...(failure.ward && { ward: { ...failure.ward, at: tidied(failure.ward.at) }, wardWatchers: watching([failure.ward.at]) }),
     at: tidied(at),
     order: steps[step] ?? null,
     goal: goal ? tidied(goal.spot) : null,
@@ -140,7 +143,9 @@ export const explain = (diagnosis: Diagnosis): string[] => {
   const { reason, step, order, who, at, goal, left, needed, opening, watchers, barrages } = diagnosis
   const what = order ? `step ${step} ${JSON.stringify(order)}` : 'the extraction'
   const lines = [`${what}: the ${who} at ${place(at)}, ${reason}`]
-  const { lack } = diagnosis
+  const { lack, ward } = diagnosis
+  if (ward)
+    lines.push(`ward ${ward.id} of group ${ward.group} was killed at ${place(ward.at)}, watched by ${named(diagnosis.wardWatchers ?? [])}`)
   if (lack)
     lines.push(
       `lost for air: ${lack.left} s left where ${lack.least} s are kept, ${lack.back} s of vacuum from air: add a station or bring it closer`,

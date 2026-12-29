@@ -13,7 +13,7 @@ Real-time infiltration in the browser, in the spirit of the Commandos series, wi
 
 Two hundred missions and two training grounds, over four eras, with the six specialists, up to three levels, one to three players. It was first planned with the Cold War pilot mission alone.
 
-Out of scope: boats, driving by the team, dogs, sweeping searchlights, microphones, escorting, progression, sharing missions between players.
+Out of scope: boats, driving by the team, dogs, sweeping searchlights, microphones, progression, sharing missions between players.
 
 ## The era of 2350
 
@@ -93,6 +93,17 @@ A supply the mission sets to 0 is never found: 4 bullets take its place, or noth
 The extraction is sealed while a guard is in alert or search. A tied guard never seals it.
 
 A specialist who waits for their first order kneels and is noticed by nobody, so that the map and its patrols can be studied for as long as needed. The clock of the debrief starts with the first order.
+
+## Wards
+
+People to bring somewhere: an ambassador, a banker, hostages ([ADR 0017](adr/0017-a-ward-follows-an-escort.md), [ADR 0018](adr/0018-wards-move-as-one-group.md)). A mission lists them in groups of 1 to 10, each with a name, a look, a voice and whether it starts tied. A group may also start behind a lock, which the technician opens as any other.
+
+- A specialist takes a group in charge by tapping one of its members, after untying it if need be (1 s, or 3 s to untie). "Wait here" (`,`) leaves it where it is. Both can be steps of a plan.
+- The group follows its escort in file, never splits, takes on the posture of walking, running or crawling, and uses stairs and ladders. It does not swim and does nothing else: where it cannot follow, it waits. The escort keeps every ability.
+- Guards recognise wards once they are taken in charge, as they do specialists, and shoot them only when no specialist is in sight.
+- The `escort` objective names a group, a zone and how many must reach it (all by default). A ward is safe once in the zone. A dead ward stays dead: the mission is lost only when a required escort objective can no longer be met.
+- A group speaks with one voice: taken in charge, told to wait, seen, hurt, safe.
+- Wards cannot wear a uniform, and there is none where the air runs out.
 
 ## Vehicles, cameras and drones
 
@@ -216,7 +227,7 @@ A picture named `splash` (jpg, png, webp or avif) in `src/assets` takes the plac
 
 ## Missions
 
-Format: [ADR 0004](adr/0004-a-mission-format-of-its-own.md). Objectives combine four bricks: take an item, destroy a target, reach a zone, extract the team. Secondary objectives are optional.
+Format: [ADR 0004](adr/0004-a-mission-format-of-its-own.md). Objectives combine four bricks: take an item, destroy a target, reach a zone, extract the team, plus escorting wards to a zone. Secondary objectives are optional.
 
 Every mission is proved winnable by one person before it is accepted: a simulated player gives one order at a time, at most 30 a minute, without pausing, with the delay and the imprecision of a hand. The orders of a won game are kept and replayed by the tests, which also check that rushing without a look at the guards does not win unnoticed. See [ADR 0010](adr/0010-missions-are-proved-by-a-simulated-player.md). In an airless mission, its game counts as won only if nobody ever had less than 25 % of their air.
 

@@ -11,6 +11,7 @@ import { IntroOverlay } from './IntroOverlay'
 import { LeavePanel } from './LeavePanel'
 import { LevelSwitch } from './LevelSwitch'
 import { MissionFile } from './MissionFile'
+import { ObjectiveList } from './ObjectiveList'
 import { OverlayButtons } from './OverlayButtons'
 import { orderReference } from './orderReference'
 import { Panel } from './Panel'
@@ -48,6 +49,8 @@ export const MissionScreen = ({ play, onReplay, onQuit, onShow, players, extra, 
   const state = useSyncExternalStore(play.subscribe, play.getState)
   const { summary } = state
   const { json } = play
+  // Includes the hidden objectives once revealed.
+  const goals = state.objectives.map(({ index }) => ({ ...json.objectives[index]!, hidden: false }))
   const [menu, setMenu] = useState(false)
   const pause = () => (state.shared ? setMenu(true) : play.pause())
   // Whether time goes on again once the saves are closed.
@@ -152,6 +155,7 @@ export const MissionScreen = ({ play, onReplay, onQuit, onShow, players, extra, 
         >
           <TextSizeButtons />
           {!state.started && <Briefing mission={json} />}
+          <ObjectiveList goals={goals} />
           {!state.started && <p className="hint">{texts.study}</p>}
           <SoundControls />
           <Rules mission={json} open={state.started || json.rank === 0} />
@@ -172,6 +176,7 @@ export const MissionScreen = ({ play, onReplay, onQuit, onShow, players, extra, 
         >
           <TextSizeButtons />
           <p className="hint">{texts.neverPauses}</p>
+          <ObjectiveList goals={goals} />
           <SoundControls />
           <Rules mission={json} open />
         </Panel>

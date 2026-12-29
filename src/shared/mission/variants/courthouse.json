@@ -1,0 +1,127 @@
+{
+  "base": "courthouse",
+  "briefing": {
+    "fr": "La pièce n° 7 va disparaître avant l’audience, et les scellés ferment désormais à clé. L’infiltré monte par l’échelle, la technicienne ouvre, l’espionne sait porter la robe ou l’uniforme. Écoutez la radio.",
+    "en": "Exhibit 7 is about to vanish before the hearing, and the sealed room is now locked. The infiltrator takes the ladder, the technician opens, the spy knows how to wear a robe or a uniform. Listen to the radio."
+  },
+  "par": 480,
+  "team": [
+    {
+      "specialist": "infiltrator",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 32
+      }
+    },
+    {
+      "specialist": "spy",
+      "start": {
+        "level": 0,
+        "x": 3.5,
+        "y": 32.7
+      }
+    },
+    {
+      "specialist": "technician",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 30
+      }
+    }
+  ],
+  "locked": [
+    {
+      "level": 0,
+      "from": [17, 15],
+      "to": [17, 16.5]
+    },
+    {
+      "level": 0,
+      "from": [11, 15],
+      "to": [11, 16.5]
+    },
+    {
+      "level": 1,
+      "from": [17, 13],
+      "to": [17, 14.5]
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": {
+        "fr": "Copier le registre du greffe",
+        "en": "Copy the court registry book"
+      },
+      "item": "documents",
+      "at": {
+        "level": 0,
+        "x": 13,
+        "y": 14
+      },
+      "hidden": true
+    }
+  ],
+  "events": [
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 0
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Notre avocate vient d’appeler : le greffe note qui a touché aux scellés. Ce registre, au rez-de-chaussée, innocente notre témoin.",
+        "en": "Our lawyer just rang: the registry logs who handled the exhibits. That book, on the ground floor, clears our witness."
+      },
+      "effects": [
+        {
+          "kind": "objective",
+          "objective": 2
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 2
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Un fourgon de police se range devant les marches. Ressortez par le sud-est.",
+        "en": "A police van is pulling up at the front steps. Come out by the south-east."
+      },
+      "effects": [
+        {
+          "kind": "extraction",
+          "level": 0,
+          "shape": {
+            "x": 45,
+            "y": 29,
+            "width": 4,
+            "height": 4
+          }
+        },
+        {
+          "kind": "relief",
+          "guard": 3,
+          "patrol": [
+            {
+              "level": 0,
+              "x": 8.5,
+              "y": 8,
+              "wait": 3
+            },
+            {
+              "level": 0,
+              "x": 32,
+              "y": 8,
+              "wait": 3
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

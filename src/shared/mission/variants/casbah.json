@@ -1,0 +1,117 @@
+{
+  "base": "casbah",
+  "briefing": {
+    "fr": "Tunis, 1943. L’imprimeur a été arrêté : un officier s’est installé chez lui et sa cave est fermée à clé. L’infiltré fait tomber une tenue, l’espionne la porte, la technicienne ouvre. Restez à l’écoute de la radio.",
+    "en": "Tunis, 1943. The printer has been arrested: an officer has moved into his house and the cellar is locked. The infiltrator frees an outfit, the spy wears it, the technician opens. Stay by the radio."
+  },
+  "par": 480,
+  "team": [
+    {
+      "specialist": "infiltrator",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 31
+      }
+    },
+    {
+      "specialist": "spy",
+      "start": {
+        "level": 0,
+        "x": 3.5,
+        "y": 31.5
+      }
+    },
+    {
+      "specialist": "technician",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 29
+      }
+    }
+  ],
+  "locked": [
+    {
+      "level": 0,
+      "from": [12, 18],
+      "to": [12, 19.5]
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": {
+        "fr": "Sauver les faux papiers",
+        "en": "Save the forged papers"
+      },
+      "item": "documents",
+      "at": {
+        "level": 0,
+        "x": 7,
+        "y": 17
+      },
+      "hidden": true
+    }
+  ],
+  "events": [
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 0
+      },
+      "warning": 30,
+      "message": {
+        "fr": "La femme de l’imprimeur a parlé : des faux papiers attendent dans la cave, à l’ouest. Sans eux, le réseau est pris.",
+        "en": "The printer’s wife has sent word: forged papers wait in the cellar, to the west. Without them the network is caught."
+      },
+      "effects": [
+        {
+          "kind": "objective",
+          "objective": 2
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 2
+      },
+      "warning": 30,
+      "message": {
+        "fr": "La rafle commence par les terrasses du nord-est. Repartez par le nord-ouest.",
+        "en": "The round-up starts from the north-east terraces. Leave by the north-west."
+      },
+      "effects": [
+        {
+          "kind": "extraction",
+          "level": 0,
+          "shape": {
+            "x": 1,
+            "y": 0.5,
+            "width": 4,
+            "height": 4
+          }
+        },
+        {
+          "kind": "relief",
+          "guard": 4,
+          "patrol": [
+            {
+              "level": 0,
+              "x": 38,
+              "y": 20,
+              "wait": 3
+            },
+            {
+              "level": 0,
+              "x": 38,
+              "y": 26.5,
+              "wait": 3
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

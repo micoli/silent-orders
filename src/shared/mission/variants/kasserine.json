@@ -1,0 +1,109 @@
+{
+  "base": "kasserine",
+  "briefing": {
+    "fr": "Kasserine, 1943. Deux canons tiennent le défilé. Le sapeur les fait taire, l’infiltré lui ouvre le chemin, le tireur couvre les hauteurs, la technicienne musèle la sirène. Restez à l’écoute de la radio.",
+    "en": "Kasserine, 1943. Two guns hold the pass. The sapper silences them, the infiltrator opens his way, the marksman covers the heights, the technician muzzles the siren. Stay by the radio."
+  },
+  "par": 450,
+  "team": [
+    {
+      "specialist": "infiltrator",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 29
+      }
+    },
+    {
+      "specialist": "sapper",
+      "start": {
+        "level": 0,
+        "x": 3.5,
+        "y": 29.5
+      }
+    },
+    {
+      "specialist": "marksman",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 27
+      }
+    },
+    {
+      "specialist": "technician",
+      "start": {
+        "level": 0,
+        "x": 3.5,
+        "y": 27.5
+      }
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": {
+        "fr": "Saisir les tables de tir",
+        "en": "Seize the firing tables"
+      },
+      "item": "codebook",
+      "at": {
+        "level": 0,
+        "x": 44,
+        "y": 26
+      },
+      "hidden": true
+    }
+  ],
+  "events": [
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 0
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Le quartier général insiste : d’autres pièces montent cette nuit. Les tables de tir sont au poste de l’est, gardé par un homme seul.",
+        "en": "Headquarters insists: more guns are coming up tonight. The firing tables are at the eastern post, watched by a lone man."
+      },
+      "effects": [
+        {
+          "kind": "objective",
+          "objective": 3
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 3
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Des phares au bout de la route. Repliez-vous par le sud-ouest, à couvert des rochers.",
+        "en": "Headlights at the far end of the road. Fall back to the south-west, under cover of the rocks."
+      },
+      "effects": [
+        {
+          "kind": "extraction",
+          "level": 0,
+          "shape": {
+            "x": 1,
+            "y": 27,
+            "width": 4,
+            "height": 4
+          }
+        },
+        {
+          "kind": "reinforcements",
+          "count": 2,
+          "focus": {
+            "level": 0,
+            "x": 32,
+            "y": 16
+          }
+        }
+      ]
+    }
+  ]
+}

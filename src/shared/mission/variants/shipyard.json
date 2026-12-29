@@ -1,0 +1,113 @@
+{
+  "base": "shipyard",
+  "briefing": {
+    "fr": "Un yacht de soixante-dix mètres, quatre tubes lance-torpilles sous la bâche. Le sapeur lui coupe le courant, l’infiltré prend les vrais plans, la technicienne ouvre les ateliers. Canal chantier ouvert.",
+    "en": "A seventy-metre yacht, four torpedo tubes under the tarpaulin. The sapper cuts its power, the infiltrator takes the real plans, the technician opens the workshops. Yard channel open."
+  },
+  "par": 420,
+  "team": [
+    {
+      "specialist": "infiltrator",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 33.5
+      }
+    },
+    {
+      "specialist": "sapper",
+      "start": {
+        "level": 0,
+        "x": 3.5,
+        "y": 34
+      }
+    },
+    {
+      "specialist": "technician",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 31
+      }
+    }
+  ],
+  "locked": [
+    {
+      "level": 0,
+      "from": [11, 21],
+      "to": [13.5, 21]
+    },
+    {
+      "level": 0,
+      "from": [18, 16],
+      "to": [18, 17.5]
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "destroy",
+      "name": {
+        "fr": "Détruire la presse des tubes lance-torpilles",
+        "en": "Destroy the press for the torpedo tubes"
+      },
+      "target": {
+        "level": 0,
+        "x": 12,
+        "y": 16,
+        "model": "press"
+      },
+      "hidden": true
+    }
+  ],
+  "events": [
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 1
+      },
+      "warning": 30,
+      "message": {
+        "fr": "D’après les plans, ce yacht a des frères. Les tubes sont formés à la presse de l’atelier de coque, sous clé. Sans elle, pas de série.",
+        "en": "According to the plans, this yacht has sisters. The tubes are shaped on the press in the locked hull shop. Without it, no series."
+      },
+      "effects": [
+        {
+          "kind": "objective",
+          "objective": 3
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 3
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Le propriétaire débarque avec ses hommes par le quai de l’est. Sortez par le sud-ouest, vers le parking des soudeurs.",
+        "en": "The owner is coming ashore with a crew on the east quay. Leave by the south-west, towards the welders’ car park."
+      },
+      "effects": [
+        {
+          "kind": "extraction",
+          "level": 0,
+          "shape": {
+            "x": 7,
+            "y": 31,
+            "width": 4,
+            "height": 4
+          }
+        },
+        {
+          "kind": "reinforcements",
+          "count": 2,
+          "focus": {
+            "level": 0,
+            "x": 28,
+            "y": 24
+          }
+        }
+      ]
+    }
+  ]
+}

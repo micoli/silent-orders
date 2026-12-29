@@ -7,7 +7,7 @@
   "light": "dusk",
   "width": 54,
   "height": 36,
-  "rank": 78,
+  "rank": 91,
   "briefing": {
     "fr": "La Havane, 1962. Le manifeste dit « machines agricoles ». Le capitaine en garde un autre dans son coffre.",
     "en": "Havana, 1962. The manifest says “farm machinery”. The captain keeps another one in his safe."
@@ -18,20 +18,14 @@
   },
   "references": [
     {
-      "article": {
-        "fr": "Opération Anadyr",
-        "en": "Operation Anadyr"
-      },
+      "article": { "fr": "Opération Anadyr", "en": "Operation Anadyr" },
       "note": {
         "fr": "A inspiré la mission : des cargos soviétiques apportent des missiles à Cuba, sous couvert d’aide agricole.",
         "en": "Inspired the mission: Soviet freighters brought missiles to Cuba under cover of farming aid."
       }
     },
     {
-      "article": {
-        "fr": "Crise des missiles de Cuba",
-        "en": "Cuban Missile Crisis"
-      },
+      "article": { "fr": "Crise des missiles de Cuba", "en": "Cuban Missile Crisis" },
       "note": {
         "fr": "Les treize jours d’octobre 1962 où ces cargaisons mènent le monde au bord de la guerre.",
         "en": "The thirteen days of October 1962 when those cargoes took the world to the brink of war."
@@ -141,7 +135,7 @@
     },
     {
       "kind": "officer",
-      "patrol": [{ "level": 0, "x": 38, "y": 19, "wait": 5, "facing": 0 }, { "level": 0, "x": 41, "y": 25, "wait": 5, "facing": 90 }],
+      "patrol": [{ "level": 0, "x": 38, "y": 19, "wait": 5, "facing": 0 }, { "level": 0, "x": 41, "y": 25, "wait": 13, "facing": 90 }],
       "followers": 0
     },
     {

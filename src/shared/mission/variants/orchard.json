@@ -1,0 +1,122 @@
+{
+  "base": "orchard",
+  "briefing": {
+    "fr": "Normandie, 1943. Le courrier a laissé ses papiers au salon, et la fermière dit qu’on l’a fermé à clé. L’infiltré, l’espionne et la technicienne entrent au verger. Écoutez Londres.",
+    "en": "Normandy, 1943. The courier left his papers in the living room, and the farmer’s wife says it is now locked. The infiltrator, the spy and the technician enter the orchard. Listen for London."
+  },
+  "par": 300,
+  "team": [
+    {
+      "specialist": "infiltrator",
+      "start": {
+        "level": 0,
+        "x": 3,
+        "y": 22
+      }
+    },
+    {
+      "specialist": "spy",
+      "start": {
+        "level": 0,
+        "x": 3.5,
+        "y": 23.5
+      }
+    },
+    {
+      "specialist": "technician",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 21
+      }
+    }
+  ],
+  "locked": [
+    {
+      "level": 0,
+      "from": [19, 10.5],
+      "to": [19, 12]
+    },
+    {
+      "level": 0,
+      "from": [24, 10],
+      "to": [24, 11.5]
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": {
+        "fr": "Prendre les fréquences cachées dans la grange",
+        "en": "Take the frequencies hidden in the barn"
+      },
+      "item": "documents",
+      "at": {
+        "level": 0,
+        "x": 8,
+        "y": 6
+      },
+      "hidden": true
+    }
+  ],
+  "events": [
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 0
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Ici Londres : les pommes sont mûres. Le réseau a caché ses fréquences dans la grange. Prenez-les avant la perquisition.",
+        "en": "This is London: the apples are ripe. The network hid its frequencies in the barn. Take them before the search."
+      },
+      "effects": [
+        {
+          "kind": "objective",
+          "objective": 2
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 2
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Une side-car stationne sur le chemin de l’est. Partez par l’ouest, à travers les pommiers.",
+        "en": "A sidecar has stopped on the east lane. Leave to the west, through the apple trees."
+      },
+      "effects": [
+        {
+          "kind": "extraction",
+          "level": 0,
+          "shape": {
+            "x": 0.5,
+            "y": 13,
+            "width": 4,
+            "height": 4
+          }
+        },
+        {
+          "kind": "relief",
+          "guard": 1,
+          "patrol": [
+            {
+              "level": 0,
+              "x": 16.5,
+              "y": 20,
+              "wait": 3
+            },
+            {
+              "level": 0,
+              "x": 27.5,
+              "y": 20,
+              "wait": 3
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

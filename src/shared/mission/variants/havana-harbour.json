@@ -1,0 +1,108 @@
+{
+  "base": "havana-harbour",
+  "briefing": {
+    "fr": "La Havane, 1962. Le vrai manifeste est chez le capitaine ; la douane, elle, est bouclée. L’infiltré monte la garde sur les papiers, la technicienne sur les serrures, le sapeur sur le reste. Restez à l’écoute.",
+    "en": "Havana, 1962. The real manifest is with the captain; the customs shed is shut tight. The infiltrator sees to the papers, the technician to the locks, the sapper to the rest. Stay tuned."
+  },
+  "par": 420,
+  "team": [
+    {
+      "specialist": "infiltrator",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 34
+      }
+    },
+    {
+      "specialist": "sapper",
+      "start": {
+        "level": 0,
+        "x": 3.5,
+        "y": 34.5
+      }
+    },
+    {
+      "specialist": "technician",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 32
+      }
+    }
+  ],
+  "locked": [
+    {
+      "level": 0,
+      "from": [12, 24],
+      "to": [14, 24]
+    },
+    {
+      "level": 0,
+      "from": [19, 18],
+      "to": [19, 19.5]
+    },
+    {
+      "level": 0,
+      "from": [11, 16],
+      "to": [12.5, 16]
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "destroy",
+      "name": {
+        "fr": "Détruire les caisses de guidage",
+        "en": "Destroy the guidance crates"
+      },
+      "target": {
+        "level": 0,
+        "x": 14,
+        "y": 20,
+        "model": "crate-stack"
+      },
+      "hidden": true
+    }
+  ],
+  "events": [
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 0
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Le manifeste le prouve : les pièces de guidage attendent à la douane et partent cette nuit. Qu’elles n’arrivent jamais.",
+        "en": "The manifest proves it: the guidance parts are waiting in the customs shed and leave tonight. See that they never arrive."
+      },
+      "effects": [
+        {
+          "kind": "objective",
+          "objective": 3
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 3
+      },
+      "warning": 30,
+      "message": {
+        "fr": "La milice débouche des entrepôts du sud. La vedette tient toujours le rendez-vous à l’ouest.",
+        "en": "The militia is pouring out of the southern warehouses. The launch is still waiting at the western rendezvous."
+      },
+      "effects": [
+        {
+          "kind": "reinforcements",
+          "count": 3,
+          "focus": {
+            "level": 0,
+            "x": 20,
+            "y": 28
+          }
+        }
+      ]
+    }
+  ]
+}
