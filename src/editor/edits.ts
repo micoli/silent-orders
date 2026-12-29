@@ -35,13 +35,25 @@ export const move = (json: MissionJson, level: number, selections: Selection[], 
     return replace(current, level, selection, moved)
   }, json)
 
+// The objectives of a removed group go with it, and those of the next ones follow their group.
+const withoutGroups = (json: MissionJson, gone: Set<number>): MissionJson => ({
+  ...json,
+  objectives: json.objectives.flatMap((objective): MissionJson['objectives'] => {
+    if (objective.kind !== 'escort') return [objective]
+    if (gone.has(objective.group)) return []
+    return [{ ...objective, group: objective.group - [...gone].filter((group) => group < objective.group).length }]
+  }),
+})
+
 // The extraction and the last member of the team stay: no mission goes without.
 export const remove = (json: MissionJson, level: number, selections: Selection[]): MissionJson =>
   LISTS.reduce((current, list) => {
     const gone = new Set(selections.filter((each) => each.list === list).map(({ index }) => index))
     if (!gone.size || list === 'extraction') return current
     const kept = elementsOf(current, level, list).filter((_, i) => !gone.has(i))
-    return list === 'team' && !kept.length ? current : withElements(current, level, list, kept)
+    if (list === 'team' && !kept.length) return current
+    const next = withElements(current, level, list, kept)
+    return list === 'wards' ? withoutGroups(next, gone) : next
   }, json)
 
 export interface Copied {

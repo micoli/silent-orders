@@ -6,7 +6,7 @@ import { openPool } from './pool.mjs'
 import { measure, summaryOf } from './steps/play.mjs'
 
 // The steps which only need someone to walk there.
-const ANYONE = ['go', 'take']
+const ANYONE = ['go', 'take', 'escort', 'wait']
 
 const words = process.argv.slice(2)
 const quick = words.includes('--quick')

@@ -24,6 +24,9 @@ export type Step =
   // By the place of the station among those of the mission, and of the panel among its panels.
   | (Who & { refill: number })
   | (Who & { breach: number })
+  // Takes in charge the ward group of an objective, or leaves whoever follows where they are.
+  | (Who & { escort: number })
+  | (Who & { wait: true })
   // Carries a body to a place and leaves it there.
   | (Who & { hide: number; at: Place })
 

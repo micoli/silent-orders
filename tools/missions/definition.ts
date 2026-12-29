@@ -47,6 +47,8 @@ const step = z.union([
   z.strictObject({ who, hack: z.union([...devices, z.strictObject({ airlock: index })]) }),
   z.strictObject({ who, refill: index }),
   z.strictObject({ who, breach: index }),
+  z.strictObject({ who, escort: index }),
+  z.strictObject({ who, wait: z.literal(true) }),
 ])
 
 // A mission without what the tools work out: the furniture of its rooms, its scenery, its rank and its fast time.

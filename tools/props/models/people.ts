@@ -68,3 +68,23 @@ export const officer1943 = () =>
     moustache: true,
     gear: [box(0, -0.14, 1.12, 0.1, 0.02, 0.08, 'gold'), box(0, 0, 1.25, 0.46, 0.2, 0.04, 'red')],
   })
+
+export const ambassador = () =>
+  person({
+    coat: 'black',
+    trousers: 'black',
+    hair: 'iron',
+    hat: [cyl(0, 0, 1.6, 0.2, 0.025, 'black', 12), cyl(0, 0, 1.62, 0.13, 0.17, 'black', 12)],
+    gear: [box(0, -0.14, 1.12, 0.07, 0.02, 0.24, 'red'), box(-0.1, -0.14, 1.22, 0.05, 0.02, 0.05, 'gold')],
+    long: true,
+    moustache: true,
+  })
+export const banker = () =>
+  person({
+    coat: 'field_grey',
+    trousers: 'field_grey',
+    hair: 'black',
+    hat: [cyl(0, 0, 1.59, 0.17, 0.025, 'iron', 12), oval(0, 0, 1.61, 0.125, 0.135, 0.11, 'iron', 0.55)],
+    gear: [box(0, -0.14, 1.14, 0.06, 0.02, 0.2, 'navy'), box(0.27, 0, 0.56, 0.08, 0.3, 0.2, 'wood_dark')],
+  })
+export const captive = () => person({ coat: 'khaki', trousers: 'wood_dark', hair: 'wood_dark', hat: [] })

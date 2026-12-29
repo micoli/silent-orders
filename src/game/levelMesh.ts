@@ -371,7 +371,8 @@ export const createLevelMesh = (level: Level, mission: Mission): LevelMesh => {
   group.add(exit)
 
   for (const objective of mission.objectives) {
-    if (objective.kind === 'reach' && objective.level === level.index) group.add(outline(pointsOf(objective.shape), COLOURS.reach))
+    if ((objective.kind === 'reach' || objective.kind === 'escort') && objective.level === level.index)
+      group.add(outline(pointsOf(objective.shape), COLOURS.reach))
   }
   for (const zone of mission.restricted) if (zone.level === level.index) group.add(outline(zone.points, COLOURS.restricted))
 

@@ -15,10 +15,10 @@ const turnTo = (vehicle: Vehicle, angle: number, seconds: number): boolean => {
 }
 
 // Nobody is run over: the driver waits for whoever is in front to move away.
-const isBlocked = ({ specialists }: World, vehicle: Vehicle): boolean => {
+const isBlocked = ({ specialists, wards }: World, vehicle: Vehicle): boolean => {
   const { width, depth } = sizeOf(vehicle)
   const [cos, sin] = [Math.cos(vehicle.facing), Math.sin(vehicle.facing)]
-  return specialists.some(({ level, x, y }) => {
+  return [...specialists, ...wards].some(({ level, x, y }) => {
     const [dx, dy] = [x - vehicle.x, y - vehicle.y]
     const ahead = dx * cos + dy * sin
     return level === vehicle.level && ahead > 0 && ahead < depth / 2 + VEHICLE.gap && Math.abs(dy * cos - dx * sin) < width / 2 + 0.3

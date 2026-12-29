@@ -24,6 +24,13 @@ const commandsOf = (mission: Mission, step: Step): Command[] => {
   if ('hack' in step) return [{ do: 'hack', target: targetOf(mission, step.hack) }]
   if ('refill' in step) return [{ do: 'refill', target: { station: step.refill } }]
   if ('breach' in step) return [{ do: 'charge', target: { panel: step.breach } }]
+  if ('wait' in step) return [{ do: 'wait' }]
+  if ('escort' in step) {
+    const objective = mission.objectives[step.escort]
+    if (objective?.kind !== 'escort') return []
+    const ward = mission.wards.slice(0, objective.group).reduce((sum, { members }) => sum + members.length, 0)
+    return [{ do: 'escort', target: { ward } }]
+  }
   return []
 }
 

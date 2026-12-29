@@ -2,7 +2,7 @@ import type { Play, PlayState } from '../game/play'
 import { abilityName, texts } from '../i18n/texts'
 import { ActionButton } from './ActionButton'
 import { abilityIcon } from './iconPaths'
-import { ABILITY_KEYS, CRAWL_KEY } from './keys'
+import { ABILITY_KEYS, CRAWL_KEY, WAIT_KEY } from './keys'
 
 const postureLabel = (crawling: boolean, wet: boolean, adrift: boolean): string => {
   if (adrift) return crawling ? texts.era2350.thrustersOn : texts.era2350.thrustersOff
@@ -30,6 +30,9 @@ export const ActionBar = ({ play, state }: { play: Play; state: PlayState }) => 
         disabled={unable}
         onUse={() => play.toggleCrawl()}
       />
+      {state.escorting && (
+        <ActionButton icon="wait" label={texts.wait} shortcut={WAIT_KEY} on={false} disabled={unable} onUse={() => play.holdWards()} />
+      )}
       {state.abilities.map(({ ability, able, left }) => (
         <ActionButton
           key={ability}

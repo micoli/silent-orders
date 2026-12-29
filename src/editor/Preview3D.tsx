@@ -22,12 +22,13 @@ export const Preview3D = ({ mission, viewed }: { mission: Mission; viewed: numbe
       zoom: (factor) => stage.zoom(factor),
       rotate: (quarters) => stage.rotate(quarters),
     })
-    const { specialists, guards, vehicles } = world
+    const { specialists, guards, vehicles, wards } = world
     const scene = {
       world,
       specialists,
       guards,
       vehicles,
+      wards,
       coned: [],
       targets: [],
       planned: [],

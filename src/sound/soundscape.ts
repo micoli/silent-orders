@@ -15,6 +15,8 @@ import {
   type Situation,
   SOUNDS,
   type SoundName,
+  type WardSituation,
+  wardTalkOf,
 } from './catalog'
 import { type Cue, Cues, type Place } from './cues'
 import { EARSHOT, isHeard } from './earshot'
@@ -64,6 +66,8 @@ const chatterRest = () => CHATTER_REST.least + Math.random() * (CHATTER_REST.mos
 export class Soundscape {
   private readonly cues = new Cues()
   private readonly pace = new ReplyPace()
+  private readonly wardPace = new ReplyPace()
+  private stopWard: (() => void) | null = null
   private readonly talkPace = new GuardTalkPace()
   private readonly calls: SurroundingCalls
   private readonly hums: { at: Place; name: EffectName; seconds: number; reach: number; left: number }[]
@@ -150,7 +154,8 @@ export class Soundscape {
 
   private needed(): SoundName[] {
     const { calls } = ambienceOf(this.mission)
-    const speaking = ['guard', ...this.mission.team.map(({ specialist }) => specialist)]
+    const wards = this.mission.wards.map(({ voice }) => `ward-${voice}`)
+    const speaking = ['guard', ...wards, ...this.mission.team.map(({ specialist }) => specialist)]
     return [...SOUNDS]
       .filter(([name, { channel }]) => {
         if (channel === 'effects') return this.mission.era === '2350' || !EFFECTS_OF_2350.has(name)
@@ -177,8 +182,16 @@ export class Soundscape {
     }
     if (cue.kind === 'cry') return this.cry(cue.guard, cue.at)
     if (cue.kind === 'talk') return this.talk(cue.guard, cue.situation, cue.at)
+    if (cue.kind === 'ward') return this.wardSays(cue.group, cue.situation, cue.at)
     if (cue.situation === 'done' && !owns(cue.who)) return
     this.answer(world, cue.who, cue.situation)
+  }
+
+  private wardSays(group: number, situation: WardSituation, at: Place): void {
+    const voice = this.mission.wards[group]?.voice
+    if (!voice || !this.wardPace.allows(situation, this.clock, soundSettings().talk.team)) return
+    this.stopWard?.()
+    this.stopWard = this.out.play(wardTalkOf(voice, situation), at)
   }
 
   // A guard who has something new to say stops what they were saying.

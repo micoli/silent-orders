@@ -148,7 +148,8 @@ export const isLadenAfter = (who: Pick<Specialist, 'carrying'>, before: Action[]
   return burden ? burden === 'carry' : who.carrying !== null
 }
 
-const supplyOf = (action: Action) => (action === 'walk' || action === 'crawl' || action === 'drop' ? undefined : ABILITIES[action].supply)
+const supplyOf = (action: Action) =>
+  action === 'walk' || action === 'crawl' || action === 'drop' || action === 'wait' ? undefined : ABILITIES[action].supply
 
 // Whether a step may work out after others that did. What depends on where people will be is only known in due time.
 export const canFollow = (
@@ -156,10 +157,12 @@ export const canFollow = (
   era: MissionJson['era'],
   before: Action[],
   action: Action,
+  isEscorting = false,
 ): boolean => {
   const laden = isLadenAfter(who, before)
   if (action === 'walk') return true
   if (action === 'drop') return laden
+  if (action === 'wait') return before.includes('escort') || isEscorting
   if (laden) return false
   if (action === 'crawl') return true
   if (!hasAbility(who.kind, era, action)) return false

@@ -1,6 +1,7 @@
 import { ITEMS } from '../shared/mission/catalog'
 import type { ObjectiveJson } from '../shared/mission/schema'
 import { Choice } from './Choice'
+import { NumberField } from './NumberField'
 import { ShapeFields } from './ShapeFields'
 import { TextField } from './TextField'
 
@@ -19,7 +20,25 @@ export const ObjectiveFields = ({ objective, onChange, onRemove }: Props) => {
       {kind === 'take' && (
         <Choice label="Item" value={objective.item} values={ITEMS} onChange={(item) => onChange({ ...objective, item })} />
       )}
-      {kind === 'reach' && <ShapeFields shape={objective.shape} onChange={(shape) => onChange({ ...objective, shape })} />}
+      {(kind === 'reach' || kind === 'escort') && (
+        <ShapeFields shape={objective.shape} onChange={(shape) => onChange({ ...objective, shape })} />
+      )}
+      {kind === 'escort' && (
+        <NumberField
+          label="Ward group"
+          step={1}
+          value={objective.group + 1}
+          onChange={(group = 1) => onChange({ ...objective, group: Math.max(0, group - 1) })}
+        />
+      )}
+      {kind === 'escort' && (
+        <NumberField
+          label="At least (empty: all)"
+          step={1}
+          value={objective.minimum}
+          onChange={(minimum) => onChange({ ...objective, minimum })}
+        />
+      )}
       <label>
         Optional
         <input type="checkbox" checked={optional} onChange={(event) => onChange({ ...objective, optional: event.target.checked })} />

@@ -1,6 +1,6 @@
 import * as THREE from 'three'
 import { angleGap } from '../shared/geometry/angle'
-import type { Faction, GuardKind, MissionJson, SpecialistKind } from '../shared/mission/schema'
+import type { Faction, GuardKind, MissionJson, SpecialistKind, WardLook } from '../shared/mission/schema'
 import type { Body } from '../shared/world/body'
 import { inEra } from './eras'
 import { Fading } from './fading'
@@ -19,7 +19,7 @@ const JUMP = 1.5
 // How fast a body follows the way it faces.
 const TURN_RATE = 14
 
-type Look = SpecialistKind | GuardKind
+type Look = SpecialistKind | GuardKind | WardLook
 
 const isGuard = (kind: Look): kind is GuardKind => kind === 'sentry' || kind === 'patroller' || kind === 'officer'
 

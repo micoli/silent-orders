@@ -23,7 +23,7 @@ interface Props {
 
 const actionOf = ({ action, running }: ShownStep, era: MissionJson['era']): string => {
   if (action === 'walk') return running ? texts.run : texts.walk
-  if (action === 'crawl' || action === 'drop') return texts[action]
+  if (action === 'crawl' || action === 'drop' || action === 'wait') return texts[action]
   return abilityName(action, era)
 }
 
@@ -35,6 +35,7 @@ export const PlanStep = ({ step, number, name, objectives, era, chosen, classNam
     if ('teammate' in on) return names[on.teammate]
     if ('objective' in on) return objectives[on.objective]!.name[language]
     if ('station' in on) return texts.targets.station
+    if ('ward' in on) return texts.targets.ward
     if ('panel' in on) return texts.targets.panel
     if ('airlock' in on) return texts.targets.airlock
     // Only a camera is hacked among those who watch.

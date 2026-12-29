@@ -1,10 +1,10 @@
 import { z } from 'zod'
 import { type MissionJson, SPECIALISTS, type SpecialistKind } from '../mission/schema'
-import { ARM_REACH, DROWN_REACH, HACK, HOLOGRAM, PULSE, REFILL_SECONDS, RIFLE, type SUPPLIES, TAKE_REACH } from './rules'
+import { ARM_REACH, DROWN_REACH, HACK, HOLOGRAM, PULSE, REFILL_SECONDS, RIFLE, type SUPPLIES, TAKE_REACH, WARD } from './rules'
 
 const spot = z.strictObject({ level: z.number().int().min(0).max(2), x: z.number().min(0).max(80), y: z.number().min(0).max(80) })
 
-export const ABILITY_NAMES = ['knife', 'stun', 'tie', 'gag', 'carry', 'shoot', 'take', 'loot', 'heal', 'revive', 'uniform', 'talk', 'stone', 'cut', 'trap', 'charge', 'grenade', 'snipe', 'disable', 'drown', 'refill', 'railgun', 'pulse', 'hologram', 'hack'] as const // biome-ignore format: a list
+export const ABILITY_NAMES = ['knife', 'stun', 'tie', 'gag', 'carry', 'shoot', 'take', 'loot', 'heal', 'revive', 'uniform', 'talk', 'stone', 'cut', 'trap', 'charge', 'grenade', 'snipe', 'disable', 'drown', 'refill', 'railgun', 'pulse', 'hologram', 'hack', 'escort'] as const // biome-ignore format: a list
 export type Ability = (typeof ABILITY_NAMES)[number]
 
 const targetSchema = z.union([
@@ -16,6 +16,7 @@ const targetSchema = z.union([
   z.strictObject({ airlock: z.number().int().min(0) }),
   z.strictObject({ station: z.number().int().min(0) }),
   z.strictObject({ panel: z.number().int().min(0) }),
+  z.strictObject({ ward: z.number().int().min(0) }),
   z.strictObject({ at: spot }),
 ])
 export type Target = z.infer<typeof targetSchema>
@@ -25,6 +26,8 @@ export const commandSchema = z.discriminatedUnion('do', [
   z.strictObject({ do: z.literal('walk'), to: spot, running: z.boolean() }),
   z.strictObject({ do: z.literal('crawl') }),
   z.strictObject({ do: z.literal('drop') }),
+  // Tells the wards in one's charge to stay where they are.
+  z.strictObject({ do: z.literal('wait') }),
   z.strictObject({ do: z.enum(ABILITY_NAMES), target: targetSchema }),
 ])
 export type Command = z.infer<typeof commandSchema>
@@ -35,7 +38,7 @@ export interface AbilityRule {
   only?: SpecialistKind
   // Absent when all eras have it.
   eras?: MissionJson['era'][]
-  on: 'guard' | 'teammate' | 'objective' | 'device' | 'station' | 'fence' | 'ground'
+  on: 'guard' | 'teammate' | 'objective' | 'device' | 'station' | 'fence' | 'ground' | 'ward'
   reach: number
   // Done from afar, as long as nothing stands in between.
   far?: boolean
@@ -75,6 +78,7 @@ export const ABILITIES: Record<Ability, AbilityRule> = {
   },
   disable: { only: 'technician', eras: BEFORE_2350, on: 'device', reach: ARM_REACH, seconds: 3 },
   drown: { only: 'diver', on: 'guard', reach: DROWN_REACH, seconds: 0.5, confirm: true },
+  escort: { on: 'ward', reach: ARM_REACH, seconds: WARD.take },
   shoot: { on: 'guard', reach: 8, far: true, seconds: 0.4, supply: 'bullets', confirm: true },
   take: { on: 'objective', reach: TAKE_REACH, seconds: 0.5 },
   loot: { on: 'guard', reach: ARM_REACH, seconds: 2 },

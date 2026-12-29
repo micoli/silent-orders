@@ -27,6 +27,9 @@ export const LANGUAGES = ['fr', 'en'] as const
 export const LIGHTS = ['day', 'dusk', 'night'] as const
 // Only the infiltrator climbs a marked wall.
 export const LINKS = ['ladder', 'stairs', 'climb', 'airlock'] as const
+export const WARD_LOOKS = ['ambassador', 'banker', 'captive'] as const
+export const WARD_VOICES = ['man', 'woman'] as const
+export const MAX_WARDS = 10
 export const MAX_GUARDS = 25
 export const MAX_MACHINES = 12
 export const MAX_WIDTH = 80
@@ -81,6 +84,15 @@ const level = z.strictObject({
 // A part of a hull, between a compartment and the vacuum, that a charge blows open.
 const panel = z.strictObject({ level: z.number().int().min(0), from: pair, to: pair })
 
+// People to take somewhere safe, who move as one. A tied group has to be freed by whoever takes it in charge.
+const wardGroup = z.strictObject({
+  name: text,
+  look: z.enum(WARD_LOOKS),
+  voice: z.enum(WARD_VOICES).default('man'),
+  tied: z.boolean().default(false),
+  members: z.array(spot).min(1).max(MAX_WARDS),
+})
+
 // A hidden objective is unknown to the players until an event reveals it.
 const goal = { name: text, optional: z.boolean().default(false), hidden: z.boolean().optional() }
 
@@ -95,6 +107,15 @@ const objective = z.discriminatedUnion('kind', [
     item: z.string().min(1).optional(),
   }),
   z.strictObject({ kind: z.literal('reach'), ...goal, level: z.number().int().min(0), shape }),
+  // Met once enough of a group stands in the zone, all of them unless `minimum` says otherwise.
+  z.strictObject({
+    kind: z.literal('escort'),
+    ...goal,
+    group: z.number().int().min(0),
+    minimum: z.number().int().min(1).max(MAX_WARDS).optional(),
+    level: z.number().int().min(0),
+    shape,
+  }),
   // No alarm rung from start to end.
   z.strictObject({ kind: z.literal('quiet'), ...goal }),
 ])
@@ -161,6 +182,7 @@ export const missionSchema = z.strictObject({
   alarms: z.array(spot).default([]),
   airStations: z.array(spot).default([]),
   panels: z.array(panel).default([]),
+  wards: z.array(wardGroup).optional(),
   // On top of the extraction, always required.
   objectives: z.array(objective).default([]),
   // Where only an officer's uniform is allowed.
@@ -187,5 +209,8 @@ export type GuardKind = (typeof GUARDS)[number]
 export type CameraJson = MissionJson['cameras'][number]
 export type DroneJson = MissionJson['drones'][number]
 export type VehicleJson = MissionJson['vehicles'][number]
+export type WardGroupJson = z.infer<typeof wardGroup>
+export type WardLook = (typeof WARD_LOOKS)[number]
+export type WardVoice = (typeof WARD_VOICES)[number]
 export type Stop = z.infer<typeof stop>
 export type Spot = z.infer<typeof spot>

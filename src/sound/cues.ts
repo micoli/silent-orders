@@ -5,8 +5,9 @@ import { type Body, heightOf, near } from '../shared/world/body'
 import type { Guard, GuardState } from '../shared/world/guard'
 import { ARM_REACH, DROWN_REACH, HOLOGRAM, LOW_AIR, STONE, VACUUM } from '../shared/world/rules'
 import type { Specialist } from '../shared/world/specialist'
+import { isLeadable } from '../shared/world/ward'
 import type { World } from '../shared/world/world'
-import type { EffectName, GuardSituation, Situation } from './catalog'
+import type { EffectName, GuardSituation, Situation, WardSituation } from './catalog'
 import { isHeard } from './earshot'
 import { groundAt } from './ground'
 import { RadioWatch } from './radio'
@@ -26,6 +27,7 @@ export type Cue =
   | { kind: 'talk'; guard: number; situation: GuardSituation; at: Place }
   | { kind: 'cry'; guard: number; at: Place }
   | { kind: 'reply'; who: SpecialistKind; situation: Situation }
+  | { kind: 'ward'; group: number; situation: WardSituation; at: Place }
 
 // How far one goes between two sounds of steps, in cells.
 const STRIDE = { crawl: 0.7, walk: 0.75, run: 1.05, swim: 1.3 }
@@ -60,6 +62,9 @@ interface Snapshot {
   time: number
   guards: Map<number, HeardGuard>
   specialists: Map<SpecialistKind, HeardSpecialist>
+  escorts: (SpecialistKind | null)[]
+  wards: { health: number; safe: boolean }[]
+  alerts: number
   traps: number
   charges: Map<string, number>
   grenades: number
@@ -102,6 +107,9 @@ const snapshotOf = (world: World, before: Snapshot | null): Snapshot => ({
   airlocks: world.lockedAirlocks.join(),
   breaches: world.breaches.length,
   done: [...world.done],
+  escorts: world.escorts.map(({ by }) => by),
+  wards: world.wards.map(({ health, safe }) => ({ health, safe })),
+  alerts: world.alerts,
   outcome: world.outcome,
 })
 
@@ -124,6 +132,7 @@ export class Cues {
       ...guardCues(world, before),
       ...drownings(world, before),
       ...specialistCues(world, before),
+      ...wardCues(world, before),
       ...deviceCues(world, before),
       ...airlockCues(world, before),
       ...(calls.length ? [sound('radio-call')] : []),
@@ -261,6 +270,24 @@ const specialistCues = (world: World, before: Snapshot): Cue[] =>
     if (who.order?.do === 'refill' && (started || everySecond)) cues.push(sound('refill', who))
     if ((who.order?.do === 'heal' || who.order?.do === 'revive') && started) cues.push(sound('heal', who))
     return cues
+  })
+
+// A group speaks with one voice: at most one line a group at a time.
+const wardCues = (world: World, before: Snapshot): Cue[] =>
+  world.escorts.flatMap(({ by, taken }, group): Cue[] => {
+    const members = world.wards.filter((ward) => ward.group === group)
+    const changed = (isNews: (now: (typeof members)[number], was: Snapshot['wards'][number]) => boolean) =>
+      members.find((ward) => !!before.wards[ward.id] && isNews(ward, before.wards[ward.id]!))
+    const said = (situation: WardSituation, ward = members.find(isLeadable)): Cue[] =>
+      ward ? [{ kind: 'ward', group, situation, at: highOf(ward) }] : []
+    const hurt = changed((ward, was) => ward.health < was.health)
+    if (hurt) return said('hurt', hurt)
+    const safe = changed((ward, was) => ward.safe && !was.safe)
+    if (safe) return said('safe', safe)
+    if (taken && world.alerts > before.alerts) return said('spotted')
+    const was = before.escorts[group]
+    if (by === was || was === undefined) return []
+    return said(by ? 'follow' : 'wait')
   })
 
 const deviceCues = (world: World, before: Snapshot): Cue[] => {

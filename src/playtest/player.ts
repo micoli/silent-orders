@@ -30,8 +30,10 @@ import {
   TAKE_REACH,
   TICK_SECONDS,
   VACUUM,
+  WARD,
 } from '../shared/world/rules'
 import { chestAt, eyeOf, isLow, paceOf, type Specialist, sightOf, waysOf } from '../shared/world/specialist'
+import { isLeadable, type Ward } from '../shared/world/ward'
 import { World } from '../shared/world/world'
 import { breathRate, floorAir, leastAir, secondsToAir } from './air'
 import { placeOf, targetOf } from './devices'
@@ -75,6 +77,8 @@ export interface Failure {
   at: Spot
   // Seconds of air they had left, in a mission with a vacuum.
   air?: number
+  // The ward who was killed, when that lost the game.
+  ward?: { id: number; group: number; at: Spot }
 }
 
 const PATIENCE = 30
@@ -192,7 +196,13 @@ class Player {
     if ('go' in step) {
       const [x, y, level = 0] = step.go
       const goal = { level, x, y }
-      return this.walk(who, [this.standing(goal)], () => this.isNear(who, goal, 0.8))
+      this.walk(who, [this.standing(goal)], () => this.isNear(who, goal, 0.8))
+      return this.gather(who)
+    }
+    if ('escort' in step) return this.escort(who, step.escort)
+    if ('wait' in step) {
+      this.click(who, { do: 'wait' })
+      return
     }
     if ('cut' in step) {
       const [x, y, level = 0] = step.cut
@@ -302,6 +312,34 @@ class Player {
         (mate) => mate.kind !== who && mate.condition === 'up' && canSee(this.world.mission, eyeOf(mate), guard, sightOf(mate)),
       )
     return this.aiming(id, NOISE.railgun, (_, eye, guard) => canPierce(this.world.mission, eye, guard) && isWitnessed(eye, guard))
+  }
+
+  private escort(who: SpecialistKind, index: number): void {
+    this.await(index)
+    const objective = this.mission.objectives[index]!
+    if (objective.kind !== 'escort') throw new GivenUp('nobody to escort')
+    const ward = this.world.wards.find((each) => each.group === objective.group && each.condition === 'up' && !each.safe)
+    if (!ward) throw new GivenUp('nobody left to escort')
+    const at = { level: ward.level, x: ward.x, y: ward.y }
+    const isClose = (spot: Spot) =>
+      spot.level === at.level && distance(spot, at) <= ARM_REACH - SLACK && canSee(this.world.mission, chestAt(spot), chestAt(at))
+    const seconds = this.world.escorts[objective.group]!.tied ? WARD.untie : WARD.take
+    const isDone = () => this.world.escorts[objective.group]!.by === who
+    this.act(who, 'escort', { ward: ward.id }, [this.acting(seconds + 0.5, at, isClose), this.resting()], isDone)
+  }
+
+  // Waits for the wards who follow to catch up.
+  private gather(kind: SpecialistKind): void {
+    const started = this.world.time
+    const isComing = () => this.ledBy(kind).some((ward) => ward.moving)
+    do {
+      this.mind(kind)
+      this.pass(0.5)
+    } while (isComing() && this.world.time < started + PATIENCE)
+  }
+
+  private ledBy(kind: SpecialistKind): Ward[] {
+    return this.world.wards.filter((ward) => this.world.escorts[ward.group]!.by === kind && isLeadable(ward))
   }
 
   private refill(who: SpecialistKind, station: number): void {
@@ -500,7 +538,10 @@ class Player {
 
   private planFor(who: Specialist, time: number, phases: Phase[], ahead = false): Waypoint[] | null {
     if (!this.forecast.holds(this.world)) this.forecast = new Forecast(this.mission, this.world, this.hand.caution)
-    const walker = { ...who, carrying: who.carrying !== null, uniform: who.carrying === null ? who.uniform : null }
+    const followers = this.ledBy(who.kind).map(({ level, x, y }) => ({ level, x, y }))
+    // A uniform does not cover the wards who follow.
+    const uniform = who.carrying === null && !followers.length ? who.uniform : null
+    const walker = { ...who, carrying: who.carrying !== null, uniform, followers }
     return planWalk(this.world.mission, this.forecast, { ...walker, ways: waysOf(who) }, time, phases, ahead)
   }
 
@@ -589,9 +630,11 @@ class Player {
 
   private isCalm(who: Specialist, crawling: boolean, seconds: number): boolean {
     const { time } = this.world
-    return this.forecast
-      .safeAt(who, { ...lookOf(who), crawling: crawling || who.wet })
-      .some(({ from, to }) => time >= from && time + seconds <= to)
+    const lasts = (spot: Spot, look: Look) => this.forecast.safeAt(spot, look).some(({ from, to }) => time >= from && time + seconds <= to)
+    return (
+      lasts(who, { ...lookOf(who), crawling: crawling || who.wet }) &&
+      this.ledBy(who.kind).every((ward) => lasts(ward, { crawling, uniform: null }))
+    )
   }
 
   // When an order given now gets there and the air left then, null when someone would notice on the way or before the moment planned there,
@@ -700,7 +743,9 @@ class Player {
 
   failed(reason: string, kind = this.busy): Failure {
     const { level, x, y, supply } = this.specialist(kind)
-    return { reason, step: this.step, who: kind, at: { level, x, y }, ...(this.airless && { air: supply }) }
+    const dead = this.world.wards.find(({ condition }) => condition === 'dead')
+    const ward = dead && { id: dead.id, group: dead.group, at: { level: dead.level, x: dead.x, y: dead.y } }
+    return { reason, step: this.step, who: kind, at: { level, x, y }, ...(this.airless && { air: supply }), ...(ward && { ward }) }
   }
 }
 

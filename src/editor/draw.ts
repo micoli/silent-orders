@@ -162,7 +162,7 @@ const PAINT: Record<ListName, (pen: Pen, element: Element, points: Point[], leve
     label(pen, `${count}`, at!, 0.45, '#ffffff')
   },
   objectives: (pen, objective, points) => {
-    if (objective.kind === 'reach') area(pen, points, '#d9a44150', '#d9a441')
+    if (objective.kind === 'reach' || objective.kind === 'escort') area(pen, points, '#d9a44150', '#d9a441')
     else if (objective.kind === 'destroy') {
       if (CATALOG.has(objective.target.model)) area(pen, footprintOf(objective.target), '#c8402e90', '#c8402e')
     } else if (points[0]) dot(pen, points[0], 0.35, '#d9a441')
@@ -171,6 +171,12 @@ const PAINT: Record<ListName, (pen: Pen, element: Element, points: Point[], leve
   restricted: (pen, _, points) => {
     area(pen, points, '#c8402e28')
     line(pen, [...points, points[0]!], '#c8402e', 0.12, [0.4, 0.25])
+  },
+  wards: (pen, { members, tied }, _, level) => {
+    for (const member of members) {
+      if (member.level !== level) continue
+      dot(pen, member, 0.34, '#7fb0ff', tied ? '#e08a2e' : '#ffffff')
+    }
   },
   team: (pen, { specialist }, [at]) => {
     dot(pen, at!, 0.38, SPECIALIST_COLORS[specialist]!, '#ffffff')
@@ -182,7 +188,7 @@ const PAINT: Record<ListName, (pen: Pen, element: Element, points: Point[], leve
   drones: (pen, { patrol }, _, level, selected) => drawPatrol(pen, patrol, MACHINE_COLOR, 'D', level, selected),
   cameras: (pen, camera) => drawCamera(pen, camera),
 }
-const ORDER: ListName[] = ['floors', 'surfaces', 'rooms', 'extraction', 'restricted', 'links', 'furniture', 'fences', 'walls', 'doors', 'panels', 'reinforcements', 'airStations', 'alarms', 'objectives', 'vehicles', 'drones', 'cameras', 'guards', 'team'] // biome-ignore format: a list
+const ORDER: ListName[] = ['floors', 'surfaces', 'rooms', 'extraction', 'restricted', 'links', 'furniture', 'fences', 'walls', 'doors', 'panels', 'reinforcements', 'airStations', 'alarms', 'objectives', 'vehicles', 'drones', 'cameras', 'guards', 'wards', 'team'] // biome-ignore format: a list
 
 // Rooms of the same colour share their air; the smallest ones are painted last, over the rooms around them.
 const drawCompartments = (pen: Pen, mission: Mission, level: number) => {

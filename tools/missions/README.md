@@ -123,6 +123,17 @@ What the first missions of the era taught:
 - A way that needs a hologram or a pulse is shown by a test of `src/playtest`, as [greenhouse.test.ts](../../src/playtest/greenhouse.test.ts) does.
 - A game has 300 s of computing, 200 when tuning, and is then lost as `out of time`: large maps take longer to search.
 
+## Wards
+
+```json
+"wards": [{ "name": { "fr": "Ambassadeur", "en": "Ambassador" }, "look": "ambassador", "voice": "man", "tied": true, "members": [{ "level": 0, "x": 20, "y": 6 }] }],
+"objectives": [{ "kind": "escort", "name": { "fr": "Escorter l'ambassadeur", "en": "Escort the ambassador" }, "group": 0, "level": 0, "shape": { "x": 2, "y": 14, "width": 6, "height": 6 } }]
+```
+
+- `look` is `ambassador`, `banker` or `captive`. `minimum` on the objective lets some of a group be lost.
+- In a walkthrough, `{ "who": "spy", "escort": 0 }` takes in charge the group of objective 0, and `{ "who": "spy", "wait": true }` leaves whoever follows where they are. A `go` step ends once the wards have caught up.
+- The simulated player asks every spot to stay safe for as long as the file takes to pass: keep cover long enough for the whole group, and groups small.
+
 ## Drafts
 
 A mission of [drafts](../../src/shared/mission/drafts) is hidden from the players. Its walkthrough is in `src/playtest/drafts/walkthroughs`. `npm run playtest -- deimos-yard` and `npm run missions:review -- deimos-yard` take it by its name: the won game goes to `src/playtest/drafts/solutions`, and it has no stats nor rank.

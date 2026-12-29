@@ -10,6 +10,7 @@ import { doubtOf } from '../shared/world/guardMind'
 import { ARM_REACH, FOLLOW_SECONDS, HOLOGRAM, MEMORY_SECONDS } from '../shared/world/rules'
 import { isLow, isUnderWater, type Specialist } from '../shared/world/specialist'
 import type { Vehicle } from '../shared/world/vehicle'
+import type { Ward } from '../shared/world/ward'
 import type { World } from '../shared/world/world'
 import type { Ear } from '../sound/speaker'
 import { type AirCost, airStateOf, isAirShown } from './air'
@@ -23,7 +24,7 @@ import { Machine } from './machine'
 import { dashedRing, isUnheard, noiseRing, RingClip } from './noiseRings'
 import { PlanMarks, type ShownStep } from './planMarks'
 import { RadioSigns } from './radioSigns'
-import { guardStanceOf, stanceOf } from './stances'
+import { guardStanceOf, stanceOf, wardStanceOf } from './stances'
 import { createSurroundings } from './surroundings'
 import { Things } from './things'
 import { Vehicles } from './vehicles'
@@ -74,6 +75,7 @@ export interface Scene {
   world: World
   // As shown now, between two steps of the world.
   specialists: Specialist[]
+  wards: Ward[]
   guards: Guard[]
   vehicles: Vehicle[]
   // The guards whose cone is shown.
@@ -107,6 +109,7 @@ export class Stage {
   private readonly raycaster = new THREE.Raycaster()
   private readonly layers: LevelMesh[]
   private readonly figures: Figure[]
+  private readonly wards: { figure: Figure; mark: THREE.Mesh }[]
   private readonly guards = new Map<number, { figure: Figure | Machine; mark: GuardMark }>()
   private readonly vehicles = new Vehicles()
   private readonly awake = new Set<number>()
@@ -165,6 +168,10 @@ export class Stage {
     ]
     this.figures = mission.team.map(({ specialist }) => new Figure(specialist, mission.era, undefined, mission.faction))
     this.ripples = this.figures.map(() => ring(0.6, 0xdff3ff, true))
+    this.wards = mission.wards.flatMap(({ look, members }) =>
+      members.map(() => ({ figure: new Figure(look, mission.era), mark: ring(0.4, 0x7fb0ff, true) })),
+    )
+    this.scene.add(...this.wards.flatMap(({ figure, mark }) => [figure.group, mark]))
     this.airMarks = mission.airRooms ? mission.team.map(() => new Label({ x: 0.5, y: 1.15 })) : []
     this.radioSigns = mission.airRooms ? new RadioSigns() : null
     const ringMaterials = this.noiseRings.map(({ material }) => material)
@@ -292,6 +299,7 @@ export class Stage {
     this.selection.visible = true
     this.selection.position.set(who.x, who.z + 0.05, who.y)
     this.drawFollowers(specialists, selection)
+    this.drawWards(scene)
     const goal = who.legs.at(-1)?.to
     this.goal.visible = !!goal
     if (goal) this.goal.position.set(goal.x, this.mission.levels[goal.level]!.base + 0.05, goal.y)
@@ -308,6 +316,18 @@ export class Stage {
     this.radioSigns?.update(world, scene.guards, this.unitsPerPixel)
     this.shownViewed = viewed
     this.renderer.render(this.scene, this.camera)
+  }
+
+  private drawWards({ world, wards, viewed, time }: Scene): void {
+    wards.forEach((ward, i) => {
+      const { figure, mark } = this.wards[i]!
+      const { tied, taken } = world.escorts[ward.group]!
+      figure.tie(tied, false)
+      figure.pose(ward, wardStanceOf(ward, tied), ward.running, time)
+      figure.group.visible = ward.level <= viewed
+      mark.visible = figure.group.visible && ward.condition === 'up' && !ward.safe && (!taken || world.escorts[ward.group]!.by === null)
+      mark.position.set(ward.x, ward.z + 0.05, ward.y)
+    })
   }
 
   private drawFollowers(specialists: Specialist[], [, ...others]: readonly number[]): void {

@@ -1,7 +1,7 @@
 import type { Point } from '../shared/geometry/polygon'
 import type { ItemName } from '../shared/mission/catalog'
 import type { GuardKind, MissionJson, SpecialistKind, SurfaceKind } from '../shared/mission/schema'
-import { LINKS, SPECIALISTS, SURFACES } from '../shared/mission/schema'
+import { LINKS, MAX_WARDS, SPECIALISTS, SURFACES } from '../shared/mission/schema'
 import { VEHICLES } from '../shared/mission/vehicles'
 import { add, replace } from './edits'
 import { elementAt, type Selection } from './elements'
@@ -27,6 +27,8 @@ export const TOOLS = {
   take: { label: 'Take', key: 'k', icon: '💼' },
   destroy: { label: 'Destroy', key: 'b', icon: '💥' },
   reach: { label: 'Reach', key: 'h', icon: '📍' },
+  ward: { label: 'Ward', key: ',', icon: '🧍' },
+  escort: { label: 'Escort to', key: '.', icon: '🛟' },
   restricted: { label: 'Restricted', key: 'c', icon: '⛔' },
   climb: { label: 'Climb', key: 'i', icon: '🌿' },
   extraction: { label: 'Extraction', key: 'x', icon: '🏁' },
@@ -50,6 +52,8 @@ export const hasVacuum = ({ era, airless }: MissionJson): boolean => era === '23
 
 export const isOffered = (tool: Tool, json: MissionJson): boolean => {
   if (tool === 'airlock' || tool === 'panel' || tool === 'airStation') return hasVacuum(json)
+  if (tool === 'ward') return !hasVacuum(json)
+  if (tool === 'escort') return !!json.wards?.length
   if (tool === 'vehicle') return Object.values(VEHICLES).some(({ eras }) => eras.includes(json.era))
   return true
 }
@@ -81,6 +85,7 @@ export const isDragged = (tool: Tool) =>
     'stairs',
     'climb',
     'reach',
+    'escort',
     'restricted',
   ].includes(tool)
 
@@ -124,6 +129,12 @@ export const drawn = (json: MissionJson, level: number, tool: Tool, a: Point, b:
       return flat ? null : add(json, level, 'restricted', { level, shape })
     case 'reach':
       return flat ? null : add(json, level, 'objectives', { ...GOAL, kind: 'reach', level, shape })
+    case 'escort': {
+      if (flat || !json.wards?.length) return null
+      // The first group nobody escorts yet.
+      const free = json.wards.findIndex((_, group) => !json.objectives.some((each) => each.kind === 'escort' && each.group === group))
+      return add(json, level, 'objectives', { ...GOAL, kind: 'escort', group: Math.max(0, free), level, shape })
+    }
     case 'climb':
     case 'ladder':
     case 'stairs':
@@ -161,6 +172,20 @@ export const placed = (
     if (tool === 'drone') return add(json, level, list, { patrol })
     const crew = [0, 90].map((facing) => ({ kind: 'patroller', facing })).slice(0, VEHICLES[options.vehicle]!.seats.length)
     return add(json, level, list, { model: options.vehicle, patrol, crew })
+  }
+  if (tool === 'ward') {
+    // With a group already selected, each click adds someone to it.
+    const known = selection?.list === 'wards' ? elementAt(json, level, selection) : null
+    if (!known)
+      return add(json, level, 'wards', {
+        name: { fr: 'Otages', en: 'Hostages' },
+        look: 'captive',
+        voice: 'man',
+        tied: false,
+        members: [spot],
+      })
+    if (known.members.length >= MAX_WARDS) return null
+    return { json: replace(json, level, selection!, { ...known, members: [...known.members, spot] }), selection }
   }
   if (tool === 'start') {
     const missing = SPECIALISTS.find((kind: SpecialistKind) => !json.team.some(({ specialist }) => specialist === kind))
