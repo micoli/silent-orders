@@ -4,6 +4,7 @@ import { fileOf, SOUNDS, type SoundName } from './catalog'
 import { roomFor, type Voice } from './crowd'
 import type { Place } from './cues'
 import { type DroneName, Drones } from './drones'
+import { levelAt } from './reach'
 import { onSettings, soundSettings } from './settings'
 
 export interface Ear extends Place {
@@ -88,10 +89,12 @@ export class Speaker {
   }
 
   // Returns how to stop it, null when it is not played. Without a place it comes from everywhere.
-  play(name: SoundName, at: Place | null, rate = 1, muffled = false): (() => void) | null {
+  // With a gap, the volume follows it, and the place only tells the direction.
+  play(name: SoundName, at: Place | null, rate = 1, muffled = false, gap?: number): (() => void) | null {
     if (!this.ready) return null
-    const distance = at && this.ear ? Math.hypot(at.x - this.ear.x, at.y - this.ear.y, at.z - this.ear.z) : 0
-    if (distance > FURTHEST) return null
+    const level = gap === undefined ? 1 : levelAt(gap)
+    const distance = gap ?? (at && this.ear ? Math.hypot(at.x - this.ear.x, at.y - this.ear.y, at.z - this.ear.z) : 0)
+    if (level === 0 || distance > FURTHEST) return null
     const leaving = roomFor(this.playing, distance)
     if (leaving === null) return null
     if (leaving) this.stop(leaving)
@@ -99,12 +102,21 @@ export class Speaker {
     const howl = this.howlOf(name, this.pick(name))
     const id = howl.play()
     this.route(howl, id, muffled)
-    howl.volume(own * soundSettings().volumes[channel], id)
+    howl.volume(own * level * soundSettings().volumes[channel], id)
     if (rate !== 1) howl.rate(rate, id)
-    if (at) howl.pos(at.x, at.z, at.y, id)
+    const place = at && gap !== undefined ? this.closeTo(at) : at
+    if (place) howl.pos(place.x, place.z, place.y, id)
     const playing = { id, howl, distance }
     this.playing.push(playing)
     return () => this.stop(playing)
+  }
+
+  // Brought within full volume of the ear, in the same direction.
+  private closeTo(at: Place): Place {
+    const { ear } = this
+    if (!ear) return at
+    const share = Math.min(1, CLOSE / Math.hypot(at.x - ear.x, at.y - ear.y, at.z - ear.z))
+    return { x: ear.x + (at.x - ear.x) * share, y: ear.y + (at.y - ear.y) * share, z: ear.z + (at.z - ear.z) * share }
   }
 
   setDrone(name: DroneName, level: number): void {

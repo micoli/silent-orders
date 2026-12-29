@@ -17,9 +17,12 @@ export interface Place {
   z: number
 }
 
+// Whose steps are heard.
+export type Gait = 'guard' | 'team'
+
 export type Cue =
   // `direct` for what is heard the same from either side of a hull.
-  | { kind: 'sound'; name: EffectName; at: Place | null; direct?: true }
+  | { kind: 'sound'; name: EffectName; at: Place | null; direct?: true; gait?: Gait }
   | { kind: 'talk'; guard: number; situation: GuardSituation; at: Place }
   | { kind: 'cry'; guard: number; at: Place }
   | { kind: 'reply'; who: SpecialistKind; situation: Situation }
@@ -130,7 +133,7 @@ export class Cues {
   }
 
   private steps(world: World, before: Snapshot, now: Snapshot): Cue[] {
-    const step = (body: Body, was: Heard | undefined, is: Heard, crawling: boolean, stride: number, inWater = false): Cue[] => {
+    const step = (gait: Gait, body: Body, was: Heard | undefined, is: Heard, crawling: boolean, stride: number, inWater = false): Cue[] => {
       if (!was) return []
       const gap = Math.hypot(body.x - was.x, body.y - was.y, body.z - was.z)
       if (gap === 0 || gap > LEAP) return []
@@ -138,20 +141,20 @@ export class Cues {
       if (is.walked < stride) return []
       is.walked %= stride
       // Nothing strokes the void.
-      if (inWater) return isInSpace(world.mission, body) ? [] : [{ kind: 'sound', name: 'swim', at: placeOf(body) }]
+      if (inWater) return isInSpace(world.mission, body) ? [] : [{ kind: 'sound', name: 'swim', at: placeOf(body), gait }]
       const ground = body.climbed > 0 ? 'metal' : groundAt(world.mission, body)
-      if (!crawling) return [{ kind: 'sound', name: `step-${ground}`, at: placeOf(body) }]
-      return [{ kind: 'sound', name: ground === 'hard' || ground === 'metal' ? 'crawl-hard' : 'crawl-soft', at: placeOf(body) }]
+      if (!crawling) return [{ kind: 'sound', name: `step-${ground}`, at: placeOf(body), gait }]
+      return [{ kind: 'sound', name: ground === 'hard' || ground === 'metal' ? 'crawl-hard' : 'crawl-soft', at: placeOf(body), gait }]
     }
     return [
       ...world.specialists.flatMap((who) => {
         const stride = who.wet ? STRIDE.swim : who.crawling ? STRIDE.crawl : who.running ? STRIDE.run : STRIDE.walk
-        return step(who, before.specialists.get(who.kind), now.specialists.get(who.kind)!, who.crawling, stride, who.wet)
+        return step('team', who, before.specialists.get(who.kind), now.specialists.get(who.kind)!, who.crawling, stride, who.wet)
       }),
       ...world.guards.flatMap((guard) => {
         if (guard.condition !== 'up' || guard.machine || guard.ride?.aboard || !isHeard(world, guard)) return []
         const stride = guard.state === 'alert' ? STRIDE.run : STRIDE.walk
-        return step(guard, before.guards.get(guard.id), now.guards.get(guard.id)!, false, stride)
+        return step('guard', guard, before.guards.get(guard.id), now.guards.get(guard.id)!, false, stride)
       }),
     ]
   }
