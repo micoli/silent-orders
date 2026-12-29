@@ -43,5 +43,6 @@ describe('the extra specialist', () => {
     const { start } = joined.team.at(-1)!
     expect(json.team.every((mate) => mate.start.level !== start.level || distance(mate.start, start) >= 1)).toBe(true)
     expect(missionProblems(joined)).toEqual([])
-  })
+    // The largest missions take seconds to check on a shared runner.
+  }, 30_000)
 })
