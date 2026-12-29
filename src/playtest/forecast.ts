@@ -26,7 +26,9 @@ type Watcher = Pick<Guard, 'id' | 'kind' | 'level' | 'x' | 'y' | 'z' | 'facing' 
 interface Pose {
   guard: Watcher
   ahead: { x: number; y: number }
-  frames: number[]
+  // First and last frame of each unbroken stretch.
+  runs: [number, number][]
+  count: number
   cone: { near: number; far: number; cosine: number }
   // Whether they see the spots around, by spot and posture.
   sight: Map<number, boolean>
@@ -223,12 +225,22 @@ export class Forecast {
         const key = `${id}/${eye}/${facing.toFixed(1)}`
         const pose = poses.get(key)
         if (pose) {
-          pose.frames.push(frame)
+          const last = pose.runs.at(-1)!
+          if (last[1] === frame - 1) last[1] = frame
+          else pose.runs.push([frame, frame])
+          pose.count++
           continue
         }
         const sight = sights.get(eye) ?? new Map<number, boolean>()
         sights.set(eye, sight)
-        poses.set(key, { guard, ahead: { x: Math.cos(facing), y: Math.sin(facing) }, frames: [frame], cone: widened(guard), sight })
+        poses.set(key, {
+          guard,
+          ahead: { x: Math.cos(facing), y: Math.sin(facing) },
+          runs: [[frame, frame]],
+          count: 1,
+          cone: widened(guard),
+          sight,
+        })
       }
     })
     return [...poses.values()]
@@ -237,8 +249,9 @@ export class Forecast {
   // For how much of the time each guard would notice someone at a spot, by the id of the guard.
   watchersAt(spot: Spot, look: Look): Map<number, number> {
     const shares = new Map<number, number>()
-    for (const { guard, frames } of this.posesNoticing({ ...spot, z: heightOf(spot.level) }, look))
-      shares.set(guard.id, (shares.get(guard.id) ?? 0) + frames.length / this.frames.length)
+    this.forNoticing({ ...spot, z: heightOf(spot.level) }, look, ({ guard, count }) => {
+      shares.set(guard.id, (shares.get(guard.id) ?? 0) + count / this.frames.length)
+    })
     return shares
   }
 
@@ -259,11 +272,12 @@ export class Forecast {
   }
 
   // `key` names the spot and the posture, to look only once from each place.
-  private posesNoticing(spot: Spot & { z: number }, look: Look, key?: number): Pose[] {
+  private forNoticing(spot: Spot & { z: number }, look: Look, found: (pose: Pose) => void, key?: number): void {
     const disguised = look.uniform !== null && (look.uniform === 'officer' || !this.isRestricted(spot))
     const chest = { x: spot.x, y: spot.y, z: spot.z + (look.crawling ? CHEST.crawling : CHEST.standing) }
-    return this.posesAround(spot).filter(({ guard, ahead, cone, sight }) => {
-      if (disguised && guard.kind !== 'officer') return false
+    for (const pose of this.posesAround(spot)) {
+      const { guard, ahead, cone, sight } = pose
+      if (disguised && guard.kind !== 'officer') continue
       const reach = (disguised ? OFFICER_EXPOSES.reach : look.crawling ? cone.near : cone.far) + SPARE.cells
       const [dx, dy] = [spot.x - guard.x, spot.y - guard.y]
       const gap = dx * dx + dy * dy
@@ -271,20 +285,27 @@ export class Forecast {
       const inEarshot = onFoot && !look.crawling && !disguised && Math.abs(guard.z - spot.z) < 1 && gap <= (NOISE.walk + SPARE.steps) ** 2
       const heard = inEarshot && carries(this.mission, spot, guard)
       if (gap > reach * reach || ((guard.machine || gap > 1) && !heard && dx * ahead.x + dy * ahead.y < cone.cosine * Math.sqrt(gap)))
-        return false
-      const known = key === undefined ? undefined : sight.get(key)
-      if (known !== undefined) return known
-      const eye = guardEye(guard as unknown as Guard)
-      const seen = AROUND.some(([x, y]) => canSee(this.mission, eye, { ...chest, x: chest.x + x!, y: chest.y + y! }))
-      if (key !== undefined) sight.set(key, seen)
-      return seen
-    })
+        continue
+      let seen = key === undefined ? undefined : sight.get(key)
+      if (seen === undefined) {
+        const eye = guardEye(guard as unknown as Guard)
+        seen = AROUND.some(([x, y]) => canSee(this.mission, eye, { ...chest, x: chest.x + x!, y: chest.y + y! }))
+        if (key !== undefined) sight.set(key, seen)
+      }
+      if (seen) found(pose)
+    }
   }
 
   private intervalsAt(spot: Spot & { z: number }, look: Look, key: number, spare: number): SafeInterval[] {
     const watched = new Uint8Array(this.frames.length)
-    for (const { frames } of this.posesNoticing(spot, look, key))
-      for (const frame of frames) for (let k = -spare; k <= spare; k++) watched[frame + k] = 1
+    this.forNoticing(
+      spot,
+      look,
+      ({ runs }) => {
+        for (const [first, last] of runs) watched.fill(1, Math.max(0, first - spare), last + spare + 1)
+      },
+      key,
+    )
     return this.clearIntervals(watched).map((interval) => ({ id: ++this.intervals, ...interval }))
   }
 

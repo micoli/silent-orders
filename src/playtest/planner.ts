@@ -84,7 +84,7 @@ const freeNodeNear = (mission: Mission, spot: Spot, ways: Ways): Spot | null => 
   return closest ?? null
 }
 
-const linksFrom = (mission: Mission, ways: Ways) => {
+const findLinks = (mission: Mission, ways: Ways) => {
   const found = new Map<number, { to: Spot; link: Link }[]>()
   for (const link of mission.links) {
     if ((link.kind === 'climb' && !ways.climbs) || link.locked) continue
@@ -93,6 +93,17 @@ const linksFrom = (mission: Mission, ways: Ways) => {
     for (const [from, to] of [[bottom, top], [top, bottom]] as const) found.set(nodeOf(mission, from), [...(found.get(nodeOf(mission, from)) ?? []), { to, link }]) // biome-ignore format: both ways
   }
   return found
+}
+
+const linked = new WeakMap<Mission, Map<string, ReturnType<typeof findLinks>>>()
+
+const linksFrom = (mission: Mission, ways: Ways) => {
+  const known = linked.get(mission) ?? new Map<string, ReturnType<typeof findLinks>>()
+  linked.set(mission, known)
+  const key = `${!!ways.climbs}/${!!ways.swims}/${ways.suit ?? true}/${!!ways.afloat}/${!!ways.ignoresLocks}`
+  const links = known.get(key) ?? findLinks(mission, ways)
+  known.set(key, links)
+  return links
 }
 
 const isWet = ({ levels }: Mission, level: number, node: number, { swims }: Ways) => !!swims && levels[level]!.wet[node] === 1
@@ -209,9 +220,9 @@ export const planWalk = (
   // In the water they stay at the surface, where only a head shows.
   const suitless = walker.suitlessUniform
   const lookAt = (spot: Spot, crawling: boolean) => ({ crawling: crawling || isSwum(spot), uniform, suitless })
-  const linked = linksFrom(mission, ways)
+  const onFoot = linksFrom(mission, ways)
   // Airlocks are locked and unlocked on the way.
-  const links = maps.map((map) => (breath && map !== mission ? linksFrom(map, ways) : linked))
+  const links = maps.map((map) => (breath && map !== mission ? linksFrom(map, ways) : onFoot))
   const best = new Map<number, number>()
   const fronts = new Map<number, State[]>()
   const memory = breath ? null : memoryOf(forecast, mission, phases, walker)
