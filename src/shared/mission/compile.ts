@@ -209,15 +209,58 @@ const stairsAt = (links: MissionJson['links'], index: number): Barrier[] =>
 
 type Ground = Pick<Level, 'floors' | 'barriers' | 'taken' | 'water'>
 
+// How close to the line of a barrier a body cannot stand.
+const reachOf = ({ half }: Barrier) => half + BODY_RADIUS - 1e-6
+
 // Whether someone fits at a point; someone who swims also does in the water.
 export const fits = ({ floors, barriers, taken, water }: Ground, point: Point, swims = false): boolean =>
   insideAny(floors, point) &&
   !insideAny(swims ? taken.filter((points) => !water.includes(points)) : taken, point) &&
   barriers.every((barrier) => {
     if (swims && barrier.kind === 'water') return true
-    const gap = barrier.half + BODY_RADIUS
-    return areFurther(barrier, point, point, gap) || distanceToSegment(barrier, point) >= gap - 1e-6
+    const reach = reachOf(barrier)
+    return areFurther(barrier, point, point, reach) || distanceToSegment(barrier, point) >= reach
   })
+
+// Visits the nodes of the walking grid within `margin` of the box around some points.
+const eachNodeAround = (points: Point[], margin: number, columns: number, rows: number, visit: (i: number, node: Point) => void) => {
+  const span = (values: number[], count: number) => [
+    Math.max(0, Math.ceil((Math.min(...values) - margin) / NODE_STEP)),
+    Math.min(count - 1, Math.floor((Math.max(...values) + margin) / NODE_STEP)),
+  ]
+  const [west, east] = span(points.map(({ x }) => x), columns) // biome-ignore format: a pair
+  const [north, south] = span(points.map(({ y }) => y), rows) // biome-ignore format: a pair
+  for (let row = north!; row <= south!; row++)
+    for (let column = west!; column <= east!; column++) visit(row * columns + column, { x: column * NODE_STEP, y: row * NODE_STEP })
+}
+
+const insideGrid = (polygons: Point[][], columns: number, rows: number): Uint8Array => {
+  const grid = new Uint8Array(columns * rows)
+  for (const points of polygons)
+    eachNodeAround(points, BODY_RADIUS, columns, rows, (i, node) => {
+      if (!grid[i] && insidePolygon(points, node)) grid[i] = 1
+    })
+  return grid
+}
+
+// The same as `fits` on every node, but each obstacle only looks at the nodes around it.
+const freeGrid = ({ floors, barriers, taken, water }: Ground, columns: number, rows: number, swims = false): Uint8Array => {
+  const grid = insideGrid(floors, columns, rows)
+  for (const points of taken) {
+    if (swims && water.includes(points)) continue
+    eachNodeAround(points, BODY_RADIUS, columns, rows, (i, node) => {
+      if (grid[i] && insidePolygon(points, node)) grid[i] = 0
+    })
+  }
+  for (const barrier of barriers) {
+    if (swims && barrier.kind === 'water') continue
+    const reach = reachOf(barrier)
+    eachNodeAround([barrier.a, barrier.b], reach, columns, rows, (i, node) => {
+      if (grid[i] && distanceToSegment(barrier, node) < reach) grid[i] = 0
+    })
+  }
+  return grid
+}
 
 const levelOf = (json: LevelJson, index: number, mission: MissionJson, columns: number, rows: number): Level => {
   const outdoors = pointsOf({ x: 0, y: 0, width: mission.width, height: mission.height })
@@ -238,11 +281,9 @@ const levelOf = (json: LevelJson, index: number, mission: MissionJson, columns: 
     taken: [...water, ...solids.map(footprintOf)],
     water,
   }
-  const gridOf = (isIn: (point: Point) => boolean) =>
-    Uint8Array.from({ length: columns * rows }, (_, i) => (isIn(nodeAt(i, columns)) ? 1 : 0))
-  const free = gridOf((point) => fits(level, point))
+  const free = freeGrid(level, columns, rows)
   if (!water.length) return { ...level, free, swim: free, wet: new Uint8Array(free.length) }
-  return { ...level, free, swim: gridOf((point) => fits(level, point, true)), wet: gridOf((point) => insideAny(water, point)) }
+  return { ...level, free, swim: freeGrid(level, columns, rows, true), wet: insideGrid(water, columns, rows) }
 }
 
 const nodeAt = (index: number, columns: number): Point => ({
