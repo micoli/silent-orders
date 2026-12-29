@@ -1,0 +1,44 @@
+{
+  "base": "tv-studio",
+  "briefing": {
+    "fr": "À vingt heures, la chaîne diffusera un faux. Le car régie, puis l’original dans la salle de montage. Restez à l’écoute de la radio.",
+    "en": "At eight the channel will air a fake. The outside broadcast van, then the original in the editing room. Stay by the radio."
+  },
+  "par": 420,
+  "objectives": [
+    {
+      "kind": "destroy",
+      "name": {
+        "fr": "Détruire le serveur de secours",
+        "en": "Destroy the backup server"
+      },
+      "target": {
+        "level": 0,
+        "x": 29,
+        "y": 2.5,
+        "model": "servers"
+      },
+      "item": "film",
+      "hidden": true
+    }
+  ],
+  "events": [
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 1
+      },
+      "warning": 30,
+      "message": {
+        "fr": "La chaîne a basculé sur un serveur de secours, derrière le studio, côté nord. Le faux passera quand même si vous le laissez intact.",
+        "en": "The channel has switched to a backup server, behind the studio, on the north side. The fake still airs if you leave it standing."
+      },
+      "effects": [
+        {
+          "kind": "objective",
+          "objective": 3
+        }
+      ]
+    }
+  ]
+}

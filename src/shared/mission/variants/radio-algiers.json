@@ -1,0 +1,44 @@
+{
+  "base": "radio-algiers",
+  "briefing": {
+    "fr": "Alger, avril 1961. Des généraux tiennent le micro. Prenez la bande enregistrée, et restez à l’écoute de la radio : la leur ne dit pas tout.",
+    "en": "Algiers, April 1961. Generals hold the microphone. Take the recorded tape, and stay by the radio: theirs does not say everything."
+  },
+  "par": 360,
+  "objectives": [
+    {
+      "kind": "destroy",
+      "name": {
+        "fr": "Détruire la copie de la bande",
+        "en": "Destroy the copy of the tape"
+      },
+      "target": {
+        "level": 0,
+        "x": 15.5,
+        "y": 8.5,
+        "model": "metal-shelf"
+      },
+      "item": "tapes",
+      "hidden": true
+    }
+  ],
+  "events": [
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 0
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Un technicien a parlé : la bande a été copiée. La copie est sur une étagère de la bandothèque, faites-la sauter.",
+        "en": "A sound engineer has talked: the tape was copied. The copy is on a shelf in the tape library, blow it up."
+      },
+      "effects": [
+        {
+          "kind": "objective",
+          "objective": 3
+        }
+      ]
+    }
+  ]
+}
