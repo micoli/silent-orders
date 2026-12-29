@@ -37,12 +37,16 @@ describe('the extra specialist', () => {
   // Some missions call for everyone.
   const roomy = MISSIONS.filter((json) => extrasFor(json).length)
 
-  it.each(roomy.map((json) => [json.id, json] as const))('fits in %s', (_, json) => {
-    const extra = extrasFor(json).at(-1)!
-    const joined = withExtra(json, extra)
-    const { start } = joined.team.at(-1)!
-    expect(json.team.every((mate) => mate.start.level !== start.level || distance(mate.start, start) >= 1)).toBe(true)
-    expect(missionProblems(joined)).toEqual([])
-    // The largest missions take seconds to check on a shared runner.
-  }, 30_000)
+  it.each(roomy.map((json) => [json.id, json] as const))(
+    'fits in %s',
+    (_, json) => {
+      const extra = extrasFor(json).at(-1)!
+      const joined = withExtra(json, extra)
+      const { start } = joined.team.at(-1)!
+      expect(json.team.every((mate) => mate.start.level !== start.level || distance(mate.start, start) >= 1)).toBe(true)
+      expect(missionProblems(joined)).toEqual([])
+      // The largest missions take seconds to check on a shared runner.
+    },
+    30_000,
+  )
 })
