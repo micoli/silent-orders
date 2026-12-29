@@ -17,7 +17,7 @@ They write missions from definitions, play them with the simulated player of [AD
 
 Without a name, `missions:build`, `playtest` and `missions:review` take every mission: hours for `playtest`. The long missions take minutes a game.
 
-For a new mission: write its definition, `make --fast` until it wins, make, rank, then `npm test`. While writing, `npx vitest run src/playtest/proof -t bank` proves one mission alone. The skill `new-mission` does it from an idea. Building again overwrites what the editor changed in a mission. The first twenty missions and the training yard have no definition: they are only edited by hand, or in the editor.
+For a new mission: write its definition, `make --fast` until it wins, make, rank, then `npm test`. While writing, `npx vitest run src/playtest/proof -t bank` proves one mission alone. The skill `new-mission` does it from an idea. Building again refuses a mission changed by hand, in the editor or not, since its last build ([built.json](built.json) keeps its fingerprint): put the changes in the definition, or overwrite them with `npm run missions:build -- --force bank`. The first twenty missions and the training yard have no definition: they are only edited by hand, or in the editor.
 
 A training ground, such as `practice-quarry`, has `"order": 0` in [stats.json](stats.json): `missions:rank` gives it rank 0, keeps its `par`, and counts the other missions from 1. Set both by hand before the first ranking. Its demonstration is written by hand in [src/game/lessons](../../src/game/lessons), with each order at the step of the world it is given, and listed in [lesson.ts](../../src/game/lesson.ts).
 
