@@ -1,6 +1,6 @@
 # Evolved missions: specification
 
-Status: events, variant format, removal proof and the Amsterdam variant are built; the three other variants are not. Extends [spec.md](spec.md); terms are in [GLOSSARY.md](../GLOSSARY.md). Numbers are starting points, to be tuned by playing.
+Status: events, variant format, removal proof and the four pilot variants are built; none passes the whole proof yet. Extends [spec.md](spec.md); terms are in [GLOSSARY.md](../GLOSSARY.md). Numbers are starting points, to be tuned by playing.
 
 ## Why
 
@@ -75,7 +75,16 @@ Limits of the removal proof: the simulated player only uses the abilities writte
 2. The three other variants.
 3. More are made only if, after playing them, at least 3 of the 4 variants are preferred to their original for a replay.
 
-The Amsterdam variant is won by 4 of 4 steady games and passes the removal proof, but only 2 of 6 sloppy games win (point 4 asks for 3), and it lasts 1.3 times as long as the original.
+| Variant | Steady | Sloppy | Removal proof fails for |
+|---|---|---|---|
+| amsterdam-registry | 4/4 | 2/6 | none |
+| vienna-wheel | 2/4 | 0/6 | spy (won without), infiltrator (no ability step) |
+| night-zoo | 2/4 | 2/6 | marksman (won without), spy and infiltrator (no ability step) |
+| last-connection | 4/4 | 6/6 | technician (won without), infiltrator (no ability step) |
+
+Point 4 asks for 3 sloppy games of 6; Amsterdam also lasts only 1.3 times as long as the original.
+
+Tried without success: a fixed sentry watching the objective of a specialist. It made the proof sharper but the mission far harder to win.
 
 ## What changes
 

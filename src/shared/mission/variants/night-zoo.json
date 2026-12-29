@@ -1,0 +1,121 @@
+{
+  "base": "night-zoo",
+  "briefing": {
+    "fr": "Un zoo réputé revend ses naissances à des collectionneurs. Ce soir, le bureau du directeur est fermé à clé. Prenez le registre, les puces et l’ordinateur. Restez à l’écoute de la radio.",
+    "en": "A respected zoo is selling its newborns to private collectors. Tonight the director’s office is locked. Take the register, the tracking chips and the laptop. Stay by the radio."
+  },
+  "par": 720,
+  "team": [
+    {
+      "specialist": "marksman",
+      "start": {
+        "level": 0,
+        "x": 3,
+        "y": 42
+      }
+    },
+    {
+      "specialist": "spy",
+      "start": {
+        "level": 0,
+        "x": 5,
+        "y": 43
+      }
+    },
+    {
+      "specialist": "technician",
+      "start": {
+        "level": 0,
+        "x": 3,
+        "y": 44
+      }
+    },
+    {
+      "specialist": "infiltrator",
+      "start": {
+        "level": 0,
+        "x": 5,
+        "y": 41
+      }
+    }
+  ],
+  "locked": [
+    {
+      "level": 0,
+      "from": [42, 12],
+      "to": [42, 13.5]
+    },
+    {
+      "level": 0,
+      "from": [45, 17],
+      "to": [46.5, 17]
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": {
+        "fr": "Saisir la liste des acheteurs",
+        "en": "Seize the list of buyers"
+      },
+      "item": "documents",
+      "at": {
+        "level": 0,
+        "x": 43.5,
+        "y": 29.5
+      },
+      "hidden": true
+    }
+  ],
+  "events": [
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 0
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Le registre ne nomme personne. Les acheteurs sont notés au vivarium, ne partez pas sans.",
+        "en": "The register names nobody. The buyers are written down in the reptile house, do not leave without them."
+      },
+      "effects": [
+        {
+          "kind": "objective",
+          "objective": 5
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 1
+      },
+      "warning": 30,
+      "message": {
+        "fr": "L’ordinateur a donné l’alerte. Des hommes arrivent, sortez par l’ouest du bassin.",
+        "en": "The laptop has sent an alert. Men are coming, leave west of the pool."
+      },
+      "effects": [
+        {
+          "kind": "extraction",
+          "level": 0,
+          "shape": {
+            "x": 1,
+            "y": 38,
+            "width": 8,
+            "height": 7
+          }
+        },
+        {
+          "kind": "reinforcements",
+          "count": 1,
+          "focus": {
+            "level": 0,
+            "x": 30,
+            "y": 8
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+[
+  { "who": "marksman", "snipe": 17 },
+  { "who": "spy", "take": 2 },
+  { "who": "technician", "disable": { "alarm": 0 } },
+  { "who": "technician", "disable": { "lock": 0 } },
+  { "who": "technician", "take": 0 },
+  { "who": "technician", "disable": { "lock": 1 } },
+  { "who": "spy", "take": 1 },
+  { "who": "infiltrator", "take": 5 }
+]
