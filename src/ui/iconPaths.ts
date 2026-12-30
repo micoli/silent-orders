@@ -28,6 +28,7 @@ type Tool =
   | 'cancel'
   | 'confirm'
   | 'give'
+  | 'crowd'
   | 'forget'
   | 'cover'
   | 'target'
@@ -103,6 +104,7 @@ export const ICON_PATHS: Record<IconName, string> = {
   cancel: 'M6 6l12 12M18 6L6 18',
   confirm: 'M4 12.500l5.500 5.500L20 6.500',
   give: 'M4 8.500h14.500L15 5M20 15.500H5.500L9 19',
+  crowd: `${circle(12, 7, 3)}${circle(5, 10, 2)}${circle(19, 10, 2)}M6.500 20c0-10 11-10 11 0M2 19c0-5 3-6 5-5M22 19c0-5-3-6-5-5`,
   forget: 'M8.500 5.500h12v13h-12L3 12zM11.500 9.500l5 5M16.500 9.500l-5 5',
   cover: 'M3 19.500h18M5 19.500v-5h6v5M11 19.500v-5h6v5M8 14.500v-4h6v4',
   target: `${circle(12, 12, 6)}M12 2.500v5M12 16.500v5M2.500 12h5M16.500 12h5`,

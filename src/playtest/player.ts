@@ -16,11 +16,13 @@ import { isInWater } from '../shared/space/path'
 import { canPierce, canSee, type Eye } from '../shared/space/sight'
 import { advance, heightOf, inAirlock, sendTo } from '../shared/world/body'
 import type { Ability, Command, Target } from '../shared/world/commands'
+import { isBlended } from '../shared/world/crowd'
 import { isInHackReach } from '../shared/world/orders'
 import {
   ARM_REACH,
   CHARGE,
   CHEST,
+  CROWD,
   DROWN_REACH,
   EYES,
   HACK,
@@ -82,6 +84,8 @@ export interface Failure {
 }
 
 const PATIENCE = 30
+// Passers-by move on: how long a spot among them is asked to stay safe.
+const AMONG = { rest: 2, notice: 1.5 }
 const LIMIT = 2400
 // Leaves room for a click that lands beside its target.
 const SLACK = 0.25
@@ -96,6 +100,7 @@ const lookOf = (who: Specialist): Look => ({
   crawling: isLow(who),
   uniform: who.carrying === null ? who.uniform : null,
   suitless: who.suitlessUniform,
+  bare: who.running || who.order !== null || who.carrying !== null || who.armedFor > 0,
 })
 
 class GivenUp extends Error {
@@ -256,6 +261,7 @@ class Player {
     const [ability, id] = 'stun' in step ? (['stun', step.stun] as const) : (['knife', step.knife] as const)
     const behind: Phase = {
       towards: undefined,
+      lasts: 0,
       finish: (spot, from, to) => {
         for (let time = from; time <= Math.min(to, from + 60); time += FRAME) {
           const guard = this.forecast.guardAt(id, time)
@@ -289,6 +295,7 @@ class Player {
       return isSeen(spot, eye, { x: guard.x, y: guard.y, z: guard.z + CHEST.standing })
     }
     return {
+      lasts: AIMING.seconds,
       finish: (spot, from, to) => {
         let seen = 0
         for (let time = from; time <= Math.min(to, from + 60); time += FRAME) {
@@ -423,6 +430,7 @@ class Player {
 
   private drown(who: SpecialistKind, id: number): void {
     const pulling: Phase = {
+      lasts: 0,
       finish: (spot, from, to) => {
         if (!isInWater(this.mission, spot)) return null
         for (let time = from; time <= Math.min(to, from + 60); time += FRAME) {
@@ -470,11 +478,13 @@ class Player {
 
   private acting(least: number, towards: Spot, isThere: (spot: Spot) => boolean): Phase {
     const seconds = least + this.hand.caution
-    return { towards, finish: (spot, from, to) => (isThere(spot) && from + seconds <= to ? from + seconds : null) }
+    return { towards, lasts: seconds, finish: (spot, from, to) => (isThere(spot) && from + seconds <= to ? from + seconds : null) }
   }
 
   private standing(goal: Spot): Phase {
-    return this.acting(REST, goal, (spot) => spot.level === goal.level && distance(spot, goal) <= 0.5)
+    const rest = this.mission.crowds.length ? AMONG.rest : REST
+    const { lasts: _, ...phase } = this.acting(rest, goal, (spot) => spot.level === goal.level && distance(spot, goal) <= 0.5)
+    return phase
   }
 
   // Anywhere out of sight for a good while.
@@ -525,8 +535,10 @@ class Player {
       const isThere = first.every(({ spot }) => spot.level === who.level && distance(spot, who) < 0.6)
       if (isThere && !isOver) {
         const start = way[first.length]!.time
-        // For a moving guard, the moment counts too.
-        if (phases[0]!.towards || start - now < 0.6) return
+        // For a moving guard, the moment counts too, as it does for what a crowd does not cover.
+        const { towards, lasts } = phases[0]!
+        const isEarly = this.mission.crowds.length > 0 && lasts !== undefined && start - now - lasts > 0.6
+        if ((towards && !isEarly) || start - now < 0.6) return
         this.mind(kind)
         this.pass(Math.min(0.5, start - now))
         continue
@@ -595,7 +607,8 @@ class Player {
       return this.send(who.kind, to, delay)
     }
     // Better to go back than to be caught here, and better to go on than to stay.
-    if (risky && !this.isCalm(who, who.crawling, 5)) return this.retreat(who.kind, 5) || this.send(who.kind, risky, delay)
+    const notice = this.mission.crowds.length ? AMONG.notice : 5
+    if (risky && !this.isCalm(who, who.crawling, notice)) return this.retreat(who.kind, notice) || this.send(who.kind, risky, delay)
     const leaves = way.find(({ spot }) => spot.level !== who.level || distance(spot, who) >= 0.3)
     if (change >= 0 && (!leaves || change <= way.indexOf(leaves))) {
       const wait = way[change]!.time - POSTURE_LEAD - now
@@ -633,7 +646,7 @@ class Player {
     const lasts = (spot: Spot, look: Look) => this.forecast.safeAt(spot, look).some(({ from, to }) => time >= from && time + seconds <= to)
     return (
       lasts(who, { ...lookOf(who), crawling: crawling || who.wet }) &&
-      this.ledBy(who.kind).every((ward) => lasts(ward, { crawling, uniform: null }))
+      this.ledBy(who.kind).every((ward) => lasts(ward, { crawling, uniform: null, bare: true }))
     )
   }
 
@@ -651,7 +664,8 @@ class Player {
     let { supply } = who
     for (let time = now + FRAME; body.legs.length || time < Math.max(until, arrival + this.hand.reaction[1]); time += FRAME) {
       if (body.legs.length) arrival = time
-      advance(body, paceOf({ ...body, running: false }), FRAME)
+      const walker = { ...body, running: false }
+      advance(body, isBlended(this.world.mission, walker, time) ? CROWD.speed : paceOf(walker), FRAME)
       if (swims) body.wet = isInWater(this.world.mission, body)
       if (time > now + 90) return null
       // Nobody is seen inside an airlock, and they breathe there.

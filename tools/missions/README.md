@@ -123,6 +123,17 @@ What the first missions of the era taught:
 - A way that needs a hologram or a pulse is shown by a test of `src/playtest`, as [greenhouse.test.ts](../../src/playtest/greenhouse.test.ts) does.
 - A game has 300 s of computing, 200 when tuning, and is then lost as `out of time`: large maps take longer to search.
 
+## Passers-by
+
+```json
+"crowds": [{ "route": [{ "level": 0, "x": 12, "y": 8, "wait": 4 }, { "level": 0, "x": 30, "y": 8 }], "members": 8, "gap": 1.2 }]
+```
+
+- A crowd walks its closed route straight from stop to stop, so give a stop to each corner. All stop when the first one does, the others lined up behind.
+- A route stays on one level and out of restricted zones, and is longer than `members × gap`. 30 passers-by at most in a mission.
+- Three of them within 3 cells hide someone: crowds less than about 5 cells apart let the team change from one to the other. Fewer than 8 members with a gap of 1.2 rarely make a cover that holds.
+- What a crowd does not cover (taking, a takedown, a shot) waits for nobody to look. A `go` step only asks its goal to stay safe for a moment, so end the steps of a specialist whom another follows out of sight.
+
 ## Wards
 
 ```json

@@ -3,7 +3,7 @@ import { isInVacuum, type Link, type Mission, NODE_STEP } from '../shared/missio
 import type { SpecialistKind, Spot } from '../shared/mission/schema'
 import { Heap } from '../shared/space/heap'
 import { canWalkStraight, gridOf, type Ways } from '../shared/space/path'
-import { CARRY_SPEED, CRAWL_SPEED, SWIM_SPEED, WALK_SPEED, WARD } from '../shared/world/rules'
+import { CARRY_SPEED, CRAWL_SPEED, CROWD, SWIM_SPEED, WALK_SPEED, WARD } from '../shared/world/rules'
 import type { Uniform } from '../shared/world/specialist'
 import { breathRate, floorAir, leastAir, secondsToAir } from './air'
 import type { Forecast, Interval, SafeInterval } from './forecast'
@@ -19,6 +19,8 @@ export interface Phase {
   upright?: boolean
   // Fills the air up.
   refills?: boolean
+  // How long it takes, when it is something that no passer-by covers.
+  lasts?: number
 }
 
 export interface Walker extends Spot {
@@ -221,7 +223,7 @@ export const planWalk = (
     isWet(mission, level, Math.round(y / NODE_STEP) * mission.columns + Math.round(x / NODE_STEP), ways)
   // In the water they stay at the surface, where only a head shows.
   const suitless = walker.suitlessUniform
-  const lookAt = (spot: Spot, crawling: boolean) => ({ crawling: crawling || isSwum(spot), uniform, suitless })
+  const lookAt = (spot: Spot, crawling: boolean) => ({ crawling: crawling || isSwum(spot), uniform, suitless, bare: carrying })
   const onFoot = linksFrom(mission, ways)
   const followers = walker.followers ?? []
   const trail = (followers.length * WARD.gap) / WALK_SPEED
@@ -234,7 +236,9 @@ export const planWalk = (
   const best = new Map<number, number>()
   const fronts = new Map<number, State[]>()
   // A known way tells nothing of where those who follow would stand.
-  const memory = breath || followers.length ? null : memoryOf(forecast, mission, phases, walker)
+  const hasCrowds = mission.crowds.length > 0
+  // Nor of when the passers-by will be there.
+  const memory = breath || followers.length || hasCrowds ? null : memoryOf(forecast, mission, phases, walker)
   // Asked of every step, so kept for the spots of the grid: 0 unknown, 1 inside, 2 outside.
   const vacuum = new Map<Mission, Uint8Array>()
   const isOutside = (phase: number, spot: Spot) => {
@@ -312,10 +316,23 @@ export const planWalk = (
   const stayOf = (state: State): number => {
     if (!followers.length) return state.safe.to
     const ends = behind(state).map((spot) => {
-      const look = { crawling: state.crawling, uniform: null }
+      const look = { crawling: state.crawling, uniform: null, bare: true }
       return forecast.safeAt(spot, look).find(({ from, to }) => state.time >= from && state.time <= to)?.to ?? state.time
     })
     return Math.max(state.time, Math.min(state.safe.to, ...ends))
+  }
+
+  // When a phase started from a state would be over. What no crowd covers waits for nobody to look.
+  const finishOf = (state: State): number | null => {
+    const { finish, lasts } = phases[state.phase]!
+    const stay = stayOf(state)
+    if (lasts === undefined || !hasCrowds) return finish(state.spot, state.time, stay)
+    for (const { from, to } of safeAt(state.spot, { ...lookAt(state.spot, state.crawling), bare: true })) {
+      if (to < state.time || from > stay) continue
+      const finished = finish(state.spot, Math.max(state.time, from), Math.min(stay, to))
+      if (finished !== null) return finished
+    }
+    return null
   }
 
   // Goes to a spot in `seconds`, once it is safe there.
@@ -384,7 +401,7 @@ export const planWalk = (
     const rest = known && follow(phases, state, known)
     if (rest) return wayTo(state, rest)
     const { upright, refills } = phases[phase]!
-    const finished = upright && crawling ? null : phases[phase]!.finish(spot, state.time, stayOf(state))
+    const finished = upright && crawling ? null : finishOf(state)
     if (finished !== null) {
       const next = { ...state, phase: phase + 1, time: finished, parent: state, seconds: 0, during: null }
       let fits = true
@@ -407,7 +424,8 @@ export const planWalk = (
       const next = { level: spot.level, x: (column + dx) * NODE_STEP, y: (row + dy) * NODE_STEP }
       // Crawling into the water is diving, which they never do.
       if (crawling && isSwum(next)) continue
-      move(state, next, crawling, (Math.hypot(dx, dy) * NODE_STEP) / paceAt(next, crawling))
+      const isAmong = hasCrowds && !crawling && !carrying && forecast.isCovered(spot, state.time)
+      move(state, next, crawling, (Math.hypot(dx, dy) * NODE_STEP) / (isAmong ? CROWD.speed : paceAt(next, crawling)))
     }
     for (const { to, link } of links[phase]!.get(state.node) ?? []) takeLink(state, to, link)
     if (!carrying && !swum) move(state, spot, !crawling, POSTURE_SECONDS)

@@ -30,6 +30,7 @@ export const LINKS = ['ladder', 'stairs', 'climb', 'airlock'] as const
 export const WARD_LOOKS = ['ambassador', 'banker', 'captive'] as const
 export const WARD_VOICES = ['man', 'woman'] as const
 export const MAX_WARDS = 10
+export const MAX_PASSERS = 30
 export const MAX_GUARDS = 25
 export const MAX_MACHINES = 12
 export const MAX_WIDTH = 80
@@ -91,6 +92,13 @@ const wardGroup = z.strictObject({
   voice: z.enum(WARD_VOICES).default('man'),
   tied: z.boolean().default(false),
   members: z.array(spot).min(1).max(MAX_WARDS),
+})
+
+// Passers-by who walk a closed route in file, straight from stop to stop, `gap` cells apart. All stop when the first one does.
+const crowd = z.strictObject({
+  route: z.array(stop).min(2),
+  members: z.number().int().min(1).max(MAX_PASSERS),
+  gap: z.number().positive(),
 })
 
 // A hidden objective is unknown to the players until an event reveals it.
@@ -183,6 +191,7 @@ export const missionSchema = z.strictObject({
   airStations: z.array(spot).default([]),
   panels: z.array(panel).default([]),
   wards: z.array(wardGroup).optional(),
+  crowds: z.array(crowd).optional(),
   // On top of the extraction, always required.
   objectives: z.array(objective).default([]),
   // Where only an officer's uniform is allowed.
@@ -206,6 +215,7 @@ export type SpecialistKind = (typeof SPECIALISTS)[number]
 export type SurfaceKind = (typeof SURFACES)[number]
 export type FurnitureJson = LevelJson['furniture'][number]
 export type GuardKind = (typeof GUARDS)[number]
+export type CrowdJson = z.infer<typeof crowd>
 export type CameraJson = MissionJson['cameras'][number]
 export type DroneJson = MissionJson['drones'][number]
 export type VehicleJson = MissionJson['vehicles'][number]

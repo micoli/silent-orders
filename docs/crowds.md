@@ -1,16 +1,10 @@
 # Crowds and passers-by: specification
 
-Status: draft, not built. Extends [spec.md](spec.md); terms are in [GLOSSARY.md](../GLOSSARY.md). All values are starting points, to be tuned by playing.
+Status: first version built; "Later" is not. Extends [spec.md](spec.md); terms are in [GLOSSARY.md](../GLOSSARY.md). All values are starting points, to be tuned by playing.
 
 The first version answers one question: is it fun to hide in a moving crowd? It has blending in and looping routes, in one mission. Fleeing and witnesses come later.
 
-## Terms
-
-To add to the glossary when built.
-
-- **Passer-by**: someone driven by the game who is neither specialist, guard nor ward, and only goes about. _Avoid_: civilian, NPC.
-- **Crowd**: the passers-by of a mission who follow the same route.
-- **Blended**: said of a specialist whom the passers-by around hide from the guards. _Avoid_: hidden, disguised.
+The terms (passer-by, crowd, blended) are in the glossary.
 
 ## Blending in
 
@@ -38,7 +32,7 @@ Passers-by walk at 1.5, a specialist at 2.4, who would leave them at once. A ble
 
 ## Passers-by
 
-- A crowd follows a closed route, with stops, as a patrol does. Its members are spread along it with the gaps the mission gives, and a small offset to each side.
+- A crowd follows a closed route, with stops. It walks straight from stop to stop, as a vehicle drives, on one level. Its members follow the first one, `gap` cells apart along the route, a quarter of a cell to each side, and all stop when the first one does.
 - They never react to anything in this version. A shot, a grenade or a charge does them no harm.
 - A route must keep clear of restricted zones, fences and locked doors.
 - The team sees them as it sees the map: always, without discovery.
@@ -49,11 +43,11 @@ A position depends only on the mission and on the time the world has run. Nothin
 
 ```json
 "crowds": [
-  { "route": [{ "level": 0, "x": 12, "y": 8, "wait": 4 }], "members": 8, "gap": 1.2 }
+  { "route": [{ "level": 0, "x": 12, "y": 8, "wait": 4 }, { "level": 0, "x": 30, "y": 8 }], "members": 8, "gap": 1.2 }
 ]
 ```
 
-`crowds` is empty by default, so existing missions do not change and their recorded games replay identically.
+A mission without `crowds` has none, so existing missions do not change and their recorded games replay identically. A route has two stops at least and is longer than `members × gap`; a mission has 30 passers-by at most.
 
 ## Interface
 
@@ -66,19 +60,18 @@ A position depends only on the mission and on the time the world has run. Nothin
 
 - `rules.ts`: `CROWD = { around: 3, reach: 3, speed: 1.5 }`.
 - `schema.ts`: `crowds`. `check.ts`: each route can be walked and keeps out of restricted zones.
-- A new `world/crowd.ts`: positions from the time, and `isBlended`.
-- `guardMind.ts`: `closestSeen` and `hearSteps` skip a blended specialist. Machines follow, since they use `closestSeen`.
-- `specialist.ts` or `world.ts`: the walking speed of a blended specialist.
-- Editor: routes of crowds, drawn like patrols, and part of the simulation.
-- Rendering: two or three plain models per era, and their walk.
+- `world/crowd.ts`: positions from the time, and `isBlended`.
+- `guardMind.ts`: guards and machines do not see a blended specialist, and their steps are not heard. `world.ts`: they walk at the pace of the crowd.
+- Editor: a tool for crowds, their routes drawn like patrols, the passers-by at the time shown.
+- Rendering: three plain models per era (`passers.ts`), instanced, and their walk. A blue ring and badge mark who is blended.
 
 ## Simulated player
 
-A mission ships only once it is won ([ADR 0010](adr/0010-missions-are-proved-by-a-simulated-player.md)). This is the largest part of the work.
+A mission ships only once it is won ([ADR 0010](adr/0010-missions-are-proved-by-a-simulated-player.md)).
 
-- `forecast.ts` keeps what guards see from each spot. It must also know when each spot is inside a crowd, which depends on time only, and treat it as safe then, except near an officer and from a guard in alert.
-- Walking along with a crowd is a moving safe place: the planner must be able to follow one over several frames, at its pace.
-- `rush.ts` needs no new step.
+- `forecast.ts`: a spot among passers-by is safe, except near an officer. A careful player counts on it half a cell closer and a quarter of a second longer on each side than the rules ask.
+- `planner.ts`: walks at the pace of the crowd where it is covered. What no crowd covers (a `Phase` which `lasts`) waits for nobody to look. It reuses no way already found, since the passers-by move on.
+- `player.ts`: among passers-by, a `go` only asks its goal to stay safe for 2 s.
 
 **Settled by a prototype** (`node prototypes/crowds/run.mjs`): the planner finds its way by moments of cover alone, so no `follow` step is needed. It only takes the cover to be merged into the intervals of `safeAt`. On a 24 × 16 square watched by four sentries, for 12 departure times:
 
@@ -94,7 +87,7 @@ A mission ships only once it is won ([ADR 0010](adr/0010-missions-are-proved-by-
 - The way is exposed for up to 0.5 s, the time a near zone takes to notice someone. The planner must check cover while moving, or keep a spare margin around it.
 - 4 members with a gap of 1.2 never make a cover that holds: density matters more than the number of crowds.
 
-The prototype leaves out the officer, walls, levels and the rule in the world itself: its ways were not replayed in the game.
+The prototype left out the officer, walls, levels and the rule in the world itself. `src/playtest/crowds.test.ts` now replays such a crossing in the game.
 
 ## The mission
 
@@ -102,7 +95,7 @@ The prototype leaves out the officer, walls, levels and the rule in the world it
 
 ## Performance
 
-At most 30 passers-by, on top of the target of 25 guards on a four-year-old mid-range phone at 30 frames per second. To measure with instanced models before building the mission.
+At most 30 passers-by, on top of the target of 25 guards on a four-year-old mid-range phone at 30 frames per second. They are drawn instanced. **Not measured on a phone yet.**
 
 ## Accepted when
 

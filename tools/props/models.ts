@@ -8,6 +8,7 @@ import * as items from './models/items.ts'
 import * as military from './models/military.ts'
 import * as office from './models/office.ts'
 import * as outdoors from './models/outdoors.ts'
+import * as passers from './models/passers.ts'
 import * as people from './models/people.ts'
 import * as people2020s from './models/people2020s.ts'
 import * as people2350 from './models/people2350.ts'
@@ -31,5 +32,7 @@ export const FURNITURE = { containers, office, military, vehicles, industry, out
 
 export const MODELS: Record<string, () => Part[]> = Object.assign(
   {},
-  ...[...Object.values(FURNITURE), items, fittings, people, variants, ...ERAS].map((group) => named(group as Record<string, () => Part[]>)),
+  ...[...Object.values(FURNITURE), items, fittings, people, passers, variants, ...ERAS].map((group) =>
+    named(group as Record<string, () => Part[]>),
+  ),
 )

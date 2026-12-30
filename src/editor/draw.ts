@@ -4,6 +4,7 @@ import { CATALOG } from '../shared/mission/catalog'
 import { footprintOf, type Mission } from '../shared/mission/compile'
 import type { CameraJson, FurnitureJson, MissionJson, Stop } from '../shared/mission/schema'
 import { visibleStretches } from '../shared/space/stretches'
+import type { Passer } from '../shared/world/crowd'
 import { coneOf, type Guard, guardEye } from '../shared/world/guard'
 import { HEAT_CELL } from '../shared/world/patrols'
 import { CHEST } from '../shared/world/rules'
@@ -37,6 +38,7 @@ export interface Picture {
   selections: Selection[]
   ghost: { a: Point; b: Point; box: boolean } | null
   guards: Guard[]
+  passers: Passer[]
   heat: Float32Array | null
 }
 
@@ -111,6 +113,7 @@ const drawFurniture = (pen: Pen, piece: FurnitureJson) => {
 const GUARD_COLORS = { officer: '#d23c2a', sentry: '#7a4fc0', patroller: '#2d58c4' }
 const VEHICLE_COLOR = '#1f7a6b'
 const MACHINE_COLOR = '#b0489a'
+const CROWD_COLOR = '#c98a4b'
 
 const drawPatrol = (pen: Pen, stops: Stop[], color: string, name: string, level: number, selected: boolean) => {
   if (stops.length > 1) line(pen, [...stops, stops[0]!], `${color}${selected ? 'ff' : '90'}`, selected ? 0.12 : 0.07, [0.3, 0.2])
@@ -187,8 +190,9 @@ const PAINT: Record<ListName, (pen: Pen, element: Element, points: Point[], leve
   vehicles: (pen, { patrol, crew }, _, level, selected) => drawPatrol(pen, patrol, VEHICLE_COLOR, `${crew.length}`, level, selected),
   drones: (pen, { patrol }, _, level, selected) => drawPatrol(pen, patrol, MACHINE_COLOR, 'D', level, selected),
   cameras: (pen, camera) => drawCamera(pen, camera),
+  crowds: (pen, { route, members }, _, level, selected) => drawPatrol(pen, route, CROWD_COLOR, `×${members}`, level, selected),
 }
-const ORDER: ListName[] = ['floors', 'surfaces', 'rooms', 'extraction', 'restricted', 'links', 'furniture', 'fences', 'walls', 'doors', 'panels', 'reinforcements', 'airStations', 'alarms', 'objectives', 'vehicles', 'drones', 'cameras', 'guards', 'wards', 'team'] // biome-ignore format: a list
+const ORDER: ListName[] = ['floors', 'surfaces', 'rooms', 'extraction', 'restricted', 'links', 'furniture', 'fences', 'walls', 'doors', 'panels', 'reinforcements', 'airStations', 'alarms', 'objectives', 'vehicles', 'drones', 'cameras', 'crowds', 'guards', 'wards', 'team'] // biome-ignore format: a list
 
 // Rooms of the same colour share their air; the smallest ones are painted last, over the rooms around them.
 const drawCompartments = (pen: Pen, mission: Mission, level: number) => {
@@ -242,7 +246,7 @@ const drawWatch = (pen: Pen, mission: Mission, guard: Guard, level: number) => {
 }
 
 export const draw = (canvas: HTMLCanvasElement, picture: Picture): void => {
-  const { json, mission, level, view, selections, ghost, guards, heat } = picture
+  const { json, mission, level, view, selections, ghost, guards, passers, heat } = picture
   const pen = canvas.getContext('2d')!
   const ratio = devicePixelRatio
   pen.setTransform(1, 0, 0, 1, 0, 0)
@@ -271,6 +275,7 @@ export const draw = (canvas: HTMLCanvasElement, picture: Picture): void => {
   drawGrid(pen, picture)
   if (heat) drawHeat(pen, heat, json.width)
   if (mission) for (const guard of guards) drawWatch(pen, mission, guard, level)
+  for (const passer of passers) if (passer.level === level) dot(pen, passer, 0.28, CROWD_COLOR, '#1c1f1a')
 
   for (const { list, index } of selections) {
     const element = elementsOf(json, level, list)[index]

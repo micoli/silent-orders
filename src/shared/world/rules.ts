@@ -106,6 +106,8 @@ export const TALK_SECONDS = 20
 // How long a guard then ignores more talk, or more stones.
 export const WEARY_SECONDS = { talk: 30, stone: 8 }
 export const OFFICER_EXPOSES = { reach: 4, seconds: 2 }
+// The passers-by needed around someone to blend in, how far they may be, and the pace they walk at.
+export const CROWD = { around: 3, reach: 3, speed: 1.5 }
 
 export const WARD = {
   health: HEALTH,

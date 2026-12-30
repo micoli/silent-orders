@@ -19,7 +19,8 @@ const JUMP = 1.5
 // How fast a body follows the way it faces.
 const TURN_RATE = 14
 
-type Look = SpecialistKind | GuardKind | WardLook
+export type PasserLook = 'passer-coat' | 'passer-dress' | 'passer-worker'
+type Look = SpecialistKind | GuardKind | WardLook | PasserLook
 
 const isGuard = (kind: Look): kind is GuardKind => kind === 'sentry' || kind === 'patroller' || kind === 'officer'
 
@@ -101,7 +102,7 @@ export class Figure {
     private readonly faction?: Faction,
     suited = false,
   ) {
-    this.soft = !isGuard(kind)
+    this.soft = !isGuard(kind) && !kind.startsWith('passer')
     this.group.add(this.posture)
     this.wear(kind, suited)
   }

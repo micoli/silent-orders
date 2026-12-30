@@ -21,6 +21,7 @@ export const TOOLS = {
   camera: { label: 'Camera', key: 'o', icon: '📹' },
   vehicle: { label: 'Vehicle', key: 'j', icon: '🚙' },
   drone: { label: 'Drone', key: 'y', icon: '🛸' },
+  crowd: { label: 'Crowd', key: ';', icon: '👥' },
   alarm: { label: 'Alarm', key: 'a', icon: '🚨' },
   reinforcements: { label: 'Reinforcements', key: 'n', icon: '🚚' },
   start: { label: 'Specialist', key: 't', icon: '🥷' },
@@ -172,6 +173,13 @@ export const placed = (
     if (tool === 'drone') return add(json, level, list, { patrol })
     const crew = [0, 90].map((facing) => ({ kind: 'patroller', facing })).slice(0, VEHICLES[options.vehicle]!.seats.length)
     return add(json, level, list, { model: options.vehicle, patrol, crew })
+  }
+  if (tool === 'crowd') {
+    const known = selection?.list === 'crowds' ? elementAt(json, level, selection) : null
+    if (known) return { json: replace(json, level, selection!, { ...known, route: [...known.route, { ...spot, wait: 0 }] }), selection }
+    // A route needs two stops: the second one is there to be dragged.
+    const route = [spot, { ...spot, x: spot.x > 8 ? spot.x - 8 : spot.x + 8 }].map((each) => ({ ...each, wait: 0 }))
+    return add(json, level, 'crowds', { route, members: 8, gap: 1.2 })
   }
   if (tool === 'ward') {
     // With a group already selected, each click adds someone to it.

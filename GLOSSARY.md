@@ -65,9 +65,16 @@ _Avoid_: UAV
 Someone who is neither specialist nor guard, whom the team must take somewhere safe, such as an ambassador, a banker or a hostage. A ward may start free, tied or locked in, and goes with the specialist who has taken them in charge, their escort.
 _Avoid_: Civilian, VIP, hostage (as the general term), NPC
 
+**Passer-by**:
+Someone driven by the game who is neither specialist, guard nor ward, and only goes about.
+_Avoid_: Civilian, NPC
+
+**Crowd**:
+The passers-by of a mission who follow the same route.
+
 **Ward group**:
 One to ten wards taken in charge together, who follow in file and never split.
-_Avoid_: Crowd, party
+_Avoid_: Party
 
 ### Specialists
 
@@ -124,6 +131,10 @@ _Avoid_: Task, quest
 **Extraction**:
 The team leaving the map through its exit zone, which ends a mission.
 _Avoid_: Escape, exfiltration
+
+**Blended**:
+Said of a specialist whom the passers-by around hide from the guards.
+_Avoid_: Hidden, disguised
 
 **Restricted zone**:
 An area where only certain uniforms are allowed.

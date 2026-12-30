@@ -1,7 +1,8 @@
 import { distance, insideAny, insidePolygon, polygonProblem } from '../geometry/polygon'
 import { distanceBetween, distanceToSegment, edgesOf, lerp, runsAlong, type Segment } from '../geometry/segment'
-import { findPath } from '../space/path'
+import { canWalkStraight, findPath } from '../space/path'
 import { canSee } from '../space/sight'
+import { isRestricted } from '../world/crowd'
 import { ARM_REACH, TAKE_REACH } from '../world/rules'
 import { chestAt, waysOf } from '../world/specialist'
 import { CATALOG } from './catalog'
@@ -23,6 +24,7 @@ import {
   type LevelJson,
   MAX_GUARDS,
   MAX_MACHINES,
+  MAX_PASSERS,
   type MissionJson,
   missionSchema,
   type ObjectiveJson,
@@ -113,6 +115,7 @@ const problemsOfLevels = (json: MissionJson): string[] => {
     ...json.guards.flatMap(({ patrol }, i) => patrol.map((stop, k): [string, Spot] => [`Stop ${k + 1} of guard ${i + 1}`, stop])),
     ...json.vehicles.flatMap(({ patrol }, i) => patrol.map((stop, k): [string, Spot] => [`Stop ${k + 1} of vehicle ${i + 1}`, stop])),
     ...json.drones.flatMap(({ patrol }, i) => patrol.map((stop, k): [string, Spot] => [`Stop ${k + 1} of drone ${i + 1}`, stop])),
+    ...(json.crowds ?? []).flatMap(({ route }, i) => route.map((stop, k): [string, Spot] => [`Stop ${k + 1} of crowd ${i + 1}`, stop])),
     ...json.cameras.map((camera, i): [string, Spot] => [`Camera ${i + 1}`, camera]),
     ...json.alarms.map((alarm, i): [string, Spot] => [`Alarm ${i + 1}`, alarm]),
     ...json.airStations.map((station, i): [string, Spot] => [`Air station ${i + 1}`, station]),
@@ -354,6 +357,28 @@ const problemsOfMachines = ({ cameras, drones }: MissionJson, { levels }: Missio
   }),
 ]
 
+const CROWD_SAMPLE = 0.25
+
+const problemsOfCrowds = ({ crowds = [] }: MissionJson, mission: Mission): string[] => {
+  const passers = crowds.reduce((sum, { members }) => sum + members, 0)
+  if (passers > MAX_PASSERS) return [`${passers} passers-by, for at most ${MAX_PASSERS}`]
+  return crowds.flatMap(({ route, members, gap }, i) => {
+    const name = `Crowd ${i + 1}`
+    if (!isOnOneLevel(route)) return [`${name} must stay on one level`]
+    const { level } = route[0]!
+    const blocked = route.flatMap((stop, k) => (fits(mission.levels[level]!, stop) ? [] : [`Stop ${k + 1} of crowd ${i + 1} is blocked`]))
+    if (blocked.length) return blocked
+    const legs = legsOf(route)
+    if (legs.reduce((sum, { a, b }) => sum + distance(a, b), 0) < members * gap) return [`${name} is too long for its route`]
+    return legs.flatMap(({ a, b }, k) => {
+      const count = Math.max(1, Math.ceil(distance(a, b) / CROWD_SAMPLE))
+      const points = Array.from({ length: count + 1 }, (_, n) => ({ level, ...lerp(a, b, n / count) }))
+      if (!canWalkStraight(mission, level, a, b)) return [`Something is in the way of crowd ${i + 1} after stop ${k + 1}`]
+      return points.some((point) => isRestricted(mission, point)) ? [`${name} enters a restricted zone after stop ${k + 1}`] : []
+    })
+  })
+}
+
 const problemsOfWatch = (json: MissionJson, mission: Mission): string[] => [
   ...problemsOfVehicles(json, mission),
   ...problemsOfMachines(json, mission),
@@ -417,6 +442,7 @@ export const missionProblems = (json: MissionJson): string[] => {
     ...problemsOfReach(json, compile(opened)),
     ...problemsOfGuards(json, mission),
     ...problemsOfWatch(json, mission),
+    ...problemsOfCrowds(json, mission),
   ]
 }
 

@@ -74,7 +74,7 @@ const build = (m, definition, salt = 0, thin = 1) => {
   const { levels: plans, walkthrough: walk, salt: _, quiet, ...d } = structuredClone(definition)
   const random = rng(hash(d.id) + salt * 977)
   const levels = plans.map(levelOf)
-  const { guards, vehicles, cameras, links, team, alarms, reinforcements, extraction: ex } = d
+  const { guards, vehicles, cameras, links, team, alarms, reinforcements, extraction: ex, crowds = [] } = d
   const objectives = quiet ? [...d.objectives, QUIET] : d.objectives
   // --- stops, starts and link ends move to the closest free place
   {
@@ -161,12 +161,13 @@ const build = (m, definition, salt = 0, thin = 1) => {
         return g ? [[{ x: g[0], y: g[1], level: g[2] ?? 0 }, 1.1]] : []
       }),
       ...(reinforcements ? [[reinforcements.entry, 1]] : []),
+      ...crowds.flatMap(({ route }) => route.map((s) => [s, 0.8])),
     ].filter(([s]) => s.level === L)
     const legsOf = (patrols) =>
       patrols
         .flatMap(({ patrol }) => (patrol.length < 2 ? [] : patrol.map((s, i) => [s, patrol[(i + 1) % patrol.length]])))
         .filter(([a, b]) => a.level === L && b.level === L)
-    const legs = legsOf(guards)
+    const legs = legsOf([...guards, ...crowds.map(({ route }) => ({ patrol: route }))])
     const drives = vehicles.flatMap((v) => legsOf([v]).map(([a, b]) => [a, b, CATALOG.get(v.model).width / 2 + 0.3]))
     const stairs = links.filter((k) => k.from.level === L || k.to.level === L)
     const solids = () => [...level.furniture, ...targets.filter((t) => t.level === L)].filter((f) => CATALOG.get(f.model).solid)

@@ -69,6 +69,13 @@ export const Inspector = ({ json, selection: { list, index }, element, onChange,
           <PatrolFields patrol={element.patrol} onChange={(patrol) => set({ patrol })} />
         </>
       )}
+      {list === 'crowds' && (
+        <>
+          <NumberField label="Members" step={1} value={element.members} onChange={(members = 1) => set({ members })} />
+          <NumberField label="Gap" value={element.gap} onChange={(gap = 1) => set({ gap })} />
+          <PatrolFields patrol={element.route} onChange={(route) => set({ route })} />
+        </>
+      )}
       {list === 'cameras' && (
         <>
           <NumberField label="Facing (°)" step={15} value={element.facing} onChange={(facing = 0) => set({ facing })} />

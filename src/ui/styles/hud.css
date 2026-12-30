@@ -314,6 +314,11 @@
 .badge.planned {
   color: #c9adff;
 }
+/* Below the other badge of its side. */
+.badge.blended {
+  top: 30px;
+  color: #7fd4ff;
+}
 .badge .icon {
   display: block;
   width: 18px;

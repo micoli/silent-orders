@@ -20,6 +20,7 @@ import { groundNear, isInWater, nearestFree } from '../space/path'
 import { canSee, type Eye } from '../space/sight'
 import { advance, approach, type Body, halt, heightOf, inAirlock, isBoundFor, isTaken, near, sendTo, spotOf } from './body'
 import type { Ability, Command } from './commands'
+import { isBlended } from './crowd'
 import { type EventState, isRevealed, isWinPending, movedExtraction, newEvents, stepEvents } from './events'
 import { type Guard, guardsOf, newGuard, zoneOf } from './guard'
 import { hear, hearSteps, startSearch, stepGuard } from './guardMind'
@@ -57,6 +58,7 @@ import {
   ALARM_SECONDS,
   CHARGE,
   CHEST,
+  CROWD,
   DOWN_SECONDS,
   FOLLOW_SECONDS,
   FORGET_SECONDS,
@@ -847,7 +849,9 @@ export class World {
     who.exposure = Math.max(0, who.exposure - seconds / FORGET_SECONDS)
     const ending = who.order && !inAirlock(who) ? pursue(this, who, who.order, seconds) : null
     if (ending) this.endStep(who.kind, ending === 'done')
-    const heading = advance(who, paceOf(who), seconds, (link) => this.isBusy(link))
+    // Whoever blends in walks at the pace of the crowd, so as not to leave it.
+    const pace = isBlended(this.mission, who, this.time) ? CROWD.speed : paceOf(who)
+    const heading = advance(who, pace, seconds, (link) => this.isBusy(link))
     if (heading !== null) who.facing = heading
     this.swim(who, seconds)
     this.breathe(who, seconds)

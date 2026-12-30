@@ -5,6 +5,7 @@ import { isInSpace, isInVacuum, type Mission } from '../shared/mission/compile'
 import { type GuardKind, SPECIALISTS, type Spot } from '../shared/mission/schema'
 import { VEHICLES } from '../shared/mission/vehicles'
 import { heightOf, near } from '../shared/world/body'
+import { isBlended, type Passer } from '../shared/world/crowd'
 import type { Guard } from '../shared/world/guard'
 import { doubtOf } from '../shared/world/guardMind'
 import { ARM_REACH, FOLLOW_SECONDS, HOLOGRAM, MEMORY_SECONDS } from '../shared/world/rules'
@@ -22,6 +23,7 @@ import { createCeilings, createLevelMesh, type LevelMesh } from './levelMesh'
 import { lightingOf } from './lighting'
 import { Machine } from './machine'
 import { dashedRing, isUnheard, noiseRing, RingClip } from './noiseRings'
+import { Passers } from './passers'
 import { PlanMarks, type ShownStep } from './planMarks'
 import { RadioSigns } from './radioSigns'
 import { guardStanceOf, stanceOf, wardStanceOf } from './stances'
@@ -76,6 +78,7 @@ export interface Scene {
   // As shown now, between two steps of the world.
   specialists: Specialist[]
   wards: Ward[]
+  passers: Passer[]
   guards: Guard[]
   vehicles: Vehicle[]
   // The guards whose cone is shown.
@@ -127,6 +130,9 @@ export class Stage {
   private readonly goal = ring(0.28, 0xf2eee2)
   private readonly followers = Array.from({ length: SPECIALISTS.length - 1 }, () => ring(0.4, 0x8fe08a, true))
   private readonly things = new Things()
+  // Under the feet of whoever the passers-by hide.
+  private readonly blended = SPECIALISTS.map(() => ring(0.66, 0x7fd4ff, true))
+  private readonly passers: Passers
   private readonly rangeRing = new THREE.Mesh(
     new THREE.RingGeometry(0.985, 1, 64).rotateX(-Math.PI / 2),
     new THREE.MeshBasicMaterial({ color: 0xd9a441, transparent: true, depthTest: false }),
@@ -177,6 +183,8 @@ export class Stage {
     const ringMaterials = this.noiseRings.map(({ material }) => material)
     this.ringClip = mission.airRooms ? new RingClip(mission, ringMaterials) : null
     this.solidRing = this.noiseRings[0]!.geometry
+    this.passers = new Passers(mission)
+    this.scene.add(this.passers.group, ...this.blended)
     this.cones = new Cones(mission)
     this.sight = new VisibleArea(mission)
     this.scene.add(createSurroundings(mission))
@@ -300,6 +308,8 @@ export class Stage {
     this.selection.position.set(who.x, who.z + 0.05, who.y)
     this.drawFollowers(specialists, selection)
     this.drawWards(scene)
+    this.passers.update(scene.passers, viewed, time)
+    this.drawBlended(scene)
     const goal = who.legs.at(-1)?.to
     this.goal.visible = !!goal
     if (goal) this.goal.position.set(goal.x, this.mission.levels[goal.level]!.base + 0.05, goal.y)
@@ -327,6 +337,14 @@ export class Stage {
       figure.group.visible = ward.level <= viewed
       mark.visible = figure.group.visible && ward.condition === 'up' && !ward.safe && (!taken || world.escorts[ward.group]!.by === null)
       mark.position.set(ward.x, ward.z + 0.05, ward.y)
+    })
+  }
+
+  private drawBlended({ world, specialists, viewed }: Scene): void {
+    this.blended.forEach((mesh, i) => {
+      const who = specialists[i]
+      mesh.visible = !!who && who.level <= viewed && isBlended(world.mission, world.specialists[i]!, world.time)
+      if (mesh.visible) mesh.position.set(who!.x, who!.z + 0.06, who!.y)
     })
   }
 
