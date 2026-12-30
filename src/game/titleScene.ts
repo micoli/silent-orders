@@ -1,44 +1,33 @@
 import * as THREE from 'three'
-import type { GuardKind, MissionJson, SpecialistKind } from '../shared/mission/schema'
+import { type GuardKind, SPECIALISTS } from '../shared/mission/schema'
 import type { Body } from '../shared/world/body'
 import { inEra } from './eras'
 import { Figure } from './figure'
 import { loadModel, meshesOf } from './models'
 import type { Stance } from './pose'
 import { surfaceMaterial } from './surfaces'
+import { TITLE_SETS, type TitleSet } from './titleSets'
 
-const ERA: MissionJson['era'] = 'cold-war'
-const NIGHT = 0x10232c
 const BEAM = { length: 26, radius: 3.2, sweep: 0.55, pace: 0.32 }
 const TOWER: [number, number] = [9, -13]
 const PATROL = { from: -7, to: 5, y: -7, speed: 1.3, rest: 2.5 }
 
-const PROPS: [model: string, x: number, y: number, degrees: number][] = [
-  ['hut', 4.5, -10, 0],
-  ['truck', -4.5, -10.5, 70],
-  ['antenna', -9, -14, 0],
-  ['crate-stack', 6.8, -5.6, 20],
-  ['fuel-drums', 0.8, -9.5, 0],
-  ['sandbags', 2.2, 1.1, 180],
-  ['sandbags', 4.4, 1.3, 170],
-  ['pine', -7.5, -1, 0],
-  ['pine', 9.5, -1.5, 60],
-  ['pine', -11, -7, 30],
-  ['pine', 13, -8, 10],
-  ['pine', -14, -13, 80],
-  ['dead-tree', 7.6, 1.6, 0],
-  ['bush', 5.8, 2.2, 0],
-  ['bush', -5.2, 1.4, 40],
-  ['big-rock', -8.5, -5.6, 15],
-  ['barrier', -1.6, -5.4, 0],
-  ['lamppost', -1, -8.6, 0],
+const TEAM: [x: number, y: number, stance: Stance, facing: number][] = [
+  [1.6, 2.1, 'hide', -100],
+  [3.1, 2.5, 'stand', -75],
+  [4.6, 2.3, 'hide', -95],
 ]
 
-const TEAM: [kind: SpecialistKind, x: number, y: number, stance: Stance, facing: number][] = [
-  ['infiltrator', 1.6, 2.1, 'hide', -100],
-  ['spy', 3.1, 2.5, 'stand', -75],
-  ['sapper', 4.6, 2.3, 'hide', -95],
-]
+let shown: TitleSet | null = null
+
+// Never the same universe twice in a row.
+const nextSet = () => {
+  const others = TITLE_SETS.filter(({ era }) => era !== shown?.era)
+  shown = others[Math.floor(Math.random() * others.length)]!
+  return shown
+}
+
+const crew = () => [...SPECIALISTS].sort(() => Math.random() - 0.5).slice(0, TEAM.length)
 
 const bodyAt = (x: number, y: number, facing: number, moving = false): Body => ({
   level: 0,
@@ -100,17 +89,14 @@ const beam = () => {
   return { light, haze }
 }
 
-// What the title is shown over, until a picture replaces it: the team at the edge of a guarded camp, at night.
+// What the title is shown over, until a picture replaces it: a team at the edge of a guarded site, at night, in one of the four eras.
 export class TitleScene {
   private readonly renderer: THREE.WebGLRenderer
   private readonly scene = new THREE.Scene()
   private readonly camera = new THREE.PerspectiveCamera(34, 1, 0.1, 80)
   private readonly searchlight = beam()
-  private readonly team = TEAM.map(([kind, x, y, stance, degrees]) => ({
-    figure: new Figure(kind, ERA),
-    body: bodyAt(x, y, (degrees * Math.PI) / 180),
-    stance,
-  }))
+  private readonly set = nextSet()
+  private readonly team: { figure: Figure; body: Body; stance: Stance }[]
   private readonly guard: Figure
   private readonly lookout: Figure
   private readonly resizing: ResizeObserver
@@ -123,10 +109,17 @@ export class TitleScene {
     this.renderer.shadowMap.enabled = true
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping
     this.renderer.toneMappingExposure = 1.7
-    this.scene.background = new THREE.Color(NIGHT)
-    this.scene.fog = new THREE.Fog(NIGHT, 12, 34)
+    this.scene.background = new THREE.Color(this.set.sky)
+    this.scene.fog = new THREE.Fog(this.set.sky, 12, 34)
+    const { era, faction } = this.set
+    const kindsOfTeam = crew()
+    this.team = TEAM.map(([x, y, stance, degrees], index) => ({
+      figure: new Figure(kindsOfTeam[index]!, era),
+      body: bodyAt(x, y, (degrees * Math.PI) / 180),
+      stance,
+    }))
     const kinds: GuardKind[] = ['patroller', 'sentry']
-    ;[this.guard, this.lookout] = kinds.map((kind) => new Figure(kind, ERA)) as [Figure, Figure]
+    ;[this.guard, this.lookout] = kinds.map((kind) => new Figure(kind, era, undefined, faction)) as [Figure, Figure]
     this.build()
     this.resizing = new ResizeObserver(() => this.resize())
     this.resizing.observe(canvas)
@@ -135,28 +128,29 @@ export class TitleScene {
   }
 
   private build(): void {
-    const ground = new THREE.Mesh(new THREE.PlaneGeometry(90, 90).rotateX(-Math.PI / 2), surfaceMaterial('grass'))
+    const ground = new THREE.Mesh(new THREE.PlaneGeometry(90, 90).rotateX(-Math.PI / 2), surfaceMaterial(this.set.ground))
     const uv = ground.geometry.getAttribute('uv') as THREE.BufferAttribute
     for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * 90, uv.getY(i) * 90)
     ground.receiveShadow = true
-    const moon = new THREE.DirectionalLight(0x9cc0f2, 2.6)
+    const moon = new THREE.DirectionalLight(this.set.moon, 2.6)
     moon.position.set(-9, 12, -10)
     moon.castShadow = true
     moon.shadow.mapSize.set(1024, 1024)
     Object.assign(moon.shadow.camera, { left: -16, right: 16, top: 16, bottom: -16, far: 50 })
-    const lamp = new THREE.PointLight(0xffb45e, 38, 13, 1.7)
+    const lamp = new THREE.PointLight(this.set.lamp, 38, 13, 1.7)
     lamp.position.set(-0.6, 3.4, -8.2)
     const glow = new THREE.PointLight(0xff9a4a, 5, 6, 1.6)
     glow.position.set(3.2, 1.5, 4.2)
     const { light, haze } = this.searchlight
-    this.scene.add(ground, fence(), tower(), moon, lamp, glow, light, light.target, haze)
+    if (this.set.fenced) this.scene.add(fence())
+    this.scene.add(ground, tower(), moon, lamp, glow, light, light.target, haze)
     this.scene.add(new THREE.HemisphereLight(0x6f95b4, 0x22302a, 1.5))
     this.scene.add(this.guard.group, this.lookout.group, ...this.team.map(({ figure }) => figure.group))
-    for (const [model, x, y, degrees] of PROPS) void this.place(model, x, y, degrees)
+    for (const [model, x, y, degrees] of this.set.props) void this.place(model, x, y, degrees)
   }
 
   private async place(model: string, x: number, y: number, degrees: number): Promise<void> {
-    const prop = (await loadModel(inEra(model, ERA))).clone()
+    const prop = (await loadModel(inEra(model, this.set.era))).clone()
     for (const mesh of meshesOf(prop)) {
       mesh.castShadow = true
       mesh.receiveShadow = true
