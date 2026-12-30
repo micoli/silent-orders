@@ -5,7 +5,7 @@ import { carries, isInVacuum, LEVEL_HEIGHT, type Link, type Mission, NODE_STEP }
 import type { Spot } from '../shared/mission/schema'
 import { canSee } from '../shared/space/sight'
 import { heightOf, inAirlock } from '../shared/world/body'
-import { isParted, isRestricted, partitionsAround, passersAt } from '../shared/world/crowd'
+import { isParted, isPeopled, isRestricted, partitionsAround, peopleAt } from '../shared/world/crowd'
 import { coneOf, type Guard, guardEye } from '../shared/world/guard'
 import { CHEST, CROWD, NOISE, OFFICER_EXPOSES, TICK_SECONDS } from '../shared/world/rules'
 import type { Uniform } from '../shared/world/specialist'
@@ -105,7 +105,7 @@ export class Forecast {
   private readonly known = new Map<number, SafeInterval[]>()
   private intervals = 0
   // Where the passers-by are at each frame.
-  private passers?: ReturnType<typeof passersAt>[]
+  private passers?: ReturnType<typeof peopleAt>[]
   private readonly among = new Map<string, (frame: number) => boolean>()
 
   constructor(
@@ -165,7 +165,7 @@ export class Forecast {
   safeAt({ level, x, y }: Spot, { crawling, uniform: worn, suitless, bare }: Look, bold = false, height = heightOf(level)): SafeInterval[] {
     const [column, row] = [Math.round(x / NODE_STEP), Math.round(y / NODE_STEP)]
     const uniform = suitless && isInVacuum(this.mission, { level, x, y }) ? null : worn
-    const uncovered = !!bare && !!this.mission.crowds.length
+    const uncovered = !!bare && isPeopled(this.mission)
     const look = (crawling ? 1 : 0) + (uniform === null ? 0 : uniform === 'guard' ? 2 : 4) + (bold ? 8 : 0) + (uncovered ? 16 : 0)
     const above = Math.round((height - heightOf(level) + LEVEL_HEIGHT) * 2)
     const key = (((above * 4 + level) * 256 + row) * 256 + column) * 32 + look
@@ -312,7 +312,7 @@ export class Forecast {
   // Whether passers-by hide a spot in a frame. A careful player wants them a little closer, and a moment before and after.
   // Each frame is only looked at once asked.
   private coverOf(spot: Spot, bold: boolean): (frame: number) => boolean {
-    this.passers ??= this.frames.map((_, i) => passersAt(this.mission, this.start + i * FRAME))
+    this.passers ??= this.frames.map((_, i) => peopleAt(this.mission, this.start + i * FRAME))
     const passers = this.passers
     const reach = bold ? CROWD.reach : CROWD.reach - SPARE.cells
     const partitions = partitionsAround(this.mission, spot, reach)
@@ -336,7 +336,7 @@ export class Forecast {
   private intervalsAt(spot: Spot & { z: number }, look: Look, key: number, bold: boolean): SafeInterval[] {
     const spare = bold ? 0 : Math.round(this.caution / FRAME)
     const watched = new Uint8Array(this.frames.length)
-    const isHideable = !!this.mission.crowds.length && !look.crawling && !look.bare && !isRestricted(this.mission, spot)
+    const isHideable = isPeopled(this.mission) && !look.crawling && !look.bare && !isRestricted(this.mission, spot)
     let isCovered: ((frame: number) => boolean) | undefined
     this.forNoticing(
       spot,

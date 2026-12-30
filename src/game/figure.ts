@@ -86,6 +86,7 @@ export class Figure {
   // The pose left behind when the stance changed, and how long ago.
   private left: { pose: Pose; age: number } | null = null
   private phase = 0
+  stride = 1
   // How much they walk rather than stand, and run rather than walk, from 0 to 1.
   private walking = 0
   private running = 0
@@ -164,7 +165,7 @@ export class Figure {
     // Goes on while they set off, for a gesture to fade rather than stop short.
     this.rest = this.walking === 1 || stance !== 'stand' || this.isMemory ? 0 : this.rest + seconds
     const pace = THREE.MathUtils.lerp(PACE.walk, PACE.run, smooth(this.running))
-    if (!first && gap < JUMP) this.phase += gap * (stance === 'climb' || stance === 'crawl' ? CLIMB_PACE : pace)
+    if (!first && gap < JUMP) this.phase += gap * (stance === 'climb' || stance === 'crawl' ? CLIMB_PACE : pace * this.stride)
     this.facing = first || gap >= JUMP ? facing : this.facing + angleGap(facing, this.facing) * Math.min(1, seconds * TURN_RATE)
     this.group.position.set(x, z + this.lift(stance), y)
     this.group.rotation.y = Math.PI / 2 - this.facing + (stance === 'carried' ? Math.PI : 0)

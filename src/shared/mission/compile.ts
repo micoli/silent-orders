@@ -22,6 +22,7 @@ import type {
   ObjectiveJson,
   ShapeJson,
   Spot,
+  StrollersJson,
   SurfaceKind,
   WardGroupJson,
 } from './schema'
@@ -130,6 +131,7 @@ export interface Mission {
   alarms: Spot[]
   wards: WardGroupJson[]
   crowds: CrowdJson[]
+  strollers: StrollersJson[]
   // Null when there is air everywhere.
   airRooms: AirRoom[] | null
   airSupply: number
@@ -504,6 +506,7 @@ export const compile = (json: MissionJson): Mission => {
     alarms: json.alarms,
     wards: json.wards ?? [],
     crowds: json.crowds ?? [],
+    strollers: json.strollers ?? [],
     airRooms,
     airSupply: json.air ?? VACUUM.supply,
     airStations: json.airStations,

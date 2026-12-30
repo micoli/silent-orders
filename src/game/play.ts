@@ -19,6 +19,7 @@ import { isAhead, isFinished, isStep, type Step, stepsOf } from '../shared/world
 import { TICK_SECONDS } from '../shared/world/rules'
 import { isFull, lastNamed, type SaveOutline } from '../shared/world/saveTree'
 import type { Specialist, Uniform } from '../shared/world/specialist'
+import { strollersAt } from '../shared/world/strollers'
 import { isLedBy } from '../shared/world/ward'
 import type { Outcome, World } from '../shared/world/world'
 import type { Situation } from '../sound/catalog'
@@ -938,6 +939,7 @@ export class Play {
         world,
         specialists: world.specialists.map((who, i) => blend(before.specialists[i], who, t)),
         passers: passersAt(world.mission, world.time - (1 - t) * TICK_SECONDS),
+        strollers: strollersAt(world.mission, world.time - (1 - t) * TICK_SECONDS),
         guards,
         wards: world.wards.map((ward) => blend(before.wards.get(ward.id), ward, t)),
         vehicles: world.vehicles.map((vehicle, i) => blend(before.vehicles[i], vehicle, t)),

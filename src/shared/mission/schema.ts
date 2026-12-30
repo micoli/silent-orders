@@ -101,6 +101,13 @@ const crowd = z.strictObject({
   gap: z.number().positive(),
 })
 
+// Couples and families who wander a closed route, a family being a couple with the number of children given. They hide a specialist as passers-by do.
+const strollers = z.strictObject({
+  route: z.array(stop).min(2),
+  couples: z.number().int().min(1).max(10),
+  families: z.array(z.number().int().min(1).max(2)).max(5).optional(),
+})
+
 // A hidden objective is unknown to the players until an event reveals it.
 const goal = { name: text, optional: z.boolean().default(false), hidden: z.boolean().optional() }
 
@@ -192,6 +199,7 @@ export const missionSchema = z.strictObject({
   panels: z.array(panel).default([]),
   wards: z.array(wardGroup).optional(),
   crowds: z.array(crowd).optional(),
+  strollers: z.array(strollers).optional(),
   // On top of the extraction, always required.
   objectives: z.array(objective).default([]),
   // Where only an officer's uniform is allowed.
@@ -216,6 +224,7 @@ export type SurfaceKind = (typeof SURFACES)[number]
 export type FurnitureJson = LevelJson['furniture'][number]
 export type GuardKind = (typeof GUARDS)[number]
 export type CrowdJson = z.infer<typeof crowd>
+export type StrollersJson = z.infer<typeof strollers>
 export type CameraJson = MissionJson['cameras'][number]
 export type DroneJson = MissionJson['drones'][number]
 export type VehicleJson = MissionJson['vehicles'][number]

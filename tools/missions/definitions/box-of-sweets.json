@@ -10,8 +10,8 @@
   "width": 80,
   "height": 60,
   "briefing": {
-    "fr": "Notre contact se sait suivi. Il a laissé une boîte de bonbons sous l’étal du marchand de miel, de l’autre côté de la place. Une marque à la craie, près du kiosque du boulevard, dira si elle y est. Prenez-la et repartez par le métro. La milice regarde tout le monde, mais pas une foule.",
-    "en": "Our contact knows they are followed. They left a box of sweets under the honey seller’s stall, across the square. A chalk mark by the kiosk on the boulevard will tell whether it is there. Take it and leave by the metro. The militia watches everyone, but not a crowd."
+    "fr": "Notre contact se sait suivi. Sa boîte de bonbons est dans la réserve du marchand de miel, au-dessus de la halle : on n’y monte que par le mur. Une marque à la craie la confirme, au kiosque du boulevard, où la milice tient un poste. Rentrez par le métro. La milice regarde tout le monde, mais pas une foule.",
+    "en": "Our contact knows they are followed. Their box of sweets is in the honey seller’s storeroom above the covered hall: the only way up is the wall. A chalk mark confirms it, at the kiosk on the boulevard, where the militia holds a post. Leave by the metro. The militia watches everyone, but not a crowd."
   },
   "context": {
     "fr": "Note de l’équipe qui file le contact.\n\nObjet sorti à 8 h 40. Métro, deux changements, puis le marché. Il a acheté du miel, ce qu’il n’avait jamais fait.\n\nIl est reparti les mains vides. Il n’avait pas les mains vides en arrivant, le camarade Orlov en est presque sûr.\n\nNous demandons deux hommes de plus sur la place. On nous répond qu’il y a déjà la milice, et que les jours de queue on n’y voit rien.",
@@ -44,6 +44,21 @@
         "level": 0,
         "x": 3,
         "y": 57
+      }
+    }
+  ],
+  "links": [
+    {
+      "kind": "climb",
+      "from": {
+        "level": 0,
+        "x": 69.2,
+        "y": 40
+      },
+      "to": {
+        "level": 1,
+        "x": 70.8,
+        "y": 40
       }
     }
   ],
@@ -129,6 +144,22 @@
           }
         },
         {
+          "from": [44, 0],
+          "to": [44, 8]
+        },
+        {
+          "from": [52, 0],
+          "to": [52, 8]
+        },
+        {
+          "from": [44, 8],
+          "to": [46, 8]
+        },
+        {
+          "from": [50, 8],
+          "to": [52, 8]
+        },
+        {
           "ring": {
             "x": 1,
             "y": 26,
@@ -159,12 +190,12 @@
           "to": [8, 54.5]
         },
         {
-          "from": [62, 38],
-          "to": [62, 40]
-        },
-        {
           "from": [70, 46],
           "to": [72, 46]
+        },
+        {
+          "from": [62, 38],
+          "to": [62, 40]
         },
         {
           "from": [25, 57],
@@ -179,8 +210,8 @@
         },
         {
           "model": "kiosk",
-          "x": 48,
-          "y": 4.5
+          "x": 45.5,
+          "y": 2.5
         },
         {
           "model": "market",
@@ -384,6 +415,20 @@
           "count": 6
         }
       ]
+    },
+    {
+      "rooms": [
+        {
+          "type": "empty",
+          "name": "storeroom",
+          "shape": {
+            "x": 70,
+            "y": 35,
+            "width": 9,
+            "height": 10
+          }
+        }
+      ]
     }
   ],
   "guards": [
@@ -458,14 +503,14 @@
       "patrol": [
         {
           "level": 0,
-          "x": 16,
-          "y": 3,
+          "x": 12,
+          "y": 4,
           "wait": 6
         },
         {
           "level": 0,
-          "x": 72,
-          "y": 3,
+          "x": 38,
+          "y": 4,
           "wait": 6
         }
       ],
@@ -567,9 +612,9 @@
       "patrol": [
         {
           "level": 0,
-          "x": 74,
-          "y": 14,
-          "facing": 90
+          "x": 76,
+          "y": 30,
+          "facing": 270
         }
       ]
     },
@@ -578,9 +623,9 @@
       "patrol": [
         {
           "level": 0,
-          "x": 76,
-          "y": 30,
-          "facing": 270
+          "x": 48,
+          "y": 1.5,
+          "facing": 90
         }
       ]
     },
@@ -737,18 +782,18 @@
         {
           "level": 0,
           "x": 54,
-          "y": 7.5
+          "y": 9
         },
         {
           "level": 0,
           "x": 48,
-          "y": 7.5,
+          "y": 9,
           "wait": 8
         },
         {
           "level": 0,
           "x": 42,
-          "y": 7.5
+          "y": 9
         },
         {
           "level": 0,
@@ -802,9 +847,9 @@
       "level": 0,
       "shape": {
         "x": 46,
-        "y": 6,
+        "y": 3,
         "width": 4,
-        "height": 2.5
+        "height": 2
       }
     },
     {
@@ -815,9 +860,9 @@
       },
       "item": "sweets",
       "at": {
-        "level": 0,
-        "x": 52,
-        "y": 31.5
+        "level": 1,
+        "x": 75,
+        "y": 40
       }
     }
   ],
@@ -833,15 +878,72 @@
   "walkthrough": [
     {
       "who": "infiltrator",
-      "go": [3.5, 32.5]
+      "stun": 12
     },
     {
       "who": "spy",
-      "go": [48, 7]
+      "uniform": 12
     },
     {
-      "who": "spy",
+      "who": "infiltrator",
       "take": 1
+    },
+    {
+      "who": "spy",
+      "go": [48, 4]
+    }
+  ],
+  "strollers": [
+    {
+      "couples": 3,
+      "families": [1, 2],
+      "route": [
+        { "level": 0, "x": 18, "y": 18, "wait": 4 },
+        { "level": 0, "x": 42, "y": 16 },
+        { "level": 0, "x": 53, "y": 18.5 },
+        { "level": 0, "x": 56, "y": 20, "wait": 6 },
+        { "level": 0, "x": 44.5, "y": 37.5 },
+        { "level": 0, "x": 44, "y": 40 },
+        { "level": 0, "x": 20.5, "y": 41 },
+        { "level": 0, "x": 20, "y": 42, "wait": 5 },
+        { "level": 0, "x": 19.5, "y": 18 }
+      ]
+    },
+    {
+      "couples": 2,
+      "families": [1],
+      "route": [
+        { "level": 0, "x": 4, "y": 14, "wait": 5 },
+        { "level": 0, "x": 9, "y": 26 },
+        { "level": 0, "x": 8, "y": 44, "wait": 8 },
+        { "level": 0, "x": 8.5, "y": 33 },
+        { "level": 0, "x": 8.5, "y": 32.5 },
+        { "level": 0, "x": 3, "y": 30 },
+        { "level": 0, "x": 8.5, "y": 28.5 },
+        { "level": 0, "x": 8.5, "y": 24.5 }
+      ]
+    },
+    {
+      "couples": 3,
+      "families": [2],
+      "route": [
+        { "level": 0, "x": 10, "y": 4 },
+        { "level": 0, "x": 30, "y": 7, "wait": 6 },
+        { "level": 0, "x": 43, "y": 3 },
+        { "level": 0, "x": 29, "y": 2.5 },
+        { "level": 0, "x": 28, "y": 2, "wait": 4 }
+      ]
+    },
+    {
+      "couples": 2,
+      "families": [2],
+      "route": [
+        { "level": 0, "x": 11, "y": 57 },
+        { "level": 0, "x": 13.5, "y": 56.5 },
+        { "level": 0, "x": 34, "y": 56, "wait": 7 },
+        { "level": 0, "x": 56, "y": 57 },
+        { "level": 0, "x": 36, "y": 50, "wait": 3 }
+      ]
     }
   ]
 }

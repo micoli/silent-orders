@@ -10,6 +10,7 @@ import type { Guard } from '../shared/world/guard'
 import { doubtOf } from '../shared/world/guardMind'
 import { ARM_REACH, FOLLOW_SECONDS, HOLOGRAM, MEMORY_SECONDS } from '../shared/world/rules'
 import { isLow, isUnderWater, type Specialist } from '../shared/world/specialist'
+import { strollerCount } from '../shared/world/strollers'
 import type { Vehicle } from '../shared/world/vehicle'
 import type { Ward } from '../shared/world/ward'
 import type { World } from '../shared/world/world'
@@ -23,7 +24,7 @@ import { createCeilings, createLevelMesh, type LevelMesh } from './levelMesh'
 import { lightingOf } from './lighting'
 import { Machine } from './machine'
 import { dashedRing, isUnheard, noiseRing, RingClip } from './noiseRings'
-import { Passers } from './passers'
+import { Passers, type Walking } from './passers'
 import { PlanMarks, type ShownStep } from './planMarks'
 import { RadioSigns } from './radioSigns'
 import { guardStanceOf, stanceOf, wardStanceOf } from './stances'
@@ -79,6 +80,7 @@ export interface Scene {
   specialists: Specialist[]
   wards: Ward[]
   passers: Passer[]
+  strollers: Walking[]
   guards: Guard[]
   vehicles: Vehicle[]
   // The guards whose cone is shown.
@@ -133,6 +135,7 @@ export class Stage {
   // Under the feet of whoever the passers-by hide.
   private readonly blended = SPECIALISTS.map(() => ring(0.66, 0x7fd4ff, true))
   private readonly passers: Passers
+  private readonly strollers: Passers
   private readonly rangeRing = new THREE.Mesh(
     new THREE.RingGeometry(0.985, 1, 64).rotateX(-Math.PI / 2),
     new THREE.MeshBasicMaterial({ color: 0xd9a441, transparent: true, depthTest: false }),
@@ -177,14 +180,18 @@ export class Stage {
     this.wards = mission.wards.flatMap(({ look, members }) =>
       members.map(() => ({ figure: new Figure(look, mission.era), mark: ring(0.4, 0x7fb0ff, true) })),
     )
-    this.scene.add(...this.wards.flatMap(({ figure, mark }) => [figure.group, mark]))
     this.airMarks = mission.airRooms ? mission.team.map(() => new Label({ x: 0.5, y: 1.15 })) : []
     this.radioSigns = mission.airRooms ? new RadioSigns() : null
     const ringMaterials = this.noiseRings.map(({ material }) => material)
     this.ringClip = mission.airRooms ? new RingClip(mission, ringMaterials) : null
     this.solidRing = this.noiseRings[0]!.geometry
-    this.passers = new Passers(mission)
-    this.scene.add(this.passers.group, ...this.blended)
+    this.passers = new Passers(
+      mission.crowds.reduce((sum, { members }) => sum + members, 0),
+      mission.era,
+    )
+    this.strollers = new Passers(strollerCount(mission), mission.era)
+    const wards = this.wards.flatMap(({ figure, mark }) => [figure.group, mark])
+    this.scene.add(this.passers.group, this.strollers.group, ...this.blended, ...wards)
     this.cones = new Cones(mission)
     this.sight = new VisibleArea(mission)
     this.scene.add(createSurroundings(mission))
@@ -309,6 +316,7 @@ export class Stage {
     this.drawFollowers(specialists, selection)
     this.drawWards(scene)
     this.passers.update(scene.passers, viewed, time)
+    this.strollers.update(scene.strollers, viewed, time)
     this.drawBlended(scene)
     const goal = who.legs.at(-1)?.to
     this.goal.visible = !!goal

@@ -3,6 +3,7 @@ import { isInVacuum, type Link, type Mission, NODE_STEP } from '../shared/missio
 import type { SpecialistKind, Spot } from '../shared/mission/schema'
 import { Heap } from '../shared/space/heap'
 import { canWalkStraight, gridOf, type Ways } from '../shared/space/path'
+import { isPeopled } from '../shared/world/crowd'
 import { CARRY_SPEED, CRAWL_SPEED, CROWD, SWIM_SPEED, WALK_SPEED, WARD } from '../shared/world/rules'
 import type { Uniform } from '../shared/world/specialist'
 import { breathRate, floorAir, leastAir, secondsToAir } from './air'
@@ -236,7 +237,7 @@ export const planWalk = (
   const best = new Map<number, number>()
   const fronts = new Map<number, State[]>()
   // A known way tells nothing of where those who follow would stand.
-  const hasCrowds = mission.crowds.length > 0
+  const hasCrowds = isPeopled(mission)
   // Nor of when the passers-by will be there.
   const memory = breath || followers.length || hasCrowds ? null : memoryOf(forecast, mission, phases, walker)
   // Asked of every step, so kept for the spots of the grid: 0 unknown, 1 inside, 2 outside.

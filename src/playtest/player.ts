@@ -16,7 +16,7 @@ import { isInWater } from '../shared/space/path'
 import { canPierce, canSee, type Eye } from '../shared/space/sight'
 import { advance, heightOf, inAirlock, sendTo } from '../shared/world/body'
 import type { Ability, Command, Target } from '../shared/world/commands'
-import { isBlended } from '../shared/world/crowd'
+import { isBlended, isPeopled } from '../shared/world/crowd'
 import { isInHackReach } from '../shared/world/orders'
 import {
   ARM_REACH,
@@ -482,7 +482,7 @@ class Player {
   }
 
   private standing(goal: Spot): Phase {
-    const rest = this.mission.crowds.length ? AMONG.rest : REST
+    const rest = isPeopled(this.mission) ? AMONG.rest : REST
     const { lasts: _, ...phase } = this.acting(rest, goal, (spot) => spot.level === goal.level && distance(spot, goal) <= 0.5)
     return phase
   }
@@ -537,7 +537,7 @@ class Player {
         const start = way[first.length]!.time
         // For a moving guard, the moment counts too, as it does for what a crowd does not cover.
         const { towards, lasts } = phases[0]!
-        const isEarly = this.mission.crowds.length > 0 && lasts !== undefined && start - now - lasts > 0.6
+        const isEarly = isPeopled(this.mission) && lasts !== undefined && start - now - lasts > 0.6
         if ((towards && !isEarly) || start - now < 0.6) return
         this.mind(kind)
         this.pass(Math.min(0.5, start - now))
@@ -607,7 +607,7 @@ class Player {
       return this.send(who.kind, to, delay)
     }
     // Better to go back than to be caught here, and better to go on than to stay.
-    const notice = this.mission.crowds.length ? AMONG.notice : 5
+    const notice = isPeopled(this.mission) ? AMONG.notice : 5
     if (risky && !this.isCalm(who, who.crawling, notice)) return this.retreat(who.kind, notice) || this.send(who.kind, risky, delay)
     const leaves = way.find(({ spot }) => spot.level !== who.level || distance(spot, who) >= 0.3)
     if (change >= 0 && (!leaves || change <= way.indexOf(leaves))) {

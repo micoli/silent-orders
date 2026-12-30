@@ -9,8 +9,8 @@
   "height": 60,
   "rank": 148,
   "briefing": {
-    "fr": "Notre contact se sait suivi. Il a laissé une boîte de bonbons sous l’étal du marchand de miel, de l’autre côté de la place. Une marque à la craie, près du kiosque du boulevard, dira si elle y est. Prenez-la et repartez par le métro. La milice regarde tout le monde, mais pas une foule.",
-    "en": "Our contact knows they are followed. They left a box of sweets under the honey seller’s stall, across the square. A chalk mark by the kiosk on the boulevard will tell whether it is there. Take it and leave by the metro. The militia watches everyone, but not a crowd."
+    "fr": "Notre contact se sait suivi. Sa boîte de bonbons est dans la réserve du marchand de miel, au-dessus de la halle : on n’y monte que par le mur. Une marque à la craie la confirme, au kiosque du boulevard, où la milice tient un poste. Rentrez par le métro. La milice regarde tout le monde, mais pas une foule.",
+    "en": "Our contact knows they are followed. Their box of sweets is in the honey seller’s storeroom above the covered hall: the only way up is the wall. A chalk mark confirms it, at the kiosk on the boulevard, where the militia holds a post. Leave by the metro. The militia watches everyone, but not a crowd."
   },
   "context": {
     "fr": "Note de l’équipe qui file le contact.\n\nObjet sorti à 8 h 40. Métro, deux changements, puis le marché. Il a acheté du miel, ce qu’il n’avait jamais fait.\n\nIl est reparti les mains vides. Il n’avait pas les mains vides en arrivant, le camarade Orlov en est presque sûr.\n\nNous demandons deux hommes de plus sur la place. On nous répond qu’il y a déjà la milice, et que les jours de queue on n’y voit rien.",
@@ -25,7 +25,7 @@
       }
     }
   ],
-  "par": 420,
+  "par": 450,
   "team": [
     { "specialist": "spy", "start": { "level": 0, "x": 4, "y": 55 } },
     { "specialist": "infiltrator", "start": { "level": 0, "x": 3, "y": 57 } }
@@ -52,6 +52,10 @@
         { "from": [80, 10], "to": [80, 34] },
         { "from": [80, 34], "to": [62, 34] },
         { "from": [62, 34], "to": [62, 10] },
+        { "from": [44, 0], "to": [44, 8] },
+        { "from": [52, 0], "to": [52, 8] },
+        { "from": [44, 8], "to": [46, 8] },
+        { "from": [50, 8], "to": [52, 8] },
         { "from": [1, 26], "to": [8, 26] },
         { "from": [8, 26], "to": [8, 35] },
         { "from": [8, 35], "to": [1, 35] },
@@ -65,13 +69,13 @@
         { "from": [62, 20], "to": [62, 23] },
         { "from": [8, 28], "to": [8, 33] },
         { "from": [8, 52], "to": [8, 54.5] },
-        { "from": [62, 38], "to": [62, 40] },
         { "from": [70, 46], "to": [72, 46] },
+        { "from": [62, 38], "to": [62, 40] },
         { "from": [25, 57], "to": [27, 57] }
       ],
       "furniture": [
         { "model": "fountain", "x": 37, "y": 28, "turn": 0 },
-        { "model": "kiosk", "x": 48, "y": 4.5, "turn": 0 },
+        { "model": "kiosk", "x": 45.5, "y": 2.5, "turn": 0 },
         { "model": "market", "x": 52, "y": 31.5, "turn": 0 },
         { "model": "market", "x": 18, "y": 19, "turn": 0 },
         { "model": "market", "x": 22, "y": 19, "turn": 0 },
@@ -160,8 +164,12 @@
         { "model": "lamppost", "x": 2.5, "y": 36.5, "turn": 3 },
         { "model": "lamppost", "x": 3.5, "y": 20, "turn": 2 }
       ]
+    },
+    {
+      "rooms": [{ "name": "storeroom", "shape": { "x": 70, "y": 35, "width": 9, "height": 10 }, "floor": "concrete" }]
     }
   ],
+  "links": [{ "kind": "climb", "from": { "level": 0, "x": 69.2, "y": 40 }, "to": { "level": 1, "x": 70.8, "y": 40 } }],
   "guards": [
     { "kind": "sentry", "patrol": [{ "level": 0, "x": 10, "y": 27.8, "wait": 0, "facing": 20 }], "followers": 0 },
     { "kind": "sentry", "patrol": [{ "level": 0, "x": 10, "y": 33.2, "wait": 0, "facing": 340 }], "followers": 0 },
@@ -171,7 +179,7 @@
     { "kind": "sentry", "patrol": [{ "level": 0, "x": 58.5, "y": 39, "wait": 0, "facing": 0 }], "followers": 0 },
     {
       "kind": "patroller",
-      "patrol": [{ "level": 0, "x": 16, "y": 3, "wait": 6 }, { "level": 0, "x": 72, "y": 3, "wait": 6 }],
+      "patrol": [{ "level": 0, "x": 12, "y": 4, "wait": 6 }, { "level": 0, "x": 38, "y": 4, "wait": 6 }],
       "followers": 1
     },
     {
@@ -196,8 +204,8 @@
     },
     { "kind": "sentry", "patrol": [{ "level": 0, "x": 64, "y": 18, "wait": 0, "facing": 180 }], "followers": 0 },
     { "kind": "sentry", "patrol": [{ "level": 0, "x": 64, "y": 25, "wait": 0, "facing": 180 }], "followers": 0 },
-    { "kind": "sentry", "patrol": [{ "level": 0, "x": 74, "y": 14, "wait": 0, "facing": 90 }], "followers": 0 },
     { "kind": "sentry", "patrol": [{ "level": 0, "x": 76, "y": 30, "wait": 0, "facing": 270 }], "followers": 0 },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 48, "y": 1.5, "wait": 0, "facing": 90 }], "followers": 0 },
     {
       "kind": "officer",
       "patrol": [
@@ -245,9 +253,9 @@
         { "level": 0, "x": 50, "y": 29.5, "wait": 8 },
         { "level": 0, "x": 54, "y": 29.5, "wait": 0 },
         { "level": 0, "x": 54, "y": 12, "wait": 0 },
-        { "level": 0, "x": 54, "y": 7.5, "wait": 0 },
-        { "level": 0, "x": 48, "y": 7.5, "wait": 8 },
-        { "level": 0, "x": 42, "y": 7.5, "wait": 0 },
+        { "level": 0, "x": 54, "y": 9, "wait": 0 },
+        { "level": 0, "x": 48, "y": 9, "wait": 8 },
+        { "level": 0, "x": 42, "y": 9, "wait": 0 },
         { "level": 0, "x": 42, "y": 23, "wait": 4 },
         { "level": 0, "x": 33, "y": 23, "wait": 0 }
       ],
@@ -261,18 +269,71 @@
       "name": { "fr": "Lire la marque au kiosque", "en": "Read the mark at the kiosk" },
       "optional": false,
       "level": 0,
-      "shape": { "x": 46, "y": 6, "width": 4, "height": 2.5 }
+      "shape": { "x": 46, "y": 3, "width": 4, "height": 2 }
     },
     {
       "kind": "take",
       "name": { "fr": "Prendre la boîte de bonbons", "en": "Take the box of sweets" },
       "optional": false,
       "item": "sweets",
-      "at": { "level": 0, "x": 52, "y": 31.5 }
+      "at": { "level": 1, "x": 75, "y": 40 }
     },
     { "kind": "quiet", "name": { "fr": "Aucune alarme", "en": "No alarm" }, "optional": true }
   ],
   "restricted": [{ "level": 0, "shape": { "x": 62, "y": 10, "width": 18, "height": 24 } }],
   "reinforcements": { "entry": { "level": 0, "x": 78, "y": 4 }, "count": 4 },
-  "extraction": { "level": 0, "shape": { "x": 2, "y": 28, "width": 4, "height": 5 } }
+  "extraction": { "level": 0, "shape": { "x": 2, "y": 28, "width": 4, "height": 5 } },
+  "strollers": [
+    {
+      "couples": 3,
+      "families": [1, 2],
+      "route": [
+        { "level": 0, "x": 18, "y": 18, "wait": 4 },
+        { "level": 0, "x": 42, "y": 16 },
+        { "level": 0, "x": 53, "y": 18.5 },
+        { "level": 0, "x": 56, "y": 20, "wait": 6 },
+        { "level": 0, "x": 44.5, "y": 37.5 },
+        { "level": 0, "x": 44, "y": 40 },
+        { "level": 0, "x": 20.5, "y": 41 },
+        { "level": 0, "x": 20, "y": 42, "wait": 5 },
+        { "level": 0, "x": 19.5, "y": 18 }
+      ]
+    },
+    {
+      "couples": 2,
+      "families": [1],
+      "route": [
+        { "level": 0, "x": 4, "y": 14, "wait": 5 },
+        { "level": 0, "x": 9, "y": 26 },
+        { "level": 0, "x": 8, "y": 44, "wait": 8 },
+        { "level": 0, "x": 8.5, "y": 33 },
+        { "level": 0, "x": 8.5, "y": 32.5 },
+        { "level": 0, "x": 3, "y": 30 },
+        { "level": 0, "x": 8.5, "y": 28.5 },
+        { "level": 0, "x": 8.5, "y": 24.5 }
+      ]
+    },
+    {
+      "couples": 3,
+      "families": [2],
+      "route": [
+        { "level": 0, "x": 10, "y": 4 },
+        { "level": 0, "x": 30, "y": 7, "wait": 6 },
+        { "level": 0, "x": 43, "y": 3 },
+        { "level": 0, "x": 29, "y": 2.5 },
+        { "level": 0, "x": 28, "y": 2, "wait": 4 }
+      ]
+    },
+    {
+      "couples": 2,
+      "families": [2],
+      "route": [
+        { "level": 0, "x": 11, "y": 57 },
+        { "level": 0, "x": 13.5, "y": 56.5 },
+        { "level": 0, "x": 34, "y": 56, "wait": 7 },
+        { "level": 0, "x": 56, "y": 57 },
+        { "level": 0, "x": 36, "y": 50, "wait": 3 }
+      ]
+    }
+  ]
 }

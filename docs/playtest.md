@@ -157,7 +157,7 @@ What the simulated player of [ADR 0010](adr/0010-missions-are-proved-by-a-simula
 | 145 | The midnight screening | 2020s | 17 | 4 | 4/4 | 3/6 | 3:59 | 22.1 |
 | 146 | The Baltic rockets | 1943 | 12 | 4 | 3/4 | 3/6 | 5:24 | 21.7 |
 | 147 | Night call | 2020s | 16 | 5 | 4/4 | 2/6 | 3:53 | 21.1 |
-| 148 | The box of sweets | cold-war | 18 | 3 | 4/4 | 4/6 | 4:18 | 11.6 |
+| 148 | The box of sweets | cold-war | 18 | 3 | 4/4 | 6/6 | 4:25 | 12.5 |
 | 149 | The vertical farm | 2020s | 17 | 4 | 3/4 | 3/6 | 3:40 | 27.0 |
 | 150 | The abandoned park | 2020s | 17 | 5 | 3/4 | 4/6 | 4:17 | 16.1 |
 | 151 | The campus cat | 2020s | 18 | 5 | 3/4 | 2/6 | 2:53 | 23.9 |

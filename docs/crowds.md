@@ -39,6 +39,14 @@ Passers-by walk at 1.5, a specialist at 2.4, who would leave them at once. A ble
 
 A position depends only on the mission and on the time the world has run. Nothing is added to the state, the saves or what the host sends.
 
+## Strolling couples and families
+
+Couples wander a closed route for the realism: each has a speed, pauses and a way of walking of its own (`world/strollers.ts`). They hide a specialist as passers-by do, and count one each among the 3 needed, so a couple alone is not enough. A family, `families: [1, 2]` giving the children of each, is 3 or 4 and hides someone by itself. Children are adult models drawn smaller. They are not part of the limit of 30 passers-by, and the editor cannot draw their routes.
+
+```json
+"strollers": [{ "route": [{ "level": 0, "x": 14, "y": 57 }, { "level": 0, "x": 56, "y": 57, "wait": 7 }], "couples": 2 }]
+```
+
 ## Format
 
 ```json

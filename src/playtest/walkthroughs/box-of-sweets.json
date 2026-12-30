@@ -1,1 +1,6 @@
-[{ "who": "infiltrator", "go": [3.5, 32.5] }, { "who": "spy", "go": [48, 7] }, { "who": "spy", "take": 1 }]
+[
+  { "who": "infiltrator", "stun": 12 },
+  { "who": "spy", "uniform": 12 },
+  { "who": "infiltrator", "take": 1 },
+  { "who": "spy", "go": [48, 4] }
+]

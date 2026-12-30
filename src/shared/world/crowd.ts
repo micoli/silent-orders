@@ -5,6 +5,7 @@ import type { Mission } from '../mission/compile'
 import type { CrowdJson, Spot } from '../mission/schema'
 import { CROWD } from './rules'
 import type { Specialist } from './specialist'
+import { strollersAt } from './strollers'
 
 export interface Passer extends Spot {
   facing: number
@@ -89,6 +90,14 @@ export const passersAt = ({ crowds }: Pick<Mission, 'crowds'>, time: number): Pa
   return passers
 }
 
+// Anyone among whom a specialist can blend: the passers-by and the strolling couples.
+export const peopleAt = (mission: Pick<Mission, 'crowds' | 'strollers'>, time: number): Spot[] => [
+  ...passersAt(mission, time),
+  ...strollersAt(mission, time),
+]
+
+export const isPeopled = ({ crowds, strollers }: Pick<Mission, 'crowds' | 'strollers'>): boolean => crowds.length + strollers.length > 0
+
 // What can stand between someone at a spot and the passers-by around: walls, fences and locked doors.
 export const partitionsAround = ({ levels }: Pick<Mission, 'levels'>, { level, x, y }: Spot, reach: number): Segment[] =>
   levels[level]!.barriers.filter(
@@ -107,9 +116,14 @@ export const isParted = (partitions: Segment[], a: Point, b: Point): boolean =>
   })
 
 // Whether enough passers-by are around a spot to hide someone there.
-export const isCovered = (mission: Pick<Mission, 'crowds' | 'levels'>, spot: Spot, time: number, reach = CROWD.reach): boolean => {
-  if (!mission.crowds.length) return false
-  const close = passersAt(mission, time).filter((each) => each.level === spot.level && distance(each, spot) <= reach)
+export const isCovered = (
+  mission: Pick<Mission, 'crowds' | 'strollers' | 'levels'>,
+  spot: Spot,
+  time: number,
+  reach = CROWD.reach,
+): boolean => {
+  if (!isPeopled(mission)) return false
+  const close = peopleAt(mission, time).filter((each) => each.level === spot.level && distance(each, spot) <= reach)
   if (close.length < CROWD.around) return false
   const partitions = partitionsAround(mission, spot, reach)
   return close.filter((each) => !isParted(partitions, spot, each)).length >= CROWD.around
@@ -120,7 +134,7 @@ export const isRestricted = ({ restricted }: Pick<Mission, 'restricted'>, spot: 
 
 // Whether the passers-by around hide a specialist from the guards.
 export const isBlended = (mission: Mission, who: Specialist, time: number): boolean => {
-  if (!mission.crowds.length || who.condition !== 'up' || who.crawling || who.wet || who.running || who.climbed) return false
+  if (!isPeopled(mission) || who.condition !== 'up' || who.crawling || who.wet || who.running || who.climbed) return false
   if (who.carrying !== null || who.armedFor > 0 || who.order !== null) return false
   return !isRestricted(mission, who) && isCovered(mission, who, time)
 }

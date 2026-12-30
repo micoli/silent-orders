@@ -379,6 +379,16 @@ const problemsOfCrowds = ({ crowds = [] }: MissionJson, mission: Mission): strin
   })
 }
 
+const problemsOfStrollers = ({ strollers = [] }: MissionJson, mission: Mission): string[] =>
+  strollers.flatMap(({ route }, i) => {
+    const name = `Strollers ${i + 1}`
+    if (!isOnOneLevel(route)) return [`${name} must stay on one level`]
+    const { level } = route[0]!
+    return legsOf(route).flatMap(({ a, b }, k) =>
+      canWalkStraight(mission, level, a, b) ? [] : [`Something is in the way of ${name} after stop ${k + 1}`],
+    )
+  })
+
 const problemsOfWatch = (json: MissionJson, mission: Mission): string[] => [
   ...problemsOfVehicles(json, mission),
   ...problemsOfMachines(json, mission),
@@ -443,6 +453,7 @@ export const missionProblems = (json: MissionJson): string[] => {
     ...problemsOfGuards(json, mission),
     ...problemsOfWatch(json, mission),
     ...problemsOfCrowds(json, mission),
+    ...problemsOfStrollers(json, mission),
   ]
 }
 
