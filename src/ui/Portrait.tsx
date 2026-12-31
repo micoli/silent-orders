@@ -44,7 +44,7 @@ const stateOf = (member: Member) => {
 }
 
 export const Portrait = ({ member, era, faction, selected, lead, shortcut, player, onSelect, onToggle }: Props) => {
-  const { kind, uniform, suited, exposure, planned, condition, mine, health, air, supply, outside } = member
+  const { kind, uniform, suited, blended, exposure, planned, condition, mine, health, air, supply, outside } = member
   const warning = warningOf(member)
   const isWarned = warning === 'low' || warning === 'out'
   const names = useSpecialistNames()
@@ -53,7 +53,11 @@ export const Portrait = ({ member, era, faction, selected, lead, shortcut, playe
     <button
       className={`portrait ${selected ? 'on' : ''} ${lead ? 'lead' : ''} ${condition} ${mine ? '' : 'theirs'}`}
       aria-pressed={selected}
-      aria-label={isWarned ? `${names[kind]}, ${warning === 'out' ? texts.airOut : texts.airLow(Math.round(supply! * 100))}` : names[kind]}
+      aria-label={[
+        names[kind],
+        ...(isWarned ? [warning === 'out' ? texts.airOut : texts.airLow(Math.round(supply! * 100))] : []),
+        ...(blended ? [texts.blended] : []),
+      ].join(', ')}
       {...handlers}
       onClick={(event) => {
         if (wasHeld()) return
@@ -63,9 +67,14 @@ export const Portrait = ({ member, era, faction, selected, lead, shortcut, playe
     >
       <Face kind={uniform === 'officer' ? 'officer' : uniform ? 'patroller' : kind} era={era} faction={faction} suited={suited} />
       <kbd>{shortcut}</kbd>
-      {uniform && exposure > 0 && (
+      {exposure > 0 && (
         <span className="badge exposed">
           <Icon name="sight" />
+        </span>
+      )}
+      {blended && (
+        <span className="badge blended">
+          <Icon name="crowd" />
         </span>
       )}
       {planned && (

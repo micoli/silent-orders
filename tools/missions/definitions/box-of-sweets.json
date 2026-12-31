@@ -1,0 +1,949 @@
+{
+  "id": "box-of-sweets",
+  "name": {
+    "fr": "La boîte de bonbons",
+    "en": "The box of sweets"
+  },
+  "era": "cold-war",
+  "ground": "concrete",
+  "light": "day",
+  "width": 80,
+  "height": 60,
+  "briefing": {
+    "fr": "Notre contact se sait suivi. Sa boîte de bonbons est dans la réserve du marchand de miel, au-dessus de la halle : on n’y monte que par le mur. Une marque à la craie la confirme, au kiosque du boulevard, où la milice tient un poste. Rentrez par le métro. La milice regarde tout le monde, mais pas une foule.",
+    "en": "Our contact knows they are followed. Their box of sweets is in the honey seller’s storeroom above the covered hall: the only way up is the wall. A chalk mark confirms it, at the kiosk on the boulevard, where the militia holds a post. Leave by the metro. The militia watches everyone, but not a crowd."
+  },
+  "context": {
+    "fr": "Note de l’équipe qui file le contact.\n\nObjet sorti à 8 h 40. Métro, deux changements, puis le marché. Il a acheté du miel, ce qu’il n’avait jamais fait.\n\nIl est reparti les mains vides. Il n’avait pas les mains vides en arrivant, le camarade Orlov en est presque sûr.\n\nNous demandons deux hommes de plus sur la place. On nous répond qu’il y a déjà la milice, et que les jours de queue on n’y voit rien.",
+    "en": "A note from the team that tails the contact.\n\nSubject left at 8.40. Metro, two changes, then the market. He bought honey, which he had never done.\n\nHe left with empty hands. They were not empty when he came, Comrade Orlov is nearly sure.\n\nWe ask for two more men on the square. We are told the militia is there already, and that on queue days nobody can see a thing."
+  },
+  "references": [
+    {
+      "article": {
+        "fr": "Oleg Penkovsky",
+        "en": "Oleg Penkovsky"
+      },
+      "note": {
+        "fr": "A inspiré la mission : ce colonel du renseignement militaire soviétique livrait des secrets aux Britanniques et aux Américains, et fut arrêté à Moscou en 1962. La mission est inventée.",
+        "en": "Inspired the mission: this colonel of Soviet military intelligence passed secrets to the British and the Americans, and was arrested in Moscow in 1962. The mission is made up."
+      }
+    }
+  ],
+  "team": [
+    {
+      "specialist": "spy",
+      "start": {
+        "level": 0,
+        "x": 4,
+        "y": 55
+      }
+    },
+    {
+      "specialist": "infiltrator",
+      "start": {
+        "level": 0,
+        "x": 3,
+        "y": 57
+      }
+    }
+  ],
+  "links": [
+    {
+      "kind": "climb",
+      "from": {
+        "level": 0,
+        "x": 69.2,
+        "y": 40
+      },
+      "to": {
+        "level": 1,
+        "x": 70.8,
+        "y": 40
+      }
+    }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        {
+          "type": "store",
+          "name": "covered hall",
+          "shape": {
+            "x": 62,
+            "y": 34,
+            "width": 18,
+            "height": 12
+          }
+        },
+        {
+          "type": "shop",
+          "name": "shop",
+          "shape": {
+            "x": 22,
+            "y": 57,
+            "width": 8,
+            "height": 3
+          }
+        }
+      ],
+      "surfaces": [
+        {
+          "kind": "road",
+          "shape": {
+            "x": 0,
+            "y": 0,
+            "width": 80,
+            "height": 10
+          }
+        },
+        {
+          "kind": "road",
+          "shape": {
+            "x": 0,
+            "y": 47,
+            "width": 80,
+            "height": 9
+          }
+        }
+      ],
+      "walls": [
+        {
+          "from": [0, 10],
+          "to": [40.75, 10]
+        },
+        {
+          "from": [43.25, 10],
+          "to": [52.75, 10]
+        },
+        {
+          "from": [55.25, 10],
+          "to": [62, 10]
+        },
+        {
+          "from": [0, 46],
+          "to": [26.5, 46]
+        },
+        {
+          "from": [33.5, 46],
+          "to": [62, 46]
+        },
+        {
+          "from": [12, 10],
+          "to": [12, 28]
+        },
+        {
+          "from": [12, 33],
+          "to": [12, 46]
+        },
+        {
+          "ring": {
+            "x": 62,
+            "y": 10,
+            "width": 18,
+            "height": 24
+          }
+        },
+        {
+          "from": [44, 0],
+          "to": [44, 8]
+        },
+        {
+          "from": [52, 0],
+          "to": [52, 8]
+        },
+        {
+          "from": [44, 8],
+          "to": [46, 8]
+        },
+        {
+          "from": [50, 8],
+          "to": [52, 8]
+        },
+        {
+          "ring": {
+            "x": 1,
+            "y": 26,
+            "width": 7,
+            "height": 9
+          }
+        },
+        {
+          "ring": {
+            "x": 0,
+            "y": 50,
+            "width": 8,
+            "height": 10
+          }
+        }
+      ],
+      "doors": [
+        {
+          "from": [62, 20],
+          "to": [62, 23]
+        },
+        {
+          "from": [8, 28],
+          "to": [8, 33]
+        },
+        {
+          "from": [8, 52],
+          "to": [8, 54.5]
+        },
+        {
+          "from": [70, 46],
+          "to": [72, 46]
+        },
+        {
+          "from": [62, 38],
+          "to": [62, 40]
+        },
+        {
+          "from": [25, 57],
+          "to": [27, 57]
+        }
+      ],
+      "furniture": [
+        {
+          "model": "fountain",
+          "x": 37,
+          "y": 28
+        },
+        {
+          "model": "kiosk",
+          "x": 45.5,
+          "y": 2.5
+        },
+        {
+          "model": "market",
+          "x": 52,
+          "y": 31.5
+        },
+        {
+          "model": "market",
+          "x": 18,
+          "y": 19
+        },
+        {
+          "model": "market",
+          "x": 22,
+          "y": 19
+        },
+        {
+          "model": "market",
+          "x": 26,
+          "y": 19
+        },
+        {
+          "model": "market",
+          "x": 30,
+          "y": 19
+        },
+        {
+          "model": "market",
+          "x": 36,
+          "y": 19
+        },
+        {
+          "model": "market",
+          "x": 46,
+          "y": 19
+        },
+        {
+          "model": "market",
+          "x": 50,
+          "y": 19
+        },
+        {
+          "model": "market",
+          "x": 58,
+          "y": 19
+        },
+        {
+          "model": "market",
+          "x": 18,
+          "y": 38
+        },
+        {
+          "model": "market",
+          "x": 22,
+          "y": 38
+        },
+        {
+          "model": "market",
+          "x": 38,
+          "y": 38
+        },
+        {
+          "model": "market",
+          "x": 42,
+          "y": 38
+        },
+        {
+          "model": "market",
+          "x": 46,
+          "y": 38
+        },
+        {
+          "model": "market",
+          "x": 56,
+          "y": 38
+        },
+        {
+          "model": "market",
+          "x": 20,
+          "y": 14
+        },
+        {
+          "model": "market",
+          "x": 26,
+          "y": 14
+        },
+        {
+          "model": "market",
+          "x": 34,
+          "y": 14
+        },
+        {
+          "model": "market",
+          "x": 48,
+          "y": 14
+        },
+        {
+          "model": "market",
+          "x": 58,
+          "y": 14
+        },
+        {
+          "model": "market",
+          "x": 16,
+          "y": 42
+        },
+        {
+          "model": "market",
+          "x": 22,
+          "y": 42
+        },
+        {
+          "model": "market",
+          "x": 40,
+          "y": 42
+        },
+        {
+          "model": "market",
+          "x": 46,
+          "y": 42
+        },
+        {
+          "model": "market",
+          "x": 58,
+          "y": 42
+        },
+        {
+          "model": "tree",
+          "x": 10,
+          "y": 2
+        },
+        {
+          "model": "tree",
+          "x": 22,
+          "y": 2
+        },
+        {
+          "model": "tree",
+          "x": 34,
+          "y": 2
+        },
+        {
+          "model": "tree",
+          "x": 58,
+          "y": 2
+        },
+        {
+          "model": "tree",
+          "x": 72,
+          "y": 2
+        },
+        {
+          "model": "bench",
+          "x": 18,
+          "y": 8
+        },
+        {
+          "model": "bench",
+          "x": 30,
+          "y": 8
+        },
+        {
+          "model": "bench",
+          "x": 56,
+          "y": 8
+        },
+        {
+          "model": "car",
+          "x": 14,
+          "y": 58,
+          "turn": 1
+        },
+        {
+          "model": "car",
+          "x": 44,
+          "y": 58,
+          "turn": 1
+        },
+        {
+          "model": "car",
+          "x": 62,
+          "y": 58,
+          "turn": 1
+        }
+      ],
+      "scatter": [
+        {
+          "model": "crate",
+          "count": 10
+        },
+        {
+          "model": "sacks",
+          "count": 4
+        },
+        {
+          "model": "barrels",
+          "count": 4
+        },
+        {
+          "model": "lamppost",
+          "count": 6
+        }
+      ]
+    },
+    {
+      "rooms": [
+        {
+          "type": "empty",
+          "name": "storeroom",
+          "shape": {
+            "x": 70,
+            "y": 35,
+            "width": 9,
+            "height": 10
+          }
+        }
+      ]
+    }
+  ],
+  "guards": [
+    {
+      "kind": "sentry",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 10,
+          "y": 27.8,
+          "facing": 20
+        }
+      ]
+    },
+    {
+      "kind": "sentry",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 10,
+          "y": 33.2,
+          "facing": 340
+        }
+      ]
+    },
+    {
+      "kind": "sentry",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 30,
+          "y": 41,
+          "facing": 90
+        }
+      ]
+    },
+    {
+      "kind": "sentry",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 43.5,
+          "y": 14.5,
+          "facing": 252
+        }
+      ]
+    },
+    {
+      "kind": "sentry",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 52.3,
+          "y": 14.5,
+          "facing": 290
+        }
+      ]
+    },
+    {
+      "kind": "sentry",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 58.5,
+          "y": 39,
+          "facing": 0
+        }
+      ]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 12,
+          "y": 4,
+          "wait": 6
+        },
+        {
+          "level": 0,
+          "x": 38,
+          "y": 4,
+          "wait": 6
+        }
+      ],
+      "followers": 1
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 16,
+          "y": 49,
+          "wait": 6
+        },
+        {
+          "level": 0,
+          "x": 72,
+          "y": 49,
+          "wait": 6
+        }
+      ],
+      "followers": 1
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 16,
+          "y": 23,
+          "wait": 8
+        },
+        {
+          "level": 0,
+          "x": 28,
+          "y": 16,
+          "wait": 8
+        }
+      ]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 46,
+          "y": 35,
+          "wait": 8
+        },
+        {
+          "level": 0,
+          "x": 58,
+          "y": 24,
+          "wait": 8
+        }
+      ]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 66,
+          "y": 37,
+          "wait": 6
+        },
+        {
+          "level": 0,
+          "x": 76,
+          "y": 43,
+          "wait": 6
+        }
+      ]
+    },
+    {
+      "kind": "sentry",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 64,
+          "y": 18,
+          "facing": 180
+        }
+      ]
+    },
+    {
+      "kind": "sentry",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 64,
+          "y": 25,
+          "facing": 180
+        }
+      ]
+    },
+    {
+      "kind": "sentry",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 76,
+          "y": 30,
+          "facing": 270
+        }
+      ]
+    },
+    {
+      "kind": "sentry",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 48,
+          "y": 1.5,
+          "facing": 90
+        }
+      ]
+    },
+    {
+      "kind": "officer",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 68,
+          "y": 21.5,
+          "wait": 10
+        },
+        {
+          "level": 0,
+          "x": 58,
+          "y": 21.5
+        },
+        {
+          "level": 0,
+          "x": 58,
+          "y": 33,
+          "wait": 6
+        },
+        {
+          "level": 0,
+          "x": 44,
+          "y": 33,
+          "wait": 6
+        },
+        {
+          "level": 0,
+          "x": 44,
+          "y": 11,
+          "wait": 8
+        },
+        {
+          "level": 0,
+          "x": 58,
+          "y": 21.5
+        }
+      ]
+    }
+  ],
+  "crowds": [
+    {
+      "route": [
+        {
+          "level": 0,
+          "x": 10,
+          "y": 53
+        },
+        {
+          "level": 0,
+          "x": 27,
+          "y": 53,
+          "wait": 12
+        },
+        {
+          "level": 0,
+          "x": 27,
+          "y": 36
+        },
+        {
+          "level": 0,
+          "x": 33,
+          "y": 36,
+          "wait": 6
+        },
+        {
+          "level": 0,
+          "x": 33,
+          "y": 53
+        },
+        {
+          "level": 0,
+          "x": 30,
+          "y": 55
+        },
+        {
+          "level": 0,
+          "x": 10,
+          "y": 55
+        }
+      ],
+      "members": 10,
+      "gap": 1.2
+    },
+    {
+      "route": [
+        {
+          "level": 0,
+          "x": 5,
+          "y": 29.5,
+          "wait": 6
+        },
+        {
+          "level": 0,
+          "x": 33,
+          "y": 29.5
+        },
+        {
+          "level": 0,
+          "x": 33,
+          "y": 34,
+          "wait": 4
+        },
+        {
+          "level": 0,
+          "x": 29,
+          "y": 34
+        },
+        {
+          "level": 0,
+          "x": 16,
+          "y": 31.5
+        },
+        {
+          "level": 0,
+          "x": 5,
+          "y": 31.5
+        }
+      ],
+      "members": 10,
+      "gap": 1.2
+    },
+    {
+      "route": [
+        {
+          "level": 0,
+          "x": 33,
+          "y": 25
+        },
+        {
+          "level": 0,
+          "x": 46,
+          "y": 25
+        },
+        {
+          "level": 0,
+          "x": 50,
+          "y": 29.5,
+          "wait": 8
+        },
+        {
+          "level": 0,
+          "x": 54,
+          "y": 29.5
+        },
+        {
+          "level": 0,
+          "x": 54,
+          "y": 12
+        },
+        {
+          "level": 0,
+          "x": 54,
+          "y": 9
+        },
+        {
+          "level": 0,
+          "x": 48,
+          "y": 9,
+          "wait": 8
+        },
+        {
+          "level": 0,
+          "x": 42,
+          "y": 9
+        },
+        {
+          "level": 0,
+          "x": 42,
+          "y": 23,
+          "wait": 4
+        },
+        {
+          "level": 0,
+          "x": 33,
+          "y": 23
+        }
+      ],
+      "members": 10,
+      "gap": 1.2
+    }
+  ],
+  "alarms": [
+    {
+      "level": 0,
+      "x": 63,
+      "y": 26.5
+    }
+  ],
+  "reinforcements": {
+    "entry": {
+      "level": 0,
+      "x": 78,
+      "y": 4
+    },
+    "count": 4
+  },
+  "restricted": [
+    {
+      "level": 0,
+      "shape": {
+        "x": 62,
+        "y": 10,
+        "width": 18,
+        "height": 24
+      }
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "reach",
+      "name": {
+        "fr": "Lire la marque au kiosque",
+        "en": "Read the mark at the kiosk"
+      },
+      "level": 0,
+      "shape": {
+        "x": 46,
+        "y": 3,
+        "width": 4,
+        "height": 2
+      }
+    },
+    {
+      "kind": "take",
+      "name": {
+        "fr": "Prendre la boîte de bonbons",
+        "en": "Take the box of sweets"
+      },
+      "item": "sweets",
+      "at": {
+        "level": 1,
+        "x": 75,
+        "y": 40
+      }
+    }
+  ],
+  "extraction": {
+    "level": 0,
+    "shape": {
+      "x": 2,
+      "y": 28,
+      "width": 4,
+      "height": 5
+    }
+  },
+  "walkthrough": [
+    {
+      "who": "infiltrator",
+      "stun": 12
+    },
+    {
+      "who": "spy",
+      "uniform": 12
+    },
+    {
+      "who": "infiltrator",
+      "take": 1
+    },
+    {
+      "who": "spy",
+      "go": [48, 4]
+    }
+  ],
+  "strollers": [
+    {
+      "couples": 3,
+      "families": [1, 2],
+      "route": [
+        { "level": 0, "x": 18, "y": 18, "wait": 4 },
+        { "level": 0, "x": 42, "y": 16 },
+        { "level": 0, "x": 53, "y": 18.5 },
+        { "level": 0, "x": 56, "y": 20, "wait": 6 },
+        { "level": 0, "x": 44.5, "y": 37.5 },
+        { "level": 0, "x": 44, "y": 40 },
+        { "level": 0, "x": 20.5, "y": 41 },
+        { "level": 0, "x": 20, "y": 42, "wait": 5 },
+        { "level": 0, "x": 19.5, "y": 18 }
+      ]
+    },
+    {
+      "couples": 2,
+      "families": [1],
+      "route": [
+        { "level": 0, "x": 4, "y": 14, "wait": 5 },
+        { "level": 0, "x": 9, "y": 26 },
+        { "level": 0, "x": 8, "y": 44, "wait": 8 },
+        { "level": 0, "x": 8.5, "y": 33 },
+        { "level": 0, "x": 8.5, "y": 32.5 },
+        { "level": 0, "x": 3, "y": 30 },
+        { "level": 0, "x": 8.5, "y": 28.5 },
+        { "level": 0, "x": 8.5, "y": 24.5 }
+      ]
+    },
+    {
+      "couples": 3,
+      "families": [2],
+      "route": [
+        { "level": 0, "x": 10, "y": 4 },
+        { "level": 0, "x": 30, "y": 7, "wait": 6 },
+        { "level": 0, "x": 43, "y": 3 },
+        { "level": 0, "x": 29, "y": 2.5 },
+        { "level": 0, "x": 28, "y": 2, "wait": 4 }
+      ]
+    },
+    {
+      "couples": 2,
+      "families": [2],
+      "route": [
+        { "level": 0, "x": 11, "y": 57 },
+        { "level": 0, "x": 13.5, "y": 56.5 },
+        { "level": 0, "x": 34, "y": 56, "wait": 7 },
+        { "level": 0, "x": 56, "y": 57 },
+        { "level": 0, "x": 36, "y": 50, "wait": 3 }
+      ]
+    }
+  ]
+}

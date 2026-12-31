@@ -26,6 +26,7 @@ const HINTS: Partial<Record<Tool, string>> = {
   airlock: 'Drag from one side of a hull to the other, on the same level. One person at a time goes through.',
   panel: 'Drag along the outer wall of a room: the sapper’s charge opens it to the vacuum.',
   airStation: 'Click where the air supplies are refilled.',
+  crowd: 'Click for a new crowd of passers-by, then for each stop of its route. Its second stop is placed for you. Escape ends it.',
   drone: 'Click for a new drone, then for each stop. It flies straight over the walls. Only in the 2020s and 2350.',
 }
 

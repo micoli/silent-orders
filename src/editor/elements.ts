@@ -11,7 +11,7 @@ const LINES = ['walls', 'fences', 'doors', 'panels'] as const
 const ON_LEVEL = ['floors', 'surfaces', 'rooms', 'walls', 'fences', 'doors', 'furniture'] as const
 const SINGLES = ['extraction', 'reinforcements'] as const
 // From the last drawn, and first picked, to the first drawn.
-export const LISTS = ['guards', 'cameras', 'drones', 'vehicles', 'team', 'wards', 'objectives', 'airStations', 'alarms', 'reinforcements', 'links', 'furniture', 'panels', 'doors', 'walls', 'fences', 'rooms', 'surfaces', 'extraction', 'restricted', 'floors'] as const // biome-ignore format: a list
+export const LISTS = ['guards', 'cameras', 'drones', 'vehicles', 'team', 'wards', 'crowds', 'objectives', 'airStations', 'alarms', 'reinforcements', 'links', 'furniture', 'panels', 'doors', 'walls', 'fences', 'rooms', 'surfaces', 'extraction', 'restricted', 'floors'] as const // biome-ignore format: a list
 
 export type ListName = (typeof LISTS)[number]
 
@@ -26,7 +26,9 @@ export type Element = any
 
 const isOneOf = <T extends string>(names: readonly T[], name: string): name is T => (names as readonly string[]).includes(name)
 export const isOnLevel = (list: ListName) => isOneOf(ON_LEVEL, list)
-export const hasPatrol = (list: ListName) => list === 'guards' || list === 'vehicles' || list === 'drones'
+export const hasPatrol = (list: ListName) => list === 'guards' || list === 'vehicles' || list === 'drones' || list === 'crowds'
+// The field of an element that holds its stops.
+const stopsKey = (list: ListName) => (list === 'crowds' ? 'route' : 'patrol')
 const isSingle = (list: ListName) => isOneOf(SINGLES, list)
 
 export const same = (a: Selection, b: Selection) => a.list === b.list && a.index === b.index
@@ -36,6 +38,7 @@ export const elementsOf = (json: MissionJson, level: number, list: ListName): El
   if (list === 'extraction') return [json.extraction]
   if (list === 'reinforcements') return json.reinforcements ? [json.reinforcements] : []
   if (list === 'wards') return json.wards ?? []
+  if (list === 'crowds') return json.crowds ?? []
   return json[
     list as
       | 'guards'
@@ -70,7 +73,7 @@ const placeOf = (objective: ObjectiveJson): { level: number } | null => {
 // Whether an element shows on a level.
 export const isShown = (list: ListName, element: Element, level: number): boolean => {
   if (isOnLevel(list)) return true
-  if (hasPatrol(list)) return element.patrol.some((stop: Stop) => stop.level === level)
+  if (hasPatrol(list)) return element[stopsKey(list)].some((stop: Stop) => stop.level === level)
   if (list === 'team') return element.start.level === level
   if (list === 'wards') return element.members.some((member: Spot) => member.level === level)
   if (list === 'links') return element.from.level === level || element.to.level === level
@@ -115,7 +118,10 @@ export const mapPoints = (list: ListName, element: Element, map: (point: Pair, p
   if (list === 'objectives') return mapObjective(element, map)
   if (isOneOf(SHAPES, list)) return { ...element, ...shapeWith(list, mapShape(shapeOf(list, element), map)) }
   if (isOneOf(LINES, list)) return { ...element, from: map(element.from, 0), to: map(element.to, 1) }
-  if (hasPatrol(list)) return { ...element, patrol: element.patrol.map((stop: Stop, i: number) => mapSpot(stop, map, i)) }
+  if (hasPatrol(list)) {
+    const key = stopsKey(list)
+    return { ...element, [key]: element[key].map((stop: Stop, i: number) => mapSpot(stop, map, i)) }
+  }
   if (list === 'wards') return { ...element, members: element.members.map((member: Spot, i: number) => mapSpot(member, map, i)) }
   if (list === 'team') return { ...element, start: mapSpot(element.start, map, 0) }
   if (list === 'reinforcements') return { ...element, entry: mapSpot(element.entry, map, 0) }

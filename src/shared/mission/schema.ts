@@ -27,9 +27,10 @@ export const LANGUAGES = ['fr', 'en'] as const
 export const LIGHTS = ['day', 'dusk', 'night'] as const
 // Only the infiltrator climbs a marked wall.
 export const LINKS = ['ladder', 'stairs', 'climb', 'airlock'] as const
-export const WARD_LOOKS = ['ambassador', 'banker', 'captive'] as const
+export const WARD_LOOKS = ['ambassador', 'banker', 'captive', 'resistant', 'deportee'] as const
 export const WARD_VOICES = ['man', 'woman'] as const
 export const MAX_WARDS = 10
+export const MAX_PASSERS = 30
 export const MAX_GUARDS = 25
 export const MAX_MACHINES = 12
 export const MAX_WIDTH = 80
@@ -93,6 +94,20 @@ const wardGroup = z.strictObject({
   members: z.array(spot).min(1).max(MAX_WARDS),
 })
 
+// Passers-by who walk a closed route in file, straight from stop to stop, `gap` cells apart. All stop when the first one does.
+const crowd = z.strictObject({
+  route: z.array(stop).min(2),
+  members: z.number().int().min(1).max(MAX_PASSERS),
+  gap: z.number().positive(),
+})
+
+// Couples and families who wander a closed route, a family being a couple with the number of children given. They hide a specialist as passers-by do.
+const strollers = z.strictObject({
+  route: z.array(stop).min(2),
+  couples: z.number().int().min(1).max(10),
+  families: z.array(z.number().int().min(1).max(2)).max(5).optional(),
+})
+
 // A hidden objective is unknown to the players until an event reveals it.
 const goal = { name: text, optional: z.boolean().default(false), hidden: z.boolean().optional() }
 
@@ -113,6 +128,8 @@ const objective = z.discriminatedUnion('kind', [
     ...goal,
     group: z.number().int().min(0),
     minimum: z.number().int().min(1).max(MAX_WARDS).optional(),
+    // Once safe, they run off the nearest edge of the map and are seen no more.
+    scatter: z.boolean().optional(),
     level: z.number().int().min(0),
     shape,
   }),
@@ -183,6 +200,8 @@ export const missionSchema = z.strictObject({
   airStations: z.array(spot).default([]),
   panels: z.array(panel).default([]),
   wards: z.array(wardGroup).optional(),
+  crowds: z.array(crowd).optional(),
+  strollers: z.array(strollers).optional(),
   // On top of the extraction, always required.
   objectives: z.array(objective).default([]),
   // Where only an officer's uniform is allowed.
@@ -206,6 +225,8 @@ export type SpecialistKind = (typeof SPECIALISTS)[number]
 export type SurfaceKind = (typeof SURFACES)[number]
 export type FurnitureJson = LevelJson['furniture'][number]
 export type GuardKind = (typeof GUARDS)[number]
+export type CrowdJson = z.infer<typeof crowd>
+export type StrollersJson = z.infer<typeof strollers>
 export type CameraJson = MissionJson['cameras'][number]
 export type DroneJson = MissionJson['drones'][number]
 export type VehicleJson = MissionJson['vehicles'][number]

@@ -2,6 +2,8 @@ import { useEffect, useRef } from 'react'
 import { listenGestures } from '../game/gestures'
 import { Stage } from '../game/stage'
 import type { Mission } from '../shared/mission/compile'
+import { passersAt } from '../shared/world/crowd'
+import { strollersAt } from '../shared/world/strollers'
 import { World } from '../shared/world/world'
 
 export const Preview3D = ({ mission, viewed }: { mission: Mission; viewed: number }) => {
@@ -29,6 +31,8 @@ export const Preview3D = ({ mission, viewed }: { mission: Mission; viewed: numbe
       guards,
       vehicles,
       wards,
+      passers: passersAt(mission, 0),
+      strollers: strollersAt(mission, 0),
       coned: [],
       targets: [],
       planned: [],

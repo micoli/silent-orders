@@ -20,6 +20,9 @@ export const DATED = [
   'locomotive',
   'boat',
   'helicopter',
+  'passer-coat',
+  'passer-dress',
+  'passer-worker',
 ]
 
 export const inEra = (model: string, era: MissionJson['era']): string =>

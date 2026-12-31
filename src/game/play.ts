@@ -9,14 +9,17 @@ import type { MissionJson, SpecialistKind, Spot } from '../shared/mission/schema
 import { spreadAround } from '../shared/space/spread'
 import { type Body, heightOf, near } from '../shared/world/body'
 import { ABILITIES, type Ability, abilitiesOf, type Command, type Target, type Use } from '../shared/world/commands'
+import { isBlended, passersAt } from '../shared/world/crowd'
 import { announcedBy } from '../shared/world/events'
 import type { Guard } from '../shared/world/guard'
 import type { Loot } from '../shared/world/loot'
 import { type Medal, medalsOf } from '../shared/world/medals'
 import { type Candidate, isProspect } from '../shared/world/orders'
 import { isAhead, isFinished, isStep, type Step, stepsOf } from '../shared/world/plan'
+import { TICK_SECONDS } from '../shared/world/rules'
 import { isFull, lastNamed, type SaveOutline } from '../shared/world/saveTree'
 import type { Specialist, Uniform } from '../shared/world/specialist'
+import { strollersAt } from '../shared/world/strollers'
 import { isLedBy } from '../shared/world/ward'
 import type { Outcome, World } from '../shared/world/world'
 import type { Situation } from '../sound/catalog'
@@ -101,6 +104,8 @@ export interface PlayState {
     // Whether they are in the vacuum.
     outside: boolean
     carrying: boolean
+    // Whether the passers-by around hide them.
+    blended: boolean
     uniform: Uniform | null
     // Whether that uniform comes with a suit.
     suited: boolean
@@ -933,6 +938,8 @@ export class Play {
       {
         world,
         specialists: world.specialists.map((who, i) => blend(before.specialists[i], who, t)),
+        passers: passersAt(world.mission, world.time - (1 - t) * TICK_SECONDS),
+        strollers: strollersAt(world.mission, world.time - (1 - t) * TICK_SECONDS),
         guards,
         wards: world.wards.map((ward) => blend(before.wards.get(ward.id), ward, t)),
         vehicles: world.vehicles.map((vehicle, i) => blend(before.vehicles[i], vehicle, t)),
@@ -1049,6 +1056,7 @@ export class Play {
           supply: world.mission.airRooms ? Math.ceil((who.supply / world.mission.airSupply) * 100 - 1e-6) / 100 : null,
           outside: isInVacuum(world.mission, who),
           carrying: carrying !== null,
+          blended: isBlended(world.mission, who, world.time),
           uniform,
           suited: !!uniform && !suitlessUniform,
           waiting,

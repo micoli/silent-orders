@@ -5,6 +5,7 @@ import type { Spot } from '../mission/schema'
 import { findPath, groundNear, isInWater, nearestFree } from '../space/path'
 import { canSee } from '../space/sight'
 import { advance, approach, bodyAt, halt, inAirlock, near, sendTo, spotOf } from './body'
+import { isBlended } from './crowd'
 import { type Guard, guardEye, TOUCHING, zoneOf } from './guard'
 import {
   ALARM_REACH,
@@ -113,8 +114,8 @@ export const hear = (world: World, guard: Guard, at: Spot): void => {
 
 // Someone upright right beside a guard is heard, wherever the guard looks. A last leap to act is too quick for that.
 export const hearSteps = (world: World, who: Specialist | Ward): void => {
-  if (!who.moving || who.running || isLow(who) || who.rose || who.climbed || ('kind' in who && who.uniform && !isGivenAway(world, who)))
-    return
+  if (!who.moving || who.running || isLow(who) || who.rose || who.climbed) return
+  if ('kind' in who && ((who.uniform && !isGivenAway(world, who)) || isBlended(world.mission, who, world.time))) return
   const heard = world.guards.filter(
     (guard) =>
       guard.condition === 'up' &&
@@ -142,22 +143,20 @@ const isGivenAway = (world: World, who: Specialist): boolean => {
 
 const isCloseOfficer = (guard: Guard, who: Specialist): boolean => guard.kind === 'officer' && distance(guard, who) <= OFFICER_EXPOSES.reach
 
-// From 0 to 1, how close a guard is to seeing through the uniform of someone in front of them.
+// From 0 to 1, how close a guard is to seeing through the uniform or the cover of someone in front of them.
 export const doubtOf = (world: World, guard: Guard): number => {
   if (guard.condition !== 'up') return 0
   const doubted = world.specialists.filter(
-    (who) =>
-      who.uniform &&
-      who.exposure > 0 &&
-      isCloseOfficer(guard, who) &&
-      zoneOf(world.mission, guard, who, isLow(who), feltFrom(guard, who)) !== null,
+    (who) => who.exposure > 0 && isCloseOfficer(guard, who) && zoneOf(world.mission, guard, who, isLow(who), feltFrom(guard, who)) !== null,
   )
   return Math.max(0, ...doubted.map(({ exposure }) => exposure))
 }
 
-// Whether a guard who sees a specialist takes them for one of their own. Up close, an officer comes to doubt it.
+// Whether a guard who sees a specialist takes them for one of their own, or loses them among passers-by, which nobody in alert does.
+// Up close, an officer comes to doubt it.
 const isFooled = (world: World, guard: Guard, who: Specialist, seconds: number): boolean => {
-  if (!who.uniform || isGivenAway(world, who)) return false
+  const isDisguised = !!who.uniform && !isGivenAway(world, who)
+  if (!isDisguised && (guard.state === 'alert' || !isBlended(world.mission, who, world.time))) return false
   if (!isCloseOfficer(guard, who)) return true
   who.exposure += seconds * (1 / OFFICER_EXPOSES.seconds + 1 / FORGET_SECONDS)
   if (who.exposure < 1) return true

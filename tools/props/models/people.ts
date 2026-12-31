@@ -1,5 +1,5 @@
 import { beret, cap, helmet, pouches } from '../gear.ts'
-import { box, cyl, oval, spread } from '../kit.ts'
+import { box, type Color, cyl, oval, spread } from '../kit.ts'
 import { person } from '../person.ts'
 import { boltRifle } from '../rifles.ts'
 
@@ -88,3 +88,32 @@ export const banker = () =>
     gear: [box(0, -0.14, 1.14, 0.06, 0.02, 0.2, 'navy'), box(0.27, 0, 0.56, 0.08, 0.3, 0.2, 'wood_dark')],
   })
 export const captive = () => person({ coat: 'khaki', trousers: 'wood_dark', hair: 'wood_dark', hat: [] })
+export const resistant = () =>
+  person({
+    coat: 'wood',
+    trousers: 'navy',
+    hair: 'black',
+    hat: beret('black'),
+    gear: [box(0, -0.14, 1.04, 0.1, 0.02, 0.34, 'cream'), box(0.1, -0.142, 1.18, 0.05, 0.02, 0.06, 'red')],
+  })
+// One drawing for each member of a group in turn, so that a file is not one coat repeated.
+const civilian = (coat: Color, trousers: Color, hair: Color, hat: Color, woman = false) =>
+  person({
+    coat,
+    trousers,
+    hair,
+    woman,
+    hat: woman
+      ? [oval(0, 0.012, 1.55, 0.14, 0.15, 0.14, hat, 0.55)]
+      : [cyl(0, 0, 1.59, 0.18, 0.025, hat, 12), oval(0, 0, 1.61, 0.125, 0.135, 0.1, hat, 0.8)],
+    gear: [
+      box(0, -0.135, 1.34, 0.22, 0.05, 0.09, 'cream'),
+      box(-0.3, 0, 0.6, 0.14, 0.26, 0.2, 'khaki', [0.8, 0.7]),
+      box(-0.3, 0, 0.8, 0.05, 0.08, 0.06, 'sand'),
+    ],
+    long: true,
+  })
+export const deportee = () => civilian('wood', 'navy', 'wood_dark', 'wood_dark')
+export const deportee2 = () => civilian('red', 'black', 'black', 'red', true)
+export const deportee3 = () => civilian('navy', 'wood_dark', 'iron', 'black')
+export const deportee4 = () => civilian('sand', 'wood_dark', 'copper', 'blue', true)

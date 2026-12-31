@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { missionProblems } from '../shared/mission/check'
 import { compile } from '../shared/mission/compile'
 import { missionSchema } from '../shared/mission/schema'
+import { passersAt } from '../shared/world/crowd'
 import { listMissions, loadMission, saveMission, shareDraft } from './api'
 import { addLevel, type Copied, copy, move, paste, remove, replace } from './edits'
 import { elementAt, type Selection } from './elements'
@@ -175,6 +176,7 @@ export const Editor = () => {
             level={level}
             selections={selections}
             guards={patrols.guards}
+            passers={mission ? passersAt(mission, patrols.time) : []}
             heat={patrols.heat}
             tool={tool}
             step={step}
