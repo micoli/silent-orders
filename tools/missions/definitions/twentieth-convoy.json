@@ -10,8 +10,8 @@
   "width": 72,
   "height": 40,
   "briefing": {
-    "fr": "Belgique, avril 1943. Ce train déporte des familles juives vers la mort. Une lampe rouge l’a arrêté. Ouvrez les wagons, menez chacun au bois, au nord, avant que l’escorte ne se reprenne. Le premier est indispensable ; les trois peuvent être sauvés. L’équipe repart par le bois.",
-    "en": "Belgium, April 1943. This train is deporting Jewish families to their death. A red lamp has stopped it. Open the wagons on the north side and lead each to the wood, past the hedge, before the escort regroups. The first is required; all three can be saved. The team leaves through the wood."
+    "fr": "Belgique, avril 1943. Ce train déporte des familles juives vers la mort. Une lampe rouge l’a arrêté. Menez les trois wagons au bois. Le deuxième s’ouvre au sud. Une moto longe la lisière, et l’escorte réagira.",
+    "en": "Belgium, April 1943. This train is deporting Jewish families to their death. A red lamp has stopped it. Lead all three wagons to the wood. The second opens to the south. A motorcycle runs along the edge of the wood, and the escort will react."
   },
   "context": {
     "fr": "Récit d’un cheminot, noté des années plus tard par sa fille.\n\n« On m’avait donné la machine le soir même, sans me dire ce qu’il y avait derrière. À la gare, je l’ai entendu. Des voix, à travers les planches, qui demandaient de l’eau.\n\nAlors j’ai roulé aussi lentement que j’osais. Le règlement permet bien des lenteurs à qui le connaît : un passage à niveau, une courbe, un signal qu’on ne voit pas bien.\n\nDans le virage, il y avait une lumière rouge au milieu de la voie. Je n’ai pas cherché à savoir qui la tenait. J’ai freiné. »",
@@ -154,8 +154,8 @@
           "locked": true
         },
         {
-          "from": [30.25, 18],
-          "to": [31.75, 18],
+          "from": [30.25, 21],
+          "to": [31.75, 21],
           "locked": true
         },
         {
@@ -866,24 +866,11 @@
       ]
     }
   ],
-  "alarms": [
-    {
-      "level": 0,
-      "x": 34,
-      "y": 30
-    }
-  ],
-  "reinforcements": {
-    "entry": {
-      "level": 0,
-      "x": 40,
-      "y": 38
-    },
-    "count": 4
-  },
+  "alarms": [],
   "objectives": [
     {
       "kind": "escort",
+      "scatter": true,
       "name": {
         "fr": "Mener le premier wagon dans le bois",
         "en": "Lead the first wagon into the wood"
@@ -899,6 +886,7 @@
     },
     {
       "kind": "escort",
+      "scatter": true,
       "name": {
         "fr": "Mener le deuxième wagon dans le bois",
         "en": "Lead the second wagon into the wood"
@@ -910,11 +898,11 @@
         "y": 0.5,
         "width": 52,
         "height": 10.5
-      },
-      "optional": true
+      }
     },
     {
       "kind": "escort",
+      "scatter": true,
       "name": {
         "fr": "Mener le troisième wagon dans le bois",
         "en": "Lead the third wagon into the wood"
@@ -926,8 +914,7 @@
         "y": 0.5,
         "width": 52,
         "height": 10.5
-      },
-      "optional": true
+      }
     }
   ],
   "extraction": {
@@ -971,6 +958,10 @@
       "go": [20, 4]
     },
     {
+      "who": "infiltrator",
+      "knife": 4
+    },
+    {
       "who": "technician",
       "disable": {
         "lock": 1
@@ -998,5 +989,92 @@
       "who": "technician",
       "go": [34, 4]
     }
-  ]
+  ],
+  "vehicles": [
+    {
+      "model": "motorcycle",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 6,
+          "y": 11.5,
+          "wait": 18
+        },
+        {
+          "level": 0,
+          "x": 66,
+          "y": 11.5,
+          "wait": 18
+        }
+      ],
+      "crew": [{}]
+    }
+  ],
+  "events": [
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 0
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Un wagon est vide : l’escorte l’a vu. Une patrouille remonte le fossé.",
+        "en": "One wagon is empty and the escort has seen it. A patrol is working its way up the ditch."
+      },
+      "effects": [
+        {
+          "kind": "relief",
+          "guard": 9,
+          "patrol": [
+            {
+              "level": 0,
+              "x": 30,
+              "y": 15.5,
+              "wait": 5
+            },
+            {
+              "level": 0,
+              "x": 50,
+              "y": 15.5,
+              "wait": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 1
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Un garde de la voiture remonte vers le dernier wagon.",
+        "en": "A guard from the carriage is coming up to the last wagon."
+      },
+      "effects": [
+        {
+          "kind": "relief",
+          "guard": 10,
+          "patrol": [
+            {
+              "level": 0,
+              "x": 48,
+              "y": 15.5,
+              "wait": 10,
+              "facing": 90
+            },
+            {
+              "level": 0,
+              "x": 58,
+              "y": 15.5,
+              "wait": 10,
+              "facing": 90
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "quiet": false
 }

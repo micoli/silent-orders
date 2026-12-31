@@ -346,7 +346,7 @@ export class Stage {
       const { tied, taken } = world.escorts[ward.group]!
       figure.tie(tied, false)
       figure.pose(ward, wardStanceOf(ward, tied), ward.running, time)
-      figure.group.visible = ward.level <= viewed
+      figure.group.visible = ward.level <= viewed && !ward.gone
       mark.visible = figure.group.visible && ward.condition === 'up' && !ward.safe && (!taken || world.escorts[ward.group]!.by === null)
       mark.position.set(ward.x, ward.z + 0.05, ward.y)
     })

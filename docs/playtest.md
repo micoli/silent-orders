@@ -135,41 +135,41 @@ What the simulated player of [ADR 0010](adr/0010-missions-are-proved-by-a-simula
 | 123 | The Saint-Nazaire lock | 1943 | 13 | 4 | 4/4 | 4/6 | 3:25 | 13.2 |
 | 124 | The water treatment plant | 2020s | 7 | 3 | 2/4 | 2/6 | 3:47 | 21.5 |
 | 125 | The Leros wireless | 1943 | 12 | 4 | 4/4 | 4/6 | 4:04 | 23.4 |
-| 126 | The twentieth convoy | 1943 | 16 | 4 | 3/4 | 5/6 | 2:40 | 13.5 |
-| 127 | The Vienna wheel | cold-war | 14 | 5 | 4/4 | 3/6 | 3:08 | 17.8 |
-| 128 | The four days | 1943 | 14 | 4 | 4/4 | 5/6 | 4:32 | 23.6 |
-| 129 | The boats of the Øresund | 1943 | 14 | 4 | 4/4 | 4/6 | 4:14 | 23.7 |
-| 130 | The guns of Syracuse | 1943 | 11 | 4 | 3/4 | 2/6 | 3:59 | 18.8 |
-| 131 | The fires of Ploiești | 1943 | 12 | 4 | 4/4 | 2/6 | 4:13 | 18.8 |
-| 132 | The road of ice | 1943 | 14 | 4 | 4/4 | 4/6 | 4:39 | 17.0 |
-| 133 | The laboratory | 2020s | 11 | 4 | 4/4 | 2/6 | 4:45 | 14.1 |
-| 134 | The castle | 1943 | 11 | 3 | 4/4 | 2/6 | 3:35 | 17.5 |
-| 135 | The snowbound chalet | 2020s | 11 | 3 | 3/4 | 1/6 | 3:44 | 22.8 |
-| 136 | A night at the zoo | 2020s | 18 | 5 | 4/4 | 4/6 | 3:16 | 20.2 |
-| 137 | The night of the carnations | cold-war | 14 | 5 | 3/4 | 2/6 | 3:13 | 19.0 |
-| 138 | 84, avenue Foch | 1943 | 11 | 4 | 3/4 | 2/6 | 4:35 | 22.2 |
-| 139 | Pad number one | cold-war | 17 | 4 | 4/4 | 4/6 | 4:02 | 20.0 |
-| 140 | The final | 2020s | 18 | 5 | 4/4 | 3/6 | 3:11 | 23.3 |
-| 141 | The Oullins workshops | 1943 | 13 | 4 | 3/4 | 3/6 | 4:36 | 21.7 |
-| 142 | The cafés of Trieste | cold-war | 13 | 5 | 3/4 | 0/6 | 3:00 | 25.3 |
-| 143 | The mine at the dam | 2020s | 16 | 4 | 3/4 | 2/6 | 3:06 | 21.0 |
-| 144 | Pit box seven | 2020s | 18 | 4 | 4/4 | 4/6 | 4:00 | 21.8 |
-| 145 | The Babelsberg studio | 1943 | 13 | 5 | 3/4 | 1/6 | 3:47 | 22.5 |
-| 146 | The submarine under the ice | cold-war | 17 | 4 | 4/4 | 2/6 | 3:24 | 21.2 |
-| 147 | The midnight screening | 2020s | 17 | 4 | 4/4 | 3/6 | 3:59 | 22.1 |
-| 148 | The Baltic rockets | 1943 | 12 | 4 | 3/4 | 3/6 | 5:24 | 21.7 |
-| 149 | Night call | 2020s | 16 | 5 | 4/4 | 2/6 | 3:53 | 21.1 |
-| 150 | The vertical farm | 2020s | 17 | 4 | 3/4 | 3/6 | 3:40 | 27.0 |
-| 151 | The abandoned park | 2020s | 17 | 5 | 3/4 | 4/6 | 4:17 | 16.1 |
-| 152 | The campus cat | 2020s | 18 | 5 | 3/4 | 2/6 | 2:53 | 23.9 |
-| 153 | The crates of the abbey | 1943 | 11 | 5 | 2/4 | 2/6 | 5:05 | 20.5 |
-| 154 | The land of a thousand bunkers | cold-war | 14 | 4 | 3/4 | 2/6 | 4:33 | 14.5 |
-| 155 | The Vainikkala train | cold-war | 16 | 5 | 4/4 | 2/6 | 4:28 | 24.2 |
-| 156 | The reactor | cold-war | 14 | 4 | 3/4 | 3/6 | 5:25 | 17.5 |
-| 157 | Pontoon D | 2020s | 17 | 4 | 3/4 | 0/6 | 2:35 | 20.1 |
-| 158 | The bar of the Saint George | cold-war | 16 | 4 | 4/4 | 1/6 | 4:06 | 24.2 |
-| 159 | The yali on the Bosphorus | cold-war | 14 | 4 | 4/4 | 1/6 | 4:57 | 22.0 |
-| 160 | Radio Zanzibar | cold-war | 18 | 6 | 4/4 | 5/6 | 5:45 | 15.7 |
+| 126 | The Vienna wheel | cold-war | 14 | 5 | 4/4 | 3/6 | 3:08 | 17.8 |
+| 127 | The four days | 1943 | 14 | 4 | 4/4 | 5/6 | 4:32 | 23.6 |
+| 128 | The boats of the Øresund | 1943 | 14 | 4 | 4/4 | 4/6 | 4:14 | 23.7 |
+| 129 | The guns of Syracuse | 1943 | 11 | 4 | 3/4 | 2/6 | 3:59 | 18.8 |
+| 130 | The fires of Ploiești | 1943 | 12 | 4 | 4/4 | 2/6 | 4:13 | 18.8 |
+| 131 | The road of ice | 1943 | 14 | 4 | 4/4 | 4/6 | 4:39 | 17.0 |
+| 132 | The laboratory | 2020s | 11 | 4 | 4/4 | 2/6 | 4:45 | 14.1 |
+| 133 | The castle | 1943 | 11 | 3 | 4/4 | 2/6 | 3:35 | 17.5 |
+| 134 | The snowbound chalet | 2020s | 11 | 3 | 3/4 | 1/6 | 3:44 | 22.8 |
+| 135 | A night at the zoo | 2020s | 18 | 5 | 4/4 | 4/6 | 3:16 | 20.2 |
+| 136 | The night of the carnations | cold-war | 14 | 5 | 3/4 | 2/6 | 3:13 | 19.0 |
+| 137 | 84, avenue Foch | 1943 | 11 | 4 | 3/4 | 2/6 | 4:35 | 22.2 |
+| 138 | Pad number one | cold-war | 17 | 4 | 4/4 | 4/6 | 4:02 | 20.0 |
+| 139 | The final | 2020s | 18 | 5 | 4/4 | 3/6 | 3:11 | 23.3 |
+| 140 | The Oullins workshops | 1943 | 13 | 4 | 3/4 | 3/6 | 4:36 | 21.7 |
+| 141 | The cafés of Trieste | cold-war | 13 | 5 | 3/4 | 0/6 | 3:00 | 25.3 |
+| 142 | The mine at the dam | 2020s | 16 | 4 | 3/4 | 2/6 | 3:06 | 21.0 |
+| 143 | Pit box seven | 2020s | 18 | 4 | 4/4 | 4/6 | 4:00 | 21.8 |
+| 144 | The Babelsberg studio | 1943 | 13 | 5 | 3/4 | 1/6 | 3:47 | 22.5 |
+| 145 | The submarine under the ice | cold-war | 17 | 4 | 4/4 | 2/6 | 3:24 | 21.2 |
+| 146 | The midnight screening | 2020s | 17 | 4 | 4/4 | 3/6 | 3:59 | 22.1 |
+| 147 | The Baltic rockets | 1943 | 12 | 4 | 3/4 | 3/6 | 5:24 | 21.7 |
+| 148 | Night call | 2020s | 16 | 5 | 4/4 | 2/6 | 3:53 | 21.1 |
+| 149 | The vertical farm | 2020s | 17 | 4 | 3/4 | 3/6 | 3:40 | 27.0 |
+| 150 | The abandoned park | 2020s | 17 | 5 | 3/4 | 4/6 | 4:17 | 16.1 |
+| 151 | The campus cat | 2020s | 18 | 5 | 3/4 | 2/6 | 2:53 | 23.9 |
+| 152 | The crates of the abbey | 1943 | 11 | 5 | 2/4 | 2/6 | 5:05 | 20.5 |
+| 153 | The land of a thousand bunkers | cold-war | 14 | 4 | 3/4 | 2/6 | 4:33 | 14.5 |
+| 154 | The Vainikkala train | cold-war | 16 | 5 | 4/4 | 2/6 | 4:28 | 24.2 |
+| 155 | The reactor | cold-war | 14 | 4 | 3/4 | 3/6 | 5:25 | 17.5 |
+| 156 | Pontoon D | 2020s | 17 | 4 | 3/4 | 0/6 | 2:35 | 20.1 |
+| 157 | The bar of the Saint George | cold-war | 16 | 4 | 4/4 | 1/6 | 4:06 | 24.2 |
+| 158 | The yali on the Bosphorus | cold-war | 14 | 4 | 4/4 | 1/6 | 4:57 | 22.0 |
+| 159 | Radio Zanzibar | cold-war | 18 | 6 | 4/4 | 5/6 | 5:45 | 15.7 |
+| 160 | The twentieth convoy | 1943 | 17 | 3 | 4/4 | 1/6 | 3:59 | 23.1 |
 | 161 | The emirate’s water | 2020s | 18 | 4 | 3/4 | 3/6 | 4:09 | 21.2 |
 | 162 | The dam | 1943 | 12 | 4 | 3/4 | 2/6 | 5:57 | 16.5 |
 | 163 | The jade island | 1943 | 18 | 9 | 4/4 | 6/6 | 6:25 | 23.5 |

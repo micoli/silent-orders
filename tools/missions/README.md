@@ -142,6 +142,7 @@ What the first missions of the era taught:
 ```
 
 - `look` is `ambassador`, `banker` or `captive`. `minimum` on the objective lets some of a group be lost.
+- `"scatter": true` on an escort objective: once safe, the wards run off the nearest edge of the map and are seen no more.
 - In a walkthrough, `{ "who": "spy", "escort": 0 }` takes in charge the group of objective 0, and `{ "who": "spy", "wait": true }` leaves whoever follows where they are. A `go` step ends once the wards have caught up.
 - The simulated player asks every spot to stay safe for as long as the file takes to pass: keep cover long enough for the whole group, and groups small.
 

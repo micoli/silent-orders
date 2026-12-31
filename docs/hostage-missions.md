@@ -118,12 +118,12 @@ References: *Raymond Aubrac* (fr, en): his escape of 21 October 1943, during a t
 | # | Kind | Required |
 |---|---|---|
 | 0 | the first wagon to the wood | yes |
-| 1 | the second wagon to the wood | no |
-| 2 | the third wagon to the wood | no |
+| 1 | the second wagon to the wood | yes |
+| 2 | the third wagon to the wood | yes |
 
 **Saving everyone.** Objectives 0 to 2 together are all seventeen. The walkthrough does all three, and [a test](../src/playtest/twentieth-convoy.test.ts) asserts that the recorded game ends with 17 wards safe. No event and no timer forces a choice, and the alarm can be disabled.
 
-The second and third wagons are optional so that a player may leave with fewer. If any loss should fail the mission instead, make all three required.
+All three wagons are required: with the last two optional, the mission ended as won while they were still full.
 
 **Walkthrough.** Infiltrator takes down three of the north patrollers and the marksman shoots the fourth; the technician opens each lock in turn; infiltrator leads wagon 1, spy wagon 2, technician wagon 3, so that no file waits on another. The spy distracts nobody and the alarm is left alone. Team: infiltrator, spy, marksman, technician.
 
@@ -137,6 +137,8 @@ The second and third wagons are optional so that a player may leave with fewer. 
 | `level-crossing-hut` | 2 × 2 | 2.6 | brick hut, telephone |
 | `crossing-barrier` | 4 × 0.3 | 0 | |
 | `deportee` | person | | ward look |
+
+**As built, harder version.** This replaces what is said above where they differ. The second wagon opens to the south, so its file leaves between two wagons. A motorcycle runs between the hedge and the wood. Once the first wagon is safe the officer moves into the ditch; once the second is, a guard of the carriage comes up towards the third. Both are reliefs, warned 30 s ahead, and neither forces a choice. No signal telephone and no reinforcements. The simulated player wins 4 of 4 steady games and 1 of 6 sloppy ones, and the recorded game saves all seventeen.
 
 **History.** Context: a railwayman’s account, invented, who drove as slowly as he dared.
 References: *Convoi no 20 du 19 avril 1943* (fr) / *Attack on the twentieth convoy* (en): three young people with one pistol and a lamp stopped this train; the mission follows the idea, with invented people and more wagons opened. *Youra Livchitz* (fr): who led the attack.
@@ -371,7 +373,6 @@ References: *Raid de Son Tay* (fr) / *Operation Ivory Coast* (en): on 21 Novembe
 
 ## Open
 
-- Required or optional wagons in the twentieth convoy, above.
 - The breach is the largest engine work: without it, mission 3 becomes a wire fence cut by the sapper.
 - Events in a first mission, not a variant (missions 8 and 9), have not been tried.
 - Whether wards are hidden by crowds (missions 4, 6 and 8).

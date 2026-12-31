@@ -61,6 +61,16 @@ describe('wards', () => {
     expect(world.wards.every(({ safe }) => safe)).toBe(true)
   })
 
+  it('scatter once safe and are seen no more, when the objective says so', () => {
+    const world = worldWith(undefined, { objectives: [escort({ scatter: true })] })
+    take(world)
+    world.walkTo('infiltrator', at(21, 7))
+    run(world, 25, () => world.done[0]!)
+    run(world, 10)
+    expect(world.wards.every(({ gone }) => gone)).toBe(true)
+    expect(new Set(world.wards.map(({ x, y }) => `${x} ${y}`)).size).toBe(3)
+  })
+
   it('are ignored by guards until taken in charge', () => {
     const world = worldOf({ team, guards: [sentry(10, 5, 180)], wards: [group([at(7, 5)])], objectives: [escort()] })
     for (const who of world.specialists) who.waiting = true

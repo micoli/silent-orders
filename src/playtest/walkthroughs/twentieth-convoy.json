@@ -6,6 +6,7 @@
   { "who": "technician", "disable": { "lock": 0 } },
   { "who": "infiltrator", "escort": 0 },
   { "who": "infiltrator", "go": [20, 4] },
+  { "who": "infiltrator", "knife": 4 },
   { "who": "technician", "disable": { "lock": 1 } },
   { "who": "spy", "escort": 1 },
   { "who": "spy", "go": [45, 4] },

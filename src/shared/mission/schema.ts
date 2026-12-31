@@ -128,6 +128,8 @@ const objective = z.discriminatedUnion('kind', [
     ...goal,
     group: z.number().int().min(0),
     minimum: z.number().int().min(1).max(MAX_WARDS).optional(),
+    // Once safe, they run off the nearest edge of the map and are seen no more.
+    scatter: z.boolean().optional(),
     level: z.number().int().min(0),
     shape,
   }),

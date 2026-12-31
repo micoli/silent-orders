@@ -15,6 +15,8 @@ export interface Ward extends Body {
   health: number
   // Standing in the zone of its objective, out of danger.
   safe: boolean
+  // Scattered out of sight.
+  gone: boolean
   crawling: boolean
   running: boolean
   repath: number
@@ -43,6 +45,7 @@ export const wardsOf = ({ wards }: Mission): Ward[] =>
       condition: 'up',
       health: WARD.health,
       safe: false,
+      gone: false,
       crawling: false,
       running: false,
       repath: 0,
@@ -92,8 +95,38 @@ const walk = (world: World, ward: Ward, ahead: Body, seconds: number): void => {
   if (heading !== null) ward.facing = heading
 }
 
+// Far enough apart for a group not to leave in file.
+const SPREAD = 3
+
+const scatter = ({ mission }: World, ward: Ward, size: number): void => {
+  const { width, height } = mission
+  const aside = (ward.member - (size - 1) / 2) * SPREAD
+  const within = (value: number, limit: number) => Math.min(limit - 0.5, Math.max(0.5, value))
+  const x = within(ward.x + aside, width)
+  const y = within(ward.y + aside, height)
+  const edges = [
+    { away: ward.y, x, y: 0.5 },
+    { away: height - ward.y, x, y: height - 0.5 },
+    { away: ward.x, x: 0.5, y },
+    { away: width - ward.x, x: width - 0.5, y },
+  ]
+  const [goal] = edges.sort((a, b) => a.away - b.away)
+  ward.running = sendTo(mission, ward, { level: ward.level, x: goal!.x, y: goal!.y })
+  ward.gone = !ward.running
+}
+
+const flee = (world: World, ward: Ward, seconds: number): void => {
+  const heading = advance(ward, RUN_SPEED, seconds, (link) => world.isBusy(link))
+  if (heading !== null) ward.facing = heading
+  if (ward.legs.length) return
+  ward.gone = true
+  ward.running = false
+  ward.moving = false
+}
+
 // Each group walks in file behind its escort, and copies their posture.
 export const stepWards = (world: World, seconds: number): void => {
+  for (const ward of world.wards) if (ward.safe && !ward.gone && ward.legs.length) flee(world, ward, seconds)
   for (const [group, escort] of world.escorts.entries()) {
     const leader: Specialist | undefined = world.specialists.find(({ kind }) => kind === escort.by)
     if (leader && leader.condition !== 'up') release(world, leader.kind)
@@ -120,6 +153,7 @@ export const settleWards = (world: World): void => {
       ward.safe = true
       halt(ward)
       ward.running = false
+      if (objective.scatter) scatter(world, ward, group.length)
     }
     if (group.filter(({ safe }) => safe).length >= (objective.minimum ?? group.length)) world.done[i] = true
   })
