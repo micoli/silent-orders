@@ -151,8 +151,6 @@ export const missionSchema = z.strictObject({
   light: z.enum(LIGHTS).default('day'),
   width: z.number().int().min(4).max(MAX_WIDTH),
   height: z.number().int().min(4).max(MAX_HEIGHT),
-  // Its place in the list, from the easiest to the hardest.
-  rank: z.number().int().min(0).default(0),
   // What the players read before they start. In it and in the context, `[Whispering.]` is for the voice only: see intonation.ts.
   briefing: text.optional(),
   // A document of the time, for the mood only. An empty line separates its paragraphs.

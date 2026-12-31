@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { medalsWon } from '../game/medalBox'
 import { language, texts } from '../i18n/texts'
+import { rankOf } from '../shared/mission/ranking'
 import type { MissionJson, SpecialistKind } from '../shared/mission/schema'
 import { Briefing } from './Briefing'
 import { ContextDocument } from './ContextDocument'
@@ -21,7 +22,7 @@ interface Props {
 }
 
 export const Dossier = ({ mission, extra, onExtra, children }: Props) => {
-  const { rank, name, era, light, team, guards, vehicles, par, objectives } = mission
+  const { name, era, light, team, guards, vehicles, par, objectives } = mission
   const won = medalsWon(mission.id)
   const watch = guards.reduce((sum, { followers }) => sum + 1 + followers, 0) + vehicles.reduce((sum, { crew }) => sum + crew.length, 0)
   return (
@@ -39,7 +40,7 @@ export const Dossier = ({ mission, extra, onExtra, children }: Props) => {
         <Briefing mission={mission} />
         <ObjectiveList goals={objectives} />
         <p className="facts">
-          <Danger rank={rank} /> {texts.guards(watch)} · {texts.timeToBeat(par)}
+          <Danger rank={rankOf(mission.id)} /> {texts.guards(watch)} · {texts.timeToBeat(par)}
         </p>
         <Squad team={team} era={era} />
         <ExtraPicker mission={mission} chosen={extra} hint={texts.extraHint} onChoose={onExtra} />

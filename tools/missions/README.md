@@ -11,7 +11,7 @@ They write missions from definitions, play them with the simulated player of [AD
 | `npm run playtest -- bank`             | Plays 4 steady and 6 sloppy games, keeps a won one in `src/playtest/solutions` and the results in `stats.json`. `--quick` plays 2 steady games only, and keeps the score of an earlier full measure         |
 | `npm run missions:tune -- bank`        | When the player cannot win: moves, turns or delays the guards, cameras, drones and vehicles in the way or adds cover, then leaves some out or tries other ways out, and writes what works in the definition |
 | `npm run missions:review -- bank`      | Without playing: guards, vehicles, cameras and drones that watch nothing of use, objectives nobody watches, closed rooms, and what looks like other missions                                                |
-| `npm run missions:rank`                | Sets ranks and fast times from `stats.json`, and writes the table of `docs/playtest.md`                                                                                                                     |
+| `npm run missions:rank`                | Writes `ranking.json` and fast times from `stats.json`, and the table of `docs/playtest.md`                                                                                                                 |
 
 `missions:make` works on the missions it is given at once, on the same workers. When a quick game is lost, the other is stopped and the mission is tuned, unless `--no-tune`. While tuning, a change that `missions:check` rules out is only played when none of the others wins.
 
@@ -19,7 +19,7 @@ Without a name, `missions:build`, `playtest` and `missions:review` take every mi
 
 For a new mission: write its definition, `make --fast` until it wins, make, rank, then `npm test`. While writing, `npx vitest run src/playtest/proof -t bank` proves one mission alone. The skill `new-mission` does it from an idea. Building again refuses a mission changed by hand, in the editor or not, since its last build ([built.json](built.json) keeps its fingerprint): put the changes in the definition, or overwrite them with `npm run missions:build -- --force bank`. The first twenty missions and the training yard have no definition: they are only edited by hand, or in the editor.
 
-A training ground, such as `practice-quarry`, has `"order": 0` in [stats.json](stats.json): `missions:rank` gives it rank 0, keeps its `par`, and counts the other missions from 1. Set both by hand before the first ranking. Its demonstration is written by hand in [src/game/lessons](../../src/game/lessons), with each order at the step of the world it is given, and listed in [lesson.ts](../../src/game/lesson.ts).
+A training ground, such as `practice-quarry`, has `"order": 0` in [stats.json](stats.json): `missions:rank` lists it apart from the ranked ones and keeps its `par`. Set both by hand before the first ranking. Its demonstration is written by hand in [src/game/lessons](../../src/game/lessons), with each order at the step of the world it is given, and listed in [lesson.ts](../../src/game/lesson.ts).
 
 ## On GitHub
 
@@ -50,7 +50,7 @@ A game gives up after a time of computing: on a runner slower than your computer
 
 ## Definitions
 
-A definition is plain JSON, checked by [definition.ts](definition.ts). It has the fields of a mission, as in [schema.ts](../../src/shared/mission/schema.ts), without `format`, `rank` and `par`, which the tools set, and with these differences:
+A definition is plain JSON, checked by [definition.ts](definition.ts). It has the fields of a mission, as in [schema.ts](../../src/shared/mission/schema.ts), without `format` and `par`, which the tools set, and with these differences:
 
 | Field                      | Holds                                                                                                                           |
 | -------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |

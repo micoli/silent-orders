@@ -20,8 +20,8 @@ export const buildFiles = (game, id, { force = false } = {}) => {
   if (!force && current && isHandEdited(current, records[id], built.json))
     return 'was changed by hand since its last build: put the changes in the definition, or overwrite them with missions:build -- --force'
   // Set by rank.mjs, from the games played.
-  const { rank, par } = current ?? built.json
-  writeFileSync(file, game.formatMission({ ...built.json, rank, par }))
+  const { par } = current ?? built.json
+  writeFileSync(file, game.formatMission({ ...built.json, par }))
   writeFileSync(fileOf(WALKTHROUGHS, id), `[\n${built.walk.map((step) => `  ${JSON.stringify(step)}`).join(',\n')}\n]\n`)
   tidy([file, fileOf(WALKTHROUGHS, id)])
   records[id] = fingerprintOf(readJson(file))

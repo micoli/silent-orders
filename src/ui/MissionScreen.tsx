@@ -1,6 +1,7 @@
 import { type ReactNode, useState, useSyncExternalStore } from 'react'
 import type { Play } from '../game/play'
 import { aimHint, language, texts } from '../i18n/texts'
+import { isTraining } from '../shared/mission/missions'
 import type { SpecialistKind } from '../shared/mission/schema'
 import { ABILITIES } from '../shared/world/commands'
 import { ActionBar } from './ActionBar'
@@ -158,7 +159,7 @@ export const MissionScreen = ({ play, onReplay, onQuit, onShow, players, extra, 
           <ObjectiveList goals={goals} />
           {!state.started && <p className="hint">{texts.study}</p>}
           <SoundControls />
-          <Rules mission={json} open={state.started || json.rank === 0} />
+          <Rules mission={json} open={state.started || isTraining(json)} />
         </Panel>
       )}
       {menu && !summary && !browsing && !reading && !leaving && !restarting && (
