@@ -1,6 +1,6 @@
 # Hostage rescue missions: specification
 
-Status: proposal, nothing built. Extends [spec.md](spec.md); terms are in [GLOSSARY.md](../GLOSSARY.md), the format in [tools/missions](../tools/missions/README.md). Every number (size, guards, timings) is a starting point, to be tuned with the simulated player.
+Status: proposal; `lyon-van` and `twentieth-convoy` are built. Extends [spec.md](spec.md); terms are in [GLOSSARY.md](../GLOSSARY.md), the format in [tools/missions](../tools/missions/README.md). Every number (size, guards, timings) is a starting point, to be tuned with the simulated player.
 
 Nine missions, five in 1943 (the era, not the year: two happen in 1944 and 1945) and four in the Cold War. The people led to safety are **wards**.
 
@@ -51,7 +51,7 @@ For every mission:
 | `civilian-70s` | shirt with wide collar, dress, suitcase | bernauer-tunnel |
 | `expatriate` | light short-sleeved shirt, work trousers, straw hat | mining-town |
 
-Variety inside a group (coats, hair, one child) is not possible today. It would need a list of looks per group; left out.
+A look may have several drawings (`VARIANTS`), which the members of a group wear in turn, as `deportee` does. A child, or looks chosen by the mission, would need a list of looks per group; left out.
 
 ### Model conventions
 
@@ -105,13 +105,13 @@ References: *Raymond Aubrac* (fr, en): his escape of 21 October 1943, during a t
 
 **Tone.** A real persecution. No swastika or camp imagery, no uniform of camp detainee, no jokes in replies, no loot line in front of the deportees. The briefing says what the train is.
 
-**Map**, 72 × 40, night. The track west to east on an embankment of concrete and dirt. Locomotive west, escort carriage east, three freight wagons between. North: a ditch and hedges, then the wood (extraction and goal). South: fields and a level-crossing hut.
+**Map**, 72 × 40, night. The track west to east on a flat bed of concrete and dirt. Locomotive west, escort carriage east, three freight wagons between. North: a ditch of dirt and a row of hedges with gaps, then the wood (extraction and goal). South: fields, a road and a level-crossing hut.
 
 **Wagons.** Each is a room of 8 × 3, wooden floor, one locked door on the north side, so that people can stand inside. Bogies, buffers and couplings are drawn at both ends.
 
 **Wards.** Three groups of `deportee`: 6, 6 and 5, seventeen people.
 
-**Guards**, 16: an officer and six in the escort carriage, four patrollers along the north side, two at the locomotive, one at the crossing, two sentries between wagons. No vehicle. One alarm: the signal telephone by the hut; 4 reinforcements from the crossing. A `searchlight` on the carriage is scenery.
+**Guards**, 16: an officer and six standing around the escort carriage, four patrollers along the north side who face the train when they stop, two sentries between wagons, two at the locomotive, one at the crossing. No vehicle. One alarm: the signal telephone by the hut; 4 reinforcements from the crossing. A `searchlight` by the carriage is scenery.
 
 **Objectives**
 
@@ -121,17 +121,11 @@ References: *Raymond Aubrac* (fr, en): his escape of 21 October 1943, during a t
 | 1 | the second wagon to the wood | no |
 | 2 | the third wagon to the wood | no |
 
-**Saving everyone.** Objectives 0 to 2 together are all seventeen. The walkthrough does all three, and a test asserts that the recorded game ends with 17 wards safe: the mission does not ship without it. To keep it possible:
-
-- the technician can reach each lock from the north, under cover of the ditch;
-- between two rounds of the north patrollers there are at least 25 s with nobody looking, enough for a door, taking charge and a file of 6 to reach the ditch;
-- the ditch and hedge run the whole length, so a file never crosses open ground with a guard facing it;
-- killing or binding every guard on the north side is possible with the team given;
-- no event and no timer forces a choice. The alarm can be disabled.
+**Saving everyone.** Objectives 0 to 2 together are all seventeen. The walkthrough does all three, and [a test](../src/playtest/twentieth-convoy.test.ts) asserts that the recorded game ends with 17 wards safe. No event and no timer forces a choice, and the alarm can be disabled.
 
 The second and third wagons are optional so that a player may leave with fewer. If any loss should fail the mission instead, make all three required.
 
-**Walkthrough idea.** Spy distracts at the locomotive; marksman and infiltrator clear the north side; technician disables the alarm, then each lock in turn; infiltrator leads wagon 1, spy wagon 2, technician wagon 3, so that no file waits on another. Team: infiltrator, spy, marksman, technician.
+**Walkthrough.** Infiltrator takes down three of the north patrollers and the marksman shoots the fourth; the technician opens each lock in turn; infiltrator leads wagon 1, spy wagon 2, technician wagon 3, so that no file waits on another. The spy distracts nobody and the alarm is left alone. Team: infiltrator, spy, marksman, technician.
 
 **New assets**
 
@@ -144,8 +138,10 @@ The second and third wagons are optional so that a player may leave with fewer. 
 | `crossing-barrier` | 4 × 0.3 | 0 | |
 | `deportee` | person | | ward look |
 
-**History.** Context: a paragraph from a railwayman’s account, invented, who drove as slowly as he dared.
-References: *Convoi no 20 du 19 avril 1943* (fr) / *Attack on the twentieth convoy* (en): three young people with one pistol and a lamp stopped this train; the mission follows the idea, with invented people and more wagons opened. *Youra Livchitz* (fr): one of the three.
+**History.** Context: a railwayman’s account, invented, who drove as slowly as he dared.
+References: *Convoi no 20 du 19 avril 1943* (fr) / *Attack on the twentieth convoy* (en): three young people with one pistol and a lamp stopped this train; the mission follows the idea, with invented people and more wagons opened. *Youra Livchitz* (fr): who led the attack.
+
+**Proof.** Rank 126; 3 of 4 steady games and 5 of 6 sloppy ones won. Left from the review: the guards of the locomotive, the crossing and the carriage watch no direct way, they are the escort one sees.
 
 ## 3. The breach at Amiens (`amiens-breach`)
 
@@ -379,4 +375,4 @@ References: *Raid de Son Tay* (fr) / *Operation Ivory Coast* (en): on 21 Novembe
 - The breach is the largest engine work: without it, mission 3 becomes a wire fence cut by the sapper.
 - Events in a first mission, not a variant (missions 8 and 9), have not been tried.
 - Whether wards are hidden by crowds (missions 4, 6 and 8).
-- One look per group makes files of clones; a list of looks per group would cure it.
+- A look with a single drawing makes files of clones; more drawings would cure it.

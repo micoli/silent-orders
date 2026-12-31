@@ -77,6 +77,8 @@ const ROWS: Record<Model['group'], Record<string, Row>> = {
     tank: [2.8, 5.2, 1.9],
     forklift: [1.1, 2.5, 0.95],
     wagon: [6.9, 2.2, 2.9],
+    'wagon-bogie': [2.4, 1, 0.6],
+    'escort-carriage': [6.9, 2.4, 2.9],
     locomotive: [7, 2.3, 2.9],
     boat: [1.8, 4.4, 0.7],
     helicopter: [1.6, 4.4, 1.85],
@@ -166,6 +168,9 @@ const ROWS: Record<Model['group'], Record<string, Row>> = {
     snowdrift: [1.9, 1.3, 0.5],
     tyres: [1.5, 0.8, 0.7],
     rails: [4, 2.2, 0, false],
+    'red-lantern': [0.4, 0.4, 0, false],
+    'level-crossing-hut': [2, 2, 2.6],
+    'crossing-barrier': [4, 0.3, 0],
   },
   city: {
     'phone-booth': [1, 1, 2.2],

@@ -17,7 +17,7 @@ import type { World } from '../shared/world/world'
 import type { Ear } from '../sound/speaker'
 import { type AirCost, airStateOf, isAirShown } from './air'
 import { Cones } from './cones'
-import { Figure } from './figure'
+import { Figure, type Look } from './figure'
 import { GuardMark } from './guardMark'
 import { Label } from './labels'
 import { createCeilings, createLevelMesh, type LevelMesh } from './levelMesh'
@@ -30,6 +30,7 @@ import { RadioSigns } from './radioSigns'
 import { guardStanceOf, stanceOf, wardStanceOf } from './stances'
 import { createSurroundings } from './surroundings'
 import { Things } from './things'
+import { VARIANTS, variantName } from './variants'
 import { Vehicles } from './vehicles'
 import { VisibleArea } from './visibleArea'
 import { createWatchtowers } from './watchtower'
@@ -178,7 +179,10 @@ export class Stage {
     this.figures = mission.team.map(({ specialist }) => new Figure(specialist, mission.era, undefined, mission.faction))
     this.ripples = this.figures.map(() => ring(0.6, 0xdff3ff, true))
     this.wards = mission.wards.flatMap(({ look, members }) =>
-      members.map(() => ({ figure: new Figure(look, mission.era), mark: ring(0.4, 0x7fb0ff, true) })),
+      members.map((_, member) => {
+        const drawing = variantName(look, member % (VARIANTS[look] ?? 1)) as Look
+        return { figure: new Figure(drawing, mission.era), mark: ring(0.4, 0x7fb0ff, true) }
+      }),
     )
     this.airMarks = mission.airRooms ? mission.team.map(() => new Label({ x: 0.5, y: 1.15 })) : []
     this.radioSigns = mission.airRooms ? new RadioSigns() : null

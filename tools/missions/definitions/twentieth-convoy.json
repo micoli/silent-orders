@@ -1,0 +1,1002 @@
+{
+  "id": "twentieth-convoy",
+  "name": {
+    "fr": "Le vingtième convoi",
+    "en": "The twentieth convoy"
+  },
+  "era": "1943",
+  "ground": "grass",
+  "light": "night",
+  "width": 72,
+  "height": 40,
+  "briefing": {
+    "fr": "Belgique, avril 1943. Ce train déporte des familles juives vers la mort. Une lampe rouge l’a arrêté. Ouvrez les wagons, menez chacun au bois, au nord, avant que l’escorte ne se reprenne. Le premier est indispensable ; les trois peuvent être sauvés. L’équipe repart par le bois.",
+    "en": "Belgium, April 1943. This train is deporting Jewish families to their death. A red lamp has stopped it. Open the wagons on the north side and lead each to the wood, past the hedge, before the escort regroups. The first is required; all three can be saved. The team leaves through the wood."
+  },
+  "context": {
+    "fr": "Récit d’un cheminot, noté des années plus tard par sa fille.\n\n« On m’avait donné la machine le soir même, sans me dire ce qu’il y avait derrière. À la gare, je l’ai entendu. Des voix, à travers les planches, qui demandaient de l’eau.\n\nAlors j’ai roulé aussi lentement que j’osais. Le règlement permet bien des lenteurs à qui le connaît : un passage à niveau, une courbe, un signal qu’on ne voit pas bien.\n\nDans le virage, il y avait une lumière rouge au milieu de la voie. Je n’ai pas cherché à savoir qui la tenait. J’ai freiné. »",
+    "en": "A railwayman’s account, written down years later by his daughter.\n\n“They gave me the engine that same evening, without telling me what was behind it. At the station I heard it. Voices, through the boards, asking for water.\n\nSo I drove as slowly as I dared. The rule book allows many delays to a man who knows it: a level crossing, a curve, a signal one cannot make out.\n\nOn the bend there was a red light in the middle of the track. I did not try to learn who held it. I braked.”"
+  },
+  "references": [
+    {
+      "article": {
+        "fr": "Convoi no 20 du 19 avril 1943",
+        "en": "Attack on the twentieth convoy"
+      },
+      "note": {
+        "fr": "Le 19 avril 1943, trois jeunes résistants, avec un seul pistolet et une lampe couverte de papier rouge, ont arrêté ce train entre Malines et Louvain, et ouvert un wagon. La mission suit leur idée ; les personnes et les trois wagons sont inventés.",
+        "en": "On 19 April 1943, three young members of the Resistance, with a single pistol and a lamp covered in red paper, stopped this train between Mechelen and Leuven and opened a wagon. The mission follows their idea; the people and the three wagons are invented."
+      }
+    },
+    {
+      "article": {
+        "fr": "Youra Livchitz"
+      },
+      "note": {
+        "fr": "Médecin juif et résistant, il a mené l’attaque. Il a été fusillé en février 1944.",
+        "en": "A Jewish doctor and member of the Resistance, he led the attack. He was shot in February 1944."
+      }
+    }
+  ],
+  "team": [
+    {
+      "specialist": "infiltrator",
+      "start": {
+        "level": 0,
+        "x": 30,
+        "y": 3
+      }
+    },
+    {
+      "specialist": "spy",
+      "start": {
+        "level": 0,
+        "x": 32,
+        "y": 3
+      }
+    },
+    {
+      "specialist": "marksman",
+      "start": {
+        "level": 0,
+        "x": 34,
+        "y": 3
+      }
+    },
+    {
+      "specialist": "technician",
+      "start": {
+        "level": 0,
+        "x": 36,
+        "y": 3
+      }
+    }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        {
+          "type": "empty",
+          "floor": "wood",
+          "name": "first wagon",
+          "shape": {
+            "x": 16,
+            "y": 18,
+            "width": 8,
+            "height": 3
+          }
+        },
+        {
+          "type": "empty",
+          "floor": "wood",
+          "name": "second wagon",
+          "shape": {
+            "x": 27,
+            "y": 18,
+            "width": 8,
+            "height": 3
+          }
+        },
+        {
+          "type": "empty",
+          "floor": "wood",
+          "name": "third wagon",
+          "shape": {
+            "x": 38,
+            "y": 18,
+            "width": 8,
+            "height": 3
+          }
+        }
+      ],
+      "surfaces": [
+        {
+          "kind": "dirt",
+          "shape": {
+            "x": 0,
+            "y": 10.5,
+            "width": 72,
+            "height": 2
+          }
+        },
+        {
+          "kind": "dirt",
+          "shape": {
+            "x": 0,
+            "y": 16.5,
+            "width": 72,
+            "height": 6
+          }
+        },
+        {
+          "kind": "concrete",
+          "shape": {
+            "x": 0,
+            "y": 18,
+            "width": 72,
+            "height": 3
+          }
+        },
+        {
+          "kind": "road",
+          "shape": {
+            "x": 38,
+            "y": 22.5,
+            "width": 4,
+            "height": 17.5
+          }
+        }
+      ],
+      "doors": [
+        {
+          "from": [19.25, 18],
+          "to": [20.75, 18],
+          "locked": true
+        },
+        {
+          "from": [30.25, 18],
+          "to": [31.75, 18],
+          "locked": true
+        },
+        {
+          "from": [41.25, 18],
+          "to": [42.75, 18],
+          "locked": true
+        }
+      ],
+      "furniture": [
+        {
+          "model": "red-lantern",
+          "x": 3,
+          "y": 19.5
+        },
+        {
+          "model": "locomotive",
+          "x": 10,
+          "y": 19.5
+        },
+        {
+          "model": "escort-carriage",
+          "x": 53.5,
+          "y": 19.5
+        },
+        {
+          "model": "searchlight",
+          "x": 57.8,
+          "y": 19.5,
+          "turn": 1
+        },
+        {
+          "model": "wagon-bogie",
+          "x": 15.5,
+          "y": 19.5,
+          "turn": 1
+        },
+        {
+          "model": "wagon-bogie",
+          "x": 24.5,
+          "y": 19.5,
+          "turn": 3
+        },
+        {
+          "model": "wagon-bogie",
+          "x": 26.5,
+          "y": 19.5,
+          "turn": 1
+        },
+        {
+          "model": "wagon-bogie",
+          "x": 35.5,
+          "y": 19.5,
+          "turn": 3
+        },
+        {
+          "model": "wagon-bogie",
+          "x": 37.5,
+          "y": 19.5,
+          "turn": 1
+        },
+        {
+          "model": "wagon-bogie",
+          "x": 46.5,
+          "y": 19.5,
+          "turn": 3
+        },
+        {
+          "model": "rails",
+          "x": 1.5,
+          "y": 19.5
+        },
+        {
+          "model": "rails",
+          "x": 5.5,
+          "y": 19.5
+        },
+        {
+          "model": "rails",
+          "x": 59.5,
+          "y": 19.5
+        },
+        {
+          "model": "rails",
+          "x": 63.5,
+          "y": 19.5
+        },
+        {
+          "model": "rails",
+          "x": 67.5,
+          "y": 19.5
+        },
+        {
+          "model": "rails",
+          "x": 70,
+          "y": 19.5
+        },
+        {
+          "model": "hedge",
+          "x": 2,
+          "y": 13
+        },
+        {
+          "model": "hedge",
+          "x": 6,
+          "y": 13
+        },
+        {
+          "model": "hedge",
+          "x": 10,
+          "y": 13
+        },
+        {
+          "model": "hedge",
+          "x": 14,
+          "y": 13
+        },
+        {
+          "model": "hedge",
+          "x": 18,
+          "y": 13
+        },
+        {
+          "model": "hedge",
+          "x": 22,
+          "y": 13
+        },
+        {
+          "model": "hedge",
+          "x": 26,
+          "y": 13
+        },
+        {
+          "model": "hedge",
+          "x": 30,
+          "y": 13
+        },
+        {
+          "model": "hedge",
+          "x": 34,
+          "y": 13
+        },
+        {
+          "model": "hedge",
+          "x": 38,
+          "y": 13
+        },
+        {
+          "model": "hedge",
+          "x": 42,
+          "y": 13
+        },
+        {
+          "model": "hedge",
+          "x": 46,
+          "y": 13
+        },
+        {
+          "model": "hedge",
+          "x": 50,
+          "y": 13
+        },
+        {
+          "model": "hedge",
+          "x": 54,
+          "y": 13
+        },
+        {
+          "model": "hedge",
+          "x": 58,
+          "y": 13
+        },
+        {
+          "model": "hedge",
+          "x": 62,
+          "y": 13
+        },
+        {
+          "model": "hedge",
+          "x": 66,
+          "y": 13
+        },
+        {
+          "model": "hedge",
+          "x": 70,
+          "y": 13
+        },
+        {
+          "model": "level-crossing-hut",
+          "x": 36,
+          "y": 30
+        },
+        {
+          "model": "crossing-barrier",
+          "x": 40,
+          "y": 26
+        },
+        {
+          "model": "tree",
+          "x": 2.5,
+          "y": 2
+        },
+        {
+          "model": "tree",
+          "x": 2.5,
+          "y": 6.5
+        },
+        {
+          "model": "pine",
+          "x": 6.5,
+          "y": 2
+        },
+        {
+          "model": "pine",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "model": "tree",
+          "x": 9.5,
+          "y": 2
+        },
+        {
+          "model": "bush",
+          "x": 10,
+          "y": 8
+        },
+        {
+          "model": "tree",
+          "x": 13.5,
+          "y": 2
+        },
+        {
+          "model": "tree",
+          "x": 14.5,
+          "y": 7.5
+        },
+        {
+          "model": "bush",
+          "x": 18,
+          "y": 1.5
+        },
+        {
+          "model": "pine",
+          "x": 18,
+          "y": 6.5
+        },
+        {
+          "model": "pine",
+          "x": 22.5,
+          "y": 2
+        },
+        {
+          "model": "pine",
+          "x": 21.5,
+          "y": 6.5
+        },
+        {
+          "model": "tree",
+          "x": 25.5,
+          "y": 2.5
+        },
+        {
+          "model": "pine",
+          "x": 26,
+          "y": 7.5
+        },
+        {
+          "model": "pine",
+          "x": 29.5,
+          "y": 7.5
+        },
+        {
+          "model": "tree",
+          "x": 38,
+          "y": 7
+        },
+        {
+          "model": "pine",
+          "x": 42.5,
+          "y": 3
+        },
+        {
+          "model": "bush",
+          "x": 42.5,
+          "y": 7.5
+        },
+        {
+          "model": "bush",
+          "x": 45.5,
+          "y": 2
+        },
+        {
+          "model": "pine",
+          "x": 46.5,
+          "y": 6.5
+        },
+        {
+          "model": "tree",
+          "x": 50.5,
+          "y": 3
+        },
+        {
+          "model": "pine",
+          "x": 49.5,
+          "y": 6.5
+        },
+        {
+          "model": "bush",
+          "x": 54.5,
+          "y": 2
+        },
+        {
+          "model": "pine",
+          "x": 53.5,
+          "y": 7
+        },
+        {
+          "model": "pine",
+          "x": 57.5,
+          "y": 2.5
+        },
+        {
+          "model": "bush",
+          "x": 58.5,
+          "y": 7.5
+        },
+        {
+          "model": "pine",
+          "x": 62,
+          "y": 1.5
+        },
+        {
+          "model": "tree",
+          "x": 61.5,
+          "y": 8
+        },
+        {
+          "model": "pine",
+          "x": 65.5,
+          "y": 1.5
+        },
+        {
+          "model": "tree",
+          "x": 65.5,
+          "y": 7.5
+        },
+        {
+          "model": "tree",
+          "x": 70.5,
+          "y": 1.5
+        },
+        {
+          "model": "pine",
+          "x": 70.5,
+          "y": 6.5
+        }
+      ],
+      "scatter": [
+        {
+          "model": "bush",
+          "count": 14
+        },
+        {
+          "model": "hay",
+          "count": 6
+        }
+      ]
+    }
+  ],
+  "wards": [
+    {
+      "name": {
+        "fr": "Déportés du premier wagon",
+        "en": "Deportees of the first wagon"
+      },
+      "look": "deportee",
+      "voice": "woman",
+      "members": [
+        {
+          "level": 0,
+          "x": 17.5,
+          "y": 20
+        },
+        {
+          "level": 0,
+          "x": 18.5,
+          "y": 19.5
+        },
+        {
+          "level": 0,
+          "x": 19.5,
+          "y": 20
+        },
+        {
+          "level": 0,
+          "x": 20.5,
+          "y": 19.5
+        },
+        {
+          "level": 0,
+          "x": 21.5,
+          "y": 20
+        },
+        {
+          "level": 0,
+          "x": 22.5,
+          "y": 19.5
+        }
+      ]
+    },
+    {
+      "name": {
+        "fr": "Déportés du deuxième wagon",
+        "en": "Deportees of the second wagon"
+      },
+      "look": "deportee",
+      "voice": "man",
+      "members": [
+        {
+          "level": 0,
+          "x": 28.5,
+          "y": 20
+        },
+        {
+          "level": 0,
+          "x": 29.5,
+          "y": 19.5
+        },
+        {
+          "level": 0,
+          "x": 30.5,
+          "y": 20
+        },
+        {
+          "level": 0,
+          "x": 31.5,
+          "y": 19.5
+        },
+        {
+          "level": 0,
+          "x": 32.5,
+          "y": 20
+        },
+        {
+          "level": 0,
+          "x": 33.5,
+          "y": 19.5
+        }
+      ]
+    },
+    {
+      "name": {
+        "fr": "Déportés du troisième wagon",
+        "en": "Deportees of the third wagon"
+      },
+      "look": "deportee",
+      "voice": "woman",
+      "members": [
+        {
+          "level": 0,
+          "x": 39.5,
+          "y": 20
+        },
+        {
+          "level": 0,
+          "x": 40.5,
+          "y": 19.5
+        },
+        {
+          "level": 0,
+          "x": 41.5,
+          "y": 20
+        },
+        {
+          "level": 0,
+          "x": 42.5,
+          "y": 19.5
+        },
+        {
+          "level": 0,
+          "x": 43.5,
+          "y": 20
+        }
+      ]
+    }
+  ],
+  "guards": [
+    {
+      "kind": "patroller",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 8,
+          "y": 15.5,
+          "facing": 90,
+          "wait": 12
+        },
+        {
+          "level": 0,
+          "x": 15,
+          "y": 15.5,
+          "facing": 90,
+          "wait": 12
+        }
+      ]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 23,
+          "y": 15.5,
+          "facing": 90,
+          "wait": 14
+        },
+        {
+          "level": 0,
+          "x": 19,
+          "y": 15.5,
+          "facing": 90,
+          "wait": 14
+        }
+      ]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 37,
+          "y": 15.5,
+          "facing": 90,
+          "wait": 14
+        },
+        {
+          "level": 0,
+          "x": 41,
+          "y": 15.5,
+          "facing": 90,
+          "wait": 14
+        }
+      ]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 54,
+          "y": 15.5,
+          "facing": 90,
+          "wait": 12
+        },
+        {
+          "level": 0,
+          "x": 47,
+          "y": 15.5,
+          "facing": 90,
+          "wait": 12
+        }
+      ]
+    },
+    {
+      "kind": "sentry",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 25.5,
+          "y": 19.5,
+          "facing": 90
+        }
+      ]
+    },
+    {
+      "kind": "sentry",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 36.5,
+          "y": 19.5,
+          "facing": 90
+        }
+      ]
+    },
+    {
+      "kind": "sentry",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 7,
+          "y": 22.5,
+          "facing": 180
+        }
+      ]
+    },
+    {
+      "kind": "sentry",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 13,
+          "y": 22.5,
+          "facing": 90
+        }
+      ]
+    },
+    {
+      "kind": "sentry",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 38,
+          "y": 29,
+          "facing": 90
+        }
+      ]
+    },
+    {
+      "kind": "officer",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 55,
+          "y": 23,
+          "facing": 90,
+          "wait": 8
+        },
+        {
+          "level": 0,
+          "x": 63,
+          "y": 23,
+          "facing": 90,
+          "wait": 8
+        }
+      ]
+    },
+    {
+      "kind": "sentry",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 50,
+          "y": 23,
+          "facing": 90
+        }
+      ]
+    },
+    {
+      "kind": "sentry",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 59.5,
+          "y": 17,
+          "facing": 0
+        }
+      ]
+    },
+    {
+      "kind": "sentry",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 60,
+          "y": 20,
+          "facing": 0
+        }
+      ]
+    },
+    {
+      "kind": "sentry",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 65,
+          "y": 19.5,
+          "facing": 0
+        }
+      ]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 50,
+          "y": 27,
+          "wait": 5
+        },
+        {
+          "level": 0,
+          "x": 66,
+          "y": 27,
+          "wait": 5
+        }
+      ]
+    },
+    {
+      "kind": "sentry",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 58,
+          "y": 23,
+          "facing": 90
+        }
+      ]
+    }
+  ],
+  "alarms": [
+    {
+      "level": 0,
+      "x": 34,
+      "y": 30
+    }
+  ],
+  "reinforcements": {
+    "entry": {
+      "level": 0,
+      "x": 40,
+      "y": 38
+    },
+    "count": 4
+  },
+  "objectives": [
+    {
+      "kind": "escort",
+      "name": {
+        "fr": "Mener le premier wagon dans le bois",
+        "en": "Lead the first wagon into the wood"
+      },
+      "group": 0,
+      "level": 0,
+      "shape": {
+        "x": 10,
+        "y": 0.5,
+        "width": 52,
+        "height": 10.5
+      }
+    },
+    {
+      "kind": "escort",
+      "name": {
+        "fr": "Mener le deuxième wagon dans le bois",
+        "en": "Lead the second wagon into the wood"
+      },
+      "group": 1,
+      "level": 0,
+      "shape": {
+        "x": 10,
+        "y": 0.5,
+        "width": 52,
+        "height": 10.5
+      },
+      "optional": true
+    },
+    {
+      "kind": "escort",
+      "name": {
+        "fr": "Mener le troisième wagon dans le bois",
+        "en": "Lead the third wagon into the wood"
+      },
+      "group": 2,
+      "level": 0,
+      "shape": {
+        "x": 10,
+        "y": 0.5,
+        "width": 52,
+        "height": 10.5
+      },
+      "optional": true
+    }
+  ],
+  "extraction": {
+    "level": 0,
+    "shape": {
+      "x": 29,
+      "y": 0.5,
+      "width": 10,
+      "height": 6
+    }
+  },
+  "walkthrough": [
+    {
+      "who": "infiltrator",
+      "knife": 0
+    },
+    {
+      "who": "infiltrator",
+      "knife": 1
+    },
+    {
+      "who": "infiltrator",
+      "knife": 2
+    },
+    {
+      "who": "marksman",
+      "snipe": 3
+    },
+    {
+      "who": "technician",
+      "disable": {
+        "lock": 0
+      }
+    },
+    {
+      "who": "infiltrator",
+      "escort": 0
+    },
+    {
+      "who": "infiltrator",
+      "go": [20, 4]
+    },
+    {
+      "who": "technician",
+      "disable": {
+        "lock": 1
+      }
+    },
+    {
+      "who": "spy",
+      "escort": 1
+    },
+    {
+      "who": "spy",
+      "go": [45, 4]
+    },
+    {
+      "who": "technician",
+      "disable": {
+        "lock": 2
+      }
+    },
+    {
+      "who": "technician",
+      "escort": 2
+    },
+    {
+      "who": "technician",
+      "go": [34, 4]
+    }
+  ]
+}

@@ -392,3 +392,21 @@ export const gazogeneCar = () => [
   cyl(0.55, 1.75, 1.65, 0.27, 0.08, 'black', 10),
   tube(0, 1.75, 1.45, 0.05, 1.1, 'black', 'X', 6),
 ]
+// The end of a goods wagon drawn as a room, its axle across the track.
+export const wagonBogie = () => [
+  ...spread([-0.72, 0.72], (x) => [tube(x, 0, 0.3, 0.3, 0.16, 'iron', 'X', 12), tube(x, 0, 0.3, 0.07, 0.2, 'steel', 'X', 8)]),
+  tube(0, 0, 0.3, 0.05, 1.44, 'iron', 'X', 8),
+  box(0, 0, 0.42, 2.3, 0.3, 0.26, 'black'),
+  ...spread([-0.75, 0.75], (x) => [tube(x, 0, 0.56, 0.07, 0.84, 'steel', 'Y', 8), tube(x, 0.43, 0.56, 0.16, 0.08, 'iron', 'Y', 10)]),
+  box(0, 0.32, 0.46, 0.1, 0.34, 0.1, 'iron'),
+  box(0, 0.44, 0.34, 0.08, 0.08, 0.2, 'iron'),
+]
+export const escortCarriage = () => [
+  box(0, 0, 0.6, 6.8, 2.2, 0.2, 'black'),
+  box(0, 0, 0.8, 6.6, 2.2, 1.85, 'olive_dark'),
+  box(0, 0, 2.65, 6.8, 2.3, 0.14, 'iron'),
+  box(0, 0, 2.79, 6.6, 1.6, 0.14, 'iron', [0.98, 0.6]),
+  ...spread([-2.4, -1.2, 0, 1.2, 2.4], (x) => [-1.11, 1.11].map((y) => box(x, y, 1.65, 0.7, 0.03, 0.6, 'lamp'))),
+  ...spread([-3, 3], (x) => [-1.11, 1.11].map((y) => box(x, y, 0.85, 0.42, 0.03, 1.6, 'wood_dark'))),
+  ...spread([-2.6, -1.8, 1.8, 2.6], (x) => [-0.8, 0.8].map((y) => tube(x, y, 0.34, 0.34, 0.14, 'iron', 'Y', 12))),
+]

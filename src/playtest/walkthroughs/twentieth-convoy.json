@@ -1,0 +1,15 @@
+[
+  { "who": "infiltrator", "knife": 0 },
+  { "who": "infiltrator", "knife": 1 },
+  { "who": "infiltrator", "knife": 2 },
+  { "who": "marksman", "snipe": 3 },
+  { "who": "technician", "disable": { "lock": 0 } },
+  { "who": "infiltrator", "escort": 0 },
+  { "who": "infiltrator", "go": [20, 4] },
+  { "who": "technician", "disable": { "lock": 1 } },
+  { "who": "spy", "escort": 1 },
+  { "who": "spy", "go": [45, 4] },
+  { "who": "technician", "disable": { "lock": 2 } },
+  { "who": "technician", "escort": 2 },
+  { "who": "technician", "go": [34, 4] }
+]

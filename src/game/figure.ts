@@ -20,7 +20,7 @@ const JUMP = 1.5
 const TURN_RATE = 14
 
 export type PasserLook = 'passer-coat' | 'passer-dress' | 'passer-worker'
-type Look = SpecialistKind | GuardKind | WardLook | PasserLook
+export type Look = SpecialistKind | GuardKind | WardLook | PasserLook
 
 const isGuard = (kind: Look): kind is GuardKind => kind === 'sentry' || kind === 'patroller' || kind === 'officer'
 
