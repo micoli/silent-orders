@@ -10,8 +10,8 @@ const sorted = (value) => {
   )
 }
 
-// Without rank and par, which rank.mjs rewrites after each build.
-export const fingerprintOf = ({ rank: _, par: __, ...mission }) =>
+// Without par, which rank.mjs rewrites after each build.
+export const fingerprintOf = ({ par: _, ...mission }) =>
   createHash('sha256')
     .update(JSON.stringify(sorted(mission)))
     .digest('hex')

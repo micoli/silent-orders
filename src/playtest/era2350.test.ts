@@ -235,8 +235,7 @@ describe('the steps of an era', () => {
   const definition = (era: string, walkthrough: object[]) => {
     const {
       format: _,
-      rank: __,
-      par: ___,
+      par: __,
       levels,
       ...json
     }: MissionJson = planOf({

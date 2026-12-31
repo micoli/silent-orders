@@ -5,7 +5,7 @@ import { TRAINING_YARD } from '../shared/mission/missions'
 
 vi.mock('@sentry/react', () => ({ metrics: { count: vi.fn() } }))
 
-const attributes = { mission_name: TRAINING_YARD.name.en, mission_index: TRAINING_YARD.rank }
+const attributes = { mission_name: TRAINING_YARD.name.en, mission_index: 0 }
 
 const started = () => {
   const game = new MissionGame()

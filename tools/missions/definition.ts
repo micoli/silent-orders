@@ -51,9 +51,9 @@ const step = z.union([
   z.strictObject({ who, wait: z.literal(true) }),
 ])
 
-// A mission without what the tools work out: the furniture of its rooms, its scenery, its rank and its fast time.
+// A mission without what the tools work out: the furniture of its rooms, its scenery and its fast time.
 export const definitionSchema = missionSchema
-  .omit({ format: true, rank: true, par: true })
+  .omit({ format: true, par: true })
   .extend({
     levels: z.array(plan).min(1).max(3),
     walkthrough: z.array(step).min(1) satisfies z.ZodType<Walkthrough>,

@@ -1,6 +1,7 @@
 import { medalsWon } from '../game/medalBox'
 import { language, texts } from '../i18n/texts'
 import { numberInEra, variantOf } from '../shared/mission/missions'
+import { rankOf } from '../shared/mission/ranking'
 import type { MissionJson } from '../shared/mission/schema'
 import { Danger } from './Danger'
 import { Medals } from './Medals'
@@ -28,7 +29,7 @@ export const MissionCard = ({ mission, chosen, onChoose }: Props) => {
           {texts.eras[mission.era]}
         </small>
         <small className="effort">
-          <Danger rank={mission.rank} />
+          <Danger rank={rankOf(mission.id)} />
           <span title={texts.timeToBeat(mission.par)}>{texts.minutes(mission.par)}</span>
         </small>
       </span>
