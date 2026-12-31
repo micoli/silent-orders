@@ -369,3 +369,26 @@ export const fireTruck = () => [
   ...lights(0.8, -3.42, 0.8),
   ...wheels(1, [-2.3, 2], 0.5, 0.3),
 ]
+
+export const prisonVan = () => [
+  box(0, 0.6, 0.55, 2.1, 3.5, 1.7, 'field_grey'),
+  box(0, 0.6, 2.25, 2.16, 3.56, 0.1, 'iron'),
+  box(0, -1.85, 0.5, 2, 1.2, 0.75, 'field_grey'),
+  box(0, -1.65, 1.25, 1.9, 0.8, 0.65, 'glass', [0.95, 0.7]),
+  box(0, -1.65, 1.9, 1.86, 0.62, 0.07, 'field_grey'),
+  ...spread([-1.06, 1.06], (x) => [
+    box(x, 0.6, 1.6, 0.02, 0.7, 0.35, 'black'),
+    ...spread([-0.2, 0, 0.2], (y) => box(x * 1.01, 0.6 + y, 1.6, 0.02, 0.04, 0.35, 'steel')),
+  ]),
+  // The rear doors, swung open along the sides.
+  box(0, 2.36, 0.65, 1.7, 0.04, 1.5, 'black'),
+  ...spread([-1.06, 1.06], (x) => box(x, 1.95, 0.6, 0.06, 0.85, 1.6, 'field_grey')),
+  ...lights(0.75, -2.46, 0.8),
+  ...wheels(0.92, [-1.7, 1.5], 0.45, 0.28),
+]
+export const gazogeneCar = () => [
+  ...sedan('navy'),
+  cyl(0.55, 1.75, 0.55, 0.24, 1.1, 'iron', 10),
+  cyl(0.55, 1.75, 1.65, 0.27, 0.08, 'black', 10),
+  tube(0, 1.75, 1.45, 0.05, 1.1, 'black', 'X', 6),
+]

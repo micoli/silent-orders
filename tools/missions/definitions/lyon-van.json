@@ -1,0 +1,148 @@
+{
+  "id": "lyon-van",
+  "name": { "fr": "Le fourgon de Lyon", "en": "The van in Lyon" },
+  "era": "1943",
+  "ground": "concrete",
+  "light": "dusk",
+  "width": 46,
+  "height": 32,
+  "briefing": {
+    "fr": "Lyon, automne 1943, à la tombée du jour. Un arbre abattu a arrêté le fourgon qui ramenait quatre résistants aux cellules. Détachez-les avant que la colonne de secours n’arrive, et menez-les dans la cour du boulanger, au nord-ouest. L’équipe repartira par le sud-ouest. Attention à la moto qui tourne autour du pâté de maisons.",
+    "en": "Lyon, autumn 1943, at nightfall. A felled tree has stopped the van taking four resistance members back to their cells. Cut them loose before the relief column arrives and walk them to the baker’s yard, north-west. The team leaves by the south-west. Mind the motorcycle circling the block."
+  },
+  "context": {
+    "fr": "Feuillet d’un cahier d’écolier, tenu à une fenêtre qui donne sur le carrefour.\n\n« Lundi, le fourgon gris est passé à six heures moins dix. Mardi, six heures moins huit. Mercredi il n’est pas passé, et j’ai cru qu’ils avaient changé de chemin.\n\nJeudi, six heures moins neuf. Le chauffeur ralentit toujours devant la boulangerie, à cause du pavé. J’ai noté le pavé aussi. »",
+    "en": "Leaf from a school exercise book, kept at a window over the crossroads.\n\n“Monday, the grey van went by at ten to six. Tuesday, eight minutes to. Wednesday it did not come, and I thought they had changed their way.\n\nThursday, nine minutes to. The driver always slows in front of the bakery, because of the cobbles. I have written down the cobbles too.”"
+  },
+  "references": [
+    {
+      "article": { "fr": "Raymond Aubrac", "en": "Raymond Aubrac" },
+      "note": {
+        "fr": "Son évasion du 21 octobre 1943, pendant un transfert à Lyon, a inspiré la mission. Le carrefour, l’arbre et les quatre prisonniers sont inventés.",
+        "en": "His escape of 21 October 1943, during a transfer in Lyon, inspired the mission. The crossroads, the tree and the four prisoners are invented."
+      }
+    },
+    {
+      "article": { "fr": "Lucie Aubrac", "en": "Lucie Aubrac" },
+      "note": {
+        "fr": "Résistante, elle a monté l’opération qui l’a libéré.",
+        "en": "A member of the Resistance, she mounted the operation that freed him."
+      }
+    }
+  ],
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 3, "y": 4 } },
+    { "specialist": "spy", "start": { "level": 0, "x": 4.5, "y": 4 } },
+    { "specialist": "marksman", "start": { "level": 0, "x": 3, "y": 6 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "type": "bar", "name": "café", "shape": { "x": 12, "y": 3, "width": 8, "height": 7 } },
+        { "type": "shop", "name": "grocer", "shape": { "x": 28, "y": 3, "width": 8, "height": 7 } },
+        { "type": "workshop", "name": "garage", "shape": { "x": 7, "y": 22, "width": 9, "height": 7 } },
+        { "type": "home", "name": "flats", "shape": { "x": 29, "y": 22, "width": 9, "height": 6 } }
+      ],
+      "surfaces": [
+        { "kind": "road", "shape": { "x": 0, "y": 13, "width": 46, "height": 6 } },
+        { "kind": "road", "shape": { "x": 20, "y": 19, "width": 5, "height": 13 } },
+        { "kind": "road", "shape": { "x": 40, "y": 0, "width": 4, "height": 32 } },
+        { "kind": "road", "shape": { "x": 20, "y": 28, "width": 24, "height": 4 } }
+      ],
+      "walls": [
+        { "from": [1, 1], "to": [10, 1] },
+        { "from": [1, 1], "to": [1, 10] },
+        { "from": [1, 10], "to": [10, 10] },
+        { "from": [10, 1], "to": [10, 10] }
+      ],
+      "doors": [
+        { "from": [10, 6], "to": [10, 8] },
+        { "from": [4, 10], "to": [6, 10] },
+        { "from": [15, 10], "to": [16.5, 10] },
+        { "from": [12, 5], "to": [12, 6.5] },
+        { "from": [31, 10], "to": [32.5, 10] },
+        { "from": [16, 24], "to": [16, 25.5] },
+        { "from": [11, 22], "to": [12.5, 22] },
+        { "from": [33, 22], "to": [34.5, 22] }
+      ],
+      "furniture": [
+        { "model": "prison-van", "x": 23, "y": 16, "turn": 1 },
+        { "model": "felled-tree", "x": 28, "y": 16, "turn": 1 },
+        { "model": "gazogene-car", "x": 37, "y": 15, "turn": 1 },
+        { "model": "advert-column", "x": 18, "y": 11.5 },
+        { "model": "advert-column", "x": 27, "y": 20.5 },
+        { "model": "planter", "x": 13, "y": 12 },
+        { "model": "crate-stack", "x": 17, "y": 20.5 },
+        { "model": "barrels", "x": 11, "y": 20.5 }
+      ],
+      "scatter": [{ "model": "bench", "count": 3 }, { "model": "dustbin", "count": 5 }, { "model": "planter", "count": 4 }]
+    }
+  ],
+  "wards": [
+    {
+      "name": { "fr": "Résistants", "en": "Resistance members" },
+      "look": "resistant",
+      "voice": "man",
+      "tied": true,
+      "members": [
+        { "level": 0, "x": 19.5, "y": 15.5 },
+        { "level": 0, "x": 19.5, "y": 16.5 },
+        { "level": 0, "x": 18.5, "y": 15.5 },
+        { "level": 0, "x": 18.5, "y": 16.5 }
+      ]
+    }
+  ],
+  "guards": [
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 20.5, "y": 14, "facing": 0 }] },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 20.5, "y": 18.3, "wait": 6, "facing": 0 }, { "level": 0, "x": 22.5, "y": 26, "wait": 10, "facing": 90 }]
+    },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 25, "y": 18.3, "wait": 10, "facing": 90 }, { "level": 0, "x": 33, "y": 18, "wait": 8, "facing": 0 }]
+    },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 15.5, "y": 7, "facing": 270 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 37, "y": 18, "wait": 5 }, { "level": 0, "x": 39, "y": 11, "wait": 5 }] },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 30, "y": 20, "wait": 6 }, { "level": 0, "x": 39, "y": 20, "wait": 6 }] }
+  ],
+  "vehicles": [
+    {
+      "model": "motorcycle",
+      "patrol": [
+        { "level": 0, "x": 42, "y": 3, "wait": 8 },
+        { "level": 0, "x": 42, "y": 30 },
+        { "level": 0, "x": 22.5, "y": 30, "wait": 8 },
+        { "level": 0, "x": 42, "y": 30 }
+      ],
+      "crew": [{}]
+    }
+  ],
+  "alarms": [{ "level": 0, "x": 38.5, "y": 8 }],
+  "reinforcements": { "entry": { "level": 0, "x": 44.5, "y": 16 }, "count": 3 },
+  "objectives": [
+    {
+      "kind": "escort",
+      "name": { "fr": "Mener les quatre dans la cour du boulanger", "en": "Walk the four to the baker’s yard" },
+      "group": 0,
+      "level": 0,
+      "shape": { "x": 2, "y": 2, "width": 7, "height": 7 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre la liste du transfert", "en": "Take the transfer list" },
+      "optional": true,
+      "item": "documents",
+      "at": { "level": 0, "x": 24.5, "y": 14.5 }
+    }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 1, "y": 26.5, "width": 4.5, "height": 4.5 } },
+  "walkthrough": [
+    { "who": "infiltrator", "knife": 0 },
+    { "who": "spy", "uniform": 0 },
+    { "who": "spy", "take": 1 },
+    { "who": "marksman", "snipe": 3 },
+    { "who": "infiltrator", "escort": 0 },
+    { "who": "infiltrator", "go": [4, 4] }
+  ]
+}

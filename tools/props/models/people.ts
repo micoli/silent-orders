@@ -88,3 +88,11 @@ export const banker = () =>
     gear: [box(0, -0.14, 1.14, 0.06, 0.02, 0.2, 'navy'), box(0.27, 0, 0.56, 0.08, 0.3, 0.2, 'wood_dark')],
   })
 export const captive = () => person({ coat: 'khaki', trousers: 'wood_dark', hair: 'wood_dark', hat: [] })
+export const resistant = () =>
+  person({
+    coat: 'wood',
+    trousers: 'navy',
+    hair: 'black',
+    hat: beret('black'),
+    gear: [box(0, -0.14, 1.04, 0.1, 0.02, 0.34, 'cream'), box(0.1, -0.142, 1.18, 0.05, 0.02, 0.06, 'red')],
+  })

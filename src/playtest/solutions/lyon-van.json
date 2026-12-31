@@ -1,0 +1,21 @@
+[
+  { "tick": 10, "who": "infiltrator", "command": { "do": "walk", "to": { "level": 0, "x": 17.85, "y": 14.01 }, "running": false } },
+  { "tick": 182, "who": "infiltrator", "command": { "do": "crawl" } },
+  { "tick": 194, "who": "infiltrator", "command": { "do": "walk", "to": { "level": 0, "x": 18.93, "y": 14.03 }, "running": false } },
+  { "tick": 223, "who": "infiltrator", "command": { "do": "knife", "target": { "guard": 0 } } },
+  { "tick": 243, "who": "spy", "command": { "do": "walk", "to": { "level": 0, "x": 20.49, "y": 13.5 }, "running": false } },
+  { "tick": 380, "who": "infiltrator", "command": { "do": "walk", "to": { "level": 0, "x": 21, "y": 14 }, "running": false } },
+  { "tick": 418, "who": "spy", "command": { "do": "uniform", "target": { "guard": 0 } } },
+  { "tick": 465, "who": "spy", "command": { "do": "walk", "to": { "level": 0, "x": 23.5, "y": 13.87 }, "running": false } },
+  { "tick": 506, "who": "spy", "command": { "do": "take", "target": { "objective": 1 } } },
+  { "tick": 526, "who": "marksman", "command": { "do": "walk", "to": { "level": 0, "x": 2.91, "y": 4.86 }, "running": false } },
+  { "tick": 551, "who": "marksman", "command": { "do": "snipe", "target": { "guard": 3 } } },
+  { "tick": 592, "who": "infiltrator", "command": { "do": "crawl" } },
+  { "tick": 600, "who": "infiltrator", "command": { "do": "walk", "to": { "level": 0, "x": 19.41, "y": 15.05 }, "running": false } },
+  { "tick": 631, "who": "infiltrator", "command": { "do": "escort", "target": { "ward": 0 } } },
+  { "tick": 701, "who": "infiltrator", "command": { "do": "walk", "to": { "level": 0, "x": 8.42, "y": 5.58 }, "running": false } },
+  { "tick": 838, "who": "infiltrator", "command": { "do": "walk", "to": { "level": 0, "x": 4.45, "y": 3.97 }, "running": false } },
+  { "tick": 896, "who": "infiltrator", "command": { "do": "walk", "to": { "level": 0, "x": 3.9, "y": 27.07 }, "running": false } },
+  { "tick": 1106, "who": "spy", "command": { "do": "walk", "to": { "level": 0, "x": 3.89, "y": 26.93 }, "running": false } },
+  { "tick": 1333, "who": "marksman", "command": { "do": "walk", "to": { "level": 0, "x": 4.04, "y": 27.11 }, "running": false } }
+]

@@ -160,7 +160,7 @@
   "era": "1943",
   "ground": "grass",
   "light": "dusk",
-  "rank": 43,
+  "rank": 44,
   "par": 120,
   "extraction": { "level": 0, "shape": { "x": 1.5, "y": 22, "width": 4, "height": 4 } }
 }

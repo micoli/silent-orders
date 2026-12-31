@@ -145,3 +145,10 @@ export const rouletteTable = () => [
   cyl(-0.85, 0, 0.98, 0.06, 0.12, 'gold', 6),
   ...spread([-0.1, 0.3, 0.7, 1.1], (x, i) => shift([cyl(0, 0, 0.88, 0.07, 0.08, i % 2 ? 'red' : 'blue', 8), box(0, 0.35, 0.88, 0.25, 0.25, 0.01, i % 2 ? 'black' : 'red')], x, 0)), // biome-ignore format: chips
 ]
+export const advertColumn = () => [
+  cyl(0, 0, 0, 0.5, 0.2, 'iron', 12),
+  cyl(0, 0, 0.2, 0.42, 1.9, 'green', 12),
+  ...spread([-1, 1], (side) => [box(0, side * 0.42, 0.6, 0.3, 0.02, 0.9, 'cream'), box(side * 0.42, 0, 0.8, 0.02, 0.3, 0.8, 'orange')]),
+  cyl(0, 0, 2.1, 0.5, 0.15, 'green', 12),
+  cyl(0, 0, 2.25, 0.46, 0.35, 'green', 12, 0.06),
+]
