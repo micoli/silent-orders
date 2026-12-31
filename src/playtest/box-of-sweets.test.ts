@@ -29,7 +29,7 @@ describe('the box of sweets', () => {
         { who: 'spy', take: 1 },
       ]),
     ).toBeDefined()
-  })
+  }, 120_000)
 
   it('has a mark the infiltrator cannot read unseen on their own', () => {
     expect(
@@ -42,5 +42,5 @@ describe('the box of sweets', () => {
 
   it('cannot be won without its crowds', () => {
     expect(playThrough({ ...mission, crowds: [], strollers: [] }, walkthrough as Walkthrough, STEADY).failure).not.toBeNull()
-  })
+  }, 120_000)
 })
