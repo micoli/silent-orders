@@ -13,6 +13,7 @@ import { loadModel, meshesOf } from './models'
 import { isOrbital, spaceMaterial } from './orbit'
 import { createProps, type Placed } from './props'
 import { surfaceMaterial } from './surfaces'
+import { wallMaterial } from './wallSurface'
 import { isWatchtower } from './watchtower'
 
 const COLOURS = {
@@ -101,8 +102,11 @@ const outdoorSurface = (points: Point[], kind: SurfaceKind, lift: number, missio
   return mesh
 }
 
-const boxAlong = ({ a, b }: Segment, height: number, half: number, color: number) => {
-  const mesh = new THREE.Mesh(new THREE.BoxGeometry(distance(a, b) + half * 2, 1, half * 2), material(color))
+const boxAlong = ({ a, b }: Segment, height: number, half: number, look: number | THREE.Material) => {
+  const mesh = new THREE.Mesh(
+    new THREE.BoxGeometry(distance(a, b) + half * 2, 1, half * 2),
+    typeof look === 'number' ? material(look) : look,
+  )
   mesh.scale.y = height
   mesh.position.set((a.x + b.x) / 2, height / 2, (a.y + b.y) / 2)
   mesh.rotation.y = -Math.atan2(b.y - a.y, b.x - a.x)
@@ -293,7 +297,7 @@ const openablesOf = (mission: Mission, level: Level, onLoad: () => void) => {
           : []
       const plain = faces.length ? HULL_COLOUR : COLOURS.wall
       const color = boundsBreached(cold, lerp(wall.a, wall.b, 0.5)) ? COLOURS.coldWall : plain
-      const mesh = boxAlong(wall, wall.top, WALL_HALF, color)
+      const mesh = boxAlong(wall, wall.top, WALL_HALF, wallMaterial(color, mission.era))
       if (faces.length) mesh.add(...hullCladding(wall, faces))
       return { top: wall.top, mesh }
     })
