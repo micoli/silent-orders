@@ -22,6 +22,8 @@ const effect = z.discriminatedUnion('kind', [
   z.strictObject({ kind: z.literal('relief'), guard: index, patrol: z.array(stop).min(1) }),
   z.strictObject({ kind: z.literal('objective'), objective: index }),
   zone.extend({ kind: z.literal('extraction') }),
+  // The mission is lost unless the objective is done when this takes effect: the warning is its countdown.
+  z.strictObject({ kind: z.literal('deadline'), objective: index }),
   z.strictObject({ kind: z.literal('rearm'), alarm: index.optional(), lock: index.optional() }),
 ])
 
@@ -35,3 +37,6 @@ export const eventSchema = z.strictObject({
 
 export type MissionEvent = z.infer<typeof eventSchema>
 export type Effect = MissionEvent['effects'][number]
+
+// Nothing to fire in a mission won in time.
+export const isDeadline = ({ effects }: MissionEvent): boolean => effects.every(({ kind }) => kind === 'deadline')

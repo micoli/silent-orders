@@ -24,7 +24,7 @@ Status: **built**, **partly**, **open** (proposed, not built), **excluded** (out
 
 Each keeps recorded games identical, with defaults for older saves, and needs the editor, the simulated player and `missions:variant` to know it.
 
-The deadline goes against [evolved missions](evolved-missions.md), where a missed deadline never loses the mission: to be decided before building.
+The `deadline` effect is built: its warning is the countdown, and the mission is lost if the objective is not done in time. Only the evolved version of Before dawn uses it.
 
 ## Tension
 
@@ -92,7 +92,7 @@ A charge destroys only the target of a `destroy` objective. A vehicle cannot be 
 | **Long missions** | | | | | | |
 | The burnt man | `burnt-man` | Cold War | 4 | 18 + 4 | none (no escort objective by event, see below) | built |
 | The pianist | `pianist` | 1943 | 4 | 16 + 1 | `passing` escort (no `transmit`, see below) | built |
-| Before dawn | | 1943 | 4 | 20 + 3 | deadline | open |
+| Before dawn | `montluc` | 1943 | 4 | 20 + 3 | deadline | built |
 | The midnight bridge | | 1943 | 4 | 19 + 4 | convoy, detonator | open |
 | Decompression | | 2350 | 4 | 16 + 3 | breach effect | open |
 | **Hostage rescues** | | | | | | |
@@ -160,7 +160,7 @@ As built: a jeep stands for the truck; the first event moves two foot patrols no
 - **Team.** Infiltrator, spy, technician, sapper. **Wards**: the comrade, then two prisoners (optional).
 - **Original.** Find the register, open the cell, escort the comrade to the street, extract.
 - **Cooperation.** The technician opens the cell block for the infiltrator; the spy holds the officer of the guardhouse while the sapper cuts the inner fence.
-- **Engine.** Deadline. Without it, the last event only makes the way out harder.
+- **Engine.** Deadline, in the evolved version only: 15 minutes.
 
 | Trigger of the evolved version | Effect |
 |---|---|
@@ -319,4 +319,4 @@ A ward look is a person model with the joints of `captive`, shared by a whole gr
 1. **No engine work**: the burnt man first, as the test of zone and time triggers; then the ambassador's guests, under the arsenal, the pianist.
 2. **Long files, the hardest to prove**: the mining town, the tunnel, the camp past the paddies.
 3. **Events in an original**: the empty camp.
-4. **New engine work**: before dawn (once the deadline is decided), decompression, the breach at Amiens, the midnight bridge.
+4. **New engine work**: before dawn (built), decompression, the breach at Amiens, the midnight bridge.

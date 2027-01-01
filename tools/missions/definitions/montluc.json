@@ -1,0 +1,746 @@
+{
+  "id": "montluc",
+  "name": {
+    "fr": "Avant l’aube",
+    "en": "Before dawn"
+  },
+  "era": "1943",
+  "ground": "dirt",
+  "light": "night",
+  "width": 64,
+  "height": 56,
+  "briefing": {
+    "fr": "Lyon, 1943. Un camarade sera fusillé à six heures. Entrez par la poterne, prenez le registre des gardiens pour que nul autre ne soit retrouvé, ouvrez la cellule à l’étage et ramenez-le au garage avant la relève.",
+    "en": "Lyon, 1943. A comrade will be shot at six. Get in by the side door, take the warders’ register so nobody else is traced, open the cell upstairs and bring him to the garage before the relief."
+  },
+  "context": {
+    "fr": "Billet roulé dans l’ourlet d’une chemise, sortie du fort avec le linge.\n\n« Maman, ne m’envoie plus de savon. Le sergent dit que c’est pour lundi, à six heures, et il dit cela comme on annonce un train.\n\nLe registre est chez eux, près du poêle. Tous les noms y sont, même ceux qu’on n’a pas encore. »",
+    "en": "Note rolled into a shirt hem, sent out of the fort with the laundry.\n\n“Mother, send no more soap. The sergeant says it is for Monday at six, and he says it the way one gives the time of a train.\n\nThe register is in their room, by the stove. Every name is there, even those they do not have yet.”"
+  },
+  "references": [
+    {
+      "article": {
+        "fr": "Prison Montluc",
+        "en": "Montluc prison"
+      },
+      "note": {
+        "fr": "La prison de Lyon où l’occupant enfermait les résistants. La mission en garde le lieu, pas le plan.",
+        "en": "The prison in Lyon where the occupier held members of the Resistance. The mission keeps the place, not its layout."
+      }
+    },
+    {
+      "article": {
+        "fr": "André Devigny",
+        "en": "André Devigny"
+      },
+      "note": {
+        "fr": "Résistant qui s’est évadé de Montluc en 1943. La mission s’inspire de cette nuit-là, sans la rejouer.",
+        "en": "A member of the Resistance who escaped from Montluc in 1943. The mission draws on that night without replaying it."
+      }
+    }
+  ],
+  "team": [
+    {
+      "specialist": "infiltrator",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 34
+      }
+    },
+    {
+      "specialist": "spy",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 36
+      }
+    },
+    {
+      "specialist": "technician",
+      "start": {
+        "level": 0,
+        "x": 3,
+        "y": 34
+      }
+    },
+    {
+      "specialist": "sapper",
+      "start": {
+        "level": 0,
+        "x": 3,
+        "y": 36
+      }
+    }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        {
+          "type": "barracks",
+          "name": "guardhouse",
+          "shape": {
+            "x": 44,
+            "y": 27,
+            "width": 13,
+            "height": 13
+          }
+        },
+        {
+          "type": "store",
+          "name": "cell block",
+          "shape": {
+            "x": 18,
+            "y": 8,
+            "width": 24,
+            "height": 10
+          }
+        },
+        {
+          "type": "store",
+          "name": "punishment cells",
+          "shape": {
+            "x": 46,
+            "y": 8,
+            "width": 9,
+            "height": 8
+          }
+        },
+        {
+          "type": "workshop",
+          "name": "laundry",
+          "shape": {
+            "x": 11,
+            "y": 34,
+            "width": 9,
+            "height": 6
+          }
+        },
+        {
+          "type": "home",
+          "name": "garage",
+          "shape": {
+            "x": 2,
+            "y": 50,
+            "width": 10,
+            "height": 5
+          }
+        }
+      ],
+      "walls": [
+        {
+          "from": [6, 4],
+          "to": [58, 4]
+        },
+        {
+          "from": [58, 4],
+          "to": [58, 42]
+        },
+        {
+          "from": [58, 42],
+          "to": [6, 42]
+        },
+        {
+          "from": [6, 42],
+          "to": [6, 4]
+        }
+      ],
+      "fences": [
+        {
+          "from": [6, 22],
+          "to": [58, 22]
+        }
+      ],
+      "surfaces": [
+        {
+          "kind": "road",
+          "shape": {
+            "x": 0,
+            "y": 44,
+            "width": 64,
+            "height": 5
+          }
+        },
+        {
+          "kind": "concrete",
+          "shape": {
+            "x": 20,
+            "y": 24,
+            "width": 20,
+            "height": 16
+          }
+        }
+      ],
+      "doors": [
+        {
+          "from": [6, 30],
+          "to": [6, 32],
+          "locked": true
+        },
+        {
+          "from": [28, 18],
+          "to": [30, 18],
+          "locked": true
+        },
+        {
+          "from": [30, 42],
+          "to": [34, 42]
+        },
+        {
+          "from": [30, 22],
+          "to": [33, 22]
+        },
+        {
+          "from": [44, 33],
+          "to": [44, 35]
+        },
+        {
+          "from": [48, 16],
+          "to": [50, 16]
+        },
+        {
+          "from": [20, 36],
+          "to": [20, 38]
+        },
+        {
+          "from": [12, 51],
+          "to": [12, 53]
+        }
+      ],
+      "scatter": [
+        {
+          "model": "crate-stack",
+          "count": 14
+        },
+        {
+          "model": "barrels",
+          "count": 12
+        },
+        {
+          "model": "sacks",
+          "count": 10
+        },
+        {
+          "model": "bush",
+          "count": 18
+        },
+        {
+          "model": "tree",
+          "count": 8
+        }
+      ]
+    },
+    {
+      "rooms": [
+        {
+          "type": "ward",
+          "name": "upper cells",
+          "shape": {
+            "x": 18,
+            "y": 8,
+            "width": 24,
+            "height": 10
+          },
+          "floor": "concrete"
+        }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "kind": "stairs",
+      "from": {
+        "level": 0,
+        "x": 20,
+        "y": 10
+      },
+      "to": {
+        "level": 1,
+        "x": 20,
+        "y": 15
+      }
+    }
+  ],
+  "wards": [
+    {
+      "name": {
+        "fr": "Camarade",
+        "en": "Comrade"
+      },
+      "look": "captive",
+      "voice": "man",
+      "members": [
+        {
+          "level": 1,
+          "x": 36,
+          "y": 11
+        }
+      ]
+    },
+    {
+      "name": {
+        "fr": "Prisonniers",
+        "en": "Prisoners"
+      },
+      "look": "captive",
+      "voice": "man",
+      "members": [
+        {
+          "level": 0,
+          "x": 52,
+          "y": 11
+        },
+        {
+          "level": 0,
+          "x": 53,
+          "y": 12
+        }
+      ]
+    }
+  ],
+  "guards": [
+    {
+      "kind": "sentry",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 11,
+          "y": 31,
+          "wait": 0,
+          "facing": 0
+        }
+      ]
+    },
+    {
+      "kind": "officer",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 47,
+          "y": 38,
+          "wait": 8
+        },
+        {
+          "level": 0,
+          "x": 54,
+          "y": 38,
+          "wait": 8
+        }
+      ]
+    },
+    {
+      "kind": "sentry",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 42,
+          "y": 34,
+          "wait": 0,
+          "facing": 180
+        }
+      ]
+    },
+    {
+      "kind": "sentry",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 32,
+          "y": 39,
+          "wait": 0,
+          "facing": 0
+        }
+      ]
+    },
+    {
+      "kind": "sentry",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 36,
+          "y": 44,
+          "wait": 0,
+          "facing": 90
+        }
+      ]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 20,
+          "y": 26,
+          "wait": 6
+        },
+        {
+          "level": 0,
+          "x": 40,
+          "y": 26,
+          "wait": 6
+        }
+      ]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 24,
+          "y": 37,
+          "wait": 6
+        },
+        {
+          "level": 0,
+          "x": 38,
+          "y": 30,
+          "wait": 6
+        }
+      ]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 14,
+          "y": 47,
+          "wait": 6
+        },
+        {
+          "level": 0,
+          "x": 40,
+          "y": 47,
+          "wait": 6
+        }
+      ]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 46,
+          "y": 47,
+          "wait": 6
+        },
+        {
+          "level": 0,
+          "x": 60,
+          "y": 47,
+          "wait": 6
+        }
+      ]
+    },
+    {
+      "kind": "sentry",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 35,
+          "y": 20,
+          "wait": 0,
+          "facing": 0
+        }
+      ]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 10,
+          "y": 8,
+          "wait": 6
+        },
+        {
+          "level": 0,
+          "x": 10,
+          "y": 19,
+          "wait": 6
+        }
+      ]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 14,
+          "y": 20,
+          "wait": 6
+        },
+        {
+          "level": 0,
+          "x": 42,
+          "y": 20,
+          "wait": 6
+        }
+      ]
+    },
+    {
+      "kind": "sentry",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 34,
+          "y": 13,
+          "wait": 0,
+          "facing": 0
+        }
+      ]
+    },
+    {
+      "kind": "sentry",
+      "patrol": [
+        {
+          "level": 1,
+          "x": 28,
+          "y": 13,
+          "wait": 0,
+          "facing": 0
+        }
+      ]
+    },
+    {
+      "kind": "officer",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 46,
+          "y": 19,
+          "wait": 8
+        },
+        {
+          "level": 0,
+          "x": 54,
+          "y": 19,
+          "wait": 8
+        }
+      ]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 14,
+          "y": 6,
+          "wait": 6
+        },
+        {
+          "level": 0,
+          "x": 52,
+          "y": 6,
+          "wait": 6
+        }
+      ]
+    },
+    {
+      "kind": "sentry",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 55,
+          "y": 19,
+          "wait": 0,
+          "facing": 180
+        }
+      ]
+    },
+    {
+      "kind": "officer",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 28,
+          "y": 29,
+          "wait": 8
+        },
+        {
+          "level": 0,
+          "x": 40,
+          "y": 33,
+          "wait": 8
+        }
+      ]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 61,
+          "y": 10,
+          "wait": 6
+        },
+        {
+          "level": 0,
+          "x": 61,
+          "y": 40,
+          "wait": 6
+        }
+      ]
+    },
+    {
+      "kind": "sentry",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 3,
+          "y": 14,
+          "wait": 0,
+          "facing": 90
+        }
+      ]
+    }
+  ],
+  "alarms": [
+    {
+      "level": 0,
+      "x": 43,
+      "y": 30
+    }
+  ],
+  "reinforcements": {
+    "entry": {
+      "level": 0,
+      "x": 63,
+      "y": 46
+    },
+    "count": 2
+  },
+  "restricted": [
+    {
+      "level": 0,
+      "shape": {
+        "x": 44,
+        "y": 27,
+        "width": 13,
+        "height": 13
+      }
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": {
+        "fr": "Prendre le registre des gardiens",
+        "en": "Take the warders’ register"
+      },
+      "item": "documents",
+      "at": {
+        "level": 0,
+        "x": 53,
+        "y": 30
+      }
+    },
+    {
+      "kind": "escort",
+      "name": {
+        "fr": "Ramener le camarade au garage",
+        "en": "Bring the comrade to the garage"
+      },
+      "group": 0,
+      "level": 0,
+      "shape": {
+        "x": 2,
+        "y": 50,
+        "width": 10,
+        "height": 5
+      }
+    },
+    {
+      "kind": "escort",
+      "name": {
+        "fr": "Emmener les autres prisonniers",
+        "en": "Take the other prisoners along"
+      },
+      "group": 1,
+      "level": 0,
+      "shape": {
+        "x": 2,
+        "y": 50,
+        "width": 10,
+        "height": 5
+      },
+      "optional": true
+    }
+  ],
+  "extraction": {
+    "level": 0,
+    "shape": {
+      "x": 1,
+      "y": 49,
+      "width": 8,
+      "height": 6
+    }
+  },
+  "walkthrough": [
+    {
+      "who": "technician",
+      "disable": {
+        "lock": 0
+      }
+    },
+    {
+      "who": "infiltrator",
+      "knife": 0
+    },
+    {
+      "who": "spy",
+      "uniform": 0
+    },
+    {
+      "who": "infiltrator",
+      "hide": 0,
+      "at": [8, 40]
+    },
+    {
+      "who": "technician",
+      "go": [3, 33]
+    },
+    {
+      "who": "spy",
+      "take": 0
+    },
+    {
+      "who": "sapper",
+      "cut": [16, 22]
+    },
+    {
+      "who": "technician",
+      "disable": {
+        "lock": 1
+      }
+    },
+    {
+      "who": "infiltrator",
+      "knife": 13
+    },
+    {
+      "who": "infiltrator",
+      "escort": 1
+    },
+    {
+      "who": "infiltrator",
+      "go": [3, 31]
+    },
+    {
+      "who": "infiltrator",
+      "go": [5, 52]
+    },
+    {
+      "who": "technician",
+      "go": [4, 51]
+    },
+    {
+      "who": "sapper",
+      "go": [3, 52]
+    },
+    {
+      "who": "spy",
+      "go": [4, 53]
+    }
+  ]
+}

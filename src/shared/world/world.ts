@@ -283,7 +283,8 @@ export class World {
     this.holograms = state.holograms ?? []
     this.pulses = state.pulses ?? []
     this.doomed = state.doomed ?? []
-    this.events = state.events ?? newEvents(this.original)
+    // A save may predate events added to its mission since.
+    this.events = newEvents(this.original).map((unfired, i) => state.events?.[i] ?? unfired)
     this.finds = state.finds ?? []
     for (const who of this.specialists) {
       const given = this.original.team.find(({ specialist }) => specialist === who.kind)?.supplies
@@ -362,6 +363,9 @@ export class World {
 
   apply(effect: Effect): void {
     switch (effect.kind) {
+      case 'deadline':
+        if (!this.isDone(effect.objective)) this.outcome = 'lost'
+        break
       case 'reinforcements':
         this.callIn(effect.count, effect.focus, true)
         break
@@ -1024,7 +1028,7 @@ export class World {
   }
 
   private settle(): void {
-    if (!this.specialists.length) return
+    if (!this.specialists.length || this.outcome !== 'playing') return
     if (this.specialists.some(({ condition }) => condition === 'dead') || this.specialists.every(({ condition }) => condition !== 'up')) {
       this.outcome = 'lost'
       return

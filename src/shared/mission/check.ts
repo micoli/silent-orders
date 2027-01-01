@@ -406,9 +406,10 @@ const withLevels = (json: MissionJson, change: (level: LevelJson) => LevelJson):
 const eventProblems = ({ events = [], objectives, levels }: MissionJson): string[] => {
   const revealed = events.flatMap(({ effects }) => effects.flatMap((each) => (each.kind === 'objective' ? [each.objective] : [])))
   const named = events.flatMap(({ trigger }) => (trigger.kind === 'objective' ? [trigger.objective] : []))
+  const due = events.flatMap(({ effects }) => effects.flatMap((each) => (each.kind === 'deadline' ? [each.objective] : [])))
   const locks = levels.flatMap(({ doors }) => doors.filter(({ locked }) => locked)).length
   return [
-    ...[...revealed, ...named].filter((i) => !objectives[i]).map((i) => `An event names objective ${i}, which does not exist`),
+    ...[...revealed, ...named, ...due].filter((i) => !objectives[i]).map((i) => `An event names objective ${i}, which does not exist`),
     ...objectives.flatMap(({ hidden }, i) => (hidden && !revealed.includes(i) ? [`Objective ${i + 1} is never revealed`] : [])),
     ...events
       .flatMap(({ effects }) => effects)

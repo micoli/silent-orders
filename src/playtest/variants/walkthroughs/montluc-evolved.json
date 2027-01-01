@@ -1,0 +1,77 @@
+[
+  {
+    "who": "technician",
+    "disable": {
+      "lock": 0
+    }
+  },
+  {
+    "who": "infiltrator",
+    "knife": 0
+  },
+  {
+    "who": "spy",
+    "uniform": 0
+  },
+  {
+    "who": "infiltrator",
+    "hide": 0,
+    "at": [8, 40]
+  },
+  {
+    "who": "technician",
+    "go": [3, 33]
+  },
+  {
+    "who": "spy",
+    "take": 0
+  },
+  {
+    "who": "technician",
+    "disable": {
+      "lock": 3
+    }
+  },
+  {
+    "who": "infiltrator",
+    "take": 4
+  },
+  {
+    "who": "sapper",
+    "cut": [16, 22]
+  },
+  {
+    "who": "technician",
+    "disable": {
+      "lock": 1
+    }
+  },
+  {
+    "who": "infiltrator",
+    "knife": 13
+  },
+  {
+    "who": "infiltrator",
+    "escort": 1
+  },
+  {
+    "who": "infiltrator",
+    "go": [3, 31]
+  },
+  {
+    "who": "infiltrator",
+    "go": [5, 52]
+  },
+  {
+    "who": "technician",
+    "go": [4, 51]
+  },
+  {
+    "who": "sapper",
+    "go": [3, 52]
+  },
+  {
+    "who": "spy",
+    "go": [4, 53]
+  }
+]

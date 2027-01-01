@@ -1,0 +1,196 @@
+{
+  "base": "montluc",
+  "briefing": {
+    "fr": "Lyon, 1943. Un camarade sera fusillé à six heures. Entrez par la poterne, prenez le registre des gardiens, ouvrez la cellule à l’étage et ramenez-le au garage. La nuit sera courte : restez à l’écoute.",
+    "en": "Lyon, 1943. A comrade will be shot at six. Get in by the side door, take the warders’ register, open the cell upstairs and bring him to the garage. The night will be short: stay by the radio."
+  },
+  "par": 720,
+  "guards": [
+    {
+      "kind": "sentry",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 50,
+          "y": 13,
+          "wait": 0,
+          "facing": 90
+        }
+      ]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 44,
+          "y": 6,
+          "wait": 6
+        },
+        {
+          "level": 0,
+          "x": 44,
+          "y": 19,
+          "wait": 6
+        }
+      ]
+    },
+    {
+      "kind": "sentry",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 46,
+          "y": 30,
+          "wait": 0,
+          "facing": 0
+        }
+      ]
+    }
+  ],
+  "locked": [
+    {
+      "level": 0,
+      "from": [30, 22],
+      "to": [33, 22]
+    },
+    {
+      "level": 0,
+      "from": [20, 36],
+      "to": [20, 38]
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": {
+        "fr": "Prendre l’ordre d’exécution à la buanderie",
+        "en": "Take the execution order in the laundry"
+      },
+      "item": "documents",
+      "at": {
+        "level": 0,
+        "x": 14,
+        "y": 37
+      },
+      "hidden": true
+    }
+  ],
+  "events": [
+    {
+      "trigger": {
+        "kind": "time",
+        "seconds": 150
+      },
+      "warning": 20,
+      "message": {
+        "fr": "Première relève : les rondes de la cour changent.",
+        "en": "First relief: the yard rounds are changing."
+      },
+      "effects": [
+        {
+          "kind": "relief",
+          "guard": 5,
+          "patrol": [
+            {
+              "level": 0,
+              "x": 34,
+              "y": 28,
+              "wait": 6
+            },
+            {
+              "level": 0,
+              "x": 34,
+              "y": 40,
+              "wait": 6
+            }
+          ]
+        },
+        {
+          "kind": "relief",
+          "guard": 6,
+          "patrol": [
+            {
+              "level": 0,
+              "x": 40,
+              "y": 38,
+              "wait": 6
+            },
+            {
+              "level": 0,
+              "x": 26,
+              "y": 38,
+              "wait": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 0
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Le registre renvoie à un ordre d’exécution, caché à la buanderie. Sans lui, ils sauront qui chercher : prenez-le.",
+        "en": "The register points to an execution order, hidden in the laundry. Leave it and they will know whom to look for: take it."
+      },
+      "effects": [
+        {
+          "kind": "objective",
+          "objective": 4
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 1
+      },
+      "warning": 30,
+      "message": {
+        "fr": "La cellule vide est découverte. Des renforts par la rue : repartez par le mur ouest.",
+        "en": "The empty cell has been found. Men are coming up the street: leave by the west wall."
+      },
+      "effects": [
+        {
+          "kind": "reinforcements",
+          "count": 6,
+          "focus": {
+            "level": 0,
+            "x": 32,
+            "y": 46
+          }
+        },
+        {
+          "kind": "extraction",
+          "level": 0,
+          "shape": {
+            "x": 0,
+            "y": 36,
+            "width": 6,
+            "height": 6
+          }
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "time",
+        "seconds": 1
+      },
+      "warning": 900,
+      "message": {
+        "fr": "Quinze minutes avant six heures. Le camarade doit être au garage, sinon il sera fusillé.",
+        "en": "Fifteen minutes to six. The comrade must be at the garage, or he will be shot."
+      },
+      "effects": [
+        {
+          "kind": "deadline",
+          "objective": 1
+        }
+      ]
+    }
+  ]
+}
