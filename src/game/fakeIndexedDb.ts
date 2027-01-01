@@ -6,7 +6,8 @@ export const fakeIndexedDb = () => {
 
   const transaction = () => {
     const done: (() => void)[] = []
-    const writes = new Map<string, string>()
+    // Null for a deleted entry.
+    const writes = new Map<string, string | null>()
     const self = {
       error: null as Error | null,
       oncomplete: () => {},
@@ -16,6 +17,7 @@ export const fakeIndexedDb = () => {
         getAll: () => request(() => [...kept.values()]),
         getAllKeys: () => request(() => [...kept.keys()]),
         put: (value: string, key: string) => void writes.set(key, faults.garble ? value.slice(1) : value),
+        delete: (key: string) => void writes.set(key, null),
       }),
     }
     const request = <T>(read: () => T) => {
@@ -32,7 +34,10 @@ export const fakeIndexedDb = () => {
         self.error = new Error('QuotaExceededError')
         return self.onabort()
       }
-      for (const [key, value] of writes) kept.set(key, value)
+      for (const [key, value] of writes) {
+        if (value === null) kept.delete(key)
+        else kept.set(key, value)
+      }
       self.oncomplete()
     })
     return self

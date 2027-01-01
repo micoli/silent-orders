@@ -4,7 +4,7 @@ import { ARM_REACH, DROWN_REACH, HACK, HOLOGRAM, PULSE, REFILL_SECONDS, RIFLE, S
 
 const spot = z.strictObject({ level: z.number().int().min(0).max(2), x: z.number().min(0).max(80), y: z.number().min(0).max(80) })
 
-export const ABILITY_NAMES = ['knife', 'stun', 'tie', 'gag', 'bind', 'carry', 'shoot', 'take', 'loot', 'heal', 'revive', 'uniform', 'talk', 'stone', 'cut', 'trap', 'charge', 'detonate', 'grenade', 'snipe', 'disable', 'drown', 'refill', 'railgun', 'pulse', 'hologram', 'hack', 'escort', 'steak'] as const // biome-ignore format: a list
+export const ABILITY_NAMES = ['knife', 'stun', 'tie', 'gag', 'bind', 'haul', 'carry', 'shoot', 'take', 'loot', 'heal', 'revive', 'uniform', 'talk', 'stone', 'cut', 'trap', 'charge', 'detonate', 'grenade', 'snipe', 'disable', 'drown', 'refill', 'railgun', 'pulse', 'hologram', 'hack', 'escort', 'steak'] as const // biome-ignore format: a list
 export type Ability = (typeof ABILITY_NAMES)[number]
 
 const targetSchema = z.union([
@@ -62,6 +62,8 @@ export const ABILITIES: Record<Ability, AbilityRule> = {
   gag: { only: ['infiltrator', 'handler'], on: 'guard', reach: ARM_REACH, seconds: 2 },
   // Ties up and gags in one go.
   bind: { only: ['infiltrator', 'handler'], on: 'guard', reach: ARM_REACH, seconds: 5 },
+  // Ties up, gags and shoulders in one go.
+  haul: { only: ['infiltrator', 'handler'], on: 'guard', reach: ARM_REACH, upright: true, seconds: 5 },
   carry: { only: ['infiltrator', 'handler'], on: 'guard', reach: ARM_REACH, upright: true, seconds: 0 },
   uniform: { only: 'spy', on: 'guard', reach: ARM_REACH, seconds: 2 },
   talk: { only: 'spy', on: 'guard', reach: 1.6, upright: true, seconds: Number.POSITIVE_INFINITY },

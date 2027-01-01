@@ -803,6 +803,7 @@ export class World {
       case 'carry':
       case 'tie':
       case 'bind':
+      case 'haul':
       case 'uniform':
         return (!!guard && guard.condition !== 'up') || isPlanned(mayFell)
       case 'gag':

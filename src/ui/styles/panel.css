@@ -278,3 +278,21 @@
   background: none;
   accent-color: var(--red);
 }
+.stored li {
+  padding: 6px 0;
+}
+.stored li + li {
+  border-top: 1px solid #28241b2e;
+}
+.stored-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.stored-line button {
+  min-height: 44px;
+  color: var(--red);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}

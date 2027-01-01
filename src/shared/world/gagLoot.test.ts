@@ -206,4 +206,12 @@ describe('binding', () => {
     run(world, 1)
     expect(world.guards[0]).toMatchObject({ tied: true, gagged: true })
   })
+  it('ties up, gags and shoulders a stunned guard with one order', () => {
+    const world = worldWith([['infiltrator', 2.2, 5], FAR])
+    world.guards[0]!.tied = false
+    expect(world.order('infiltrator', use('haul', TARGET))).toBe(true)
+    run(world, 5.5)
+    expect(world.guards[0]).toMatchObject({ tied: true, gagged: true, carried: true })
+    expect(world.specialists.find(({ kind }) => kind === 'infiltrator')!.carrying).toBe(world.guards[0]!.id)
+  })
 })

@@ -55,6 +55,7 @@ const GUARD_IS_FIT: Partial<Record<Ability, (guard: Guard) => boolean>> = {
   stun: (guard) => isOnFoot(guard) && isAwake(guard) && guard.state !== 'alert',
   tie: ({ condition, carried, tied }) => condition === 'stunned' && !carried && !tied,
   bind: ({ condition, carried, tied }) => condition === 'stunned' && !carried && !tied,
+  haul: ({ condition, carried, tied }) => condition === 'stunned' && !carried && !tied,
   gag: ({ condition, carried, tied, gagged }) => condition !== 'dead' && !carried && tied && !gagged,
   loot: ({ condition, carried, tied, looted, machine }) => (condition === 'dead' || tied) && !carried && !looted && !machine,
   shoot: (guard) => isAwake(guard),
@@ -73,6 +74,7 @@ const COULD_BE_FIT: Partial<Record<Ability, (guard: Guard) => boolean>> = {
   stun: (guard) => isOnFoot(guard) && guard.condition !== 'dead',
   tie: (guard) => isOnFoot(guard) && guard.condition !== 'dead' && !guard.tied,
   bind: (guard) => isOnFoot(guard) && guard.condition !== 'dead' && !guard.tied,
+  haul: (guard) => isOnFoot(guard) && guard.condition !== 'dead' && !guard.tied,
   gag: (guard) => isOnFoot(guard) && guard.condition !== 'dead' && !guard.gagged,
   loot: ({ looted, machine }) => !looted && !machine,
   shoot: ({ condition }) => condition !== 'dead',
@@ -357,6 +359,10 @@ const EFFECTS: Record<Ability, (world: World, who: Specialist, aim: Candidate) =
   },
   bind: (world, _, aim) => {
     Object.assign(guardOf(world, aim), { tied: true, gagged: true })
+  },
+  haul: (world, who, aim) => {
+    EFFECTS.bind(world, who, aim)
+    EFFECTS.carry(world, who, aim)
   },
   gag: (world, _, aim) => {
     guardOf(world, aim).gagged = true

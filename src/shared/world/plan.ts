@@ -143,9 +143,11 @@ export const aheadUntil = ({ items }: Plan, kind: SpecialistKind, last: number |
 
 type Action = Command['do']
 
+export const takesBody = (action: Action): boolean => action === 'carry' || action === 'haul'
+
 export const isLadenAfter = (who: Pick<Specialist, 'carrying'>, before: Action[]): boolean => {
-  const burden = before.findLast((each) => each === 'carry' || each === 'drop')
-  return burden ? burden === 'carry' : who.carrying !== null
+  const burden = before.findLast((each) => takesBody(each) || each === 'drop')
+  return burden ? takesBody(burden) : who.carrying !== null
 }
 
 const supplyOf = (action: Action) =>
@@ -185,7 +187,7 @@ const mayKill = (command: Command, guard: number): boolean => SNARES.includes(co
 // The same, or only stun them.
 export const mayFell = (command: Command, guard: number): boolean => mayKill(command, guard) || isDoneTo(command, guard, ['stun'])
 
-export const mayTie = (command: Command, guard: number): boolean => isDoneTo(command, guard, ['tie', 'bind'])
+export const mayTie = (command: Command, guard: number): boolean => isDoneTo(command, guard, ['tie', 'bind', 'haul'])
 
 // Whether an action could leave a guard to be looted.
 export const mayYield = (command: Command, guard: number): boolean => mayKill(command, guard) || mayTie(command, guard)

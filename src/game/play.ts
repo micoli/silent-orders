@@ -49,7 +49,7 @@ const NOTICE_SECONDS = 2.5
 // Alone, time slows down while choosing a target.
 const AIM_PACE = 0.3
 // Shown only when there is someone or something to use them on.
-const OCCASIONAL: Ability[] = ['tie', 'gag', 'bind', 'take', 'loot', 'heal', 'revive', 'drown', 'refill', 'escort']
+const OCCASIONAL: Ability[] = ['tie', 'gag', 'bind', 'haul', 'take', 'loot', 'heal', 'revive', 'drown', 'refill', 'escort']
 
 // The pointer is not worked out at each frame, since it may look for a way.
 const POINTER_PERIOD = 0.1
@@ -122,6 +122,8 @@ export interface PlayState {
   selection: number[]
   abilities: { ability: Ability; able: boolean; left: number | null }[]
   armed: Ability | null
+  // The way of tying up last chosen, kept for the game.
+  tying: Ability
   // Whether the target is chosen and waits for a confirmation.
   confirming: boolean
   // Whether what the player asks is kept for the plan.
@@ -199,6 +201,7 @@ export class Play {
   // The only guard whose cone is shown, after a long press on them.
   private watched: number | null = null
   private armed: Ability | null = null
+  private tying: Ability = 'tie'
   private pending: Use | null = null
   private planning = false
   private chosen: number | null = null
@@ -566,10 +569,17 @@ export class Play {
     this.refresh()
   }
 
+  chooseTying(way: Ability): void {
+    this.tying = way
+    if (this.armed !== way) this.use(way)
+    this.refresh()
+  }
+
   // For abilities that share a key: the one with the closest target, then the others each time it is pressed again.
   useClosest(abilities: [Ability, ...Ability[]]): void {
     const gapOf = (ability: Ability) => Math.min(...this.candidatesFor(ability).map((target) => distance(target, this.standing)))
-    const usable = abilities
+    const usable = [...abilities]
+      .sort((a, b) => Number(b === this.tying) - Number(a === this.tying))
       .filter((ability) => this.canUse(ability))
       .map((ability) => ({ ability, gap: gapOf(ability) }))
       .filter(({ gap }) => Number.isFinite(gap))
@@ -1146,6 +1156,7 @@ export class Play {
           return { ability, able: this.driver.owns(own) && this.canUse(ability), left: supply ? supplies[supply] : null }
         }),
       armed: this.armed,
+      tying: this.tying,
       confirming: this.pending !== null && !!ABILITIES[this.pending.do].confirm,
       planning: this.planning,
       plan: this.describePlan(),

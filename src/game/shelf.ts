@@ -19,8 +19,11 @@ export const useDatabase = (opened: IDBDatabase, kept: Map<string, string>): voi
   cache = kept
   if (typeof BroadcastChannel === 'undefined') return
   channel = new BroadcastChannel('silent-orders/games')
-  channel.onmessage = ({ data }: MessageEvent<[string, string][]>) => {
-    for (const [key, value] of data) cache.set(key, value)
+  channel.onmessage = ({ data }: MessageEvent<[string, string | null][]>) => {
+    for (const [key, value] of data) {
+      if (value === null) cache.delete(key)
+      else cache.set(key, value)
+    }
   }
 }
 
@@ -48,6 +51,13 @@ const commit = async (use: (store: IDBObjectStore) => void): Promise<void> => {
   }
 }
 
+const putLatest = (store: IDBObjectStore, key: string): void => {
+  const value = cache.get(key)
+  // Removed while the write was waiting.
+  if (value === undefined) store.delete(key)
+  else store.put(value, key)
+}
+
 // False when it is known at once that it cannot be stored. The database only tells later, through `onRefused`.
 export const keepKept = (key: string, value: string, onRefused?: () => void): boolean => {
   if (!database) {
@@ -60,8 +70,8 @@ export const keepKept = (key: string, value: string, onRefused?: () => void): bo
   }
   cache.set(key, value)
   // The latest value, so that a late second try never brings back an older one.
-  void commit((store) => store.put(cache.get(key), key)).then(
-    () => channel?.postMessage([[key, cache.get(key)!]]),
+  void commit((store) => putLatest(store, key)).then(
+    () => channel?.postMessage([[key, cache.get(key) ?? null]]),
     () => {
       if (cache.get(key) === value) onRefused?.()
     },
@@ -82,6 +92,28 @@ export const keepAllInDatabase = async (entries: [string, string][]): Promise<bo
   for (const [key, value] of entries) cache.set(key, value)
   channel?.postMessage(entries)
   return true
+}
+
+// False when it is still there.
+export const removeKept = async (keys: string[]): Promise<boolean> => {
+  if (database) {
+    try {
+      await commit((store) => {
+        for (const key of keys) store.delete(key)
+      })
+    } catch {
+      return false
+    }
+    for (const key of keys) cache.delete(key)
+    channel?.postMessage(keys.map((key) => [key, null]))
+  }
+  // Also what another tab may have left there, which the next start would move back.
+  try {
+    for (const key of keys) localStorage.removeItem(key)
+    return true
+  } catch {
+    return database !== null
+  }
 }
 
 export const onUnsaved = (listener: () => void): (() => void) => {

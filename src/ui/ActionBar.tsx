@@ -6,6 +6,9 @@ import { ActionStack } from './ActionStack'
 import { abilityIcon } from './iconPaths'
 import { ABILITY_KEYS, CRAWL_KEY, WAIT_KEY } from './keys'
 
+// The first one is the button, the others are behind it.
+const TYING: Ability[] = ['tie', 'bind', 'haul']
+
 const postureLabel = (crawling: boolean, wet: boolean, adrift: boolean): string => {
   if (adrift) return crawling ? texts.era2350.thrustersOn : texts.era2350.thrustersOff
   if (wet) return crawling ? texts.surface : texts.dive
@@ -36,31 +39,36 @@ export const ActionBar = ({ play, state }: { play: Play; state: PlayState }) => 
         <ActionButton icon="wait" label={texts.wait} shortcut={WAIT_KEY} on={false} disabled={unable} onUse={() => play.holdWards()} />
       )}
       {state.abilities
-        .filter(({ ability }) => ability !== 'bind')
-        .map(({ ability, able, left }) => {
-          const button = (each: Ability, onHold?: () => void) => (
+        .filter(({ ability }) => ability === 'tie' || !TYING.includes(ability))
+        .map((offered) => {
+          const button = ({ ability, able, left }: typeof offered, onUse = () => play.use(ability), onHold?: () => void) => (
             <ActionButton
-              key={each}
-              icon={abilityIcon(each, play.mission.era)}
-              label={abilityName(each, play.mission.era)}
+              key={ability}
+              icon={abilityIcon(ability, play.mission.era)}
+              label={abilityName(ability, play.mission.era)}
               left={left}
-              shortcut={ABILITY_KEYS[each]}
-              on={state.armed === each}
+              shortcut={ABILITY_KEYS[ability]}
+              on={state.armed === ability}
               disabled={unable || !able}
-              onUse={() => play.use(each)}
+              onUse={onUse}
               onHold={onHold}
             />
           )
-          if (ability !== 'tie' || !state.abilities.some((each) => each.ability === 'bind')) return button(ability)
+          const ways = TYING.flatMap((way) => state.abilities.filter((each) => each.ability === way))
+          if (offered.ability !== 'tie' || ways.length < 2) return button(offered)
+          // The way in use, or else the one last chosen, takes the place of the button.
+          const shown = ways.find((way) => way.ability === state.armed) ?? ways.find((way) => way.ability === state.tying) ?? offered
           return (
             <ActionStack
-              key={ability}
-              label={abilityName('bind', play.mission.era)}
-              disabled={unable || !able}
-              pinned={state.armed === 'bind'}
-              extra={button('bind')}
+              key="tying"
+              label={ways
+                .slice(1)
+                .map((way) => abilityName(way.ability, play.mission.era))
+                .join(', ')}
+              disabled={unable || !shown.able}
+              extra={ways.filter((way) => way !== shown).map((way) => button(way, () => play.chooseTying(way.ability)))}
             >
-              {(reveal) => button(ability, reveal)}
+              {(toggle) => button(shown, undefined, toggle)}
             </ActionStack>
           )
         })}
