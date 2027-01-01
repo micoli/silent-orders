@@ -15,13 +15,17 @@ const TILE = 4
 const sorted = new WeakMap<Barrier[], Map<number, Barrier[]>>()
 
 const hidingIn = (barriers: Barrier[], left: number, right: number, near: number, far: number): Barrier[] => {
-  const [west, east, north, south] = [left, right, near, far].map((value) => Math.floor(value / TILE))
-  const key = ((west! * 64 + east!) * 64 + north!) * 64 + south!
+  // No temporary arrays: this runs for every ray.
+  const west = Math.floor(left / TILE)
+  const east = Math.floor(right / TILE)
+  const north = Math.floor(near / TILE)
+  const south = Math.floor(far / TILE)
+  const key = ((west * 64 + east) * 64 + north) * 64 + south
   const areas = sorted.get(barriers) ?? new Map<number, Barrier[]>()
   sorted.set(barriers, areas)
   const known = areas.get(key)
   if (known) return known
-  const [minX, maxX, minY, maxY] = [west! * TILE, (east! + 1) * TILE, north! * TILE, (south! + 1) * TILE]
+  const [minX, maxX, minY, maxY] = [west * TILE, (east + 1) * TILE, north * TILE, (south + 1) * TILE]
   const found = barriers.filter(
     ({ a, b, top }) => top && Math.max(a.x, b.x) >= minX && Math.min(a.x, b.x) <= maxX && Math.max(a.y, b.y) >= minY && Math.min(a.y, b.y) <= maxY, // biome-ignore format: a condition
   )
