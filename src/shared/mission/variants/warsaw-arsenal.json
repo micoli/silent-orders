@@ -1,0 +1,145 @@
+{
+  "base": "warsaw-arsenal",
+  "briefing": {
+    "fr": "Varsovie, mars 1943. Un fourgon s’est arrêté devant le vieil arsenal avec cinq des nôtres. Coupez la grille de la cour, détachez-les et menez-les à l’intérieur. Le dossier d’interrogatoire pourrait en dire long : restez à l’écoute.",
+    "en": "Warsaw, March 1943. A prison van has stopped before the old arsenal with five of ours. Cut the courtyard fence, untie them and walk them inside. The interrogation file may have much to say: stay by the radio."
+  },
+  "par": 360,
+  "guards": [
+    {
+      "kind": "sentry",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 4,
+          "y": 4.5,
+          "wait": 0,
+          "facing": 0
+        }
+      ]
+    },
+    {
+      "kind": "sentry",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 26,
+          "y": 33.5,
+          "wait": 0,
+          "facing": 0
+        }
+      ]
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": {
+        "fr": "Prendre les adresses cachées au logement",
+        "en": "Take the addresses hidden in the flat"
+      },
+      "item": "documents",
+      "at": {
+        "level": 0,
+        "x": 8.5,
+        "y": 4.5
+      },
+      "hidden": true
+    },
+    {
+      "kind": "take",
+      "name": {
+        "fr": "Prendre le registre du chapelier",
+        "en": "Take the hatter’s ledger"
+      },
+      "item": "documents",
+      "at": {
+        "level": 0,
+        "x": 29,
+        "y": 33.5
+      },
+      "hidden": true
+    }
+  ],
+  "events": [
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 1
+      },
+      "warning": 20,
+      "message": {
+        "fr": "Le dossier nomme deux adresses : le logement au nord-ouest et le chapelier. Videz-les avant eux.",
+        "en": "The file names two addresses: the flat to the north-west and the hatter. Empty both before they do."
+      },
+      "effects": [
+        {
+          "kind": "objective",
+          "objective": 3
+        },
+        {
+          "kind": "objective",
+          "objective": 4
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 4
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Le fourgon vide est découvert. Des renforts : repartez par la ruelle au sud.",
+        "en": "The empty van has been found. Men are coming: leave by the southern lane."
+      },
+      "effects": [
+        {
+          "kind": "reinforcements",
+          "count": 3,
+          "focus": {
+            "level": 0,
+            "x": 28,
+            "y": 18
+          }
+        },
+        {
+          "kind": "extraction",
+          "level": 0,
+          "shape": {
+            "x": 17,
+            "y": 33,
+            "width": 4.5,
+            "height": 4.5
+          }
+        }
+      ]
+    }
+  ],
+  "team": [
+    {
+      "specialist": "infiltrator",
+      "start": {
+        "level": 0,
+        "x": 48,
+        "y": 34
+      }
+    },
+    {
+      "specialist": "spy",
+      "start": {
+        "level": 0,
+        "x": 48,
+        "y": 36
+      }
+    },
+    {
+      "specialist": "sapper",
+      "start": {
+        "level": 0,
+        "x": 46,
+        "y": 34
+      }
+    }
+  ]
+}

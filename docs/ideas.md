@@ -99,7 +99,7 @@ A charge destroys only the target of a `destroy` objective. A vehicle cannot be 
 | The van in Lyon | `lyon-van` | 1943 | 3 | 9 | looks | built |
 | The twentieth convoy | `twentieth-convoy` | 1943 | 4 | 16 | looks | built |
 | The breach at Amiens | `amiens-breach` | 1943 | 4 | 20 | looks, wall breach | open |
-| Under the arsenal | `warsaw-arsenal` | 1943 | 4 | 14 | looks | open |
+| Under the arsenal | `warsaw-arsenal` | 1943 | 4 | 14 | looks | built |
 | The camp past the paddies | `rice-field-camp` | 1943 | 5 | 22 | looks | open |
 | The ambassador's guests | `ambassador-guests` | Cold War | 3 | 15 | looks, items | open |
 | The tunnel on Bernauer Strasse | `bernauer-tunnel` | Cold War | 4 | 18 | looks | open |
@@ -237,7 +237,8 @@ Belgium, April 1943. A red lamp stops a deportation train; open three wagons and
 - **Guards.** 4 at the van, 1 officer, 4 in the street, 2 at the tram, 3 at a far post, a jeep with a passenger looking back. 1 alarm, 4 reinforcements.
 - **Objectives.** The five to the courtyard; optional: the interrogation file.
 - **Team and way.** Infiltrator, spy, sapper, marksman. Approach in the crowd, cut the courtyard fence, leave in the jeep's blind time.
-- **To check early.** Whether guards recognise a ward in a crowd.
+- **Crowd.** Passers-by hide the wards as they hide the team ([crowds.md](crowds.md)), a second crowd passing by the van.
+- **As built.** The `resistant` look and the `tram` stand in; the file lies by the van. The won game uses the sapper and the infiltrator only: the spy takes the file and the marksman does nothing. Simulated player: 3 of 4 steady games, 1 of 6 sloppy ones. The evolved version has no marksman; the simulated player does not win it, its recorded game was played by hand.
 - **History.** *Operation Arsenal* / *Opération Arsenal*, 26 March 1943; *Jan Bytnar*, the friend they came for. Context: a scout's notebook.
 
 ### The camp past the paddies

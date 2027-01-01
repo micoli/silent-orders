@@ -5,7 +5,7 @@ import type { Spot } from '../mission/schema'
 import { findPath, groundNear, isInWater, nearestFree } from '../space/path'
 import { canSee } from '../space/sight'
 import { advance, approach, bodyAt, halt, inAirlock, near, sendTo, spotOf } from './body'
-import { isBlended } from './crowd'
+import { isBlended, isWardBlended } from './crowd'
 import { type Guard, guardEye, TOUCHING, zoneOf } from './guard'
 import {
   ALARM_REACH,
@@ -115,7 +115,11 @@ export const hear = (world: World, guard: Guard, at: Spot): void => {
 // Someone upright right beside a guard is heard, wherever the guard looks. A last leap to act is too quick for that.
 export const hearSteps = (world: World, who: Specialist | Ward): void => {
   if (!who.moving || who.running || isLow(who) || who.rose || who.climbed) return
-  if ('kind' in who && ((who.uniform && !isGivenAway(world, who)) || isBlended(world.mission, who, world.time))) return
+  const isQuiet =
+    'kind' in who
+      ? (who.uniform && !isGivenAway(world, who)) || isBlended(world.mission, who, world.time)
+      : isWardBlended(world.mission, who, world.time)
+  if (isQuiet) return
   const heard = world.guards.filter(
     (guard) =>
       guard.condition === 'up' &&
@@ -141,7 +145,8 @@ const isGivenAway = (world: World, who: Specialist): boolean => {
   return world.mission.restricted.some(({ level, points }) => level === who.level && insidePolygon(points, who))
 }
 
-const isCloseOfficer = (guard: Guard, who: Specialist): boolean => guard.kind === 'officer' && distance(guard, who) <= OFFICER_EXPOSES.reach
+const isCloseOfficer = (guard: Guard, who: Specialist | Ward): boolean =>
+  guard.kind === 'officer' && distance(guard, who) <= OFFICER_EXPOSES.reach
 
 // From 0 to 1, how close a guard is to seeing through the uniform or the cover of someone in front of them.
 export const doubtOf = (world: World, guard: Guard): number => {
@@ -164,6 +169,10 @@ const isFooled = (world: World, guard: Guard, who: Specialist, seconds: number):
   raise(world, guard, who)
   return false
 }
+
+// As for a specialist, but an officer close by knows a ward at once.
+const isLostInCrowd = (world: World, guard: Guard, ward: Ward): boolean =>
+  guard.state !== 'alert' && !isCloseOfficer(guard, ward) && isWardBlended(world.mission, ward, world.time)
 
 // How far a guard notices someone without looking at them.
 const feltFrom = (guard: Guard, who: Specialist | Ward): number =>
@@ -192,7 +201,7 @@ export const closestSeen = (world: World, guard: Guard, seconds: number) => {
   for (const target of world.wards) {
     if (!isExposed(world, target)) continue
     const zone = zoneOf(world.mission, guard, target, isLow(target), feltFrom(guard, target))
-    if (!zone || (zone === 'far' && isLow(target))) continue
+    if (!zone || (zone === 'far' && isLow(target)) || isLostInCrowd(world, guard, target)) continue
     const gap = distance(guard, target)
     if (!seen || gap < seen.gap) seen = { target, zone, gap }
   }

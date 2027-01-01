@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { missionProblems } from '../mission/check'
 import { planOf } from '../mission/mission.fixture'
 import { isBlended, isCovered, passersAt } from './crowd'
+import { hearSteps } from './guardMind'
 import { CROWD, FORGET_SECONDS, TICK_SECONDS } from './rules'
 import { World } from './world'
 import { at, run, sentry, worldOf } from './world.fixture'
@@ -168,5 +169,63 @@ describe('the check of crowds', () => {
     const many = missionProblems(planOf({ crowds: [1, 2].map(() => ({ route, members: 16, gap: 0.5 })) }))
     expect(many).toContain('32 passers-by, for at most 30')
     expect(problems(route, { crowds: [{ route, members: 20, gap: 1 }] })).toContain('Crowd 1 is too long for its route')
+  })
+})
+
+const name = { fr: 'Otages', en: 'Hostages' }
+
+// A ward in charge stands among passers-by, in front of a guard who looks down at them.
+const led = (guard = sentry(14, 8, 90), members = 4) => {
+  const world = worldOf({
+    guards: [guard],
+    crowds: [standing(14.5, 11, members, 0.8)],
+    wards: [{ name, look: 'captive', members: [at(14, 12)] }],
+    objectives: [{ kind: 'escort', name, group: 0, level: 0, shape: { x: 2, y: 18, width: 4, height: 4 } }],
+  })
+  world.escorts[0]!.taken = true
+  return { world, ward: world.wards[0]!, guard: world.guards[0]! }
+}
+
+describe('wards among passers-by', () => {
+  it('are left unnoticed', () => {
+    const { world, guard } = led()
+    run(world, 2)
+    expect(guard.detection).toBe(0)
+  })
+
+  it('are noticed among two of them only', () => {
+    const { world, guard } = led(undefined, 2)
+    run(world, 2)
+    expect(guard.detection).toBeGreaterThan(0)
+  })
+
+  it.each([
+    ['running', { running: true }],
+    ['crawling', { crawling: true }],
+  ])('are given away when %s', (_, posture) => {
+    const { world, ward, guard } = led(sentry(14, 10, 90))
+    Object.assign(ward, posture)
+    run(world, 0.6)
+    expect(guard.detection).toBeGreaterThan(0)
+  })
+
+  it('do not hide from a guard in alert', () => {
+    const { world, guard } = led()
+    Object.assign(guard, { state: 'alert', unseen: 0 })
+    run(world, 0.6)
+    expect(guard.detection).toBeGreaterThan(0)
+  })
+
+  it('are seen through by an officer close by', () => {
+    const { world, guard } = led(sentry(14, 9, 90, 'officer'))
+    run(world, 0.6)
+    expect(guard.detection).toBeGreaterThan(0)
+  })
+
+  it('are not heard walking', () => {
+    const { world, ward } = led(sentry(14, 10.5, 270))
+    ward.moving = true
+    hearSteps(world, ward)
+    expect(world.noises).toEqual([])
   })
 })

@@ -143,6 +143,7 @@ What the first missions of the era taught:
 ```
 
 - `look` is `ambassador`, `banker` or `captive`. `minimum` on the objective lets some of a group be lost.
+- Passers-by hide wards as they hide specialists, except from an officer nearby: a crowd can cover a way out.
 - `"scatter": true` on an escort objective: once safe, the wards run off the nearest edge of the map and are seen no more.
 - `"passing": true` on an escort objective: a stop on the way. It is done once the group stands in the zone, and they can be led on. Their last escort objective only keeps them safe once every required stop is done.
 - In a walkthrough, `{ "who": "spy", "escort": 0 }` takes in charge the group of objective 0, and `{ "who": "spy", "wait": true }` leaves whoever follows where they are. A `go` step ends once the wards have caught up.

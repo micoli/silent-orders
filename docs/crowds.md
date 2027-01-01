@@ -30,6 +30,13 @@ The crowd gives no access anywhere. Restricted zones stay the business of the sp
 
 Passers-by walk at 1.5, a specialist at 2.4, who would leave them at once. A blended specialist therefore **walks at the pace of the crowd**. A run order is obeyed at full speed and gives them away. Someone who wants to walk fast leaves the crowd by running, or waits to be alone.
 
+### Wards
+
+Wards blend in as specialists do, among at least 3 passers-by, while upright, not running and outside restricted zones. The same guards, cameras and drones miss them, and their steps are not heard. Two differences:
+
+- A ward has no gauge of exposure: an **officer** within 4 cells notices them at once.
+- A ward walking among passers-by keeps their own pace. Their escort, once blended, walks at the pace of the crowd.
+
 ## Passers-by
 
 - A crowd follows a closed route, with stops. It walks straight from stop to stop, as a vehicle drives, on one level. Its members follow the first one, `gap` cells apart along the route, a quarter of a cell to each side, and all stop when the first one does.

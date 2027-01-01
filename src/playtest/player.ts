@@ -669,7 +669,7 @@ class Player {
     const lasts = (spot: Spot, look: Look) => this.forecast.safeAt(spot, look).some(({ from, to }) => time >= from && time + seconds <= to)
     return (
       lasts(who, { ...lookOf(who), crawling: crawling || who.wet }) &&
-      this.ledBy(who.kind).every((ward) => lasts(ward, { crawling, uniform: null, bare: true }))
+      this.ledBy(who.kind).every((ward) => lasts(ward, { crawling, uniform: null }))
     )
   }
 

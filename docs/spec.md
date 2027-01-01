@@ -100,7 +100,7 @@ People to bring somewhere: an ambassador, a banker, hostages ([ADR 0017](adr/001
 
 - A specialist takes a group in charge by tapping one of its members, after untying it if need be (1 s, or 3 s to untie). "Wait here" (`,`) leaves it where it is. Both can be steps of a plan.
 - The group follows its escort in file, never splits, takes on the posture of walking, running or crawling, and uses stairs and ladders. It does not swim and does nothing else: where it cannot follow, it waits. The escort keeps every ability.
-- Guards recognise wards once they are taken in charge, as they do specialists, and shoot them only when no specialist is in sight.
+- Guards recognise wards once they are taken in charge, as they do specialists, and shoot them only when no specialist is in sight. Passers-by hide them too ([crowds.md](crowds.md)).
 - The `escort` objective names a group, a zone and how many must reach it (all by default). A ward is safe once in the zone. A dead ward stays dead: the mission is lost only when a required escort objective can no longer be met.
 - A group speaks with one voice: taken in charge, told to wait, seen, hurt, safe.
 - Wards cannot wear a uniform, and there is none where the air runs out.

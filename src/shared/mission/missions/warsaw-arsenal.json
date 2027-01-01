@@ -28,7 +28,7 @@
       "note": { "fr": "L’éclaireur que ses camarades sont venus chercher ce jour-là.", "en": "The scout his friends came for that day." }
     }
   ],
-  "par": 600,
+  "par": 420,
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 48, "y": 34 } },
     { "specialist": "spy", "start": { "level": 0, "x": 48, "y": 36 } },
@@ -217,6 +217,16 @@
       ],
       "members": 10,
       "gap": 1.2
+    },
+    {
+      "route": [
+        { "level": 0, "x": 14, "y": 19.5, "wait": 0 },
+        { "level": 0, "x": 40, "y": 19.5, "wait": 0 },
+        { "level": 0, "x": 40, "y": 20.5, "wait": 0 },
+        { "level": 0, "x": 14, "y": 20.5, "wait": 0 }
+      ],
+      "members": 20,
+      "gap": 2.6
     }
   ],
   "objectives": [

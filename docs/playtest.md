@@ -165,6 +165,7 @@ What the simulated player of [ADR 0010](adr/0010-missions-are-proved-by-a-simula
 | The crates of the abbey | 1943 | 11 | 5 | 2/4 | 2/6 | 5:05 | 20.5 |
 | The land of a thousand bunkers | cold-war | 14 | 4 | 3/4 | 2/6 | 4:33 | 14.5 |
 | The burnt man | cold-war | 19 | 6 | 4/4 | 5/6 | 4:56 | 16.0 |
+| Under the arsenal | 1943 | 14 | 3 | 3/4 | 1/6 | 4:08 | 17.7 |
 | The Vainikkala train | cold-war | 16 | 5 | 4/4 | 2/6 | 4:28 | 24.2 |
 | The reactor | cold-war | 14 | 4 | 3/4 | 3/6 | 5:25 | 17.5 |
 | Pontoon D | 2020s | 17 | 4 | 3/4 | 0/6 | 2:35 | 20.1 |

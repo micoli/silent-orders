@@ -1,0 +1,64 @@
+[
+  {
+    "who": "sapper",
+    "cut": [9.5, 27]
+  },
+  {
+    "who": "sapper",
+    "go": [5, 35]
+  },
+  {
+    "who": "spy",
+    "go": [26, 27]
+  },
+  {
+    "who": "infiltrator",
+    "knife": 0
+  },
+  {
+    "who": "spy",
+    "uniform": 0
+  },
+  {
+    "who": "infiltrator",
+    "hide": 0,
+    "at": [22, 5]
+  },
+  {
+    "who": "infiltrator",
+    "knife": 2
+  },
+  {
+    "who": "infiltrator",
+    "hide": 2,
+    "at": [32, 5]
+  },
+  {
+    "who": "spy",
+    "take": 1
+  },
+  {
+    "who": "infiltrator",
+    "escort": 0
+  },
+  {
+    "who": "infiltrator",
+    "go": [8, 34]
+  },
+  {
+    "who": "spy",
+    "take": 3
+  },
+  {
+    "who": "infiltrator",
+    "take": 4
+  },
+  {
+    "who": "infiltrator",
+    "go": [19, 35]
+  },
+  {
+    "who": "spy",
+    "go": [20, 35]
+  }
+]

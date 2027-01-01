@@ -317,7 +317,7 @@ export const planWalk = (
   const stayOf = (state: State): number => {
     if (!followers.length) return state.safe.to
     const ends = behind(state).map((spot) => {
-      const look = { crawling: state.crawling, uniform: null, bare: true }
+      const look = { crawling: state.crawling, uniform: null }
       return forecast.safeAt(spot, look).find(({ from, to }) => state.time >= from && state.time <= to)?.to ?? state.time
     })
     return Math.max(state.time, Math.min(state.safe.to, ...ends))

@@ -140,7 +140,7 @@ The team leaving the map through its exit zone, which ends a mission.
 _Avoid_: Escape, exfiltration
 
 **Blended**:
-Said of a specialist whom the passers-by around hide from the guards.
+Said of a specialist or a ward whom the passers-by around hide from the guards.
 _Avoid_: Hidden, disguised
 
 **Restricted zone**:
