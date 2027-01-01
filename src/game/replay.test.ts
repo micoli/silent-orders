@@ -73,6 +73,19 @@ describe('replays', { timeout: REPLAY_MS }, () => {
     expect(await decodeReplay(data.slice(10))).toBeNull()
   })
 
+  it('skips back and forth to the same game', () => {
+    const [path, clicks] = SAMPLE[0]!
+    const mission = missionOf(path)
+    const { record, world } = playInTwoSittings(mission, clicks)
+    const driver = new ReplayDriver(mission, record!.entries, record!.ticks)
+    driver.seek(0.8)
+    driver.seek(0.3)
+    expect(driver.progress).toBeCloseTo(0.3, 2)
+    driver.seek(1)
+    expect(driver.over).toBe('won')
+    expect(driver.world.specialists).toEqual(world.specialists)
+  })
+
   it('tells when the game no longer goes as recorded', () => {
     const [path, clicks] = SAMPLE[0]!
     const mission = missionOf(path)

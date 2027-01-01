@@ -8,7 +8,7 @@ import { type Bodies, bodiesOf, type Driver } from './driver'
 
 // Does again what was done in a recorded game, at the same moments.
 export class ReplayDriver implements Driver {
-  readonly world: World
+  world: World
   before: Bodies
   readonly shared = false
   readonly replayed = true
@@ -44,17 +44,41 @@ export class ReplayDriver implements Driver {
     return false
   }
 
+  // How much of the recorded game has been watched, from 0 to 1.
+  get progress(): number {
+    return this.ends ? this.tick / this.ends : 0
+  }
+
+  // The world only goes forward: going back starts it over.
+  seek(progress: number): void {
+    const goal = Math.round(progress * (this.ends ?? 0))
+    if (goal < this.tick) {
+      this.world = new World(this.world.mission)
+      this.tick = 0
+      this.given = 0
+      this.ordered.clear()
+    }
+    while (this.tick < goal && !this.over) this.step()
+    this.before = bodiesOf(this.world)
+    this.owed = 0
+  }
+
   advance(seconds: number): number {
     this.owed += seconds
     while (this.owed >= TICK_SECONDS && !this.over) {
       this.giveDue()
       this.before = bodiesOf(this.world)
-      this.world.step(TICK_SECONDS)
-      this.tick++
+      this.step()
       this.owed -= TICK_SECONDS
     }
     if (this.over) this.owed = 0
     return this.over ? 1 : this.owed / TICK_SECONDS
+  }
+
+  private step(): void {
+    this.giveDue()
+    this.world.step(TICK_SECONDS)
+    this.tick++
   }
 
   private giveDue(): void {

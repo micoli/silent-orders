@@ -583,3 +583,33 @@
   border: 0;
   pointer-events: auto;
 }
+.playback {
+  display: flex;
+  flex-direction: column;
+}
+.progress {
+  appearance: none;
+  width: 100%;
+  height: 16px;
+  min-height: 0;
+  margin: -10px 0 0;
+  padding: 0;
+  border: 0;
+  background: linear-gradient(90deg, var(--amber) var(--done), var(--night) var(--done));
+  box-shadow: 0 0 0 2px var(--line);
+  cursor: pointer;
+  pointer-events: auto;
+}
+.progress::-webkit-slider-thumb {
+  appearance: none;
+  width: 8px;
+  height: 22px;
+  background: var(--paper);
+}
+.progress::-moz-range-thumb {
+  width: 8px;
+  height: 22px;
+  border: 0;
+  border-radius: 0;
+  background: var(--paper);
+}

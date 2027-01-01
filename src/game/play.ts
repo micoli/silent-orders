@@ -151,7 +151,7 @@ export interface PlayState {
   radio: { index: number; seconds: number }[]
   outcome: Outcome
   // How a recorded game is being watched.
-  replay: { pace: number; over: Driver['over'] } | null
+  replay: { pace: number; over: Driver['over']; progress: number } | null
   // What a lesson is showing.
   lesson: { step: LessonStep | null; number: number; count: number; reading: boolean; hurried: boolean; crawling: boolean } | null
   summary: { seconds: number; alerts: number; alarms: number; killed: number; stunned: number; saves: number; medals: Medal[] } | null
@@ -175,7 +175,7 @@ export class Play {
   // Set when the game is a lesson to be watched.
   private readonly guide: LessonDriver | null
   // Set when the game is a recorded one to be watched.
-  private readonly director: Director | null
+  private director: Director | null
   private intro: Intro | null = null
   // For those who asked for less motion.
   private still = false
@@ -251,6 +251,18 @@ export class Play {
 
   setPace(pace: number): void {
     this.pace = pace
+    this.refresh()
+  }
+
+  // Skips to a point of a recorded game, without the sounds of what is skipped.
+  seek(progress: number): void {
+    if (!this.driver.seek) return
+    this.driver.seek(progress)
+    this.director = new Director()
+    if (this.soundscape) {
+      this.soundscape.dispose()
+      this.soundscape = new Soundscape(this.mission)
+    }
     this.refresh()
   }
 
@@ -1148,7 +1160,10 @@ export class Play {
       objectives: world.mission.objectives.flatMap((_, index) => (world.isShown(index) ? [{ index, done: world.isDone(index) }] : [])),
       radio: announcedBy(world),
       outcome,
-      replay: this.driver.replayed ? { pace: this.pace, over: this.driver.over ?? null } : null,
+      replay: this.driver.replayed
+        ? // Rounded, so as not to redraw the controls on every step.
+          { pace: this.pace, over: this.driver.over ?? null, progress: Math.round((this.driver.progress ?? 0) * 500) / 500 }
+        : null,
       lesson: this.guide && this.describeLesson(this.guide),
       summary:
         outcome === 'playing'

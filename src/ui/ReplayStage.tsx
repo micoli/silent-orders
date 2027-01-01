@@ -20,7 +20,7 @@ interface Props {
 export const ReplayStage = ({ play, onAgain, onPlay, onQuit }: Props) => {
   const state = useSyncExternalStore(play.subscribe, play.getState)
   const { json } = play
-  const { pace, over } = state.replay!
+  const { pace, over, progress } = state.replay!
   useEscape(onQuit)
   useWakeLock()
   return (
@@ -37,7 +37,7 @@ export const ReplayStage = ({ play, onAgain, onPlay, onQuit }: Props) => {
             radio={state.radio}
             events={json.events}
           />
-          <ReplayControls play={play} paused={state.paused} pace={pace} onQuit={onQuit} />
+          <ReplayControls play={play} paused={state.paused} pace={pace} progress={progress} onQuit={onQuit} />
         </div>
         <LevelSwitch play={play} viewed={state.viewed} levels={state.levels} team={state.team} />
         <div className="hud-bottom">
