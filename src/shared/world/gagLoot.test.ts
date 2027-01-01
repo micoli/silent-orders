@@ -195,3 +195,15 @@ it('is understood in a save made before guards could be gagged and looted', () =
   expect(restored.specialists[0]!.loot).toEqual({ supply: 'bullets', count: 4 })
   expect(restored.finds).toEqual([])
 })
+
+describe('binding', () => {
+  it('ties up and gags a stunned guard with one order', () => {
+    const world = worldWith([['infiltrator', 2.2, 5], FAR])
+    world.guards[0]!.tied = false
+    expect(world.order('infiltrator', use('bind', TARGET))).toBe(true)
+    run(world, 4.5)
+    expect(world.guards[0]).toMatchObject({ tied: false, gagged: false })
+    run(world, 1)
+    expect(world.guards[0]).toMatchObject({ tied: true, gagged: true })
+  })
+})

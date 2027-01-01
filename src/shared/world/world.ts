@@ -795,6 +795,7 @@ export class World {
     switch (command.do) {
       case 'carry':
       case 'tie':
+      case 'bind':
       case 'uniform':
         return (!!guard && guard.condition !== 'up') || isPlanned(mayFell)
       case 'gag':

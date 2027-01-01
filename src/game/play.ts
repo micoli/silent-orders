@@ -48,7 +48,7 @@ const NOTICE_SECONDS = 2.5
 // Alone, time slows down while choosing a target.
 const AIM_PACE = 0.3
 // Shown only when there is someone or something to use them on.
-const OCCASIONAL: Ability[] = ['tie', 'gag', 'take', 'loot', 'heal', 'revive', 'drown', 'refill', 'escort']
+const OCCASIONAL: Ability[] = ['tie', 'gag', 'bind', 'take', 'loot', 'heal', 'revive', 'drown', 'refill', 'escort']
 
 // The pointer is not worked out at each frame, since it may look for a way.
 const POINTER_PERIOD = 0.1

@@ -1,6 +1,8 @@
 import type { Play, PlayState } from '../game/play'
 import { abilityName, texts } from '../i18n/texts'
+import type { Ability } from '../shared/world/commands'
 import { ActionButton } from './ActionButton'
+import { ActionStack } from './ActionStack'
 import { abilityIcon } from './iconPaths'
 import { ABILITY_KEYS, CRAWL_KEY, WAIT_KEY } from './keys'
 
@@ -33,18 +35,35 @@ export const ActionBar = ({ play, state }: { play: Play; state: PlayState }) => 
       {state.escorting && (
         <ActionButton icon="wait" label={texts.wait} shortcut={WAIT_KEY} on={false} disabled={unable} onUse={() => play.holdWards()} />
       )}
-      {state.abilities.map(({ ability, able, left }) => (
-        <ActionButton
-          key={ability}
-          icon={abilityIcon(ability, play.mission.era)}
-          label={abilityName(ability, play.mission.era)}
-          left={left}
-          shortcut={ABILITY_KEYS[ability]}
-          on={state.armed === ability}
-          disabled={unable || !able}
-          onUse={() => play.use(ability)}
-        />
-      ))}
+      {state.abilities
+        .filter(({ ability }) => ability !== 'bind')
+        .map(({ ability, able, left }) => {
+          const button = (each: Ability, onHold?: () => void) => (
+            <ActionButton
+              key={each}
+              icon={abilityIcon(each, play.mission.era)}
+              label={abilityName(each, play.mission.era)}
+              left={left}
+              shortcut={ABILITY_KEYS[each]}
+              on={state.armed === each}
+              disabled={unable || !able}
+              onUse={() => play.use(each)}
+              onHold={onHold}
+            />
+          )
+          if (ability !== 'tie' || !state.abilities.some((each) => each.ability === 'bind')) return button(ability)
+          return (
+            <ActionStack
+              key={ability}
+              label={abilityName('bind', play.mission.era)}
+              disabled={unable || !able}
+              pinned={state.armed === 'bind'}
+              extra={button('bind')}
+            >
+              {(reveal) => button(ability, reveal)}
+            </ActionStack>
+          )
+        })}
     </div>
   )
 }
