@@ -100,7 +100,7 @@ A charge destroys only the target of a `destroy` objective. A vehicle cannot be 
 | The twentieth convoy | `twentieth-convoy` | 1943 | 4 | 16 | looks | built |
 | The breach at Amiens | `amiens-breach` | 1943 | 4 | 18 + 2 | wall breach | built |
 | Under the arsenal | `warsaw-arsenal` | 1943 | 4 | 14 | looks | built |
-| The camp past the paddies | `rice-field-camp` | 1943 | 5 | 22 | looks | open |
+| The camp past the paddies | `rice-field-camp` | 1943 | 5 | 12 + 2 | looks | built |
 | The ambassador's guests | `ambassador-guests` | Cold War | 3 | 15 | looks, items | open |
 | The tunnel on Bernauer Strasse | `bernauer-tunnel` | Cold War | 4 | 18 | looks | open |
 | The mining town | `mining-town` | Cold War | 5 | 22 | looks, events | open |
@@ -242,7 +242,7 @@ Belgium, April 1943. A red lamp stops a deportation train; open three wagons and
 - **As built.** The `resistant` look and the `tram` stand in; the file lies by the van. The won game uses the sapper and the infiltrator only: the spy takes the file and the marksman does nothing. Simulated player: 3 of 4 steady games, 1 of 6 sloppy ones. The evolved version has no marksman; the simulated player does not win it, its recorded game was played by hand.
 - **History.** *Operation Arsenal* / *Opération Arsenal*, 26 March 1943; *Jan Bytnar*, the friend they came for. Context: a scout's notebook.
 
-### The camp past the paddies
+### The camp past the paddies (built)
 
 - **Story.** Luzon, January 1945, night. Bring the sick prisoners of a camp to ox carts at the river.
 - **Map**, 80 × 56. Paddies and dikes, a road with a ditch, bamboo camp north-east with three barracks, a hospital hut, four watchtowers and wire.
@@ -251,6 +251,7 @@ Belgium, April 1943. A red lamp stops a deportation train; open three wagons and
 - **Objectives.** Each group to the carts; optional: destroy the radio mast.
 - **Team and way.** Infiltrator, marksman, sapper, spy, technician. Two gaps in the wire, two tower sentries shot, three escorts along the dike.
 - **Risk.** The longest walk: minutes a game to prove. Shrink the approach first.
+- **As built.** 60 × 44, the carts west of the camp instead of a long walk. The marksman shoots the two western tower sentries, the sapper cuts the wire, the technician opens the three barracks, the groups cross one at a time. No hospital hut: the third group is in a barrack. Half-track parked, 3 reinforcements. The evolved version has neither spy nor marksman: two sentries inside the camp, a list to take once inside, and the carts move north after the sick bay.
 - **History.** *Raid at Cabanatuan* / *Raid de Cabanatuan*, 30 January 1945. Context: a letter on the back of a ration label.
 
 ### The ambassador's guests

@@ -24,7 +24,7 @@
       }
     }
   ],
-  "par": 600,
+  "par": 360,
   "team": [
     { "specialist": "infiltrator", "start": { "level": 0, "x": 3, "y": 3 } },
     { "specialist": "marksman", "start": { "level": 0, "x": 5, "y": 3 } },

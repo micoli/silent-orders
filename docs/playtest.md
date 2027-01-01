@@ -132,6 +132,7 @@ What the simulated player of [ADR 0010](adr/0010-missions-are-proved-by-a-simula
 | The coastal battery | 1943 | 9 | 4 | 4/4 | 4/6 | 4:29 | 16.5 |
 | The container port | 2020s | 10 | 3 | 4/4 | 4/6 | 3:39 | 21.4 |
 | The collector’s villa | 2020s | 6 | 3 | 4/4 | 5/6 | 2:11 | 21.5 |
+| The camp past the paddies | 1943 | 15 | 5 | 4/4 | 6/6 | 3:37 | 9.1 |
 | The Saint-Nazaire lock | 1943 | 13 | 4 | 4/4 | 4/6 | 3:25 | 13.2 |
 | The water treatment plant | 2020s | 7 | 3 | 2/4 | 2/6 | 3:47 | 21.5 |
 | The Leros wireless | 1943 | 12 | 4 | 4/4 | 4/6 | 4:04 | 23.4 |

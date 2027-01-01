@@ -1,8 +1,8 @@
 {
   "base": "rice-field-camp",
   "briefing": {
-    "fr": "Luçon, janvier 1945. Dix-huit prisonniers malades sont derrière les barbelés, et l’espionne n’a pas pu venir. Menez-les aux chars à bœufs. La porte sud est gardée. Restez à l’écoute.",
-    "en": "Luzon, January 1945. Eighteen sick prisoners are behind the wire, and the spy could not come. Walk them to the ox carts. The south gate is guarded. Stay by the radio."
+    "fr": "Luçon, janvier 1945. Dix-huit prisonniers malades sont derrière les barbelés, sans espionne ni tireur cette nuit. Passez entre les miradors et menez-les aux chars à bœufs. La porte sud est gardée. Restez à l’écoute.",
+    "en": "Luzon, January 1945. Eighteen sick prisoners are behind the wire, and tonight there is no spy and no marksman. Slip between the watchtowers and walk them to the ox carts. The south gate is guarded. Stay by the radio."
   },
   "par": 900,
   "team": [
@@ -11,14 +11,6 @@
       "start": {
         "level": 0,
         "x": 3,
-        "y": 3
-      }
-    },
-    {
-      "specialist": "marksman",
-      "start": {
-        "level": 0,
-        "x": 5,
         "y": 3
       }
     },
@@ -49,6 +41,18 @@
           "y": 13,
           "wait": 0,
           "facing": 0
+        }
+      ]
+    },
+    {
+      "kind": "sentry",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 41.5,
+          "y": 21,
+          "wait": 0,
+          "facing": 90
         }
       ]
     }
@@ -109,8 +113,8 @@
           "count": 3,
           "focus": {
             "level": 0,
-            "x": 20,
-            "y": 26
+            "x": 50,
+            "y": 41
           }
         },
         {
