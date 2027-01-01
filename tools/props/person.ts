@@ -1,12 +1,17 @@
+import { type Hairdo, hairOf } from './hair.ts'
+import { face, jawOf, type Look, moustache, skinOf } from './head.ts'
 import { box, type Color, jointed, oval, shift, spread } from './kit.ts'
 import type { Part, Vec3 } from './mesh.ts'
 import { limb, loft, type Ring } from './organic.ts'
+import { cloth, trunk } from './trunk.ts'
 
 export interface Outfit {
   coat: Color
   trousers: Color
   skin?: Color
   hair?: Color
+  hairdo?: Hairdo
+  look?: Look
   hands?: Color
   boots?: Color
   kneePads?: Color
@@ -37,143 +42,39 @@ const SIDES = [
   [1, 'left'],
 ] as const
 
-const longHair = (hair: Color) => [
-  loft(
-    [
-      [1.34, 0.07, 0.03, 0, 0.09],
-      [1.4, 0.125, 0.065, 0, 0.07],
-      [1.52, 0.13, 0.085, 0, 0.055],
-      [1.63, 0.115, 0.08, 0, 0.04],
-    ],
-    hair,
-  ),
-  ...spread([-1, 1], (side) =>
-    loft(
-      [
-        [1.4, 0.014, 0.03, side * 0.11, -0.02],
-        [1.47, 0.028, 0.058, side * 0.118, -0.02],
-        [1.6, 0.022, 0.05, side * 0.11, -0.015],
-      ],
-      hair,
-      8,
+const headOf = ({ skin = 'skin', hair, hairdo, hat, moustache: hasMoustache, woman = false, look = {} }: Outfit) => {
+  const surface = skinOf(jawOf(look, woman))
+  const locks = hair ?? 'hair'
+  return [
+    ...face(surface, skin, locks, woman, look),
+    ...spread([-1, 1], (side) =>
+      loft(
+        [
+          [1.53, 0.008, 0.013, side * 0.103, 0.004],
+          [1.552, 0.015, 0.024, side * 0.107, 0.01],
+          [1.582, 0.018, 0.029, side * 0.111, 0.016],
+          [1.598, 0.009, 0.018, side * 0.108, 0.018],
+        ],
+        skin,
+        6,
+      ),
     ),
-  ),
-]
+    ...(hasMoustache ? [moustache(surface, locks)] : []),
+    ...(hair ? hairOf(surface, hair, hairdo ?? (woman ? 'long' : 'short')) : []),
+    ...shift(hat, 0, 0, 0.05),
+  ]
+}
 
-const headOf = ({ skin = 'skin', hair, hat, moustache, woman }: Outfit) => [
+const trunkOf = ({ coat, skin = 'skin', gear = [], woman = false }: Outfit) => [
+  ...trunk(coat, woman),
   loft(
     [
-      [1.455, 0.03, 0.035, 0, -0.06],
-      [1.475, 0.064, 0.076, 0, -0.035],
-      [1.51, woman ? 0.088 : 0.098, 0.104, 0, -0.012],
-      [1.55, 0.108, 0.118],
-      [1.595, 0.11, 0.122],
-      [1.645, 0.1, 0.114, 0, 0.004],
-      [1.682, 0.07, 0.082, 0, 0.006],
-      [1.7, 0.025, 0.03, 0, 0.006],
+      [1.39, 0.078, 0.074],
+      [1.43, woman ? 0.054 : 0.066, 0.064],
+      [1.5, woman ? 0.05 : 0.064, 0.06],
     ],
-    skin,
-    12,
-  ),
-  box(0, -0.127, 1.53, 0.03, 0.04, 0.055, skin, [0.6, 0.4]),
-  ...spread([-0.044, 0.044], (x) => [
-    box(x, -0.114, 1.57, 0.024, 0.016, 0.022, 'black'),
-    box(x, -0.114, 1.601, 0.045, 0.018, 0.012, hair ?? 'wood_dark'),
-  ]),
-  ...spread([-1, 1], (side) =>
-    loft(
-      [
-        [1.525, 0.008, 0.012, side * 0.112, 0.012],
-        [1.548, 0.018, 0.028, side * 0.114, 0.014],
-        [1.584, 0.01, 0.018, side * 0.113, 0.016],
-      ],
-      skin,
-      6,
-    ),
-  ),
-  ...(moustache ? [box(0, -0.122, 1.503, 0.09, 0.025, 0.02, 'wood_dark')] : [box(0, -0.114, 1.497, 0.045, 0.012, 0.01, 'wood_dark')]),
-  ...(hair
-    ? [
-        loft(
-          [
-            [1.49, 0.075, 0.05, 0, 0.065],
-            [1.56, 0.118, 0.095, 0, 0.032],
-            [1.63, 0.117, 0.122, 0, 0.014],
-            [1.68, 0.09, 0.1, 0, 0.01],
-            [1.712, 0.035, 0.04, 0, 0.008],
-          ],
-          hair,
-          12,
-        ),
-      ]
-    : []),
-  ...(woman ? [box(0, -0.116, 1.492, 0.05, 0.016, 0.016, 'red')] : []),
-  ...(woman && hair ? longHair(hair) : []),
-  ...shift(hat, 0, 0, 0.05),
-]
-
-const womanTrunk = (coat: Color) => [
-  loft(
-    [
-      [0.84, 0.14, 0.1],
-      [0.89, 0.172, 0.122],
-      [0.98, 0.138, 0.104],
-      [1.05, 0.122, 0.096],
-      [1.14, 0.15, 0.115, 0, -0.008],
-      [1.21, 0.172, 0.14, 0, -0.022],
-      [1.28, 0.17, 0.132, 0, -0.014],
-      [1.35, 0.19, 0.108],
-      [1.395, 0.17, 0.088],
-      [1.43, 0.085, 0.066],
-    ],
-    coat,
-    14,
-  ),
-  oval(0, 0, 0.955, 0.155, 0.117, 0.045, 'black'),
-  box(0, -0.117, 0.956, 0.045, 0.018, 0.042, 'gold'),
-]
-
-const manTrunk = (coat: Color) => [
-  loft(
-    [
-      [0.83, 0.142, 0.102],
-      [0.89, 0.168, 0.126],
-      [0.99, 0.147, 0.112],
-      [1.07, 0.152, 0.114],
-      [1.17, 0.182, 0.132, 0, -0.004],
-      [1.27, 0.202, 0.145, 0, -0.008],
-      [1.35, 0.218, 0.13],
-      [1.4, 0.19, 0.104],
-      [1.435, 0.09, 0.078],
-    ],
-    coat,
-    14,
-  ),
-  oval(0, 0, 0.885, 0.173, 0.13, 0.05, 'black', 0.98, 14),
-  box(0, -0.132, 0.888, 0.05, 0.018, 0.045, 'gold'),
-]
-
-const trunkOf = ({ coat, skin = 'skin', gear = [], woman }: Outfit) => [
-  ...(woman ? womanTrunk(coat) : manTrunk(coat)),
-  // The top of the shoulders, which slopes down into each arm.
-  ...spread([-1, 1], (side) =>
-    limb(
-      [
-        [side * 0.08, 0, SHOULDER - 0.01, woman ? 0.06 : 0.072],
-        [side * 0.16, 0, SHOULDER - 0.004, woman ? 0.05 : 0.062],
-        [side * 0.222, 0, SHOULDER - 0.012, woman ? 0.038 : 0.046],
-      ],
-      coat,
-      10,
-    ),
-  ),
-  loft(
-    [
-      [1.39, 0.07, 0.07],
-      [1.43, 0.056, 0.06],
-      [1.49, 0.053, 0.058, 0, -0.006],
-    ],
-    skin,
+    // In the shadow of the chin, which draws the jaw.
+    skin === 'skin' ? 'skin_shade' : skin,
   ),
   ...gear,
 ]
@@ -192,7 +93,7 @@ const armOf = ({ coat, skin = 'skin', hands = skin, knife, rifle, woman }: Outfi
   const slim = woman ? 0.83 : 1
   const at = (z: number): Vec3 => [x, 0, z]
   const sleeve = (rings: readonly Ring[]) =>
-    loft(
+    cloth(
       rings.map(([z, rx, ry, out = 0, ahead = 0]): Ring => [z, rx * slim, ry * slim, x + side * out, ahead]),
       coat,
     )
@@ -201,18 +102,15 @@ const armOf = ({ coat, skin = 'skin', hands = skin, knife, rifle, woman }: Outfi
       `arm-${name}`,
       at(SHOULDER),
       [
-        // Deltoid, biceps and the narrowing above the elbow.
+        // Round around the pivot, which no turn of the arm can pull away from the trunk.
         sleeve([
-          [ELBOW - 0.025, 0.028, 0.03],
-          [ELBOW, 0.047, 0.05],
-          [ELBOW + 0.07, 0.049, 0.054],
-          [ELBOW + 0.15, 0.057, 0.063, 0, -0.004],
-          // Round around the pivot, which no turn of the arm can pull away from the trunk.
-          [SHOULDER - 0.04, 0.06, 0.066],
-          [SHOULDER, 0.061, 0.066],
-          [SHOULDER + 0.03, 0.052, 0.057],
-          [SHOULDER + 0.052, 0.033, 0.036],
-          [SHOULDER + 0.062, 0.01, 0.011],
+          [ELBOW - 0.02, 0.03, 0.032],
+          [ELBOW + 0.03, 0.048, 0.052],
+          [ELBOW + 0.15, 0.055, 0.062],
+          [SHOULDER - 0.045, 0.06, 0.068],
+          [SHOULDER + 0.004, 0.057, 0.065],
+          [SHOULDER + 0.034, 0.041, 0.048, -0.006],
+          [SHOULDER + 0.05, 0.016, 0.02, -0.014],
         ]),
       ],
       'torso',
@@ -222,12 +120,13 @@ const armOf = ({ coat, skin = 'skin', hands = skin, knife, rifle, woman }: Outfi
       at(ELBOW),
       [
         sleeve([
-          [WRIST - 0.012, 0.036, 0.041],
-          [WRIST + 0.04, 0.035, 0.04],
-          [ELBOW - 0.1, 0.05, 0.056],
-          [ELBOW - 0.04, 0.052, 0.056],
-          [ELBOW + 0.01, 0.045, 0.049],
-          [ELBOW + 0.035, 0.025, 0.027],
+          // The cuff, wider than the sleeve it ends.
+          [WRIST, 0.042, 0.047],
+          [WRIST + 0.042, 0.043, 0.048],
+          [WRIST + 0.044, 0.035, 0.04],
+          [ELBOW - 0.07, 0.048, 0.054],
+          [ELBOW + 0.01, 0.047, 0.051],
+          [ELBOW + 0.035, 0.026, 0.028],
         ]),
         loft(
           [
@@ -263,6 +162,7 @@ const legOf = ({ coat, trousers, boots = 'black', kneePads, long, woman }: Outfi
     loft(
       rings.map(([z, rx, ry, , ahead = 0]): Ring => [z, rx * slim, ry * slim, x, ahead]),
       color,
+      8,
     )
   return [
     ...jointed(`leg-${name}`, at(HIP), [

@@ -1,6 +1,8 @@
-import { cap, ushanka } from '../gear.ts'
+import { cap, headscarf, neckline, openCollar, ushanka } from '../gear.ts'
+import { buttons, chestPockets } from '../harness.ts'
 import { box, type Color, cyl, oval } from '../kit.ts'
 import { person } from '../person.ts'
+import { womanChest } from '../trunk.ts'
 
 // People of the street: no weapon, and warmer colours than any uniform.
 const coat = (color: Color, trousers: Color, hat: Color) => () =>
@@ -10,6 +12,7 @@ const coat = (color: Color, trousers: Color, hat: Color) => () =>
     hair: 'wood_dark',
     hat: [cyl(0, 0, 1.59, 0.17, 0.025, hat, 12), oval(0, 0, 1.61, 0.125, 0.135, 0.1, hat, 0.6)],
     long: true,
+    gear: [neckline('cream'), ...openCollar(color), ...buttons('black')],
   })
 
 const dress = (color: Color, scarf: Color) => () =>
@@ -19,12 +22,19 @@ const dress = (color: Color, scarf: Color) => () =>
     hair: 'copper',
     woman: true,
     long: true,
-    hat: [oval(0, 0.012, 1.56, 0.14, 0.15, 0.13, scarf, 0.55)],
-    gear: [box(-0.27, 0, 0.6, 0.09, 0.22, 0.2, 'sand')],
+    hat: [headscarf(scarf)],
+    gear: [neckline('skin_shade'), ...openCollar(scarf), ...buttons(scarf, womanChest), box(-0.27, 0, 0.6, 0.09, 0.22, 0.2, 'sand')],
   })
 
 const worker = (color: Color, hat: () => ReturnType<typeof cap>) => () =>
-  person({ coat: color, trousers: 'navy', hair: 'iron', hat: hat(), moustache: true })
+  person({
+    coat: color,
+    trousers: 'navy',
+    hair: 'iron',
+    hat: hat(),
+    moustache: true,
+    gear: [neckline('white'), ...openCollar(color), ...chestPockets(color)],
+  })
 
 export const passerCoat = coat('wood', 'wood_dark', 'wood_dark')
 export const passerDress = dress('cream', 'red')

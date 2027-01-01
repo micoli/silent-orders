@@ -1,9 +1,12 @@
+import { glasses, headband, headset } from '../gear.ts'
+import { buckledHarness, buttons, grenade, pliers, radio, strap, strappedKnife, vest, webbing } from '../harness.ts'
 import { box, cyl, oval, spread, tube } from '../kit.ts'
 import type { Part } from '../mesh.ts'
 import { limb, loft } from '../organic.ts'
 import { person } from '../person.ts'
 import { halo } from '../rings.ts'
 import { added, coilPistol, collar, type Row, railgun, redrawn, rim, shell, visor, worn } from '../suits.ts'
+import { womanChest } from '../trunk.ts'
 
 // The six wear light suits: a collar each, and a head open enough for the face to show.
 
@@ -36,6 +39,8 @@ export const infiltrator2350 = () =>
         coat: 'leaf_dark',
         trousers: 'black',
         hands: 'black',
+        hair: 'hair',
+        look: { mood: 'stern', warPaint: true },
         boots: 'iron',
         hat: worn([
           shell(snugHood, 'black'),
@@ -53,11 +58,10 @@ export const infiltrator2350 = () =>
           ...collar('black', 'leaf'),
           ...spread([-0.222, 0.222], (x) => [oval(x, 0, 1.392, 0.066, 0.078, 0.038, 'leaf', 0.55)]),
           box(0.19, 0, 0.82, 0.045, 0.08, 0.22, 'black'),
-          ...spread([-0.085, 0.085], (x) => box(x, -0.148, 1, 0.035, 0.02, 0.32, 'black')),
+          ...buckledHarness('black'),
           // What cuts radios.
-          box(0.07, -0.168, 1.13, 0.1, 0.045, 0.12, 'iron'),
-          cyl(0.1, -0.17, 1.25, 0.008, 0.13, 'steel', 5),
-          box(0.05, -0.195, 1.19, 0.026, 0.008, 0.026, 'alert'),
+          ...radio(45, 1.17, 'alert'),
+          ...strappedKnife(-45, 1.22, 'iron'),
           box(0, 0.175, 1.03, 0.16, 0.07, 0.24, 'black', [0.8, 0.8]),
         ],
         knife: true,
@@ -98,7 +102,8 @@ export const marksman2350 = () =>
       coat: 'olive',
       trousers: 'olive_dark',
       hands: 'black',
-      hair: 'wood',
+      hair: 'wood_dark',
+      look: { mood: 'stern', beard: 'full' },
       hat: worn([
         shell(sharpHood, 'olive_dark'),
         rim(sharpHood, 'sand'),
@@ -130,6 +135,8 @@ export const sapper2350 = () =>
       coat: 'orange',
       trousers: 'wood_dark',
       hands: 'black',
+      hair: 'hair',
+      look: { jaw: 1.14, mood: 'grin', beard: 'stubble' },
       hat: worn([
         shell(hardHat, 'yellow'),
         rim(hardHat, 'black', 0.02),
@@ -141,8 +148,9 @@ export const sapper2350 = () =>
       gear: [
         ...collar('black', 'yellow', 1.1),
         ...spread([-0.215, 0.215], (x) => [oval(x, 0, 1.385, 0.095, 0.11, 0.075, 'yellow', 0.65)]),
-        box(0, -0.13, 1.06, 0.27, 0.07, 0.24, 'black'),
-        box(0, -0.172, 1.2, 0.2, 0.014, 0.04, 'yellow'),
+        ...vest('black', 'yellow'),
+        ...pliers(-33, 1.22),
+        ...grenade(22, 1.22),
         box(0, 0.24, 0.86, 0.4, 0.2, 0.46, 'wood_dark'),
         // Charges strapped on top.
         ...spread([1.36, 1.46], (z, i) => [
@@ -185,14 +193,12 @@ export const diver2350 = () =>
       coat: 'navy',
       trousers: 'navy',
       hands: 'black',
+      hair: 'hair',
+      hairdo: 'wet',
+      look: { mood: 'stern', jaw: 1.05, beard: 'stubble', iris: 'blue' },
       hat: worn([shell(bowl, 'navy'), rim(bowl, 'yellow', 0.024)]),
       kneePads: 'yellow',
-      gear: [
-        ...collar('yellow', 'steel'),
-        ...thrusters(),
-        ...spread([-0.085, 0.085], (x) => box(x, -0.148, 1, 0.04, 0.02, 0.3, 'yellow')),
-        box(0, -0.162, 1.02, 0.1, 0.035, 0.07, 'screen'),
-      ],
+      gear: [...collar('yellow', 'steel'), ...thrusters(), ...buckledHarness('yellow'), ...radio(-20, 1.18)],
     }),
     'pistol',
     coilPistol,
@@ -204,7 +210,8 @@ export const spy2350 = () =>
       coat: 'wood_dark',
       trousers: 'black',
       hands: 'black',
-      hair: 'copper',
+      hair: 'hair',
+      hairdo: 'bob',
       woman: true,
       long: true,
       hat: worn([
@@ -227,20 +234,13 @@ export const spy2350 = () =>
         oval(0, 0, 0.98, 0.15, 0.115, 0.05, 'red'),
         // Light shoulders, for the dark of her coat not to be lost on the ground.
         ...spread([-0.212, 0.212], (x) => [oval(x, 0, 1.385, 0.07, 0.085, 0.045, 'cream', 0.5)]),
-        box(0.04, -0.15, 1.15, 0.035, 0.025, 0.22, 'red'),
+        ...buttons('red', womanChest),
         box(-0.17, 0.02, 0.86, 0.05, 0.1, 0.13, 'black'),
       ],
     }),
     'pistol',
     coilPistol,
   )
-
-const halfHelmet: Row[] = [
-  [1.6, 0.146, 0.156, 72],
-  [1.67, 0.14, 0.15, 55],
-  [1.73, 0.1, 0.11, 0],
-  [1.748, 0.02, 0.02, 0],
-]
 
 // Worn on the left forearm, where it is read and typed on.
 const tablet = () => [
@@ -256,20 +256,16 @@ export const technician2350 = () =>
         coat: 'blue',
         trousers: 'navy',
         hands: 'black',
-        hair: 'black',
-        hat: worn([
-          shell(halfHelmet, 'blue'),
-          rim(halfHelmet, 'white'),
-          // Goggles pushed up.
-          ...spread([-0.048, 0.048], (x) => [
-            box(x, -0.14, 1.668, 0.07, 0.03, 0.045, 'black'),
-            box(x, -0.158, 1.676, 0.048, 0.008, 0.028, 'glass'),
-          ]),
-          ...spread([-0.148, 0.148], (x) => box(x, 0.01, 1.51, 0.04, 0.08, 0.1, 'white')),
-          box(0.09, -0.13, 1.475, 0.1, 0.02, 0.018, 'white'),
-        ]),
+        hair: 'hair',
+        hairdo: 'spiky',
+        look: { mood: 'smile' },
+        hat: [...glasses(), ...headset('white'), headband('white')],
         gear: [
           ...collar('white', 'blue'),
+          ...webbing('white'),
+          strap([-70, 1.15], [70, 1.15], 'white', 0.036, 0.014),
+          ...radio(33, 1.19),
+          ...pliers(-45, 1.22),
           box(0, 0.21, 0.9, 0.32, 0.17, 0.42, 'white'),
           box(0, 0.3, 1.02, 0.16, 0.014, 0.2, 'blue'),
           // The aerial, which stands well above the head.

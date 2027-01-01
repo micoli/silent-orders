@@ -3,7 +3,7 @@ import type { Faction, GuardKind, MissionJson, SpecialistKind } from '../shared/
 import { Figure, modelOf } from './figure'
 import { loadModel } from './models'
 
-const SIZE = 192
+const SIZE = 256
 const faces = new Map<string, Promise<string>>()
 let studio: { renderer: THREE.WebGLRenderer; scene: THREE.Scene; camera: THREE.PerspectiveCamera } | null = null
 
@@ -15,10 +15,10 @@ const openStudio = () => {
   key.position.set(1.5, 2.6, 2)
   const rim = new THREE.DirectionalLight(0x7fb0ff, 2.4)
   rim.position.set(-2, 2.2, -1.5)
-  scene.add(key, rim, new THREE.HemisphereLight(0xbfd0e0, 0x3a3a30, 0.9))
-  const camera = new THREE.PerspectiveCamera(24, 1, 0.1, 10)
-  camera.position.set(0.55, 1.6, 1.75)
-  camera.lookAt(0, 1.5, 0)
+  scene.add(key, rim, new THREE.HemisphereLight(0xbfd0e0, 0x6a6050, 1.3))
+  const camera = new THREE.PerspectiveCamera(22, 1, 0.1, 10)
+  camera.position.set(0.45, 1.6, 1.8)
+  camera.lookAt(0, 1.465, 0)
   return { renderer, scene, camera }
 }
 
