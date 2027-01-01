@@ -1,7 +1,7 @@
 import { execFileSync } from 'node:child_process'
 import { existsSync, readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
-import { createServer } from 'vite'
+import { build } from 'vite'
 
 export const REPO = resolve(import.meta.dirname, '../..')
 export const MISSIONS = join(REPO, 'src/shared/mission/missions')
@@ -42,16 +42,30 @@ export const tidy = (files) => {
   if (files.length) execFileSync(join(REPO, 'node_modules/.bin/biome'), ['format', '--write', ...files], { cwd: REPO, stdio: 'ignore' })
 }
 
-// The game's own modules, which Vite resolves.
+const ENTRY = 'virtual:game'
+
+// One object holding everything the modules export, as the tools use them.
+const entryOf = (paths) => ({
+  name: 'game-entry',
+  resolveId: (id) => (id === ENTRY ? `\0${ENTRY}` : null),
+  load: (id) => {
+    if (id !== `\0${ENTRY}`) return null
+    const imports = paths.map((path, i) => `import * as m${i} from '${path}'`)
+    return [...imports, `export const game = Object.assign({}, ${paths.map((_, i) => `m${i}`)})`].join('\n')
+  },
+})
+
+// The game's own modules, bundled: a game is computed faster than through Vite's module loader.
 export const loadGame = async () => {
-  const server = await createServer({
+  const { output } = await build({
     root: REPO,
     configFile: false,
-    server: { middlewareMode: true, ws: false, watch: null },
-    appType: 'custom',
-    optimizeDeps: { noDiscovery: true },
+    publicDir: false,
     logLevel: 'error',
+    plugins: [entryOf([...MODULES, ...PLAYTEST].map((path) => join(REPO, path)))],
+    ssr: { noExternal: true },
+    build: { ssr: true, write: false, minify: false, rolldownOptions: { input: ENTRY } },
   })
-  const modules = await Promise.all([...MODULES, ...PLAYTEST].map((path) => server.ssrLoadModule(path)))
-  return { game: Object.assign({}, ...modules), close: () => server.close() }
+  const { game } = await import(`data:text/javascript;base64,${Buffer.from(output[0].code).toString('base64')}`)
+  return { game, close: () => {} }
 }

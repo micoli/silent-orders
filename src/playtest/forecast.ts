@@ -12,6 +12,15 @@ import type { Uniform } from '../shared/world/specialist'
 import { World } from '../shared/world/world'
 
 export const FRAME = 0.25
+const STRIDE = 9
+const OFFICER = 1
+const MACHINE = 2
+const ABOARD = 4
+
+interface Around {
+  poses: Pose[]
+  data: Float64Array
+}
 export const HORIZON = 120
 const TICKS = Math.round(FRAME / TICK_SECONDS)
 // What a careful player leaves between them and a cone.
@@ -95,7 +104,7 @@ export class Forecast {
   private readonly frames: Watcher[][] = []
   private readonly poses: Pose[]
   // The poses which reach into a square, filled when first asked.
-  private readonly areas = new Map<number, Pose[]>()
+  private readonly areas = new Map<number, Around>()
   private readonly start: number
   private readonly charges: number[]
   private readonly unlocked: number
@@ -257,18 +266,24 @@ export class Forecast {
     return shares
   }
 
-  // Those which can reach a spot, so that the others are not looked at each time.
-  private posesAround({ x, y }: Spot): Pose[] {
+  // Those which can reach a spot, so that the others are not looked at each time. Their numbers are laid flat.
+  private posesAround({ x, y }: Spot): Around {
     const [column, row] = [Math.floor(x / AREA), Math.floor(y / AREA)]
     const key = row * 1024 + column
     const known = this.areas.get(key)
     if (known) return known
-    const around = this.poses.filter(({ guard, cone }) => {
+    const poses = this.poses.filter(({ guard, cone }) => {
       const reach = Math.max(cone.near, cone.far, OFFICER_EXPOSES.reach) + SPARE.cells
       const dx = Math.max(column * AREA - guard.x, 0, guard.x - (column + 1) * AREA)
       const dy = Math.max(row * AREA - guard.y, 0, guard.y - (row + 1) * AREA)
       return dx * dx + dy * dy <= reach * reach
     })
+    const data = new Float64Array(poses.length * STRIDE)
+    poses.forEach(({ guard, ahead, cone }, i) => {
+      const flags = (guard.kind === 'officer' ? OFFICER : 0) | (guard.machine ? MACHINE : 0) | (guard.ride?.aboard ? ABOARD : 0)
+      data.set([guard.x, guard.y, guard.z, ahead.x, ahead.y, cone.near, cone.far, cone.cosine, flags], i * STRIDE)
+    })
+    const around = { poses, data }
     this.areas.set(key, around)
     return around
   }
@@ -277,17 +292,26 @@ export class Forecast {
   private forNoticing(spot: Spot & { z: number }, look: Look, found: (pose: Pose) => void, key?: number): void {
     const disguised = look.uniform !== null && (look.uniform === 'officer' || !this.isRestricted(spot))
     const chest = { x: spot.x, y: spot.y, z: spot.z + (look.crawling ? CHEST.crawling : CHEST.standing) }
-    for (const pose of this.posesAround(spot)) {
-      const { guard, ahead, cone, sight } = pose
-      if (disguised && guard.kind !== 'officer') continue
-      const reach = (disguised ? OFFICER_EXPOSES.reach : look.crawling ? cone.near : cone.far) + SPARE.cells
-      const [dx, dy] = [spot.x - guard.x, spot.y - guard.y]
+    const { crawling } = look
+    const { x: sx, y: sy, z: sz } = spot
+    const earshot = (NOISE.walk + SPARE.steps) ** 2
+    const { poses, data } = this.posesAround(spot)
+    for (let n = 0, at = 0; n < poses.length; n++, at += STRIDE) {
+      const flags = data[at + 8]!
+      if (disguised && !(flags & OFFICER)) continue
+      const reach = (disguised ? OFFICER_EXPOSES.reach : data[at + (crawling ? 5 : 6)]!) + SPARE.cells
+      const dx = sx - data[at]!
+      const dy = sy - data[at + 1]!
       const gap = dx * dx + dy * dy
-      const onFoot = !guard.machine && !guard.ride?.aboard
-      const inEarshot = onFoot && !look.crawling && !disguised && Math.abs(guard.z - spot.z) < 1 && gap <= (NOISE.walk + SPARE.steps) ** 2
-      const heard = inEarshot && carries(this.mission, spot, guard)
-      if (gap > reach * reach || ((guard.machine || gap > 1) && !heard && dx * ahead.x + dy * ahead.y < cone.cosine * Math.sqrt(gap)))
+      const inEarshot = !(flags & (MACHINE | ABOARD)) && !crawling && !disguised && Math.abs(data[at + 2]! - sz) < 1 && gap <= earshot
+      const heard = inEarshot && carries(this.mission, spot, poses[n]!.guard)
+      if (
+        gap > reach * reach ||
+        ((flags & MACHINE || gap > 1) && !heard && dx * data[at + 3]! + dy * data[at + 4]! < data[at + 7]! * Math.sqrt(gap))
+      )
         continue
+      const pose = poses[n]!
+      const { guard, sight } = pose
       let seen = key === undefined ? undefined : sight.get(key)
       if (seen === undefined) {
         const eye = guardEye(guard as unknown as Guard)
