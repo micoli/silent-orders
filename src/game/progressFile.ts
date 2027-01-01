@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { isKeptReplay } from './replay'
 import { isKeptTree } from './saves'
 
 const ROOT = 'silent-orders/'
@@ -6,8 +7,9 @@ const GAME = 'silent-orders'
 const FORMAT = 1
 const MEDALS = 'medals/'
 const SAVES = 'saves/'
+const REPLAYS = 'replays/'
 const SETTINGS = ['name', 'sound', 'text-size', 'rules-open', 'specialist-names']
-const FAMILIES = [MEDALS, SAVES, 'extra/']
+const FAMILIES = [MEDALS, SAVES, REPLAYS, 'extra/']
 
 // What the device keeps, by key without its root, as it is stored.
 export type Progress = Record<string, string>
@@ -17,7 +19,11 @@ const fileSchema = z.object({ game: z.literal(GAME), format: z.literal(FORMAT), 
 // The token is left out on purpose: whoever holds it can take the place of the player in a shared game.
 const travels = (key: string): boolean => SETTINGS.includes(key) || FAMILIES.some((family) => key.startsWith(family))
 
-const isUsable = (key: string, value: string): boolean => travels(key) && (!key.startsWith(SAVES) || isKeptTree(value))
+const isUsable = (key: string, value: string): boolean => {
+  if (!travels(key)) return false
+  if (key.startsWith(SAVES)) return isKeptTree(value)
+  return !key.startsWith(REPLAYS) || isKeptReplay(value)
+}
 
 const usableOnly = (progress: Progress): Progress =>
   Object.fromEntries(Object.entries(progress).filter(([key, value]) => isUsable(key, value)))

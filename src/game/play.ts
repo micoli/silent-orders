@@ -33,6 +33,7 @@ import { LocalDriver } from './localDriver'
 import { keepMedals } from './medalBox'
 import { heightsOf, type ShownStep } from './planMarks'
 import { PlanRoutes } from './planRoutes'
+import type { Replay } from './replay'
 import { kept, toggled } from './selection'
 import { type Scene, Stage } from './stage'
 
@@ -147,6 +148,8 @@ export interface PlayState {
   // What the radio announces, with the seconds left.
   radio: { index: number; seconds: number }[]
   outcome: Outcome
+  // How a recorded game is being watched.
+  replay: { pace: number; over: Driver['over'] } | null
   // What a lesson is showing.
   lesson: { step: LessonStep | null; number: number; count: number; reading: boolean; hurried: boolean; crawling: boolean } | null
   summary: { seconds: number; alerts: number; alarms: number; killed: number; stunned: number; saves: number; medals: Medal[] } | null
@@ -199,6 +202,7 @@ export class Play {
   private peeked: { at: Spot; until: number } | null = null
   private air: { at: number; goal: AirCost | null; peek: Scene['peek'] } = { at: -Infinity, goal: null, peek: null }
   private paused: boolean
+  private pace = 1
   private started: boolean
   private notice: { text: Notice; until: number } | null = null
   private clock = 0
@@ -231,6 +235,15 @@ export class Play {
 
   get world(): World {
     return this.driver.world
+  }
+
+  get record(): Replay | null {
+    return this.driver.record ?? null
+  }
+
+  setPace(pace: number): void {
+    this.pace = pace
+    this.refresh()
   }
 
   subscribe = (listener: () => void): (() => void) => {
@@ -414,6 +427,7 @@ export class Play {
   // The next step goes at the end of what a specialist has to do.
   extendPlan(index: number): void {
     this.select(index)
+    if (this.driver.replayed) return
     this.planning = true
     this.refresh()
   }
@@ -763,7 +777,7 @@ export class Play {
   }
 
   private get takesOrders(): boolean {
-    return !this.guide && !this.paused && this.world.outcome === 'playing' && !!this.stage
+    return !this.guide && !this.driver.replayed && !this.paused && this.world.outcome === 'playing' && !!this.stage
   }
 
   // The lead counts only to leave a group, or to be taken out of it.
@@ -922,7 +936,7 @@ export class Play {
     const slowed = this.armed !== null && !this.driver.shared && !this.guide
     // Alone, a plan is prepared at leisure.
     const still = this.paused || (this.planning && !this.driver.shared)
-    const t = this.driver.advance(still ? 0 : seconds * (slowed ? AIM_PACE : 1))
+    const t = this.driver.advance(still ? 0 : seconds * (slowed ? AIM_PACE : this.pace))
     if (this.guide && !this.paused) this.present(this.guide, stage, seconds)
     this.selection = kept(this.selection, (index) => this.isFit(index))
     if (this.current.level !== this.followed) this.follow()
@@ -1095,6 +1109,7 @@ export class Play {
       objectives: world.mission.objectives.flatMap((_, index) => (world.isShown(index) ? [{ index, done: world.isDone(index) }] : [])),
       radio: announcedBy(world),
       outcome,
+      replay: this.driver.replayed ? { pace: this.pace, over: this.driver.over ?? null } : null,
       lesson: this.guide && this.describeLesson(this.guide),
       summary:
         outcome === 'playing'

@@ -577,3 +577,9 @@
     animation: none;
   }
 }
+.paces {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  pointer-events: auto;
+}

@@ -17,6 +17,7 @@ describe('routes', () => {
       { screen: 'operations', era: '2020s', unfinished: undefined, mission: 'training-yard' },
       { screen: 'play', mission: 'training-yard' },
       { screen: 'lesson', mission: 'training-yard' },
+      { screen: 'replay', data: 'H4sIA-x_9' },
       { screen: 'room', code: 'ABCDE', era: undefined },
       { screen: 'room', code: 'ABCDE', era: '2020s' },
     ]

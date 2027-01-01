@@ -12,6 +12,7 @@ import { IntroOverlay } from './IntroOverlay'
 import { LeavePanel } from './LeavePanel'
 import { LevelSwitch } from './LevelSwitch'
 import { MissionFile } from './MissionFile'
+import { swap } from './navigation'
 import { ObjectiveList } from './ObjectiveList'
 import { OverlayButtons } from './OverlayButtons'
 import { orderReference } from './orderReference'
@@ -27,6 +28,7 @@ import { StageCanvas } from './StageCanvas'
 import { Status } from './Status'
 import { TeamBar } from './TeamBar'
 import { TextSizeButtons } from './TextSizeButtons'
+import { useReplayActions } from './useReplayActions'
 import { useShortcuts } from './useShortcuts'
 import { useTapAside } from './useTapAside'
 import { useWakeLock } from './useWakeLock'
@@ -90,6 +92,8 @@ export const MissionScreen = ({ play, onReplay, onQuit, onShow, players, extra, 
   useShortcuts(play, !browsing && !reading && !leaving && !restarting && !state.intro, escape)
   useTapAside(play, covered ? null : closePause)
   useWakeLock()
+  // Replaces the game, so that going back does not start it again.
+  const replayActions = useReplayActions(play.record, swap)
   return (
     <>
       <StageCanvas play={play} />
@@ -193,6 +197,7 @@ export const MissionScreen = ({ play, onReplay, onQuit, onShow, players, extra, 
           onReplay={askRestart}
           onBrowse={toSaves[0]?.onUse}
           onQuit={onQuit}
+          replayActions={replayActions}
         >
           {vote}
         </Debrief>

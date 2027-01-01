@@ -4,6 +4,7 @@ import { missionById } from '../shared/mission/missions'
 import { type MissionJson, missionSchema } from '../shared/mission/schema'
 import { Home } from './Home'
 import { close, leaveFor, open, swap, useRoute, welcome } from './navigation'
+import { ReplayScreen } from './ReplayScreen'
 import { Room } from './Room'
 import { SoloGame } from './SoloGame'
 import { useNewRelease } from './useNewRelease'
@@ -46,6 +47,16 @@ export const App = () => {
     const { code, era } = route
     const onEra = (next: MissionJson['era']) => swap({ screen: 'room', code, era: next })
     return room && <Room code={room.code} session={room.session} era={era} onEra={onEra} onLeave={leave} />
+  }
+  if (route.screen === 'replay') {
+    return (
+      <ReplayScreen
+        key={route.data}
+        data={route.data}
+        onPlay={(mission) => open({ screen: 'play', mission })}
+        onQuit={() => close({ screen: 'title' })}
+      />
+    )
   }
   if (route.screen === 'play' || route.screen === 'lesson') {
     const { mission } = route

@@ -1,3 +1,4 @@
+import type { Entry } from './journal'
 import type { World, WorldState } from './world'
 
 export const MAX_NAMED = 20
@@ -24,6 +25,8 @@ export interface SaveEntry {
 
 export interface Save extends SaveEntry {
   state: WorldState
+  // All that was done since the start, absent when not known.
+  journal?: Entry[]
 }
 
 // Plain data, never changed in place.
@@ -48,7 +51,7 @@ const saveOf = (tree: SaveTree, id: number | null) => tree.saves.find((save) => 
 const currentOf = (tree: SaveTree) => saveOf(tree, tree.current)
 
 export const outlineOf = ({ saves, current }: SaveTree): SaveOutline => ({
-  saves: saves.map(({ state: _, ...entry }) => entry),
+  saves: saves.map(({ state: _, journal: __, ...entry }) => entry),
   current,
 })
 
@@ -66,7 +69,7 @@ export const removeSave = (tree: SaveTree, id: number): SaveTree => {
   }
 }
 
-const append = (tree: SaveTree, world: World, named: boolean, at: number): SaveTree => {
+const append = (tree: SaveTree, world: World, named: boolean, at: number, journal: Entry[] | null): SaveTree => {
   const parent = currentOf(tree)
   const { played, done } = world
   const fresh = done.findIndex((flag, i) => flag && !parent?.state.done[i])
@@ -80,16 +83,24 @@ const append = (tree: SaveTree, world: World, named: boolean, at: number): SaveT
     done: count(done),
     at,
     state: world.save(),
+    ...(journal && { journal: [...journal] }),
   }
   return { saves: [...tree.saves, save], current: save.id, next: tree.next + 1 }
 }
 
 // Null when there is no room for one more.
-export const addNamed = (tree: SaveTree, world: World, at: number): SaveTree | null => (isFull(tree) ? null : append(tree, world, true, at))
+export const addNamed = (tree: SaveTree, world: World, at: number, journal: Entry[] | null = null): SaveTree | null =>
+  isFull(tree) ? null : append(tree, world, true, at, journal)
 
 // The oldest automatic save makes room, except `spared`.
-export const addAutomatic = (tree: SaveTree, world: World, at: number, spared: number | null = null): SaveTree => {
-  const added = append(tree, world, false, at)
+export const addAutomatic = (
+  tree: SaveTree,
+  world: World,
+  at: number,
+  spared: number | null = null,
+  journal: Entry[] | null = null,
+): SaveTree => {
+  const added = append(tree, world, false, at, journal)
   const automatic = added.saves.filter(({ named }) => !named)
   if (automatic.length <= MAX_AUTOMATIC) return added
   return removeSave(added, automatic.find(({ id }) => id !== spared)!.id)
@@ -127,10 +138,10 @@ export const lastNamed = ({ saves, current }: SaveOutline): number | null => {
 }
 
 // Goes on from a save. What was played since the last one is kept first.
-export const loadSave = (tree: SaveTree, world: World, id: number, at: number): SaveTree | null => {
+export const loadSave = (tree: SaveTree, world: World, id: number, at: number, journal: Entry[] | null = null): SaveTree | null => {
   const wanted = saveOf(tree, id)
   if (!wanted) return null
-  const kept = hasProgress(tree, world) ? addAutomatic(tree, world, at, id) : tree
+  const kept = hasProgress(tree, world) ? addAutomatic(tree, world, at, id, journal) : tree
   const saves = Math.max(world.saves, wanted.state.saves)
   world.adopt(structuredClone(wanted.state))
   world.saves = saves

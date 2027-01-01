@@ -7,6 +7,8 @@ export type Route =
   | { screen: 'operations'; era: MissionJson['era']; unfinished?: boolean; mission?: string }
   | { screen: 'play' | 'lesson'; mission: string }
   | { screen: 'room'; code: string; era?: MissionJson['era'] }
+  // The whole recorded game travels in the address.
+  | { screen: 'replay'; data: string }
 
 const TITLE: Route = { screen: 'title' }
 const UNFINISHED = 'unfinished'
@@ -22,6 +24,7 @@ export const parseRoute = (hash: string, search: string, narrowed = false): Rout
   if (screen === 'news' || screen === 'progress' || screen === 'together') return { screen }
   if (screen === 'operations') return { screen, era: era ?? eraOf(mission) ?? PLAYABLE_ERAS[0]!, unfinished, mission }
   if ((screen === 'play' || screen === 'lesson') && mission) return { screen, mission }
+  if (screen === 'replay' && parts[0]) return { screen, data: parts[0] }
   if (screen !== 'room') return TITLE
   const code = cleanCode(new URLSearchParams(search).get('room') ?? '')
   return isCode(code) ? { screen, code, era } : TITLE
@@ -29,6 +32,7 @@ export const parseRoute = (hash: string, search: string, narrowed = false): Rout
 
 const hashOf = (route: Route) => {
   if (route.screen === 'title') return ''
+  if (route.screen === 'replay') return `#/replay/${route.data}`
   const mission = 'mission' in route ? route.mission : undefined
   const era = 'era' in route ? route.era : eraOf(mission)
   const filter = !mission && 'unfinished' in route && route.unfinished ? UNFINISHED : undefined
