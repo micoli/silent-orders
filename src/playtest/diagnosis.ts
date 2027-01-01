@@ -1,11 +1,11 @@
 import { distance } from '../shared/geometry/polygon'
 import { type Mission, NODE_STEP } from '../shared/mission/compile'
 import type { Spot } from '../shared/mission/schema'
-import { type WatchName, watchersOf } from '../shared/mission/watch'
 import { CRAWL_SPEED, REFILL_SECONDS } from '../shared/world/rules'
 import { waysOf } from '../shared/world/specialist'
 import { World } from '../shared/world/world'
 import { floorAir, secondsToAir } from './air'
+import { namesOf, type WatcherName } from './devices'
 import { Forecast, HORIZON, type Look } from './forecast'
 import { type Failure, REST, STEADY } from './player'
 import { goalsOf, wayBetween } from './routes'
@@ -13,7 +13,7 @@ import type { Step, Walkthrough } from './walkthrough'
 
 // Who watches, and for how much of the time, from 0 to 1.
 export interface Watcher {
-  watch: WatchName
+  watch: WatcherName
   share: number
 }
 
@@ -69,9 +69,9 @@ export const diagnose = (mission: Mission, steps: Walkthrough, failure: Failure)
   const { reason, step, who, at } = failure
   const forecast = new Forecast(mission, new World(mission), STEADY.caution)
   const look: Look = { crawling: true, uniform: null }
-  const names = watchersOf(mission)
+  const names = namesOf(mission)
   const watching = (spots: Spot[]): Watcher[] => {
-    const shares = new Map<WatchName, number>()
+    const shares = new Map<WatcherName, number>()
     for (const spot of spots)
       for (const [id, share] of forecast.watchersAt(spot, look)) shares.set(names[id]!, (shares.get(names[id]!) ?? 0) + share)
     return [...shares]
@@ -138,7 +138,7 @@ export const diagnose = (mission: Mission, steps: Walkthrough, failure: Failure)
 const place = ({ level, x, y }: Spot) => `${x}, ${y}${level ? ` of level ${level}` : ''}`
 const named = (watchers: Watcher[]) => watchers.map(({ watch, share }) => `${watch} (${Math.round(share * 100)}%)`).join(', ') || 'nobody'
 
-// One conclusion a line. Guards, vehicles, cameras and drones are numbered from 0, as in the definition.
+// One conclusion a line. Guards, vehicles, cameras, drones and dogs are numbered from 0, as in the definition.
 export const explain = (diagnosis: Diagnosis): string[] => {
   const { reason, step, order, who, at, goal, left, needed, opening, watchers, barrages } = diagnosis
   const what = order ? `step ${step} ${JSON.stringify(order)}` : 'the extraction'

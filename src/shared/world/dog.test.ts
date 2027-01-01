@@ -10,9 +10,10 @@ import { World } from './world'
 
 const json = missionSchema.parse(kennel)
 
-const open = () => {
+const open = (crowds: (typeof json)['crowds'] = []) => {
   const mission = compile({
     ...json,
+    crowds,
     guards: [{ kind: 'sentry', followers: 0, patrol: [{ level: 0, x: 20, y: 20, wait: 0, facing: 0 }] }],
     dogs: [{ master: 0 }],
   })
@@ -37,6 +38,30 @@ describe('dogs', () => {
     expect(zoneOf(world.mission, dog, at(14.5, 0), false)).toBe('far')
     expect(zoneOf(world.mission, dog, at(0, 8), true)).toBe('near')
     expect(zoneOf(world.mission, dog, at(-8, 0), false)).toBeNull()
+  })
+
+  it.each([
+    ['a uniform', { uniform: 'officer' as const }, undefined],
+    [
+      'passers-by',
+      {},
+      [
+        {
+          route: [
+            { level: 0, x: 24, y: 19, wait: 1000 },
+            { level: 0, x: 24, y: 27, wait: 0 },
+          ],
+          members: 4,
+          gap: 0.8,
+        },
+      ],
+    ],
+  ])('is not fooled by %s', (_, worn, crowds) => {
+    const { world, dog } = open(crowds)
+    const who = world.specialists[0]!
+    Object.assign(who, { level: 0, x: 24, y: 20, waiting: false, ...worn })
+    run(world, 1)
+    expect(dog.detection).toBeGreaterThan(0)
   })
 
   it('leaves its master for a steak, and sleeps for good', () => {

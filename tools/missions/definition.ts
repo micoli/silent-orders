@@ -42,6 +42,7 @@ const step = z.union([
   z.strictObject({ who, hide: index, at: place }),
   z.strictObject({ who, snipe: index }),
   z.strictObject({ who, drown: index }),
+  z.strictObject({ who, steak: index }),
   z.strictObject({ who, disable: z.union(devices) }),
   z.strictObject({ who, railgun: index }),
   z.strictObject({ who, hack: z.union([...devices, z.strictObject({ airlock: index })]) }),
@@ -62,7 +63,12 @@ export const definitionSchema = missionSchema
     // Another number, another scattering.
     salt: z.number().int().default(0),
   })
-  .superRefine(({ era, walkthrough }, context) => {
+  .superRefine(({ era, team, dogs, walkthrough }, context) => {
+    if (team.some(({ specialist }) => specialist === 'handler')) {
+      const refuse = (message: string) => context.addIssue({ code: 'custom', message, path: ['team'] })
+      if (era === '2350') refuse('There is no dog handler in 2350')
+      if (!dogs?.length) refuse('The dog handler only plays a mission with dogs')
+    }
     for (const message of walkthroughProblems(era, walkthrough)) context.addIssue({ code: 'custom', message, path: ['walkthrough'] })
   })
 

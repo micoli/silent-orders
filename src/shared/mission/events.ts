@@ -13,6 +13,8 @@ const trigger = z.discriminatedUnion('kind', [
   // A charge on a detonator is in place.
   z.strictObject({ kind: z.literal('laid'), objective: index }),
   zone.extend({ kind: z.literal('zone') }),
+  // A guard, by their number in the game, walks into the zone.
+  zone.extend({ kind: z.literal('guard'), guard: index }),
   // Since the first order.
   z.strictObject({ kind: z.literal('time'), seconds: z.number().positive() }),
 ])
@@ -28,6 +30,8 @@ const effect = z.discriminatedUnion('kind', [
   z.strictObject({ kind: z.literal('convoy'), vehicle: index }),
   // The mission is lost unless the objective is done when this takes effect: the warning is its countdown.
   z.strictObject({ kind: z.literal('deadline'), objective: index }),
+  // Arms, as the radio speaks, the charge laid on the objective, which blows after the warning. Lost if none is laid by then.
+  z.strictObject({ kind: z.literal('fuse'), objective: index }),
   z.strictObject({ kind: z.literal('rearm'), alarm: index.optional(), lock: index.optional() }),
 ])
 
@@ -44,3 +48,7 @@ export type Effect = MissionEvent['effects'][number]
 
 // Nothing to fire in a mission won in time.
 export const isDeadline = ({ effects }: MissionEvent): boolean => effects.every(({ kind }) => kind === 'deadline')
+
+// Whether a charge laid on the objective waits for an event to arm it.
+export const isTimed = (events: MissionEvent[], objective: number): boolean =>
+  events.some(({ effects }) => effects.some((effect) => effect.kind === 'fuse' && effect.objective === objective))

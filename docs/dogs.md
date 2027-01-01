@@ -1,6 +1,6 @@
 # Dogs and the dog handler: specification
 
-Status: dogs, the dog handler and a test draft (`/?draft=kennel` in development) are built (first pull request); the mission comes after (second pull request). Extends [spec.md](spec.md). Numbers are starting points, to be tuned by playing.
+Status: dogs, the dog handler, the test draft (`/?draft=kennel` in development) and the mission (`valkyrie`, with its evolved variant) are built. Extends [spec.md](spec.md). Numbers are starting points, to be tuned by playing.
 
 ## The dog handler
 
@@ -33,11 +33,13 @@ No knife, no firearm.
 - The dog leaves its handler, who lets it go. On its way it sees nobody. It eats for 3 s, then sleeps until the end of the mission.
 - A guard who sees a sleeping dog gives the alert, as for a body.
 
+In a walkthrough, `{ "who": "handler", "steak": 0 }` has the simulated player put a dog to sleep unseen; the number is the place of the dog in `dogs`.
+
 ## Supplies
 
 Steaks are a supply of the dog handler, like traps for the sapper. More can be taken on the map.
 
-## The mission (second pull request)
+## The mission
 
 1943, about 30 minutes, hard. 80 × 60, forest: guard post, barracks camp, conference hut. About 22 guards and 5 dogs, two ways between the areas.
 
@@ -45,5 +47,6 @@ Steaks are a supply of the dog handler, like traps for the sapper. More can be t
 - 5 steaks at the start, 2 in the kitchen of the camp.
 - Objectives: get the bomb; get the uniform and the pass; cut the telephone exchange, kept by dog handlers; lay the bomb (the meeting moves from the bunker to the wooden hut); leave by another way.
 - The 20 s fuse starts when the officers come in. If the bomb is not laid by then, the mission is lost.
+- In the definition, an event with a `guard` trigger (an officer walks into the zone) and a `fuse` effect on the bomb objective. The mission is lost if that officer is neutralised before getting there. See [the authoring guide](../tools/missions/README.md#timed-charges-and-awaited-guards).
 - The Führer always survives: the radio announces it and the camp goes on alert. Reference to the plot of 20 July 1944.
 - Evolved variant: reinforcements, relief, moved extraction.

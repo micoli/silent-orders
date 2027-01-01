@@ -1,6 +1,7 @@
 import { insidePolygon } from '../geometry/polygon'
 import { type Mission, pointsOf, type Zone } from '../mission/compile'
 import { type Effect, isDeadline, type MissionEvent } from '../mission/events'
+import type { Spot } from '../mission/schema'
 import type { World } from './world'
 
 export interface EventState {
@@ -33,11 +34,33 @@ export const isWinPending = (mission: Mission, states: EventState[]): boolean =>
 
 const isTriggered = (world: World, { trigger }: MissionEvent): boolean => {
   if (trigger.kind === 'objective') return world.isDone(trigger.objective)
-  if (trigger.kind === 'laid')
-    return world.isDone(trigger.objective) || world.charges.some(({ objective }) => objective === trigger.objective)
+  if (trigger.kind === 'laid') return isLaid(world, trigger.objective)
   if (trigger.kind === 'time') return world.played >= trigger.seconds
   const points = pointsOf(trigger.shape)
-  return world.specialists.some((who) => who.level === trigger.level && insidePolygon(points, who))
+  const isInside = (who: Spot) => who.level === trigger.level && insidePolygon(points, who)
+  if (trigger.kind === 'zone') return world.specialists.some(isInside)
+  return world.guards.some((guard) => guard.id === trigger.guard && guard.condition === 'up' && isInside(guard))
+}
+
+const isLaid = (world: World, objective: number): boolean =>
+  world.isDone(objective) || world.charges.some((charge) => charge.objective === objective)
+
+// The meeting is cancelled when whoever it waits for is down before getting there.
+const isCancelled = (world: World, { trigger, effects }: MissionEvent): boolean =>
+  trigger.kind === 'guard' &&
+  effects.some(({ kind }) => kind === 'fuse') &&
+  !world.guards.some((guard) => guard.id === trigger.guard && guard.condition === 'up')
+
+const armFuses = (world: World, { effects, warning }: MissionEvent): void => {
+  for (const effect of effects) {
+    if (effect.kind !== 'fuse') continue
+    if (!isLaid(world, effect.objective)) world.outcome = 'lost'
+    for (const charge of world.charges) {
+      if (charge.objective !== effect.objective) continue
+      delete charge.timed
+      charge.left = warning
+    }
+  }
 }
 
 export const stepEvents = (world: World): void => {
@@ -45,8 +68,10 @@ export const stepEvents = (world: World): void => {
     const state = world.events[i]!
     if (state.fired) return
     if (state.warned === null) {
+      if (isCancelled(world, event)) world.outcome = 'lost'
       if (!isTriggered(world, event)) return
       state.warned = world.time
+      armFuses(world, event)
     }
     if (world.time - state.warned < event.warning) return
     state.fired = true

@@ -119,6 +119,8 @@ export interface Charge extends Spot {
   left: number
   // Waits for the order to fire.
   held?: boolean
+  // Waits for an event to arm its fuse.
+  timed?: boolean
 }
 
 // A guard without a suit whose compartment was breached.
@@ -921,7 +923,7 @@ export class World {
     // Before the charges, so that whoever one of them dooms gets all of their time.
     this.stepDoomed(seconds)
     for (const charge of this.charges) {
-      if (charge.held) continue
+      if (charge.held || charge.timed) continue
       charge.left -= seconds
       if (charge.left > 0) continue
       if (charge.panel !== undefined) {

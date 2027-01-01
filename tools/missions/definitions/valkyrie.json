@@ -1,0 +1,954 @@
+{
+  "id": "valkyrie",
+  "name": {
+    "fr": "La Walkyrie",
+    "en": "The Valkyrie"
+  },
+  "era": "1943",
+  "ground": "grass",
+  "light": "day",
+  "width": 80,
+  "height": 60,
+  "briefing": {
+    "fr": "Été 1943. Le Führer tient conférence au fond de la forêt. Prenez la bombe, puis l’uniforme et le laissez-passer, coupez le central téléphonique gardé par les chiens, posez la charge à la réunion et repartez par un autre côté.",
+    "en": "Summer 1943. Le Führer holds a conference deep in the forest. Fetch the bomb, then the uniform and the pass, cut the telephone exchange the dogs are guarding, lay the charge at the meeting and leave by another side."
+  },
+  "context": {
+    "fr": "Extrait du carnet d’un cuisinier du camp, retrouvé cousu dans la doublure d’un tablier.\n\n« Jeudi. Les officiers ont mangé tard. On a doublé les maîtres-chiens autour du central, et personne ne dit pourquoi. J’ai gardé deux belles tranches de viande sous un torchon, on ne sait jamais qui a faim dans cette forêt. »\n\n« Vendredi. Il fait lourd. On parle d’ouvrir les fenêtres et de tenir la réunion ailleurs que sous le béton. Moi, je n’écoute pas : j’épluche. »",
+    "en": "From the notebook of a camp cook, found sewn into the lining of an apron.\n\n“Thursday. The officers ate late. They have doubled the dog handlers around the exchange, and nobody says why. I kept two good cuts of meat under a cloth: you never know who is hungry in this forest.”\n\n“Friday. The air is heavy. There is talk of opening windows and holding the meeting somewhere other than under concrete. I do not listen: I peel.”"
+  },
+  "references": [
+    {
+      "article": {
+        "fr": "Complot du 20 juillet 1944",
+        "en": "20 July plot"
+      },
+      "note": {
+        "fr": "A inspiré la mission : une bombe dans une serviette, une réunion tenue dans une baraque plutôt que dans un bunker, et un Führer qui survit. Le complot date de 1944, la mission de 1943 est inventée.",
+        "en": "Inspired the mission: a bomb in a briefcase, a meeting held in a hut rather than a bunker, and a Führer who survives. The plot dates from 1944; this mission, set in 1943, is invented."
+      }
+    }
+  ],
+  "team": [
+    {
+      "specialist": "spy",
+      "start": {
+        "level": 0,
+        "x": 3,
+        "y": 54
+      }
+    },
+    {
+      "specialist": "sapper",
+      "start": {
+        "level": 0,
+        "x": 5,
+        "y": 54
+      }
+    },
+    {
+      "specialist": "infiltrator",
+      "start": {
+        "level": 0,
+        "x": 7,
+        "y": 55
+      }
+    },
+    {
+      "specialist": "technician",
+      "start": {
+        "level": 0,
+        "x": 3,
+        "y": 56
+      }
+    },
+    {
+      "specialist": "handler",
+      "start": {
+        "level": 0,
+        "x": 5,
+        "y": 56
+      },
+      "supplies": {
+        "steaks": 5
+      }
+    }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        {
+          "type": "store",
+          "name": "guardhouse",
+          "shape": {
+            "x": 12,
+            "y": 37,
+            "width": 7,
+            "height": 6
+          }
+        },
+        {
+          "type": "barracks",
+          "name": "barracks north",
+          "shape": {
+            "x": 28,
+            "y": 4,
+            "width": 8,
+            "height": 7
+          }
+        },
+        {
+          "type": "barracks",
+          "name": "barracks east",
+          "shape": {
+            "x": 41,
+            "y": 4,
+            "width": 8,
+            "height": 7
+          }
+        },
+        {
+          "type": "office",
+          "name": "officers quarters",
+          "shape": {
+            "x": 30,
+            "y": 39,
+            "width": 9,
+            "height": 8
+          }
+        },
+        {
+          "type": "kitchen",
+          "name": "camp kitchen",
+          "shape": {
+            "x": 41,
+            "y": 39,
+            "width": 7,
+            "height": 8
+          }
+        },
+        {
+          "type": "tech",
+          "name": "telephone exchange",
+          "shape": {
+            "x": 41,
+            "y": 17,
+            "width": 8,
+            "height": 7
+          }
+        },
+        {
+          "type": "empty",
+          "name": "bunker",
+          "shape": {
+            "x": 67,
+            "y": 4,
+            "width": 10,
+            "height": 8
+          }
+        },
+        {
+          "type": "empty",
+          "name": "conference hut",
+          "shape": {
+            "x": 62,
+            "y": 34,
+            "width": 12,
+            "height": 9
+          },
+          "floor": "wood"
+        }
+      ],
+      "fences": [
+        {
+          "from": [24, 0],
+          "to": [24, 60]
+        },
+        {
+          "from": [52, 0],
+          "to": [52, 60]
+        }
+      ],
+      "doors": [
+        {
+          "from": [14.5, 37],
+          "to": [16.5, 37]
+        },
+        {
+          "from": [31, 11],
+          "to": [33, 11]
+        },
+        {
+          "from": [44, 11],
+          "to": [46, 11]
+        },
+        {
+          "from": [33.5, 39],
+          "to": [35.5, 39]
+        },
+        {
+          "from": [43.5, 39],
+          "to": [45.5, 39]
+        },
+        {
+          "from": [41, 19.5],
+          "to": [41, 21.5],
+          "locked": true
+        },
+        {
+          "from": [71, 12],
+          "to": [73, 12]
+        },
+        {
+          "from": [62, 37],
+          "to": [62, 39]
+        },
+        {
+          "from": [67, 34],
+          "to": [69, 34]
+        },
+        {
+          "from": [24, 28],
+          "to": [24, 33]
+        },
+        {
+          "from": [24, 8],
+          "to": [24, 11]
+        },
+        {
+          "from": [52, 28],
+          "to": [52, 32]
+        },
+        {
+          "from": [52, 49],
+          "to": [52, 52]
+        }
+      ],
+      "walls": [
+        {
+          "from": [26, 39],
+          "to": [30, 39]
+        },
+        {
+          "from": [9, 49],
+          "to": [15, 49]
+        },
+        {
+          "from": [30, 30],
+          "to": [30, 25]
+        },
+        {
+          "from": [36, 50],
+          "to": [42, 50]
+        },
+        {
+          "from": [59, 27],
+          "to": [66, 27]
+        },
+        {
+          "from": [70, 51],
+          "to": [80, 51]
+        },
+        {
+          "from": [62, 51],
+          "to": [66, 51]
+        }
+      ],
+      "surfaces": [
+        {
+          "kind": "road",
+          "shape": {
+            "x": 0,
+            "y": 29,
+            "width": 80,
+            "height": 3
+          }
+        }
+      ],
+      "furniture": [
+        {
+          "model": "truck",
+          "x": 22.5,
+          "y": 38,
+          "turn": 0
+        },
+        {
+          "model": "truck",
+          "x": 22.5,
+          "y": 44,
+          "turn": 0
+        },
+        {
+          "model": "truck",
+          "x": 11,
+          "y": 24,
+          "turn": 0
+        },
+        {
+          "model": "sandbags",
+          "x": 22,
+          "y": 25.5,
+          "turn": 0
+        },
+        {
+          "model": "sandbags",
+          "x": 22,
+          "y": 35.5,
+          "turn": 0
+        },
+        {
+          "model": "watchtower",
+          "x": 10,
+          "y": 40,
+          "turn": 0
+        },
+        {
+          "model": "truck",
+          "x": 33,
+          "y": 23,
+          "turn": 0
+        },
+        {
+          "model": "crate-stack",
+          "x": 36,
+          "y": 30.5,
+          "turn": 0
+        },
+        {
+          "model": "sandbags",
+          "x": 47,
+          "y": 36.5,
+          "turn": 0
+        },
+        {
+          "model": "fuel-drums",
+          "x": 49,
+          "y": 19,
+          "turn": 0
+        },
+        {
+          "model": "tent",
+          "x": 33,
+          "y": 18,
+          "turn": 0
+        },
+        {
+          "model": "tent",
+          "x": 46,
+          "y": 50,
+          "turn": 0
+        },
+        {
+          "model": "black-car",
+          "x": 58,
+          "y": 37,
+          "turn": 0
+        },
+        {
+          "model": "crate-stack",
+          "x": 61,
+          "y": 45,
+          "turn": 0
+        },
+        {
+          "model": "sandbags",
+          "x": 69,
+          "y": 32.5,
+          "turn": 0
+        },
+        {
+          "model": "barrels",
+          "x": 76,
+          "y": 40,
+          "turn": 0
+        },
+        {
+          "model": "antenna",
+          "x": 50,
+          "y": 23,
+          "turn": 0
+        }
+      ],
+      "scatter": [
+        {
+          "model": "pine",
+          "count": 110
+        },
+        {
+          "model": "tree",
+          "count": 45
+        },
+        {
+          "model": "bush",
+          "count": 55
+        },
+        {
+          "model": "big-rock",
+          "count": 14
+        },
+        {
+          "model": "logs",
+          "count": 14
+        },
+        {
+          "model": "felled-tree",
+          "count": 6
+        }
+      ]
+    }
+  ],
+  "guards": [
+    {
+      "kind": "sentry",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 21,
+          "y": 27,
+          "facing": 180
+        }
+      ]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 9,
+          "y": 34,
+          "wait": 5
+        },
+        {
+          "level": 0,
+          "x": 21,
+          "y": 34,
+          "wait": 5
+        }
+      ]
+    },
+    {
+      "kind": "sentry",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 18,
+          "y": 46,
+          "facing": 0
+        }
+      ]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 7,
+          "y": 17,
+          "wait": 6
+        },
+        {
+          "level": 0,
+          "x": 20,
+          "y": 17,
+          "wait": 6
+        }
+      ]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 20,
+          "y": 3,
+          "wait": 4
+        },
+        {
+          "level": 0,
+          "x": 20,
+          "y": 23,
+          "wait": 4
+        }
+      ]
+    },
+    {
+      "kind": "sentry",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 28,
+          "y": 26.5,
+          "facing": 180
+        }
+      ]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 30,
+          "y": 34,
+          "wait": 3
+        },
+        {
+          "level": 0,
+          "x": 48,
+          "y": 34,
+          "wait": 3
+        }
+      ]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 27,
+          "y": 14,
+          "wait": 4
+        },
+        {
+          "level": 0,
+          "x": 50,
+          "y": 14,
+          "wait": 4
+        }
+      ]
+    },
+    {
+      "kind": "sentry",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 38.5,
+          "y": 3.5,
+          "facing": 90
+        }
+      ]
+    },
+    {
+      "kind": "officer",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 27,
+          "y": 43,
+          "wait": 8
+        },
+        {
+          "level": 0,
+          "x": 27,
+          "y": 55,
+          "wait": 6
+        }
+      ]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 30,
+          "y": 53,
+          "wait": 5
+        },
+        {
+          "level": 0,
+          "x": 47,
+          "y": 53,
+          "wait": 5
+        }
+      ]
+    },
+    {
+      "kind": "sentry",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 51,
+          "y": 38,
+          "facing": 180
+        }
+      ]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 38,
+          "y": 17,
+          "wait": 5
+        },
+        {
+          "level": 0,
+          "x": 38,
+          "y": 26,
+          "wait": 5
+        }
+      ]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 42,
+          "y": 27,
+          "wait": 5
+        },
+        {
+          "level": 0,
+          "x": 50,
+          "y": 27,
+          "wait": 5
+        }
+      ]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 50,
+          "y": 44,
+          "wait": 6
+        },
+        {
+          "level": 0,
+          "x": 50,
+          "y": 56,
+          "wait": 6
+        }
+      ]
+    },
+    {
+      "kind": "sentry",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 55,
+          "y": 26.5,
+          "facing": 180
+        }
+      ]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 56,
+          "y": 16,
+          "wait": 4
+        },
+        {
+          "level": 0,
+          "x": 56,
+          "y": 45,
+          "wait": 4
+        }
+      ]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 60,
+          "y": 47,
+          "wait": 6
+        },
+        {
+          "level": 0,
+          "x": 74,
+          "y": 47,
+          "wait": 6
+        }
+      ]
+    },
+    {
+      "kind": "sentry",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 60,
+          "y": 33,
+          "facing": 0
+        }
+      ]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 59,
+          "y": 9,
+          "wait": 6
+        },
+        {
+          "level": 0,
+          "x": 65,
+          "y": 22,
+          "wait": 6
+        }
+      ]
+    },
+    {
+      "kind": "officer",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 72,
+          "y": 17,
+          "facing": 90
+        }
+      ],
+      "followers": 1
+    }
+  ],
+  "dogs": [
+    {
+      "master": 3
+    },
+    {
+      "master": 12
+    },
+    {
+      "master": 13
+    },
+    {
+      "master": 17
+    },
+    {
+      "master": 19
+    }
+  ],
+  "alarms": [
+    {
+      "level": 0,
+      "x": 38,
+      "y": 31.5
+    },
+    {
+      "level": 0,
+      "x": 54,
+      "y": 38
+    }
+  ],
+  "restricted": [
+    {
+      "level": 0,
+      "shape": {
+        "x": 60,
+        "y": 30,
+        "width": 18,
+        "height": 16
+      }
+    }
+  ],
+  "reinforcements": {
+    "entry": {
+      "level": 0,
+      "x": 79,
+      "y": 30
+    },
+    "count": 3
+  },
+  "objectives": [
+    {
+      "kind": "take",
+      "name": {
+        "fr": "Récupérer la bombe au poste de garde",
+        "en": "Fetch the bomb at the guard post"
+      },
+      "item": "briefcase",
+      "at": {
+        "level": 0,
+        "x": 14,
+        "y": 40
+      }
+    },
+    {
+      "kind": "take",
+      "name": {
+        "fr": "Prendre l’uniforme et le laissez-passer",
+        "en": "Get the uniform and the pass"
+      },
+      "item": "documents",
+      "at": {
+        "level": 0,
+        "x": 32,
+        "y": 44
+      }
+    },
+    {
+      "kind": "take",
+      "name": {
+        "fr": "Couper le central téléphonique",
+        "en": "Cut the telephone exchange"
+      },
+      "item": "tapes",
+      "at": {
+        "level": 0,
+        "x": 47,
+        "y": 21
+      }
+    },
+    {
+      "kind": "destroy",
+      "name": {
+        "fr": "Poser la bombe dans la baraque",
+        "en": "Lay the bomb in the hut"
+      },
+      "hidden": true,
+      "needs": 0,
+      "item": "briefcase",
+      "target": {
+        "level": 0,
+        "x": 68,
+        "y": 39.5,
+        "model": "meeting-table"
+      }
+    },
+    {
+      "kind": "take",
+      "name": {
+        "fr": "Prendre les steaks de la cuisine",
+        "en": "Take the steaks of the kitchen"
+      },
+      "optional": true,
+      "item": "steaks",
+      "at": {
+        "level": 0,
+        "x": 44,
+        "y": 44
+      }
+    }
+  ],
+  "extraction": {
+    "level": 0,
+    "shape": {
+      "x": 73,
+      "y": 53,
+      "width": 6,
+      "height": 5
+    }
+  },
+  "events": [
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 2
+      },
+      "warning": 5,
+      "message": {
+        "fr": "La réunion quitte le bunker : elle se tiendra dans la baraque en bois.",
+        "en": "The meeting is leaving the bunker: it will be held in the wooden hut."
+      },
+      "effects": [
+        {
+          "kind": "objective",
+          "objective": 3
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 2
+      },
+      "warning": 300,
+      "message": {
+        "fr": "La conférence commence dans cinq minutes.",
+        "en": "The conference starts in five minutes."
+      },
+      "effects": [
+        {
+          "kind": "relief",
+          "guard": 20,
+          "patrol": [
+            {
+              "level": 0,
+              "x": 68,
+              "y": 35.5,
+              "facing": 90
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "guard",
+        "guard": 20,
+        "level": 0,
+        "shape": {
+          "x": 64,
+          "y": 34.5,
+          "width": 8,
+          "height": 3.5
+        }
+      },
+      "warning": 20,
+      "message": {
+        "fr": "Les officiers sont entrés. La charge saute dans vingt secondes.",
+        "en": "The officers are in. The charge blows in twenty seconds."
+      },
+      "effects": [
+        {
+          "kind": "fuse",
+          "objective": 3
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 3
+      },
+      "warning": 5,
+      "message": {
+        "fr": "Explosion à la conférence. Le Führer a survécu. Le camp passe en alerte.",
+        "en": "Explosion at the conference. Le Führer has survived. The camp is on alert."
+      },
+      "effects": [
+        {
+          "kind": "reinforcements",
+          "count": 3,
+          "focus": {
+            "level": 0,
+            "x": 66,
+            "y": 32
+          }
+        },
+        {
+          "kind": "extraction",
+          "level": 0,
+          "shape": {
+            "x": 73,
+            "y": 53,
+            "width": 6,
+            "height": 5
+          }
+        }
+      ]
+    }
+  ],
+  "walkthrough": [
+    { "who": "sapper", "take": 0 },
+    { "who": "infiltrator", "knife": 9 },
+    { "who": "spy", "uniform": 9 },
+    { "who": "spy", "take": 1 },
+    { "who": "handler", "steak": 1 },
+    { "who": "technician", "disable": { "lock": 0 } },
+    { "who": "technician", "take": 2 },
+    { "who": "handler", "steak": 3 },
+    { "who": "sapper", "charge": 3 },
+    { "who": "handler", "go": [74, 55] },
+    { "who": "technician", "go": [76, 56] },
+    { "who": "infiltrator", "go": [76, 54] }
+  ]
+}

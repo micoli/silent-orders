@@ -162,6 +162,8 @@ export const doubtOf = (world: World, guard: Guard): number => {
 // Whether a guard who sees a specialist takes them for one of their own, or loses them among passers-by, which nobody in alert does.
 // Up close, an officer comes to doubt it.
 const isFooled = (world: World, guard: Guard, who: Specialist, seconds: number): boolean => {
+  // A dog goes by scent.
+  if (isDog(guard)) return false
   const isDisguised = !!who.uniform && !isGivenAway(world, who)
   if (!isDisguised && (guard.state === 'alert' || !isBlended(world.mission, who, world.time))) return false
   if (!isCloseOfficer(guard, who)) return true
@@ -174,7 +176,7 @@ const isFooled = (world: World, guard: Guard, who: Specialist, seconds: number):
 
 // As for a specialist, but an officer close by knows a ward at once.
 const isLostInCrowd = (world: World, guard: Guard, ward: Ward): boolean =>
-  guard.state !== 'alert' && !isCloseOfficer(guard, ward) && isWardBlended(world.mission, ward, world.time)
+  !isDog(guard) && guard.state !== 'alert' && !isCloseOfficer(guard, ward) && isWardBlended(world.mission, ward, world.time)
 
 // How far a guard notices someone without looking at them.
 const feltFrom = (guard: Guard, who: Specialist | Ward): number =>

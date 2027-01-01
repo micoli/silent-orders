@@ -20,6 +20,8 @@ export type Step =
   | (Who & { uniform: number })
   | (Who & { snipe: number })
   | (Who & { drown: number })
+  // Throws a steak where a dog eats it and falls asleep unseen; by its place in the dogs of the mission.
+  | (Who & { steak: number })
   | (Who & { disable: Device })
   | (Who & { railgun: number })
   | (Who & { hack: HackDevice })
@@ -35,7 +37,7 @@ export type Step =
 export type Walkthrough = Step[]
 
 const OF_2350 = ['railgun', 'hack', 'refill', 'breach']
-const BEFORE_2350 = ['snipe', 'disable']
+const BEFORE_2350 = ['snipe', 'disable', 'steak']
 
 // The orders that the era of a mission does not have.
 export const walkthroughProblems = (era: MissionJson['era'], steps: Walkthrough): string[] => {

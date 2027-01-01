@@ -2,6 +2,7 @@ import { angleTo } from '../geometry/angle'
 import { distance, insideAny, type Point } from '../geometry/polygon'
 import { closestOn, edgesOf, lerp, meetingAt } from '../geometry/segment'
 import { airlocksOf, carries, cutAt, footprintOf, isInVacuum, type Link, sameSide, withCut, withUnlocked } from '../mission/compile'
+import { isTimed } from '../mission/events'
 import type { Spot } from '../mission/schema'
 import { nearestFree, watersAround } from '../space/path'
 import { canPierce, canSee } from '../space/sight'
@@ -148,6 +149,7 @@ const objectivesOf = (world: World, ability: Ability): Candidate[] => {
       return target ? [{ ...spotOf(target), z: heightOf(target.level), target: { objective: index } }] : []
     }
     if (!at || !world.isShown(index) || done[index] || isLaid) return []
+    if (objective.kind === 'destroy' && objective.needs !== undefined && !done[objective.needs]) return []
     return [{ ...spotOf(at), z: heightOf(at.level), target: { objective: index } }]
   })
   return ability === 'charge' ? [...objectives, ...panelsOf(world)] : objectives
@@ -449,7 +451,8 @@ const EFFECTS: Record<Ability, (world: World, who: Specialist, aim: Candidate) =
     const target = aim.target as { objective: number } | { panel: number }
     const objective = 'objective' in target ? world.mission.objectives[target.objective] : undefined
     const held = objective?.kind === 'destroy' && objective.detonator ? { held: true } : {}
-    world.charges.push({ ...spotOf(aim), ...target, ...held, left: CHARGE.fuse })
+    const timed = 'objective' in target && isTimed(world.mission.events, target.objective) ? { timed: true } : {}
+    world.charges.push({ ...spotOf(aim), ...target, ...held, ...timed, left: CHARGE.fuse })
   },
   detonate: (world) => world.detonate(),
   grenade: (world, who, aim) => {

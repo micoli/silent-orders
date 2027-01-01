@@ -124,6 +124,8 @@ const objective = z.discriminatedUnion('kind', [
     item: z.string().min(1).optional(),
     // Its charge waits for the order to fire, which only counts with a convoy within reach of the blast.
     detonator: z.boolean().optional(),
+    // No charge is laid before that objective is done: what it is made of.
+    needs: z.number().int().min(0).optional(),
     // The stretch of wall the target stands on, which goes with it.
     opens: z.strictObject({ from: pair, to: pair }).optional(),
   }),

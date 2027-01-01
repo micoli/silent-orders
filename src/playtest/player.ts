@@ -11,8 +11,9 @@ import {
   withCut,
   withUnlocked,
 } from '../shared/mission/compile'
+import { isTimed } from '../shared/mission/events'
 import type { SpecialistKind, Spot } from '../shared/mission/schema'
-import { isInWater } from '../shared/space/path'
+import { isInWater, nearestFree } from '../shared/space/path'
 import { canPierce, canSee, type Eye } from '../shared/space/sight'
 import { advance, heightOf, inAirlock, sendTo } from '../shared/world/body'
 import type { Ability, Command, Target } from '../shared/world/commands'
@@ -29,6 +30,7 @@ import {
   NOISE,
   REFILL_SECONDS,
   RIFLE,
+  STEAK,
   TAKE_REACH,
   TICK_SECONDS,
   VACUUM,
@@ -36,10 +38,10 @@ import {
 } from '../shared/world/rules'
 import { chestAt, eyeOf, isLow, paceOf, type Specialist, sightOf, waysOf } from '../shared/world/specialist'
 import { isLeadable, type Ward } from '../shared/world/ward'
-import { World } from '../shared/world/world'
+import { type Charge, World } from '../shared/world/world'
 import { breathRate, floorAir, leastAir, secondsToAir } from './air'
-import { placeOf, targetOf } from './devices'
-import { Forecast, FRAME, type Look } from './forecast'
+import { dogIdOf, placeOf, targetOf } from './devices'
+import { Forecast, FRAME, type Look, undisturbed } from './forecast'
 import { type Phase, planWalk, type Waypoint } from './planner'
 import { type Device, type HackDevice, type Step, type Walkthrough, walkthroughProblems } from './walkthrough'
 
@@ -95,6 +97,10 @@ const BLAST_SPARE = 1.5
 const HOMEWARD = 8
 // How long they keep a guard in their sights, and what they leave between a shot and who could hear it.
 const AIMING = { seconds: 2.5, spare: 1 }
+// Where a steak is looked for: how far apart, how many are tried, and how long a sleeping dog is watched over.
+const BAIT = { spacing: 1.5, tries: 60, watched: 90, asleep: 30, patience: 180, again: 3 }
+// Left between the throw and someone finding a dog which is then carried away.
+const CARRY_OFF = 30
 
 const lookOf = (who: Specialist): Look => ({
   crawling: isLow(who),
@@ -158,7 +164,7 @@ class Player {
     steps.forEach((step, i) => {
       this.step = i
       this.busy = step.who
-      this.follow(step)
+      this.follow(step, steps.slice(i + 1))
       // Nobody waits outside for the others, unless told to go there.
       if (!('go' in step) && steps[i + 1]?.who !== step.who) this.takeCover(step.who)
     })
@@ -196,10 +202,18 @@ class Player {
     }
   }
 
-  // Out of reach of every charge waiting for the order.
+  // A charge armed by an event, before or after it is.
+  private isFused({ objective }: Charge): boolean {
+    return objective !== undefined && isTimed(this.mission.events, objective)
+  }
+
+  private isOutOfReach(spot: Spot, reach: number, isFeared: (charge: Charge) => boolean): boolean {
+    return this.world.charges.every((charge) => !isFeared(charge) || spot.level !== charge.level || distance(spot, charge) > reach)
+  }
+
+  // Out of reach of every charge waiting for the order or for an event.
   private standClear(kind: SpecialistKind): void {
-    const isFar = (spot: Spot, reach: number) =>
-      this.world.charges.every((charge) => !charge.held || spot.level !== charge.level || distance(spot, charge) > reach)
+    const isFar = (spot: Spot, reach: number) => this.isOutOfReach(spot, reach, (charge) => !!charge.held || this.isFused(charge))
     if (isFar(this.specialist(kind), CHARGE.radius + BLAST_SPARE / 2)) return
     // Less is asked of where they are than of the spot, as the click may land short of it.
     const away = this.resting((spot) => isFar(spot, CHARGE.radius + BLAST_SPARE))
@@ -217,7 +231,7 @@ class Player {
     this.act(who, 'detonate', { objective }, [this.resting()], () => this.world.done[objective]!)
   }
 
-  private follow(step: Step): void {
+  private follow(step: Step, next: Walkthrough): void {
     const { who } = step
     if ('go' in step) {
       const [x, y, level = 0] = step.go
@@ -260,7 +274,8 @@ class Player {
       const away = this.resting((spot) => spot.level !== target.level || distance(spot, target) > CHARGE.radius + BLAST_SPARE)
       const isSet = () => this.world.done[step.charge]! || this.world.charges.some(({ objective }) => objective === step.charge)
       this.act(who, 'charge', { objective: step.charge }, [this.acting(4, target, isClose), away], isSet)
-      if (!objective.detonator) return this.walk(who, [away], () => this.world.done[step.charge]!)
+      if (!objective.detonator && !isTimed(this.mission.events, step.charge))
+        return this.walk(who, [away], () => this.world.done[step.charge]!)
       return this.standClear(who)
     }
     if ('detonate' in step) return this.detonate(who, step.detonate)
@@ -281,6 +296,7 @@ class Player {
       return this.act(who, 'railgun', { guard: step.railgun }, [this.railing(who, step.railgun)], () => this.isDown(step.railgun))
     if ('snipe' in step) return this.act(who, 'snipe', { guard: step.snipe }, [this.sniping(step.snipe)], () => this.isDown(step.snipe))
     if ('drown' in step) return this.drown(who, step.drown)
+    if ('steak' in step) return this.bait(who, step.steak, next)
     const [ability, id] = 'stun' in step ? (['stun', step.stun] as const) : (['knife', step.knife] as const)
     const behind: Phase = {
       towards: undefined,
@@ -466,6 +482,105 @@ class Player {
     this.act(who, 'drown', { guard: id }, [pulling], () => this.isDown(id))
   }
 
+  // How long a steak thrown `delay` seconds from now leaves the dog unfound, 0 when it does not put this dog to sleep.
+  private quietAfter(id: number, at: Spot, delay: number): number {
+    const trial = undisturbed(this.mission, this.world)
+    const run = (seconds: number, isOver: () => boolean) => {
+      let ticks = 0
+      for (; ticks < seconds / TICK_SECONDS && !isOver(); ticks++) trial.step(TICK_SECONDS)
+      return ticks * TICK_SECONDS
+    }
+    run(delay, () => false)
+    const dog = trial.guards.find((guard) => guard.id === id)!
+    trial.steaks.push({ ...at, dog: null, eaten: 0 })
+    trial.step(TICK_SECONDS)
+    if (trial.steaks.at(-1)?.dog !== id) return 0
+    run(BAIT.asleep, () => dog.condition !== 'up')
+    if (dog.condition === 'up') return 0
+    const quiet = run(BAIT.watched, () => dog.found)
+    return dog.found ? quiet : Number.POSITIVE_INFINITY
+  }
+
+  private throwing(at: Spot): Phase {
+    const isThere = (spot: Spot) =>
+      spot.level === at.level &&
+      distance(spot, at) <= STEAK.reach - SLACK &&
+      canSee(this.world.mission, { ...spot, z: heightOf(spot.level) + EYES.standing }, { ...at, z: heightOf(at.level) + CHEST.crawling })
+    return this.acting(1, at, isThere)
+  }
+
+  // Where to throw a steak, the least watched places first.
+  private steakSpot(who: SpecialistKind, id: number, least: number): Spot | null {
+    const dog = this.guard(id)!
+    const steps = Math.floor(STEAK.smell / BAIT.spacing)
+    const offsets = Array.from({ length: 2 * steps + 1 }, (_, i) => (i - steps) * BAIT.spacing)
+    const watched = (spot: Spot) =>
+      [...this.forecast.watchersAt(spot, { crawling: false, uniform: null })].reduce(
+        (sum, [watcher, share]) => (watcher === id ? sum : sum + share),
+        0,
+      )
+    const spots = offsets
+      .flatMap((dy) => offsets.map((dx) => ({ level: dog.level, x: dog.x + dx, y: dog.y + dy })))
+      .filter((spot) => distance(spot, dog) <= STEAK.smell - SLACK)
+      .filter((spot) => {
+        const free = nearestFree(this.mission, spot)
+        return !!free && distance(free, spot) <= SLACK
+      })
+      .map((spot) => ({ spot, cost: watched(spot), gap: distance(spot, this.specialist(who)) }))
+      .sort((a, b) => a.cost - b.cost || a.gap - b.gap)
+    let tries = 0
+    for (const { spot } of spots) {
+      if (tries >= BAIT.tries) break
+      const phases = [this.throwing(spot), this.resting()]
+      if (!this.planFor(this.specialist(who), this.world.time, phases)) continue
+      tries++
+      if (this.quietAfter(id, spot, 0) >= least) return spot
+    }
+    return null
+  }
+
+  // The dog walks its round: where there is no good place for a steak, there may be one a moment later.
+  private awaitSteakSpot(who: SpecialistKind, id: number, least: number): Spot {
+    const started = this.world.time
+    let spot = this.steakSpot(who, id, least)
+    while (!spot) {
+      if (this.world.outcome !== 'playing' || this.world.time > started + BAIT.patience) {
+        throw new GivenUp('has nowhere to put the dog to sleep unseen', who)
+      }
+      for (const { kind } of this.world.specialists) this.hide(kind, 6)
+      this.pass(BAIT.again)
+      spot = this.steakSpot(who, id, least)
+    }
+    return spot
+  }
+
+  private bait(who: SpecialistKind, index: number, next: Walkthrough): void {
+    if (index >= this.mission.dogs.length) throw new GivenUp('no such dog')
+    const id = dogIdOf(this.mission, index)
+    if (this.isDown(id)) return
+    if (!this.specialist(who).supplies.steaks) throw new GivenUp('has no steak left')
+    // A dog carried away later may be found in the meantime.
+    const least = next.some((step) => 'hide' in step && step.hide === id) ? CARRY_OFF : Number.POSITIVE_INFINITY
+    const started = this.world.time
+    let spot = this.awaitSteakSpot(who, id, least)
+    for (;;) {
+      if (this.world.time > started + LIMIT / 4) throw new GivenUp('it never works')
+      this.walk(who, [this.throwing(spot), this.resting()], null)
+      // The dog and the guards have moved since the spot was chosen.
+      if (this.quietAfter(id, spot, this.hand.reaction[1]) >= least && this.click(who, { do: 'steak', target: { at: spot } })) break
+      this.mind(who)
+      this.pass(1)
+      spot = this.awaitSteakSpot(who, id, least)
+    }
+    const thrown = this.world.time
+    while (!this.isDown(id)) {
+      if (this.world.outcome !== 'playing') throw new GivenUp(this.world.outcome)
+      if (this.world.time > thrown + BAIT.asleep + PATIENCE) throw new GivenUp('the dog never falls asleep')
+      for (const { kind } of this.world.specialists) this.hide(kind, 6)
+      this.pass(0.25)
+    }
+  }
+
   private disable(who: SpecialistKind, device: Device): void {
     const { mission } = this.world
     const target = targetOf(mission, device)
@@ -512,7 +627,8 @@ class Player {
 
   // Anywhere out of sight for a good while.
   private resting(isFine: (spot: Spot) => boolean = () => true, seconds = REST): Phase {
-    return { finish: (spot, from, to) => (isFine(spot) && from + seconds <= to ? from : null) }
+    const isSafe = (spot: Spot) => isFine(spot) && this.isOutOfReach(spot, CHARGE.radius + BLAST_SPARE, (charge) => this.isFused(charge))
+    return { finish: (spot, from, to) => (isSafe(spot) && from + seconds <= to ? from : null) }
   }
 
   // Goes where the first phase takes place, does it, and starts again when it failed.
@@ -719,8 +835,9 @@ class Player {
     const { time } = this.world
     if (who.condition !== 'up' || who.legs.length || who.order) return false
     const short = this.isShort(who)
-    if (!short && this.isCalm(who, who.crawling, notice)) return false
-    if (!short && !isLow(who) && who.carrying === null && this.isCalm(who, true, REST)) return this.click(kind, { do: 'crawl' })
+    const doomed = !this.isOutOfReach(who, CHARGE.radius + BLAST_SPARE / 2, (charge) => this.isFused(charge))
+    if (!short && !doomed && this.isCalm(who, who.crawling, notice)) return false
+    if (!short && !doomed && !isLow(who) && who.carrying === null && this.isCalm(who, true, REST)) return this.click(kind, { do: 'crawl' })
     const way = this.shelters.reduce<Waypoint[] | null>((found, shelter) => found ?? this.planFor(who, time + 0.4, [shelter]), null) // biome-ignore format: a search
     if (!way) return false
     const change = way.findIndex(({ crawling }) => crawling !== who.crawling)
@@ -808,6 +925,9 @@ export const replay = (mission: Mission, clicks: Click[]): World => {
     for (; tick < when; tick++) world.step(TICK_SECONDS)
     world.order(who, command)
   }
-  for (let i = 0; i < 60 / TICK_SECONDS && world.outcome === 'playing'; i++) world.step(TICK_SECONDS)
+  // A timed charge may be awaited long after the last order.
+  const isFused = mission.events.some(({ effects }) => effects.some(({ kind }) => kind === 'fuse'))
+  const seconds = isFused ? LIMIT : 60
+  for (let i = 0; i < seconds / TICK_SECONDS && world.outcome === 'playing'; i++) world.step(TICK_SECONDS)
   return world
 }

@@ -1,15 +1,16 @@
 import type { Mission } from '../shared/mission/compile'
-import { type WatchName, watchersOf } from '../shared/mission/watch'
 import { guardsOf } from '../shared/world/guard'
+import { namesOf, type WatcherName } from './devices'
 import { type Diagnosis, diagnose } from './diagnosis'
 import { routesOf } from './routes'
 import type { Step, Walkthrough } from './walkthrough'
 
 // Those whom a step takes out of the watch.
-const silencedBy = (names: WatchName[], step: Step): WatchName[] => {
+const silencedBy = (names: WatcherName[], step: Step): WatcherName[] => {
   const guard = ['stun', 'knife', 'drown', 'snipe', 'railgun'].map((order) => (step as Record<string, unknown>)[order])
   const device = 'disable' in step ? step.disable : 'hack' in step ? step.hack : null
   if (device && 'camera' in device) return [`camera ${device.camera}`]
+  if ('steak' in step) return [`dog ${step.steak}`]
   return guard.flatMap((id) => (typeof id === 'number' ? [names[id]!] : []))
 }
 
@@ -22,8 +23,8 @@ const isAimedAtCrew = (mission: Mission, step: Step): boolean =>
 // The steps that calm patrols alone already rule out, told without playing.
 export const precheck = (mission: Mission, steps: Walkthrough): Diagnosis[] => {
   const places = new Map(mission.team.map(({ specialist, start }) => [specialist, start]))
-  const names = watchersOf(mission)
-  const silenced = new Set<WatchName>()
+  const names = namesOf(mission)
+  const silenced = new Set<WatcherName>()
   const disguised = new Set<string>()
   return routesOf(mission, steps)
     .filter(({ step }) => step < steps.length)
