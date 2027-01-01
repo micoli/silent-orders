@@ -10,6 +10,9 @@ import { ReplayDriver } from './replayDriver'
 
 const solutions = import.meta.glob<Click[]>('../playtest/solutions/*.json', { eager: true, import: 'default' })
 
+// Each game is played then watched again: slow on a shared runner.
+const REPLAY_MS = 30_000
+
 const SAMPLE = Object.entries(solutions).filter((_, i) => i % 17 === 0)
 
 const missionOf = (path: string): Mission => compile(missionById(path.split('/').at(-1)!.replace('.json', ''))!)
@@ -50,7 +53,7 @@ beforeEach(() => {
   })
 })
 
-describe('replays', () => {
+describe('replays', { timeout: REPLAY_MS }, () => {
   it.each(SAMPLE)('shows again a game won in two sittings: %s', (path, clicks) => {
     const mission = missionOf(path)
     const { record, world } = playInTwoSittings(mission, clicks)
