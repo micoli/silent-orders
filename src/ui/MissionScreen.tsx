@@ -77,6 +77,7 @@ export const MissionScreen = ({ play, onReplay, onQuit, onShow, players, extra, 
   const [restarting, setRestarting] = useState(false)
   const restart = (keepPlan: boolean) => {
     setRestarting(false)
+    setBrowsing(null)
     setMenu(false)
     onReplay?.(keepPlan)
   }
@@ -202,11 +203,12 @@ export const MissionScreen = ({ play, onReplay, onQuit, onShow, players, extra, 
           {vote}
         </Debrief>
       )}
-      {browsing && (
+      {browsing && !restarting && (
         <SavesPanel
           mission={json}
           saves={state.saves}
           loadLabel={state.shared ? texts.propose : undefined}
+          onRestart={askRestart}
           onLoad={(save) => {
             play.load(save)
             setMenu(false)

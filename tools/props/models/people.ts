@@ -38,6 +38,7 @@ import {
   webbing,
 } from '../harness.ts'
 import { box, type Color, cyl, oval, spread } from '../kit.ts'
+import type { Part } from '../mesh.ts'
 import { person } from '../person.ts'
 import { boltRifle } from '../rifles.ts'
 import { chest, womanChest } from '../trunk.ts'
@@ -228,3 +229,18 @@ export const deportee = () => civilian('wood', 'navy', 'wood_dark', 'wood_dark')
 export const deportee2 = () => civilian('red', 'black', 'black', 'red', true)
 export const deportee3 = () => civilian('navy', 'wood_dark', 'iron', 'black')
 export const deportee4 = () => civilian('sand', 'wood_dark', 'copper', 'blue', true)
+
+const prisoner = (coat: Color, trousers: Color, hair: Color, hat: Part[], beard: 'full' | 'stubble') =>
+  person({
+    coat,
+    trousers,
+    hands: 'skin_shade',
+    hair,
+    hat,
+    look: { mood: 'stern', beard },
+    gear: [neckline('skin_shade'), ...openCollar(coat), box(0.22, 0, 0.72, 0.08, 0.12, 0.14, 'iron')],
+  })
+export const prisonerOfWar = () => prisoner('khaki', 'khaki', 'wood_dark', [], 'full')
+export const prisonerOfWar2 = () => prisoner('sand', 'olive_dark', 'black', beanie('olive_dark'), 'stubble')
+export const prisonerOfWar3 = () => prisoner('olive', 'khaki', 'iron', [], 'full')
+export const prisonerOfWar4 = () => prisoner('wood_light', 'khaki', 'copper', cap('khaki'), 'stubble')

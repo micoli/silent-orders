@@ -45,7 +45,7 @@ const isAwake = ({ condition, carried }: Guard) => condition === 'up' || (condit
 const isOnFoot = ({ machine, ride }: Pick<Guard, 'machine' | 'ride'>) => !machine && !ride?.aboard
 
 const GUARD_IS_FIT: Partial<Record<Ability, (guard: Guard) => boolean>> = {
-  knife: (guard) => isOnFoot(guard) && isAwake(guard) && guard.state !== 'alert',
+  knife: (guard) => isOnFoot(guard) && isAwake(guard),
   stun: (guard) => isOnFoot(guard) && isAwake(guard) && guard.state !== 'alert',
   tie: ({ condition, carried, tied }) => condition === 'stunned' && !carried && !tied,
   gag: ({ condition, carried, tied, gagged }) => condition !== 'dead' && !carried && tied && !gagged,

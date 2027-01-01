@@ -45,7 +45,7 @@ The abilities of the first three eras.
 | Who | Abilities |
 |---|---|
 | Everyone | Walk, run (noisy), crawl, pick up, loot a tied or dead guard (2 s), heal, revive, fire a pistol (noisy, weak) |
-| Infiltrator | Knife (silent, lethal), stun (90 s), tie up a stunned guard (3 s), gag a tied one (2 s), carry and hide a body, climb marked walls |
+| Infiltrator | Knife (silent, lethal, even on a guard in alert), stun (90 s), tie up a stunned guard (3 s), gag a tied one (2 s), carry and hide a body, climb marked walls |
 | Spy | Take the uniform of a body, hold a guard's attention by talking, make a guard look elsewhere |
 | Sapper | Cut a fence, set a trap that silently takes down the guard who steps on it, set a timed charge, throw a grenade |
 | Marksman | Shoot one guard dead from up to 24 cells, in sight and without moving, with 4 cartridges; discovers guards from 28 cells |
@@ -171,9 +171,9 @@ Before a mission, the players may take along one specialist it does not call for
 - The saves of a mission form a tree ([ADR 0011](adr/0011-saves-form-a-bounded-tree.md)): the parent of a save is the one the mission was being played from. The screen indents only where the tree forks, and branches can be folded.
 - A named save is made at once, without a question, and called after the time played and the last objective reached. It can be renamed later; renaming an automatic save makes it a named one.
 - An automatic save is added when an objective is reached and after 60 s of play since the last save, but never while a guard is in alert or a specialist is down: it waits for things to settle. One is also added when leaving and before loading another save, whatever the situation, unless nothing was played since the last save or the mission is over.
-- A tree keeps 20 named and 10 automatic saves. The oldest automatic one makes room; past 20 named ones, saving is refused with a short message.
+- A tree keeps 50 named and 10 automatic saves. The oldest automatic one makes room; past 50 named ones, saving is refused with a short message.
 - Deleting a save keeps those that came after it, which move up to its parent.
-- Restarting starts a new branch. A mission goes on from its last save, unless it was won or restarted.
+- Restarting starts a new branch. It is offered first in the list of saves, in a shared game to the host only. A mission goes on from its last save, unless it was won or restarted.
 - From the title, medals, saves, extra specialists and personal settings can be exported to a file and imported on another device. Importing asks first, then replaces the settings and the saves of the same missions, adds the medals and keeps the rest; it changes nothing when they do not all fit. Saves of another version of the format are left out, and so is the token that proves who a player is in a shared game.
 - The tree of a shared game is apart from the host's own. It follows the game to the next host and is gone once back in the lobby.
 

@@ -1,0 +1,16 @@
+[
+  { "who": "marksman", "snipe": 0 },
+  { "who": "marksman", "snipe": 1 },
+  { "who": "marksman", "go": [5, 4] },
+  { "who": "sapper", "cut": [28, 14] },
+  { "who": "sapper", "go": [12, 5] },
+  { "who": "technician", "disable": { "lock": 0 } },
+  { "who": "spy", "escort": 0 },
+  { "who": "spy", "go": [6, 12] },
+  { "who": "technician", "disable": { "lock": 1 } },
+  { "who": "sapper", "escort": 1 },
+  { "who": "sapper", "go": [6, 16] },
+  { "who": "technician", "disable": { "lock": 2 } },
+  { "who": "infiltrator", "escort": 2 },
+  { "who": "infiltrator", "go": [6, 20] }
+]

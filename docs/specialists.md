@@ -152,7 +152,7 @@ Uses water as a way in, and later takes the team across. Built in two steps, eac
 - Hurt to zero in the water, they go down on the closest bank, where a teammate can revive them.
 
 **`drown`**
-- From the water, on a guard on foot within 1.5 cells, who is not in alert. Same conditions as the knife.
+- From the water, on a guard on foot within 1.5 cells, who is not in alert. Same conditions as the stun.
 - Silent, and leaves **no body**: nothing to find, carry or strip. It counts as a kill.
 - It works from under water, which is the point: approach unseen, wait for the patrol to come by, pull.
 

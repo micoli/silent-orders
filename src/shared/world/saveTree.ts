@@ -1,7 +1,7 @@
 import type { Entry } from './journal'
 import type { World, WorldState } from './world'
 
-export const MAX_NAMED = 20
+export const MAX_NAMED = 50
 export const MAX_AUTOMATIC = 10
 export const NAME_LENGTH = 40
 const AUTOMATIC_EVERY = 60

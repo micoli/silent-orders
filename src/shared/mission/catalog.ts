@@ -66,6 +66,7 @@ const ROWS: Record<Model['group'], Record<string, Row>> = {
     flag: [0.4, 0.4, 0],
     searchlight: [0.8, 0.8, 0],
     mortar: [0.7, 0.7, 0],
+    watchtower: [2.2, 2.2, 2.6],
   },
   vehicles: {
     car: [1.8, 3.9, 1.3],
@@ -228,6 +229,10 @@ const ROWS: Record<Model['group'], Record<string, Row>> = {
     dromedary: [0.8, 2.1, 1.5],
     llama: [0.7, 2, 1.3],
     carpets: [2.2, 1.4, 0, false],
+    'bamboo-barrack': [4, 3, 2.8],
+    'ox-cart': [1.6, 3.4, 1],
+    buffalo: [1, 2.2, 1.1],
+    dike: [3, 1, 0.6],
   },
   space: {
     dome: [3.6, 3.6, 2],
@@ -240,6 +245,11 @@ const ROWS: Record<Model['group'], Record<string, Row>> = {
 
 // What the editor says of a model, for those whose name alone says little.
 export const MODEL_NAMES: Partial<Record<string, { fr: string; en: string }>> = {
+  watchtower: { fr: 'Mirador', en: 'Watchtower' },
+  'bamboo-barrack': { fr: 'Baraque en bambou', en: 'Bamboo barrack' },
+  'ox-cart': { fr: 'Char à bœufs', en: 'Ox cart' },
+  buffalo: { fr: 'Buffle', en: 'Water buffalo' },
+  dike: { fr: 'Diguette', en: 'Dike' },
   'arsenal-front': { fr: 'Façade de l’arsenal', en: 'Arsenal front' },
   handcart: { fr: 'Charrette à bras', en: 'Handcart' },
   'shop-sign-post': { fr: 'Enseigne sur pied', en: 'Shop sign post' },

@@ -1,0 +1,129 @@
+{
+  "base": "rice-field-camp",
+  "briefing": {
+    "fr": "Luçon, janvier 1945. Dix-huit prisonniers malades sont derrière les barbelés, et l’espionne n’a pas pu venir. Menez-les aux chars à bœufs. La porte sud est gardée. Restez à l’écoute.",
+    "en": "Luzon, January 1945. Eighteen sick prisoners are behind the wire, and the spy could not come. Walk them to the ox carts. The south gate is guarded. Stay by the radio."
+  },
+  "par": 900,
+  "team": [
+    {
+      "specialist": "infiltrator",
+      "start": {
+        "level": 0,
+        "x": 3,
+        "y": 3
+      }
+    },
+    {
+      "specialist": "marksman",
+      "start": {
+        "level": 0,
+        "x": 5,
+        "y": 3
+      }
+    },
+    {
+      "specialist": "sapper",
+      "start": {
+        "level": 0,
+        "x": 7,
+        "y": 3
+      }
+    },
+    {
+      "specialist": "technician",
+      "start": {
+        "level": 0,
+        "x": 5,
+        "y": 5
+      }
+    }
+  ],
+  "guards": [
+    {
+      "kind": "sentry",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 40.5,
+          "y": 13,
+          "wait": 0,
+          "facing": 0
+        }
+      ]
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": {
+        "fr": "Prendre la liste des transferts",
+        "en": "Take the transfer list"
+      },
+      "item": "documents",
+      "at": {
+        "level": 0,
+        "x": 41,
+        "y": 7
+      },
+      "hidden": true
+    }
+  ],
+  "events": [
+    {
+      "trigger": {
+        "kind": "zone",
+        "level": 0,
+        "shape": {
+          "x": 28,
+          "y": 4,
+          "width": 29,
+          "height": 20
+        }
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Un prisonnier parle d’une liste : les hommes que l’on emmène demain. Elle est près des baraques. Prenez-la.",
+        "en": "A prisoner speaks of a list: the men to be moved tomorrow. It is near the barracks. Take it."
+      },
+      "effects": [
+        {
+          "kind": "objective",
+          "objective": 5
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 2
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Une colonne approche par la route. Les chars partent vers le nord : rejoignez-les au bord de la rivière.",
+        "en": "A column is coming up the road. The carts are moving north: join them by the river."
+      },
+      "effects": [
+        {
+          "kind": "reinforcements",
+          "count": 3,
+          "focus": {
+            "level": 0,
+            "x": 20,
+            "y": 26
+          }
+        },
+        {
+          "kind": "extraction",
+          "level": 0,
+          "shape": {
+            "x": 2,
+            "y": 1,
+            "width": 8,
+            "height": 6
+          }
+        }
+      ]
+    }
+  ]
+}
