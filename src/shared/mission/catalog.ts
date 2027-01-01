@@ -84,6 +84,7 @@ const ROWS: Record<Model['group'], Record<string, Row>> = {
     helicopter: [1.6, 4.4, 1.85],
     drone: [1.2, 3.2, 0.9],
     'half-track': [2.1, 5.4, 1.8],
+    'supply-train': [2.2, 14, 2.9],
     fighter: [1.4, 6.2, 1.4],
     jet: [1.6, 7.6, 1.5],
     'cargo-plane': [2.4, 10.6, 2.4],

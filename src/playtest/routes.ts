@@ -33,6 +33,7 @@ const patrolOf = (mission: Mission, guard: number): Spot[] => guardsOf(mission)[
 // Where a step can be done, or where the mission can be left without a step.
 export const goalsOf = (mission: Mission, step: Step | undefined): Spot[] => {
   if (!step) return nodesWhere(mission, mission.extraction.level, (spot) => insidePolygon(mission.extraction.points, spot))
+  if ('detonate' in step) return []
   const objective = 'take' in step ? step.take : 'charge' in step ? step.charge : null
   if (objective !== null) {
     const goal = mission.objectives[objective]

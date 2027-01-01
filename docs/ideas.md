@@ -20,7 +20,7 @@ Status: **built**, **partly**, **open** (proposed, not built), **excluded** (out
 | `deadline` effect | Countdown on screen, required objective failed | Before dawn | medium |
 | `breach` effect | A named compartment opens to the vacuum; the wards must keep a way in air | Decompression | medium |
 | Wall breach | A `destroy` objective gains an optional `opens`, a segment of wall which opens for paths and sight when its charge goes off | The breach at Amiens | medium to large |
-| `convoy` effect and detonator | A vehicle enters on cue; a charge fired on order, not after its 20 s fuse | The midnight bridge | large |
+| `convoy` effect and detonator (built) | A vehicle enters on cue; a charge fired on order, not after its 20 s fuse | The midnight bridge | large |
 
 Each keeps recorded games identical, with defaults for older saves, and needs the editor, the simulated player and `missions:variant` to know it.
 
@@ -93,7 +93,7 @@ A charge destroys only the target of a `destroy` objective. A vehicle cannot be 
 | The burnt man | `burnt-man` | Cold War | 4 | 18 + 4 | none (no escort objective by event, see below) | built |
 | The pianist | `pianist` | 1943 | 4 | 16 + 1 | `passing` escort (no `transmit`, see below) | built |
 | Before dawn | `montluc` | 1943 | 4 | 20 + 3 | deadline | built |
-| The midnight bridge | | 1943 | 4 | 19 + 4 | convoy, detonator | open |
+| The midnight bridge | `midnight-bridge` | 1943 | 4 | 19 + 4 | convoy, detonator | built |
 | Decompression | | 2350 | 4 | 16 + 3 | breach effect | open |
 | **Hostage rescues** | | | | | | |
 | The van in Lyon | `lyon-van` | 1943 | 3 | 9 | looks | built |
@@ -186,6 +186,8 @@ As built: a jeep stands for the truck; the first event moves two foot patrols no
 | Objective: first charge laid | An inspection walks the deck: 4 reinforcements |
 | Time: 15 min | The train enters the map: blow the bridge |
 | Objective: bridge down | Both ends converge on the ridge, the exit moves downstream |
+
+As built: the original keeps the 20 s fuse and has no train; the evolved version puts both piers on a detonator, and firing without the train loses the mission. The viaduct is a deck over the stream on one level, with no alarm box. The first event moves a patrol, the train comes at 150 s. Three guards added by the evolved version each watch an objective which one specialist alone can clear, and the diver swims in from the south. Simulated player: original 3 of 4 steady games and 6 of 6 sloppy ones, evolved 4 of 4 and 6 of 6; the removal proof holds. The evolved game is only 1.1 times as long as the original.
 
 ### Decompression (*Décompression*)
 

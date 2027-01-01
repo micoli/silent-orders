@@ -960,7 +960,10 @@ export class Play {
         coned: guards.filter((guard) => this.hasCone(guard)),
         targets: this.targets(),
         planned: this.planned(),
-        range: this.armed !== null && ABILITIES[this.armed].far ? { reach: ABILITIES[this.armed].reach, from: this.standing } : null,
+        range:
+          this.armed !== null && ABILITIES[this.armed].far && Number.isFinite(ABILITIES[this.armed].reach)
+            ? { reach: ABILITIES[this.armed].reach, from: this.standing }
+            : null,
         selection: this.selection,
         goalAir: this.breathing().goal,
         peek: this.breathing().peek,

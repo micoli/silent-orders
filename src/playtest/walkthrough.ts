@@ -12,6 +12,8 @@ export type Step =
   | (Who & { go: Place })
   | (Who & { take: number })
   | (Who & { charge: number })
+  // Fires the charges on a detonator once a convoy is within reach of them; the number of one of their objectives.
+  | (Who & { detonate: number })
   | (Who & { cut: Place })
   | (Who & { stun: number })
   | (Who & { knife: number })

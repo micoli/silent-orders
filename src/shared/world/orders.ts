@@ -135,7 +135,12 @@ const objectivesOf = (world: World, ability: Ability): Candidate[] => {
   const { mission, done, charges } = world
   const objectives = mission.objectives.flatMap((objective, index) => {
     const at = ability === 'take' && objective.kind === 'take' ? objective.at : ability === 'charge' && objective.kind === 'destroy' ? objective.target : null // biome-ignore format: a choice
-    if (!at || !world.isShown(index) || done[index] || charges.some((charge) => charge.objective === index)) return []
+    const isLaid = charges.some((charge) => charge.objective === index)
+    if (ability === 'detonate') {
+      const target = objective.kind === 'destroy' && objective.detonator && isLaid ? objective.target : null
+      return target ? [{ ...spotOf(target), z: heightOf(target.level), target: { objective: index } }] : []
+    }
+    if (!at || !world.isShown(index) || done[index] || isLaid) return []
     return [{ ...spotOf(at), z: heightOf(at.level), target: { objective: index } }]
   })
   return ability === 'charge' ? [...objectives, ...panelsOf(world)] : objectives
@@ -285,6 +290,7 @@ const isInReach = (world: World, who: Specialist, ability: Ability, aim: Candida
     return !isThrough && who.level === aim.level && distance(who, surfaceOf(world, who, aim)) <= reach
   }
   if (ability === 'hack') return isInHackReach(world, who, aim)
+  if (ability === 'detonate') return true
   const height = 'guard' in aim.target ? CHEST.standing : CHEST.crawling
   if (distance(who, aim) > reach) return false
   // A machine is aimed at where it is, not above.
@@ -421,7 +427,13 @@ const EFFECTS: Record<Ability, (world: World, who: Specialist, aim: Candidate) =
     world.mission = withCut(world.mission, cut)
   },
   trap: (world, _, aim) => world.traps.push(spotOf(aim)),
-  charge: (world, _, aim) => world.charges.push({ ...spotOf(aim), ...(aim.target as { objective: number } | { panel: number }), left: CHARGE.fuse }), // biome-ignore format: a call
+  charge: (world, _, aim) => {
+    const target = aim.target as { objective: number } | { panel: number }
+    const objective = 'objective' in target ? world.mission.objectives[target.objective] : undefined
+    const held = objective?.kind === 'destroy' && objective.detonator ? { held: true } : {}
+    world.charges.push({ ...spotOf(aim), ...target, ...held, left: CHARGE.fuse })
+  },
+  detonate: (world) => world.detonate(),
   grenade: (world, who, aim) => {
     who.armedFor = PISTOL.drawnSeconds
     world.grenades.push({ from: { ...spotOf(who), z: who.z }, to: spotOf(aim), left: GRENADE.flight })

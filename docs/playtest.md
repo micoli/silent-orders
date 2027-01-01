@@ -150,6 +150,7 @@ What the simulated player of [ADR 0010](adr/0010-missions-are-proved-by-a-simula
 | Pad number one | cold-war | 17 | 4 | 4/4 | 4/6 | 4:02 | 20.0 |
 | The final | 2020s | 18 | 5 | 4/4 | 3/6 | 3:11 | 23.3 |
 | The Oullins workshops | 1943 | 13 | 4 | 3/4 | 3/6 | 4:36 | 21.7 |
+| The midnight bridge | 1943 | 19 | 4 | 3/4 | 6/6 | 4:00 | 21.2 |
 | The cafés of Trieste | cold-war | 13 | 5 | 3/4 | 0/6 | 3:00 | 25.3 |
 | The mine at the dam | 2020s | 16 | 4 | 3/4 | 2/6 | 3:06 | 21.0 |
 | Pit box seven | 2020s | 18 | 4 | 4/4 | 4/6 | 4:00 | 21.8 |

@@ -1,5 +1,6 @@
 import { ITEMS } from '../shared/mission/catalog'
 import type { ObjectiveJson } from '../shared/mission/schema'
+import { CheckBox } from './CheckBox'
 import { Choice } from './Choice'
 import { NumberField } from './NumberField'
 import { ShapeFields } from './ShapeFields'
@@ -22,6 +23,13 @@ export const ObjectiveFields = ({ objective, onChange, onRemove }: Props) => {
       )}
       {(kind === 'reach' || kind === 'escort') && (
         <ShapeFields shape={objective.shape} onChange={(shape) => onChange({ ...objective, shape })} />
+      )}
+      {kind === 'destroy' && (
+        <CheckBox
+          label="On a detonator"
+          checked={objective.detonator ?? false}
+          onChange={(detonator) => onChange({ ...objective, detonator: detonator || undefined })}
+        />
       )}
       {kind === 'escort' && (
         <NumberField

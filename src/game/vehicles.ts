@@ -23,7 +23,8 @@ export class Vehicles {
       const known = this.shown.get(vehicle.id) ?? this.add(vehicle, inEra(vehicle.model, mission.era))
       const crew = guards.filter((guard) => guard.ride?.vehicle === vehicle.id && isAboard(guard))
       const isSeen = crew.some(({ id }) => sightings.get(id)?.visible)
-      const isParked = !crew.length && known.at !== null
+      // A convoy is too big not to be noticed.
+      const isParked = !vehicle.away && (vehicle.convoy || (!crew.length && known.at !== null))
       if (isSeen || isParked) known.at = vehicle
       else if (!crew.some(({ id }) => sightings.has(id))) known.at = null
       known.machine.group.visible = known.at !== null

@@ -82,6 +82,7 @@ In `briefing` and `context`, `[Whispering, afraid.]` tells the voice how to read
 - A vehicle drives straight from stop to stop: give one stop to each corner, on a road at least as wide as it, with half its length free around each stop. Its stops do not move by themselves, and the scenery keeps off its way. The first of the crew drives. `facing` is where each looks from the front of the vehicle: 90 to its right, -90 to its left, 180 behind. Models, eras and seats are in [vehicles.ts](../../src/shared/mission/vehicles.ts).
 - A camera drawn on a wall hangs from the side it looks at. `sweep` is how many degrees it turns in all, 0 for a fixed one. None in 1943.
 - A drone flies straight over walls and fences, and sees nothing under a roof. Only in the 2020s and 2350.
+- A vehicle with `"convoy": true` is absent until a `convoy` event brings it in. It needs no `crew`, drives to its last stop and stays there. Give a `destroy` objective `"detonator": true` for a charge which waits for the order: fired by `{ "who": "sapper", "detonate": 1 }` once a convoy is within 3 cells of a charge, or the mission is lost. A variant sets both with `detonators`, the objectives of the original, and `vehicles`.
 - `stun`, `knife`, `uniform`, `hide`, `snipe`, `railgun` and `drown` count the guards first, then the crews, the cameras and the drones. The simulated player avoids machines, and shoots one only for a `snipe`.
 
 ### Marksman, technician and diver

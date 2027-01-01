@@ -71,7 +71,7 @@ import {
   VACUUM,
 } from './rules'
 import { chestOf, eyeOf, isLow, isUnderWater, lieBack, newSpecialist, paceOf, type Specialist, sightOf, waysOf } from './specialist'
-import { seatCrew, stepOff, type Vehicle, vehiclesOf } from './vehicle'
+import { closestOnVehicle, seatCrew, stepOff, type Vehicle, vehiclesOf } from './vehicle'
 import { stepVehicle } from './vehicleMind'
 import { type Escort, escortsOf, isEscortLost, isExposed, isLedBy, release, settleWards, stepWards, type Ward, wardsOf } from './ward'
 
@@ -114,6 +114,8 @@ export interface Charge extends Spot {
   objective?: number
   panel?: number
   left: number
+  // Waits for the order to fire.
+  held?: boolean
 }
 
 // A guard without a suit whose compartment was breached.
@@ -363,6 +365,11 @@ export class World {
 
   apply(effect: Effect): void {
     switch (effect.kind) {
+      case 'convoy': {
+        const vehicle = this.vehicles[effect.vehicle]
+        if (vehicle) vehicle.away = false
+        break
+      }
       case 'deadline':
         if (!this.isDone(effect.objective)) this.outcome = 'lost'
         break
@@ -897,6 +904,7 @@ export class World {
     // Before the charges, so that whoever one of them dooms gets all of their time.
     this.stepDoomed(seconds)
     for (const charge of this.charges) {
+      if (charge.held) continue
       charge.left -= seconds
       if (charge.left > 0) continue
       if (charge.panel !== undefined) {
@@ -907,6 +915,31 @@ export class World {
       this.explode(charge, CHARGE, false)
     }
     this.charges = this.charges.filter(({ left }) => left > 0)
+  }
+
+  // Whether a convoy stands within reach of the blast of one of the charges waiting for the order.
+  get isConvoyAtCharges(): boolean {
+    return this.charges.some(
+      (charge) =>
+        charge.held &&
+        this.vehicles.some(
+          (vehicle) =>
+            vehicle.convoy &&
+            !vehicle.away &&
+            vehicle.level === charge.level &&
+            distance(closestOnVehicle(vehicle, charge), charge) <= CHARGE.radius,
+        ),
+    )
+  }
+
+  // Fires the charges that wait for the order. Without a convoy to take with them, they are wasted and the mission is lost.
+  detonate(): void {
+    if (!this.isConvoyAtCharges) this.outcome = 'lost'
+    for (const charge of this.charges) {
+      if (!charge.held) continue
+      charge.held = false
+      charge.left = 0
+    }
   }
 
   private stepDoomed(seconds: number): void {

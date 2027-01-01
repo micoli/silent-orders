@@ -25,6 +25,7 @@ An event has one trigger, a warning and one or more effects.
 | Objective | a given objective is done |
 | Zone | a specialist enters a given area |
 | Time | a given time has passed since the first order of the team |
+| Laid | a charge on a detonator is in place |
 
 | Effect | Does |
 |---|---|
@@ -33,6 +34,7 @@ An event has one trigger, a warning and one or more effects.
 | Objective | a hidden objective appears |
 | Extraction | the exit zone moves |
 | Rearm | a disabled alarm or lock works again |
+| Convoy | a vehicle comes in |
 
 - No trigger on alert: it would punish the players twice.
 - Events are not told in the briefing. A radio message, in text, warns 30 s before the effect (set for each event), with a countdown on screen. Plans under way are not interrupted.

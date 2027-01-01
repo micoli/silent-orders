@@ -31,6 +31,8 @@ export const VEHICLES: Record<string, VehicleModel> = {
     speed: 2.6,
     seats: [seat(-0.45, 0.6, null), seat(0.45, 0.6, null), seat(-0.45, -0.4, 1.05), seat(0.45, -1.2, 1.05), seat(-0.45, -2, 1.05)],
   },
+  // A convoy only: nobody is seen in the cab.
+  'supply-train': { eras: ['1943'], speed: 2.5, seats: [seat(0, 4.35, null)] },
   pickup: {
     eras: ['cold-war', '2020s'],
     speed: 3.5,

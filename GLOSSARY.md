@@ -46,6 +46,13 @@ _Avoid_: Captain, commander
 What a crew patrols in: a driver and any passengers, each a guard who looks their own way.
 _Avoid_: Car, truck
 
+**Convoy**:
+A vehicle which is absent until an event brings it in, drives to where it stops and needs no crew.
+
+**Detonator**:
+What a charge waits for on some targets: the sapper fires it on order, from anywhere. Fired with no convoy within reach, it loses the mission.
+_Avoid_: Remote, trigger
+
 **Crew**:
 The guards of a vehicle, the driver first.
 

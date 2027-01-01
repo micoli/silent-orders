@@ -26,11 +26,15 @@ export const isRevealed = (mission: Mission, states: EventState[], objective: nu
 export const isWinPending = (mission: Mission, states: EventState[]): boolean =>
   mission.events.some(
     ({ effects }, i) =>
-      states[i]!.warned !== null && !states[i]!.fired && effects.some(({ kind }) => kind === 'objective' || kind === 'extraction'),
+      states[i]!.warned !== null &&
+      !states[i]!.fired &&
+      effects.some(({ kind }) => kind === 'objective' || kind === 'extraction' || kind === 'convoy'),
   )
 
 const isTriggered = (world: World, { trigger }: MissionEvent): boolean => {
   if (trigger.kind === 'objective') return world.isDone(trigger.objective)
+  if (trigger.kind === 'laid')
+    return world.isDone(trigger.objective) || world.charges.some(({ objective }) => objective === trigger.objective)
   if (trigger.kind === 'time') return world.played >= trigger.seconds
   const points = pointsOf(trigger.shape)
   return world.specialists.some((who) => who.level === trigger.level && insidePolygon(points, who))

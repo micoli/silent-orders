@@ -120,6 +120,8 @@ const objective = z.discriminatedUnion('kind', [
     target: spot.extend({ model: z.string().min(1), turn: z.number().int().min(0).max(3).default(0) }),
     // Floats above the target from the moment the objective is known.
     item: z.string().min(1).optional(),
+    // Its charge waits for the order to fire, which only counts with a convoy within reach of the blast.
+    detonator: z.boolean().optional(),
   }),
   z.strictObject({ kind: z.literal('reach'), ...goal, level: z.number().int().min(0), shape }),
   // Met once enough of a group stands in the zone, all of them unless `minimum` says otherwise.
@@ -192,7 +194,9 @@ export const missionSchema = z.strictObject({
               facing: z.number().min(-180).max(180).default(0),
             }),
           )
-          .min(1),
+          .default([]),
+        // Absent until an event brings it in, it drives to its last stop and stays there. It needs no crew.
+        convoy: z.boolean().optional(),
       }),
     )
     .default([]),
