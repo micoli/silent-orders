@@ -126,6 +126,7 @@ export interface Mission {
   team: MissionJson['team']
   guards: MissionJson['guards']
   cameras: MissionJson['cameras']
+  dogs: NonNullable<MissionJson['dogs']>
   drones: MissionJson['drones']
   vehicles: MissionJson['vehicles']
   alarms: Spot[]
@@ -534,6 +535,7 @@ export const compile = (json: MissionJson): Mission => {
     team: json.team,
     guards: json.guards,
     cameras: json.cameras,
+    dogs: json.dogs ?? [],
     drones: json.drones,
     vehicles: json.vehicles,
     alarms: json.alarms,

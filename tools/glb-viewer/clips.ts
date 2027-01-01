@@ -1,5 +1,6 @@
 import * as THREE from 'three'
 import { SWAYS } from '../../src/game/beasts'
+import { DOG_JOINTS, DOG_STANCES, type DogStance, dogPoseOf } from '../../src/game/dogPose'
 import { type Gait, GEAR, JOINTS, type Motion, poseOf, postureOf, type Stance } from '../../src/game/pose'
 
 export const POSTURE = 'posture'
@@ -123,12 +124,38 @@ const beastClip = (): THREE.AnimationClip => {
   return new THREE.AnimationClip('sway', STILL_SECONDS, tracks)
 }
 
+const dogClip = (stance: DogStance): THREE.AnimationClip => {
+  const times = timesOf(STILL_SECONDS)
+  const poses = times.map((time) => dogPoseOf(stance, time))
+  const turned = (turn: readonly [number, number, number]) => new THREE.Quaternion().setFromEuler(new THREE.Euler(...turn))
+  return new THREE.AnimationClip(stance, STILL_SECONDS, [
+    moves(
+      'body',
+      times,
+      poses.map(({ body }) => new THREE.Vector3(0, body.y, body.z)),
+    ),
+    turns(
+      'body',
+      times,
+      poses.map(({ body }) => turned([0, 0, body.roll])),
+    ),
+    ...DOG_JOINTS.map((joint) =>
+      turns(
+        joint,
+        times,
+        poses.map(({ joints }) => turned(joints[joint])),
+      ),
+    ),
+  ])
+}
+
 // The game moves its models in code, so the clips are sampled from that code.
 export const clipsOf = (key: string, model: THREE.Object3D): THREE.AnimationClip[] => {
   if (JOINTS.every((joint) => model.getObjectByName(joint))) {
     const soft = !/^(guard|officer)-/.test(key)
     return MOVES.map(([stance, gait]) => personClip(stance, gait, model, soft))
   }
+  if (['body', ...DOG_JOINTS].every((joint) => model.getObjectByName(joint))) return DOG_STANCES.map(dogClip)
   if (Object.keys(SWAYS).every((joint) => model.getObjectByName(joint))) return [beastClip()]
   return []
 }

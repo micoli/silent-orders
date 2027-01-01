@@ -322,6 +322,7 @@ const fr = {
     uniform: 'Uniforme',
     talk: 'Parler',
     stone: 'Caillou',
+    steak: 'Steak',
     cut: 'Couper',
     trap: 'Piège',
     charge: 'Charge',
@@ -354,6 +355,7 @@ const fr = {
     diver: 'Nageur',
     spy: 'Espionne',
     technician: 'Technicien',
+    handler: 'Maître-chien',
   } satisfies Record<SpecialistKind, string>,
 }
 
@@ -663,6 +665,7 @@ const en: Texts = {
     uniform: 'Uniform',
     talk: 'Talk',
     stone: 'Stone',
+    steak: 'Steak',
     cut: 'Cut',
     trap: 'Trap',
     charge: 'Charge',
@@ -695,6 +698,7 @@ const en: Texts = {
     diver: 'Diver',
     spy: 'Spy',
     technician: 'Technician',
+    handler: 'Dog handler',
   },
 }
 

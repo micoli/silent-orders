@@ -41,7 +41,15 @@ export class RadioWatch {
 
   private hasHeard(guard: Guard, caller: Guard): boolean {
     const before = this.last.get(guard.id)
-    if (!before || guard.machine || guard.condition !== 'up' || guard.state !== 'search' || guard.timer <= before.timer) return false
+    if (
+      !before ||
+      guard.machine ||
+      guard.kind === 'dog' ||
+      guard.condition !== 'up' ||
+      guard.state !== 'search' ||
+      guard.timer <= before.timer
+    )
+      return false
     if (distance(guard.focus, caller.focus) > DRIFT) return false
     return Math.hypot(distance(guard, caller), guard.z - caller.z) <= VACUUM.radio + STRAYED
   }

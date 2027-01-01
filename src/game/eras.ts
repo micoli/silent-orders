@@ -8,6 +8,7 @@ export const DATED = [
   'diver',
   'spy',
   'technician',
+  'handler',
   'car',
   'black-car',
   'jeep',
@@ -24,6 +25,9 @@ export const DATED = [
   'passer-dress',
   'passer-worker',
 ]
+
+// The dog handler has no place among the stars.
+export const isDrawnIn = (model: string, era: MissionJson['era']): boolean => model !== 'handler' || era !== '2350'
 
 export const inEra = (model: string, era: MissionJson['era']): string =>
   era === '1943' || !DATED.includes(model) ? model : `${model}-${era}`

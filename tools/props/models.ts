@@ -1,3 +1,4 @@
+import * as hound from './dog.ts'
 import type { Part } from './mesh.ts'
 import * as city from './models/city.ts'
 import * as containers from './models/containers.ts'
@@ -32,7 +33,7 @@ export const FURNITURE = { containers, office, military, vehicles, industry, out
 
 export const MODELS: Record<string, () => Part[]> = Object.assign(
   {},
-  ...[...Object.values(FURNITURE), items, fittings, people, passers, variants, ...ERAS].map((group) =>
+  ...[...Object.values(FURNITURE), items, hound, fittings, people, passers, variants, ...ERAS].map((group) =>
     named(group as Record<string, () => Part[]>),
   ),
 )

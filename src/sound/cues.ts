@@ -2,7 +2,7 @@ import { distance } from '../shared/geometry/polygon'
 import { airlocksOf, isInSpace, isThrough, LEVEL_HEIGHT, type Link } from '../shared/mission/compile'
 import type { SpecialistKind } from '../shared/mission/schema'
 import { type Body, heightOf, near } from '../shared/world/body'
-import type { Guard, GuardState } from '../shared/world/guard'
+import { type Guard, type GuardState, isDog } from '../shared/world/guard'
 import { ARM_REACH, DROWN_REACH, HOLOGRAM, LOW_AIR, STONE, VACUUM } from '../shared/world/rules'
 import type { Specialist } from '../shared/world/specialist'
 import { isLeadable } from '../shared/world/ward'
@@ -161,7 +161,7 @@ export class Cues {
         return step('team', who, before.specialists.get(who.kind), now.specialists.get(who.kind)!, who.crawling, stride, who.wet)
       }),
       ...world.guards.flatMap((guard) => {
-        if (guard.condition !== 'up' || guard.machine || guard.ride?.aboard || !isHeard(world, guard)) return []
+        if (guard.condition !== 'up' || guard.machine || isDog(guard) || guard.ride?.aboard || !isHeard(world, guard)) return []
         const stride = guard.state === 'alert' ? STRIDE.run : STRIDE.walk
         return step('guard', guard, before.guards.get(guard.id), now.guards.get(guard.id)!, false, stride)
       }),
@@ -173,7 +173,9 @@ const sound = (name: EffectName, at: Place | null = null): Cue => ({ kind: 'soun
 
 const blowOn = (world: World, before: Snapshot, guard: Guard): EffectName | null => {
   if (world.traps.length < before.traps) return 'trap-snap'
-  const byHand = world.specialists.some((who) => who.kind === 'infiltrator' && near(who, guard, ARM_REACH + 0.2))
+  const byHand = world.specialists.some(
+    (who) => (who.kind === 'infiltrator' || who.kind === 'handler') && near(who, guard, ARM_REACH + 0.2),
+  )
   if (!byHand) return null
   return guard.condition === 'dead' ? 'knife' : 'stun'
 }
@@ -192,6 +194,10 @@ const guardCues = (world: World, before: Snapshot): Cue[] =>
     const was = before.guards.get(guard.id)
     if (!was) return []
     if (guard.machine) return machineCues(guard, was)
+    if (isDog(guard)) {
+      if (guard.carried !== was.carried) return [sound(guard.carried ? 'lift' : 'drop', guard)]
+      return guard.state === 'alert' && was.state !== 'alert' ? [sound('bark', guard)] : []
+    }
     const cues: Cue[] = []
     if (isAwake(was) && !isAwake(guard)) {
       const blow = blowOn(world, before, guard)

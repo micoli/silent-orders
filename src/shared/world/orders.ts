@@ -7,7 +7,7 @@ import { nearestFree, watersAround } from '../space/path'
 import { canPierce, canSee } from '../space/sight'
 import { halt, heightOf, spotOf } from './body'
 import { ABILITIES, type Ability, hasAbility, type Target, type Use } from './commands'
-import type { Guard } from './guard'
+import { type Guard, isDog } from './guard'
 import { glance, raise } from './guardMind'
 import {
   CHARGE,
@@ -24,6 +24,7 @@ import {
   PULSE,
   REVIVED_HEALTH,
   RIFLE,
+  STEAK,
   STONE,
   TALK_SECONDS,
   WARD,
@@ -43,6 +44,10 @@ const STAND_OFF = 0.45
 const isAwake = ({ condition, carried }: Guard) => condition === 'up' || (condition === 'crying' && !carried)
 
 const isOnFoot = ({ machine, ride }: Pick<Guard, 'machine' | 'ride'>) => !machine && !ride?.aboard
+
+// A dog is only put to sleep, with a steak, then carried.
+const isFit = (guard: Guard, ability: Ability, rules: typeof GUARD_IS_FIT): boolean =>
+  (!isDog(guard) || ability === 'carry') && rules[ability]!(guard)
 
 const GUARD_IS_FIT: Partial<Record<Ability, (guard: Guard) => boolean>> = {
   knife: (guard) => isOnFoot(guard) && isAwake(guard),
@@ -157,7 +162,7 @@ export const candidatesFor = (world: World, who: Specialist, ability: Ability): 
   const { on } = ABILITIES[ability]
   if (on === 'guard') {
     const candidates = world.guards
-      .filter((guard) => world.sightings.get(guard.id)?.visible && GUARD_IS_FIT[ability]!(guard))
+      .filter((guard) => world.sightings.get(guard.id)?.visible && isFit(guard, ability, GUARD_IS_FIT))
       .filter((guard) => ability !== 'drown' || isAtBank(world, guard))
       // Nothing said in the vacuum is heard.
       .filter((guard) => ability !== 'talk' || !isInVacuum(world.mission, guard))
@@ -192,7 +197,7 @@ export const prospectsFor = (world: World, ability: Ability): Candidate[] => {
   if (on === 'ward') return wardsFor(world)
   if (on !== 'guard') return []
   return world.guards
-    .filter((guard) => world.sightings.get(guard.id)?.visible && COULD_BE_FIT[ability]!(guard))
+    .filter((guard) => world.sightings.get(guard.id)?.visible && isFit(guard, ability, COULD_BE_FIT))
     .map((guard) => ({ ...spotOf(guard), z: guard.z, target: { guard: guard.id } }))
 }
 
@@ -201,7 +206,9 @@ export const isProspect = (world: World, { do: ability, target }: Use): boolean 
   // Someone out of sight for now may be seen again by then.
   if ('guard' in target) {
     const guard = world.guards.find(({ id }) => id === target.guard)
-    return !!guard && (ABILITIES[ability].on === 'device' ? isHackable(guard) : !!COULD_BE_FIT[ability]?.(guard))
+    return (
+      !!guard && (ABILITIES[ability].on === 'device' ? isHackable(guard) : !!COULD_BE_FIT[ability] && isFit(guard, ability, COULD_BE_FIT))
+    )
   }
   return prospectsFor(world, ability).some((each) => JSON.stringify(each.target) === JSON.stringify(target))
 }
@@ -388,8 +395,14 @@ const EFFECTS: Record<Ability, (world: World, who: Specialist, aim: Candidate) =
     world.fell(guard, 'dead')
     world.guards = world.guards.filter((each) => each !== guard)
   },
-  take: (world, _, aim) => {
-    world.done[(aim.target as { objective: number }).objective] = true
+  steak: (world, _, aim) => {
+    world.steaks.push({ ...spotOf(aim), dog: null, eaten: 0 })
+  },
+  take: (world, who, aim) => {
+    const index = (aim.target as { objective: number }).objective
+    world.done[index] = true
+    const objective = world.mission.objectives[index]
+    if (objective?.kind === 'take' && objective.item === 'steaks') who.supplies.steaks += STEAK.taken
   },
   loot: (world, who, aim) => {
     if (!who.loot) return
@@ -451,6 +464,7 @@ const mateOf = (world: World, { target }: Candidate) =>
   world.specialists.find(({ kind }) => kind === (target as { teammate: string }).teammate)!
 
 export const hurtGuard = (world: World, guard: Guard, damage: number, from: Spot | null): void => {
+  if (isDog(guard)) return
   guard.health -= damage
   if (guard.health <= 0) return world.fell(guard, 'dead')
   if (from && guard.condition === 'up' && !guard.machine) raise(world, guard, from)

@@ -1,6 +1,7 @@
 import * as THREE from 'three'
 import { heightOf } from '../shared/world/body'
 import type { Guard } from '../shared/world/guard'
+import { DOG_JOINTS, type DogStance, dogPoseOf } from './dogPose'
 import { Fading } from './fading'
 import { loadModel } from './models'
 
@@ -8,10 +9,15 @@ import { loadModel } from './models'
 const HANGS = 0.9
 const BROKEN_TILT = { camera: 0.35, drone: 0.5 }
 
-// A camera, a drone or a vehicle: it only moves as a whole.
+// Of a dog: how high it is carried, and how long it stands still before it sits.
+const SHOULDERED = 1.35
+const SITS_AFTER = 3
+
+// A dog, a camera, a drone or a vehicle: it only moves as a whole.
 export class Machine {
   readonly group = new THREE.Group()
   private readonly fading = new Fading()
+  private stoodAt: number | null = null
 
   constructor(model: string) {
     void loadModel(model).then((shared) => {
@@ -26,11 +32,36 @@ export class Machine {
     this.group.rotation.set(0, Math.PI / 2 - facing, 0)
   }
 
-  pose({ kind, level, z, condition, ...at }: Guard, time: number): void {
+  pose(guard: Guard, time: number): void {
+    if (guard.kind === 'dog') return this.lay(guard, time)
+    const { kind, level, z, condition, ...at } = guard
     const isUp = condition === 'up'
     const hovers = kind === 'drone' && isUp
     this.place(at, hovers ? z + HANGS + Math.sin(time * 2) * 0.05 : heightOf(level))
     if (!isUp) this.group.rotation.z = BROKEN_TILT[kind === 'drone' ? 'drone' : 'camera']
+  }
+
+  private lay({ z, condition, carried, moving, state, ...at }: Guard, time: number): void {
+    this.place(at, z + (carried ? SHOULDERED : 0))
+    const isStill = condition === 'up' && !moving && state === 'calm'
+    this.stoodAt = isStill ? (this.stoodAt ?? time) : null
+    this.strike(this.dogStanceOf({ condition, moving, state }, time), time)
+  }
+
+  private dogStanceOf({ condition, moving, state }: Pick<Guard, 'condition' | 'moving' | 'state'>, time: number): DogStance {
+    if (condition !== 'up') return 'asleep'
+    if (moving) return 'walk'
+    if (state === 'alert') return 'attack'
+    return this.stoodAt !== null && time - this.stoodAt > SITS_AFTER ? 'sit' : 'idle'
+  }
+
+  private strike(stance: DogStance, time: number): void {
+    const { body, joints } = dogPoseOf(stance, time)
+    const hips = this.group.getObjectByName('body')
+    if (!hips) return
+    hips.position.set(0, body.y, body.z)
+    hips.rotation.set(0, 0, body.roll)
+    for (const joint of DOG_JOINTS) this.group.getObjectByName(joint)?.rotation.set(...joints[joint])
   }
 
   fade(opacity: number, isMemory = false): void {

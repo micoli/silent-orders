@@ -1094,7 +1094,8 @@ export class Play {
   }
 
   private hasCone({ id, condition, hacked, blind }: Guard): boolean {
-    // A hacked or blinded machine is no danger.
+    // A hacked or blinded machine is no danger, nor is a dog after a steak.
+    if (this.world.steaks.some(({ dog }) => dog === id)) return false
     if (condition !== 'up' || hacked || blind > 0 || !this.world.sightings.get(id)?.visible) return false
     return this.watched === null ? this.conesShown : id === this.watched
   }

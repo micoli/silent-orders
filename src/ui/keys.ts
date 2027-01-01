@@ -34,4 +34,5 @@ export const ABILITY_KEYS: Record<Ability, string> = {
   hologram: 'z',
   hack: 'o',
   escort: '.',
+  steak: 'a',
 }

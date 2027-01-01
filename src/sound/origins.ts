@@ -24,6 +24,7 @@ const RECORDED: Partial<Record<SoundName, Origin>> = {
   cow: cc0('BigSoundBank 2382 and 2383'),
   sheep: cc0('BigSoundBank 2343 and 2344'),
   car: cc0('BigSoundBank 2987 and 2996'),
+  bark: cc0('BigSoundBank 2954'),
 }
 
 export const originOf = (name: SoundName): Origin => RECORDED[name] ?? (SOUNDS.get(name)!.channel === 'voices' ? SPOKEN : MADE)

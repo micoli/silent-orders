@@ -108,7 +108,7 @@ export interface Scene {
   time: number
 }
 
-const MACHINE_MODELS = { camera: 'camera', drone: 'quadcopter' }
+const MACHINE_MODELS = { camera: 'camera', drone: 'quadcopter', dog: 'dog' }
 
 // What someone in uniform looks like.
 const LOOKS: Record<string, 'patroller' | 'officer'> = { guard: 'patroller', officer: 'officer' }
@@ -451,7 +451,7 @@ export class Stage {
       if (awake) this.awake.add(guard.id)
       else this.awake.delete(guard.id)
       if (!fell) continue
-      const by = specialists.findIndex((who) => who.kind === 'infiltrator' && near(who, guard, ARM_REACH + 0.2))
+      const by = specialists.findIndex((who) => (who.kind === 'infiltrator' || who.kind === 'handler') && near(who, guard, ARM_REACH + 0.2))
       this.figures[by]?.strike()
     }
   }
@@ -489,7 +489,7 @@ export class Stage {
   }
 
   private addGuard({ id, kind, suit }: Guard) {
-    const isMachine = kind === 'camera' || kind === 'drone'
+    const isMachine = kind === 'camera' || kind === 'drone' || kind === 'dog'
     const { era, faction } = this.mission
     const figure = isMachine ? new Machine(MACHINE_MODELS[kind]) : new Figure(kind, era, undefined, faction, suit)
     const shown = { figure, mark: new GuardMark() }

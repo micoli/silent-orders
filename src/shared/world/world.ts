@@ -23,8 +23,9 @@ import { canSee, type Eye } from '../space/sight'
 import { advance, approach, type Body, halt, heightOf, inAirlock, isBoundFor, isTaken, near, sendTo, spotOf } from './body'
 import type { Ability, Command } from './commands'
 import { isBlended } from './crowd'
+import { type Steak, stepSteaks } from './dog'
 import { type EventState, isRevealed, isWinPending, movedExtraction, newEvents, stepEvents } from './events'
-import { type Guard, guardsOf, newGuard, zoneOf } from './guard'
+import { type Guard, guardsOf, isDog, newGuard, zoneOf } from './guard'
 import { hear, hearSteps, startSearch, stepGuard } from './guardMind'
 import { type Loot, lootOf } from './loot'
 import { stepMachine } from './machineMind'
@@ -188,6 +189,7 @@ const newState = (mission: Mission, seed: number) => ({
   traps: [] as Spot[],
   charges: [] as Charge[],
   grenades: [] as Grenade[],
+  steaks: [] as Steak[],
   shots: [] as Shot[],
   noises: [] as Noise[],
   blasts: [] as Blast[],
@@ -236,6 +238,7 @@ export class World {
   traps!: Spot[]
   charges!: Charge[]
   grenades!: Grenade[]
+  steaks!: Steak[]
   shots!: Shot[]
   noises!: Noise[]
   blasts!: Blast[]
@@ -287,6 +290,7 @@ export class World {
     this.holograms = state.holograms ?? []
     this.pulses = state.pulses ?? []
     this.doomed = state.doomed ?? []
+    this.steaks = state.steaks ?? []
     // A save may predate events added to its mission since.
     this.events = newEvents(this.original).map((unfired, i) => state.events?.[i] ?? unfired)
     this.finds = state.finds ?? []
@@ -580,6 +584,7 @@ export class World {
     stepWards(this, seconds)
     this.stepNoise(seconds)
     this.stepDevices(seconds)
+    stepSteaks(this)
     for (const vehicle of this.vehicles) stepVehicle(this, vehicle, seconds)
     for (const guard of [...this.guards]) (guard.machine ? stepMachine : stepGuard)(this, guard, seconds)
     this.guards = this.guards.filter((guard) => !this.hasLeft(guard))
@@ -902,7 +907,8 @@ export class World {
   private stepDevices(seconds: number): void {
     this.traps = this.traps.filter((trap) => {
       const guard = this.guards.find(
-        (each) => each.condition === 'up' && !each.climbed && !each.machine && !each.ride?.aboard && near(each, trap, TRAP_REACH),
+        (each) =>
+          each.condition === 'up' && !each.climbed && !each.machine && !isDog(each) && !each.ride?.aboard && near(each, trap, TRAP_REACH),
       )
       if (guard) this.fell(guard, 'dead')
       return !guard

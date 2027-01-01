@@ -4,17 +4,17 @@ import { type Mission, needsSuit } from '../mission/compile'
 import type { GuardKind, Spot, Stop } from '../mission/schema'
 import { canSee, type Eye } from '../space/sight'
 import { type Body, bodyAt, heightOf } from './body'
-import { CAMERA_CONE, CONE, DRIVER_CONE, DRONE_CONE, EYES, HEALTH, MACHINE_HEALTH } from './rules'
+import { CAMERA_CONE, CONE, DOG_CONE, DRIVER_CONE, DRONE_CONE, EYES, HEALTH, MACHINE_HEALTH } from './rules'
 import { chestOf } from './specialist'
 
 export type GuardState = 'calm' | 'suspicion' | 'alert' | 'search'
 
 export type Machine = 'camera' | 'drone'
 
-// Whoever watches: a person, on foot or in a vehicle, or a machine.
+// Whoever watches: a person, on foot or in a vehicle, a dog or a machine.
 export interface Guard extends Body {
   id: number
-  kind: GuardKind | Machine
+  kind: GuardKind | Machine | 'dog'
   machine: boolean
   // Only said of a mission with a vacuum.
   suit: boolean
@@ -125,11 +125,11 @@ const newMachine = (id: number, kind: Machine, patrol: Stop[], sweep = 0): Guard
   return { ...machine, machine: true, sweep, health: MACHINE_HEALTH, z: heightOf(machine.level) + RAISED[kind] }
 }
 
-type Watch = Pick<Mission, 'guards' | 'vehicles' | 'cameras' | 'drones' | 'airRooms' | 'links'>
+type Watch = Pick<Mission, 'guards' | 'vehicles' | 'cameras' | 'drones' | 'dogs' | 'airRooms' | 'links'>
 
 // In the order of `watchersOf`, which names them.
 export const guardsOf = (mission: Watch): Guard[] => {
-  const { guards, vehicles, cameras, drones } = mission
+  const { guards, vehicles, cameras, drones, dogs } = mission
   const all: Guard[] = []
   for (const { kind, patrol, followers } of guards) {
     const leader = all.length
@@ -147,12 +147,17 @@ export const guardsOf = (mission: Watch): Guard[] => {
   })
   for (const { sweep, ...at } of cameras) all.push(newMachine(all.length, 'camera', [{ ...at, wait: 0 }], sweep))
   for (const { patrol } of drones) all.push(newMachine(all.length, 'drone', patrol))
+  // Last, so that the numbers of the others do not move.
+  for (const { master } of dogs) all.push(newGuard(all.length, 'dog', all[master]!.patrol, master))
   return all
 }
+
+export const isDog = ({ kind }: Pick<Guard, 'kind'>): boolean => kind === 'dog'
 
 export const guardEye = ({ x, y, z }: Body): Eye => ({ x, y, z: z + EYES.standing })
 
 export const coneOf = ({ kind, ride }: Pick<Guard, 'kind' | 'ride'>) => {
+  if (kind === 'dog') return DOG_CONE
   if (kind === 'camera') return CAMERA_CONE
   if (kind === 'drone') return DRONE_CONE
   return ride?.aboard && ride.seat === 0 ? DRIVER_CONE : CONE

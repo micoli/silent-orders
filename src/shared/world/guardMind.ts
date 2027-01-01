@@ -6,7 +6,8 @@ import { findPath, groundNear, isInWater, nearestFree } from '../space/path'
 import { canSee } from '../space/sight'
 import { advance, approach, bodyAt, halt, inAirlock, near, sendTo, spotOf } from './body'
 import { isBlended, isWardBlended } from './crowd'
-import { type Guard, guardEye, TOUCHING, zoneOf } from './guard'
+import { stepDog } from './dog'
+import { type Guard, guardEye, isDog, TOUCHING, zoneOf } from './guard'
 import {
   ALARM_REACH,
   CLOSE,
@@ -44,7 +45,7 @@ export const turnTo = (guard: Guard, angle: number, seconds: number) => {
   return Math.abs(gap)
 }
 
-const go = (world: World, guard: Guard, seconds: number): boolean => {
+export const go = (world: World, guard: Guard, seconds: number): boolean => {
   const heading = advance(guard, GUARD_SPEED[guard.state], seconds, (link) => world.isBusy(link))
   if (heading !== null) turnTo(guard, heading, seconds)
   return !guard.legs.length
@@ -66,7 +67,7 @@ export const startSearch = (world: World, guard: Guard, focus: Spot): void => {
 const radio = (world: World, caller: Guard): void => {
   if (!caller.suit || caller.condition !== 'up') return
   for (const guard of world.guards) {
-    if (guard === caller || guard.machine || guard.condition !== 'up' || guard.state === 'alert') continue
+    if (guard === caller || guard.machine || isDog(guard) || guard.condition !== 'up' || guard.state === 'alert') continue
     if (Math.hypot(distance(guard, caller), guard.z - caller.z) <= VACUUM.radio) startSearch(world, guard, caller.focus)
   }
 }
@@ -101,7 +102,7 @@ const resume = (world: World, guard: Guard): void => {
 
 // A noise draws whoever hears it, except a guard who already has someone in front of them.
 export const hear = (world: World, guard: Guard, at: Spot): void => {
-  if (guard.condition !== 'up' || guard.state === 'alert' || guard.machine || inAirlock(guard)) return
+  if (guard.condition !== 'up' || guard.state === 'alert' || guard.machine || isDog(guard) || inAirlock(guard)) return
   const known = guard.state !== 'calm' && guard.legs.length > 0 && near(guard.focus, at, 1.5)
   guard.timer = Math.max(guard.timer, LOOK_SECONDS)
   if (known) return
@@ -125,6 +126,7 @@ export const hearSteps = (world: World, who: Specialist | Ward): void => {
       guard.condition === 'up' &&
       guard.state !== 'alert' &&
       !guard.machine &&
+      !isDog(guard) &&
       !guard.ride?.aboard &&
       !inAirlock(guard) &&
       carries(world.mission, who, guard) &&
@@ -208,7 +210,7 @@ export const closestSeen = (world: World, guard: Guard, seconds: number) => {
   return seen
 }
 
-const noticeBodies = (world: World, guard: Guard): void => {
+export const noticeBodies = (world: World, guard: Guard): void => {
   for (const body of world.guards) {
     if (body === guard || body.machine || body.condition === 'up' || body.found || body.carried) continue
     if (!zoneOf(world.mission, guard, body, true)) continue
@@ -339,7 +341,7 @@ const search = (world: World, guard: Guard, seconds: number): void => {
   guard.timer -= seconds
   for (const body of world.guards) {
     const isInReach = near(body, guard, 1.2) && sameSide(world.mission, body, guard)
-    if (body.condition === 'stunned' && !body.tied && body.found && !body.carried && isInReach) world.wake(body)
+    if (body.condition === 'stunned' && !isDog(body) && !body.tied && body.found && !body.carried && isInReach) world.wake(body)
   }
   if (guard.timer <= 0 && !guard.climbed) return resume(world, guard)
   if (!go(world, guard, seconds)) return
@@ -428,8 +430,8 @@ const lookFromSeat = (guard: Guard, seen: boolean, seconds: number): void => {
   if (guard.timer <= 0) guard.state = 'calm'
 }
 
-export const detect = (guard: Guard, zone: 'near' | 'far' | null, seconds: number): void => {
-  const change = zone ? seconds / DETECTION_SECONDS[zone] : -seconds / FORGET_SECONDS
+export const detect = (guard: Guard, zone: 'near' | 'far' | null, seconds: number, times = DETECTION_SECONDS): void => {
+  const change = zone ? seconds / times[zone] : -seconds / FORGET_SECONDS
   guard.detection = Math.max(0, Math.min(1, guard.detection + change))
 }
 
@@ -457,6 +459,7 @@ const isPassing = (world: World, guard: Guard): boolean =>
 
 export const stepGuard = (world: World, guard: Guard, seconds: number): void => {
   if (guard.condition === 'dead') return
+  if (isDog(guard)) return stepDog(world, guard, seconds)
   if (isPassing(world, guard)) {
     go(world, guard, seconds)
     return

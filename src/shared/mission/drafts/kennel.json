@@ -1,0 +1,47 @@
+{
+  "format": 1,
+  "id": "kennel",
+  "name": { "fr": "Le chenil", "en": "The kennel" },
+  "era": "1943",
+  "ground": "grass",
+  "light": "day",
+  "width": 40,
+  "height": 30,
+  "briefing": {
+    "fr": "Terrain d’essai des chiens et de leurs maîtres. Les steaks les endorment, rien ne les tue.",
+    "en": "A proving ground for dogs and their masters. Steaks put them to sleep, nothing kills them."
+  },
+  "team": [
+    { "specialist": "handler", "start": { "level": 0, "x": 4, "y": 26 }, "supplies": { "steaks": 3 } },
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 6, "y": 27 } }
+  ],
+  "levels": [
+    {
+      "rooms": [{ "name": "kitchen", "shape": { "x": 2, "y": 2, "width": 8, "height": 6 }, "floor": "wood" }],
+      "doors": [{ "from": [5, 8], "to": [7, 8] }],
+      "fences": [{ "from": [24, 16], "to": [24, 24] }],
+      "walls": [{ "from": [14, 8], "to": [14, 13] }],
+      "furniture": [
+        { "model": "crate-stack", "x": 16, "y": 21 },
+        { "model": "sandbags", "x": 10, "y": 17 },
+        { "model": "barrels", "x": 31, "y": 12 }
+      ]
+    }
+  ],
+  "guards": [
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 12, "y": 14, "wait": 4 }, { "level": 0, "x": 26, "y": 14, "wait": 4 }] },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 31, "y": 20, "facing": 180 }] },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 33, "y": 5, "facing": 90 }] }
+  ],
+  "dogs": [{ "master": 0 }, { "master": 1 }, { "master": 2 }],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre les steaks de la cuisine", "en": "Take the steaks of the kitchen" },
+      "optional": true,
+      "item": "steaks",
+      "at": { "level": 0, "x": 4, "y": 4 }
+    }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 34, "y": 25, "width": 5, "height": 4 } }
+}

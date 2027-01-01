@@ -456,6 +456,11 @@ const eventProblems = ({ events = [], objectives, levels, vehicles }: MissionJso
   ]
 }
 
+const problemsOfDogs = ({ dogs = [], guards }: MissionJson): string[] => {
+  const masters = guards.reduce((sum, { followers }) => sum + 1 + followers, 0)
+  return dogs.flatMap(({ master }, i) => (master < masters ? [] : [`Dog ${i + 1} has a missing master`]))
+}
+
 export const missionProblems = (json: MissionJson): string[] => {
   const kinds = json.team.map(({ specialist }) => specialist)
   const twice = new Set(kinds).size < kinds.length ? ['A specialist is in the team twice'] : []
@@ -476,6 +481,7 @@ export const missionProblems = (json: MissionJson): string[] => {
     ...problemsOfLinks(json),
     ...problemsOfDoors(json),
     ...problemsOfTargets(json),
+    ...problemsOfDogs(json),
     ...problemsOfWards(json),
     ...eventProblems(json),
   ]

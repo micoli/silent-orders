@@ -186,3 +186,20 @@ export const officerColdWar = () =>
     ],
     long: true,
   })
+
+export const handlerColdWar = () =>
+  person({
+    coat: 'khaki',
+    trousers: 'olive_dark',
+    hands: 'wood_dark',
+    hat: [...beret('olive_dark')],
+    hair: 'wood_dark',
+    look: { mood: 'smile', beard: 'stubble' },
+    gear: [
+      neckline('khaki'),
+      ...openCollar('olive_dark'),
+      ...pouch(-30, 1, 'wood_dark'),
+      box(0.23, 0, 0.78, 0.14, 0.24, 0.24, 'wood'),
+      box(0.23, 0, 1.02, 0.14, 0.24, 0.03, 'red'),
+    ],
+  })

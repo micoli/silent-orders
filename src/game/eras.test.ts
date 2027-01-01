@@ -1,13 +1,13 @@
 import { existsSync } from 'node:fs'
 import { expect, it } from 'vitest'
 import { FACTIONS, SPECIALISTS } from '../shared/mission/schema'
-import { DATED, inEra } from './eras'
+import { DATED, inEra, isDrawnIn } from './eras'
 import { modelOf } from './figure'
 
 const drawn = (model: string) => existsSync(new URL(`../../public/models/${model}.glb`, import.meta.url))
 
 it('has its own drawing of everything dated, and of the guards, for 2350', () => {
-  for (const model of [...DATED, ...SPECIALISTS]) {
+  for (const model of [...DATED, ...SPECIALISTS].filter((model) => isDrawnIn(model, '2350'))) {
     expect(inEra(model, '2350')).toBe(`${model}-2350`)
     expect(drawn(`${model}-2350`), model).toBe(true)
   }

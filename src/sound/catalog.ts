@@ -40,6 +40,7 @@ const EFFECTS = {
   take: [1, 0.6],
   'charge-set': [1, 0.6],
   beep: [1, 0.35],
+  bark: [2, 0.8],
   pistol: [1, 1],
   rifle: [1, 1],
   explosion: [1, 1],
