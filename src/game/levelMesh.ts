@@ -185,6 +185,15 @@ const ladder = ({ from, to }: Link) => {
   return group
 }
 
+// A marker beside the ivy, which alone is easy to miss.
+const climbSign = (reach: number) => {
+  const geometry = new THREE.ConeGeometry(0.45, 1.2, 4)
+  const sign = new THREE.Mesh(geometry, new THREE.MeshBasicMaterial({ color: COLOURS.link }))
+  sign.rotation.x = Math.PI
+  sign.position.set(-reach, LEVEL_HEIGHT + 0.9, 0)
+  return sign
+}
+
 // Ivy, for the infiltrator to climb.
 const climbable = ({ from, to }: Link) => {
   const group = new THREE.Group()
@@ -195,6 +204,7 @@ const climbable = ({ from, to }: Link) => {
     leaf.rotation.x = Math.sin(i * 1.7) * 0.6
     group.add(leaf)
   }
+  group.add(climbSign(distance(from, to) / 2))
   group.position.set(middle.x, 0, middle.y)
   group.rotation.y = -Math.atan2(to.y - from.y, to.x - from.x)
   return group
