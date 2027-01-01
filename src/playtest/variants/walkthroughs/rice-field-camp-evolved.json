@@ -1,0 +1,60 @@
+[
+  {
+    "who": "sapper",
+    "cut": [34, 24]
+  },
+  {
+    "who": "sapper",
+    "go": [12, 5]
+  },
+  {
+    "who": "infiltrator",
+    "knife": 12
+  },
+  {
+    "who": "technician",
+    "disable": {
+      "lock": 0
+    }
+  },
+  {
+    "who": "infiltrator",
+    "escort": 0
+  },
+  {
+    "who": "infiltrator",
+    "go": [6, 12]
+  },
+  {
+    "who": "technician",
+    "disable": {
+      "lock": 1
+    }
+  },
+  {
+    "who": "sapper",
+    "escort": 1
+  },
+  {
+    "who": "sapper",
+    "go": [6, 16]
+  },
+  {
+    "who": "infiltrator",
+    "take": 5
+  },
+  {
+    "who": "technician",
+    "disable": {
+      "lock": 2
+    }
+  },
+  {
+    "who": "infiltrator",
+    "escort": 2
+  },
+  {
+    "who": "infiltrator",
+    "go": [6, 20]
+  }
+]

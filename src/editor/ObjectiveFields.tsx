@@ -1,5 +1,7 @@
 import { ITEMS } from '../shared/mission/catalog'
+import { wallUnder } from '../shared/mission/compile'
 import type { ObjectiveJson } from '../shared/mission/schema'
+import { CheckBox } from './CheckBox'
 import { Choice } from './Choice'
 import { NumberField } from './NumberField'
 import { ShapeFields } from './ShapeFields'
@@ -23,6 +25,20 @@ export const ObjectiveFields = ({ objective, onChange, onRemove }: Props) => {
       {(kind === 'reach' || kind === 'escort') && (
         <ShapeFields shape={objective.shape} onChange={(shape) => onChange({ ...objective, shape })} />
       )}
+      {kind === 'destroy' && (
+        <CheckBox
+          label="On a detonator"
+          checked={objective.detonator ?? false}
+          onChange={(detonator) => onChange({ ...objective, detonator: detonator || undefined })}
+        />
+      )}
+      {kind === 'destroy' && (
+        <CheckBox
+          label="Opens the wall it stands on"
+          checked={!!objective.opens}
+          onChange={(opens) => onChange({ ...objective, opens: opens ? wallUnder(objective.target) : undefined })}
+        />
+      )}
       {kind === 'escort' && (
         <NumberField
           label="Ward group"
@@ -38,6 +54,16 @@ export const ObjectiveFields = ({ objective, onChange, onRemove }: Props) => {
           value={objective.minimum}
           onChange={(minimum) => onChange({ ...objective, minimum })}
         />
+      )}
+      {kind === 'escort' && (
+        <label>
+          Passing through
+          <input
+            type="checkbox"
+            checked={objective.passing ?? false}
+            onChange={(event) => onChange({ ...objective, passing: event.target.checked || undefined })}
+          />
+        </label>
       )}
       <label>
         Optional

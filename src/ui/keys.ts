@@ -22,6 +22,7 @@ export const ABILITY_KEYS: Record<Ability, string> = {
   cut: 'w',
   trap: 'a',
   charge: 'd',
+  detonate: 'b',
   grenade: 's',
   snipe: 'i',
   disable: 'o',

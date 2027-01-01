@@ -1,7 +1,17 @@
 import { distance, insidePolygon } from '../shared/geometry/polygon'
 import { closestOn, lerp } from '../shared/geometry/segment'
 import { spotsAround } from '../shared/mission/check'
-import { airlocksOf, cutAt, type Mission, NODE_STEP, withAirlocks, withBreach, withCut, withUnlocked } from '../shared/mission/compile'
+import {
+  airlocksOf,
+  cutAt,
+  type Mission,
+  NODE_STEP,
+  withAirlocks,
+  withBlown,
+  withBreach,
+  withCut,
+  withUnlocked,
+} from '../shared/mission/compile'
 import type { SpecialistKind, Spot } from '../shared/mission/schema'
 import { findPath, type Ways, watersAround } from '../shared/space/path'
 import { canPierce, canSee } from '../shared/space/sight'
@@ -33,6 +43,7 @@ const patrolOf = (mission: Mission, guard: number): Spot[] => guardsOf(mission)[
 // Where a step can be done, or where the mission can be left without a step.
 export const goalsOf = (mission: Mission, step: Step | undefined): Spot[] => {
   if (!step) return nodesWhere(mission, mission.extraction.level, (spot) => insidePolygon(mission.extraction.points, spot))
+  if ('detonate' in step) return []
   const objective = 'take' in step ? step.take : 'charge' in step ? step.charge : null
   if (objective !== null) {
     const goal = mission.objectives[objective]
@@ -101,6 +112,7 @@ const closestTo = (from: Spot, spots: Spot[]): Spot | undefined =>
   spots.toSorted((a, b) => distance(a, from) - distance(b, from) || a.x - b.x)[0]
 
 const afterStep = (mission: Mission, step: Step): Mission => {
+  if ('charge' in step) return withBlown(mission, step.charge)
   if ('breach' in step) return withBreach(mission, step.breach)
   if ('hack' in step && 'lock' in step.hack) return withUnlocked(mission, step.hack.lock)
   if ('hack' in step && 'airlock' in step.hack) {

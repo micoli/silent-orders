@@ -37,7 +37,8 @@ const play = ({ seed = 1, sloppy = false, seconds = 300, ...task }) => {
     clicks,
     alarms: world.alarms,
     done: world.done.filter(Boolean).length,
-    unfired: world.events.filter(({ fired }) => !fired).length,
+    unfired: world.events.filter(({ fired }, i) => !fired && !world.mission.events[i].effects.every(({ kind }) => kind === 'deadline'))
+      .length,
     // The least air anyone had, as a share of the supply.
     ...(air.length && { lowestAir: Math.round((Math.min(...air) / world.mission.airSupply) * 100) }),
   }

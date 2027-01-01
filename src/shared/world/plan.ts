@@ -174,7 +174,7 @@ export const canFollow = (
 }
 
 const DEADLY: Action[] = ['knife', 'shoot', 'snipe', 'railgun']
-const SNARES: Action[] = ['trap', 'grenade', 'charge']
+const SNARES: Action[] = ['trap', 'grenade', 'charge', 'detonate']
 
 const isDoneTo = (command: Command, guard: number, actions: Action[]): boolean =>
   actions.includes(command.do) && 'target' in command && 'guard' in command.target && command.target.guard === guard

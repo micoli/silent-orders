@@ -1,0 +1,193 @@
+{
+  "base": "pianist",
+  "briefing": {
+    "fr": "France occupée, printemps 1943. Londres attend, l’ennemi relève les émissions. Menez l’opératrice au grenier, au moulin, puis à la grange, et rapportez le cahier de codes caché à l’église. La chasse aux ondes a commencé : restez à l’écoute.",
+    "en": "Occupied France, spring 1943. London is waiting, and the enemy takes bearings. Take the operator to the attic, the mill, then the barn, and bring back the code book from the church. The hunt for the signal is on: stay by the radio."
+  },
+  "par": 900,
+  "events": [
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 0
+      },
+      "warning": 30,
+      "message": {
+        "fr": "La voiture gonio a pris un relèvement : des rondes montent vers le nord.",
+        "en": "The direction-finding car has a bearing: patrols are moving north."
+      },
+      "effects": [
+        {
+          "kind": "relief",
+          "guard": 5,
+          "patrol": [
+            {
+              "level": 0,
+              "x": 36,
+              "y": 16,
+              "wait": 6
+            },
+            {
+              "level": 0,
+              "x": 50,
+              "y": 16,
+              "wait": 6
+            }
+          ]
+        },
+        {
+          "kind": "relief",
+          "guard": 7,
+          "patrol": [
+            {
+              "level": 0,
+              "x": 50,
+              "y": 6,
+              "wait": 6
+            },
+            {
+              "level": 0,
+              "x": 50,
+              "y": 30,
+              "wait": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 1
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Le moulin est repéré. Des renforts arrivent, la ronde se resserre sur la place.",
+        "en": "The mill has been located. Men are on the way, and the patrols close on the square."
+      },
+      "effects": [
+        {
+          "kind": "reinforcements",
+          "count": 4,
+          "focus": {
+            "level": 0,
+            "x": 64,
+            "y": 16
+          }
+        },
+        {
+          "kind": "relief",
+          "guard": 6,
+          "patrol": [
+            {
+              "level": 0,
+              "x": 26,
+              "y": 30,
+              "wait": 5
+            },
+            {
+              "level": 0,
+              "x": 26,
+              "y": 20,
+              "wait": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "time",
+        "seconds": 300
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Couvre-feu : les sentinelles se mettent à marcher.",
+        "en": "Curfew: the sentries start walking."
+      },
+      "effects": [
+        {
+          "kind": "relief",
+          "guard": 4,
+          "patrol": [
+            {
+              "level": 0,
+              "x": 47,
+              "y": 35,
+              "wait": 5
+            },
+            {
+              "level": 0,
+              "x": 47,
+              "y": 20,
+              "wait": 5
+            }
+          ]
+        },
+        {
+          "kind": "relief",
+          "guard": 3,
+          "patrol": [
+            {
+              "level": 0,
+              "x": 40,
+              "y": 44,
+              "wait": 5
+            },
+            {
+              "level": 0,
+              "x": 52,
+              "y": 44,
+              "wait": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 2
+      },
+      "warning": 30,
+      "message": {
+        "fr": "La ferme va être encerclée : le point de sortie est déplacé. Suivez la carte.",
+        "en": "The farm is about to be surrounded: the way out has moved. Follow the map."
+      },
+      "effects": [
+        {
+          "kind": "reinforcements",
+          "count": 3,
+          "focus": {
+            "level": 0,
+            "x": 28,
+            "y": 50
+          }
+        },
+        {
+          "kind": "extraction",
+          "level": 0,
+          "shape": {
+            "x": 10,
+            "y": 52,
+            "width": 6,
+            "height": 6
+          }
+        }
+      ]
+    }
+  ],
+  "guards": [
+    {
+      "kind": "sentry",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 13,
+          "y": 29.5,
+          "facing": 135
+        }
+      ]
+    }
+  ]
+}

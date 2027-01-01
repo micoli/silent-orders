@@ -1,0 +1,714 @@
+{
+  "id": "pianist",
+  "name": {
+    "fr": "Le pianiste",
+    "en": "The pianist"
+  },
+  "era": "1943",
+  "ground": "grass",
+  "light": "dusk",
+  "width": 72,
+  "height": 60,
+  "briefing": {
+    "fr": "France occupée, printemps 1943. Londres attend des nouvelles, et l’ennemi relève les émissions. Menez l’opératrice au grenier du village, puis au moulin, et laissez-la enfin à la grange. Rapportez le cahier de codes caché à l’église. L’équipe repart par le sud-ouest.",
+    "en": "Occupied France, spring 1943. London is waiting, and the enemy takes bearings on every signal. Take the wireless operator to the attic in the village, then to the mill, and leave her safe at the barn. Bring back the code book hidden at the church. The team leaves by the south-west."
+  },
+  "context": {
+    "fr": "Carnet d’un opérateur d’écoute, service de radiogoniométrie, feuille de nuit.\n\n« 21 h 04, indicatif inconnu, frappe rapide, une main légère. Relèvement impossible, trop court.\n\n21 h 40, la même main. Elle hésite sur la lettre Q, toujours. Je la reconnaîtrais entre cent. »",
+    "en": "Notebook of a listening operator, direction-finding service, night sheet.\n\n“21.04, unknown call sign, fast keying, a light hand. No bearing, too short.\n\n21.40, the same hand. It always hesitates on the letter Q. I would know it among a hundred.”"
+  },
+  "references": [
+    {
+      "article": {
+        "fr": "Noor Inayat Khan",
+        "en": "Noor Inayat Khan"
+      },
+      "note": {
+        "fr": "Opératrice radio du SOE en France en 1943, exécutée à Dachau. La mission s’inspire de son métier, pas de sa vie.",
+        "en": "A wireless operator of the SOE in France in 1943, executed at Dachau. The mission draws on her trade, not on her life."
+      }
+    },
+    {
+      "article": {
+        "fr": "Radiogoniométrie",
+        "en": "Direction finding"
+      },
+      "note": {
+        "fr": "La technique qui permettait de remonter jusqu’à un émetteur.",
+        "en": "The technique used to track a transmitter down."
+      }
+    }
+  ],
+  "team": [
+    {
+      "specialist": "infiltrator",
+      "start": {
+        "level": 0,
+        "x": 3,
+        "y": 3
+      }
+    },
+    {
+      "specialist": "spy",
+      "start": {
+        "level": 0,
+        "x": 5,
+        "y": 3
+      }
+    },
+    {
+      "specialist": "sapper",
+      "start": {
+        "level": 0,
+        "x": 3,
+        "y": 5
+      }
+    },
+    {
+      "specialist": "marksman",
+      "start": {
+        "level": 0,
+        "x": 5,
+        "y": 5
+      }
+    }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        {
+          "type": "temple",
+          "name": "church",
+          "shape": {
+            "x": 8,
+            "y": 18,
+            "width": 12,
+            "height": 10
+          }
+        },
+        {
+          "type": "office",
+          "name": "vestry",
+          "shape": {
+            "x": 8,
+            "y": 28,
+            "width": 6,
+            "height": 6
+          }
+        },
+        {
+          "type": "home",
+          "name": "attic house",
+          "shape": {
+            "x": 28,
+            "y": 4,
+            "width": 10,
+            "height": 9
+          }
+        },
+        {
+          "type": "workshop",
+          "name": "mill",
+          "shape": {
+            "x": 61,
+            "y": 9,
+            "width": 8,
+            "height": 9
+          }
+        },
+        {
+          "type": "home",
+          "name": "farmhouse",
+          "shape": {
+            "x": 20,
+            "y": 47,
+            "width": 8,
+            "height": 7
+          }
+        },
+        {
+          "type": "store",
+          "name": "barn",
+          "shape": {
+            "x": 38,
+            "y": 46,
+            "width": 11,
+            "height": 8
+          }
+        }
+      ],
+      "surfaces": [
+        {
+          "kind": "water",
+          "shape": {
+            "x": 52,
+            "y": 0,
+            "width": 4,
+            "height": 60
+          }
+        },
+        {
+          "kind": "concrete",
+          "shape": {
+            "x": 22,
+            "y": 17,
+            "width": 18,
+            "height": 17
+          }
+        },
+        {
+          "kind": "road",
+          "shape": {
+            "x": 0,
+            "y": 37,
+            "width": 72,
+            "height": 5
+          }
+        },
+        {
+          "kind": "road",
+          "shape": {
+            "x": 42,
+            "y": 0,
+            "width": 4,
+            "height": 37
+          }
+        },
+        {
+          "kind": "dirt",
+          "shape": {
+            "x": 46,
+            "y": 22,
+            "width": 26,
+            "height": 3
+          }
+        }
+      ],
+      "fences": [
+        {
+          "ring": {
+            "x": 59,
+            "y": 6,
+            "width": 12,
+            "height": 15
+          }
+        }
+      ],
+      "doors": [
+        {
+          "from": [20, 22],
+          "to": [20, 24]
+        },
+        {
+          "from": [10, 28],
+          "to": [12, 28]
+        },
+        {
+          "from": [32, 13],
+          "to": [34, 13]
+        },
+        {
+          "from": [61, 12],
+          "to": [61, 14]
+        },
+        {
+          "from": [23, 47],
+          "to": [25, 47]
+        },
+        {
+          "from": [42, 46],
+          "to": [45, 46]
+        }
+      ],
+      "furniture": [
+        {
+          "model": "fountain",
+          "x": 30,
+          "y": 25
+        },
+        {
+          "model": "market",
+          "x": 26,
+          "y": 20
+        },
+        {
+          "model": "market",
+          "x": 35,
+          "y": 31
+        },
+        {
+          "model": "well",
+          "x": 31,
+          "y": 50
+        }
+      ],
+      "scatter": [
+        {
+          "model": "hedge",
+          "count": 30
+        },
+        {
+          "model": "tree",
+          "count": 20
+        },
+        {
+          "model": "bush",
+          "count": 30
+        },
+        {
+          "model": "crate-stack",
+          "count": 6
+        },
+        {
+          "model": "barrels",
+          "count": 5
+        },
+        {
+          "model": "hay",
+          "count": 6
+        }
+      ]
+    },
+    {
+      "rooms": [
+        {
+          "type": "store",
+          "name": "attic",
+          "shape": {
+            "x": 28,
+            "y": 4,
+            "width": 10,
+            "height": 9
+          },
+          "floor": "wood"
+        }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "kind": "stairs",
+      "from": {
+        "level": 0,
+        "x": 29.5,
+        "y": 7.5
+      },
+      "to": {
+        "level": 1,
+        "x": 29.5,
+        "y": 11.5
+      }
+    }
+  ],
+  "wards": [
+    {
+      "name": {
+        "fr": "Opératrice",
+        "en": "Wireless operator"
+      },
+      "look": "resistant",
+      "voice": "woman",
+      "members": [
+        {
+          "level": 0,
+          "x": 7,
+          "y": 6
+        }
+      ]
+    }
+  ],
+  "guards": [
+    {
+      "kind": "officer",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 12,
+          "y": 21,
+          "wait": 8,
+          "facing": 90
+        },
+        {
+          "level": 0,
+          "x": 17,
+          "y": 25,
+          "wait": 8,
+          "facing": 0
+        }
+      ]
+    },
+    {
+      "kind": "sentry",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 22,
+          "y": 23,
+          "wait": 0,
+          "facing": 0
+        }
+      ]
+    },
+    {
+      "kind": "sentry",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 60,
+          "y": 13,
+          "wait": 0,
+          "facing": 270
+        }
+      ]
+    },
+    {
+      "kind": "sentry",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 40,
+          "y": 44,
+          "wait": 0,
+          "facing": 270
+        }
+      ]
+    },
+    {
+      "kind": "sentry",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 47,
+          "y": 35,
+          "wait": 0,
+          "facing": 270
+        }
+      ]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 28,
+          "y": 18,
+          "wait": 6
+        },
+        {
+          "level": 0,
+          "x": 28,
+          "y": 31,
+          "wait": 6
+        }
+      ]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 38,
+          "y": 32,
+          "wait": 6
+        },
+        {
+          "level": 0,
+          "x": 24,
+          "y": 32,
+          "wait": 6
+        }
+      ]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 10,
+          "y": 14,
+          "wait": 6
+        },
+        {
+          "level": 0,
+          "x": 26,
+          "y": 14,
+          "wait": 6
+        }
+      ]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 64,
+          "y": 19,
+          "wait": 6
+        },
+        {
+          "level": 0,
+          "x": 64,
+          "y": 8,
+          "wait": 6
+        }
+      ]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 50,
+          "y": 8,
+          "wait": 6
+        },
+        {
+          "level": 0,
+          "x": 50,
+          "y": 30,
+          "wait": 6
+        }
+      ]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 6,
+          "y": 45,
+          "wait": 6
+        },
+        {
+          "level": 0,
+          "x": 18,
+          "y": 45,
+          "wait": 6
+        }
+      ]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 30,
+          "y": 44,
+          "wait": 6
+        },
+        {
+          "level": 0,
+          "x": 34,
+          "y": 56,
+          "wait": 6
+        }
+      ]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 58,
+          "y": 28,
+          "wait": 6
+        },
+        {
+          "level": 0,
+          "x": 70,
+          "y": 34,
+          "wait": 6
+        }
+      ]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 58,
+          "y": 48,
+          "wait": 6
+        },
+        {
+          "level": 0,
+          "x": 68,
+          "y": 56,
+          "wait": 6
+        }
+      ]
+    }
+  ],
+  "vehicles": [
+    {
+      "model": "jeep",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 4,
+          "y": 39.5,
+          "wait": 10
+        },
+        {
+          "level": 0,
+          "x": 68,
+          "y": 39.5,
+          "wait": 10
+        }
+      ],
+      "crew": [
+        {},
+        {
+          "facing": 180
+        }
+      ]
+    }
+  ],
+  "alarms": [
+    {
+      "level": 0,
+      "x": 39,
+      "y": 16
+    }
+  ],
+  "reinforcements": {
+    "entry": {
+      "level": 0,
+      "x": 70.5,
+      "y": 39.5
+    },
+    "count": 4
+  },
+  "restricted": [
+    {
+      "level": 0,
+      "shape": {
+        "x": 8,
+        "y": 28,
+        "width": 6,
+        "height": 6
+      }
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "escort",
+      "name": {
+        "fr": "Première émission : le grenier",
+        "en": "First message: the attic"
+      },
+      "group": 0,
+      "passing": true,
+      "level": 1,
+      "shape": {
+        "x": 31,
+        "y": 5,
+        "width": 6,
+        "height": 6
+      }
+    },
+    {
+      "kind": "escort",
+      "name": {
+        "fr": "Deuxième émission : le moulin",
+        "en": "Second message: the mill"
+      },
+      "group": 0,
+      "passing": true,
+      "level": 0,
+      "shape": {
+        "x": 62,
+        "y": 10,
+        "width": 6,
+        "height": 7
+      }
+    },
+    {
+      "kind": "escort",
+      "name": {
+        "fr": "Dernière émission : la grange",
+        "en": "Last message: the barn"
+      },
+      "group": 0,
+      "level": 0,
+      "shape": {
+        "x": 39,
+        "y": 48,
+        "width": 9,
+        "height": 5
+      }
+    },
+    {
+      "kind": "take",
+      "name": {
+        "fr": "Prendre le cahier de codes",
+        "en": "Take the code book"
+      },
+      "item": "codebook",
+      "at": {
+        "level": 0,
+        "x": 10,
+        "y": 32
+      }
+    }
+  ],
+  "extraction": {
+    "level": 0,
+    "shape": {
+      "x": 1,
+      "y": 52,
+      "width": 6,
+      "height": 6
+    }
+  },
+  "walkthrough": [
+    {
+      "who": "infiltrator",
+      "knife": 0
+    },
+    {
+      "who": "spy",
+      "uniform": 0
+    },
+    {
+      "who": "spy",
+      "take": 3
+    },
+    {
+      "who": "infiltrator",
+      "escort": 0
+    },
+    {
+      "who": "infiltrator",
+      "go": [34, 8, 1]
+    },
+    {
+      "who": "marksman",
+      "snipe": 2
+    },
+    {
+      "who": "marksman",
+      "go": [3, 55]
+    },
+    {
+      "who": "sapper",
+      "cut": [65, 21]
+    },
+    {
+      "who": "sapper",
+      "go": [5, 53]
+    },
+    {
+      "who": "infiltrator",
+      "go": [64, 14]
+    },
+    {
+      "who": "infiltrator",
+      "go": [43, 50]
+    },
+    {
+      "who": "infiltrator",
+      "go": [3, 55]
+    }
+  ]
+}

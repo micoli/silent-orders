@@ -19,6 +19,7 @@ import {
   pointsOf,
   segmentOf,
   WALL_HALF,
+  withBlown,
 } from './compile'
 import {
   type LevelJson,
@@ -77,6 +78,19 @@ const problemsOfTargets = (json: MissionJson): string[] =>
     return json.team.some(({ specialist }) => specialist === 'sapper') || objective.optional
       ? []
       : ['Only a sapper can destroy a target, and there is none']
+  })
+
+const problemsOfBlownWalls = (json: MissionJson): string[] =>
+  json.objectives.flatMap((objective, i) => {
+    if (objective.kind !== 'destroy' || !objective.opens || !CATALOG.has(objective.target.model)) return []
+    const { target } = objective
+    const name = `The wall opened by objective ${i + 1}`
+    const opening = segmentOf(objective.opens)
+    if (distance(opening.a, opening.b) < MIN_DOOR) return [`${name} is narrower than a cell`]
+    const { rooms, walls } = json.levels[target.level]!
+    if (!runsAlong([...rooms.flatMap(({ shape }) => edgesOf(pointsOf(shape))), ...walls.map(segmentOf)], opening))
+      return [`${name} runs along no wall`]
+    return insidePolygon(footprintOf(target), lerp(opening.a, opening.b, 0.5)) ? [] : [`${name} is not under its target`]
   })
 
 const problemsOfWards = ({ wards = [], objectives, airless, links }: MissionJson): string[] => {
@@ -149,6 +163,17 @@ const problemsOfPanelReach = (json: MissionJson, mission: Mission, someone: (spo
       .map((node) => ({ level, x: (node % mission.columns) / 2, y: Math.floor(node / mission.columns) / 2 }))
       .some((spot) => distanceToSegment(opening, spot) <= ARM_REACH && someone(spot, 'sapper'))
     return isReached ? [] : [`Nobody can reach panel ${i + 1}`]
+  })
+}
+
+// A charge cannot be laid from behind the wall it opens.
+const problemsOfLaying = (json: MissionJson, mission: Mission): string[] => {
+  const sapper = json.team.find(({ specialist }) => specialist === 'sapper')
+  return json.objectives.flatMap((objective, i) => {
+    if (!sapper || objective.kind !== 'destroy' || !objective.opens) return []
+    const others = json.objectives.reduce((opened, _, k) => (k === i ? opened : withBlown(opened, k)), mission)
+    const isReached = spotsAround(others, objective).some((spot) => findPath(others, sapper.start, spot).length > 0)
+    return isReached ? [] : [`Nobody can reach objective ${i + 1} before its wall is open`]
   })
 }
 
@@ -226,7 +251,8 @@ const problemsOfGuards = (json: MissionJson, mission: Mission): string[] => {
   const alarms = json.alarms.flatMap((alarm, i) => (stands(alarm) ? [] : [`Alarm ${i + 1} is blocked`]))
   const { reinforcements } = json
   if (!reinforcements) return [...patrols, ...alarms]
-  if (!json.alarms.length) return [...patrols, 'Reinforcements need an alarm to call them']
+  const isCalled = json.events?.some(({ effects }) => effects.some(({ kind }) => kind === 'reinforcements'))
+  if (!json.alarms.length && !isCalled) return [...patrols, 'Reinforcements need an alarm to call them']
   if (!stands(reinforcements.entry)) return [...patrols, ...alarms, 'The entry of the reinforcements is blocked']
   const cutOff = json.alarms.flatMap((alarm, i) =>
     findPath(mission, reinforcements.entry, alarm).length ? [] : [`The reinforcements cannot reach alarm ${i + 1}`],
@@ -305,10 +331,11 @@ const problemsOfEra = ({ era, faction, cameras, drones, vehicles }: MissionJson)
   ...(era !== '2350' && faction ? ['Only a mission of 2350 has a faction'] : []),
   ...(era === '1943' && cameras.length ? ['There are no cameras in 1943'] : []),
   ...(era !== '2020s' && era !== '2350' && drones.length ? ['There are only drones in the 2020s and 2350'] : []),
-  ...vehicles.flatMap(({ model, crew }, i) => {
+  ...vehicles.flatMap(({ model, crew, convoy }, i) => {
     const known = VEHICLES[model]
     if (!known) return [`Nobody patrols in a ${model}: choose among ${Object.keys(VEHICLES).join(', ')}`]
     if (!known.eras.includes(era)) return [`Vehicle ${i + 1}: there is no ${model} in ${era}`]
+    if (!crew.length && !convoy) return [`Vehicle ${i + 1} has no driver`]
     return crew.length > known.seats.length
       ? [`Vehicle ${i + 1}: a ${model} has ${known.seats.length} seats for ${crew.length} people`]
       : []
@@ -322,17 +349,18 @@ const isOnOneLevel = (patrol: Spot[]) => patrol.every(({ level }) => level === p
 
 // Vehicles drive straight, and turn on the spot at their stops.
 const problemsOfVehicles = ({ vehicles }: MissionJson, mission: Mission): string[] =>
-  vehicles.flatMap(({ model, patrol }, i) => {
+  vehicles.flatMap(({ model, patrol, convoy }, i) => {
     const name = `Vehicle ${i + 1}`
     if (!isOnOneLevel(patrol)) return [`${name} must stay on one level`]
     const { width, depth } = CATALOG.get(model)!
     const { barriers, floors, taken } = mission.levels[patrol[0]!.level]!
     const isClear = (segment: Segment, half: number) => barriers.every((each) => distanceBetween(each, segment) >= half + each.half)
-    const stops = patrol.flatMap((stop, k) => {
+    // A convoy drives its way once and never turns.
+    const stops = (convoy ? [] : patrol).flatMap((stop, k) => {
       const fits = insideAny(floors, stop) && !insideAny(taken, stop) && isClear({ a: stop, b: stop }, depth / 2)
       return fits ? [] : [`${name} has no room to turn at stop ${k + 1}: a ${model} needs ${depth / 2} cells all around`]
     })
-    const legs = legsOf(patrol).flatMap((leg, k) =>
+    const legs = (convoy ? legsOf(patrol).slice(0, -1) : legsOf(patrol)).flatMap((leg, k) =>
       isClear(leg, width / 2 + 0.1) ? [] : [`Something is in the way of vehicle ${i + 1} after stop ${k + 1}`],
     )
     return stops.length ? stops : legs
@@ -403,12 +431,24 @@ const withLevels = (json: MissionJson, change: (level: LevelJson) => LevelJson):
 })
 
 // Everything that keeps a mission from being played, empty when it can be.
-const eventProblems = ({ events = [], objectives, levels }: MissionJson): string[] => {
+const eventProblems = ({ events = [], objectives, levels, vehicles }: MissionJson): string[] => {
   const revealed = events.flatMap(({ effects }) => effects.flatMap((each) => (each.kind === 'objective' ? [each.objective] : [])))
-  const named = events.flatMap(({ trigger }) => (trigger.kind === 'objective' ? [trigger.objective] : []))
+  const named = events.flatMap(({ trigger }) => (trigger.kind === 'objective' || trigger.kind === 'laid' ? [trigger.objective] : []))
+  const due = events.flatMap(({ effects }) => effects.flatMap((each) => (each.kind === 'deadline' ? [each.objective] : [])))
+  const called = events.flatMap(({ effects }) => effects.flatMap((each) => (each.kind === 'convoy' ? [each.vehicle] : [])))
+  const isHeld = (i: number) => {
+    const objective = objectives[i]
+    return objective?.kind === 'destroy' && !!objective.detonator
+  }
   const locks = levels.flatMap(({ doors }) => doors.filter(({ locked }) => locked)).length
   return [
-    ...[...revealed, ...named].filter((i) => !objectives[i]).map((i) => `An event names objective ${i}, which does not exist`),
+    ...[...revealed, ...named, ...due].filter((i) => !objectives[i]).map((i) => `An event names objective ${i}, which does not exist`),
+    ...called.filter((i) => !vehicles[i]?.convoy).map((i) => `An event brings in vehicle ${i}, which is not a convoy`),
+    ...vehicles.flatMap(({ convoy }, i) => (convoy && !called.includes(i) ? [`Convoy ${i + 1} never comes in`] : [])),
+    ...events.flatMap(({ trigger }) =>
+      trigger.kind === 'laid' && !isHeld(trigger.objective) ? ['Only a detonator charge can be laid'] : [],
+    ),
+    ...(objectives.some((_, i) => isHeld(i)) && !called.length ? ['A detonator needs a convoy to blow'] : []),
     ...objectives.flatMap(({ hidden }, i) => (hidden && !revealed.includes(i) ? [`Objective ${i + 1} is never revealed`] : [])),
     ...events
       .flatMap(({ effects }) => effects)
@@ -440,6 +480,8 @@ export const missionProblems = (json: MissionJson): string[] => {
     ...eventProblems(json),
   ]
   if (plan.length) return plan
+  const walls = problemsOfBlownWalls(json)
+  if (walls.length) return walls
   // A sapper opens every fence to the team and a technician every lock; the guards still go around.
   const has = (kind: SpecialistKind) => json.team.some(({ specialist }) => specialist === kind)
   const unlocked = has('technician') ? withLevels(json, (level) => ({ ...level, doors: level.doors.map(({ from, to }) => ({ from, to })) })) : json // biome-ignore format: a choice
@@ -447,9 +489,14 @@ export const missionProblems = (json: MissionJson): string[] => {
     ? withLevels(unlocked, (level) => ({ ...level, fences: [], doors: level.doors.filter((door) => !isInFence(level, door)) }))
     : unlocked
   const mission = compile(json)
+  const cleared = compile(opened)
   return [
     ...problemsOfAir(json, mission),
-    ...problemsOfReach(json, compile(opened)),
+    ...problemsOfReach(
+      json,
+      json.objectives.reduce((blown, _, i) => withBlown(blown, i), cleared),
+    ),
+    ...problemsOfLaying(json, cleared),
     ...problemsOfGuards(json, mission),
     ...problemsOfWatch(json, mission),
     ...problemsOfCrowds(json, mission),

@@ -86,6 +86,7 @@ export const Inspector = ({ json, selection: { list, index }, element, onChange,
         <>
           <Choice label="Model" value={element.model} values={Object.keys(VEHICLES)} onChange={(model) => set({ model })} />
           <CrewFields model={element.model} crew={element.crew} onChange={(crew) => set({ crew })} />
+          <CheckBox label="Convoy" checked={element.convoy ?? false} onChange={(convoy) => set({ convoy: convoy || undefined })} />
         </>
       )}
       {(list === 'vehicles' || list === 'drones') && <PatrolFields patrol={element.patrol} onChange={(patrol) => set({ patrol })} />}

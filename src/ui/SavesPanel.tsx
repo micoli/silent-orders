@@ -2,6 +2,7 @@ import { type ReactNode, useState } from 'react'
 import { language, texts } from '../i18n/texts'
 import type { MissionJson } from '../shared/mission/schema'
 import { isFull, type SaveOutline } from '../shared/world/saveTree'
+import { Icon } from './Icon'
 import { Panel } from './Panel'
 import { SaveItem } from './SaveItem'
 import { saveName } from './saveName'
@@ -11,6 +12,8 @@ interface Props {
   mission: MissionJson
   saves: SaveOutline
   loadLabel?: string
+  // Absent when only the host may.
+  onRestart?: () => void
   onLoad: (save: number) => void
   onRename: (save: number, name: string) => void
   // Absent when only the host may.
@@ -19,7 +22,17 @@ interface Props {
   children?: ReactNode
 }
 
-export const SavesPanel = ({ mission, saves, loadLabel = texts.loadThis, onLoad, onRename, onRemove, onClose, children }: Props) => {
+export const SavesPanel = ({
+  mission,
+  saves,
+  loadLabel = texts.loadThis,
+  onRestart,
+  onLoad,
+  onRename,
+  onRemove,
+  onClose,
+  children,
+}: Props) => {
   const [folded, setFolded] = useState<ReadonlySet<number>>(new Set())
   const [chosen, setChosen] = useState<number | null>(saves.current)
   const full = isFull(saves)
@@ -33,6 +46,17 @@ export const SavesPanel = ({ mission, saves, loadLabel = texts.loadThis, onLoad,
       {children}
       {!saves.saves.length && <p className="hint">{texts.noSave}</p>}
       <ul className="saves">
+        {onRestart && (
+          <li className="save">
+            <div className="save-line">
+              <button className="save-name" onClick={onRestart}>
+                <strong>
+                  <Icon name="restart" /> {texts.restart}
+                </strong>
+              </button>
+            </div>
+          </li>
+        )}
         {saveRows(saves.saves, folded).map((row) => {
           const { id, named } = row.entry
           return (

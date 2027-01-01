@@ -15,6 +15,7 @@ type Tool =
   | 'save'
   | 'load'
   | 'rotateLeft'
+  | 'thirdPerson'
   | 'rotateRight'
   | 'pause'
   | 'play'
@@ -74,6 +75,7 @@ export const ICON_PATHS: Record<IconName, string> = {
   stone: 'M4 16l2.500-6.500L12 6l5.500 2.500 2.500 6-3 4H7.500zM8 12.500l4-2.500 4.500 3',
   cut: `M6 3l9.500 13M18 3L8.500 16${circle(7, 18.5, 2.5)}${circle(17, 18.5, 2.5)}`,
   trap: 'M2.500 17.500h19M4.500 17.500a7.500 7.500 0 0 1 15 0M5 12.500l2.500 1.500M9 8.500l1 3M15 8.500l-1 3M19 12.500L16.500 14M12 17.500V21',
+  detonate: 'M5 21h14M8 21v-6h8v6M12 15V7M8 7h8',
   charge:
     'M4.500 9.500h11V21h-11zM8.200 9.500V21M11.800 9.500V21M10 9.500C10 5.500 12.500 4.500 16 4.500M18.500 2v5M16.700 3l3.600 3M20.300 3l-3.600 3',
   grenade:
@@ -91,6 +93,7 @@ export const ICON_PATHS: Record<IconName, string> = {
   airOut: `${circle(12, 12, 8.5)}M6 6l12 12`,
   save: 'M4 4h13l3 3v13H4zM8 4v5h7V4M7.500 20v-7h9v7',
   load: 'M4 4v6h6M4.500 10a8 8 0 1 1 .5 5.500M12 8v4.500l3 2',
+  thirdPerson: `${circle(12, 7, 3.5)}M5 21v-2.500c0-6 14-6 14 0V21`,
   rotateLeft: `${CUBE}M21 9.500C19.500 2 4.500 2 3 8.500M2 4.500l1 4.300 4-1.800`,
   rotateRight: `${CUBE}M3 9.500C4.500 2 19.500 2 21 8.500M22 4.500l-1 4.300-4-1.800`,
   pause: 'M8.500 5v14M15.500 5v14',

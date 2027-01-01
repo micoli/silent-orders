@@ -1,14 +1,31 @@
 import { insidePolygon, type Point } from '../geometry/polygon'
 import { edgesOf, lerp, meetingAt, type Segment } from '../geometry/segment'
 import type { Mission } from '../mission/compile'
-import type { Eye } from './sight'
+import { type Eye, hidingIn } from './sight'
 
 // From how far to how far along a line.
 export type Stretch = [from: number, to: number]
 
 const EPSILON = 1e-6
+const PARALLEL = 1e-9
+
+// left, right, near and far of each polygon.
+const bounds = new WeakMap<Point[], [number, number, number, number]>()
+
+const boundsOf = (points: Point[]) => {
+  let known = bounds.get(points)
+  if (known) return known
+  const xs = points.map(({ x }) => x)
+  const ys = points.map(({ y }) => y)
+  known = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)]
+  bounds.set(points, known)
+  return known
+}
 
 const insideStretches = (points: Point[], ray: Segment, range: number): Stretch[] => {
+  const [left, right, near, far] = boundsOf(points)
+  const { a, b } = ray
+  if (Math.max(a.x, b.x) < left || Math.min(a.x, b.x) > right || Math.max(a.y, b.y) < near || Math.min(a.y, b.y) > far) return []
   const cuts = edgesOf(points).flatMap((edge) => meetingAt(ray, edge) ?? [])
   const stops = [0, ...cuts, 1].sort((a, b) => a - b)
   return stops.slice(1).flatMap((stop, i): Stretch[] => {
@@ -44,12 +61,29 @@ export const visibleStretches = (mission: Mission, eye: Eye, angle: number, leve
   const ray = { a: eye, b: { x: eye.x + Math.cos(angle) * range, y: eye.y + Math.sin(angle) * range } }
   const aim = mission.levels[level]!.base + chest
   const shadows: Stretch[] = []
+  const left = Math.min(ray.a.x, ray.b.x)
+  const right = Math.max(ray.a.x, ray.b.x)
+  const near = Math.min(ray.a.y, ray.b.y)
+  const far = Math.max(ray.a.y, ray.b.y)
+  const rx = ray.b.x - ray.a.x
+  const ry = ray.b.y - ray.a.y
   for (const { base, barriers } of mission.levels) {
-    for (const barrier of barriers) {
-      if (!barrier.top) continue
-      const t = meetingAt(ray, barrier)
-      if (t === null || t < EPSILON) continue
-      const shadow = shadowOf(base, base + barrier.top, eye.z, aim, t * range)
+    const walls = hidingIn(barriers, left, right, near, far)
+    for (let i = 0; i < walls.length; i += 5) {
+      const ax = walls[i]!
+      const ay = walls[i + 1]!
+      const bx = walls[i + 2]!
+      const by = walls[i + 3]!
+      if ((ax < left && bx < left) || (ax > right && bx > right) || (ay < near && by < near) || (ay > far && by > far)) continue
+      // As meetingAt does.
+      const ex = bx - ax
+      const ey = by - ay
+      const denominator = rx * ey - ry * ex
+      if (Math.abs(denominator) < PARALLEL) continue
+      const t = ((ax - ray.a.x) * ey - (ay - ray.a.y) * ex) / denominator
+      const u = ((ax - ray.a.x) * ry - (ay - ray.a.y) * rx) / denominator
+      if (t < EPSILON || t > 1 || u < -PARALLEL || u > 1 + PARALLEL) continue
+      const shadow = shadowOf(base, base + walls[i + 4]!, eye.z, aim, t * range)
       if (shadow) shadows.push(shadow)
     }
   }

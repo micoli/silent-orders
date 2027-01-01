@@ -40,7 +40,8 @@ const drive = (world: World, vehicle: Vehicle, seconds: number): void => {
   if (goal.facing !== undefined) turnTo(vehicle, radians(goal.facing), seconds)
   if (vehicle.patrol.length === 1) return
   vehicle.wait -= seconds
-  if (vehicle.wait <= 0) vehicle.stop = (vehicle.stop + 1) % vehicle.patrol.length
+  if (vehicle.wait > 0 || (vehicle.convoy && vehicle.stop === vehicle.patrol.length - 1)) return
+  vehicle.stop = (vehicle.stop + 1) % vehicle.patrol.length
 }
 
 const isReady = (crew: Guard[]): boolean =>
@@ -49,9 +50,10 @@ const isReady = (crew: Guard[]): boolean =>
 // Drives on while the driver and all who can still stand are aboard and calm, and carries them along.
 export const stepVehicle = (world: World, vehicle: Vehicle, seconds: number): void => {
   vehicle.moving = false
+  if (vehicle.away) return
   const crew = world.guards.filter(({ ride, condition }) => ride?.vehicle === vehicle.id && condition === 'up')
   const fighting = crew.find(({ state }) => state === 'alert')
   if (fighting) for (const guard of crew) if (isAboard(guard) && guard !== fighting) startSearch(world, guard, fighting.focus)
-  if (isReady(crew)) drive(world, vehicle, seconds)
+  if (vehicle.convoy || isReady(crew)) drive(world, vehicle, seconds)
   seatCrew(vehicle, crew)
 }

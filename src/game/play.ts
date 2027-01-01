@@ -25,6 +25,7 @@ import type { Outcome, World } from '../shared/world/world'
 import type { Situation } from '../sound/catalog'
 import { Soundscape } from '../sound/soundscape'
 import { type AirCost, airCostOf, airSpent, legsTo, walkerOf } from './air'
+import { Director } from './director'
 import type { Driver } from './driver'
 import { listenGestures } from './gestures'
 import { Intro, placeOf, type ShotSubject, shotsOf } from './intro'
@@ -135,6 +136,7 @@ export interface PlayState {
   levels: number
   conesShown: boolean
   sightShown: boolean
+  chasing: boolean
   paused: boolean
   started: boolean
   // What the introduction is showing.
@@ -149,7 +151,7 @@ export interface PlayState {
   radio: { index: number; seconds: number }[]
   outcome: Outcome
   // How a recorded game is being watched.
-  replay: { pace: number; over: Driver['over'] } | null
+  replay: { pace: number; over: Driver['over']; progress: number } | null
   // What a lesson is showing.
   lesson: { step: LessonStep | null; number: number; count: number; reading: boolean; hurried: boolean; crawling: boolean } | null
   summary: { seconds: number; alerts: number; alarms: number; killed: number; stunned: number; saves: number; medals: Medal[] } | null
@@ -172,7 +174,11 @@ export class Play {
   private readonly driver: Driver
   // Set when the game is a lesson to be watched.
   private readonly guide: LessonDriver | null
+  // Set when the game is a recorded one to be watched.
+  private director: Director | null
   private intro: Intro | null = null
+  // For those who asked for less motion.
+  private still = false
   // Takes the taps on the map in place of the game, to close a panel.
   onTapAside: (() => void) | null = null
   private closedByTap = false
@@ -188,6 +194,7 @@ export class Play {
   private cursor: { shape: Cursor; at: number } = { shape: 'default', at: -Infinity }
   private conesShown = true
   private sightShown = false
+  private chasing = false
   // The only guard whose cone is shown, after a long press on them.
   private watched: number | null = null
   private armed: Ability | null = null
@@ -220,6 +227,7 @@ export class Play {
     this.mission = compile(json)
     this.driver = driver ?? new LocalDriver(this.mission)
     this.guide = this.driver instanceof LessonDriver ? this.driver : null
+    this.director = this.driver.replayed ? new Director() : null
     const running = this.driver.shared || !!this.guide || !!this.driver.replayed
     this.paused = !running
     this.started = running || this.world.time > 0
@@ -246,6 +254,18 @@ export class Play {
     this.refresh()
   }
 
+  // Skips to a point of a recorded game, without the sounds of what is skipped.
+  seek(progress: number): void {
+    if (!this.driver.seek) return
+    this.driver.seek(progress)
+    this.director = new Director()
+    if (this.soundscape) {
+      this.soundscape.dispose()
+      this.soundscape = new Soundscape(this.mission)
+    }
+    this.refresh()
+  }
+
   subscribe = (listener: () => void): (() => void) => {
     this.listeners.add(listener)
     return () => this.listeners.delete(listener)
@@ -258,7 +278,9 @@ export class Play {
     this.stage = stage
     this.soundscape = new Soundscape(this.mission)
     stage.centreOn(this.current)
-    if (this.intro) this.intro.still = matchMedia('(prefers-reduced-motion: reduce)').matches
+    stage.setChase(this.chasing, this.current.facing)
+    this.still = matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (this.intro) this.intro.still = this.still
     const release = listenGestures(canvas, {
       tap: (at, touch, double, adding) => this.tap(at, touch ? 'touch' : 'mouse', double, adding),
       hold: (at) => this.hold(at),
@@ -266,8 +288,14 @@ export class Play {
         this.hovered = at
         this.cursor.at = -Infinity
       },
-      drag: (dx, dy) => stage.pan(dx, dy),
-      zoom: (factor, at) => stage.zoom(factor, at),
+      drag: (dx, dy) => {
+        this.director?.yield()
+        stage.pan(dx, dy)
+      },
+      zoom: (factor, at) => {
+        this.director?.yield()
+        stage.zoom(factor, at)
+      },
       rotate: (quarters) => stage.rotate(quarters),
     })
     const hide = () => {
@@ -335,6 +363,7 @@ export class Play {
 
   // A second selection of the same specialist brings the view back on them.
   select(index: number): void {
+    this.director?.yield()
     if (index === this.selected && !this.grouped) this.stage?.centreOn(this.current)
     this.selection = [index]
     this.chosen = null
@@ -365,6 +394,7 @@ export class Play {
   }
 
   viewLevel(level: number): void {
+    this.director?.yield()
     this.viewed = Math.max(0, Math.min(this.mission.levels.length - 1, level))
     this.refresh()
   }
@@ -491,6 +521,12 @@ export class Play {
 
   toggleSight(): void {
     this.sightShown = !this.sightShown
+    this.refresh()
+  }
+
+  toggleChase(): void {
+    this.chasing = !this.chasing
+    this.stage?.setChase(this.chasing, this.current.facing)
     this.refresh()
   }
 
@@ -940,6 +976,7 @@ export class Play {
     if (this.guide && !this.paused) this.present(this.guide, stage, seconds)
     this.selection = kept(this.selection, (index) => this.isFit(index))
     if (this.current.level !== this.followed) this.follow()
+    if (this.director && !this.paused && !this.driver.over) this.direct(this.director, stage, seconds)
     if (this.intro) this.introduce(this.intro, stage, seconds)
     if (this.armed !== null && !this.guide && !this.canUse(this.armed)) this.disarm()
     if (!this.world.guards.some(({ id, condition }) => id === this.watched && condition === 'up')) this.watched = null
@@ -960,7 +997,10 @@ export class Play {
         coned: guards.filter((guard) => this.hasCone(guard)),
         targets: this.targets(),
         planned: this.planned(),
-        range: this.armed !== null && ABILITIES[this.armed].far ? { reach: ABILITIES[this.armed].reach, from: this.standing } : null,
+        range:
+          this.armed !== null && ABILITIES[this.armed].far && Number.isFinite(ABILITIES[this.armed].reach)
+            ? { reach: ABILITIES[this.armed].reach, from: this.standing }
+            : null,
         selection: this.selection,
         goalAir: this.breathing().goal,
         peek: this.breathing().peek,
@@ -989,6 +1029,16 @@ export class Play {
     if (!intro.over) return
     this.intro = null
     this.follow()
+  }
+
+  // Keeps whoever is in action in view, or the guard who sees them.
+  private direct(director: Director, stage: Stage, seconds: number): void {
+    const shot = director.direct(this.world, this.driver.ordered ?? new Map(), seconds, this.pace)
+    if (!shot) return
+    this.selection = kept(shot.cast, (index) => this.isFit(index))
+    this.followed = this.current.level
+    this.viewed = shot.level
+    stage.approach(shot, this.still ? 1 : 1 - Math.exp(-seconds * GLIDE * this.pace))
   }
 
   // Shows an order as if the player were about to give it, and keeps who gets it in view.
@@ -1099,6 +1149,7 @@ export class Play {
       levels: this.mission.levels.length,
       conesShown: this.conesShown,
       sightShown: this.sightShown,
+      chasing: this.chasing,
       paused: this.paused,
       started: this.started,
       intro: this.intro?.shot.subject ?? null,
@@ -1109,7 +1160,10 @@ export class Play {
       objectives: world.mission.objectives.flatMap((_, index) => (world.isShown(index) ? [{ index, done: world.isDone(index) }] : [])),
       radio: announcedBy(world),
       outcome,
-      replay: this.driver.replayed ? { pace: this.pace, over: this.driver.over ?? null } : null,
+      replay: this.driver.replayed
+        ? // Rounded, so as not to redraw the controls on every step.
+          { pace: this.pace, over: this.driver.over ?? null, progress: Math.round((this.driver.progress ?? 0) * 500) / 500 }
+        : null,
       lesson: this.guide && this.describeLesson(this.guide),
       summary:
         outcome === 'playing'

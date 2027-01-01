@@ -131,6 +131,15 @@ describe('bodies', () => {
     }
   })
 
+  it('can be made of a guard in alert by a knife, not by a fist', () => {
+    const world = worldOf({ team: team(at(7, 5)), guards: [sentry(8, 5, 0)] })
+    Object.assign(world.guards[0]!, { state: 'alert', unseen: 0 })
+    expect(world.order('infiltrator', { do: 'stun', target: { guard: 0 } })).toBe(false)
+    expect(world.order('infiltrator', { do: 'knife', target: { guard: 0 } })).toBe(true)
+    run(world, 2)
+    expect(world.guards[0]!.condition).toBe('dead')
+  })
+
   it('are only for the infiltrator to make', () => {
     const world = worldOf({ team: team(at(2, 5), at(2, 6)), guards: [sentry(8, 5, 0)] })
     expect(world.order('spy', { do: 'knife', target: { guard: 0 } })).toBe(false)

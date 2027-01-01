@@ -12,7 +12,8 @@ export const useKeptSaves = (game: string) => {
   }
   return {
     saves: outlineOf(tree),
-    choose: (save: number) => keep({ ...tree, current: save }),
+    // Null for the start of the mission.
+    choose: (save: number | null) => keep({ ...tree, current: save }),
     rename: (save: number, name: string) => keep(renameSave(tree, save, name)),
     remove: (save: number) => keep(removeSave(tree, save)),
   }

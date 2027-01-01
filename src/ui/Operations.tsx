@@ -86,6 +86,10 @@ export const Operations = ({ picked, era, onEra, unfinished, onUnfinished, onPic
         <SavesPanel
           mission={mission}
           saves={saves}
+          onRestart={() => {
+            choose(null)
+            onPlay(chosen)
+          }}
           onLoad={(save) => {
             choose(save)
             onPlay(chosen)

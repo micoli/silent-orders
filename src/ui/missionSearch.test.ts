@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { missionById } from '../shared/mission/missions'
-import { matches, wordsOf } from './missionSearch'
+import { isOfAllKinds, matches, wordsOf } from './missionSearch'
 
 const bank = missionById('bank')!
 
@@ -21,5 +21,22 @@ describe('mission search', () => {
 
   it('leaves out the intonation marks, which are never shown', () => {
     expect(matches(bank, wordsOf('suspicious'), 'en')).toBe(false)
+  })
+})
+
+describe('mission kinds', () => {
+  it('keeps every mission while no kind is ticked', () => {
+    expect(isOfAllKinds(bank, [])).toBe(true)
+  })
+
+  it('keeps a mission with objectives of all the ticked kinds', () => {
+    expect(isOfAllKinds(bank, ['take'])).toBe(true)
+    expect(isOfAllKinds(bank, ['escort'])).toBe(false)
+    expect(isOfAllKinds(bank, ['escort', 'take'])).toBe(false)
+    expect(isOfAllKinds(missionById('rome-ambassador')!, ['escort', 'take'])).toBe(true)
+  })
+
+  it('leaves out the optional objectives', () => {
+    expect(isOfAllKinds(missionById('tin-mine')!, ['destroy'])).toBe(false)
   })
 })

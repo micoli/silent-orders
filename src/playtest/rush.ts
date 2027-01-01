@@ -14,6 +14,7 @@ const commandsOf = (mission: Mission, step: Step): Command[] => {
   if ('cut' in step) return [{ do: 'cut', target: { at: { level: step.cut[2] ?? 0, x: step.cut[0], y: step.cut[1] } } }]
   if ('take' in step) return [{ do: 'take', target: { objective: step.take } }]
   if ('charge' in step) return [{ do: 'charge', target: { objective: step.charge } }]
+  if ('detonate' in step) return [{ do: 'detonate', target: { objective: step.detonate } }]
   if ('stun' in step) return [{ do: 'stun', target: { guard: step.stun } }]
   if ('knife' in step) return [{ do: 'knife', target: { guard: step.knife } }]
   if ('uniform' in step) return [{ do: 'uniform', target: { guard: step.uniform } }]

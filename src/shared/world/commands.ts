@@ -4,7 +4,7 @@ import { ARM_REACH, DROWN_REACH, HACK, HOLOGRAM, PULSE, REFILL_SECONDS, RIFLE, t
 
 const spot = z.strictObject({ level: z.number().int().min(0).max(2), x: z.number().min(0).max(80), y: z.number().min(0).max(80) })
 
-export const ABILITY_NAMES = ['knife', 'stun', 'tie', 'gag', 'carry', 'shoot', 'take', 'loot', 'heal', 'revive', 'uniform', 'talk', 'stone', 'cut', 'trap', 'charge', 'grenade', 'snipe', 'disable', 'drown', 'refill', 'railgun', 'pulse', 'hologram', 'hack', 'escort'] as const // biome-ignore format: a list
+export const ABILITY_NAMES = ['knife', 'stun', 'tie', 'gag', 'carry', 'shoot', 'take', 'loot', 'heal', 'revive', 'uniform', 'talk', 'stone', 'cut', 'trap', 'charge', 'detonate', 'grenade', 'snipe', 'disable', 'drown', 'refill', 'railgun', 'pulse', 'hologram', 'hack', 'escort'] as const // biome-ignore format: a list
 export type Ability = (typeof ABILITY_NAMES)[number]
 
 const targetSchema = z.union([
@@ -65,6 +65,8 @@ export const ABILITIES: Record<Ability, AbilityRule> = {
   cut: { only: 'sapper', on: 'fence', reach: ARM_REACH, seconds: 3 },
   trap: { only: 'sapper', on: 'ground', reach: ARM_REACH, seconds: 2, supply: 'traps' },
   charge: { only: 'sapper', on: 'objective', reach: ARM_REACH, seconds: 3, confirm: true },
+  // Fires from anywhere all the charges laid on a detonator.
+  detonate: { only: 'sapper', on: 'objective', reach: Number.POSITIVE_INFINITY, far: true, seconds: 0.5, confirm: true },
   grenade: { only: 'sapper', eras: BEFORE_2350, on: 'ground', reach: 8, far: true, seconds: 0.3, supply: 'grenades', confirm: true },
   snipe: {
     only: 'marksman',

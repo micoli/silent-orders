@@ -7,7 +7,7 @@ const SIZE = { width: 26, height: 16 }
 const loop = { route: [at(2, 7.5), at(21, 7.5), at(21, 8.5), at(2, 8.5)], members: 10, gap: 1.2 }
 
 // Two specialists to take across a square watched from above and below.
-const square = (crowds: object[]) =>
+const square = (crowds: object[], more: object = {}) =>
   missionOf(
     {
       crowds,
@@ -29,6 +29,7 @@ const square = (crowds: object[]) =>
         { specialist: 'infiltrator', start: at(2, 7) },
         { specialist: 'spy', start: at(2, 9) },
       ],
+      ...more,
     },
     SIZE,
   )
@@ -45,5 +46,23 @@ describe('the simulated player among passers-by', () => {
     expect(failure).toBeNull()
     expect(world.alerts).toBe(0)
     expect(replay(mission, clicks).outcome).toBe('won')
+  })
+
+  it('takes a ward across it along with a crowd', () => {
+    const name = { fr: 'Otage', en: 'Hostage' }
+    const mission = square([loop], {
+      wards: [{ name, look: 'captive', members: [at(1, 8)] }],
+      objectives: [{ kind: 'escort', name, group: 0, level: 0, shape: { x: 20, y: 5, width: 5, height: 6 } }],
+    })
+    const { world } = playThrough(
+      mission,
+      [
+        { who: 'spy', escort: 0 },
+        { who: 'spy', go: [22, 7] },
+      ],
+      STEADY,
+    )
+    expect(world.done[0]).toBe(true)
+    expect(world.alerts).toBe(0)
   })
 })

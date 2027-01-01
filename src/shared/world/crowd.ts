@@ -6,6 +6,7 @@ import type { CrowdJson, Spot } from '../mission/schema'
 import { CROWD } from './rules'
 import type { Specialist } from './specialist'
 import { strollersAt } from './strollers'
+import type { Ward } from './ward'
 
 export interface Passer extends Spot {
   facing: number
@@ -137,4 +138,10 @@ export const isBlended = (mission: Mission, who: Specialist, time: number): bool
   if (!isPeopled(mission) || who.condition !== 'up' || who.crawling || who.wet || who.running || who.climbed) return false
   if (who.carrying !== null || who.armedFor > 0 || who.order !== null) return false
   return !isRestricted(mission, who) && isCovered(mission, who, time)
+}
+
+// A ward has no gesture nor weapon to give them away, only their posture.
+export const isWardBlended = (mission: Mission, ward: Ward, time: number): boolean => {
+  if (!isPeopled(mission) || ward.crawling || ward.running || ward.climbed) return false
+  return !isRestricted(mission, ward) && isCovered(mission, ward, time)
 }

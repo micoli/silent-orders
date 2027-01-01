@@ -132,6 +132,7 @@ What the simulated player of [ADR 0010](adr/0010-missions-are-proved-by-a-simula
 | The coastal battery | 1943 | 9 | 4 | 4/4 | 4/6 | 4:29 | 16.5 |
 | The container port | 2020s | 10 | 3 | 4/4 | 4/6 | 3:39 | 21.4 |
 | The collector’s villa | 2020s | 6 | 3 | 4/4 | 5/6 | 2:11 | 21.5 |
+| The camp past the paddies | 1943 | 15 | 5 | 4/4 | 6/6 | 3:37 | 9.1 |
 | The Saint-Nazaire lock | 1943 | 13 | 4 | 4/4 | 4/6 | 3:25 | 13.2 |
 | The water treatment plant | 2020s | 7 | 3 | 2/4 | 2/6 | 3:47 | 21.5 |
 | The Leros wireless | 1943 | 12 | 4 | 4/4 | 4/6 | 4:04 | 23.4 |
@@ -150,6 +151,7 @@ What the simulated player of [ADR 0010](adr/0010-missions-are-proved-by-a-simula
 | Pad number one | cold-war | 17 | 4 | 4/4 | 4/6 | 4:02 | 20.0 |
 | The final | 2020s | 18 | 5 | 4/4 | 3/6 | 3:11 | 23.3 |
 | The Oullins workshops | 1943 | 13 | 4 | 3/4 | 3/6 | 4:36 | 21.7 |
+| The midnight bridge | 1943 | 19 | 4 | 3/4 | 6/6 | 4:00 | 21.2 |
 | The cafés of Trieste | cold-war | 13 | 5 | 3/4 | 0/6 | 3:00 | 25.3 |
 | The mine at the dam | 2020s | 16 | 4 | 3/4 | 2/6 | 3:06 | 21.0 |
 | Pit box seven | 2020s | 18 | 4 | 4/4 | 4/6 | 4:00 | 21.8 |
@@ -164,6 +166,7 @@ What the simulated player of [ADR 0010](adr/0010-missions-are-proved-by-a-simula
 | The crates of the abbey | 1943 | 11 | 5 | 2/4 | 2/6 | 5:05 | 20.5 |
 | The land of a thousand bunkers | cold-war | 14 | 4 | 3/4 | 2/6 | 4:33 | 14.5 |
 | The burnt man | cold-war | 19 | 6 | 4/4 | 5/6 | 4:56 | 16.0 |
+| Under the arsenal | 1943 | 14 | 3 | 3/4 | 1/6 | 4:08 | 17.7 |
 | The Vainikkala train | cold-war | 16 | 5 | 4/4 | 2/6 | 4:28 | 24.2 |
 | The reactor | cold-war | 14 | 4 | 3/4 | 3/6 | 5:25 | 17.5 |
 | Pontoon D | 2020s | 17 | 4 | 3/4 | 0/6 | 2:35 | 20.1 |
@@ -186,10 +189,13 @@ What the simulated player of [ADR 0010](adr/0010-missions-are-proved-by-a-simula
 | The underground press | cold-war | 15 | 5 | 3/4 | 1/6 | 5:36 | 22.7 |
 | The data fjord | 2020s | 12 | 4 | 3/4 | 1/6 | 6:49 | 22.7 |
 | The headquarters | cold-war | 18 | 5 | 4/4 | 2/6 | 5:41 | 17.6 |
+| The pianist | 1943 | 16 | 5 | 4/4 | 4/6 | 7:49 | 17.8 |
 | The Bastia maquis | 1943 | 16 | 6 | 4/4 | 2/6 | 6:44 | 17.7 |
 | The glass towers | 2020s | 18 | 7 | 2/2 | – | 6:12 | 19.0 |
 | Where the ocean talks | 2020s | 17 | 4 | 2/4 | 0/6 | 4:27 | 20.2 |
 | The last days of Tunis | 1943 | 18 | 7 | 2/4 | 4/6 | 6:34 | 21.5 |
+| The breach at Amiens | 1943 | 20 | 5 | 4/4 | 3/6 | 6:26 | 18.8 |
+| Before dawn | 1943 | 20 | 4 | 4/4 | 1/6 | 5:25 | 17.7 |
 | The end of the line | cold-war | 17 | 4 | 2/4 | 1/6 | 5:31 | 16.7 |
 | The Panama locks | cold-war | 18 | 4 | 4/4 | 0/6 | 5:42 | 19.7 |
 | The Berlin tunnel | cold-war | 18 | 5 | 2/4 | 4/6 | 6:52 | 18.1 |

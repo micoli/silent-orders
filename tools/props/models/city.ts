@@ -152,3 +152,65 @@ export const advertColumn = () => [
   cyl(0, 0, 2.1, 0.5, 0.15, 'green', 12),
   cyl(0, 0, 2.25, 0.46, 0.35, 'green', 12, 0.06),
 ]
+export const arsenalFront = () => [
+  box(0, 0, 0, 6, 0.7, 0.4, 'stone'),
+  box(0, 0.05, 0.4, 5.9, 0.55, 2.5, 'cream'),
+  ...spread([-2.6, -0.9, 0.9, 2.6], (x) => cyl(x, -0.24, 0.4, 0.15, 2.4, 'stone', 10)),
+  ...spread([-1.75, 1.75], (x) => box(x, -0.23, 1.2, 0.8, 0.04, 1.1, 'glass')),
+  box(0, -0.23, 0.4, 0.9, 0.04, 1.6, 'wood_dark'),
+  box(0, 0, 2.8, 6, 0.8, 0.25, 'stone'),
+  box(0, 0, 3.05, 2.4, 0.6, 0.35, 'stone', [0.2, 1]),
+]
+export const handcart = () => [
+  box(0, 0.2, 0.5, 0.9, 1.4, 0.08, 'wood'),
+  ...spread([-0.42, 0.42], (x) => [
+    box(x, 0.2, 0.58, 0.06, 1.4, 0.35, 'wood_dark'),
+    box(x * 0.8, -0.72, 0.55, 0.05, 0.5, 0.05, 'wood_dark'),
+  ]),
+  ...spread([-0.46, 0.46], (x) => tube(x, 0.3, 0.35, 0.35, 0.07, 'black', 'X', 12)),
+  box(0, -0.4, 0, 0.6, 0.06, 0.5, 'iron'),
+  box(0.05, 0.3, 0.58, 0.55, 0.65, 0.35, 'sand'),
+]
+export const shopSignPost = () => [
+  cyl(0, 0, 0, 0.14, 0.1, 'iron', 8),
+  cyl(0, 0, 0.1, 0.04, 2.2, 'iron', 6),
+  box(0, 0, 1.75, 0.28, 0.24, 0.4, 'wood_dark'),
+  box(0, -0.13, 1.82, 0.22, 0.02, 0.26, 'cream'),
+]
+export const crackedWall = () => [
+  box(0, 0, 0, 3, 0.56, 0.3, 'stone_dark'),
+  box(0, 0, 0.3, 2.96, 0.44, 2.2, 'stone'),
+  box(0, 0, 2.5, 3, 0.58, 0.14, 'stone_dark'),
+  // The crack runs down both faces, where bricks show through the render.
+  ...spread([-1, 1], (side) => [
+    ...spread([[0.5, 2.1, 0.5], [0.28, 1.7, -0.5], [0.42, 1.3, 0.6], [0.12, 0.9, -0.6], [0.25, 0.5, 0.4]], ([x, z, lean]) => box(x!, side * 0.23, z!, 0.09 + Math.abs(lean!) * 0.1, 0.03, 0.44, 'black')), // biome-ignore format: a crack
+    ...spread([[-0.5, 1.5], [-0.15, 1.15], [0.85, 0.7], [-0.9, 0.6], [1, 1.8]], ([x, z]) => box(x!, side * 0.23, z!, 0.34, 0.04, 0.16, 'copper')), // biome-ignore format: bricks
+  ]),
+  box(-1.1, 0, 2.3, 0.5, 0.5, 0.24, 'stone_dark'),
+]
+export const wallRubble = () => [
+  ...spread([-1, 1], (side) => [
+    box(side * 1.34, 0, 0, 0.3, 0.46, 1.3, 'stone', [0.6, 0.8]),
+    box(side * 1.05, 0.2, 0, 0.55, 0.6, 0.6, 'stone_dark', [0.7, 0.6]),
+    box(side * 0.95, -0.42, 0, 0.45, 0.4, 0.35, 'stone', [0.8, 0.7]),
+    box(side * 0.6, 0.45, 0, 0.3, 0.2, 0.16, 'copper'),
+  ]),
+  // Low in the middle, where people walk.
+  cyl(0, 0, 0, 0.65, 0.1, 'stone_dark', 9, 0.4),
+  ...spread([[-0.3, 0.4], [0.25, -0.4], [0.45, 0.1], [-0.45, -0.15]], ([x, y], i) => box(x!, y!, 0, 0.24, 0.16, 0.14, i % 2 ? 'copper' : 'stone')), // biome-ignore format: bricks
+]
+export const prisonGate = () => [
+  ...spread([-1, 1], (side) => [
+    box(side * 1.75, 0, 0, 0.5, 0.58, 2.7, 'stone'),
+    box(side * 1.75, 0, 2.7, 0.5, 0.6, 0.15, 'stone_dark'),
+    box(side * 1.46, 0, 0, 0.06, 0.5, 2.3, 'iron'),
+  ]),
+  box(0, 0, 2.3, 3.1, 0.5, 0.45, 'stone_dark'),
+  box(0, -0.27, 2.4, 1.2, 0.03, 0.25, 'cream'),
+  ...spread([-1.2, -0.8, -0.4, 0, 0.4, 0.8, 1.2], (x) => box(x, 0, 1.95, 0.05, 0.05, 0.35, 'iron')),
+]
+export const messTable = () => [
+  ...table(2.7, 0.56, 0.8, 'wood', 'wood_dark'),
+  ...spread([-0.4, 0.4], (y) => [box(0, y, 0.4, 2.5, 0.2, 0.06, 'wood_light'), ...spread([-1, 1], (x) => box(x, y, 0, 0.08, 0.18, 0.4, 'wood_dark'))]), // biome-ignore format: benches
+  ...spread([-1, -0.35, 0.35, 1], (x, i) => [cyl(x, i % 2 ? 0.14 : -0.14, 0.8, 0.1, 0.04, 'steel', 8), cyl(x + 0.2, i % 2 ? 0.14 : -0.14, 0.8, 0.04, 0.1, 'iron', 6)]), // biome-ignore format: plates and cups
+]

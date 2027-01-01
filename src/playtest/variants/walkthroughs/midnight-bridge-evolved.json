@@ -1,0 +1,42 @@
+[
+  {
+    "who": "infiltrator",
+    "knife": 19
+  },
+  {
+    "who": "infiltrator",
+    "knife": 0
+  },
+  {
+    "who": "infiltrator",
+    "take": 0
+  },
+  {
+    "who": "marksman",
+    "snipe": 21
+  },
+  {
+    "who": "diver",
+    "go": [36, 42]
+  },
+  {
+    "who": "diver",
+    "drown": 20
+  },
+  {
+    "who": "sapper",
+    "charge": 1
+  },
+  {
+    "who": "sapper",
+    "charge": 2
+  },
+  {
+    "who": "sapper",
+    "detonate": 1
+  },
+  {
+    "who": "sapper",
+    "go": [22, 34]
+  }
+]

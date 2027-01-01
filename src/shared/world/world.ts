@@ -1,6 +1,7 @@
 import { distance, insidePolygon } from '../geometry/polygon'
 import {
   airlocksOf,
+  blownOf,
   type Cut,
   carries,
   compartmentAt,
@@ -10,6 +11,7 @@ import {
   needsSuit,
   pointsOf,
   withAirlocks,
+  withBlown,
   withBreach,
   withCut,
   withUnlocked,
@@ -71,7 +73,7 @@ import {
   VACUUM,
 } from './rules'
 import { chestOf, eyeOf, isLow, isUnderWater, lieBack, newSpecialist, paceOf, type Specialist, sightOf, waysOf } from './specialist'
-import { seatCrew, stepOff, type Vehicle, vehiclesOf } from './vehicle'
+import { closestOnVehicle, seatCrew, stepOff, type Vehicle, vehiclesOf } from './vehicle'
 import { stepVehicle } from './vehicleMind'
 import { type Escort, escortsOf, isEscortLost, isExposed, isLedBy, release, settleWards, stepWards, type Ward, wardsOf } from './ward'
 
@@ -114,6 +116,8 @@ export interface Charge extends Spot {
   objective?: number
   panel?: number
   left: number
+  // Waits for the order to fire.
+  held?: boolean
 }
 
 // A guard without a suit whose compartment was breached.
@@ -253,7 +257,7 @@ export class World {
   private footstep!: number
 
   constructor(
-    // Replaced when a fence is cut, a door unlocked, an airlock locked or a panel blown.
+    // Replaced when a fence is cut, a door unlocked, an airlock locked, a panel or a wall blown.
     public mission: Mission,
     seed = 1,
     saved?: WorldState,
@@ -265,7 +269,7 @@ export class World {
     this.look()
   }
 
-  // `mission` as compiled, without the fences cut, the doors unlocked, the airlocks locked and the panels blown since.
+  // `mission` as compiled, without the fences cut, the doors unlocked, the airlocks locked, the panels and the walls blown since.
   static restore(mission: Mission, saved: WorldState): World {
     return new World(mission, 0, structuredClone(saved))
   }
@@ -283,7 +287,8 @@ export class World {
     this.holograms = state.holograms ?? []
     this.pulses = state.pulses ?? []
     this.doomed = state.doomed ?? []
-    this.events = state.events ?? newEvents(this.original)
+    // A save may predate events added to its mission since.
+    this.events = newEvents(this.original).map((unfired, i) => state.events?.[i] ?? unfired)
     this.finds = state.finds ?? []
     for (const who of this.specialists) {
       const given = this.original.team.find(({ specialist }) => specialist === who.kind)?.supplies
@@ -316,7 +321,8 @@ export class World {
   }
 
   private rebuild(): void {
-    const opened = this.breaches.reduce(withBreach, this.unlocked.reduce(withUnlocked, this.cuts.reduce(withCut, this.original)))
+    const unlocked = this.unlocked.reduce(withUnlocked, this.cuts.reduce(withCut, this.original))
+    const opened = blownOf(this.original, this.done).reduce(withBlown, this.breaches.reduce(withBreach, unlocked))
     const locked = this.lockedAirlocks.length ? withAirlocks(opened, this.lockedAirlocks) : opened
     const extraction = movedExtraction(this.original, this.events)
     this.mission = extraction ? { ...locked, extraction } : locked
@@ -325,7 +331,14 @@ export class World {
   // Tells apart two states of the map.
   private get openings(): string {
     const fired = this.events?.map((event) => event.fired) ?? []
-    return JSON.stringify([this.cuts ?? [], this.unlocked ?? [], this.breaches ?? [], this.lockedAirlocks ?? [], fired])
+    return JSON.stringify([
+      this.cuts ?? [],
+      this.unlocked ?? [],
+      this.breaches ?? [],
+      this.lockedAirlocks ?? [],
+      fired,
+      blownOf(this.original, this.done ?? []),
+    ])
   }
 
   save(): WorldState {
@@ -362,6 +375,14 @@ export class World {
 
   apply(effect: Effect): void {
     switch (effect.kind) {
+      case 'convoy': {
+        const vehicle = this.vehicles[effect.vehicle]
+        if (vehicle) vehicle.away = false
+        break
+      }
+      case 'deadline':
+        if (!this.isDone(effect.objective)) this.outcome = 'lost'
+        break
       case 'reinforcements':
         this.callIn(effect.count, effect.focus, true)
         break
@@ -893,6 +914,7 @@ export class World {
     // Before the charges, so that whoever one of them dooms gets all of their time.
     this.stepDoomed(seconds)
     for (const charge of this.charges) {
+      if (charge.held) continue
       charge.left -= seconds
       if (charge.left > 0) continue
       if (charge.panel !== undefined) {
@@ -900,9 +922,35 @@ export class World {
         continue
       }
       this.done[charge.objective!] = true
+      this.mission = withBlown(this.mission, charge.objective!)
       this.explode(charge, CHARGE, false)
     }
     this.charges = this.charges.filter(({ left }) => left > 0)
+  }
+
+  // Whether a convoy stands within reach of the blast of one of the charges waiting for the order.
+  get isConvoyAtCharges(): boolean {
+    return this.charges.some(
+      (charge) =>
+        charge.held &&
+        this.vehicles.some(
+          (vehicle) =>
+            vehicle.convoy &&
+            !vehicle.away &&
+            vehicle.level === charge.level &&
+            distance(closestOnVehicle(vehicle, charge), charge) <= CHARGE.radius,
+        ),
+    )
+  }
+
+  // Fires the charges that wait for the order. Without a convoy to take with them, they are wasted and the mission is lost.
+  detonate(): void {
+    if (!this.isConvoyAtCharges) this.outcome = 'lost'
+    for (const charge of this.charges) {
+      if (!charge.held) continue
+      charge.held = false
+      charge.left = 0
+    }
   }
 
   private stepDoomed(seconds: number): void {
@@ -1024,7 +1072,7 @@ export class World {
   }
 
   private settle(): void {
-    if (!this.specialists.length) return
+    if (!this.specialists.length || this.outcome !== 'playing') return
     if (this.specialists.some(({ condition }) => condition === 'dead') || this.specialists.every(({ condition }) => condition !== 'up')) {
       this.outcome = 'lost'
       return

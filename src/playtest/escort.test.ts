@@ -28,4 +28,19 @@ describe('the simulated player', () => {
     expect(failure).toBeNull()
     expect(world.wards.every(({ safe }) => safe)).toBe(true)
   })
+
+  it('leads wards through a passing zone before leaving them safe', () => {
+    const stop = { kind: 'escort' as const, name, group: 0, level: 0, shape: { x: 22, y: 2, width: 6, height: 6 }, passing: true }
+    const { world, failure } = playThrough(
+      { ...mission, objectives: [...mission.objectives, { ...stop, optional: false }] },
+      [
+        { who: 'infiltrator', escort: 0 },
+        { who: 'infiltrator', go: [25, 5] },
+        { who: 'infiltrator', go: [5, 17] },
+      ],
+      STEADY,
+    )
+    expect(failure).toBeNull()
+    expect(world.done.every(Boolean)).toBe(true)
+  })
 })

@@ -25,6 +25,7 @@ An event has one trigger, a warning and one or more effects.
 | Objective | a given objective is done |
 | Zone | a specialist enters a given area |
 | Time | a given time has passed since the first order of the team |
+| Laid | a charge on a detonator is in place |
 
 | Effect | Does |
 |---|---|
@@ -33,12 +34,13 @@ An event has one trigger, a warning and one or more effects.
 | Objective | a hidden objective appears |
 | Extraction | the exit zone moves |
 | Rearm | a disabled alarm or lock works again |
+| Convoy | a vehicle comes in |
 
 - No trigger on alert: it would punish the players twice.
 - Events are not told in the briefing. A radio message, in text, warns 30 s before the effect (set for each event), with a countdown on screen. Plans under way are not interrupted.
 - An event fires once. While one that brings an objective or moves the extraction is announced, the mission cannot be won.
 - Two per variant: one halfway, which changes the plan, and one at the last objective, which makes the way out harder.
-- A deadline that is missed never loses the mission: it loses an optional objective or calls reinforcements.
+- A deadline that is missed loses an optional objective or calls reinforcements. The one exception is the `deadline` effect, which loses the mission: Before dawn, where a comrade is shot at six.
 
 ## Objectives
 
@@ -98,7 +100,7 @@ Tried without success: a fixed sentry watching the objective of a specialist. It
 
 ## Left out of the pilot
 
-The editor, voices for radio messages, lights going out, deadlines that lose the mission, new optional objectives for killing nobody or never being recognised (the bloodless and ghost medals cover them).
+The editor, voices for radio messages, lights going out, new optional objectives for killing nobody or never being recognised (the bloodless and ghost medals cover them).
 
 ## Open
 

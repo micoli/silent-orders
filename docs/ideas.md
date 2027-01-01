@@ -19,12 +19,12 @@ Status: **built**, **partly**, **open** (proposed, not built), **excluded** (out
 | `transmit` objective | A ward stays 40 s on a spot, moving stops it | The pianist (optional) | small to medium |
 | `deadline` effect | Countdown on screen, required objective failed | Before dawn | medium |
 | `breach` effect | A named compartment opens to the vacuum; the wards must keep a way in air | Decompression | medium |
-| Wall breach | A `destroy` objective gains an optional `opens`, a segment of wall which opens for paths and sight when its charge goes off | The breach at Amiens | medium to large |
-| `convoy` effect and detonator | A vehicle enters on cue; a charge fired on order, not after its 20 s fuse | The midnight bridge | large |
+| Wall breach (built) | A `destroy` objective has an optional `opens`, a segment of wall which opens for paths and sight when its charge goes off | The breach at Amiens | medium to large |
+| `convoy` effect and detonator (built) | A vehicle enters on cue; a charge fired on order, not after its 20 s fuse | The midnight bridge | large |
 
 Each keeps recorded games identical, with defaults for older saves, and needs the editor, the simulated player and `missions:variant` to know it.
 
-The deadline goes against [evolved missions](evolved-missions.md), where a missed deadline never loses the mission: to be decided before building.
+The `deadline` effect is built: its warning is the countdown, and the mission is lost if the objective is not done in time. Only the evolved version of Before dawn uses it.
 
 ## Tension
 
@@ -91,16 +91,16 @@ A charge destroys only the target of a `destroy` objective. A vehicle cannot be 
 |---|---|---|---|---|---|---|
 | **Long missions** | | | | | | |
 | The burnt man | `burnt-man` | Cold War | 4 | 18 + 4 | none (no escort objective by event, see below) | built |
-| The pianist | | 1943 | 4 | 17 + 4 | `transmit` (optional) | open |
-| Before dawn | | 1943 | 4 | 20 + 3 | deadline | open |
-| The midnight bridge | | 1943 | 4 | 19 + 4 | convoy, detonator | open |
+| The pianist | `pianist` | 1943 | 4 | 16 + 1 | `passing` escort (no `transmit`, see below) | built |
+| Before dawn | `montluc` | 1943 | 4 | 20 + 3 | deadline | built |
+| The midnight bridge | `midnight-bridge` | 1943 | 4 | 19 + 4 | convoy, detonator | built |
 | Decompression | | 2350 | 4 | 16 + 3 | breach effect | open |
 | **Hostage rescues** | | | | | | |
 | The van in Lyon | `lyon-van` | 1943 | 3 | 9 | looks | built |
 | The twentieth convoy | `twentieth-convoy` | 1943 | 4 | 16 | looks | built |
-| The breach at Amiens | `amiens-breach` | 1943 | 4 | 20 | looks, wall breach | open |
-| Under the arsenal | `warsaw-arsenal` | 1943 | 4 | 14 | looks | open |
-| The camp past the paddies | `rice-field-camp` | 1943 | 5 | 22 | looks | open |
+| The breach at Amiens | `amiens-breach` | 1943 | 4 | 18 + 2 | wall breach | built |
+| Under the arsenal | `warsaw-arsenal` | 1943 | 4 | 14 | looks | built |
+| The camp past the paddies | `rice-field-camp` | 1943 | 5 | 12 + 2 | looks | built |
 | The ambassador's guests | `ambassador-guests` | Cold War | 3 | 15 | looks, items | open |
 | The tunnel on Bernauer Strasse | `bernauer-tunnel` | Cold War | 4 | 18 | looks | open |
 | The mining town | `mining-town` | Cold War | 5 | 22 | looks, events | open |
@@ -140,7 +140,7 @@ As built: wards stay where they are once safe and count for any escort objective
 - **Team.** Infiltrator, spy, sapper, marksman. **Ward**: the operator.
 - **Original.** Bring the operator to the attic, the mill and the barn, take the codes, extract.
 - **Cooperation.** The sapper's trap takes the patroller of the mill path; the spy sends the officer from the church for the marksman to shoot; the infiltrator clears the attic through its window.
-- **Engine.** Playable with `reach` objectives, better with `transmit`. To check: whether `relief` redirects a vehicle.
+- **Engine.** `reach` objectives are met by specialists only, and a ward in an escort zone could not leave it: a `passing` escort objective was added. `relief` does not redirect a vehicle.
 
 | Trigger of the evolved version | Effect |
 |---|---|
@@ -148,6 +148,8 @@ As built: wards stay where they are once safe and count for any escort objective
 | Objective: second transmission | 4 reinforcements at the mill, patrols close on the square |
 | Time: 12 min | Curfew: the sentries start to patrol |
 | Objective: third transmission | The farm is surrounded, the exit moves |
+
+As built: a jeep stands for the truck; the first event moves two foot patrols north; the curfew falls at 5 min; the officer is knifed and the spy takes the uniform; a sentry added by the evolved version watches the code book. The evolved game is only 1.1 times as long as the original.
 
 ### Before dawn (*Avant l'aube*)
 
@@ -158,7 +160,7 @@ As built: wards stay where they are once safe and count for any escort objective
 - **Team.** Infiltrator, spy, technician, sapper. **Wards**: the comrade, then two prisoners (optional).
 - **Original.** Find the register, open the cell, escort the comrade to the street, extract.
 - **Cooperation.** The technician opens the cell block for the infiltrator; the spy holds the officer of the guardhouse while the sapper cuts the inner fence.
-- **Engine.** Deadline. Without it, the last event only makes the way out harder.
+- **Engine.** Deadline, in the evolved version only: 15 minutes.
 
 | Trigger of the evolved version | Effect |
 |---|---|
@@ -184,6 +186,8 @@ As built: wards stay where they are once safe and count for any escort objective
 | Objective: first charge laid | An inspection walks the deck: 4 reinforcements |
 | Time: 15 min | The train enters the map: blow the bridge |
 | Objective: bridge down | Both ends converge on the ridge, the exit moves downstream |
+
+As built: the original keeps the 20 s fuse and has no train; the evolved version puts both piers on a detonator, and firing without the train loses the mission. The viaduct is a deck over the stream on one level, with no alarm box. The first event moves a patrol, the train comes at 150 s. Three guards added by the evolved version each watch an objective which one specialist alone can clear, and the diver swims in from the south. Simulated player: original 3 of 4 steady games and 6 of 6 sloppy ones, evolved 4 of 4 and 6 of 6; the removal proof holds. The evolved game is only 1.1 times as long as the original.
 
 ### Decompression (*Décompression*)
 
@@ -222,7 +226,8 @@ Belgium, April 1943. A red lamp stops a deportation train; open three wagons and
 - **Guards.** 8 in the mess, 2 per wing, 2 at the gate, 2 in the yard, 4 on the road, a half-track. 2 alarms, 5 reinforcements.
 - **Objectives.** Blow the wall, bring both wings to the trucks; optional: the register.
 - **Team and way.** Sapper, technician, marksman, infiltrator. Open the wings silently first, blow the wall last: the blast wakes everything.
-- **Engine.** Wall breach. Without it, a wire fence cut by the sapper.
+- **Engine.** Wall breach.
+- **As built.** The marksman shoots the sentry of a tower, the technician opens a side door and both wings, the sapper cuts a fence and blows the wall from inside. The wings meet the mess in a cross, and the register lies in the registry, off the way of the won game. The blast is heard within 20 cells: the road and the yards, not the mess. Locked doors keep their usual drawing, without a `cell-door`. Evolved version: entering the west wing reveals a list to take in the guardroom; the blast brings 4 reinforcements to the gate and locks the side door again; the second wing safe, 2 more come to the road and the exit moves north. Simulated player: original 4 of 4 steady games and 3 of 6 sloppy ones, evolved 2 of 4 and 3 of 6; the removal proof holds. The evolved game is only 1.1 times as long as the original.
 - **History.** *Operation Jericho* / *Opération Jéricho*: the RAF bombed this prison to open it, and many prisoners died. Context: a page of a warder's order book.
 
 ### Under the arsenal
@@ -233,10 +238,11 @@ Belgium, April 1943. A red lamp stops a deportation train; open three wagons and
 - **Guards.** 4 at the van, 1 officer, 4 in the street, 2 at the tram, 3 at a far post, a jeep with a passenger looking back. 1 alarm, 4 reinforcements.
 - **Objectives.** The five to the courtyard; optional: the interrogation file.
 - **Team and way.** Infiltrator, spy, sapper, marksman. Approach in the crowd, cut the courtyard fence, leave in the jeep's blind time.
-- **To check early.** Whether guards recognise a ward in a crowd.
+- **Crowd.** Passers-by hide the wards as they hide the team ([crowds.md](crowds.md)), a second crowd passing by the van.
+- **As built.** The `resistant` look and the `tram` stand in; the file lies by the van. The won game uses the sapper and the infiltrator only: the spy takes the file and the marksman does nothing. Simulated player: 3 of 4 steady games, 1 of 6 sloppy ones. The evolved version has no marksman; the simulated player does not win it, its recorded game was played by hand.
 - **History.** *Operation Arsenal* / *Opération Arsenal*, 26 March 1943; *Jan Bytnar*, the friend they came for. Context: a scout's notebook.
 
-### The camp past the paddies
+### The camp past the paddies (built)
 
 - **Story.** Luzon, January 1945, night. Bring the sick prisoners of a camp to ox carts at the river.
 - **Map**, 80 × 56. Paddies and dikes, a road with a ditch, bamboo camp north-east with three barracks, a hospital hut, four watchtowers and wire.
@@ -245,6 +251,7 @@ Belgium, April 1943. A red lamp stops a deportation train; open three wagons and
 - **Objectives.** Each group to the carts; optional: destroy the radio mast.
 - **Team and way.** Infiltrator, marksman, sapper, spy, technician. Two gaps in the wire, two tower sentries shot, three escorts along the dike.
 - **Risk.** The longest walk: minutes a game to prove. Shrink the approach first.
+- **As built.** 60 × 44, the carts west of the camp instead of a long walk. The marksman shoots the two western tower sentries, the sapper cuts the wire, the technician opens the three barracks, the groups cross one at a time. No hospital hut: the third group is in a barrack. Half-track parked, 3 reinforcements. The evolved version has neither spy nor marksman: two sentries inside the camp, a list to take once inside, and the carts move north after the sick bay.
 - **History.** *Raid at Cabanatuan* / *Raid de Cabanatuan*, 30 January 1945. Context: a letter on the back of a ration label.
 
 ### The ambassador's guests
@@ -299,7 +306,7 @@ A ward look is a person model with the joints of `captive`, shared by a whole gr
 
 | Mission | Looks and items | Furniture and vehicles |
 |---|---|---|
-| Amiens | | `cracked-wall` 3×0.6, 2.6; `wall-rubble` 3×1.4, 0.6; `cell-door` (on a door); `prison-gate` 4×0.6, 0; `mess-table` 2.7×1, 0.8 |
+| Amiens | | `cracked-wall` 3×0.6, 2.6; `wall-rubble` 3×1.4, 0.6; `prison-gate` 4×0.6, 0; `mess-table` 2.7×1, 0.8 |
 | Arsenal | | `arsenal-front` 6×0.8, 3; `tram-1940` 2.3×8, 2.5 (or `tram`); `handcart` 1×2, 0.9; `shop-sign-post` 0.3×0.3, 0 |
 | Paddies | `prisoner-of-war` | `watchtower` 2.2×2.2, 2.6; `bamboo-barrack` 4×3, 2.8; `ox-cart` 1.6×3.4, 1.0; `buffalo` 1×2.2, 1.1; `dike` 3×1, 0.6 |
 | Ambassador | `diplomat`, items `passports`, `stamp` | `canada-flag` 0.4×0.4, 0; `embassy-car-cold-war` 1.8×3.9, 1.3; `diplomatic-bag` 1×0.5, 0.4; `courtyard-pool` 3×2, 0; `scrabble-table` 1.8×1.8, 0.7 |
@@ -317,4 +324,4 @@ A ward look is a person model with the joints of `captive`, shared by a whole gr
 1. **No engine work**: the burnt man first, as the test of zone and time triggers; then the ambassador's guests, under the arsenal, the pianist.
 2. **Long files, the hardest to prove**: the mining town, the tunnel, the camp past the paddies.
 3. **Events in an original**: the empty camp.
-4. **New engine work**: before dawn (once the deadline is decided), decompression, the breach at Amiens, the midnight bridge.
+4. **New engine work**: before dawn, the midnight bridge and the breach at Amiens (built), decompression.

@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import { keepLastPlayed } from '../game/lastPlayed'
 import { LESSONS } from '../game/lesson'
 import { LocalDriver } from '../game/localDriver'
 import { Play } from '../game/play'
@@ -32,6 +33,7 @@ export const SoloGame = ({ json, extra = null, shown = false, onShow, onLessonEn
     return new Play(joined, new LocalDriver(compile(joined), gameOf(json.id, extra), plan), introduced && !lessonFirst && round === 0)
   }, [json, extra, round, plan])
   if (import.meta.env.DEV) Object.assign(window, { play })
+  useEffect(() => keepLastPlayed(json.id), [json.id])
   const showing = shown && !!LESSONS[json.id]
   useEffect(() => {
     if (showing) play.pause()

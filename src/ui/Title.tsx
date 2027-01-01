@@ -1,4 +1,5 @@
 import { chosenExtra } from '../game/extraChoice'
+import { lastPlayed } from '../game/lastPlayed'
 import { medalsWon } from '../game/medalBox'
 import { gameOf, readTree } from '../game/saves'
 import { language, texts } from '../i18n/texts'
@@ -18,7 +19,10 @@ interface Props {
 }
 
 export const Title = ({ onPlay, onOperations, onTogether, onNews, onProgress, onInstall }: Props) => {
-  const kept = MISSIONS.findLast((json) => readTree(gameOf(json.id, chosenExtra(json))).current !== null)
+  const saved = (json: (typeof MISSIONS)[number]) => readTree(gameOf(json.id, chosenExtra(json))).current !== null
+  const last = MISSIONS.find(({ id }) => id === lastPlayed())
+  // Without a last mission, as on a device that played before it was kept, any saved one will do.
+  const kept = last ? (saved(last) || !medalsWon(last.id) ? last : undefined) : MISSIONS.findLast(saved)
   const next = kept ?? MISSIONS.find(({ id }) => !medalsWon(id)) ?? MISSIONS[0]!
   return (
     <div className="title">

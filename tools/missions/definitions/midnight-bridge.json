@@ -1,0 +1,609 @@
+{
+  "id": "midnight-bridge",
+  "name": {
+    "fr": "Le pont de minuit",
+    "en": "The midnight bridge"
+  },
+  "era": "1943",
+  "ground": "grass",
+  "light": "night",
+  "width": 80,
+  "height": 48,
+  "briefing": {
+    "fr": "Nos montagnes, automne 1943. Le viaduc porte tout ce que l’occupant envoie au sud. L’horaire des trains est à l’étage du poste ouest : prenez-le, minez les deux piles, puis repliez-vous.",
+    "en": "The mountains, autumn 1943. Everything the enemy sends south crosses this viaduct. The timetable is upstairs in the west blockhouse: take it, mine both piers, then fall back."
+  },
+  "context": {
+    "fr": "Registre du chef de gare de la halte haute, feuillet arraché, retrouvé dans un poêle éteint.\n\nLes sentinelles du viaduc ont été doublées depuis dimanche. Le caporal de l’ouest se plaint du froid et dort près de sa fenêtre ; celui de la berge fume face au tablier, jamais face à l’eau.\n\nOn m’a demandé de noter les convois au crayon, pour pouvoir effacer. J’écris à l’encre : quelqu’un, plus tard, voudra savoir quelle nuit.",
+    "en": "Register of the stationmaster at the upper halt, a torn leaf found in a cold stove.\n\nThe sentries on the viaduct have been doubled since Sunday. The corporal at the west end complains of the cold and dozes by his window; the one on the bank smokes facing the deck, never the water.\n\nI was told to note the convoys in pencil, so that they can be rubbed out. I write in ink: someone, later on, will want to know which night."
+  },
+  "references": [
+    {
+      "article": {
+        "en": "Operation Harling"
+      },
+      "note": {
+        "fr": "La destruction du viaduc du Gorgopotamos, en Grèce, en novembre 1942 (article en anglais). La mission en reprend l’idée, pas le lieu.",
+        "en": "The destruction of the Gorgopotamos viaduct in Greece in November 1942. The mission takes up the idea, not the place."
+      }
+    },
+    {
+      "article": {
+        "fr": "Pour qui sonne le glas (roman)",
+        "en": "For Whom the Bell Tolls"
+      },
+      "note": {
+        "fr": "Le roman d’Hemingway sur un pont à faire sauter pendant la guerre d’Espagne. Un clin d’œil, d’une autre guerre.",
+        "en": "Hemingway’s novel about a bridge to be blown in the Spanish Civil War. A nod, from another war."
+      }
+    }
+  ],
+  "team": [
+    {
+      "specialist": "sapper",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 44
+      }
+    },
+    {
+      "specialist": "diver",
+      "start": {
+        "level": 0,
+        "x": 20,
+        "y": 3
+      }
+    },
+    {
+      "specialist": "marksman",
+      "start": {
+        "level": 0,
+        "x": 2,
+        "y": 46
+      }
+    },
+    {
+      "specialist": "infiltrator",
+      "start": {
+        "level": 0,
+        "x": 4,
+        "y": 46
+      }
+    }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        {
+          "type": "barracks",
+          "name": "west blockhouse",
+          "shape": {
+            "x": 10,
+            "y": 10,
+            "width": 9,
+            "height": 8
+          }
+        },
+        {
+          "type": "barracks",
+          "name": "east blockhouse",
+          "shape": {
+            "x": 55,
+            "y": 10,
+            "width": 9,
+            "height": 8
+          }
+        },
+        {
+          "type": "radio",
+          "name": "signal hut",
+          "shape": {
+            "x": 66,
+            "y": 32,
+            "width": 7,
+            "height": 6
+          }
+        }
+      ],
+      "surfaces": [
+        {
+          "kind": "water",
+          "shape": {
+            "x": 34,
+            "y": 0,
+            "width": 12,
+            "height": 48
+          }
+        },
+        {
+          "kind": "road",
+          "shape": {
+            "x": 0,
+            "y": 21,
+            "width": 80,
+            "height": 7
+          }
+        }
+      ],
+      "doors": [
+        {
+          "from": [13, 18],
+          "to": [15, 18],
+          "locked": true
+        },
+        {
+          "from": [58, 18],
+          "to": [60, 18]
+        },
+        {
+          "from": [66, 34],
+          "to": [66, 36]
+        }
+      ],
+      "furniture": [
+        {
+          "model": "tent",
+          "x": 8,
+          "y": 38
+        },
+        {
+          "model": "tent",
+          "x": 14,
+          "y": 38
+        },
+        {
+          "model": "sandbags",
+          "x": 24,
+          "y": 22
+        },
+        {
+          "model": "sandbags",
+          "x": 55,
+          "y": 27
+        },
+        {
+          "model": "crate-stack",
+          "x": 30,
+          "y": 22
+        },
+        {
+          "model": "crate-stack",
+          "x": 50,
+          "y": 22
+        },
+        {
+          "model": "crate-stack",
+          "x": 40,
+          "y": 22
+        },
+        {
+          "model": "sandbags",
+          "x": 47,
+          "y": 27
+        },
+        {
+          "model": "crate-stack",
+          "x": 49.5,
+          "y": 39
+        },
+        {
+          "model": "crate-stack",
+          "x": 47,
+          "y": 41.5
+        },
+        {
+          "model": "crate-stack",
+          "x": 49,
+          "y": 42
+        }
+      ],
+      "scatter": [
+        {
+          "model": "tree",
+          "count": 34
+        },
+        {
+          "model": "bush",
+          "count": 46
+        },
+        {
+          "model": "rock",
+          "count": 14
+        }
+      ]
+    },
+    {
+      "rooms": [
+        {
+          "type": "office",
+          "name": "west post upstairs",
+          "shape": {
+            "x": 10,
+            "y": 10,
+            "width": 9,
+            "height": 8
+          },
+          "floor": "wood"
+        }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "kind": "climb",
+      "from": {
+        "level": 0,
+        "x": 17,
+        "y": 19
+      },
+      "to": {
+        "level": 1,
+        "x": 17,
+        "y": 16
+      }
+    }
+  ],
+  "guards": [
+    {
+      "kind": "sentry",
+      "patrol": [
+        {
+          "level": 1,
+          "x": 13,
+          "y": 13,
+          "wait": 0,
+          "facing": 270
+        }
+      ]
+    },
+    {
+      "kind": "sentry",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 33.6,
+          "y": 8,
+          "wait": 0,
+          "facing": 270
+        }
+      ]
+    },
+    {
+      "kind": "sentry",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 47,
+          "y": 39,
+          "wait": 0,
+          "facing": 180
+        }
+      ]
+    },
+    {
+      "kind": "sentry",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 9,
+          "y": 19,
+          "wait": 0,
+          "facing": 180
+        }
+      ]
+    },
+    {
+      "kind": "sentry",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 61,
+          "y": 19,
+          "wait": 0,
+          "facing": 270
+        }
+      ]
+    },
+    {
+      "kind": "sentry",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 22,
+          "y": 41,
+          "wait": 0,
+          "facing": 90
+        }
+      ]
+    },
+    {
+      "kind": "sentry",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 28,
+          "y": 4,
+          "wait": 0,
+          "facing": 270
+        }
+      ]
+    },
+    {
+      "kind": "sentry",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 77,
+          "y": 19,
+          "wait": 0,
+          "facing": 180
+        }
+      ]
+    },
+    {
+      "kind": "officer",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 53,
+          "y": 16,
+          "wait": 8
+        },
+        {
+          "level": 0,
+          "x": 53,
+          "y": 6,
+          "wait": 8
+        }
+      ]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 6,
+          "y": 6,
+          "wait": 6
+        },
+        {
+          "level": 0,
+          "x": 26,
+          "y": 6,
+          "wait": 6
+        }
+      ]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 5,
+          "y": 31,
+          "wait": 6
+        },
+        {
+          "level": 0,
+          "x": 5,
+          "y": 21,
+          "wait": 6
+        }
+      ]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 10,
+          "y": 46,
+          "wait": 6
+        },
+        {
+          "level": 0,
+          "x": 20,
+          "y": 46,
+          "wait": 6
+        }
+      ]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 50,
+          "y": 5,
+          "wait": 6
+        },
+        {
+          "level": 0,
+          "x": 74,
+          "y": 5,
+          "wait": 6
+        }
+      ]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 56,
+          "y": 34,
+          "wait": 6
+        },
+        {
+          "level": 0,
+          "x": 72,
+          "y": 34,
+          "wait": 6
+        }
+      ]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 4,
+          "y": 23,
+          "wait": 6
+        },
+        {
+          "level": 0,
+          "x": 14,
+          "y": 23,
+          "wait": 6
+        }
+      ]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 66,
+          "y": 25,
+          "wait": 6
+        },
+        {
+          "level": 0,
+          "x": 76,
+          "y": 25,
+          "wait": 6
+        }
+      ]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 76,
+          "y": 30,
+          "wait": 6
+        },
+        {
+          "level": 0,
+          "x": 76,
+          "y": 42,
+          "wait": 6
+        }
+      ]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 54,
+          "y": 4,
+          "wait": 6
+        },
+        {
+          "level": 0,
+          "x": 66,
+          "y": 4,
+          "wait": 6
+        }
+      ]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 64,
+          "y": 44,
+          "wait": 6
+        },
+        {
+          "level": 0,
+          "x": 74,
+          "y": 44,
+          "wait": 6
+        }
+      ]
+    }
+  ],
+  "alarms": [],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": {
+        "fr": "Prendre l’horaire des trains à l’étage du poste ouest",
+        "en": "Take the train timetable upstairs in the west blockhouse"
+      },
+      "item": "documents",
+      "at": {
+        "level": 1,
+        "x": 12,
+        "y": 12
+      }
+    },
+    {
+      "kind": "destroy",
+      "name": {
+        "fr": "Miner la pile ouest",
+        "en": "Mine the west pier"
+      },
+      "target": {
+        "level": 0,
+        "x": 37,
+        "y": 27.4,
+        "model": "column"
+      }
+    },
+    {
+      "kind": "destroy",
+      "name": {
+        "fr": "Miner la pile est",
+        "en": "Mine the east pier"
+      },
+      "target": {
+        "level": 0,
+        "x": 43,
+        "y": 27.4,
+        "model": "column"
+      }
+    }
+  ],
+  "extraction": {
+    "level": 0,
+    "shape": {
+      "x": 0,
+      "y": 42,
+      "width": 7,
+      "height": 6
+    }
+  },
+  "walkthrough": [
+    {
+      "who": "infiltrator",
+      "knife": 0
+    },
+    {
+      "who": "infiltrator",
+      "take": 0
+    },
+    {
+      "who": "marksman",
+      "snipe": 2
+    },
+    {
+      "who": "diver",
+      "drown": 1
+    },
+    {
+      "who": "sapper",
+      "charge": 1
+    },
+    {
+      "who": "sapper",
+      "charge": 2
+    }
+  ]
+}

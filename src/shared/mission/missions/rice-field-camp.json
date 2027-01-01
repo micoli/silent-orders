@@ -1,0 +1,250 @@
+{
+  "format": 1,
+  "id": "rice-field-camp",
+  "name": { "fr": "Le camp au-delà des rizières", "en": "The camp past the paddies" },
+  "era": "1943",
+  "ground": "grass",
+  "light": "night",
+  "width": 60,
+  "height": 44,
+  "briefing": {
+    "fr": "Luçon, janvier 1945. Dix-huit prisonniers malades sont derrière les barbelés. Ouvrez les baraques, abattez les guetteurs, menez-les aux chars à bœufs près de la rivière.",
+    "en": "Luzon, January 1945. Eighteen sick prisoners are behind the wire. Open the barracks, shoot the watchers and walk them to the ox carts by the river."
+  },
+  "context": {
+    "fr": "Lettre écrite au dos d’une étiquette de ration, trouvée cousue dans une doublure.\n\n« Maman, on nous dit que l’armée approche. Les gardiens brûlent des papiers depuis deux soirs. Ceux qui peuvent marcher parlent de partir avec eux ; nous autres, à l’infirmerie, on ne parle de rien.\n\nHier, un buffle a meuglé du côté de la rivière, trois fois. Le vieux Peters dit que ce n’est pas une heure pour un buffle. »",
+    "en": "A letter on the back of a ration label, found sewn into a lining.\n\n“Mom, they say the army is close. The guards have been burning papers two nights running. The ones who can walk talk about leaving with them; those of us in the sick hut talk about nothing at all.\n\nLast night a water buffalo bellowed down by the river, three times. Old Peters says that is no hour for a buffalo.”"
+  },
+  "references": [
+    {
+      "article": { "fr": "Raid de Cabanatuan", "en": "Raid at Cabanatuan" },
+      "note": {
+        "fr": "En janvier 1945, des Rangers et des guérilleros philippins ont libéré plus de cinq cents prisonniers d’un camp de Luçon et les ont emmenés, en partie sur des chars à bœufs. La mission s’en inspire ; le camp, les personnes et le plan sont inventés.",
+        "en": "In January 1945, Rangers and Filipino guerrillas freed more than five hundred prisoners from a camp on Luzon and took them away, many on ox carts. The mission draws on it; the camp, the people and the plan are invented."
+      }
+    }
+  ],
+  "par": 360,
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 3, "y": 3 } },
+    { "specialist": "marksman", "start": { "level": 0, "x": 5, "y": 3 } },
+    { "specialist": "sapper", "start": { "level": 0, "x": 7, "y": 3 } },
+    { "specialist": "spy", "start": { "level": 0, "x": 3, "y": 5 } },
+    { "specialist": "technician", "start": { "level": 0, "x": 5, "y": 5 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "name": "north barrack", "shape": { "x": 45, "y": 6, "width": 8, "height": 4 }, "floor": "wood" },
+        { "name": "middle barrack", "shape": { "x": 45, "y": 11.5, "width": 8, "height": 4 }, "floor": "wood" },
+        { "name": "south barrack", "shape": { "x": 45, "y": 17, "width": 8, "height": 4 }, "floor": "wood" },
+        { "name": "guard quarters", "shape": { "x": 44, "y": 34, "width": 14, "height": 8 }, "floor": "wood" }
+      ],
+      "surfaces": [
+        { "kind": "road", "shape": { "x": 8, "y": 29, "width": 52, "height": 3 } },
+        { "kind": "water", "shape": { "x": 0, "y": 0, "width": 1.5, "height": 44 } },
+        { "kind": "dirt", "shape": { "x": 28, "y": 4, "width": 29, "height": 20 } }
+      ],
+      "fences": [
+        { "from": [28, 4], "to": [57, 4] },
+        { "from": [57, 4], "to": [57, 24] },
+        { "from": [57, 24], "to": [43, 24] },
+        { "from": [40, 24], "to": [28, 24] },
+        { "from": [28, 24], "to": [28, 4] }
+      ],
+      "doors": [
+        { "from": [45, 7.25], "to": [45, 8.75], "locked": true },
+        { "from": [45, 12.75], "to": [45, 14.25], "locked": true },
+        { "from": [45, 18.25], "to": [45, 19.75], "locked": true },
+        { "from": [50, 34], "to": [51.5, 34] }
+      ],
+      "furniture": [
+        { "model": "watchtower", "x": 29.4, "y": 5.4, "turn": 0 },
+        { "model": "watchtower", "x": 29.4, "y": 22.6, "turn": 0 },
+        { "model": "watchtower", "x": 56, "y": 5.4, "turn": 0 },
+        { "model": "watchtower", "x": 56, "y": 22.6, "turn": 0 },
+        { "model": "bamboo-barrack", "x": 34, "y": 4.9, "turn": 0 },
+        { "model": "ox-cart", "x": 3.5, "y": 12, "turn": 0 },
+        { "model": "ox-cart", "x": 3.5, "y": 18, "turn": 0 },
+        { "model": "buffalo", "x": 3.5, "y": 9, "turn": 0 },
+        { "model": "buffalo", "x": 3.5, "y": 22, "turn": 0 },
+        { "model": "dike", "x": 13, "y": 22, "turn": 0 },
+        { "model": "dike", "x": 17, "y": 22, "turn": 0 },
+        { "model": "dike", "x": 20, "y": 28, "turn": 0 },
+        { "model": "dike", "x": 12, "y": 33, "turn": 1 },
+        { "model": "dike", "x": 17, "y": 35, "turn": 0 },
+        { "model": "dike", "x": 33, "y": 25.8, "turn": 0 },
+        { "model": "dike", "x": 24, "y": 34, "turn": 1 },
+        { "model": "dike", "x": 12, "y": 30, "turn": 1 },
+        { "model": "dike", "x": 18, "y": 9, "turn": 0 },
+        { "model": "paddy", "x": 13, "y": 26, "turn": 0 },
+        { "model": "paddy", "x": 16, "y": 27, "turn": 0 },
+        { "model": "paddy", "x": 11, "y": 28, "turn": 0 },
+        { "model": "paddy", "x": 18, "y": 32, "turn": 0 },
+        { "model": "paddy", "x": 23, "y": 40, "turn": 0 },
+        { "model": "paddy", "x": 13, "y": 5, "turn": 0 },
+        { "model": "paddy", "x": 19, "y": 5, "turn": 0 },
+        { "model": "paddy", "x": 33, "y": 39, "turn": 0 },
+        { "model": "lockers", "x": 45.25, "y": 34.4, "turn": 0 },
+        { "model": "bunk", "x": 54.65, "y": 34.6, "turn": 0 },
+        { "model": "lockers", "x": 57.6, "y": 36.7, "turn": 1 },
+        { "model": "stove", "x": 57.45, "y": 37.95, "turn": 1 },
+        { "model": "stove", "x": 57.45, "y": 40, "turn": 1 },
+        { "model": "bunk", "x": 45.55, "y": 41.4, "turn": 2 },
+        { "model": "bunk", "x": 48.95, "y": 41.4, "turn": 2 },
+        { "model": "bunk", "x": 51.9, "y": 41.4, "turn": 2 },
+        { "model": "stove", "x": 53.35, "y": 41.45, "turn": 2 },
+        { "model": "stove", "x": 55.85, "y": 41.45, "turn": 2 },
+        { "model": "bunk", "x": 44.6, "y": 38.3, "turn": 3 },
+        { "model": "big-table", "x": 54.5, "y": 38, "turn": 0 },
+        { "model": "big-table", "x": 50.5, "y": 37, "turn": 3 },
+        { "model": "bamboo", "x": 53.5, "y": 26.5, "turn": 1 },
+        { "model": "bamboo", "x": 42.5, "y": 8.5, "turn": 3 },
+        { "model": "bamboo", "x": 16.5, "y": 17.5, "turn": 1 },
+        { "model": "bamboo", "x": 41.5, "y": 14.5, "turn": 0 },
+        { "model": "bamboo", "x": 23.5, "y": 26.5, "turn": 1 },
+        { "model": "bamboo", "x": 37.5, "y": 8, "turn": 2 },
+        { "model": "bamboo", "x": 26, "y": 13, "turn": 1 },
+        { "model": "bamboo", "x": 41.5, "y": 26, "turn": 3 },
+        { "model": "palm", "x": 5.5, "y": 34.5, "turn": 3 },
+        { "model": "palm", "x": 38.5, "y": 41.5, "turn": 2 },
+        { "model": "palm", "x": 17.5, "y": 25, "turn": 1 },
+        { "model": "palm", "x": 37.5, "y": 35, "turn": 1 },
+        { "model": "palm", "x": 39.5, "y": 17.5, "turn": 2 },
+        { "model": "palm", "x": 9, "y": 20.5, "turn": 1 },
+        { "model": "palm", "x": 33.5, "y": 11, "turn": 3 },
+        { "model": "palm", "x": 4, "y": 27.5, "turn": 3 },
+        { "model": "bush", "x": 4.5, "y": 31.5, "turn": 3 },
+        { "model": "bush", "x": 2, "y": 35.5, "turn": 3 },
+        { "model": "bush", "x": 30.5, "y": 1, "turn": 2 },
+        { "model": "bush", "x": 16.5, "y": 7, "turn": 0 },
+        { "model": "bush", "x": 4, "y": 1, "turn": 3 },
+        { "model": "bush", "x": 23, "y": 6.5, "turn": 2 },
+        { "model": "bush", "x": 25.5, "y": 9, "turn": 3 },
+        { "model": "bush", "x": 36, "y": 40.5, "turn": 3 },
+        { "model": "bush", "x": 10.5, "y": 41, "turn": 1 },
+        { "model": "bush", "x": 34.5, "y": 20.5, "turn": 3 },
+        { "model": "bush", "x": 26.5, "y": 24, "turn": 2 },
+        { "model": "bush", "x": 33, "y": 1.5, "turn": 1 }
+      ]
+    }
+  ],
+  "guards": [
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 31, "y": 6.5, "wait": 0, "facing": 90 }], "followers": 0 },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 31, "y": 22, "wait": 0, "facing": 270 }], "followers": 0 },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 54.5, "y": 5.5, "wait": 0, "facing": 180 }], "followers": 0 },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 54.5, "y": 22.5, "wait": 0, "facing": 180 }], "followers": 0 },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 14, "y": 36, "wait": 10, "facing": 0 }, { "level": 0, "x": 20, "y": 36, "wait": 10, "facing": 0 }],
+      "followers": 0
+    },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 45, "y": 27, "wait": 15, "facing": 90 }, { "level": 0, "x": 51, "y": 27, "wait": 15, "facing": 90 }],
+      "followers": 0
+    },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 43, "y": 26, "wait": 0, "facing": 90 }], "followers": 0 },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 20, "y": 40, "wait": 0, "facing": 270 }], "followers": 0 },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 28, "y": 38, "wait": 6, "facing": 90 }, { "level": 0, "x": 28, "y": 43, "wait": 6, "facing": 90 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 54, "y": 2.5, "wait": 6, "facing": 0 }, { "level": 0, "x": 45, "y": 2.5, "wait": 6, "facing": 180 }],
+      "followers": 0
+    },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 46, "y": 36, "wait": 0, "facing": 0 }], "followers": 0 },
+    { "kind": "patroller", "patrol": [{ "level": 0, "x": 52, "y": 40, "wait": 0, "facing": 180 }], "followers": 0 }
+  ],
+  "vehicles": [
+    {
+      "model": "jeep",
+      "patrol": [{ "level": 0, "x": 57, "y": 30.5, "wait": 30 }, { "level": 0, "x": 46, "y": 30.5, "wait": 5 }],
+      "crew": [{ "kind": "patroller", "facing": 0 }, { "kind": "patroller", "facing": 90 }]
+    },
+    { "model": "half-track", "patrol": [{ "level": 0, "x": 40, "y": 32.5, "wait": 600 }], "crew": [{ "kind": "patroller", "facing": 0 }] }
+  ],
+  "alarms": [{ "level": 0, "x": 53, "y": 22 }, { "level": 0, "x": 43, "y": 37 }],
+  "wards": [
+    {
+      "name": { "fr": "Prisonniers de la première baraque", "en": "Prisoners of the first barrack" },
+      "look": "prisoner-of-war",
+      "voice": "man",
+      "tied": false,
+      "members": [
+        { "level": 0, "x": 47.5, "y": 7.4 },
+        { "level": 0, "x": 49, "y": 7.4 },
+        { "level": 0, "x": 50.5, "y": 7.4 },
+        { "level": 0, "x": 47.5, "y": 8.6 },
+        { "level": 0, "x": 49, "y": 8.6 },
+        { "level": 0, "x": 50.5, "y": 8.6 }
+      ]
+    },
+    {
+      "name": { "fr": "Prisonniers de la deuxième baraque", "en": "Prisoners of the second barrack" },
+      "look": "prisoner-of-war",
+      "voice": "man",
+      "tied": false,
+      "members": [
+        { "level": 0, "x": 47.5, "y": 12.9 },
+        { "level": 0, "x": 49, "y": 12.9 },
+        { "level": 0, "x": 50.5, "y": 12.9 },
+        { "level": 0, "x": 47.5, "y": 14.1 },
+        { "level": 0, "x": 49, "y": 14.1 },
+        { "level": 0, "x": 50.5, "y": 14.1 }
+      ]
+    },
+    {
+      "name": { "fr": "Prisonniers de l’infirmerie", "en": "Patients of the sick bay" },
+      "look": "prisoner-of-war",
+      "voice": "man",
+      "tied": false,
+      "members": [
+        { "level": 0, "x": 47.5, "y": 18.4 },
+        { "level": 0, "x": 49, "y": 18.4 },
+        { "level": 0, "x": 50.5, "y": 18.4 },
+        { "level": 0, "x": 47.5, "y": 19.6 },
+        { "level": 0, "x": 49, "y": 19.6 },
+        { "level": 0, "x": 50.5, "y": 19.6 }
+      ]
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "escort",
+      "name": { "fr": "Mener la première baraque aux chars", "en": "Bring the first barrack to the carts" },
+      "optional": false,
+      "group": 0,
+      "level": 0,
+      "shape": { "x": 2, "y": 8, "width": 8, "height": 16 }
+    },
+    {
+      "kind": "escort",
+      "name": { "fr": "Mener la deuxième baraque aux chars", "en": "Bring the second barrack to the carts" },
+      "optional": false,
+      "group": 1,
+      "level": 0,
+      "shape": { "x": 2, "y": 8, "width": 8, "height": 16 }
+    },
+    {
+      "kind": "escort",
+      "name": { "fr": "Mener l’infirmerie aux chars", "en": "Bring the sick bay to the carts" },
+      "optional": false,
+      "group": 2,
+      "level": 0,
+      "shape": { "x": 2, "y": 8, "width": 8, "height": 16 }
+    },
+    {
+      "kind": "destroy",
+      "name": { "fr": "Détruire le mât radio", "en": "Destroy the radio mast" },
+      "optional": true,
+      "target": { "level": 0, "x": 18, "y": 41, "model": "antenna", "turn": 0 }
+    },
+    { "kind": "quiet", "name": { "fr": "Aucune alarme", "en": "No alarm" }, "optional": true }
+  ],
+  "reinforcements": { "entry": { "level": 0, "x": 58.5, "y": 28 }, "count": 3 },
+  "extraction": { "level": 0, "shape": { "x": 2, "y": 10, "width": 7, "height": 10 } }
+}

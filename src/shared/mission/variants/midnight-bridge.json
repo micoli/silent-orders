@@ -1,0 +1,195 @@
+{
+  "base": "midnight-bridge",
+  "briefing": {
+    "fr": "Nos montagnes, automne 1943. Prenez l’horaire au poste ouest, posez une charge sur chaque pile et ne tirez qu’avec le train de ravitaillement sur le viaduc. Restez à l’écoute.",
+    "en": "The mountains, autumn 1943. Take the timetable from the west blockhouse, set a charge on each pier, and fire only with the supply train on the viaduct. Stay by the radio."
+  },
+  "par": 720,
+  "guards": [
+    {
+      "kind": "sentry",
+      "patrol": [
+        {
+          "level": 1,
+          "x": 17,
+          "y": 12,
+          "wait": 0,
+          "facing": 195
+        }
+      ]
+    },
+    {
+      "kind": "sentry",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 33.6,
+          "y": 30,
+          "wait": 0,
+          "facing": 325
+        }
+      ]
+    },
+    {
+      "kind": "sentry",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 47.5,
+          "y": 28.5,
+          "wait": 0,
+          "facing": 190
+        }
+      ]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 6,
+          "y": 32,
+          "wait": 6
+        },
+        {
+          "level": 0,
+          "x": 16,
+          "y": 32,
+          "wait": 6
+        }
+      ]
+    }
+  ],
+  "reinforcements": {
+    "entry": {
+      "level": 0,
+      "x": 79,
+      "y": 30
+    },
+    "count": 2
+  },
+  "detonators": [1, 2],
+  "vehicles": [
+    {
+      "model": "supply-train",
+      "convoy": true,
+      "crew": [],
+      "patrol": [
+        {
+          "level": 0,
+          "x": 72,
+          "y": 24.5
+        },
+        {
+          "level": 0,
+          "x": 40,
+          "y": 24.5
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 0
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Le train est en avance. Les rondes se resserrent sur les postes.",
+        "en": "The train is early. The rounds are closing on the blockhouses."
+      },
+      "effects": [
+        {
+          "kind": "relief",
+          "guard": 12,
+          "patrol": [
+            {
+              "level": 0,
+              "x": 60,
+              "y": 14,
+              "wait": 6
+            },
+            {
+              "level": 0,
+              "x": 70,
+              "y": 14,
+              "wait": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "laid",
+        "objective": 1
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Une inspection monte sur le tablier.",
+        "en": "An inspection is coming onto the deck."
+      },
+      "effects": [
+        {
+          "kind": "reinforcements",
+          "count": 4,
+          "focus": {
+            "level": 0,
+            "x": 60,
+            "y": 6
+          }
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "time",
+        "seconds": 150
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Le train arrive par l’est. Tenez-vous loin des piles et sautez le pont quand il est dessus.",
+        "en": "The train is coming from the east. Stand clear of the piers and blow the bridge once it is on it."
+      },
+      "effects": [
+        {
+          "kind": "convoy",
+          "vehicle": 0
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 1
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Le pont est tombé. Les deux rives remontent vers la crête : sortez par l’aval.",
+        "en": "The bridge is down. Both banks are closing on the ridge: get out downstream."
+      },
+      "effects": [
+        {
+          "kind": "reinforcements",
+          "count": 2,
+          "focus": {
+            "level": 0,
+            "x": 70,
+            "y": 8
+          }
+        },
+        {
+          "kind": "extraction",
+          "level": 0,
+          "shape": {
+            "x": 24,
+            "y": 42,
+            "width": 8,
+            "height": 6
+          }
+        }
+      ]
+    }
+  ]
+}

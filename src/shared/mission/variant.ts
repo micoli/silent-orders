@@ -16,6 +16,11 @@ export const variantSchema = z.strictObject({
   locked: z.array(door.pick({ from: true, to: true }).extend({ level: z.number().int().min(0) })).default([]),
   // Added after those of the original.
   objectives: missionSchema.shape.objectives.optional(),
+  vehicles: missionSchema.shape.vehicles.optional(),
+  // For a mission whose events call more guards, when the original calls none.
+  reinforcements: missionSchema.shape.reinforcements,
+  // Objectives of the original whose charge waits for the order to fire in this one.
+  detonators: z.array(z.number().int().min(0)).default([]),
   events: z.array(eventSchema).min(1),
 })
 
@@ -43,6 +48,11 @@ export const applyVariant = (base: MissionJson, variant: VariantJson): MissionJs
         : each,
     ),
   })),
-  objectives: [...base.objectives, ...(variant.objectives ?? [])],
+  objectives: [
+    ...base.objectives.map((each, i) => (variant.detonators.includes(i) ? { ...each, detonator: true } : each)),
+    ...(variant.objectives ?? []),
+  ],
+  vehicles: [...base.vehicles, ...(variant.vehicles ?? [])],
   events: variant.events,
+  ...(variant.reinforcements && { reinforcements: variant.reinforcements }),
 })

@@ -27,7 +27,7 @@ export const LANGUAGES = ['fr', 'en'] as const
 export const LIGHTS = ['day', 'dusk', 'night'] as const
 // Only the infiltrator climbs a marked wall.
 export const LINKS = ['ladder', 'stairs', 'climb', 'airlock'] as const
-export const WARD_LOOKS = ['ambassador', 'banker', 'captive', 'resistant', 'deportee'] as const
+export const WARD_LOOKS = ['ambassador', 'banker', 'captive', 'resistant', 'deportee', 'prisoner-of-war'] as const
 export const WARD_VOICES = ['man', 'woman'] as const
 export const MAX_WARDS = 10
 export const MAX_PASSERS = 30
@@ -120,6 +120,10 @@ const objective = z.discriminatedUnion('kind', [
     target: spot.extend({ model: z.string().min(1), turn: z.number().int().min(0).max(3).default(0) }),
     // Floats above the target from the moment the objective is known.
     item: z.string().min(1).optional(),
+    // Its charge waits for the order to fire, which only counts with a convoy within reach of the blast.
+    detonator: z.boolean().optional(),
+    // The stretch of wall the target stands on, which goes with it.
+    opens: z.strictObject({ from: pair, to: pair }).optional(),
   }),
   z.strictObject({ kind: z.literal('reach'), ...goal, level: z.number().int().min(0), shape }),
   // Met once enough of a group stands in the zone, all of them unless `minimum` says otherwise.
@@ -130,6 +134,8 @@ const objective = z.discriminatedUnion('kind', [
     minimum: z.number().int().min(1).max(MAX_WARDS).optional(),
     // Once safe, they run off the nearest edge of the map and are seen no more.
     scatter: z.boolean().optional(),
+    // A stop on the way: done once they stand in the zone, and they can be led on.
+    passing: z.boolean().optional(),
     level: z.number().int().min(0),
     shape,
   }),
@@ -190,7 +196,9 @@ export const missionSchema = z.strictObject({
               facing: z.number().min(-180).max(180).default(0),
             }),
           )
-          .min(1),
+          .default([]),
+        // Absent until an event brings it in, it drives to its last stop and stays there. It needs no crew.
+        convoy: z.boolean().optional(),
       }),
     )
     .default([]),

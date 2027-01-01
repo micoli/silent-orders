@@ -196,6 +196,27 @@ class Player {
     }
   }
 
+  // Out of reach of every charge waiting for the order.
+  private standClear(kind: SpecialistKind): void {
+    const isFar = (spot: Spot, reach: number) =>
+      this.world.charges.every((charge) => !charge.held || spot.level !== charge.level || distance(spot, charge) > reach)
+    if (isFar(this.specialist(kind), CHARGE.radius + BLAST_SPARE / 2)) return
+    // Less is asked of where they are than of the spot, as the click may land short of it.
+    const away = this.resting((spot) => isFar(spot, CHARGE.radius + BLAST_SPARE))
+    this.walk(kind, [away], () => isFar(this.specialist(kind), CHARGE.radius + BLAST_SPARE / 2))
+  }
+
+  private detonate(who: SpecialistKind, objective: number): void {
+    const started = this.world.time
+    while (!this.world.isConvoyAtCharges) {
+      if (this.world.outcome !== 'playing' || this.world.time > started + LIMIT / 4) throw new GivenUp('no convoy comes')
+      for (const { kind } of this.world.specialists) this.hide(kind, 6)
+      this.pass(0.5)
+    }
+    for (const { kind } of this.world.specialists) this.standClear(kind)
+    this.act(who, 'detonate', { objective }, [this.resting()], () => this.world.done[objective]!)
+  }
+
   private follow(step: Step): void {
     const { who } = step
     if ('go' in step) {
@@ -239,8 +260,10 @@ class Player {
       const away = this.resting((spot) => spot.level !== target.level || distance(spot, target) > CHARGE.radius + BLAST_SPARE)
       const isSet = () => this.world.done[step.charge]! || this.world.charges.some(({ objective }) => objective === step.charge)
       this.act(who, 'charge', { objective: step.charge }, [this.acting(4, target, isClose), away], isSet)
-      return this.walk(who, [away], () => this.world.done[step.charge]!)
+      if (!objective.detonator) return this.walk(who, [away], () => this.world.done[step.charge]!)
+      return this.standClear(who)
     }
+    if ('detonate' in step) return this.detonate(who, step.detonate)
     if ('hide' in step) {
       this.reachBody(who, 'carry', step.hide)
       const [x, y, level = 0] = step.at
@@ -646,7 +669,7 @@ class Player {
     const lasts = (spot: Spot, look: Look) => this.forecast.safeAt(spot, look).some(({ from, to }) => time >= from && time + seconds <= to)
     return (
       lasts(who, { ...lookOf(who), crawling: crawling || who.wet }) &&
-      this.ledBy(who.kind).every((ward) => lasts(ward, { crawling, uniform: null, bare: true }))
+      this.ledBy(who.kind).every((ward) => lasts(ward, { crawling, uniform: null }))
     )
   }
 

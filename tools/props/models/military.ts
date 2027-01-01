@@ -103,3 +103,15 @@ export const searchlight = () => [
   tube(0, -0.32, 1.45, 0.3, 0.04, 'lamp', 'Y', 12),
 ]
 export const mortar = () => [cyl(0, 0, 0, 0.35, 0.06, 'iron', 10), lathe([[0.1, 0], [0.09, 1], [0.12, 1.05], [0, 1.05]], 8, 'olive_dark', 0, 0, 0.05), box(0, -0.25, 0, 0.5, 0.05, 0.5, 'iron', [0.2, 1])] // biome-ignore format: a profile
+
+export const watchtower = () => [
+  ...[-0.85, 0.85].flatMap((x) => [-0.85, 0.85].map((y) => cyl(x, y, 0, 0.09, 2.6, 'wood_dark', 6))),
+  box(0, 0, 2.6, 2.2, 2.2, 0.12, 'wood'),
+  ...[-1.05, 1.05].flatMap((side) => [
+    box(side, 0, 2.72, 0.08, 2.18, 0.6, 'wood_light'),
+    box(0, side, 2.72, 2.18, 0.08, 0.6, 'wood_light'),
+  ]),
+  ...[-0.95, 0.95].flatMap((x) => [-0.95, 0.95].map((y) => cyl(x, y, 2.72, 0.05, 1.5, 'wood_dark', 5))),
+  box(0, 0, 4.2, 2.2, 2.2, 0.5, 'khaki', [0.2, 0.2]),
+  ...[0.4, 0.9, 1.4, 1.9].map((z) => box(0, -0.98, z, 0.5, 0.06, 0.07, 'wood')),
+]

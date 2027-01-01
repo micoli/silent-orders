@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { missionProblems } from '../shared/mission/check'
 import { compile } from '../shared/mission/compile'
+import { isDeadline } from '../shared/mission/events'
 import { VARIANTS } from '../shared/mission/missions'
 import { replay } from './player'
 import { SOLUTIONS } from './recorded'
@@ -16,6 +17,6 @@ export const proveVariants = (part: number) =>
       const world = replay(compile(json), SOLUTIONS.get(id) ?? [])
       expect(world.outcome).toBe('won')
       expect(world.alarms).toBe(0)
-      expect(world.events.every(({ fired }) => fired)).toBe(true)
+      expect(world.events.every(({ fired }, i) => fired || isDeadline(world.mission.events[i]!))).toBe(true)
     }, 30_000)
   })

@@ -1,0 +1,300 @@
+{
+  "format": 1,
+  "id": "midnight-bridge",
+  "name": { "fr": "Le pont de minuit", "en": "The midnight bridge" },
+  "era": "1943",
+  "ground": "grass",
+  "light": "night",
+  "width": 80,
+  "height": 48,
+  "briefing": {
+    "fr": "Nos montagnes, automne 1943. Le viaduc porte tout ce que l’occupant envoie au sud. L’horaire des trains est à l’étage du poste ouest : prenez-le, minez les deux piles, puis repliez-vous.",
+    "en": "The mountains, autumn 1943. Everything the enemy sends south crosses this viaduct. The timetable is upstairs in the west blockhouse: take it, mine both piers, then fall back."
+  },
+  "context": {
+    "fr": "Registre du chef de gare de la halte haute, feuillet arraché, retrouvé dans un poêle éteint.\n\nLes sentinelles du viaduc ont été doublées depuis dimanche. Le caporal de l’ouest se plaint du froid et dort près de sa fenêtre ; celui de la berge fume face au tablier, jamais face à l’eau.\n\nOn m’a demandé de noter les convois au crayon, pour pouvoir effacer. J’écris à l’encre : quelqu’un, plus tard, voudra savoir quelle nuit.",
+    "en": "Register of the stationmaster at the upper halt, a torn leaf found in a cold stove.\n\nThe sentries on the viaduct have been doubled since Sunday. The corporal at the west end complains of the cold and dozes by his window; the one on the bank smokes facing the deck, never the water.\n\nI was told to note the convoys in pencil, so that they can be rubbed out. I write in ink: someone, later on, will want to know which night."
+  },
+  "references": [
+    {
+      "article": { "en": "Operation Harling" },
+      "note": {
+        "fr": "La destruction du viaduc du Gorgopotamos, en Grèce, en novembre 1942 (article en anglais). La mission en reprend l’idée, pas le lieu.",
+        "en": "The destruction of the Gorgopotamos viaduct in Greece in November 1942. The mission takes up the idea, not the place."
+      }
+    },
+    {
+      "article": { "fr": "Pour qui sonne le glas (roman)", "en": "For Whom the Bell Tolls" },
+      "note": {
+        "fr": "Le roman d’Hemingway sur un pont à faire sauter pendant la guerre d’Espagne. Un clin d’œil, d’une autre guerre.",
+        "en": "Hemingway’s novel about a bridge to be blown in the Spanish Civil War. A nod, from another war."
+      }
+    }
+  ],
+  "par": 390,
+  "team": [
+    { "specialist": "sapper", "start": { "level": 0, "x": 2, "y": 44 } },
+    { "specialist": "diver", "start": { "level": 0, "x": 20, "y": 3 } },
+    { "specialist": "marksman", "start": { "level": 0, "x": 2, "y": 46 } },
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 4, "y": 46 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "name": "west blockhouse", "shape": { "x": 10, "y": 10, "width": 9, "height": 8 }, "floor": "wood" },
+        { "name": "east blockhouse", "shape": { "x": 55, "y": 10, "width": 9, "height": 8 }, "floor": "wood" },
+        { "name": "signal hut", "shape": { "x": 66, "y": 32, "width": 7, "height": 6 }, "floor": "wood" }
+      ],
+      "surfaces": [
+        { "kind": "water", "shape": { "x": 34, "y": 0, "width": 12, "height": 21 } },
+        { "kind": "water", "shape": { "x": 34, "y": 28, "width": 12, "height": 20 } },
+        { "kind": "road", "shape": { "x": 0, "y": 21, "width": 80, "height": 7 } }
+      ],
+      "doors": [
+        { "from": [13, 18], "to": [15, 18], "locked": true },
+        { "from": [58, 18], "to": [60, 18] },
+        { "from": [66, 34], "to": [66, 36] }
+      ],
+      "furniture": [
+        { "model": "tent", "x": 8, "y": 38, "turn": 0 },
+        { "model": "tent", "x": 14, "y": 38, "turn": 0 },
+        { "model": "sandbags", "x": 24, "y": 22, "turn": 0 },
+        { "model": "sandbags", "x": 55, "y": 27, "turn": 0 },
+        { "model": "crate-stack", "x": 30, "y": 22, "turn": 0 },
+        { "model": "crate-stack", "x": 50, "y": 22, "turn": 0 },
+        { "model": "crate-stack", "x": 40, "y": 22, "turn": 0 },
+        { "model": "sandbags", "x": 47, "y": 27, "turn": 0 },
+        { "model": "crate-stack", "x": 49.5, "y": 39, "turn": 0 },
+        { "model": "crate-stack", "x": 47, "y": 41.5, "turn": 0 },
+        { "model": "crate-stack", "x": 49, "y": 42, "turn": 0 },
+        { "model": "bunk", "x": 11.35, "y": 10.6, "turn": 0 },
+        { "model": "lockers", "x": 15.5, "y": 10.4, "turn": 0 },
+        { "model": "stove", "x": 17.9, "y": 10.55, "turn": 0 },
+        { "model": "lockers", "x": 18.6, "y": 12.7, "turn": 1 },
+        { "model": "bunk", "x": 18.4, "y": 14.5, "turn": 1 },
+        { "model": "lockers", "x": 10.4, "y": 12.85, "turn": 3 },
+        { "model": "bunk", "x": 10.6, "y": 14.65, "turn": 3 },
+        { "model": "stove", "x": 10.55, "y": 16.15, "turn": 3 },
+        { "model": "big-table", "x": 14, "y": 15, "turn": 1 },
+        { "model": "big-table", "x": 16, "y": 14, "turn": 1 },
+        { "model": "bunk", "x": 56.4, "y": 10.6, "turn": 0 },
+        { "model": "bunk", "x": 61.45, "y": 10.6, "turn": 0 },
+        { "model": "bunk", "x": 63.4, "y": 13.45, "turn": 1 },
+        { "model": "lockers", "x": 63.6, "y": 16.85, "turn": 1 },
+        { "model": "stove", "x": 55.55, "y": 12.55, "turn": 3 },
+        { "model": "bunk", "x": 55.6, "y": 14.9, "turn": 3 },
+        { "model": "big-table", "x": 60.5, "y": 13, "turn": 2 },
+        { "model": "big-table", "x": 60.5, "y": 16, "turn": 2 },
+        { "model": "board", "x": 67.15, "y": 32.3, "turn": 0 },
+        { "model": "cabinet", "x": 68.6, "y": 32.4, "turn": 0 },
+        { "model": "fuse-box", "x": 69.65, "y": 32.4, "turn": 0 },
+        { "model": "cabinet", "x": 72.6, "y": 32.7, "turn": 1 },
+        { "model": "radio", "x": 68.3, "y": 37.5, "turn": 2 },
+        { "model": "radio", "x": 69.8, "y": 37.5, "turn": 2 },
+        { "model": "tree", "x": 26, "y": 3, "turn": 2 },
+        { "model": "tree", "x": 64.5, "y": 31.5, "turn": 1 },
+        { "model": "tree", "x": 61, "y": 31, "turn": 1 },
+        { "model": "tree", "x": 23.5, "y": 34.5, "turn": 1 },
+        { "model": "tree", "x": 79, "y": 8.5, "turn": 3 },
+        { "model": "tree", "x": 23, "y": 47, "turn": 0 },
+        { "model": "tree", "x": 68.5, "y": 45, "turn": 2 },
+        { "model": "tree", "x": 24.5, "y": 29.5, "turn": 1 },
+        { "model": "tree", "x": 14, "y": 4.5, "turn": 0 },
+        { "model": "tree", "x": 16, "y": 30, "turn": 1 },
+        { "model": "tree", "x": 23.5, "y": 3, "turn": 0 },
+        { "model": "tree", "x": 55.5, "y": 44.5, "turn": 1 },
+        { "model": "tree", "x": 23, "y": 44.5, "turn": 0 },
+        { "model": "tree", "x": 3, "y": 30, "turn": 3 },
+        { "model": "tree", "x": 60.5, "y": 44, "turn": 2 },
+        { "model": "tree", "x": 8.5, "y": 33.5, "turn": 1 },
+        { "model": "tree", "x": 64, "y": 42, "turn": 1 },
+        { "model": "tree", "x": 30, "y": 13, "turn": 3 },
+        { "model": "tree", "x": 8, "y": 15, "turn": 0 },
+        { "model": "tree", "x": 75, "y": 2.5, "turn": 3 },
+        { "model": "tree", "x": 68.5, "y": 10, "turn": 2 },
+        { "model": "tree", "x": 18, "y": 42, "turn": 3 },
+        { "model": "tree", "x": 33, "y": 17.5, "turn": 3 },
+        { "model": "tree", "x": 60, "y": 1.5, "turn": 0 },
+        { "model": "tree", "x": 67.5, "y": 20.5, "turn": 0 },
+        { "model": "tree", "x": 2.5, "y": 37.5, "turn": 0 },
+        { "model": "tree", "x": 32, "y": 3.5, "turn": 0 },
+        { "model": "tree", "x": 58.5, "y": 38.5, "turn": 2 },
+        { "model": "tree", "x": 73, "y": 15.5, "turn": 3 },
+        { "model": "tree", "x": 64.5, "y": 47, "turn": 2 },
+        { "model": "tree", "x": 46.5, "y": 31.5, "turn": 0 },
+        { "model": "tree", "x": 47.5, "y": 34.5, "turn": 0 },
+        { "model": "tree", "x": 21.5, "y": 28.5, "turn": 0 },
+        { "model": "tree", "x": 69.5, "y": 17, "turn": 0 },
+        { "model": "bush", "x": 51, "y": 37, "turn": 2 },
+        { "model": "bush", "x": 26, "y": 12.5, "turn": 2 },
+        { "model": "bush", "x": 76.5, "y": 28.5, "turn": 0 },
+        { "model": "bush", "x": 27.5, "y": 46, "turn": 2 },
+        { "model": "bush", "x": 5, "y": 12.5, "turn": 1 },
+        { "model": "bush", "x": 3, "y": 8.5, "turn": 3 },
+        { "model": "bush", "x": 25.5, "y": 33, "turn": 3 },
+        { "model": "bush", "x": 78.5, "y": 36, "turn": 2 },
+        { "model": "bush", "x": 72, "y": 17.5, "turn": 3 },
+        { "model": "bush", "x": 30, "y": 33, "turn": 2 },
+        { "model": "bush", "x": 8, "y": 8, "turn": 1 },
+        { "model": "bush", "x": 74.5, "y": 7, "turn": 3 },
+        { "model": "bush", "x": 56, "y": 39, "turn": 3 },
+        { "model": "bush", "x": 51.5, "y": 29.5, "turn": 1 },
+        { "model": "bush", "x": 47.5, "y": 1.5, "turn": 2 },
+        { "model": "bush", "x": 2, "y": 32, "turn": 3 },
+        { "model": "bush", "x": 64.5, "y": 39.5, "turn": 0 },
+        { "model": "bush", "x": 26.5, "y": 8, "turn": 0 },
+        { "model": "bush", "x": 70.5, "y": 45.5, "turn": 3 },
+        { "model": "bush", "x": 21, "y": 31.5, "turn": 3 },
+        { "model": "bush", "x": 12, "y": 43.5, "turn": 1 },
+        { "model": "bush", "x": 47, "y": 5, "turn": 2 },
+        { "model": "bush", "x": 76, "y": 9, "turn": 2 },
+        { "model": "bush", "x": 49.5, "y": 11, "turn": 1 },
+        { "model": "bush", "x": 27, "y": 35.5, "turn": 2 },
+        { "model": "bush", "x": 49.5, "y": 15.5, "turn": 1 },
+        { "model": "bush", "x": 14, "y": 8, "turn": 0 },
+        { "model": "bush", "x": 8, "y": 3.5, "turn": 2 },
+        { "model": "bush", "x": 19.5, "y": 29, "turn": 3 },
+        { "model": "bush", "x": 66.5, "y": 42.5, "turn": 2 },
+        { "model": "bush", "x": 77, "y": 14.5, "turn": 3 },
+        { "model": "bush", "x": 23, "y": 17, "turn": 3 },
+        { "model": "bush", "x": 20, "y": 44, "turn": 3 },
+        { "model": "bush", "x": 20.5, "y": 35, "turn": 0 },
+        { "model": "bush", "x": 49, "y": 45, "turn": 2 },
+        { "model": "bush", "x": 71, "y": 2, "turn": 1 },
+        { "model": "bush", "x": 69.5, "y": 13, "turn": 2 },
+        { "model": "bush", "x": 53, "y": 33, "turn": 0 },
+        { "model": "bush", "x": 28, "y": 15.5, "turn": 1 },
+        { "model": "bush", "x": 51.5, "y": 12, "turn": 2 },
+        { "model": "bush", "x": 7, "y": 41, "turn": 3 },
+        { "model": "bush", "x": 78, "y": 6, "turn": 1 },
+        { "model": "bush", "x": 73, "y": 1.5, "turn": 1 },
+        { "model": "bush", "x": 56, "y": 35.5, "turn": 1 },
+        { "model": "bush", "x": 51, "y": 31.5, "turn": 2 },
+        { "model": "bush", "x": 32, "y": 14.5, "turn": 0 },
+        { "model": "rock", "x": 2.5, "y": 17.5, "turn": 3 },
+        { "model": "rock", "x": 12, "y": 34, "turn": 0 },
+        { "model": "rock", "x": 74.5, "y": 12.5, "turn": 2 },
+        { "model": "rock", "x": 54, "y": 35, "turn": 0 },
+        { "model": "rock", "x": 71, "y": 41.5, "turn": 1 },
+        { "model": "rock", "x": 11, "y": 30, "turn": 0 },
+        { "model": "rock", "x": 31.5, "y": 39.5, "turn": 1 },
+        { "model": "rock", "x": 60, "y": 8, "turn": 2 },
+        { "model": "rock", "x": 66, "y": 1, "turn": 0 },
+        { "model": "rock", "x": 29, "y": 18, "turn": 0 },
+        { "model": "rock", "x": 33, "y": 45, "turn": 0 },
+        { "model": "rock", "x": 60.5, "y": 38, "turn": 1 },
+        { "model": "rock", "x": 53, "y": 41.5, "turn": 0 },
+        { "model": "rock", "x": 75, "y": 19.5, "turn": 2 }
+      ]
+    },
+    {
+      "rooms": [{ "name": "west post upstairs", "shape": { "x": 10, "y": 10, "width": 9, "height": 8 }, "floor": "wood" }],
+      "furniture": [
+        { "model": "safe", "x": 10.75, "y": 10.55, "turn": 0 },
+        { "model": "plant", "x": 11.55, "y": 10.4, "turn": 0 },
+        { "model": "safe", "x": 13.25, "y": 10.55, "turn": 0 },
+        { "model": "lockers", "x": 15.5, "y": 10.4, "turn": 0 },
+        { "model": "board", "x": 17.25, "y": 10.3, "turn": 0 },
+        { "model": "cabinet", "x": 18.6, "y": 12.65, "turn": 1 },
+        { "model": "lockers", "x": 18.6, "y": 14.85, "turn": 1 },
+        { "model": "cabinet", "x": 10.9, "y": 17.6, "turn": 2 },
+        { "model": "board", "x": 13.3, "y": 17.7, "turn": 2 },
+        { "model": "cabinet", "x": 14.75, "y": 17.6, "turn": 2 },
+        { "model": "board", "x": 10.3, "y": 14.45, "turn": 3 },
+        { "model": "desk", "x": 16, "y": 14, "turn": 3 }
+      ]
+    }
+  ],
+  "links": [{ "kind": "climb", "from": { "level": 0, "x": 17, "y": 19 }, "to": { "level": 1, "x": 17, "y": 16 } }],
+  "guards": [
+    { "kind": "sentry", "patrol": [{ "level": 1, "x": 13, "y": 13, "wait": 0, "facing": 270 }], "followers": 0 },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 33.6, "y": 8, "wait": 0, "facing": 270 }], "followers": 0 },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 47, "y": 39, "wait": 0, "facing": 180 }], "followers": 0 },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 9, "y": 19, "wait": 0, "facing": 180 }], "followers": 0 },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 61, "y": 19, "wait": 0, "facing": 270 }], "followers": 0 },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 22, "y": 41, "wait": 0, "facing": 90 }], "followers": 0 },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 28, "y": 4, "wait": 0, "facing": 270 }], "followers": 0 },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 77, "y": 19, "wait": 0, "facing": 180 }], "followers": 0 },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 53, "y": 16, "wait": 8 }, { "level": 0, "x": 53, "y": 6, "wait": 8 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 6, "y": 6, "wait": 6 }, { "level": 0, "x": 26, "y": 6, "wait": 6 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 5, "y": 31, "wait": 6 }, { "level": 0, "x": 5, "y": 21, "wait": 6 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 10, "y": 46, "wait": 6 }, { "level": 0, "x": 20, "y": 46, "wait": 6 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 50, "y": 5, "wait": 6 }, { "level": 0, "x": 74, "y": 5, "wait": 6 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 56, "y": 34, "wait": 6 }, { "level": 0, "x": 72, "y": 34, "wait": 6 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 4, "y": 23, "wait": 6 }, { "level": 0, "x": 14, "y": 23, "wait": 6 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 66, "y": 25, "wait": 6 }, { "level": 0, "x": 76, "y": 25, "wait": 6 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 76, "y": 30, "wait": 6 }, { "level": 0, "x": 76, "y": 42, "wait": 6 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 54, "y": 4, "wait": 6 }, { "level": 0, "x": 66, "y": 4, "wait": 6 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 64, "y": 44, "wait": 6 }, { "level": 0, "x": 74, "y": 44, "wait": 6 }],
+      "followers": 0
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": {
+        "fr": "Prendre l’horaire des trains à l’étage du poste ouest",
+        "en": "Take the train timetable upstairs in the west blockhouse"
+      },
+      "optional": false,
+      "item": "documents",
+      "at": { "level": 1, "x": 12, "y": 12 }
+    },
+    {
+      "kind": "destroy",
+      "name": { "fr": "Miner la pile ouest", "en": "Mine the west pier" },
+      "optional": false,
+      "target": { "level": 0, "x": 37, "y": 27.4, "model": "column", "turn": 0 }
+    },
+    {
+      "kind": "destroy",
+      "name": { "fr": "Miner la pile est", "en": "Mine the east pier" },
+      "optional": false,
+      "target": { "level": 0, "x": 43, "y": 27.4, "model": "column", "turn": 0 }
+    },
+    { "kind": "quiet", "name": { "fr": "Aucune alarme", "en": "No alarm" }, "optional": true }
+  ],
+  "extraction": { "level": 0, "shape": { "x": 0, "y": 42, "width": 7, "height": 6 } }
+}

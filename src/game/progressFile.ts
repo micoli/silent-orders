@@ -8,7 +8,7 @@ const FORMAT = 1
 const MEDALS = 'medals/'
 const SAVES = 'saves/'
 const REPLAYS = 'replays/'
-const SETTINGS = ['name', 'sound', 'text-size', 'rules-open', 'specialist-names']
+const SETTINGS = ['name', 'sound', 'text-size', 'rules-open', 'specialist-names', 'last-mission']
 const FAMILIES = [MEDALS, SAVES, REPLAYS, 'extra/']
 
 // What the device keeps, by key without its root, as it is stored.

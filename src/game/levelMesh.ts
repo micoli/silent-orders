@@ -1,4 +1,5 @@
 import * as THREE from 'three'
+import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import { distance, type Point, withoutConvex } from '../shared/geometry/polygon'
 import { distanceToSegment, lerp, type Segment, withoutOpenings } from '../shared/geometry/segment'
 import { LEVEL_HEIGHT, type Level, type Link, type Mission, pointsOf, STAIRS_HALF, WALL_HALF } from '../shared/mission/compile'
@@ -115,6 +116,31 @@ const boxAlong = ({ a, b }: Segment, height: number, half: number, look: number 
   return mesh
 }
 
+interface Wall {
+  top: number
+  mesh: THREE.Object3D
+}
+
+// One draw call for all the plain walls that share a height and a colour, still stretched as one wall is.
+const joined = (walls: Wall[]): Wall[] => {
+  const isPlain = (mesh: THREE.Object3D): mesh is THREE.Mesh<THREE.BufferGeometry, THREE.MeshLambertMaterial> =>
+    mesh instanceof THREE.Mesh && !mesh.children.length
+  const alike = Map.groupBy(walls, ({ top, mesh }) => (isPlain(mesh) ? `${top} ${mesh.material.color.getHex()}` : mesh))
+  return [...alike.values()].flatMap((group) => {
+    const meshes = group.map(({ mesh }) => mesh).filter(isPlain)
+    if (meshes.length < 2) return group
+    const placed = meshes.map(({ geometry, position, rotation }) => geometry.rotateY(rotation.y).translate(position.x, 0, position.z))
+    const mesh = new THREE.Mesh(mergeGeometries(placed)!, meshes[0]!.material)
+    for (const geometry of placed) geometry.dispose()
+    for (const { material } of meshes.slice(1)) material.dispose()
+    mesh.scale.y = group[0]!.top
+    mesh.position.y = group[0]!.top / 2
+    mesh.castShadow = true
+    mesh.receiveShadow = true
+    return [{ top: group[0]!.top, mesh }]
+  })
+}
+
 // A dashed line on the ground around a zone.
 const outline = (points: Point[], color: number) => {
   const corners = [...points, points[0]!].map(({ x, y }) => new THREE.Vector3(x, 0.07, y))
@@ -159,6 +185,15 @@ const ladder = ({ from, to }: Link) => {
   return group
 }
 
+// A marker beside the ivy, which alone is easy to miss.
+const climbSign = (reach: number) => {
+  const geometry = new THREE.ConeGeometry(0.45, 1.2, 4)
+  const sign = new THREE.Mesh(geometry, new THREE.MeshBasicMaterial({ color: COLOURS.link }))
+  sign.rotation.x = Math.PI
+  sign.position.set(-reach, LEVEL_HEIGHT + 0.9, 0)
+  return sign
+}
+
 // Ivy, for the infiltrator to climb.
 const climbable = ({ from, to }: Link) => {
   const group = new THREE.Group()
@@ -169,6 +204,7 @@ const climbable = ({ from, to }: Link) => {
     leaf.rotation.x = Math.sin(i * 1.7) * 0.6
     group.add(leaf)
   }
+  group.add(climbSign(distance(from, to) / 2))
   group.position.set(middle.x, 0, middle.y)
   group.rotation.y = -Math.atan2(to.y - from.y, to.x - from.x)
   return group
@@ -284,7 +320,7 @@ const openablesOf = (mission: Mission, level: Level, onLoad: () => void) => {
   const cold = breachedRooms(mission, level.index)
   const panels = panelsOf(mission, level, onLoad)
   const openings = [...mission.panels.filter((panel) => panel.level === level.index).map(({ opening }) => opening), ...airlockOpenings(mission, level)] // biome-ignore format: a list
-  const walls: { top: number; mesh: THREE.Object3D }[] = barriers
+  const raised: Wall[] = barriers
     .filter(({ kind }) => kind === 'wall')
     .flatMap((wall) => (openings.length ? withoutOpenings(wall, openings).map((segment) => ({ ...wall, ...segment })) : [wall]))
     .map((wall) => {
@@ -303,8 +339,9 @@ const openablesOf = (mission: Mission, level: Level, onLoad: () => void) => {
     })
   for (const { top, mesh } of panels) {
     if (top === null) group.add(mesh)
-    else walls.push({ top, mesh })
+    else raised.push({ top, mesh })
   }
+  const walls = joined(raised)
   for (const door of doorsOf(mission, level)) group.add(door)
   for (const barrier of barriers) if (barrier.kind === 'fence') group.add(fenceAlong(barrier))
   for (const { mesh } of walls) group.add(mesh)
@@ -332,7 +369,8 @@ const release = (group: THREE.Group) =>
 export interface LevelMesh {
   group: THREE.Group
   // Shows the level as seen while `viewed` is the level in view.
-  view: (viewed: number) => void
+  // `tall` leaves the walls of that level whole.
+  view: (viewed: number, tall?: boolean) => void
   // Shows the fences, doors, panels and rooms as they are now that some were cut, unlocked or blown.
   refence?: (level: Level, mission: Mission) => void
   // Shows what changes while the mission is otherwise the same: who is in the airlocks, and whether they are locked.
@@ -425,13 +463,13 @@ export const createLevelMesh = (level: Level, mission: Mission): LevelMesh => {
       if (props && now.airRooms) chill(props, openables.cold)
     },
     update: mission.links.some(({ kind }) => kind === 'airlock') ? airlocks.update : undefined,
-    view: (viewed) => {
+    view: (viewed, tall) => {
       opacity = level.index > viewed ? 0.16 : 1
       fade(group, opacity)
       for (const veil of openables.veils) veil.visible = level.index <= viewed
       for (const { top, mesh } of openables.walls) {
         // Just short of the floor above, which would otherwise show their tops.
-        const height = level.index < viewed ? top - 0.02 : Math.min(top, CUT_HEIGHT)
+        const height = level.index < viewed ? top - 0.02 : tall ? top : Math.min(top, CUT_HEIGHT)
         mesh.scale.y = height
         mesh.position.y = height / 2
       }
