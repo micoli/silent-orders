@@ -12,7 +12,7 @@ A mission is written as a definition in `tools/missions/definitions`, never stra
 ## Steps
 
 1. Choose what the others do not have: list the names, eras and objectives of the missions, and read two definitions of the same era and size. Every room type is in `tools/missions/rooms.ts`, every model and item in `src/shared/mission/catalog.ts`.
-2. Write the definition, with its names and briefing in French and English, each written for itself. Keep the briefing short: the French one times the opening shots, which must stay under 40 s (`src/game/intro.test.ts`).
+2. Start from the moves of the specialists, then add the obstacles each one answers ([mission production](../../../docs/mission-production.md)). Write the definition, with its names and briefing in French and English, each written for itself. Keep the briefing short: the French one times the opening shots, which must stay under 40 s (`src/game/intro.test.ts`).
    - Its `context` is a document of the time in both languages (letter, intercept, testimony), for the mood only: two to four paragraphs separated by an empty line, the first telling where it comes from. Use other voices and forms than the missions of the same era.
    - In 1943 and the Cold War, its `references` name one to three Wikipedia articles on a real event, place or practice close to the mission, or on a novel or film it nods to as long as another one is about real history, with a note in both languages of its own words: say honestly whether it inspired the mission or only shares its region or period. Check that each title exists and is not a disambiguation page, and check in the article whatever the note states.
    - Lay the buildings out differently from the usual block in the middle with a road below.
