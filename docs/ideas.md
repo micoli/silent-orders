@@ -91,7 +91,7 @@ A charge destroys only the target of a `destroy` objective. A vehicle cannot be 
 |---|---|---|---|---|---|---|
 | **Long missions** | | | | | | |
 | The burnt man | `burnt-man` | Cold War | 4 | 18 + 4 | none (no escort objective by event, see below) | built |
-| The pianist | | 1943 | 4 | 17 + 4 | `transmit` (optional) | open |
+| The pianist | `pianist` | 1943 | 4 | 16 + 1 | `passing` escort (no `transmit`, see below) | built |
 | Before dawn | | 1943 | 4 | 20 + 3 | deadline | open |
 | The midnight bridge | | 1943 | 4 | 19 + 4 | convoy, detonator | open |
 | Decompression | | 2350 | 4 | 16 + 3 | breach effect | open |
@@ -140,7 +140,7 @@ As built: wards stay where they are once safe and count for any escort objective
 - **Team.** Infiltrator, spy, sapper, marksman. **Ward**: the operator.
 - **Original.** Bring the operator to the attic, the mill and the barn, take the codes, extract.
 - **Cooperation.** The sapper's trap takes the patroller of the mill path; the spy sends the officer from the church for the marksman to shoot; the infiltrator clears the attic through its window.
-- **Engine.** Playable with `reach` objectives, better with `transmit`. To check: whether `relief` redirects a vehicle.
+- **Engine.** `reach` objectives are met by specialists only, and a ward in an escort zone could not leave it: a `passing` escort objective was added. `relief` does not redirect a vehicle.
 
 | Trigger of the evolved version | Effect |
 |---|---|
@@ -148,6 +148,8 @@ As built: wards stay where they are once safe and count for any escort objective
 | Objective: second transmission | 4 reinforcements at the mill, patrols close on the square |
 | Time: 12 min | Curfew: the sentries start to patrol |
 | Objective: third transmission | The farm is surrounded, the exit moves |
+
+As built: a jeep stands for the truck; the first event moves two foot patrols north; the curfew falls at 5 min; the officer is knifed and the spy takes the uniform; a sentry added by the evolved version watches the code book. The evolved game is only 1.1 times as long as the original.
 
 ### Before dawn (*Avant l'aube*)
 

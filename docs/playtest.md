@@ -186,6 +186,7 @@ What the simulated player of [ADR 0010](adr/0010-missions-are-proved-by-a-simula
 | The underground press | cold-war | 15 | 5 | 3/4 | 1/6 | 5:36 | 22.7 |
 | The data fjord | 2020s | 12 | 4 | 3/4 | 1/6 | 6:49 | 22.7 |
 | The headquarters | cold-war | 18 | 5 | 4/4 | 2/6 | 5:41 | 17.6 |
+| The pianist | 1943 | 16 | 5 | 4/4 | 4/6 | 7:49 | 17.8 |
 | The Bastia maquis | 1943 | 16 | 6 | 4/4 | 2/6 | 6:44 | 17.7 |
 | The glass towers | 2020s | 18 | 7 | 2/2 | – | 6:12 | 19.0 |
 | Where the ocean talks | 2020s | 17 | 4 | 2/4 | 0/6 | 4:27 | 20.2 |

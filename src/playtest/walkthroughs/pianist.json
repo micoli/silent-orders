@@ -1,0 +1,14 @@
+[
+  { "who": "infiltrator", "knife": 0 },
+  { "who": "spy", "uniform": 0 },
+  { "who": "spy", "take": 3 },
+  { "who": "infiltrator", "escort": 0 },
+  { "who": "infiltrator", "go": [34, 8, 1] },
+  { "who": "marksman", "snipe": 2 },
+  { "who": "marksman", "go": [3, 55] },
+  { "who": "sapper", "cut": [65, 21] },
+  { "who": "sapper", "go": [5, 53] },
+  { "who": "infiltrator", "go": [64, 14] },
+  { "who": "infiltrator", "go": [43, 50] },
+  { "who": "infiltrator", "go": [3, 55] }
+]
