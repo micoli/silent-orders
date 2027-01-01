@@ -1,1 +1,15 @@
-[{"who": "technician", "disable": {"alarm": 1}}, {"who": "technician", "disable": {"lock": 0}}, {"who": "infiltrator", "go": [13, 22, 1]}, {"who": "infiltrator", "take": 1}, {"who": "marksman", "snipe": 2}, {"who": "infiltrator", "knife": 15}, {"who": "spy", "uniform": 15}, {"who": "infiltrator", "go": [9, 24]}, {"who": "technician", "disable": {"camera": 0}}, {"who": "spy", "take": 2}, {"who": "infiltrator", "escort": 3}, {"who": "infiltrator", "go": [37, 3]}, {"who": "infiltrator", "take": 6}]
+[
+  { "who": "technician", "disable": { "alarm": 1 } },
+  { "who": "technician", "disable": { "lock": 0 } },
+  { "who": "infiltrator", "go": [13, 22, 1] },
+  { "who": "infiltrator", "take": 1 },
+  { "who": "marksman", "snipe": 2 },
+  { "who": "infiltrator", "knife": 15 },
+  { "who": "spy", "uniform": 15 },
+  { "who": "infiltrator", "go": [9, 24] },
+  { "who": "technician", "disable": { "camera": 0 } },
+  { "who": "spy", "take": 2 },
+  { "who": "infiltrator", "escort": 3 },
+  { "who": "infiltrator", "go": [37, 3] },
+  { "who": "infiltrator", "take": 6 }
+]
