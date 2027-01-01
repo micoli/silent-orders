@@ -12,7 +12,7 @@ A mission is written as a definition in `tools/missions/definitions`, never stra
 ## Steps
 
 1. Choose what the others do not have: list the names, eras and objectives of the missions, and read two definitions of the same era and size. Every room type is in `tools/missions/rooms.ts`, every model and item in `src/shared/mission/catalog.ts`.
-2. Write the definition, with its names and briefing in French and English, each written for itself.
+2. Write the definition, with its names and briefing in French and English, each written for itself. Keep the briefing short: the French one times the opening shots, which must stay under 40 s (`src/game/intro.test.ts`).
    - Its `context` is a document of the time in both languages (letter, intercept, testimony), for the mood only: two to four paragraphs separated by an empty line, the first telling where it comes from. Use other voices and forms than the missions of the same era.
    - In 1943 and the Cold War, its `references` name one to three Wikipedia articles on a real event, place or practice close to the mission, or on a novel or film it nods to as long as another one is about real history, with a note in both languages of its own words: say honestly whether it inspired the mission or only shares its region or period. Check that each title exists and is not a disambiguation page, and check in the article whatever the note states.
    - Lay the buildings out differently from the usual block in the middle with a road below.
@@ -21,6 +21,8 @@ A mission is written as a definition in `tools/missions/definitions`, never stra
    - The `walkthrough` says who does what, not how to get there. `take` and `charge` count the objectives from 0; `stun`, `knife`, `uniform`, `hide`, `snipe`, `railgun` and `drown` count the guards from 0, followers included, then the crews of vehicles.
 3. While writing, run `npm run missions:make -- --fast <id>` and fix what it names until it wins: it takes seconds. A long mission may need `SECONDS=300`.
 
+   While tuning, stay on the quick runs (`--fast` for the original, `npm run missions:variant -- --quick <id>` for the variant: two games, no removal proof) and start a full proof only once the quick one wins.
+
    Then run `npm run missions:make -- <id>`, with `--aim=<rank>` when a difficulty was asked for. It builds, plays, tunes a lost mission, plays it ten times and reviews it.
 4. Read what it says, and `.playtest/<id>.json` for the details of each game:
    - A problem of the build: fix the definition.
@@ -28,7 +30,7 @@ A mission is written as a definition in `tools/missions/definitions`, never stra
    - `tuned`: the definition was changed. Check that it still fits the idea.
    - `to improve`: fix what is dull or repeated. Say which remarks you leave, and why.
 5. After three runs without a win, stop and tell the user what stands in the way.
-6. Once all the missions asked for are won, run `npm run missions:rank` once, then the tests: `nice npx vitest run --maxWorkers=3`.
+6. Once all the missions asked for are won, run `npm run missions:rank` once, then the tests and the lint, which the CI runs too: `nice npx vitest run --maxWorkers=3`, then `npm run lint` (`npx biome format --write <files>` fixes the format).
 7. Tell the user the rank, the score and the remarks left for each, and that the simulated player proves a mission possible, not fun: they should play it.
 
 ## In 2350
