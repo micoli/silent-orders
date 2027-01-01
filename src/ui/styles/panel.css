@@ -29,7 +29,8 @@
 .panel.field > .paper {
   width: min(420px, 100%);
 }
-.panel > .paper > .orders:not(.history) > button:not(.main) {
+.panel > .paper > .orders:not(.history) > button:not(.main),
+.panel .head > .orders > button {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -125,6 +126,10 @@
     --edge: 24px;
     --foot: 10px;
     gap: 8px;
+    padding-top: 14px;
+  }
+  .panel > .paper > .head {
+    gap: 4px;
     padding-top: 14px;
   }
   .panel .briefing,
@@ -292,7 +297,9 @@
 }
 .stored-line button {
   min-height: 44px;
-  color: var(--red);
   text-decoration: underline;
   text-underline-offset: 4px;
+}
+.stored-line .grave {
+  color: var(--red);
 }

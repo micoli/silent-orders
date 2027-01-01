@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { texts } from '../i18n/texts'
 
 interface Props {
@@ -9,15 +10,23 @@ interface Props {
 }
 
 export const StoredLine = ({ label, bytes, mission, onRemove }: Props) => {
+  const [asking, setAsking] = useState(false)
   if (!bytes) return null
   return (
     <div className="stored-line">
       <span>
         {label} · {texts.volume(bytes)}
       </span>
-      <button aria-label={`${texts.deleteStored} · ${label} · ${mission}`} onClick={onRemove}>
-        {texts.deleteStored}
-      </button>
+      {!asking && (
+        <button aria-label={`${texts.deleteStored} · ${label} · ${mission}`} onClick={() => setAsking(true)}>
+          {texts.deleteStored}
+        </button>
+      )}
+      {asking && (
+        <button className="grave" aria-label={`${texts.confirmRemoval} · ${label} · ${mission}`} onClick={onRemove}>
+          {texts.confirmRemoval}
+        </button>
+      )}
     </div>
   )
 }

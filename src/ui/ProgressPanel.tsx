@@ -2,9 +2,9 @@ import { useRef, useState } from 'react'
 import { collectProgress, type Progress, readProgress, restoreProgress, writeProgress } from '../game/progressFile'
 import { removeStored, type StoredKind, storageUsage } from '../game/storageUsage'
 import { texts } from '../i18n/texts'
-import { DeleteStoredPanel } from './DeleteStoredPanel'
 import { downloadText } from './downloadText'
 import { Panel } from './Panel'
+import { PanelActions } from './PanelActions'
 import { RestorePanel } from './RestorePanel'
 import { StorageList } from './StorageList'
 
@@ -15,11 +15,8 @@ export const ProgressPanel = ({ onClose }: { onClose: () => void }) => {
   const [found, setFound] = useState<Progress | null>(null)
   const [problem, setProblem] = useState<string | null>(null)
 
-  const [doomed, setDoomed] = useState<{ mission: string; kind: StoredKind } | null>(null)
-
-  const remove = async ({ mission, kind }: { mission: string; kind: StoredKind }) => {
+  const remove = async (mission: string, kind: StoredKind) => {
     const removed = await removeStored(mission, kind)
-    setDoomed(null)
     setProblem(removed ? null : texts.deleteFailed)
   }
   const exportFile = () => {
@@ -44,20 +41,29 @@ export const ProgressPanel = ({ onClose }: { onClose: () => void }) => {
   }
 
   if (found) return <RestorePanel progress={found} onRestore={() => void restore(found)} onCancel={() => setFound(null)} />
-  if (doomed) return <DeleteStoredPanel {...doomed} onDelete={() => void remove(doomed)} onCancel={() => setDoomed(null)} />
+  const usages = storageUsage()
   return (
     <Panel
       title={texts.progress}
       button={texts.close}
       onButton={onClose}
-      others={[
-        { icon: 'save', label: texts.exportProgress, onUse: exportFile },
-        { icon: 'file', label: texts.importProgress, onUse: () => picker.current?.click() },
-      ]}
+      head={
+        <>
+          <p>{texts.progressHint}</p>
+          <div className="orders">
+            <PanelActions
+              actions={[
+                { icon: 'save', label: texts.exportProgress, onUse: exportFile },
+                { icon: 'file', label: texts.importProgress, onUse: () => picker.current?.click() },
+              ]}
+            />
+          </div>
+          {problem && <p role="alert">{problem}</p>}
+          {usages.length > 0 && <h3>{texts.storageTitle}</h3>}
+        </>
+      }
     >
-      <p>{texts.progressHint}</p>
-      {problem && <p role="alert">{problem}</p>}
-      <StorageList usages={storageUsage()} onRemove={(mission, kind) => setDoomed({ mission, kind })} />
+      <StorageList usages={usages} onRemove={(mission, kind) => void remove(mission, kind)} />
       <input
         ref={picker}
         type="file"

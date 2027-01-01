@@ -14,17 +14,14 @@ export const StorageList = ({ usages, onRemove }: Props) => {
   if (!usages.length) return <p className="hint">{texts.storageEmpty}</p>
   const named = usages.map((usage) => ({ ...usage, name: nameOf(usage.mission) })).sort((a, b) => a.name.localeCompare(b.name))
   return (
-    <>
-      <h3>{texts.storageTitle}</h3>
-      <ul className="stored">
-        {named.map(({ mission, name, saves, replays }) => (
-          <li key={mission}>
-            <strong>{name}</strong>
-            <StoredLine label={texts.savesVolume} bytes={saves} mission={name} onRemove={() => onRemove(mission, 'saves')} />
-            <StoredLine label={texts.replaysVolume} bytes={replays} mission={name} onRemove={() => onRemove(mission, 'replays')} />
-          </li>
-        ))}
-      </ul>
-    </>
+    <ul className="stored">
+      {named.map(({ mission, name, saves, replays }) => (
+        <li key={mission}>
+          <strong>{name}</strong>
+          <StoredLine label={texts.savesVolume} bytes={saves} mission={name} onRemove={() => onRemove(mission, 'saves')} />
+          <StoredLine label={texts.replaysVolume} bytes={replays} mission={name} onRemove={() => onRemove(mission, 'replays')} />
+        </li>
+      ))}
+    </ul>
   )
 }
