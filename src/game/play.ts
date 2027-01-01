@@ -36,6 +36,7 @@ import { heightsOf, type ShownStep } from './planMarks'
 import { PlanRoutes } from './planRoutes'
 import type { Replay } from './replay'
 import { kept, toggled } from './selection'
+import { onUnsaved } from './shelf'
 import { type Scene, Stage } from './stage'
 
 const SELECT_REACH = { touch: 26, mouse: 16 }
@@ -307,6 +308,11 @@ export class Play {
     // A page hidden beforehand gets no visibility change when it is reloaded.
     const unload = () => this.keep()
     addEventListener('pagehide', unload)
+    // The database tells late that a save did not reach it.
+    const unwatch = onUnsaved(() => {
+      this.say('notSaved')
+      this.refresh()
+    })
     let last = performance.now()
     let request = 0
     const draw = (now: number) => {
@@ -322,6 +328,7 @@ export class Play {
       document.removeEventListener('visibilitychange', hide)
       removeEventListener('pagehide', unload)
       this.keep()
+      unwatch()
       release()
       stage.dispose()
       this.stage = null

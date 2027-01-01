@@ -26,14 +26,14 @@ export const ProgressPanel = ({ onClose }: { onClose: () => void }) => {
     setFound(progress)
     setProblem(progress ? null : texts.notProgress)
   }
-  const restore = (progress: Progress) => {
+  const restore = async (progress: Progress) => {
     // Settings are read once when the game starts.
-    if (restoreProgress(localStorage, progress)) return location.reload()
+    if (await restoreProgress(localStorage, progress)) return location.reload()
     setFound(null)
     setProblem(texts.importFailed)
   }
 
-  if (found) return <RestorePanel progress={found} onRestore={() => restore(found)} onCancel={() => setFound(null)} />
+  if (found) return <RestorePanel progress={found} onRestore={() => void restore(found)} onCancel={() => setFound(null)} />
   return (
     <Panel
       title={texts.progress}

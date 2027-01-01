@@ -29,6 +29,9 @@ const fr = {
   installOnMac: 'Dans Safari, ouvre le menu Fichier, puis « Ajouter au Dock ».',
   installStartsEmpty:
     'Le jeu installé a ses propres sauvegardes : celles du navigateur n’y sont pas reprises. Exporte-les d’abord, puis importe-les dans le jeu installé.',
+  migrationTitle: 'Déplacement des sauvegardes',
+  migrationHint: 'Tes sauvegardes et tes replays changent de rangement sur cet appareil. Garde le jeu ouvert.',
+  migrationWait: 'Un instant…',
   progress: 'Ma progression',
   progressHint:
     'Exporte tes médailles, tes sauvegardes et tes réglages dans un fichier, pour les garder à l’abri ou les importer sur un autre appareil.',
@@ -380,6 +383,9 @@ const en: Texts = {
   installOnMac: 'In Safari, open the File menu, then “Add to Dock”.',
   installStartsEmpty:
     'The installed game has saves of its own: those of the browser are not carried over. Export them first, then import them into the installed game.',
+  migrationTitle: 'Moving the saves',
+  migrationHint: 'Your saves and replays are being moved to a new place on this device. Keep the game open.',
+  migrationWait: 'One moment…',
   progress: 'My progress',
   progressHint: 'Export your medals, saves and settings to a file, to keep them safe or import them on another device.',
   exportProgress: 'Export',
