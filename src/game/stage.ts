@@ -1,6 +1,7 @@
 import * as THREE from 'three'
 import { texts } from '../i18n/texts'
-import { insideAny, type Point } from '../shared/geometry/polygon'
+import { distance, insideAny, type Point } from '../shared/geometry/polygon'
+import { distanceToSegment } from '../shared/geometry/segment'
 import { isInSpace, isInVacuum, type Mission } from '../shared/mission/compile'
 import { type GuardKind, SPECIALISTS, type Spot } from '../shared/mission/schema'
 import { VEHICLES } from '../shared/mission/vehicles'
@@ -16,6 +17,7 @@ import type { Ward } from '../shared/world/ward'
 import type { World } from '../shared/world/world'
 import type { Ear } from '../sound/speaker'
 import { type AirCost, airStateOf, isAirShown } from './air'
+import { clearDistance } from './chaseCamera'
 import { Cones } from './cones'
 import { Figure, type Look } from './figure'
 import { GuardMark } from './guardMark'
@@ -43,8 +45,12 @@ const SPAN = { min: 7, start: 14, max: 34, widest: 42 }
 // How deep someone swims, for only their back to show.
 const DRAUGHT = 0.12
 const DIVED = 0.6
+// How opaque a teammate between the camera and the one followed is.
+const IN_THE_WAY = 0.3
 // How high the ear is, for each cell in view.
 const EAR_HEIGHT = 0.4
+// The third person view: how far behind, how high, and how far ahead it looks.
+const CHASE = { min: 1.5, start: 3.5, max: 7, fov: 65, height: 2.3, ceiling: 2.9, ahead: 1, aim: 0.8, turn: 0.006 }
 
 const ring = (radius: number, color: number, depthTest = false) => {
   const mesh = new THREE.Mesh(
@@ -111,7 +117,8 @@ export class Stage {
   readonly centre: Point = { x: 0, y: 0 }
   private readonly renderer: THREE.WebGLRenderer
   private readonly scene = new THREE.Scene()
-  private readonly camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 200)
+  private readonly overhead = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 200)
+  private readonly chase = new THREE.PerspectiveCamera(CHASE.fov, 1, 0.1, 200)
   private readonly raycaster = new THREE.Raycaster()
   private readonly layers: LevelMesh[]
   private readonly figures: Figure[]
@@ -159,6 +166,13 @@ export class Stage {
   // Whether `look` chose the angle of this frame, which then must not drift back to the player's.
   private isLed = false
   private shownViewed = -1
+  private chaseWanted = false
+  // False while the camera is led elsewhere, even when asked for.
+  private isChasing = false
+  private back = CHASE.start
+  private reach = CHASE.start
+  // The angle of the overhead view, to come back to.
+  private overheadYaw = this.yaw
   private shownMission: Mission
 
   constructor(
@@ -232,11 +246,31 @@ export class Stage {
     this.renderer.setSize(clientWidth, clientHeight, false)
   }
 
+  private get camera(): THREE.Camera {
+    return this.isChasing ? this.chase : this.overhead
+  }
+
   get unitsPerPixel(): number {
+    if (this.isChasing) return (2 * Math.tan((CHASE.fov * Math.PI) / 360) * (this.reach + 1)) / this.canvas.clientHeight
     return this.span / Math.min(this.canvas.clientWidth, this.canvas.clientHeight)
   }
 
+  // `facing` is where whoever is followed looks, to start behind them.
+  setChase(wanted: boolean, facing: number): void {
+    if (wanted === this.chaseWanted) return
+    this.chaseWanted = wanted
+    if (wanted) this.overheadYaw = this.yaw
+    this.yaw = wanted ? Math.atan2(-Math.cos(facing), -Math.sin(facing)) : this.overheadYaw
+    this.shownYaw = this.yaw
+  }
+
   pan(dx: number, dy: number): void {
+    // Behind someone, dragging turns around them.
+    if (this.isChasing) {
+      this.yaw -= dx * CHASE.turn
+      this.shownYaw = this.yaw
+      return
+    }
     const right = -dx * this.unitsPerPixel
     const back = (-dy * this.unitsPerPixel) / Math.sin(ELEVATION)
     const [sin, cos] = [Math.sin(this.shownYaw), Math.cos(this.shownYaw)]
@@ -264,6 +298,10 @@ export class Stage {
 
   // Keeps what is shown at a point of the screen where it is; without one, the centre of the view.
   zoom(factor: number, at?: Point): void {
+    if (this.isChasing) {
+      this.back = THREE.MathUtils.clamp(this.back * factor, CHASE.min, CHASE.max)
+      return
+    }
     const before = this.span
     this.span = THREE.MathUtils.clamp(before * factor, SPAN.min, SPAN.max)
     if (!at) return
@@ -283,6 +321,8 @@ export class Stage {
     const { origin, direction } = this.raycaster.ray
     for (const { index, base, floors } of this.mission.levels.slice(0, viewed + 1).reverse()) {
       const reach = (base - origin.y) / direction.y
+      // Above the horizon, the ray meets no floor.
+      if (reach < 0) continue
       const point = { x: origin.x + direction.x * reach, y: origin.z + direction.z * reach }
       if (insideAny(floors, point)) return { level: index, ...point }
     }
@@ -292,6 +332,8 @@ export class Stage {
   toScreen({ x, y }: Point, z: number): Point {
     const at = new THREE.Vector3(x, z, y).project(this.camera)
     const { left, top, width, height } = this.canvas.getBoundingClientRect()
+    // Behind the camera, nothing can be pointed at.
+    if (at.z > 1) return { x: Infinity, y: Infinity }
     return { x: left + ((at.x + 1) / 2) * width, y: top + ((1 - at.y) / 2) * height }
   }
 
@@ -312,13 +354,20 @@ export class Stage {
     this.showCuts(world.mission)
     this.things.update(world, viewed, time)
     for (const layer of this.layers) layer.update?.(world)
-    this.placeCamera(seconds)
-    if (viewed !== this.shownViewed) for (const layer of this.layers) layer.view(viewed)
     const who = specialists[selection[0]!]!
+    const chasing = this.chaseWanted && !this.isLed
+    if (chasing !== this.isChasing) {
+      this.isChasing = chasing
+      this.shownViewed = -1
+    }
+    this.placeCamera(seconds, who)
+    if (viewed !== this.shownViewed) for (const layer of this.layers) layer.view(viewed, chasing)
     specialists.forEach((each, i) => {
       this.figures[i]!.wear(LOOKS[each.uniform ?? 'none'] ?? each.kind, !!each.uniform && !each.suitlessUniform)
       this.figures[i]!.pose(each.wet ? { ...each, z: each.z - DRAUGHT } : each, stanceOf(each), each.running, time)
-      this.figures[i]!.fade(isUnderWater(each) ? DIVED : 1, isUnderWater(each))
+      const opacity = isUnderWater(each) ? DIVED : 1
+      const inTheWay = this.isChasing && each !== who && this.isBeforeCamera(each, who)
+      this.figures[i]!.fade(inTheWay ? IN_THE_WAY : opacity, isUnderWater(each))
       this.drawRipple(this.ripples[i]!, each, isInSpace(world.mission, each), time)
     })
     this.selection.visible = true
@@ -536,26 +585,47 @@ export class Stage {
     })
   }
 
-  private placeCamera(seconds: number): void {
+  // Behind whoever is followed, brought closer at once by a wall, and let back gently.
+  private placeChase(seconds: number, who: Specialist): void {
+    this.centreOn(who)
+    const behind = { x: Math.sin(this.shownYaw), y: Math.cos(this.shownYaw) }
+    const clear = clearDistance(this.shownMission.levels[who.level]!.barriers, who, behind, this.back)
+    this.reach = Math.min(clear, this.reach + (clear - this.reach) * Math.min(1, seconds * 4))
+    // Rises as it gets closer, so as not to end up inside the head.
+    const height = Math.min(CHASE.ceiling, CHASE.height + Math.max(0, CHASE.start - this.reach) * 0.25)
+    this.chase.aspect = this.canvas.clientWidth / this.canvas.clientHeight
+    this.chase.position.set(who.x + behind.x * this.reach, who.z + height, who.y + behind.y * this.reach)
+    this.chase.lookAt(who.x - behind.x * CHASE.ahead, who.z + CHASE.aim, who.y - behind.y * CHASE.ahead)
+    this.chase.updateProjectionMatrix()
+    this.chase.updateMatrixWorld()
+  }
+
+  private isBeforeCamera(other: Specialist, who: Specialist): boolean {
+    const eye = { x: this.chase.position.x, y: this.chase.position.z }
+    return other.level === who.level && distanceToSegment({ a: eye, b: who }, other) < 0.6 && distance(eye, other) < distance(eye, who)
+  }
+
+  private placeCamera(seconds: number, who: Specialist): void {
     if (!this.isLed) this.shownYaw += (this.yaw - this.shownYaw) * Math.min(1, seconds * 9)
     this.isLed = false
+    if (this.isChasing) return this.placeChase(seconds, who)
     const half = this.unitsPerPixel / 2
     const { clientWidth, clientHeight } = this.canvas
-    Object.assign(this.camera, {
+    Object.assign(this.overhead, {
       left: -clientWidth * half,
       right: clientWidth * half,
       top: clientHeight * half,
       bottom: -clientHeight * half,
     })
     const back = Math.cos(ELEVATION) * DISTANCE
-    this.camera.position.set(
+    this.overhead.position.set(
       this.centre.x + Math.sin(this.shownYaw) * back,
       Math.sin(ELEVATION) * DISTANCE,
       this.centre.y + Math.cos(this.shownYaw) * back,
     )
-    this.camera.lookAt(this.centre.x, 0, this.centre.y)
-    this.camera.updateProjectionMatrix()
-    this.camera.updateMatrixWorld()
+    this.overhead.lookAt(this.centre.x, 0, this.centre.y)
+    this.overhead.updateProjectionMatrix()
+    this.overhead.updateMatrixWorld()
   }
 
   dispose(): void {

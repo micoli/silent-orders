@@ -15,6 +15,7 @@ type Tool =
   | 'save'
   | 'load'
   | 'rotateLeft'
+  | 'thirdPerson'
   | 'rotateRight'
   | 'pause'
   | 'play'
@@ -92,6 +93,7 @@ export const ICON_PATHS: Record<IconName, string> = {
   airOut: `${circle(12, 12, 8.5)}M6 6l12 12`,
   save: 'M4 4h13l3 3v13H4zM8 4v5h7V4M7.500 20v-7h9v7',
   load: 'M4 4v6h6M4.500 10a8 8 0 1 1 .5 5.500M12 8v4.500l3 2',
+  thirdPerson: `${circle(12, 7, 3.5)}M5 21v-2.500c0-6 14-6 14 0V21`,
   rotateLeft: `${CUBE}M21 9.500C19.500 2 4.500 2 3 8.500M2 4.500l1 4.300 4-1.800`,
   rotateRight: `${CUBE}M3 9.500C4.500 2 19.500 2 21 8.500M22 4.500l-1 4.300-4-1.800`,
   pause: 'M8.500 5v14M15.500 5v14',

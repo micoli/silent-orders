@@ -359,7 +359,8 @@ const release = (group: THREE.Group) =>
 export interface LevelMesh {
   group: THREE.Group
   // Shows the level as seen while `viewed` is the level in view.
-  view: (viewed: number) => void
+  // `tall` leaves the walls of that level whole.
+  view: (viewed: number, tall?: boolean) => void
   // Shows the fences, doors, panels and rooms as they are now that some were cut, unlocked or blown.
   refence?: (level: Level, mission: Mission) => void
   // Shows what changes while the mission is otherwise the same: who is in the airlocks, and whether they are locked.
@@ -452,13 +453,13 @@ export const createLevelMesh = (level: Level, mission: Mission): LevelMesh => {
       if (props && now.airRooms) chill(props, openables.cold)
     },
     update: mission.links.some(({ kind }) => kind === 'airlock') ? airlocks.update : undefined,
-    view: (viewed) => {
+    view: (viewed, tall) => {
       opacity = level.index > viewed ? 0.16 : 1
       fade(group, opacity)
       for (const veil of openables.veils) veil.visible = level.index <= viewed
       for (const { top, mesh } of openables.walls) {
         // Just short of the floor above, which would otherwise show their tops.
-        const height = level.index < viewed ? top - 0.02 : Math.min(top, CUT_HEIGHT)
+        const height = level.index < viewed ? top - 0.02 : tall ? top : Math.min(top, CUT_HEIGHT)
         mesh.scale.y = height
         mesh.position.y = height / 2
       }

@@ -1,6 +1,7 @@
 import { useEffect, useEffectEvent } from 'react'
 import type { Play } from '../game/play'
 import { ABILITY_NAMES, isOfEra } from '../shared/world/commands'
+import { canChase } from './canChase'
 import { ABILITY_KEYS, CRAWL_KEY, WAIT_KEY } from './keys'
 
 const useOrDrop = (play: Play, key: string) => {
@@ -31,6 +32,7 @@ export const useShortcuts = (play: Play, listening: boolean, onEscape: () => voi
       Enter: () => play.confirm(),
       0: () => play.selectAll(),
       Escape: () => play.narrow() || escape(),
+      ...(canChase && { F2: () => play.toggleChase() }),
       q: () => play.rotate(-1),
       e: () => play.rotate(1),
       PageUp: () => play.viewLevel(play.getState().viewed + 1),

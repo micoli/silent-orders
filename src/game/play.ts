@@ -136,6 +136,7 @@ export interface PlayState {
   levels: number
   conesShown: boolean
   sightShown: boolean
+  chasing: boolean
   paused: boolean
   started: boolean
   // What the introduction is showing.
@@ -193,6 +194,7 @@ export class Play {
   private cursor: { shape: Cursor; at: number } = { shape: 'default', at: -Infinity }
   private conesShown = true
   private sightShown = false
+  private chasing = false
   // The only guard whose cone is shown, after a long press on them.
   private watched: number | null = null
   private armed: Ability | null = null
@@ -264,6 +266,7 @@ export class Play {
     this.stage = stage
     this.soundscape = new Soundscape(this.mission)
     stage.centreOn(this.current)
+    stage.setChase(this.chasing, this.current.facing)
     this.still = matchMedia('(prefers-reduced-motion: reduce)').matches
     if (this.intro) this.intro.still = this.still
     const release = listenGestures(canvas, {
@@ -506,6 +509,12 @@ export class Play {
 
   toggleSight(): void {
     this.sightShown = !this.sightShown
+    this.refresh()
+  }
+
+  toggleChase(): void {
+    this.chasing = !this.chasing
+    this.stage?.setChase(this.chasing, this.current.facing)
     this.refresh()
   }
 
@@ -1128,6 +1137,7 @@ export class Play {
       levels: this.mission.levels.length,
       conesShown: this.conesShown,
       sightShown: this.sightShown,
+      chasing: this.chasing,
       paused: this.paused,
       started: this.started,
       intro: this.intro?.shot.subject ?? null,

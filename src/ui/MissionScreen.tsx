@@ -110,7 +110,7 @@ export const MissionScreen = ({ play, onReplay, onQuit, onShow, players, extra, 
           />
           <div className="hud-corner">
             <SaveButtons play={play} empty={!state.saves.saves.length} onBrowse={browse} />
-            <ViewButtons play={play} onPause={pause} />
+            <ViewButtons play={play} chasing={state.chasing} onPause={pause} />
           </div>
         </div>
         <p className="notice" role="status">
