@@ -34,6 +34,8 @@ export interface Driver {
   readonly shared: boolean
   // Whether the orders are those of a recorded game, which earns nothing.
   readonly replayed?: boolean
+  // When each specialist last got an order of the recorded game, in world time.
+  readonly ordered?: ReadonlyMap<SpecialistKind, number>
   // How a recorded game being watched came to its end.
   readonly over?: 'won' | 'stale' | null
   // The game just won, to be watched again.

@@ -248,6 +248,12 @@ export class Stage {
     this.centre.y = THREE.MathUtils.clamp(y, 0, this.mission.height)
   }
 
+  // Goes part of the way to a view, all of it for a `share` of 1, at the angle the player chose.
+  approach({ x, y, span }: Point & { span: number }, share: number): void {
+    this.centreOn({ x: THREE.MathUtils.lerp(this.centre.x, x, share), y: THREE.MathUtils.lerp(this.centre.y, y, share) })
+    this.span = THREE.MathUtils.lerp(this.span, THREE.MathUtils.clamp(span, SPAN.min, SPAN.widest), share)
+  }
+
   // Places the camera at once, `yaw` radians away from where the player turned it.
   look({ x, y, span, yaw }: Point & { span: number; yaw: number }): void {
     this.centreOn({ x, y })

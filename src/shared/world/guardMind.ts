@@ -169,6 +169,15 @@ const isFooled = (world: World, guard: Guard, who: Specialist, seconds: number):
 const feltFrom = (guard: Guard, who: Specialist | Ward): number =>
   who.moving && !isLow(who) && !who.rose && Math.abs(guard.z - who.z) < 1 ? CLOSE : TOUCHING
 
+// Whether a guard has someone in front of them and is recognising them, or coming to doubt them.
+export const perceives = (world: World, guard: Guard, who: Specialist): boolean => {
+  if (guard.condition !== 'up' || guard.hacked || guard.blind > 0) return false
+  if (who.condition !== 'up' || who.waiting || isUnderWater(who) || inAirlock(who)) return false
+  if (guard.detection <= 0 && doubtOf(world, guard) <= 0) return false
+  const zone = zoneOf(world.mission, guard, who, isLow(who), feltFrom(guard, who))
+  return zone === 'near' || (zone === 'far' && !isLow(who))
+}
+
 export const closestSeen = (world: World, guard: Guard, seconds: number) => {
   let seen: { target: Specialist | Ward; zone: 'near' | 'far'; gap: number } | null = null
   for (const target of world.specialists) {

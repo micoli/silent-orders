@@ -1,4 +1,5 @@
 import type { Mission } from '../shared/mission/compile'
+import type { SpecialistKind } from '../shared/mission/schema'
 import { applyDeed, type Entry } from '../shared/world/journal'
 import { TICK_SECONDS } from '../shared/world/rules'
 import { EMPTY_TREE } from '../shared/world/saveTree'
@@ -12,6 +13,7 @@ export class ReplayDriver implements Driver {
   readonly shared = false
   readonly replayed = true
   readonly saves = EMPTY_TREE
+  readonly ordered = new Map<SpecialistKind, number>()
   private tick = 0
   private given = 0
   private owed = 0
@@ -58,6 +60,7 @@ export class ReplayDriver implements Driver {
   private giveDue(): void {
     for (let entry = this.entries[this.given]; entry && entry.tick <= this.tick; entry = this.entries[++this.given]) {
       applyDeed(this.world, entry.deed)
+      if (entry.deed.do === 'order') this.ordered.set(entry.deed.kind, this.world.time)
     }
   }
 }
