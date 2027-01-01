@@ -1,0 +1,887 @@
+{
+  "id": "burnt-man",
+  "name": {
+    "fr": "L’homme brûlé",
+    "en": "The burnt man"
+  },
+  "era": "cold-war",
+  "ground": "snow",
+  "light": "night",
+  "width": 80,
+  "height": 56,
+  "briefing": {
+    "fr": "Varsovie, une nuit d’hiver. Un officier a photographié des années durant les plans de sa propre armée, et on va l’arrêter. Prenez le film à son appartement, son laissez-passer au dépôt de tramways, et menez-le à la voiture derrière l’église. L’équipe sort par le nord.",
+    "en": "Warsaw, a winter night. A staff officer has spent years photographing the plans of his own army, and he is about to be arrested. Get up to his flat, take the film, find him a travel pass at the tram depot and walk him behind the church, where a car is waiting. The team leaves by the north."
+  },
+  "context": {
+    "fr": "Transcription d’une écoute téléphonique, ligne d’un immeuble du quartier.\n\n« Le charbon a été livré ? — Pas encore. — Il fait froid chez vous ? — Les enfants dorment en manteau. Et votre mari, toujours au bureau ? — Toujours. Il rapporte du travail. »\n\n« Il y a une voiture en bas depuis midi. — La vôtre ? — Nous n’avons pas de voiture. » Note de l’opérateur : rires, puis on raccroche.",
+    "en": "Transcript of a tapped telephone, line of a block in the district.\n\n“Has the coal come? — Not yet. — Is it cold at yours? — The children sleep in their coats. And your husband, still at the office? — Always. He brings work home.”\n\n“There has been a car downstairs since noon. — Yours? — We don’t own a car.” Operator’s note: laughter, then they hang up."
+  },
+  "references": [
+    {
+      "article": {
+        "fr": "Ryszard Kukliński",
+        "en": "Ryszard Kukliński"
+      },
+      "note": {
+        "fr": "Colonel polonais qui a transmis à la CIA des plans du pacte de Varsovie jusqu’en 1981. Il inspire la mission, dont l’officier et la nuit sont inventés.",
+        "en": "A Polish colonel who passed Warsaw Pact plans to the CIA until 1981. He inspired the mission, whose officer and night are invented."
+      }
+    },
+    {
+      "article": {
+        "fr": "L'Espion qui venait du froid",
+        "en": "The Spy Who Came in from the Cold"
+      },
+      "note": {
+        "fr": "Le roman de John le Carré, paru en 1963 : un clin d’œil au froid et au métier, pas à l’intrigue.",
+        "en": "John le Carré’s novel of 1963: a nod to the cold and the trade, not to its plot."
+      }
+    }
+  ],
+  "team": [
+    {
+      "specialist": "infiltrator",
+      "start": {
+        "level": 0,
+        "x": 3,
+        "y": 3
+      }
+    },
+    {
+      "specialist": "spy",
+      "start": {
+        "level": 0,
+        "x": 5,
+        "y": 3
+      }
+    },
+    {
+      "specialist": "technician",
+      "start": {
+        "level": 0,
+        "x": 3,
+        "y": 5
+      }
+    },
+    {
+      "specialist": "marksman",
+      "start": {
+        "level": 0,
+        "x": 5,
+        "y": 5
+      }
+    }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        {
+          "type": "hall",
+          "name": "stairwell",
+          "shape": {
+            "x": 7,
+            "y": 18,
+            "width": 10,
+            "height": 8
+          }
+        },
+        {
+          "type": "temple",
+          "name": "church",
+          "shape": {
+            "x": 34,
+            "y": 6,
+            "width": 10,
+            "height": 8
+          }
+        },
+        {
+          "type": "workshop",
+          "name": "depot",
+          "shape": {
+            "x": 34,
+            "y": 22,
+            "width": 9,
+            "height": 10
+          }
+        },
+        {
+          "type": "office",
+          "name": "depot office",
+          "shape": {
+            "x": 43,
+            "y": 22,
+            "width": 6,
+            "height": 10
+          }
+        },
+        {
+          "type": "store",
+          "name": "freight shed",
+          "shape": {
+            "x": 64,
+            "y": 9,
+            "width": 9,
+            "height": 7
+          }
+        },
+        {
+          "type": "home",
+          "name": "neighbours",
+          "shape": {
+            "x": 70,
+            "y": 28,
+            "width": 7,
+            "height": 8
+          }
+        }
+      ],
+      "surfaces": [
+        {
+          "kind": "water",
+          "shape": {
+            "x": 0,
+            "y": 51,
+            "width": 80,
+            "height": 5
+          }
+        },
+        {
+          "kind": "concrete",
+          "shape": {
+            "x": 0,
+            "y": 46,
+            "width": 80,
+            "height": 5
+          }
+        },
+        {
+          "kind": "road",
+          "shape": {
+            "x": 26,
+            "y": 0,
+            "width": 4,
+            "height": 46
+          }
+        },
+        {
+          "kind": "road",
+          "shape": {
+            "x": 60,
+            "y": 20,
+            "width": 4,
+            "height": 26
+          }
+        },
+        {
+          "kind": "concrete",
+          "shape": {
+            "x": 32,
+            "y": 33,
+            "width": 24,
+            "height": 8
+          }
+        }
+      ],
+      "walls": [
+        {
+          "from": [3, 14],
+          "to": [23, 14]
+        },
+        {
+          "from": [3, 14],
+          "to": [3, 38]
+        },
+        {
+          "from": [3, 38],
+          "to": [10, 38]
+        },
+        {
+          "from": [14, 38],
+          "to": [23, 38]
+        },
+        {
+          "from": [23, 14],
+          "to": [23, 18]
+        },
+        {
+          "from": [23, 23],
+          "to": [23, 38]
+        }
+      ],
+      "fences": [
+        {
+          "from": [54, 18],
+          "to": [64, 18]
+        },
+        {
+          "from": [68, 18],
+          "to": [78, 18]
+        }
+      ],
+      "doors": [
+        {
+          "from": [17, 21],
+          "to": [17, 22.5]
+        },
+        {
+          "from": [38, 14],
+          "to": [39.5, 14]
+        },
+        {
+          "from": [38, 32],
+          "to": [40, 32]
+        },
+        {
+          "from": [34, 25],
+          "to": [34, 26.5]
+        },
+        {
+          "from": [43, 25],
+          "to": [43, 26.5]
+        },
+        {
+          "from": [64, 12],
+          "to": [64, 13.5]
+        },
+        {
+          "from": [70, 31],
+          "to": [70, 32.5]
+        }
+      ],
+      "furniture": [
+        {
+          "model": "black-car",
+          "x": 42,
+          "y": 3,
+          "turn": 1
+        },
+        {
+          "model": "tram",
+          "x": 36,
+          "y": 38,
+          "turn": 1
+        },
+        {
+          "model": "wagon",
+          "x": 60,
+          "y": 3
+        },
+        {
+          "model": "wagon",
+          "x": 72,
+          "y": 3
+        },
+        {
+          "model": "crate-stack",
+          "x": 20,
+          "y": 30
+        },
+        {
+          "model": "crate-stack",
+          "x": 7,
+          "y": 30
+        }
+      ],
+      "scatter": [
+        {
+          "model": "snowy-pine",
+          "count": 16
+        },
+        {
+          "model": "snowdrift",
+          "count": 10
+        },
+        {
+          "model": "lamppost",
+          "count": 6
+        },
+        {
+          "model": "crate",
+          "count": 8
+        },
+        {
+          "model": "barrels",
+          "count": 5
+        }
+      ]
+    },
+    {
+      "floors": [
+        {
+          "x": 34,
+          "y": 22,
+          "width": 15,
+          "height": 16
+        }
+      ],
+      "rooms": [
+        {
+          "type": "empty",
+          "name": "landing",
+          "shape": {
+            "x": 7,
+            "y": 18,
+            "width": 4,
+            "height": 8
+          }
+        },
+        {
+          "type": "home",
+          "name": "flat",
+          "shape": {
+            "x": 11,
+            "y": 18,
+            "width": 6,
+            "height": 8
+          }
+        }
+      ],
+      "doors": [
+        {
+          "from": [11, 22],
+          "to": [11, 23.5],
+          "locked": true
+        }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "kind": "stairs",
+      "from": {
+        "level": 0,
+        "x": 8.5,
+        "y": 19.5
+      },
+      "to": {
+        "level": 1,
+        "x": 8.5,
+        "y": 23.5
+      }
+    },
+    {
+      "kind": "ladder",
+      "from": {
+        "level": 0,
+        "x": 49.8,
+        "y": 24
+      },
+      "to": {
+        "level": 1,
+        "x": 48,
+        "y": 24
+      }
+    }
+  ],
+  "guards": [
+    {
+      "kind": "sentry",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 22,
+          "y": 25,
+          "wait": 8,
+          "facing": 180
+        },
+        {
+          "level": 0,
+          "x": 22,
+          "y": 25,
+          "wait": 6,
+          "facing": 90
+        }
+      ]
+    },
+    {
+      "kind": "sentry",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 20,
+          "y": 3,
+          "wait": 8,
+          "facing": 180
+        },
+        {
+          "level": 0,
+          "x": 20,
+          "y": 3,
+          "wait": 8,
+          "facing": 270
+        }
+      ]
+    },
+    {
+      "kind": "sentry",
+      "patrol": [
+        {
+          "level": 1,
+          "x": 34.4,
+          "y": 31,
+          "wait": 12,
+          "facing": 180
+        },
+        {
+          "level": 1,
+          "x": 34.4,
+          "y": 31,
+          "wait": 3,
+          "facing": 160
+        }
+      ]
+    },
+    {
+      "kind": "sentry",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 20,
+          "y": 48,
+          "wait": 8,
+          "facing": 0
+        },
+        {
+          "level": 0,
+          "x": 20,
+          "y": 48,
+          "wait": 8,
+          "facing": 270
+        }
+      ]
+    },
+    {
+      "kind": "sentry",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 56,
+          "y": 16,
+          "wait": 8,
+          "facing": 180
+        },
+        {
+          "level": 0,
+          "x": 56,
+          "y": 16,
+          "wait": 8,
+          "facing": 90
+        }
+      ]
+    },
+    {
+      "kind": "sentry",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 70,
+          "y": 47,
+          "wait": 8,
+          "facing": 180
+        },
+        {
+          "level": 0,
+          "x": 70,
+          "y": 47,
+          "wait": 8,
+          "facing": 270
+        }
+      ]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 6,
+          "y": 34,
+          "wait": 5
+        },
+        {
+          "level": 0,
+          "x": 20,
+          "y": 34,
+          "wait": 5
+        }
+      ]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 8,
+          "y": 6,
+          "wait": 4
+        },
+        {
+          "level": 0,
+          "x": 8,
+          "y": 11,
+          "wait": 4
+        }
+      ]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 8,
+          "y": 43,
+          "wait": 4
+        },
+        {
+          "level": 0,
+          "x": 24,
+          "y": 43,
+          "wait": 4
+        }
+      ]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 40,
+          "y": 42,
+          "wait": 5
+        },
+        {
+          "level": 0,
+          "x": 54,
+          "y": 42,
+          "wait": 5
+        }
+      ]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 44,
+          "y": 14,
+          "wait": 5
+        },
+        {
+          "level": 0,
+          "x": 54,
+          "y": 14,
+          "wait": 5
+        }
+      ]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 55,
+          "y": 26,
+          "wait": 5
+        },
+        {
+          "level": 0,
+          "x": 55,
+          "y": 40,
+          "wait": 5
+        }
+      ]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 58,
+          "y": 6,
+          "wait": 5
+        },
+        {
+          "level": 0,
+          "x": 74,
+          "y": 6,
+          "wait": 5
+        }
+      ]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 34,
+          "y": 48,
+          "wait": 5
+        },
+        {
+          "level": 0,
+          "x": 56,
+          "y": 48,
+          "wait": 5
+        }
+      ]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 74,
+          "y": 22,
+          "wait": 5
+        },
+        {
+          "level": 0,
+          "x": 74,
+          "y": 40,
+          "wait": 5
+        }
+      ]
+    },
+    {
+      "kind": "officer",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 28,
+          "y": 32,
+          "wait": 9,
+          "facing": 90
+        },
+        {
+          "level": 0,
+          "x": 28,
+          "y": 36,
+          "wait": 7,
+          "facing": 180
+        }
+      ]
+    },
+    {
+      "kind": "officer",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 46,
+          "y": 30,
+          "wait": 6,
+          "facing": 90
+        },
+        {
+          "level": 0,
+          "x": 36,
+          "y": 29,
+          "wait": 10,
+          "facing": 180
+        }
+      ]
+    }
+  ],
+  "vehicles": [
+    {
+      "model": "police-car",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 62,
+          "y": 23,
+          "wait": 8
+        },
+        {
+          "level": 0,
+          "x": 62,
+          "y": 43,
+          "wait": 8
+        }
+      ],
+      "crew": [{}]
+    }
+  ],
+  "cameras": [
+    {
+      "level": 0,
+      "x": 42.6,
+      "y": 24,
+      "facing": 100,
+      "sweep": 30
+    }
+  ],
+  "alarms": [
+    {
+      "level": 0,
+      "x": 75,
+      "y": 32
+    },
+    {
+      "level": 0,
+      "x": 16,
+      "y": 24.5
+    }
+  ],
+  "reinforcements": {
+    "entry": {
+      "level": 0,
+      "x": 78,
+      "y": 44
+    },
+    "count": 3
+  },
+  "wards": [
+    {
+      "name": {
+        "fr": "L’officier",
+        "en": "The officer"
+      },
+      "look": "ambassador",
+      "voice": "man",
+      "members": [
+        {
+          "level": 1,
+          "x": 14,
+          "y": 20
+        }
+      ]
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "reach",
+      "name": {
+        "fr": "Monter à l’appartement",
+        "en": "Get up to the flat"
+      },
+      "level": 1,
+      "shape": {
+        "x": 11,
+        "y": 18,
+        "width": 6,
+        "height": 8
+      }
+    },
+    {
+      "kind": "take",
+      "name": {
+        "fr": "Prendre le film",
+        "en": "Take the film"
+      },
+      "item": "film",
+      "at": {
+        "level": 1,
+        "x": 15.5,
+        "y": 24.5
+      }
+    },
+    {
+      "kind": "take",
+      "name": {
+        "fr": "Prendre le laissez-passer au dépôt",
+        "en": "Take the travel pass at the depot"
+      },
+      "item": "documents",
+      "at": {
+        "level": 0,
+        "x": 47.5,
+        "y": 23.5
+      }
+    },
+    {
+      "kind": "escort",
+      "name": {
+        "fr": "Mener l’officier derrière l’église",
+        "en": "Walk the officer behind the church"
+      },
+      "group": 0,
+      "level": 0,
+      "shape": {
+        "x": 34,
+        "y": 1,
+        "width": 7,
+        "height": 4.5
+      }
+    },
+    {
+      "kind": "take",
+      "name": {
+        "fr": "Emporter le registre du hangar",
+        "en": "Take the ledger of the freight shed"
+      },
+      "optional": true,
+      "item": "codebook",
+      "at": {
+        "level": 0,
+        "x": 71,
+        "y": 11
+      }
+    }
+  ],
+  "extraction": {
+    "level": 0,
+    "shape": {
+      "x": 48,
+      "y": 0.5,
+      "width": 6,
+      "height": 6
+    }
+  },
+  "walkthrough": [
+    {
+      "who": "technician",
+      "disable": {
+        "alarm": 1
+      }
+    },
+    {
+      "who": "technician",
+      "disable": {
+        "lock": 0
+      }
+    },
+    {
+      "who": "infiltrator",
+      "go": [13, 22, 1]
+    },
+    {
+      "who": "infiltrator",
+      "take": 1
+    },
+    {
+      "who": "marksman",
+      "snipe": 2
+    },
+    {
+      "who": "infiltrator",
+      "knife": 15
+    },
+    {
+      "who": "spy",
+      "uniform": 15
+    },
+    {
+      "who": "infiltrator",
+      "go": [9, 24]
+    },
+    {
+      "who": "technician",
+      "disable": {
+        "camera": 0
+      }
+    },
+    {
+      "who": "spy",
+      "take": 2
+    },
+    {
+      "who": "infiltrator",
+      "escort": 3
+    },
+    {
+      "who": "infiltrator",
+      "go": [37, 3]
+    }
+  ]
+}

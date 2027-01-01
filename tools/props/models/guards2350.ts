@@ -1,3 +1,5 @@
+import { neckline, openCollar } from '../gear.ts'
+import { chestPockets, pouch, shoulderBoards, tie, webbing } from '../harness.ts'
 import { box, type Color, cyl, oval, spread, tube } from '../kit.ts'
 import type { Part } from '../mesh.ts'
 import { loft } from '../organic.ts'
@@ -107,9 +109,12 @@ export const guardAlliance2350 = () =>
       hair: 'wood_dark',
       hat: flatCap('navy', 'white'),
       gear: [
-        ...spread([-0.19, 0.19], (x) => box(x, 0, 1.39, 0.13, 0.14, 0.03, 'navy')),
-        box(0, -0.146, 1.08, 0.05, 0.016, 0.3, 'navy'),
-        ...spread([-0.1, 0.1], (x) => box(x, -0.148, 1.2, 0.08, 0.014, 0.05, 'navy')),
+        ...shoulderBoards('navy'),
+        neckline('field_grey'),
+        ...openCollar('navy'),
+        tie('navy'),
+        ...chestPockets('white'),
+        ...webbing('navy'),
         box(0.19, 0.04, 0.76, 0.08, 0.16, 0.16, 'navy'),
       ],
       rifle: pulseCarbine,
@@ -148,13 +153,15 @@ export const guardTharsis2350 = () =>
         // A scarf, and the hood it falls into on the back.
         loft(
           [
-            [1.36, 0.14, 0.125],
-            [1.415, 0.11, 0.105],
-            [1.45, 0.075, 0.08],
+            [1.38, 0.118, 0.132, 0, -0.004],
+            [1.42, 0.118, 0.12, 0, -0.002],
+            [1.455, 0.08, 0.084],
           ],
           'red',
           12,
         ),
+        ...pouch(-36, 1.12, 'wood_dark'),
+        ...pouch(36, 1.12, 'wood_dark'),
         oval(0, 0.15, 1.2, 0.13, 0.085, 0.16, 'red', 0.65),
         box(0, -0.148, 1.02, 0.34, 0.016, 0.075, 'wood_dark'),
         box(0.09, -0.156, 1.02, 0.07, 0.014, 0.09, 'copper'),
@@ -165,12 +172,6 @@ export const guardTharsis2350 = () =>
   )
 
 // Officers wear a long coat and carry only a pistol.
-const boards = (color: Color) =>
-  spread([-0.215, 0.215], (x) => [
-    box(x, 0, 1.4, 0.16, 0.13, 0.035, color),
-    ...spread([-0.05, 0, 0.05], (y) => box(x * 1.36, y, 1.34, 0.03, 0.03, 0.06, color)),
-  ])
-
 export const officerAllianceSuit2350 = () =>
   armed(
     person({
@@ -185,8 +186,8 @@ export const officerAllianceSuit2350 = () =>
       ],
       gear: [
         ...collar('gold', 'navy', 1.15),
-        ...boards('gold'),
-        box(0, -0.148, 1.1, 0.04, 0.02, 0.28, 'gold'),
+        ...shoulderBoards('gold'),
+        tie('gold'),
         oval(0, 0, 0.94, 0.176, 0.136, 0.05, 'white'),
         box(0, 0.19, 1.02, 0.26, 0.11, 0.38, 'white'),
         box(0, 0.25, 1.3, 0.07, 0.014, 0.05, 'lamp'),
@@ -209,9 +210,11 @@ export const officerAlliance2350 = () =>
         box(0, -0.135, 1.725, 0.05, 0.016, 0.05, 'gold'),
       ]),
       gear: [
-        ...boards('gold'),
-        box(0, -0.148, 1.1, 0.04, 0.02, 0.28, 'gold'),
-        box(-0.1, -0.15, 1.22, 0.07, 0.016, 0.035, 'white'),
+        ...shoulderBoards('gold'),
+        tie('gold'),
+        ...openCollar('navy'),
+        ...chestPockets('navy'),
+        box(-0.09, -0.156, 1.27, 0.05, 0.016, 0.03, 'white'),
         oval(0, 0, 0.94, 0.176, 0.136, 0.05, 'white'),
       ],
     }),
@@ -221,17 +224,18 @@ export const officerAlliance2350 = () =>
 const mantle = (color: Color, edge: Color) => [
   loft(
     [
-      [1.19, 0.315, 0.175, 0, 0.012],
-      [1.225, 0.31, 0.172, 0, 0.012],
+      [1.19, 0.315, 0.186],
+      [1.225, 0.31, 0.184],
     ],
     edge,
     14,
   ),
   loft(
     [
-      [1.225, 0.303, 0.167, 0, 0.012],
-      [1.34, 0.29, 0.15, 0, 0.008],
-      [1.42, 0.2, 0.12],
+      [1.225, 0.303, 0.18],
+      [1.34, 0.302, 0.168],
+      [1.392, 0.286, 0.146],
+      [1.432, 0.2, 0.115],
       [1.455, 0.1, 0.09],
     ],
     color,
@@ -272,6 +276,6 @@ export const officerTharsis2350 = () =>
         oval(0.085, 0, 1.75, 0.2, 0.21, 0.035, 'red', 0.55, 12),
         box(-0.05, -0.14, 1.672, 0.045, 0.02, 0.045, 'lamp'),
       ]),
-      gear: [...mantle('cream', 'gold'), box(0, -0.172, 1.25, 0.05, 0.016, 0.1, 'gold')],
+      gear: [...mantle('cream', 'gold'), box(0, -0.183, 1.25, 0.05, 0.016, 0.1, 'gold')],
     }),
   )

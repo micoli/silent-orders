@@ -1,0 +1,236 @@
+{
+  "base": "burnt-man",
+  "briefing": {
+    "fr": "Varsovie, une nuit d’hiver. L’officier qui a photographié les plans de son armée va être arrêté. Montez à son appartement, prenez le film et son laissez-passer, menez-le derrière l’église. La ville se referme : gardez la radio ouverte.",
+    "en": "Warsaw, a winter night. The officer who photographed his army’s plans is about to be arrested. Get up to his flat, take the film and a travel pass, walk him behind the church. The city is closing: stay by the radio."
+  },
+  "par": 720,
+  "guards": [
+    {
+      "kind": "sentry",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 12,
+          "y": 48,
+          "wait": 8,
+          "facing": 270
+        },
+        {
+          "level": 0,
+          "x": 12,
+          "y": 48,
+          "wait": 8,
+          "facing": 0
+        }
+      ]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 34,
+          "y": 16,
+          "wait": 5
+        },
+        {
+          "level": 0,
+          "x": 50,
+          "y": 16,
+          "wait": 5
+        }
+      ]
+    },
+    {
+      "kind": "sentry",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 74,
+          "y": 14,
+          "wait": 8,
+          "facing": 180
+        },
+        {
+          "level": 0,
+          "x": 74,
+          "y": 14,
+          "wait": 8,
+          "facing": 90
+        }
+      ]
+    },
+    {
+      "kind": "sentry",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 44,
+          "y": 23.5,
+          "facing": 0
+        }
+      ]
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": {
+        "fr": "Prendre les papiers du batelier au quai",
+        "en": "Take the bargeman’s papers on the quay"
+      },
+      "item": "documents",
+      "at": {
+        "level": 0,
+        "x": 40,
+        "y": 48
+      },
+      "hidden": true
+    }
+  ],
+  "events": [
+    {
+      "trigger": {
+        "kind": "zone",
+        "level": 0,
+        "shape": {
+          "x": 7,
+          "y": 18,
+          "width": 10,
+          "height": 8
+        }
+      },
+      "warning": 20,
+      "message": {
+        "fr": "L’appartement est surveillé depuis midi : deux rondes changent.",
+        "en": "The flat has been watched since noon: two patrols are changing."
+      },
+      "effects": [
+        {
+          "kind": "relief",
+          "guard": 6,
+          "patrol": [
+            {
+              "level": 0,
+              "x": 20,
+              "y": 34,
+              "wait": 5
+            },
+            {
+              "level": 0,
+              "x": 20,
+              "y": 16,
+              "wait": 5
+            }
+          ]
+        },
+        {
+          "kind": "relief",
+          "guard": 7,
+          "patrol": [
+            {
+              "level": 0,
+              "x": 12,
+              "y": 11,
+              "wait": 5
+            },
+            {
+              "level": 0,
+              "x": 8,
+              "y": 11,
+              "wait": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 1
+      },
+      "warning": 30,
+      "message": {
+        "fr": "La voiture est saisie. Après l’église, allez chercher les papiers du batelier au quai : on partira par l’eau.",
+        "en": "The car has been seized. After the church, fetch the bargeman’s papers on the quay: we leave by water."
+      },
+      "effects": [
+        {
+          "kind": "objective",
+          "objective": 6
+        },
+        {
+          "kind": "extraction",
+          "level": 0,
+          "shape": {
+            "x": 30,
+            "y": 46,
+            "width": 7,
+            "height": 5
+          }
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "zone",
+        "level": 0,
+        "shape": {
+          "x": 32,
+          "y": 20,
+          "width": 19,
+          "height": 18
+        }
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Le dépôt est signalé : une section arrive.",
+        "en": "The depot has been reported: a section is on its way."
+      },
+      "effects": [
+        {
+          "kind": "reinforcements",
+          "count": 4,
+          "focus": {
+            "level": 0,
+            "x": 41,
+            "y": 36
+          }
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 3
+      },
+      "warning": 30,
+      "message": {
+        "fr": "L’officier est parti, la ville se referme. Le quai est barré : sortez par la gare de marchandises.",
+        "en": "The officer is away and the city is closing. The quay is barred: leave by the freight yard."
+      },
+      "effects": [
+        {
+          "kind": "reinforcements",
+          "count": 6,
+          "focus": {
+            "level": 0,
+            "x": 37,
+            "y": 6
+          }
+        },
+        {
+          "kind": "extraction",
+          "level": 0,
+          "shape": {
+            "x": 72,
+            "y": 1,
+            "width": 6,
+            "height": 6
+          }
+        }
+      ]
+    }
+  ]
+}

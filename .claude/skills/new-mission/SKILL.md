@@ -5,6 +5,8 @@ description: Write new missions of the game from an idea, prove them with the si
 
 # New mission
 
+Every new scenario is an evolved one ([evolved missions](../../../docs/evolved-missions.md)): never deliver an original without its evolved version. The format needs both, so write the definition and its variant (`src/shared/mission/variants/<id>.json`) together, meet the "Events", "Cooperation" and "Proof" sections of that document, and prove the pair: the steps below for the original, then `npm run missions:variant -- <id>` for the evolved version.
+
 A mission is written as a definition in `tools/missions/definitions`, never straight in `src/shared/mission/missions`. The format is in `tools/missions/README.md`.
 
 ## Steps

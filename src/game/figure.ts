@@ -50,7 +50,7 @@ const ropeAround = ([, along, width, depth]: (typeof ROPES)[number]): THREE.Mesh
 }
 
 // Around the head, over the mouth: how far above the neck, then half the width and half the depth.
-const GAG = { above: 0.08, width: 0.102, depth: 0.114 }
+const GAG = { above: 0.08, width: 0.117, depth: 0.128 }
 // Over a closed helmet, which hides the mouth.
 const HELMET_GAG = { above: 0.12, width: 0.224, depth: 0.242 }
 

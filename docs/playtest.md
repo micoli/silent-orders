@@ -8,8 +8,8 @@ What the simulated player of [ADR 0010](adr/0010-missions-are-proved-by-a-simula
 
 | Mission | Era | Guards | Objectives | Steady | Sloppy | Time | Orders a minute |
 |---|---|---|---|---|---|---|---|
-| The practice quarry | 2350 | 5 | 2 | 4/4 | 5/6 | 2:08 | 9.3 |
 | Training yard | cold-war | 4 | 3 | 4/4 | 6/6 | 1:38 | 19.6 |
+| The practice quarry | 2350 | 5 | 2 | 4/4 | 5/6 | 2:08 | 9.3 |
 | The oasis | 1943 | 3 | 2 | 4/4 | 6/6 | 0:49 | 25.6 |
 | The Vistula bridge | 1943 | 4 | 2 | 4/4 | 6/6 | 0:44 | 8.1 |
 | Opera square | cold-war | 4 | 2 | 4/4 | 6/6 | 0:47 | 10.2 |
@@ -163,6 +163,7 @@ What the simulated player of [ADR 0010](adr/0010-missions-are-proved-by-a-simula
 | The campus cat | 2020s | 18 | 5 | 3/4 | 2/6 | 2:53 | 23.9 |
 | The crates of the abbey | 1943 | 11 | 5 | 2/4 | 2/6 | 5:05 | 20.5 |
 | The land of a thousand bunkers | cold-war | 14 | 4 | 3/4 | 2/6 | 4:33 | 14.5 |
+| The burnt man | cold-war | 19 | 6 | 4/4 | 5/6 | 4:56 | 16.0 |
 | The Vainikkala train | cold-war | 16 | 5 | 4/4 | 2/6 | 4:28 | 24.2 |
 | The reactor | cold-war | 14 | 4 | 3/4 | 3/6 | 5:25 | 17.5 |
 | Pontoon D | 2020s | 17 | 4 | 3/4 | 0/6 | 2:35 | 20.1 |
