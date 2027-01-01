@@ -21,7 +21,7 @@ A mission is written as a definition in `tools/missions/definitions`, never stra
    - The `walkthrough` says who does what, not how to get there. `take` and `charge` count the objectives from 0; `stun`, `knife`, `uniform`, `hide`, `snipe`, `railgun` and `drown` count the guards from 0, followers included, then the crews of vehicles.
 3. While writing, run `npm run missions:make -- --fast <id>` and fix what it names until it wins: it takes seconds. A long mission may need `SECONDS=300`.
 
-   While tuning, stay on the quick runs (`--fast` for the original, `npm run missions:variant -- --quick <id>` for the variant: two games, no removal proof) and start a full proof only once the quick one wins.
+   While tuning, stay on the quick runs (`--fast` for the original, `npm run missions:variant -- --quick <id>` for the variant: two games, no removal proof) and start a full proof only once the quick one wins. Play the original again only when its definition changed, not for a change of the variant alone. When the removal proof fails for one specialist, run that one alone (`npm run missions:variant -- --only=<specialist> <id>`), then one last full proof.
 
    Then run `npm run missions:make -- <id>`, with `--aim=<rank>` when a difficulty was asked for. It builds, plays, tunes a lost mission, plays it ten times and reviews it.
 4. Read what it says, and `.playtest/<id>.json` for the details of each game:
