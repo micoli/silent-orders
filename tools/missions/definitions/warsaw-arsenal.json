@@ -1,0 +1,718 @@
+{
+  "id": "warsaw-arsenal",
+  "name": {
+    "fr": "Sous l’arsenal",
+    "en": "Under the arsenal"
+  },
+  "era": "1943",
+  "ground": "concrete",
+  "light": "day",
+  "width": 52,
+  "height": 40,
+  "briefing": {
+    "fr": "Varsovie, mars 1943. Un fourgon s’est arrêté devant le vieil arsenal avec cinq des nôtres. L’un d’eux tient à peine debout. Approchez parmi les passants, coupez la grille de la cour, détachez-les et menez-les à l’intérieur. Méfiez-vous de la voiture qui regarde derrière elle.",
+    "en": "Warsaw, March 1943. A prison van has stopped before the old arsenal with five of ours aboard. One can barely stand. Come in with the passers-by, cut the courtyard fence, untie them and walk them inside. Watch the car: someone in it is looking back."
+  },
+  "context": {
+    "fr": "Carnet d’un éclaireur, quelques pages au crayon.\n\n« Posté à la vitrine du chapelier depuis quatre heures. Le tramway n’avance plus, le conducteur est descendu fumer. Personne ne lève les yeux vers l’arsenal.\n\nSi le fourgon passe, j’ôte ma casquette. Je l’ai déjà ôtée deux fois par erreur, à cause de la chaleur. Il ne fait pas chaud. »",
+    "en": "A scout’s notebook, a few pages in pencil.\n\n“At the hatter’s window since four. The tram has stopped for good, the driver has got down to smoke. Nobody looks up at the arsenal.\n\nIf the van comes, I take off my cap. I have taken it off twice by mistake already, because of the heat. It is not hot.”"
+  },
+  "references": [
+    {
+      "article": {
+        "fr": "Opération Arsenal",
+        "en": "Operation Arsenal"
+      },
+      "note": {
+        "fr": "Le 26 mars 1943, des éclaireurs des Rangs gris ont libéré des prisonniers près de l’arsenal de Varsovie. La mission s’en inspire ; le plan, les gardes et les cinq prisonniers sont inventés.",
+        "en": "On 26 March 1943, scouts of the Grey Ranks freed prisoners near the Warsaw Arsenal. The mission draws on it; the layout, the guards and the five prisoners are invented."
+      }
+    },
+    {
+      "article": {
+        "fr": "Jan Bytnar",
+        "en": "Jan Bytnar"
+      },
+      "note": {
+        "fr": "L’éclaireur que ses camarades sont venus chercher ce jour-là.",
+        "en": "The scout his friends came for that day."
+      }
+    }
+  ],
+  "team": [
+    {
+      "specialist": "infiltrator",
+      "start": {
+        "level": 0,
+        "x": 48,
+        "y": 34
+      }
+    },
+    {
+      "specialist": "spy",
+      "start": {
+        "level": 0,
+        "x": 48,
+        "y": 36
+      }
+    },
+    {
+      "specialist": "sapper",
+      "start": {
+        "level": 0,
+        "x": 46,
+        "y": 34
+      }
+    },
+    {
+      "specialist": "marksman",
+      "start": {
+        "level": 0,
+        "x": 46,
+        "y": 36
+      }
+    }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        {
+          "type": "museum",
+          "name": "arsenal",
+          "shape": {
+            "x": 16,
+            "y": 1,
+            "width": 22,
+            "height": 8
+          }
+        },
+        {
+          "type": "shop",
+          "name": "hatter",
+          "shape": {
+            "x": 22,
+            "y": 31,
+            "width": 8,
+            "height": 7
+          }
+        },
+        {
+          "type": "bar",
+          "name": "café",
+          "shape": {
+            "x": 34,
+            "y": 31,
+            "width": 8,
+            "height": 7
+          }
+        },
+        {
+          "type": "home",
+          "name": "flats",
+          "shape": {
+            "x": 2,
+            "y": 2,
+            "width": 9,
+            "height": 7
+          }
+        }
+      ],
+      "surfaces": [
+        {
+          "kind": "road",
+          "shape": {
+            "x": 0,
+            "y": 13,
+            "width": 52,
+            "height": 11
+          }
+        }
+      ],
+      "walls": [
+        {
+          "from": [
+            2,
+            27
+          ],
+          "to": [
+            8,
+            27
+          ]
+        },
+        {
+          "from": [
+            11,
+            27
+          ],
+          "to": [
+            16,
+            27
+          ]
+        },
+        {
+          "from": [
+            16,
+            27
+          ],
+          "to": [
+            16,
+            38
+          ]
+        },
+        {
+          "from": [
+            16,
+            38
+          ],
+          "to": [
+            2,
+            38
+          ]
+        },
+        {
+          "from": [
+            2,
+            38
+          ],
+          "to": [
+            2,
+            27
+          ]
+        }
+      ],
+      "fences": [
+        {
+          "from": [
+            8,
+            27
+          ],
+          "to": [
+            11,
+            27
+          ]
+        }
+      ],
+      "doors": [
+        {
+          "from": [
+            26,
+            9
+          ],
+          "to": [
+            28,
+            9
+          ]
+        },
+        {
+          "from": [
+            25,
+            31
+          ],
+          "to": [
+            27,
+            31
+          ]
+        },
+        {
+          "from": [
+            37,
+            31
+          ],
+          "to": [
+            39,
+            31
+          ]
+        },
+        {
+          "from": [
+            11,
+            5
+          ],
+          "to": [
+            11,
+            6.5
+          ]
+        }
+      ],
+      "furniture": [
+        {
+          "model": "arsenal-front",
+          "x": 20,
+          "y": 9.6
+        },
+        {
+          "model": "arsenal-front",
+          "x": 34,
+          "y": 9.6
+        },
+        {
+          "model": "tram",
+          "x": 13,
+          "y": 16,
+          "turn": 1
+        },
+        {
+          "model": "prison-van",
+          "x": 29,
+          "y": 16,
+          "turn": 1
+        },
+        {
+          "model": "handcart",
+          "x": 17,
+          "y": 12,
+          "turn": 1
+        },
+        {
+          "model": "shop-sign-post",
+          "x": 31,
+          "y": 30
+        },
+        {
+          "model": "advert-column",
+          "x": 20,
+          "y": 12
+        },
+        {
+          "model": "advert-column",
+          "x": 39,
+          "y": 11
+        },
+        {
+          "model": "kiosk",
+          "x": 43,
+          "y": 11
+        },
+        {
+          "model": "planter",
+          "x": 9,
+          "y": 11
+        },
+        {
+          "model": "crate-stack",
+          "x": 6,
+          "y": 31
+        },
+        {
+          "model": "barrels",
+          "x": 12,
+          "y": 33
+        }
+      ],
+      "scatter": [
+        {
+          "model": "bench",
+          "count": 3
+        },
+        {
+          "model": "dustbin",
+          "count": 5
+        },
+        {
+          "model": "planter",
+          "count": 3
+        },
+        {
+          "model": "crate-stack",
+          "count": 3
+        }
+      ]
+    }
+  ],
+  "crowds": [
+    {
+      "route": [
+        {
+          "level": 0,
+          "x": 5,
+          "y": 25,
+          "wait": 3
+        },
+        {
+          "level": 0,
+          "x": 45,
+          "y": 25,
+          "wait": 3
+        },
+        {
+          "level": 0,
+          "x": 45,
+          "y": 29
+        },
+        {
+          "level": 0,
+          "x": 19,
+          "y": 29,
+          "wait": 3
+        },
+        {
+          "level": 0,
+          "x": 19,
+          "y": 25
+        }
+      ],
+      "members": 10,
+      "gap": 1.2
+    }
+  ],
+  "wards": [
+    {
+      "name": {
+        "fr": "Résistants",
+        "en": "Resistance members"
+      },
+      "look": "resistant",
+      "voice": "man",
+      "tied": true,
+      "members": [
+        {
+          "level": 0,
+          "x": 27.5,
+          "y": 18
+        },
+        {
+          "level": 0,
+          "x": 28.5,
+          "y": 18
+        },
+        {
+          "level": 0,
+          "x": 29.5,
+          "y": 18
+        },
+        {
+          "level": 0,
+          "x": 30.5,
+          "y": 18
+        },
+        {
+          "level": 0,
+          "x": 31.5,
+          "y": 18
+        }
+      ]
+    }
+  ],
+  "guards": [
+    {
+      "kind": "sentry",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 25,
+          "y": 17,
+          "facing": 0
+        }
+      ]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 27,
+          "y": 19.5,
+          "wait": 6,
+          "facing": 90
+        },
+        {
+          "level": 0,
+          "x": 36,
+          "y": 19.5,
+          "wait": 8,
+          "facing": 0
+        }
+      ]
+    },
+    {
+      "kind": "sentry",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 34,
+          "y": 13,
+          "facing": 270
+        }
+      ]
+    },
+    {
+      "kind": "officer",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 47,
+          "y": 28,
+          "wait": 10,
+          "facing": 0
+        },
+        {
+          "level": 0,
+          "x": 49,
+          "y": 16,
+          "wait": 8
+        }
+      ]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 36,
+          "y": 11,
+          "wait": 5
+        },
+        {
+          "level": 0,
+          "x": 48,
+          "y": 14,
+          "wait": 5
+        }
+      ]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 10,
+          "y": 11,
+          "wait": 8
+        },
+        {
+          "level": 0,
+          "x": 3,
+          "y": 11,
+          "wait": 8
+        }
+      ]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 48,
+          "y": 14,
+          "wait": 5,
+          "facing": 0
+        },
+        {
+          "level": 0,
+          "x": 50,
+          "y": 6,
+          "wait": 5,
+          "facing": 0
+        }
+      ]
+    },
+    {
+      "kind": "sentry",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 4,
+          "y": 18,
+          "facing": 180
+        }
+      ]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 4,
+          "y": 6,
+          "wait": 6
+        },
+        {
+          "level": 0,
+          "x": 4,
+          "y": 11,
+          "wait": 6
+        }
+      ]
+    },
+    {
+      "kind": "sentry",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 48,
+          "y": 4,
+          "facing": 180
+        }
+      ]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 42,
+          "y": 3,
+          "wait": 6
+        },
+        {
+          "level": 0,
+          "x": 49,
+          "y": 8,
+          "wait": 6
+        }
+      ]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 13,
+          "y": 3,
+          "wait": 6
+        },
+        {
+          "level": 0,
+          "x": 13,
+          "y": 6,
+          "wait": 6
+        }
+      ]
+    }
+  ],
+  "vehicles": [
+    {
+      "model": "jeep",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 3,
+          "y": 22,
+          "wait": 25
+        },
+        {
+          "level": 0,
+          "x": 48,
+          "y": 22,
+          "wait": 25
+        }
+      ],
+      "crew": [
+        {},
+        {
+          "facing": 180
+        }
+      ]
+    }
+  ],
+  "alarms": [
+    {
+      "level": 0,
+      "x": 51,
+      "y": 38
+    }
+  ],
+  "reinforcements": {
+    "entry": {
+      "level": 0,
+      "x": 50.5,
+      "y": 19
+    },
+    "count": 4
+  },
+  "objectives": [
+    {
+      "kind": "escort",
+      "name": {
+        "fr": "Mener les cinq dans la cour",
+        "en": "Walk the five into the courtyard"
+      },
+      "group": 0,
+      "level": 0,
+      "shape": {
+        "x": 3,
+        "y": 30,
+        "width": 10,
+        "height": 7
+      }
+    },
+    {
+      "kind": "take",
+      "name": {
+        "fr": "Prendre le dossier d’interrogatoire",
+        "en": "Take the interrogation file"
+      },
+      "optional": true,
+      "item": "documents",
+      "at": {
+        "level": 0,
+        "x": 24.5,
+        "y": 14.5
+      }
+    }
+  ],
+  "extraction": {
+    "level": 0,
+    "shape": {
+      "x": 2.5,
+      "y": 33,
+      "width": 5,
+      "height": 4.5
+    }
+  },
+  "walkthrough": [
+    {
+      "who": "sapper",
+      "cut": [
+        9.5,
+        27
+      ]
+    },
+    {
+      "who": "infiltrator",
+      "knife": 0
+    },
+    {
+      "who": "infiltrator",
+      "hide": 0,
+      "at": [
+        22,
+        5
+      ]
+    },
+    {
+      "who": "infiltrator",
+      "knife": 2
+    },
+    {
+      "who": "infiltrator",
+      "hide": 2,
+      "at": [
+        32,
+        5
+      ]
+    },
+    {
+      "who": "spy",
+      "go": [
+        26,
+        27
+      ]
+    },
+    {
+      "who": "spy",
+      "take": 1
+    },
+    {
+      "who": "infiltrator",
+      "escort": 0
+    },
+    {
+      "who": "infiltrator",
+      "go": [
+        8,
+        34
+      ]
+    }
+  ]
+}

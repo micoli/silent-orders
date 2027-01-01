@@ -1,0 +1,242 @@
+{
+  "format": 1,
+  "id": "warsaw-arsenal",
+  "name": { "fr": "Sous l’arsenal", "en": "Under the arsenal" },
+  "era": "1943",
+  "ground": "concrete",
+  "light": "day",
+  "width": 52,
+  "height": 40,
+  "briefing": {
+    "fr": "Varsovie, mars 1943. Un fourgon s’est arrêté devant le vieil arsenal avec cinq des nôtres. L’un d’eux tient à peine debout. Approchez parmi les passants, coupez la grille de la cour, détachez-les et menez-les à l’intérieur. Méfiez-vous de la voiture qui regarde derrière elle.",
+    "en": "Warsaw, March 1943. A prison van has stopped before the old arsenal with five of ours aboard. One can barely stand. Come in with the passers-by, cut the courtyard fence, untie them and walk them inside. Watch the car: someone in it is looking back."
+  },
+  "context": {
+    "fr": "Carnet d’un éclaireur, quelques pages au crayon.\n\n« Posté à la vitrine du chapelier depuis quatre heures. Le tramway n’avance plus, le conducteur est descendu fumer. Personne ne lève les yeux vers l’arsenal.\n\nSi le fourgon passe, j’ôte ma casquette. Je l’ai déjà ôtée deux fois par erreur, à cause de la chaleur. Il ne fait pas chaud. »",
+    "en": "A scout’s notebook, a few pages in pencil.\n\n“At the hatter’s window since four. The tram has stopped for good, the driver has got down to smoke. Nobody looks up at the arsenal.\n\nIf the van comes, I take off my cap. I have taken it off twice by mistake already, because of the heat. It is not hot.”"
+  },
+  "references": [
+    {
+      "article": { "fr": "Opération Arsenal", "en": "Operation Arsenal" },
+      "note": {
+        "fr": "Le 26 mars 1943, des éclaireurs des Rangs gris ont libéré des prisonniers près de l’arsenal de Varsovie. La mission s’en inspire ; le plan, les gardes et les cinq prisonniers sont inventés.",
+        "en": "On 26 March 1943, scouts of the Grey Ranks freed prisoners near the Warsaw Arsenal. The mission draws on it; the layout, the guards and the five prisoners are invented."
+      }
+    },
+    {
+      "article": { "fr": "Jan Bytnar", "en": "Jan Bytnar" },
+      "note": { "fr": "L’éclaireur que ses camarades sont venus chercher ce jour-là.", "en": "The scout his friends came for that day." }
+    }
+  ],
+  "par": 600,
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 48, "y": 34 } },
+    { "specialist": "spy", "start": { "level": 0, "x": 48, "y": 36 } },
+    { "specialist": "sapper", "start": { "level": 0, "x": 46, "y": 34 } },
+    { "specialist": "marksman", "start": { "level": 0, "x": 46, "y": 36 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "name": "arsenal", "shape": { "x": 16, "y": 1, "width": 22, "height": 8 }, "floor": "wood" },
+        { "name": "hatter", "shape": { "x": 22, "y": 31, "width": 8, "height": 7 }, "floor": "tile" },
+        { "name": "café", "shape": { "x": 34, "y": 31, "width": 8, "height": 7 }, "floor": "wood" },
+        { "name": "flats", "shape": { "x": 2, "y": 2, "width": 9, "height": 7 }, "floor": "wood" }
+      ],
+      "surfaces": [{ "kind": "road", "shape": { "x": 0, "y": 13, "width": 52, "height": 11 } }],
+      "walls": [
+        { "from": [2, 27], "to": [8, 27] },
+        { "from": [11, 27], "to": [16, 27] },
+        { "from": [16, 27], "to": [16, 38] },
+        { "from": [16, 38], "to": [2, 38] },
+        { "from": [2, 38], "to": [2, 27] }
+      ],
+      "fences": [{ "from": [8, 27], "to": [11, 27] }],
+      "doors": [
+        { "from": [26, 9], "to": [28, 9] },
+        { "from": [25, 31], "to": [27, 31] },
+        { "from": [37, 31], "to": [39, 31] },
+        { "from": [11, 5], "to": [11, 6.5] }
+      ],
+      "furniture": [
+        { "model": "arsenal-front", "x": 20, "y": 9.6, "turn": 0 },
+        { "model": "arsenal-front", "x": 34, "y": 9.6, "turn": 0 },
+        { "model": "tram", "x": 13, "y": 16, "turn": 1 },
+        { "model": "prison-van", "x": 29, "y": 16, "turn": 1 },
+        { "model": "handcart", "x": 17, "y": 12, "turn": 1 },
+        { "model": "shop-sign-post", "x": 31, "y": 30, "turn": 0 },
+        { "model": "advert-column", "x": 20, "y": 12, "turn": 0 },
+        { "model": "advert-column", "x": 39, "y": 11, "turn": 0 },
+        { "model": "kiosk", "x": 43, "y": 11, "turn": 0 },
+        { "model": "planter", "x": 9, "y": 11, "turn": 0 },
+        { "model": "crate-stack", "x": 6, "y": 31, "turn": 0 },
+        { "model": "barrels", "x": 12, "y": 33, "turn": 0 },
+        { "model": "bench", "x": 17.35, "y": 1.4, "turn": 0 },
+        { "model": "display-case", "x": 20, "y": 1.55, "turn": 0 },
+        { "model": "plant", "x": 22.05, "y": 1.4, "turn": 0 },
+        { "model": "display-case", "x": 23.2, "y": 1.55, "turn": 0 },
+        { "model": "plant", "x": 24.4, "y": 1.4, "turn": 0 },
+        { "model": "bench", "x": 26.5, "y": 1.4, "turn": 0 },
+        { "model": "display-case", "x": 29.15, "y": 1.55, "turn": 0 },
+        { "model": "display-case", "x": 30.9, "y": 1.55, "turn": 0 },
+        { "model": "plant", "x": 32.05, "y": 1.4, "turn": 0 },
+        { "model": "display-case", "x": 34.65, "y": 1.55, "turn": 0 },
+        { "model": "plant", "x": 35.8, "y": 1.4, "turn": 0 },
+        { "model": "display-case", "x": 37.45, "y": 2.35, "turn": 1 },
+        { "model": "display-case", "x": 37.45, "y": 5.55, "turn": 1 },
+        { "model": "plant", "x": 37.6, "y": 6.7, "turn": 1 },
+        { "model": "plant", "x": 29.6, "y": 8.6, "turn": 2 },
+        { "model": "plant", "x": 16.4, "y": 3.75, "turn": 3 },
+        { "model": "statue", "x": 34.5, "y": 7, "turn": 3 },
+        { "model": "display-case", "x": 18.5, "y": 7, "turn": 0 },
+        { "model": "display-case", "x": 29, "y": 5.5, "turn": 1 },
+        { "model": "statue", "x": 24.5, "y": 4.5, "turn": 1 },
+        { "model": "statue", "x": 18.5, "y": 5, "turn": 2 },
+        { "model": "statue", "x": 32, "y": 7, "turn": 2 },
+        { "model": "display-case", "x": 24.5, "y": 6.5, "turn": 2 },
+        { "model": "plant", "x": 23.35, "y": 31.4, "turn": 0 },
+        { "model": "counter", "x": 29.45, "y": 32.7, "turn": 1 },
+        { "model": "display-case", "x": 29.45, "y": 35.05, "turn": 1 },
+        { "model": "plant", "x": 29.6, "y": 37.1, "turn": 1 },
+        { "model": "plant", "x": 22.9, "y": 37.6, "turn": 2 },
+        { "model": "plant", "x": 24.4, "y": 37.6, "turn": 2 },
+        { "model": "counter", "x": 27.05, "y": 37.45, "turn": 2 },
+        { "model": "shelf", "x": 22.35, "y": 34.85, "turn": 3 },
+        { "model": "display-case", "x": 25.5, "y": 35, "turn": 1 },
+        { "model": "display-case", "x": 26.5, "y": 32.5, "turn": 0 },
+        { "model": "barrels", "x": 34.9, "y": 31.45, "turn": 0 },
+        { "model": "plant", "x": 41.6, "y": 32, "turn": 1 },
+        { "model": "barrels", "x": 35.35, "y": 37.55, "turn": 2 },
+        { "model": "shelf", "x": 37, "y": 37.65, "turn": 2 },
+        { "model": "plant", "x": 38.35, "y": 37.6, "turn": 2 },
+        { "model": "plant", "x": 34.4, "y": 33.1, "turn": 3 },
+        { "model": "shelf", "x": 34.35, "y": 34.45, "turn": 3 },
+        { "model": "big-table", "x": 38.5, "y": 33.5, "turn": 1 },
+        { "model": "sofa", "x": 7.3, "y": 2.55, "turn": 0 },
+        { "model": "armchair", "x": 9.8, "y": 2.55, "turn": 0 },
+        { "model": "plant", "x": 3.3, "y": 8.6, "turn": 2 },
+        { "model": "armchair", "x": 4.95, "y": 8.45, "turn": 2 },
+        { "model": "shelf", "x": 8.7, "y": 8.65, "turn": 2 },
+        { "model": "cabinet", "x": 2.4, "y": 3, "turn": 3 },
+        { "model": "cabinet", "x": 2.4, "y": 4.9, "turn": 3 },
+        { "model": "big-table", "x": 7.5, "y": 5.5, "turn": 0 },
+        { "model": "bench", "x": 17.5, "y": 33, "turn": 3 },
+        { "model": "bench", "x": 44, "y": 30.5, "turn": 2 },
+        { "model": "bench", "x": 45.5, "y": 3.5, "turn": 3 },
+        { "model": "dustbin", "x": 44, "y": 6.5, "turn": 2 },
+        { "model": "dustbin", "x": 48, "y": 30, "turn": 0 },
+        { "model": "dustbin", "x": 10, "y": 29, "turn": 0 },
+        { "model": "dustbin", "x": 31.5, "y": 12.5, "turn": 2 },
+        { "model": "dustbin", "x": 33, "y": 26.5, "turn": 0 },
+        { "model": "planter", "x": 13, "y": 30, "turn": 0 },
+        { "model": "planter", "x": 51, "y": 28.5, "turn": 3 },
+        { "model": "planter", "x": 29, "y": 10.5, "turn": 0 },
+        { "model": "crate-stack", "x": 43.5, "y": 27, "turn": 1 },
+        { "model": "crate-stack", "x": 43.5, "y": 1.5, "turn": 1 },
+        { "model": "crate-stack", "x": 3.5, "y": 29, "turn": 1 }
+      ]
+    }
+  ],
+  "guards": [
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 25, "y": 17, "wait": 0, "facing": 0 }], "followers": 0 },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 27, "y": 19.5, "wait": 6, "facing": 90 }, { "level": 0, "x": 36, "y": 19.5, "wait": 8, "facing": 0 }],
+      "followers": 0
+    },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 34, "y": 13, "wait": 0, "facing": 270 }], "followers": 0 },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 47, "y": 28, "wait": 10, "facing": 0 }, { "level": 0, "x": 49, "y": 16, "wait": 8 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 36, "y": 11, "wait": 5 }, { "level": 0, "x": 48, "y": 14, "wait": 5 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 10.5, "y": 11, "wait": 8 }, { "level": 0, "x": 3, "y": 11, "wait": 8 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 48, "y": 14, "wait": 5, "facing": 0 }, { "level": 0, "x": 50, "y": 6, "wait": 5, "facing": 0 }],
+      "followers": 0
+    },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 4, "y": 18, "wait": 0, "facing": 180 }], "followers": 0 },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 4, "y": 6, "wait": 6 }, { "level": 0, "x": 4, "y": 11, "wait": 6 }],
+      "followers": 0
+    },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 48, "y": 4, "wait": 0, "facing": 180 }], "followers": 0 },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 42, "y": 3, "wait": 6 }, { "level": 0, "x": 49, "y": 8, "wait": 6 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 13, "y": 3, "wait": 6 }, { "level": 0, "x": 13, "y": 6, "wait": 6 }],
+      "followers": 0
+    }
+  ],
+  "vehicles": [
+    {
+      "model": "jeep",
+      "patrol": [{ "level": 0, "x": 3, "y": 22, "wait": 25 }, { "level": 0, "x": 48, "y": 22, "wait": 25 }],
+      "crew": [{ "kind": "patroller", "facing": 0 }, { "kind": "patroller", "facing": 180 }]
+    }
+  ],
+  "alarms": [{ "level": 0, "x": 51, "y": 38 }],
+  "wards": [
+    {
+      "name": { "fr": "Résistants", "en": "Resistance members" },
+      "look": "resistant",
+      "voice": "man",
+      "tied": true,
+      "members": [
+        { "level": 0, "x": 27.5, "y": 18 },
+        { "level": 0, "x": 28.5, "y": 18 },
+        { "level": 0, "x": 29.5, "y": 18 },
+        { "level": 0, "x": 30.5, "y": 18 },
+        { "level": 0, "x": 31.5, "y": 18 }
+      ]
+    }
+  ],
+  "crowds": [
+    {
+      "route": [
+        { "level": 0, "x": 5, "y": 25, "wait": 3 },
+        { "level": 0, "x": 45, "y": 25, "wait": 3 },
+        { "level": 0, "x": 45, "y": 29, "wait": 0 },
+        { "level": 0, "x": 19, "y": 29, "wait": 3 },
+        { "level": 0, "x": 19, "y": 25, "wait": 0 }
+      ],
+      "members": 10,
+      "gap": 1.2
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "escort",
+      "name": { "fr": "Mener les cinq dans la cour", "en": "Walk the five into the courtyard" },
+      "optional": false,
+      "group": 0,
+      "level": 0,
+      "shape": { "x": 3, "y": 30, "width": 10, "height": 7 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre le dossier d’interrogatoire", "en": "Take the interrogation file" },
+      "optional": true,
+      "item": "documents",
+      "at": { "level": 0, "x": 24.5, "y": 14.5 }
+    },
+    { "kind": "quiet", "name": { "fr": "Aucune alarme", "en": "No alarm" }, "optional": true }
+  ],
+  "reinforcements": { "entry": { "level": 0, "x": 50.5, "y": 19 }, "count": 4 },
+  "extraction": { "level": 0, "shape": { "x": 2.5, "y": 33, "width": 5, "height": 4.5 } }
+}

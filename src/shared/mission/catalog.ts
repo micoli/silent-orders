@@ -174,6 +174,9 @@ const ROWS: Record<Model['group'], Record<string, Row>> = {
     'crossing-barrier': [4, 0.3, 0],
   },
   city: {
+    'arsenal-front': [6, 0.8, 3],
+    handcart: [1, 2, 0.9],
+    'shop-sign-post': [0.3, 0.3, 0],
     'phone-booth': [1, 1, 2.2],
     'bus-shelter': [3.6, 1.3, 0],
     'traffic-light': [0.3, 0.3, 0],
@@ -233,6 +236,9 @@ const ROWS: Record<Model['group'], Record<string, Row>> = {
 
 // What the editor says of a model, for those whose name alone says little.
 export const MODEL_NAMES: Partial<Record<string, { fr: string; en: string }>> = {
+  'arsenal-front': { fr: 'Façade de l’arsenal', en: 'Arsenal front' },
+  handcart: { fr: 'Charrette à bras', en: 'Handcart' },
+  'shop-sign-post': { fr: 'Enseigne sur pied', en: 'Shop sign post' },
   dome: { fr: 'Dôme', en: 'Dome' },
   shuttle: { fr: 'Navette', en: 'Shuttle' },
   greenhouse: { fr: 'Serre', en: 'Greenhouse' },
