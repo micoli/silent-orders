@@ -15,7 +15,7 @@ const TILE = 4
 // The barriers of a level which hide something, by the squares a ray spans: ax, ay, bx, by and top of each, laid flat.
 const sorted = new WeakMap<Barrier[], Map<number, Float64Array>>()
 
-const hidingIn = (barriers: Barrier[], left: number, right: number, near: number, far: number): Float64Array => {
+export const hidingIn = (barriers: Barrier[], left: number, right: number, near: number, far: number): Float64Array => {
   const west = Math.floor(left / TILE)
   const east = Math.floor(right / TILE)
   const north = Math.floor(near / TILE)

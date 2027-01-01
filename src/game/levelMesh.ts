@@ -1,4 +1,5 @@
 import * as THREE from 'three'
+import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import { distance, type Point, withoutConvex } from '../shared/geometry/polygon'
 import { distanceToSegment, lerp, type Segment, withoutOpenings } from '../shared/geometry/segment'
 import { LEVEL_HEIGHT, type Level, type Link, type Mission, pointsOf, STAIRS_HALF, WALL_HALF } from '../shared/mission/compile'
@@ -113,6 +114,31 @@ const boxAlong = ({ a, b }: Segment, height: number, half: number, look: number 
   mesh.castShadow = true
   mesh.receiveShadow = true
   return mesh
+}
+
+interface Wall {
+  top: number
+  mesh: THREE.Object3D
+}
+
+// One draw call for all the plain walls that share a height and a colour, still stretched as one wall is.
+const joined = (walls: Wall[]): Wall[] => {
+  const isPlain = (mesh: THREE.Object3D): mesh is THREE.Mesh<THREE.BufferGeometry, THREE.MeshLambertMaterial> =>
+    mesh instanceof THREE.Mesh && !mesh.children.length
+  const alike = Map.groupBy(walls, ({ top, mesh }) => (isPlain(mesh) ? `${top} ${mesh.material.color.getHex()}` : mesh))
+  return [...alike.values()].flatMap((group) => {
+    const meshes = group.map(({ mesh }) => mesh).filter(isPlain)
+    if (meshes.length < 2) return group
+    const placed = meshes.map(({ geometry, position, rotation }) => geometry.rotateY(rotation.y).translate(position.x, 0, position.z))
+    const mesh = new THREE.Mesh(mergeGeometries(placed)!, meshes[0]!.material)
+    for (const geometry of placed) geometry.dispose()
+    for (const { material } of meshes.slice(1)) material.dispose()
+    mesh.scale.y = group[0]!.top
+    mesh.position.y = group[0]!.top / 2
+    mesh.castShadow = true
+    mesh.receiveShadow = true
+    return [{ top: group[0]!.top, mesh }]
+  })
 }
 
 // A dashed line on the ground around a zone.
@@ -284,7 +310,7 @@ const openablesOf = (mission: Mission, level: Level, onLoad: () => void) => {
   const cold = breachedRooms(mission, level.index)
   const panels = panelsOf(mission, level, onLoad)
   const openings = [...mission.panels.filter((panel) => panel.level === level.index).map(({ opening }) => opening), ...airlockOpenings(mission, level)] // biome-ignore format: a list
-  const walls: { top: number; mesh: THREE.Object3D }[] = barriers
+  const raised: Wall[] = barriers
     .filter(({ kind }) => kind === 'wall')
     .flatMap((wall) => (openings.length ? withoutOpenings(wall, openings).map((segment) => ({ ...wall, ...segment })) : [wall]))
     .map((wall) => {
@@ -303,8 +329,9 @@ const openablesOf = (mission: Mission, level: Level, onLoad: () => void) => {
     })
   for (const { top, mesh } of panels) {
     if (top === null) group.add(mesh)
-    else walls.push({ top, mesh })
+    else raised.push({ top, mesh })
   }
+  const walls = joined(raised)
   for (const door of doorsOf(mission, level)) group.add(door)
   for (const barrier of barriers) if (barrier.kind === 'fence') group.add(fenceAlong(barrier))
   for (const { mesh } of walls) group.add(mesh)
