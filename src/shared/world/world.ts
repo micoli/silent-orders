@@ -1,6 +1,7 @@
 import { distance, insidePolygon } from '../geometry/polygon'
 import {
   airlocksOf,
+  blownOf,
   type Cut,
   carries,
   compartmentAt,
@@ -10,6 +11,7 @@ import {
   needsSuit,
   pointsOf,
   withAirlocks,
+  withBlown,
   withBreach,
   withCut,
   withUnlocked,
@@ -255,7 +257,7 @@ export class World {
   private footstep!: number
 
   constructor(
-    // Replaced when a fence is cut, a door unlocked, an airlock locked or a panel blown.
+    // Replaced when a fence is cut, a door unlocked, an airlock locked, a panel or a wall blown.
     public mission: Mission,
     seed = 1,
     saved?: WorldState,
@@ -267,7 +269,7 @@ export class World {
     this.look()
   }
 
-  // `mission` as compiled, without the fences cut, the doors unlocked, the airlocks locked and the panels blown since.
+  // `mission` as compiled, without the fences cut, the doors unlocked, the airlocks locked, the panels and the walls blown since.
   static restore(mission: Mission, saved: WorldState): World {
     return new World(mission, 0, structuredClone(saved))
   }
@@ -319,7 +321,8 @@ export class World {
   }
 
   private rebuild(): void {
-    const opened = this.breaches.reduce(withBreach, this.unlocked.reduce(withUnlocked, this.cuts.reduce(withCut, this.original)))
+    const unlocked = this.unlocked.reduce(withUnlocked, this.cuts.reduce(withCut, this.original))
+    const opened = blownOf(this.original, this.done).reduce(withBlown, this.breaches.reduce(withBreach, unlocked))
     const locked = this.lockedAirlocks.length ? withAirlocks(opened, this.lockedAirlocks) : opened
     const extraction = movedExtraction(this.original, this.events)
     this.mission = extraction ? { ...locked, extraction } : locked
@@ -328,7 +331,14 @@ export class World {
   // Tells apart two states of the map.
   private get openings(): string {
     const fired = this.events?.map((event) => event.fired) ?? []
-    return JSON.stringify([this.cuts ?? [], this.unlocked ?? [], this.breaches ?? [], this.lockedAirlocks ?? [], fired])
+    return JSON.stringify([
+      this.cuts ?? [],
+      this.unlocked ?? [],
+      this.breaches ?? [],
+      this.lockedAirlocks ?? [],
+      fired,
+      blownOf(this.original, this.done ?? []),
+    ])
   }
 
   save(): WorldState {
@@ -912,6 +922,7 @@ export class World {
         continue
       }
       this.done[charge.objective!] = true
+      this.mission = withBlown(this.mission, charge.objective!)
       this.explode(charge, CHARGE, false)
     }
     this.charges = this.charges.filter(({ left }) => left > 0)

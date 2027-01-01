@@ -122,6 +122,8 @@ const objective = z.discriminatedUnion('kind', [
     item: z.string().min(1).optional(),
     // Its charge waits for the order to fire, which only counts with a convoy within reach of the blast.
     detonator: z.boolean().optional(),
+    // The stretch of wall the target stands on, which goes with it.
+    opens: z.strictObject({ from: pair, to: pair }).optional(),
   }),
   z.strictObject({ kind: z.literal('reach'), ...goal, level: z.number().int().min(0), shape }),
   // Met once enough of a group stands in the zone, all of them unless `minimum` says otherwise.

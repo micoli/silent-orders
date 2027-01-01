@@ -1,4 +1,5 @@
 import { ITEMS } from '../shared/mission/catalog'
+import { wallUnder } from '../shared/mission/compile'
 import type { ObjectiveJson } from '../shared/mission/schema'
 import { CheckBox } from './CheckBox'
 import { Choice } from './Choice'
@@ -29,6 +30,13 @@ export const ObjectiveFields = ({ objective, onChange, onRemove }: Props) => {
           label="On a detonator"
           checked={objective.detonator ?? false}
           onChange={(detonator) => onChange({ ...objective, detonator: detonator || undefined })}
+        />
+      )}
+      {kind === 'destroy' && (
+        <CheckBox
+          label="Opens the wall it stands on"
+          checked={!!objective.opens}
+          onChange={(opens) => onChange({ ...objective, opens: opens ? wallUnder(objective.target) : undefined })}
         />
       )}
       {kind === 'escort' && (

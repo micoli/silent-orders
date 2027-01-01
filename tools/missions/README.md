@@ -83,6 +83,7 @@ In `briefing` and `context`, `[Whispering, afraid.]` tells the voice how to read
 - A camera drawn on a wall hangs from the side it looks at. `sweep` is how many degrees it turns in all, 0 for a fixed one. None in 1943.
 - A drone flies straight over walls and fences, and sees nothing under a roof. Only in the 2020s and 2350.
 - A vehicle with `"convoy": true` is absent until a `convoy` event brings it in. It needs no `crew`, drives to its last stop and stays there. Give a `destroy` objective `"detonator": true` for a charge which waits for the order: fired by `{ "who": "sapper", "detonate": 1 }` once a convoy is within 3 cells of a charge, or the mission is lost. A variant sets both with `detonators`, the objectives of the original, and `vehicles`.
+- A `destroy` objective with `"opens": { "from": [16, 9], "to": [16, 12] }` takes that stretch of wall with its target, which stands on it, such as a `cracked-wall`. Both people and sight go through it afterwards.
 - `stun`, `knife`, `uniform`, `hide`, `snipe`, `railgun` and `drown` count the guards first, then the crews, the cameras and the drones. The simulated player avoids machines, and shoots one only for a `snipe`.
 
 ### Marksman, technician and diver

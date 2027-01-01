@@ -19,6 +19,7 @@ import {
   pointsOf,
   segmentOf,
   WALL_HALF,
+  withBlown,
 } from './compile'
 import {
   type LevelJson,
@@ -77,6 +78,19 @@ const problemsOfTargets = (json: MissionJson): string[] =>
     return json.team.some(({ specialist }) => specialist === 'sapper') || objective.optional
       ? []
       : ['Only a sapper can destroy a target, and there is none']
+  })
+
+const problemsOfBlownWalls = (json: MissionJson): string[] =>
+  json.objectives.flatMap((objective, i) => {
+    if (objective.kind !== 'destroy' || !objective.opens || !CATALOG.has(objective.target.model)) return []
+    const { target } = objective
+    const name = `The wall opened by objective ${i + 1}`
+    const opening = segmentOf(objective.opens)
+    if (distance(opening.a, opening.b) < MIN_DOOR) return [`${name} is narrower than a cell`]
+    const { rooms, walls } = json.levels[target.level]!
+    if (!runsAlong([...rooms.flatMap(({ shape }) => edgesOf(pointsOf(shape))), ...walls.map(segmentOf)], opening))
+      return [`${name} runs along no wall`]
+    return insidePolygon(footprintOf(target), lerp(opening.a, opening.b, 0.5)) ? [] : [`${name} is not under its target`]
   })
 
 const problemsOfWards = ({ wards = [], objectives, airless, links }: MissionJson): string[] => {
@@ -149,6 +163,17 @@ const problemsOfPanelReach = (json: MissionJson, mission: Mission, someone: (spo
       .map((node) => ({ level, x: (node % mission.columns) / 2, y: Math.floor(node / mission.columns) / 2 }))
       .some((spot) => distanceToSegment(opening, spot) <= ARM_REACH && someone(spot, 'sapper'))
     return isReached ? [] : [`Nobody can reach panel ${i + 1}`]
+  })
+}
+
+// A charge cannot be laid from behind the wall it opens.
+const problemsOfLaying = (json: MissionJson, mission: Mission): string[] => {
+  const sapper = json.team.find(({ specialist }) => specialist === 'sapper')
+  return json.objectives.flatMap((objective, i) => {
+    if (!sapper || objective.kind !== 'destroy' || !objective.opens) return []
+    const others = json.objectives.reduce((opened, _, k) => (k === i ? opened : withBlown(opened, k)), mission)
+    const isReached = spotsAround(others, objective).some((spot) => findPath(others, sapper.start, spot).length > 0)
+    return isReached ? [] : [`Nobody can reach objective ${i + 1} before its wall is open`]
   })
 }
 
@@ -455,6 +480,8 @@ export const missionProblems = (json: MissionJson): string[] => {
     ...eventProblems(json),
   ]
   if (plan.length) return plan
+  const walls = problemsOfBlownWalls(json)
+  if (walls.length) return walls
   // A sapper opens every fence to the team and a technician every lock; the guards still go around.
   const has = (kind: SpecialistKind) => json.team.some(({ specialist }) => specialist === kind)
   const unlocked = has('technician') ? withLevels(json, (level) => ({ ...level, doors: level.doors.map(({ from, to }) => ({ from, to })) })) : json // biome-ignore format: a choice
@@ -462,9 +489,14 @@ export const missionProblems = (json: MissionJson): string[] => {
     ? withLevels(unlocked, (level) => ({ ...level, fences: [], doors: level.doors.filter((door) => !isInFence(level, door)) }))
     : unlocked
   const mission = compile(json)
+  const cleared = compile(opened)
   return [
     ...problemsOfAir(json, mission),
-    ...problemsOfReach(json, compile(opened)),
+    ...problemsOfReach(
+      json,
+      json.objectives.reduce((blown, _, i) => withBlown(blown, i), cleared),
+    ),
+    ...problemsOfLaying(json, cleared),
     ...problemsOfGuards(json, mission),
     ...problemsOfWatch(json, mission),
     ...problemsOfCrowds(json, mission),

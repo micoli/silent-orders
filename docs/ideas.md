@@ -19,7 +19,7 @@ Status: **built**, **partly**, **open** (proposed, not built), **excluded** (out
 | `transmit` objective | A ward stays 40 s on a spot, moving stops it | The pianist (optional) | small to medium |
 | `deadline` effect | Countdown on screen, required objective failed | Before dawn | medium |
 | `breach` effect | A named compartment opens to the vacuum; the wards must keep a way in air | Decompression | medium |
-| Wall breach | A `destroy` objective gains an optional `opens`, a segment of wall which opens for paths and sight when its charge goes off | The breach at Amiens | medium to large |
+| Wall breach (built) | A `destroy` objective has an optional `opens`, a segment of wall which opens for paths and sight when its charge goes off | The breach at Amiens | medium to large |
 | `convoy` effect and detonator (built) | A vehicle enters on cue; a charge fired on order, not after its 20 s fuse | The midnight bridge | large |
 
 Each keeps recorded games identical, with defaults for older saves, and needs the editor, the simulated player and `missions:variant` to know it.
@@ -98,7 +98,7 @@ A charge destroys only the target of a `destroy` objective. A vehicle cannot be 
 | **Hostage rescues** | | | | | | |
 | The van in Lyon | `lyon-van` | 1943 | 3 | 9 | looks | built |
 | The twentieth convoy | `twentieth-convoy` | 1943 | 4 | 16 | looks | built |
-| The breach at Amiens | `amiens-breach` | 1943 | 4 | 20 | looks, wall breach | open |
+| The breach at Amiens | `amiens-breach` | 1943 | 4 | 18 + 2 | wall breach | built |
 | Under the arsenal | `warsaw-arsenal` | 1943 | 4 | 14 | looks | built |
 | The camp past the paddies | `rice-field-camp` | 1943 | 5 | 22 | looks | open |
 | The ambassador's guests | `ambassador-guests` | Cold War | 3 | 15 | looks, items | open |
@@ -226,7 +226,8 @@ Belgium, April 1943. A red lamp stops a deportation train; open three wagons and
 - **Guards.** 8 in the mess, 2 per wing, 2 at the gate, 2 in the yard, 4 on the road, a half-track. 2 alarms, 5 reinforcements.
 - **Objectives.** Blow the wall, bring both wings to the trucks; optional: the register.
 - **Team and way.** Sapper, technician, marksman, infiltrator. Open the wings silently first, blow the wall last: the blast wakes everything.
-- **Engine.** Wall breach. Without it, a wire fence cut by the sapper.
+- **Engine.** Wall breach.
+- **As built.** The marksman shoots the sentry of a tower, the technician opens a side door and both wings, the sapper cuts a fence and blows the wall from inside. The wings meet the mess in a cross, and the register lies in the registry, off the way of the won game. The blast is heard within 20 cells: the road and the yards, not the mess. Locked doors keep their usual drawing, without a `cell-door`. Evolved version: entering the west wing reveals a list to take in the guardroom; the blast brings 4 reinforcements to the gate and locks the side door again; the second wing safe, 2 more come to the road and the exit moves north. Simulated player: original 4 of 4 steady games and 3 of 6 sloppy ones, evolved 2 of 4 and 3 of 6; the removal proof holds. The evolved game is only 1.1 times as long as the original.
 - **History.** *Operation Jericho* / *Opération Jéricho*: the RAF bombed this prison to open it, and many prisoners died. Context: a page of a warder's order book.
 
 ### Under the arsenal
@@ -304,7 +305,7 @@ A ward look is a person model with the joints of `captive`, shared by a whole gr
 
 | Mission | Looks and items | Furniture and vehicles |
 |---|---|---|
-| Amiens | | `cracked-wall` 3×0.6, 2.6; `wall-rubble` 3×1.4, 0.6; `cell-door` (on a door); `prison-gate` 4×0.6, 0; `mess-table` 2.7×1, 0.8 |
+| Amiens | | `cracked-wall` 3×0.6, 2.6; `wall-rubble` 3×1.4, 0.6; `prison-gate` 4×0.6, 0; `mess-table` 2.7×1, 0.8 |
 | Arsenal | | `arsenal-front` 6×0.8, 3; `tram-1940` 2.3×8, 2.5 (or `tram`); `handcart` 1×2, 0.9; `shop-sign-post` 0.3×0.3, 0 |
 | Paddies | `prisoner-of-war` | `watchtower` 2.2×2.2, 2.6; `bamboo-barrack` 4×3, 2.8; `ox-cart` 1.6×3.4, 1.0; `buffalo` 1×2.2, 1.1; `dike` 3×1, 0.6 |
 | Ambassador | `diplomat`, items `passports`, `stamp` | `canada-flag` 0.4×0.4, 0; `embassy-car-cold-war` 1.8×3.9, 1.3; `diplomatic-bag` 1×0.5, 0.4; `courtyard-pool` 3×2, 0; `scrabble-table` 1.8×1.8, 0.7 |
@@ -322,4 +323,4 @@ A ward look is a person model with the joints of `captive`, shared by a whole gr
 1. **No engine work**: the burnt man first, as the test of zone and time triggers; then the ambassador's guests, under the arsenal, the pianist.
 2. **Long files, the hardest to prove**: the mining town, the tunnel, the camp past the paddies.
 3. **Events in an original**: the empty camp.
-4. **New engine work**: before dawn (built), decompression, the breach at Amiens, the midnight bridge.
+4. **New engine work**: before dawn, the midnight bridge and the breach at Amiens (built), decompression.

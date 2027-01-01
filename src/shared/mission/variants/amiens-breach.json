@@ -1,0 +1,141 @@
+{
+  "base": "amiens-breach",
+  "briefing": {
+    "fr": "Amiens, février 1944, midi, sous la neige. Ouvrez les deux ailes sans bruit, faites sauter le mur nord-ouest et menez les neuf prisonniers aux camions. La route est mieux gardée qu’on ne le croyait. Restez à l’écoute.",
+    "en": "Amiens, February 1944, noon, in the snow. Open both wings quietly, blow the north-west wall and walk the nine prisoners to the trucks. The road is better watched than we thought. Stay by the radio."
+  },
+  "par": 900,
+  "guards": [
+    {
+      "kind": "sentry",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 28.3,
+          "y": 12.5,
+          "wait": 0,
+          "facing": 90
+        }
+      ]
+    },
+    {
+      "kind": "sentry",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 4.5,
+          "y": 3.5,
+          "wait": 0,
+          "facing": 90
+        }
+      ]
+    }
+  ],
+  "reinforcements": {
+    "entry": {
+      "level": 0,
+      "x": 58.5,
+      "y": 22
+    },
+    "count": 2
+  },
+  "objectives": [
+    {
+      "kind": "take",
+      "name": {
+        "fr": "Prendre la liste des fusillés au poste de garde",
+        "en": "Take the execution list in the guardroom"
+      },
+      "item": "documents",
+      "at": {
+        "level": 0,
+        "x": 34.9,
+        "y": 14.2
+      },
+      "hidden": true
+    }
+  ],
+  "events": [
+    {
+      "trigger": {
+        "kind": "zone",
+        "level": 0,
+        "shape": {
+          "x": 16,
+          "y": 22,
+          "width": 14,
+          "height": 4.5
+        }
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Un détenu parle d’une liste : ceux qui seront fusillés demain. Elle est au poste de garde de l’aile nord. Prenez-la.",
+        "en": "A prisoner speaks of a list: those to be shot tomorrow. It is in the guardroom of the north wing. Take it."
+      },
+      "effects": [
+        {
+          "kind": "objective",
+          "objective": 5
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 0
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Des renforts entrent par la grande porte et la poterne est refermée : il ne reste que la brèche.",
+        "en": "More men are coming in by the main gate and the side door is locked again: the breach is the only way."
+      },
+      "effects": [
+        {
+          "kind": "reinforcements",
+          "count": 4,
+          "focus": {
+            "level": 0,
+            "x": 47,
+            "y": 30
+          }
+        },
+        {
+          "kind": "rearm",
+          "lock": 0
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 2
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Les camions sont repérés. Laissez-les partir et quittez la route à pied, par le nord.",
+        "en": "The trucks have been spotted. Let them go and leave the road on foot, by the north."
+      },
+      "effects": [
+        {
+          "kind": "reinforcements",
+          "count": 2,
+          "focus": {
+            "level": 0,
+            "x": 14.5,
+            "y": 24
+          }
+        },
+        {
+          "kind": "extraction",
+          "level": 0,
+          "shape": {
+            "x": 0.5,
+            "y": 0.5,
+            "width": 7,
+            "height": 4
+          }
+        }
+      ]
+    }
+  ]
+}

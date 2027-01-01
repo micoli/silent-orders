@@ -26,7 +26,7 @@ const thingsOf = (world: World): Thing[] => [
     const { level, x, y, turn, model } = objective.target
     const target = {
       key: `target-${i}-${done[i]}`,
-      model: done[i] ? 'rubble' : inEra(model, mission.era),
+      model: done[i] ? (objective.opens ? 'wall-rubble' : 'rubble') : inEra(model, mission.era),
       x,
       y,
       z: level * LEVEL_HEIGHT,

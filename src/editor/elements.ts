@@ -109,7 +109,13 @@ const mapSpot = <T extends Spot>(spot: T, map: (point: Pair, part: number) => Pa
 
 const mapObjective = (objective: ObjectiveJson, map: (point: Pair, part: number) => Pair): ObjectiveJson => {
   if (objective.kind === 'take') return { ...objective, at: mapSpot(objective.at, map, 0) }
-  if (objective.kind === 'destroy') return { ...objective, target: mapSpot(objective.target, map, 0) }
+  if (objective.kind === 'destroy') {
+    const target = mapSpot(objective.target, map, 0)
+    if (!objective.opens) return { ...objective, target }
+    const [dx, dy] = [target.x - objective.target.x, target.y - objective.target.y]
+    const moved = ([x, y]: Pair): Pair => [x + dx, y + dy]
+    return { ...objective, target, opens: { from: moved(objective.opens.from), to: moved(objective.opens.to) } }
+  }
   return objective.kind === 'reach' || objective.kind === 'escort' ? { ...objective, shape: mapShape(objective.shape, map) } : objective
 }
 

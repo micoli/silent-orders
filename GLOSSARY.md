@@ -53,6 +53,10 @@ A vehicle which is absent until an event brings it in, drives to where it stops 
 What a charge waits for on some targets: the sapper fires it on order, from anywhere. Fired with no convoy within reach, it loses the mission.
 _Avoid_: Remote, trigger
 
+**Wall breach**:
+The stretch of wall that goes with the target of a charge, and lets people and sight through for the rest of the mission.
+_Avoid_: Breach alone, which is that of a hull
+
 **Crew**:
 The guards of a vehicle, the driver first.
 

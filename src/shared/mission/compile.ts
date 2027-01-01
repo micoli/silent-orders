@@ -360,6 +360,39 @@ const withOpening = (mission: Mission, level: number, barriers: Barrier[], openi
   return { ...mission, levels }
 }
 
+const isSamePolygon = (a: Point[], b: Point[]) => a.length === b.length && a.every((point, i) => distance(point, b[i]!) < 1e-6)
+
+// The map once the charge of an objective has blown its target and the wall it stood on.
+export const withBlown = (mission: Mission, objective: number): Mission => {
+  const blown = mission.objectives[objective]
+  if (blown?.kind !== 'destroy' || !blown.opens) return mission
+  const { level } = blown.target
+  const opening = segmentOf(blown.opens)
+  const footprint = footprintOf(blown.target)
+  const sides = edgesOf(footprint)
+  const isOfTarget = ({ kind, a, b }: Barrier) =>
+    kind === 'furniture' && sides.some((side) => distance(side.a, a) < 1e-6 && distance(side.b, b) < 1e-6)
+  const barriers = mission.levels[level]!.barriers.filter((barrier) => !isOfTarget(barrier)).flatMap((barrier) =>
+    barrier.kind === 'wall' ? withoutOpenings(barrier, [opening]).map((segment) => ({ ...barrier, ...segment })) : [barrier],
+  )
+  const levels = mission.levels.map((each) =>
+    each.index === level ? { ...each, taken: each.taken.filter((points) => !isSamePolygon(points, footprint)) } : each,
+  )
+  return withOpening({ ...mission, levels }, level, barriers, opening)
+}
+
+// The objectives done whose charge opened a wall.
+export const blownOf = ({ objectives }: Pick<Mission, 'objectives'>, done: boolean[]): number[] =>
+  objectives.flatMap((each, i) => (each.kind === 'destroy' && each.opens && done[i] ? [i] : []))
+
+// The stretch of wall under a target, from end to end of its longer side.
+export const wallUnder = (target: FurnitureJson): { from: [number, number]; to: [number, number] } => {
+  const [a, b, c, d] = footprintOf(target) as [Point, Point, Point, Point]
+  const isWide = distance(a, b) >= distance(b, c)
+  const [from, to] = isWide ? [lerp(a, d, 0.5), lerp(b, c, 0.5)] : [lerp(a, b, 0.5), lerp(d, c, 0.5)]
+  return { from: [from.x, from.y], to: [to.x, to.y] }
+}
+
 export const withBreach = (mission: Mission, panel: number): Mission => {
   const { level, opening, compartment } = mission.panels[panel]!
   const barriers = mission.levels[level]!.barriers.flatMap((barrier) =>

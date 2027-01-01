@@ -1,7 +1,7 @@
 import { angleGap, radians } from '../shared/geometry/angle'
 import { distance, insidePolygon } from '../shared/geometry/polygon'
 import { lerp } from '../shared/geometry/segment'
-import { carries, isInVacuum, LEVEL_HEIGHT, type Link, type Mission, NODE_STEP } from '../shared/mission/compile'
+import { blownOf, carries, isInVacuum, LEVEL_HEIGHT, type Link, type Mission, NODE_STEP } from '../shared/mission/compile'
 import type { Spot } from '../shared/mission/schema'
 import { canSee } from '../shared/space/sight'
 import { heightOf, inAirlock } from '../shared/world/body'
@@ -84,8 +84,8 @@ const airlockKey = ({ from, to }: Link): string =>
     .sort()
     .join()
 
-const openingsOf = ({ breaches, lockedAirlocks, events, guards }: World): string =>
-  `${breaches.join()}/${lockedAirlocks.join()}/${events.map(({ fired }) => fired).join()}/${guards.length}`
+const openingsOf = ({ mission, done, breaches, lockedAirlocks, events, guards }: World): string =>
+  `${breaches.join()}/${lockedAirlocks.join()}/${events.map(({ fired }) => fired).join()}/${guards.length}/${blownOf(mission, done).join()}`
 // A click lands beside a spot, where a corner may no longer hide anyone.
 const AROUND = [[0, 0], [-0.25, -0.25], [0.25, -0.25], [-0.25, 0.25], [0.25, 0.25]] // biome-ignore format: offsets
 
@@ -128,7 +128,11 @@ export class Forecast {
     for (const event of copy.events) if (!event.fired) Object.assign(event, { warned: Number.MAX_VALUE })
     // A cut fence hid nothing, a door did.
     const isChanged =
-      world.unlocked.length || world.breaches.length || world.lockedAirlocks.length || world.events.some(({ fired }) => fired)
+      world.unlocked.length ||
+      world.breaches.length ||
+      world.lockedAirlocks.length ||
+      world.events.some(({ fired }) => fired) ||
+      blownOf(world.mission, world.done).length
     this.mission = isChanged ? world.mission : original
     this.unlocked = world.unlocked.length
     this.openings = openingsOf(world)

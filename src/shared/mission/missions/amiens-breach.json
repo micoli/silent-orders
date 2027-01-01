@@ -1,0 +1,298 @@
+{
+  "format": 1,
+  "id": "amiens-breach",
+  "name": { "fr": "La brèche d’Amiens", "en": "The breach at Amiens" },
+  "era": "1943",
+  "ground": "snow",
+  "light": "day",
+  "width": 60,
+  "height": 44,
+  "briefing": {
+    "fr": "Amiens, février 1944, midi, sous la neige. La garnison déjeune. Entrez par la poterne, ouvrez les deux ailes sans bruit, puis faites sauter le mur nord-ouest. Menez les neuf prisonniers aux camions, de l’autre côté de la route. Gardez l’explosion pour la fin : elle s’entendra de loin.",
+    "en": "Amiens, February 1944, noon, in the snow. The garrison is at lunch. Get in by the side door, open both wings quietly, then blow the north-west wall. Walk the nine prisoners to the trucks across the road. Keep the charge for last: it will be heard far off."
+  },
+  "context": {
+    "fr": "Page du cahier de consignes d’un surveillant, aile ouest.\n\n« 11 h 45. Soupe servie. Le réfectoire est plein, les couloirs sont vides. Neige depuis l’aube, on ne voit plus la route depuis la cour.\n\n11 h 50. Signalé de nouveau la fissure du mur nord-ouest. Réponse du bureau : attendre le dégel.\n\n11 h 55. Le 16 demande l’heure. C’est la troisième fois ce matin. »",
+    "en": "Page from a warder’s order book, west wing.\n\n“11.45. Soup served. Mess full, corridors empty. Snow since dawn, the road can no longer be seen from the yard.\n\n11.50. Reported the crack in the north-west wall again. Answer from the office: wait for the thaw.\n\n11.55. Number 16 asks the time. Third time this morning.”"
+  },
+  "references": [
+    {
+      "article": { "fr": "Opération Jéricho", "en": "Operation Jericho" },
+      "note": {
+        "fr": "Le 18 février 1944, la RAF a bombardé la prison d’Amiens pour en ouvrir les murs. Une centaine de prisonniers y sont morts. La mission garde le lieu et le mur ; l’équipe au sol, le plan et les neuf prisonniers sont inventés.",
+        "en": "On 18 February 1944 the RAF bombed Amiens prison to open its walls. About a hundred prisoners died. The mission keeps the place and the wall; the team on the ground, the layout and the nine prisoners are invented."
+      }
+    },
+    {
+      "article": { "fr": "Maison d’arrêt d’Amiens" },
+      "note": {
+        "fr": "La prison elle-même, détruite pendant le raid et reconstruite après la guerre.",
+        "en": "The prison itself, destroyed in the raid and rebuilt after the war. The article is in French."
+      }
+    }
+  ],
+  "par": 630,
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 2.5, "y": 30 } },
+    { "specialist": "technician", "start": { "level": 0, "x": 4, "y": 30 } },
+    { "specialist": "sapper", "start": { "level": 0, "x": 2.5, "y": 32 } },
+    { "specialist": "marksman", "start": { "level": 0, "x": 4, "y": 32 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "name": "rotunda", "shape": { "x": 30, "y": 19, "width": 8, "height": 8 }, "floor": "tile" },
+        { "name": "north wing", "shape": { "x": 30, "y": 6, "width": 3.5, "height": 13 }, "floor": "tile" },
+        { "name": "north cells", "shape": { "x": 33.5, "y": 6, "width": 4.5, "height": 7 }, "floor": "concrete" },
+        { "name": "guardroom", "shape": { "x": 33.5, "y": 13, "width": 4.5, "height": 6 }, "floor": "wood" },
+        { "name": "west wing", "shape": { "x": 20, "y": 23, "width": 10, "height": 3.5 }, "floor": "tile" },
+        { "name": "west cells", "shape": { "x": 22, "y": 19, "width": 8, "height": 4 }, "floor": "concrete" },
+        { "name": "registry", "shape": { "x": 38, "y": 19, "width": 10, "height": 8 }, "floor": "wood" },
+        { "name": "mess", "shape": { "x": 29, "y": 27, "width": 12, "height": 11 }, "floor": "wood" },
+        { "name": "gatehouse", "shape": { "x": 49, "y": 10, "width": 7, "height": 7 }, "floor": "wood" }
+      ],
+      "surfaces": [
+        { "kind": "road", "shape": { "x": 8, "y": 0, "width": 5, "height": 44 } },
+        { "kind": "road", "shape": { "x": 48.5, "y": 20, "width": 11.5, "height": 4 } },
+        { "kind": "concrete", "shape": { "x": 41.5, "y": 28, "width": 12, "height": 11 } }
+      ],
+      "walls": [
+        { "from": [16, 3], "to": [56, 3] },
+        { "from": [56, 3], "to": [56, 41] },
+        { "from": [56, 41], "to": [16, 41] },
+        { "from": [16, 41], "to": [16, 3] }
+      ],
+      "fences": [{ "from": [16, 26.5], "to": [20, 26.5] }],
+      "doors": [
+        { "from": [16, 33.5], "to": [16, 35], "locked": true },
+        { "from": [24, 23], "to": [25.5, 23], "locked": true },
+        { "from": [33.5, 9], "to": [33.5, 10.5], "locked": true },
+        { "from": [20, 24], "to": [20, 25.5] },
+        { "from": [30, 24], "to": [30, 25.5] },
+        { "from": [30, 9], "to": [30, 10.5] },
+        { "from": [31, 19], "to": [32.5, 19] },
+        { "from": [33.5, 15], "to": [33.5, 16.5] },
+        { "from": [38, 22], "to": [38, 23.5] },
+        { "from": [33, 27], "to": [35, 27] },
+        { "from": [41, 31.5], "to": [41, 33] },
+        { "from": [44, 27], "to": [45.5, 27] },
+        { "from": [51.5, 17], "to": [53, 17] },
+        { "from": [56, 20], "to": [56, 24] }
+      ],
+      "furniture": [
+        { "model": "prison-gate", "x": 56, "y": 22, "turn": 1 },
+        { "model": "truck", "x": 2.5, "y": 8.5, "turn": 0 },
+        { "model": "truck", "x": 2.5, "y": 15.5, "turn": 0 },
+        { "model": "mess-table", "x": 32.3, "y": 31.8, "turn": 0 },
+        { "model": "mess-table", "x": 36, "y": 31.8, "turn": 0 },
+        { "model": "mess-table", "x": 32.3, "y": 34, "turn": 0 },
+        { "model": "mess-table", "x": 36, "y": 34, "turn": 0 },
+        { "model": "counter", "x": 31.5, "y": 37.4, "turn": 0 },
+        { "model": "stove", "x": 39.9, "y": 28, "turn": 0 },
+        { "model": "bunk", "x": 29, "y": 19.8, "turn": 1 },
+        { "model": "bunk", "x": 23.3, "y": 19.6, "turn": 0 },
+        { "model": "bunk", "x": 26.5, "y": 19.6, "turn": 0 },
+        { "model": "bunk", "x": 35, "y": 6.6, "turn": 0 },
+        { "model": "bunk", "x": 37.4, "y": 11.6, "turn": 1 },
+        { "model": "hedge", "x": 7.4, "y": 2.5, "turn": 1 },
+        { "model": "hedge", "x": 7.4, "y": 4.7, "turn": 1 },
+        { "model": "hedge", "x": 7.4, "y": 6.9, "turn": 1 },
+        { "model": "hedge", "x": 7.4, "y": 17, "turn": 1 },
+        { "model": "hedge", "x": 6.5, "y": 30, "turn": 1 },
+        { "model": "hedge", "x": 6.5, "y": 32.2, "turn": 1 },
+        { "model": "hedge", "x": 6.5, "y": 34.4, "turn": 1 },
+        { "model": "cottage", "x": 3.6, "y": 37.5, "turn": 0 },
+        { "model": "cottage", "x": 3.6, "y": 41.5, "turn": 0 },
+        { "model": "crate-stack", "x": 24, "y": 32, "turn": 0 },
+        { "model": "crate-stack", "x": 18.7, "y": 34.3, "turn": 1 },
+        { "model": "sacks", "x": 24, "y": 15, "turn": 0 },
+        { "model": "snowdrift", "x": 24, "y": 12, "turn": 0 },
+        { "model": "snowdrift", "x": 18.3, "y": 15, "turn": 0 },
+        { "model": "crate-stack", "x": 26, "y": 16.4, "turn": 1 },
+        { "model": "barrels", "x": 19.4, "y": 18, "turn": 0 },
+        { "model": "half-track", "x": 50, "y": 31, "turn": 1 },
+        { "model": "fuel-drums", "x": 45, "y": 37.5, "turn": 0 },
+        { "model": "armchair", "x": 31.35, "y": 26.45, "turn": 2 },
+        { "model": "armchair", "x": 36.75, "y": 26.45, "turn": 2 },
+        { "model": "armchair", "x": 30.55, "y": 21.65, "turn": 3 },
+        { "model": "plant", "x": 30.4, "y": 22.45, "turn": 3 },
+        { "model": "planter", "x": 33, "y": 22.5, "turn": 2 },
+        { "model": "safe", "x": 34.55, "y": 13.55, "turn": 0 },
+        { "model": "safe", "x": 37.45, "y": 13.8, "turn": 1 },
+        { "model": "lockers", "x": 37.6, "y": 17.5, "turn": 1 },
+        { "model": "cabinet", "x": 34.7, "y": 18.6, "turn": 2 },
+        { "model": "safe", "x": 35.7, "y": 18.45, "turn": 2 },
+        { "model": "lockers", "x": 39.3, "y": 19.4, "turn": 0 },
+        { "model": "shelf", "x": 41.1, "y": 19.35, "turn": 0 },
+        { "model": "metal-shelf", "x": 44.05, "y": 19.4, "turn": 0 },
+        { "model": "shelf", "x": 46.05, "y": 19.35, "turn": 0 },
+        { "model": "metal-shelf", "x": 47.6, "y": 21.7, "turn": 1 },
+        { "model": "metal-shelf", "x": 44, "y": 21, "turn": 2 },
+        { "model": "shelf", "x": 40.5, "y": 22.5, "turn": 0 },
+        { "model": "lockers", "x": 50.1, "y": 10.4, "turn": 0 },
+        { "model": "bunk", "x": 53.55, "y": 10.6, "turn": 0 },
+        { "model": "lockers", "x": 55.6, "y": 11.55, "turn": 1 },
+        { "model": "bunk", "x": 55.4, "y": 13.35, "turn": 1 },
+        { "model": "big-table", "x": 52, "y": 14, "turn": 2 },
+        { "model": "snowy-pine", "x": 27.5, "y": 32.5, "turn": 0 },
+        { "model": "snowy-pine", "x": 58, "y": 11, "turn": 0 },
+        { "model": "snowy-pine", "x": 17.5, "y": 42.5, "turn": 3 },
+        { "model": "snowy-pine", "x": 33.5, "y": 42.5, "turn": 3 },
+        { "model": "snowy-pine", "x": 1.5, "y": 3, "turn": 0 },
+        { "model": "snowy-pine", "x": 57.5, "y": 25.5, "turn": 3 },
+        { "model": "snowy-pine", "x": 14, "y": 18.5, "turn": 3 },
+        { "model": "snowy-pine", "x": 51, "y": 42.5, "turn": 3 },
+        { "model": "snowdrift", "x": 22.5, "y": 35, "turn": 1 },
+        { "model": "snowdrift", "x": 41, "y": 16, "turn": 1 },
+        { "model": "snowdrift", "x": 40.5, "y": 6.5, "turn": 1 },
+        { "model": "snowdrift", "x": 58.5, "y": 36, "turn": 2 },
+        { "model": "snowdrift", "x": 26, "y": 42.5, "turn": 2 },
+        { "model": "snowdrift", "x": 40, "y": 12, "turn": 0 },
+        { "model": "crate", "x": 18, "y": 29.5, "turn": 1 },
+        { "model": "crate", "x": 18, "y": 38, "turn": 2 },
+        { "model": "crate", "x": 40, "y": 43, "turn": 3 },
+        { "model": "crate", "x": 22, "y": 17.5, "turn": 0 },
+        { "model": "crate", "x": 27, "y": 36, "turn": 3 }
+      ]
+    },
+    {
+      "floors": [{ "x": 17, "y": 3.6, "width": 3, "height": 3 }]
+    }
+  ],
+  "links": [{ "kind": "ladder", "from": { "level": 0, "x": 20.8, "y": 5 }, "to": { "level": 1, "x": 19.2, "y": 5 } }],
+  "guards": [
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 32, "y": 30, "wait": 0, "facing": 90 }], "followers": 0 },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 35, "y": 30, "wait": 0, "facing": 90 }], "followers": 0 },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 38, "y": 30, "wait": 0, "facing": 90 }], "followers": 0 },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 32, "y": 35.5, "wait": 0, "facing": 270 }], "followers": 0 },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 35, "y": 35.5, "wait": 0, "facing": 270 }], "followers": 0 },
+    {
+      "kind": "officer",
+      "patrol": [
+        { "level": 0, "x": 39.5, "y": 35.5, "wait": 20, "facing": 180 },
+        { "level": 0, "x": 36.5, "y": 28.2, "wait": 10, "facing": 180 }
+      ],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 36, "y": 28.2, "wait": 25, "facing": 90 }, { "level": 0, "x": 44, "y": 33, "wait": 6, "facing": 0 }],
+      "followers": 0
+    },
+    { "kind": "sentry", "patrol": [{ "level": 1, "x": 18.2, "y": 5, "wait": 0, "facing": 75 }], "followers": 0 },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 22, "y": 25, "wait": 6, "facing": 180 }, { "level": 0, "x": 27, "y": 25, "wait": 14, "facing": 0 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 36.5, "y": 20.5, "wait": 8, "facing": 0 }, { "level": 0, "x": 36.5, "y": 25, "wait": 8, "facing": 0 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 31.7, "y": 7.5, "wait": 6, "facing": 270 },
+        { "level": 0, "x": 31.7, "y": 17, "wait": 6, "facing": 90 }
+      ],
+      "followers": 0
+    },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 36.5, "y": 17, "wait": 0, "facing": 0 }], "followers": 0 },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 54.3, "y": 20, "wait": 0, "facing": 90 }], "followers": 0 },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 52, "y": 24, "wait": 10, "facing": 0 }, { "level": 0, "x": 46, "y": 30, "wait": 8, "facing": 90 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 23, "y": 30, "wait": 6, "facing": 0 }, { "level": 0, "x": 26, "y": 38, "wait": 8, "facing": 0 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        { "level": 0, "x": 28, "y": 7.5, "wait": 6, "facing": 90 },
+        { "level": 0, "x": 27.5, "y": 17.3, "wait": 8, "facing": 180 }
+      ],
+      "followers": 0
+    },
+    { "kind": "sentry", "patrol": [{ "level": 0, "x": 14.6, "y": 14.5, "wait": 0, "facing": 270 }], "followers": 0 },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 14.5, "y": 23, "wait": 2, "facing": 90 }, { "level": 0, "x": 14.5, "y": 40, "wait": 10, "facing": 90 }],
+      "followers": 0
+    }
+  ],
+  "vehicles": [
+    {
+      "model": "half-track",
+      "patrol": [{ "level": 0, "x": 10.5, "y": 40, "wait": 60 }, { "level": 0, "x": 10.5, "y": 4, "wait": 4 }],
+      "crew": [{ "kind": "patroller", "facing": 0 }, { "kind": "patroller", "facing": -90 }]
+    }
+  ],
+  "alarms": [{ "level": 0, "x": 40.3, "y": 30 }, { "level": 0, "x": 50, "y": 16 }],
+  "wards": [
+    {
+      "name": { "fr": "Détenus de l’aile ouest", "en": "West wing prisoners" },
+      "look": "resistant",
+      "voice": "man",
+      "tied": false,
+      "members": [
+        { "level": 0, "x": 23, "y": 21.5 },
+        { "level": 0, "x": 24, "y": 21.5 },
+        { "level": 0, "x": 25, "y": 21.5 },
+        { "level": 0, "x": 26, "y": 21.5 },
+        { "level": 0, "x": 27, "y": 21.5 }
+      ]
+    },
+    {
+      "name": { "fr": "Détenus de l’aile nord", "en": "North wing prisoners" },
+      "look": "resistant",
+      "voice": "woman",
+      "tied": false,
+      "members": [
+        { "level": 0, "x": 35, "y": 8.2 },
+        { "level": 0, "x": 36, "y": 8.2 },
+        { "level": 0, "x": 35, "y": 9.4 },
+        { "level": 0, "x": 36, "y": 9.4 }
+      ]
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "destroy",
+      "name": { "fr": "Ouvrir le mur nord-ouest", "en": "Blow the north-west wall" },
+      "optional": false,
+      "target": { "level": 0, "x": 16, "y": 10.5, "model": "cracked-wall", "turn": 1 },
+      "opens": { "from": [16, 9], "to": [16, 12] }
+    },
+    {
+      "kind": "escort",
+      "name": { "fr": "Mener l’aile ouest aux camions", "en": "Bring the west wing to the trucks" },
+      "optional": false,
+      "group": 0,
+      "level": 0,
+      "shape": { "x": 3.4, "y": 5, "width": 4.4, "height": 14 }
+    },
+    {
+      "kind": "escort",
+      "name": { "fr": "Mener l’aile nord aux camions", "en": "Bring the north wing to the trucks" },
+      "optional": false,
+      "group": 1,
+      "level": 0,
+      "shape": { "x": 3.4, "y": 5, "width": 4.4, "height": 14 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre le registre d’écrou", "en": "Take the prison register" },
+      "optional": true,
+      "item": "codebook",
+      "at": { "level": 0, "x": 43, "y": 23 }
+    },
+    { "kind": "quiet", "name": { "fr": "Aucune alarme", "en": "No alarm" }, "optional": true }
+  ],
+  "reinforcements": { "entry": { "level": 0, "x": 58.5, "y": 22 }, "count": 5 },
+  "extraction": { "level": 0, "shape": { "x": 1, "y": 20, "width": 6, "height": 5 } }
+}
