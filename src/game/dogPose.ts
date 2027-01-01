@@ -1,6 +1,6 @@
-export type DogStance = 'idle' | 'walk' | 'sit' | 'attack' | 'asleep'
+export type DogStance = 'idle' | 'walk' | 'sit' | 'attack' | 'eat' | 'asleep'
 
-export const DOG_STANCES: DogStance[] = ['idle', 'walk', 'sit', 'attack', 'asleep']
+export const DOG_STANCES: DogStance[] = ['idle', 'walk', 'sit', 'attack', 'eat', 'asleep']
 
 // The joints of `tools/props/dog.ts`.
 export const DOG_JOINTS = ['trunk', 'neck', 'jaw', 'tail', 'foreL', 'foreR', 'hindL', 'hindR', 'hockL', 'hockR'] as const
@@ -85,6 +85,22 @@ const POSES: Record<DogStance, (time: number) => DogPose> = {
         hindL: pitch(-0.12),
         hindR: pitch(0.18),
         hockL: pitch(0.1),
+      },
+    )
+  },
+  // Bowed over the ground, chewing and now and then tugging at it.
+  eat: (time) => {
+    const chew = max(0, sin(time * 11))
+    const tug = sin(time * 2.1) ** 7
+    return posed(
+      {},
+      {
+        trunk: pitch(0.35),
+        neck: [0.85 - chew * 0.07 - max(0, tug) * 0.12, tug * 0.35, 0],
+        jaw: pitch(0.08 + chew * 0.4),
+        tail: [0.5, sin(time * 5) * 0.35, 0],
+        foreL: pitch(-1.2),
+        foreR: pitch(-1.2),
       },
     )
   },

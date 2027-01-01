@@ -475,8 +475,10 @@ export class Stage {
       const left = isMemory && guard.kind !== 'camera' ? 1 - Math.max(0, now - known.since - FOLLOW_SECONDS) / MEMORY_SECONDS : 1
       figure.fade(known.visible ? 1 : REMEMBERED * left, isMemory)
       const shown = known.visible ? guard : { ...guard, ...known, moving: false }
-      if (figure instanceof Machine) figure.pose(shown, time)
-      else {
+      if (figure instanceof Machine) {
+        const isEating = known.visible && world.steaks.some(({ dog, eaten }) => dog === guard.id && eaten > 0)
+        figure.pose(shown, time, isEating)
+      } else {
         const { ride } = guard
         const seat = ride?.aboard ? VEHICLES[vehicles[ride.vehicle]!.model]!.seats[ride.seat]! : null
         if (seat?.height === null) figure.group.visible = false

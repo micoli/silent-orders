@@ -23,7 +23,7 @@ No knife, no firearm.
 - Vision cone of 180°: crawling specialists are seen up to 12 cells, standing ones up to 15. Walls block it. Uniforms do not fool a dog.
 - Beyond 6 cells, it takes 4 seconds to recognise someone; closer, half a second.
 - When it spots someone, it barks: its handler and the guards nearby are alerted.
-- Drawn in five poses, set by `src/game/dogPose.ts`: idle, walking, sitting after three still seconds, attacking when alert, asleep. `npm run glb-viewer` plays them.
+- Drawn in six poses, set by `src/game/dogPose.ts`: idle, walking, sitting after three still seconds, attacking when alert, eating a steak, asleep. `npm run glb-viewer` plays them.
 - Its bark is cut from a CC0 recording; the dog handler speaks with the Kokoro voice bm_lewis.
 
 ## Steak
