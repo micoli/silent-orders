@@ -273,6 +273,7 @@
       "name": { "fr": "Mener l’aile ouest aux camions", "en": "Bring the west wing to the trucks" },
       "optional": false,
       "group": 0,
+      "scatter": true,
       "level": 0,
       "shape": { "x": 3.4, "y": 5, "width": 4.4, "height": 14 }
     },
@@ -281,6 +282,7 @@
       "name": { "fr": "Mener l’aile nord aux camions", "en": "Bring the north wing to the trucks" },
       "optional": false,
       "group": 1,
+      "scatter": true,
       "level": 0,
       "shape": { "x": 3.4, "y": 5, "width": 4.4, "height": 14 }
     },
