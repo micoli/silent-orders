@@ -1,0 +1,359 @@
+{
+  "format": 1,
+  "id": "burnt-man",
+  "name": { "fr": "L’homme brûlé", "en": "The burnt man" },
+  "era": "cold-war",
+  "ground": "snow",
+  "light": "night",
+  "width": 80,
+  "height": 56,
+  "briefing": {
+    "fr": "Varsovie, une nuit d’hiver. Un officier a photographié des années durant les plans de sa propre armée, et on va l’arrêter. Prenez le film à son appartement, son laissez-passer au dépôt de tramways, et menez-le à la voiture derrière l’église. L’équipe sort par le nord.",
+    "en": "Warsaw, a winter night. A staff officer has spent years photographing the plans of his own army, and he is about to be arrested. Get up to his flat, take the film, find him a travel pass at the tram depot and walk him behind the church, where a car is waiting. The team leaves by the north."
+  },
+  "context": {
+    "fr": "Transcription d’une écoute téléphonique, ligne d’un immeuble du quartier.\n\n« Le charbon a été livré ? — Pas encore. — Il fait froid chez vous ? — Les enfants dorment en manteau. Et votre mari, toujours au bureau ? — Toujours. Il rapporte du travail. »\n\n« Il y a une voiture en bas depuis midi. — La vôtre ? — Nous n’avons pas de voiture. » Note de l’opérateur : rires, puis on raccroche.",
+    "en": "Transcript of a tapped telephone, line of a block in the district.\n\n“Has the coal come? — Not yet. — Is it cold at yours? — The children sleep in their coats. And your husband, still at the office? — Always. He brings work home.”\n\n“There has been a car downstairs since noon. — Yours? — We don’t own a car.” Operator’s note: laughter, then they hang up."
+  },
+  "references": [
+    {
+      "article": { "fr": "Ryszard Kukliński", "en": "Ryszard Kukliński" },
+      "note": {
+        "fr": "Colonel polonais qui a transmis à la CIA des plans du pacte de Varsovie jusqu’en 1981. Il inspire la mission, dont l’officier et la nuit sont inventés.",
+        "en": "A Polish colonel who passed Warsaw Pact plans to the CIA until 1981. He inspired the mission, whose officer and night are invented."
+      }
+    },
+    {
+      "article": { "fr": "L'Espion qui venait du froid", "en": "The Spy Who Came in from the Cold" },
+      "note": {
+        "fr": "Le roman de John le Carré, paru en 1963 : un clin d’œil au froid et au métier, pas à l’intrigue.",
+        "en": "John le Carré’s novel of 1963: a nod to the cold and the trade, not to its plot."
+      }
+    }
+  ],
+  "par": 480,
+  "team": [
+    { "specialist": "infiltrator", "start": { "level": 0, "x": 3, "y": 3 } },
+    { "specialist": "spy", "start": { "level": 0, "x": 5, "y": 3 } },
+    { "specialist": "technician", "start": { "level": 0, "x": 3, "y": 5 } },
+    { "specialist": "marksman", "start": { "level": 0, "x": 5, "y": 5 } }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        { "name": "stairwell", "shape": { "x": 7, "y": 18, "width": 10, "height": 8 }, "floor": "tile" },
+        { "name": "church", "shape": { "x": 34, "y": 6, "width": 10, "height": 8 }, "floor": "tile" },
+        { "name": "depot", "shape": { "x": 34, "y": 22, "width": 9, "height": 10 }, "floor": "concrete" },
+        { "name": "depot office", "shape": { "x": 43, "y": 22, "width": 6, "height": 10 }, "floor": "wood" },
+        { "name": "freight shed", "shape": { "x": 64, "y": 9, "width": 9, "height": 7 }, "floor": "concrete" },
+        { "name": "neighbours", "shape": { "x": 70, "y": 28, "width": 7, "height": 8 }, "floor": "wood" }
+      ],
+      "surfaces": [
+        { "kind": "water", "shape": { "x": 0, "y": 51, "width": 80, "height": 5 } },
+        { "kind": "concrete", "shape": { "x": 0, "y": 46, "width": 80, "height": 5 } },
+        { "kind": "road", "shape": { "x": 26, "y": 0, "width": 4, "height": 46 } },
+        { "kind": "road", "shape": { "x": 60, "y": 20, "width": 4, "height": 26 } },
+        { "kind": "concrete", "shape": { "x": 32, "y": 33, "width": 24, "height": 8 } }
+      ],
+      "walls": [
+        { "from": [3, 14], "to": [23, 14] },
+        { "from": [3, 14], "to": [3, 38] },
+        { "from": [3, 38], "to": [10, 38] },
+        { "from": [14, 38], "to": [23, 38] },
+        { "from": [23, 14], "to": [23, 18] },
+        { "from": [23, 23], "to": [23, 38] }
+      ],
+      "fences": [{ "from": [54, 18], "to": [64, 18] }, { "from": [68, 18], "to": [78, 18] }],
+      "doors": [
+        { "from": [17, 21], "to": [17, 22.5] },
+        { "from": [38, 14], "to": [39.5, 14] },
+        { "from": [38, 32], "to": [40, 32] },
+        { "from": [34, 25], "to": [34, 26.5] },
+        { "from": [43, 25], "to": [43, 26.5] },
+        { "from": [64, 12], "to": [64, 13.5] },
+        { "from": [70, 31], "to": [70, 32.5] }
+      ],
+      "furniture": [
+        { "model": "black-car", "x": 42, "y": 3, "turn": 1 },
+        { "model": "tram", "x": 36, "y": 38, "turn": 1 },
+        { "model": "wagon", "x": 60, "y": 3, "turn": 0 },
+        { "model": "wagon", "x": 72, "y": 3, "turn": 0 },
+        { "model": "crate-stack", "x": 20, "y": 30, "turn": 0 },
+        { "model": "crate-stack", "x": 7, "y": 30, "turn": 0 },
+        { "model": "plant", "x": 7.6, "y": 18.4, "turn": 0 },
+        { "model": "board", "x": 13.5, "y": 18.3, "turn": 0 },
+        { "model": "bench", "x": 15.35, "y": 18.4, "turn": 0 },
+        { "model": "plant", "x": 7.65, "y": 25.6, "turn": 2 },
+        { "model": "plant", "x": 9.2, "y": 25.6, "turn": 2 },
+        { "model": "bench", "x": 12.45, "y": 25.6, "turn": 2 },
+        { "model": "armchair", "x": 13.85, "y": 25.45, "turn": 2 },
+        { "model": "bench", "x": 7.4, "y": 23.1, "turn": 3 },
+        { "model": "planter", "x": 12, "y": 22.5, "turn": 3 },
+        { "model": "jars", "x": 36.85, "y": 6.5, "turn": 0 },
+        { "model": "stone-lantern", "x": 38.05, "y": 6.5, "turn": 0 },
+        { "model": "jars", "x": 39.3, "y": 6.5, "turn": 0 },
+        { "model": "stone-lantern", "x": 41.4, "y": 6.5, "turn": 0 },
+        { "model": "stone-lantern", "x": 43.1, "y": 6.5, "turn": 0 },
+        { "model": "stone-lantern", "x": 43.5, "y": 8.5, "turn": 1 },
+        { "model": "jars", "x": 43.5, "y": 9.75, "turn": 1 },
+        { "model": "stone-lantern", "x": 43.5, "y": 10.95, "turn": 1 },
+        { "model": "column", "x": 43.4, "y": 12.8, "turn": 1 },
+        { "model": "stone-lantern", "x": 34.75, "y": 13.5, "turn": 2 },
+        { "model": "stone-lantern", "x": 35.6, "y": 13.5, "turn": 2 },
+        { "model": "column", "x": 34.6, "y": 6.85, "turn": 3 },
+        { "model": "column", "x": 34.6, "y": 8.8, "turn": 3 },
+        { "model": "column", "x": 34.6, "y": 10.7, "turn": 3 },
+        { "model": "column", "x": 40, "y": 12, "turn": 2 },
+        { "model": "column", "x": 36.5, "y": 8.5, "turn": 2 },
+        { "model": "column", "x": 37, "y": 11, "turn": 2 },
+        { "model": "workbench", "x": 37, "y": 22.55, "turn": 0 },
+        { "model": "metal-shelf", "x": 41.25, "y": 22.4, "turn": 0 },
+        { "model": "machine", "x": 35.7, "y": 31.3, "turn": 2 },
+        { "model": "gas-bottles", "x": 41.7, "y": 31.7, "turn": 2 },
+        { "model": "gas-bottles", "x": 34.3, "y": 29.15, "turn": 3 },
+        { "model": "workbench", "x": 36.5, "y": 26, "turn": 3 },
+        { "model": "machine", "x": 40, "y": 24.5, "turn": 2 },
+        { "model": "workbench", "x": 40.5, "y": 28.5, "turn": 0 },
+        { "model": "cabinet", "x": 43.85, "y": 22.4, "turn": 0 },
+        { "model": "cabinet", "x": 48.6, "y": 26, "turn": 1 },
+        { "model": "board", "x": 48.7, "y": 27.45, "turn": 1 },
+        { "model": "lockers", "x": 48.6, "y": 31, "turn": 1 },
+        { "model": "plant", "x": 43.85, "y": 31.6, "turn": 2 },
+        { "model": "plant", "x": 45.4, "y": 31.6, "turn": 2 },
+        { "model": "safe", "x": 43.55, "y": 28.1, "turn": 3 },
+        { "model": "desk", "x": 45, "y": 25, "turn": 0 },
+        { "model": "desk", "x": 46.5, "y": 28, "turn": 3 },
+        { "model": "pallet", "x": 66.65, "y": 9.65, "turn": 0 },
+        { "model": "sacks", "x": 68.2, "y": 9.45, "turn": 0 },
+        { "model": "sacks", "x": 70.6, "y": 9.45, "turn": 0 },
+        { "model": "sacks", "x": 72.55, "y": 12.8, "turn": 1 },
+        { "model": "pallet", "x": 65.1, "y": 15.35, "turn": 2 },
+        { "model": "pallet", "x": 67.15, "y": 15.35, "turn": 2 },
+        { "model": "crate", "x": 70.1, "y": 15.35, "turn": 2 },
+        { "model": "pallet", "x": 72.15, "y": 15.35, "turn": 2 },
+        { "model": "pallet", "x": 64.65, "y": 10.2, "turn": 3 },
+        { "model": "crate-stack", "x": 67, "y": 12.5, "turn": 3 },
+        { "model": "shelf", "x": 71.7, "y": 28.35, "turn": 0 },
+        { "model": "shelf", "x": 76.65, "y": 32, "turn": 1 },
+        { "model": "armchair", "x": 76.45, "y": 34.45, "turn": 1 },
+        { "model": "armchair", "x": 72.8, "y": 35.45, "turn": 2 },
+        { "model": "plant", "x": 70.4, "y": 34.55, "turn": 3 },
+        { "model": "big-table", "x": 72.5, "y": 32, "turn": 1 },
+        { "model": "snowy-pine", "x": 23.5, "y": 3, "turn": 2 },
+        { "model": "snowy-pine", "x": 19.5, "y": 25, "turn": 3 },
+        { "model": "snowy-pine", "x": 20, "y": 18, "turn": 2 },
+        { "model": "snowy-pine", "x": 50.5, "y": 17, "turn": 3 },
+        { "model": "snowy-pine", "x": 22, "y": 10, "turn": 0 },
+        { "model": "snowy-pine", "x": 77.5, "y": 5.5, "turn": 1 },
+        { "model": "snowy-pine", "x": 45, "y": 45.5, "turn": 3 },
+        { "model": "snowy-pine", "x": 35.5, "y": 46, "turn": 3 },
+        { "model": "snowy-pine", "x": 38.5, "y": 18, "turn": 0 },
+        { "model": "snowy-pine", "x": 24, "y": 7, "turn": 1 },
+        { "model": "snowy-pine", "x": 58, "y": 37, "turn": 3 },
+        { "model": "snowy-pine", "x": 9.5, "y": 36.5, "turn": 1 },
+        { "model": "snowy-pine", "x": 32, "y": 49.5, "turn": 3 },
+        { "model": "snowy-pine", "x": 50.5, "y": 27, "turn": 0 },
+        { "model": "snowy-pine", "x": 48, "y": 10.5, "turn": 3 },
+        { "model": "snowy-pine", "x": 1.5, "y": 36.5, "turn": 0 },
+        { "model": "snowdrift", "x": 1.5, "y": 20, "turn": 1 },
+        { "model": "snowdrift", "x": 22.5, "y": 40, "turn": 0 },
+        { "model": "snowdrift", "x": 1.5, "y": 28, "turn": 1 },
+        { "model": "snowdrift", "x": 71.5, "y": 47, "turn": 3 },
+        { "model": "snowdrift", "x": 70, "y": 24.5, "turn": 2 },
+        { "model": "snowdrift", "x": 4, "y": 41.5, "turn": 2 },
+        { "model": "snowdrift", "x": 57.5, "y": 33.5, "turn": 2 },
+        { "model": "snowdrift", "x": 5, "y": 11.5, "turn": 1 },
+        { "model": "snowdrift", "x": 75.5, "y": 39, "turn": 3 },
+        { "model": "snowdrift", "x": 77.5, "y": 2.5, "turn": 1 },
+        { "model": "lamppost", "x": 67, "y": 46.5, "turn": 2 },
+        { "model": "lamppost", "x": 75, "y": 45.5, "turn": 0 },
+        { "model": "lamppost", "x": 69, "y": 37.5, "turn": 3 },
+        { "model": "lamppost", "x": 46, "y": 11, "turn": 0 },
+        { "model": "lamppost", "x": 49.5, "y": 15, "turn": 2 },
+        { "model": "lamppost", "x": 32.5, "y": 29.5, "turn": 2 },
+        { "model": "crate", "x": 41, "y": 16.5, "turn": 2 },
+        { "model": "crate", "x": 33, "y": 41.5, "turn": 0 },
+        { "model": "crate", "x": 17, "y": 12.5, "turn": 0 },
+        { "model": "crate", "x": 33.5, "y": 45, "turn": 2 },
+        { "model": "crate", "x": 58.5, "y": 20.5, "turn": 3 },
+        { "model": "crate", "x": 58, "y": 11.5, "turn": 3 },
+        { "model": "crate", "x": 24.5, "y": 49, "turn": 0 },
+        { "model": "crate", "x": 48, "y": 44.5, "turn": 2 },
+        { "model": "barrels", "x": 53, "y": 43.5, "turn": 0 },
+        { "model": "barrels", "x": 50, "y": 35, "turn": 2 },
+        { "model": "barrels", "x": 79, "y": 14.5, "turn": 1 },
+        { "model": "barrels", "x": 3.5, "y": 50.5, "turn": 2 },
+        { "model": "barrels", "x": 66.5, "y": 38.5, "turn": 3 }
+      ]
+    },
+    {
+      "floors": [{ "x": 34, "y": 22, "width": 15, "height": 16 }],
+      "rooms": [
+        { "name": "landing", "shape": { "x": 7, "y": 18, "width": 4, "height": 8 }, "floor": "concrete" },
+        { "name": "flat", "shape": { "x": 11, "y": 18, "width": 6, "height": 8 }, "floor": "wood" }
+      ],
+      "doors": [{ "from": [11, 22], "to": [11, 23.5], "locked": true }],
+      "furniture": [
+        { "model": "kitchen", "x": 15.25, "y": 18.5, "turn": 0 },
+        { "model": "armchair", "x": 16.45, "y": 20.6, "turn": 1 },
+        { "model": "plant", "x": 16.6, "y": 22.25, "turn": 1 },
+        { "model": "armchair", "x": 11.7, "y": 25.45, "turn": 2 },
+        { "model": "armchair", "x": 11.55, "y": 18.75, "turn": 3 },
+        { "model": "plant", "x": 11.4, "y": 20.5, "turn": 3 }
+      ]
+    }
+  ],
+  "links": [
+    { "kind": "stairs", "from": { "level": 0, "x": 8.5, "y": 19.5 }, "to": { "level": 1, "x": 8.5, "y": 23.5 } },
+    { "kind": "ladder", "from": { "level": 0, "x": 49.8, "y": 24 }, "to": { "level": 1, "x": 48, "y": 24 } }
+  ],
+  "guards": [
+    {
+      "kind": "sentry",
+      "patrol": [{ "level": 0, "x": 22, "y": 25, "wait": 8, "facing": 180 }, { "level": 0, "x": 22, "y": 25, "wait": 6, "facing": 90 }],
+      "followers": 0
+    },
+    {
+      "kind": "sentry",
+      "patrol": [{ "level": 0, "x": 20, "y": 3, "wait": 8, "facing": 180 }, { "level": 0, "x": 20, "y": 3, "wait": 8, "facing": 270 }],
+      "followers": 0
+    },
+    {
+      "kind": "sentry",
+      "patrol": [
+        { "level": 1, "x": 34.4, "y": 31, "wait": 12, "facing": 180 },
+        { "level": 1, "x": 34.4, "y": 31, "wait": 3, "facing": 160 }
+      ],
+      "followers": 0
+    },
+    {
+      "kind": "sentry",
+      "patrol": [{ "level": 0, "x": 20, "y": 48, "wait": 8, "facing": 0 }, { "level": 0, "x": 20, "y": 48, "wait": 8, "facing": 270 }],
+      "followers": 0
+    },
+    {
+      "kind": "sentry",
+      "patrol": [{ "level": 0, "x": 56, "y": 16, "wait": 8, "facing": 180 }, { "level": 0, "x": 56, "y": 16, "wait": 8, "facing": 90 }],
+      "followers": 0
+    },
+    {
+      "kind": "sentry",
+      "patrol": [{ "level": 0, "x": 70, "y": 47, "wait": 8, "facing": 180 }, { "level": 0, "x": 70, "y": 47, "wait": 8, "facing": 270 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 6, "y": 34, "wait": 5 }, { "level": 0, "x": 20, "y": 34, "wait": 5 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 8, "y": 6, "wait": 4 }, { "level": 0, "x": 8, "y": 11, "wait": 4 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 8, "y": 43, "wait": 4 }, { "level": 0, "x": 24, "y": 43, "wait": 4 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 40, "y": 42, "wait": 5 }, { "level": 0, "x": 54, "y": 42, "wait": 5 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 44.5, "y": 14, "wait": 5 }, { "level": 0, "x": 54, "y": 14, "wait": 5 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 55, "y": 26, "wait": 5 }, { "level": 0, "x": 55, "y": 40, "wait": 5 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 58, "y": 6, "wait": 5 }, { "level": 0, "x": 74, "y": 6, "wait": 5 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 34, "y": 48, "wait": 5 }, { "level": 0, "x": 56, "y": 48, "wait": 5 }],
+      "followers": 0
+    },
+    {
+      "kind": "patroller",
+      "patrol": [{ "level": 0, "x": 74, "y": 22, "wait": 5 }, { "level": 0, "x": 74, "y": 40, "wait": 5 }],
+      "followers": 0
+    },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 28, "y": 32, "wait": 9, "facing": 90 }, { "level": 0, "x": 28, "y": 36, "wait": 7, "facing": 180 }],
+      "followers": 0
+    },
+    {
+      "kind": "officer",
+      "patrol": [{ "level": 0, "x": 46, "y": 30, "wait": 6, "facing": 90 }, { "level": 0, "x": 36, "y": 29, "wait": 10, "facing": 180 }],
+      "followers": 0
+    }
+  ],
+  "cameras": [{ "level": 0, "x": 42.6, "y": 24, "facing": 100, "sweep": 30 }],
+  "vehicles": [
+    {
+      "model": "police-car",
+      "patrol": [{ "level": 0, "x": 62, "y": 23, "wait": 8 }, { "level": 0, "x": 62, "y": 43, "wait": 8 }],
+      "crew": [{ "kind": "patroller", "facing": 0 }]
+    }
+  ],
+  "alarms": [{ "level": 0, "x": 75, "y": 32 }, { "level": 0, "x": 16, "y": 24.5 }],
+  "wards": [
+    {
+      "name": { "fr": "L’officier", "en": "The officer" },
+      "look": "ambassador",
+      "voice": "man",
+      "tied": false,
+      "members": [{ "level": 1, "x": 14, "y": 20 }]
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "reach",
+      "name": { "fr": "Monter à l’appartement", "en": "Get up to the flat" },
+      "optional": false,
+      "level": 1,
+      "shape": { "x": 11, "y": 18, "width": 6, "height": 8 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre le film", "en": "Take the film" },
+      "optional": false,
+      "item": "film",
+      "at": { "level": 1, "x": 15.5, "y": 24.5 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Prendre le laissez-passer au dépôt", "en": "Take the travel pass at the depot" },
+      "optional": false,
+      "item": "documents",
+      "at": { "level": 0, "x": 47.5, "y": 23.5 }
+    },
+    {
+      "kind": "escort",
+      "name": { "fr": "Mener l’officier derrière l’église", "en": "Walk the officer behind the church" },
+      "optional": false,
+      "group": 0,
+      "level": 0,
+      "shape": { "x": 34, "y": 1, "width": 7, "height": 4.5 }
+    },
+    {
+      "kind": "take",
+      "name": { "fr": "Emporter le registre du hangar", "en": "Take the ledger of the freight shed" },
+      "optional": true,
+      "item": "codebook",
+      "at": { "level": 0, "x": 71, "y": 11 }
+    },
+    { "kind": "quiet", "name": { "fr": "Aucune alarme", "en": "No alarm" }, "optional": true }
+  ],
+  "reinforcements": { "entry": { "level": 0, "x": 78, "y": 44 }, "count": 3 },
+  "extraction": { "level": 0, "shape": { "x": 48, "y": 0.5, "width": 6, "height": 6 } }
+}

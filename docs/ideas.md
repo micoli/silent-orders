@@ -90,7 +90,7 @@ A charge destroys only the target of a `destroy` objective. A vehicle cannot be 
 | Mission | Id | Era | Team | Guards | Engine work | Status |
 |---|---|---|---|---|---|---|
 | **Long missions** | | | | | | |
-| The burnt man | | Cold War | 4 | 18 + 4 | none expected | open |
+| The burnt man | `burnt-man` | Cold War | 4 | 18 + 4 | none (no escort objective by event, see below) | built |
 | The pianist | | 1943 | 4 | 17 + 4 | `transmit` (optional) | open |
 | Before dawn | | 1943 | 4 | 20 + 3 | deadline | open |
 | The midnight bridge | | 1943 | 4 | 19 + 4 | convoy, detonator | open |
@@ -128,6 +128,8 @@ Six to nine objectives each. Their four or five events are more than the two [ev
 | Objective: film taken | The car is seized: meet at the quay (hidden escort objective, extraction moves) |
 | Zone: the depot | 4 reinforcements |
 | Objective: officer safe | Final hunt: 6 reinforcements, the exit moves to the yard |
+
+As built: wards stay where they are once safe and count for any escort objective of their group, so the car event reveals a `take` objective on the quay instead of an escort, and moves the exit there. The spy does not hold the officer: the simulated player does not talk, so the officer is knifed and the spy takes the uniform.
 
 ### The pianist (*Le pianiste*)
 
