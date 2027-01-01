@@ -7,6 +7,7 @@ import type { Specialist } from '../shared/world/specialist'
 import type { Vehicle } from '../shared/world/vehicle'
 import type { Ward } from '../shared/world/ward'
 import type { World } from '../shared/world/world'
+import type { Replay } from './replay'
 
 export type Request =
   | { do: 'order'; kind: SpecialistKind; command: Command }
@@ -33,6 +34,10 @@ export interface Driver {
   readonly shared: boolean
   // Whether the orders are those of a recorded game, which earns nothing.
   readonly replayed?: boolean
+  // How a recorded game being watched came to its end.
+  readonly over?: 'won' | 'stale' | null
+  // The game just won, to be watched again.
+  readonly record?: Replay | null
   // Whether this player gives orders to a specialist.
   owns: (kind: SpecialistKind) => boolean
   // Lets time pass and returns how far it is between the last two steps, from 0 to 1.

@@ -2,6 +2,12 @@ import type { ReactNode } from 'react'
 import { Icon } from './Icon'
 import type { IconName } from './iconPaths'
 
+export interface PanelAction {
+  icon: IconName
+  label: string
+  onUse: () => void
+}
+
 interface Props {
   title: string
   // Above the title.
@@ -12,7 +18,7 @@ interface Props {
   button: string
   // Absent when there is nothing to do but wait.
   onButton?: () => void
-  others?: { icon: IconName; label: string; onUse: () => void }[]
+  others?: PanelAction[]
 }
 
 export const Panel = ({ title, reference, kind = 'full', button, onButton, others = [], children }: Props) => (

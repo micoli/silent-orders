@@ -1,7 +1,8 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { chosenExtra, keepExtra } from '../game/extraChoice'
 import { LESSONS } from '../game/lesson'
 import { medalsWon } from '../game/medalBox'
+import { keptReplay } from '../game/replay'
 import { gameOf } from '../game/saves'
 import { texts } from '../i18n/texts'
 import { MISSIONS, missionById } from '../shared/mission/missions'
@@ -9,9 +10,12 @@ import type { MissionJson } from '../shared/mission/schema'
 import { baseIdOf } from '../shared/mission/variant'
 import { BackButton } from './BackButton'
 import { Dossier } from './Dossier'
+import { Icon } from './Icon'
 import { MissionList } from './MissionList'
+import { open } from './navigation'
 import { SavesPanel } from './SavesPanel'
 import { useKeptSaves } from './useKeptSaves'
+import { useReplayActions } from './useReplayActions'
 import { VariantSwitch } from './VariantSwitch'
 
 interface Props {
@@ -37,6 +41,11 @@ export const Operations = ({ picked, era, onEra, unfinished, onUnfinished, onPic
   const extra = chosenExtra(mission)
   const [browsing, setBrowsing] = useState(false)
   const { saves, choose, rename, remove } = useKeptSaves(gameOf(chosen, extra))
+  const game = gameOf(chosen, extra)
+  const replayActions = useReplayActions(
+    useMemo(() => keptReplay(game), [game]),
+    open,
+  )
   // On a small screen, the file covers the list once a mission is picked.
   return (
     <div className={`screen operations ${picked ? 'open' : ''}`}>
@@ -66,6 +75,11 @@ export const Operations = ({ picked, era, onEra, unfinished, onUnfinished, onPic
           {saves.current !== null ? texts.resumeMission : texts.launchMission}
         </button>
         {saves.saves.length > 0 && <button onClick={() => setBrowsing(true)}>{texts.saves}</button>}
+        {replayActions.map(({ icon, label, onUse }) => (
+          <button key={label} onClick={onUse}>
+            <Icon name={icon} /> {label}
+          </button>
+        ))}
         {LESSONS[chosen] && <button onClick={() => onShow(chosen)}>{texts.showMe}</button>}
       </Dossier>
       {browsing && (

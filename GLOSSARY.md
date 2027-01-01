@@ -194,6 +194,10 @@ _Avoid_: Path, thread
 The one save a player asks the others to load, which needs the votes of more than half of the players present.
 _Avoid_: Request, poll
 
+**Replay**:
+A game won alone, shown again as it went, from its start to its victory along the saves it came from. It can be sent to anyone as a link, and earns nothing.
+_Avoid_: Recording, playback, play again (which starts the mission over)
+
 ### Vacuum
 
 **Vacuum**:

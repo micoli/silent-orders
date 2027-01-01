@@ -18,6 +18,7 @@ type Tool =
   | 'rotateRight'
   | 'pause'
   | 'play'
+  | 'share'
   | 'up'
   | 'down'
   | 'back'
@@ -94,6 +95,7 @@ export const ICON_PATHS: Record<IconName, string> = {
   rotateRight: `${CUBE}M3 9.500C4.500 2 19.500 2 21 8.500M22 4.500l-1 4.300-4-1.800`,
   pause: 'M8.500 5v14M15.500 5v14',
   play: 'M7 4.500l12 7.500-12 7.500z',
+  share: `${circle(17, 5.5, 2.5)}${circle(7, 12, 2.5)}${circle(17, 18.5, 2.5)}M9.200 10.700l5.600-3.900M9.200 13.300l5.600 3.900`,
   up: 'M5 15l7-7 7 7',
   down: 'M5 9l7 7 7-7',
   back: 'M15 5l-7 7 7 7',
