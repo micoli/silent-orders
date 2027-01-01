@@ -130,6 +130,8 @@ const objective = z.discriminatedUnion('kind', [
     minimum: z.number().int().min(1).max(MAX_WARDS).optional(),
     // Once safe, they run off the nearest edge of the map and are seen no more.
     scatter: z.boolean().optional(),
+    // A stop on the way: done once they stand in the zone, and they can be led on.
+    passing: z.boolean().optional(),
     level: z.number().int().min(0),
     shape,
   }),

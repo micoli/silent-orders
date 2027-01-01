@@ -142,14 +142,26 @@ export const stepWards = (world: World, seconds: number): void => {
   }
 }
 
+// A group is not left somewhere safe before it has been everywhere it has to pass.
+const hasStopsLeft = ({ mission, done }: World, group: number): boolean =>
+  mission.objectives.some(
+    (objective, i) => objective.kind === 'escort' && objective.passing && !objective.optional && objective.group === group && !done[i],
+  )
+
 // Marks those who reached the zone of their objective.
 export const settleWards = (world: World): void => {
   world.mission.objectives.forEach((objective, i) => {
     if (objective.kind !== 'escort') return
     const points = pointsOf(objective.shape)
     const group = world.wards.filter((ward) => ward.group === objective.group)
+    const isThere = (ward: Ward) => isExposed(world, ward) && !ward.climbed && ward.level === objective.level && insidePolygon(points, ward)
+    if (objective.passing) {
+      if (group.filter(isThere).length >= (objective.minimum ?? group.length)) world.done[i] = true
+      return
+    }
+    if (hasStopsLeft(world, objective.group)) return
     for (const ward of group) {
-      if (!isExposed(world, ward) || ward.climbed || ward.level !== objective.level || !insidePolygon(points, ward)) continue
+      if (!isThere(ward)) continue
       ward.safe = true
       halt(ward)
       ward.running = false

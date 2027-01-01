@@ -39,6 +39,16 @@ export const ObjectiveFields = ({ objective, onChange, onRemove }: Props) => {
           onChange={(minimum) => onChange({ ...objective, minimum })}
         />
       )}
+      {kind === 'escort' && (
+        <label>
+          Passing through
+          <input
+            type="checkbox"
+            checked={objective.passing ?? false}
+            onChange={(event) => onChange({ ...objective, passing: event.target.checked || undefined })}
+          />
+        </label>
+      )}
       <label>
         Optional
         <input type="checkbox" checked={optional} onChange={(event) => onChange({ ...objective, optional: event.target.checked })} />
