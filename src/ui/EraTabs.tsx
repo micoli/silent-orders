@@ -8,14 +8,11 @@ interface Props {
   // Absent while the list shows missions of every era.
   era?: MissionJson['era']
   onChange: (era: MissionJson['era']) => void
-  unfinished?: boolean
-  // Absent where the list cannot be narrowed to what is left to win.
-  onUnfinished?: (unfinished: boolean) => void
   searching: boolean
   onSearching: (searching: boolean) => void
 }
 
-export const EraTabs = ({ era, onChange, unfinished = false, onUnfinished, searching, onSearching }: Props) => (
+export const EraTabs = ({ era, onChange, searching, onSearching }: Props) => (
   <nav className="eras">
     {PLAYABLE_ERAS.map((each) => {
       const missions = MISSIONS.filter((mission) => mission.era === each)
@@ -29,15 +26,8 @@ export const EraTabs = ({ era, onChange, unfinished = false, onUnfinished, searc
         </button>
       )
     })}
-    <span className="list-tools">
-      <button aria-label={texts.searchMissions} aria-pressed={searching} onClick={() => onSearching(!searching)}>
-        <Icon name="search" />
-      </button>
-      {onUnfinished && (
-        <button aria-pressed={unfinished} onClick={() => onUnfinished(!unfinished)}>
-          {texts.unfinished}
-        </button>
-      )}
-    </span>
+    <button className="search-toggle" aria-label={texts.searchMissions} aria-pressed={searching} onClick={() => onSearching(!searching)}>
+      <Icon name="search" />
+    </button>
   </nav>
 )

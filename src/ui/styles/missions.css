@@ -1,11 +1,100 @@
 .mission-list {
   display: flex;
   flex-direction: column;
+  min-width: 0;
   min-height: 0;
 }
-.mission-list input {
+.mission-list .search {
+  display: flex;
   flex: none;
+  flex-direction: column;
   margin-bottom: 6px;
+}
+.criteria {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 0 4px;
+}
+.dropdown {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.dropdown-value {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+  min-height: 32px;
+  padding: 2px 6px;
+  border-bottom: 3px solid var(--paper-dark);
+  color: var(--ink);
+  background: var(--paper);
+  font: 15px var(--typed);
+}
+.dropdown-value span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.dropdown-value .icon {
+  flex: none;
+  width: 18px;
+}
+.dropdown-panel {
+  position: absolute;
+  z-index: 2;
+  top: 100%;
+  left: 0;
+  min-width: 100%;
+  width: max-content;
+  background: var(--paper);
+  box-shadow: 0 8px 20px #0008;
+  pointer-events: auto;
+}
+.dropdown-panel li button {
+  width: 100%;
+  min-height: 44px;
+  padding: 6px 14px;
+  text-align: left;
+  color: var(--ink);
+  border-left: 4px solid transparent;
+  font: 17px var(--typed);
+}
+.dropdown-panel li button:hover,
+.dropdown-panel .check:hover {
+  background: var(--paper-dark);
+}
+.dropdown-panel li button[aria-pressed="true"] {
+  border-color: var(--red);
+}
+.dropdown-panel .check-group {
+  margin: 0;
+  border: 0;
+  padding: 0;
+}
+.dropdown-panel .check {
+  min-height: 44px;
+  padding: 0 14px;
+  color: var(--ink);
+  font: 17px var(--typed);
+}
+.check {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  pointer-events: auto;
+}
+.check input {
+  width: 18px;
+  min-height: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--red);
 }
 .mission-list .missions {
   flex: 1;
@@ -31,9 +120,7 @@
   color: var(--paper);
   border-color: var(--red);
 }
-.list-tools {
-  display: flex;
-  gap: 18px;
+.eras .search-toggle {
   margin-left: auto;
 }
 .eras small {
