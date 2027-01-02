@@ -6,6 +6,7 @@ Status: **built**, **partly**, **open** (proposed, not built), **excluded** (out
 
 - [Code and engine](#code-and-engine)
 - [Missions](#missions)
+- [Writing a new scenario](#writing-a-new-scenario)
 - [Order of production](#order-of-production)
 
 # Code and engine
@@ -68,6 +69,27 @@ Events have triggers on a zone and on the time elapsed ([events.ts](../src/share
 
 # Missions
 
+## Writing a new scenario
+
+The reference is **Opération Walkyrie** ([definition](../tools/missions/definitions/valkyrie.json)), the mission found most pleasant to play. What makes it work, to be repeated:
+
+- **About 30 minutes** by hand. The simulated player took 11 min 23 s on it ([playtest](playtest.md)), so aim at 9 to 12 min for it. A first guess, to be confirmed by playing.
+- **2 to 5 objectives** counting the optional one, in one chain: each gives the key to the next (an item, a uniform, a door, a way).
+- **Distinct stages**, 3 or 4. Each has its own part of the map, closed by a fence, a wall, water or a road, its own obstacle and its own leading specialist. A stage done is not crossed again, or is crossed differently.
+- **A puzzle**: at each stage the obvious way fails for a reason seen on the map (a dog, a lock, an officer, no shadow of cover). One answer is given by the abilities, and another may exist.
+- **Fair clues**: the context hints at the answer without stating it (the cook keeps meat, and talks of moving the meeting). The wooden hut is on the map long before it matters.
+- **One twist**, past the middle, which moves the goal to a place already seen. Never a new map to learn at the end.
+- **A finale which is prepared**: lay, place or open something, then wait for the moment (an awaited guard, a countdown), and leave by another side.
+- **An optional objective which helps** rather than decorates (more steaks).
+- **Never stuck**: a spent supply can be found again, or a second way exists. A failure is understood at once.
+- **Calm places** between stages, where to stop, look and save.
+
+Limits of the format: 80 × 60 cells, 6 specialists (4 or 5 is enough), 25 guards (35 with `maxGuards`), 8 dogs, ward groups of 10 (6 for the proof), 30 passers-by, 6 reinforcements a call. No camera nor drone in 1943, no vehicle in 2350.
+
+Do not rest a puzzle on what the simulated player cannot do: talking, traps, grenades, diving. It knifes, stuns, hides, takes uniforms, snipes, drowns, disables, cuts, charges, throws steaks and escorts. Wards neither swim nor climb.
+
+A scenario here gives: story, history, map, team, guards, objectives, a table of stages (obstacle, clue, answer), the twist, what the evolved version adds, and what is to check. Then follow [mission production](mission-production.md).
+
 ## Rules for every mission
 
 - Every new mission is an original and its [evolved version](evolved-missions.md).
@@ -103,8 +125,14 @@ A charge destroys only the target of a `destroy` objective. A vehicle cannot be 
 | The camp past the paddies | `rice-field-camp` | 1943 | 5 | 12 + 2 | looks | built |
 | The ambassador's guests | `ambassador-guests` | Cold War | 3 | 15 | looks, items | open |
 | The tunnel on Bernauer Strasse | `bernauer-tunnel` | Cold War | 4 | 18 | looks | open |
-| The mining town | `mining-town` | Cold War | 5 | 22 | looks, events | open |
-| The empty camp | `empty-camp` | Cold War | 4 | 19 | looks, events | open |
+| The mining town | `mining-town` | Cold War | 5 | 22 | looks | open |
+| The empty camp | `empty-camp` | Cold War | 4 | 20 | looks | open |
+| **Puzzle missions** | | | | | | |
+| The ear on the cliff | `cliff-radar` | 1943 | 4 | 19 | none | open |
+| The second coffin | `second-coffin` | 1943 | 4 | 18 | looks | open |
+| On the rocks | `stranded-submarine` | Cold War | 4 | 20 | none | open |
+| Lot forty-seven | `lot-47` | 2020s | 4 | 19 | none | open |
+| Quarantine | `quarantine` | 2350 | 4 | 18 | looks | open |
 
 For the long missions, guards read as original + added by the evolved version, and reinforcements come on top.
 
@@ -267,36 +295,126 @@ Belgium, April 1943. A red lamp stops a deportation train; open three wagons and
 
 ### The tunnel on Bernauer Strasse
 
-- **Story.** Berlin, October 1964. Students have dug from a bakery to an outhouse in the East. Bring the waiting families through.
-- **Map**, 72 × 40, night. Tenements and backyard east, death strip and Wall, bakery west; the tunnel is a roofed corridor two cells wide.
-- **Wards.** Groups of 4, 5 and 5 in three flats.
-- **Guards.** 18: strip patrols, two street pairs, a corner post, a plain-clothes officer, a jeep, 2 cameras. 2 alarms, 5 reinforcements.
-- **Objectives.** Each family to the bakery; optional: the courier's list.
-- **Team and way.** Spy, infiltrator, technician, marksman. Distract the corner, take the officer, blind the camera, cross one family at a time.
-- **History.** *Tunnel 57*, 3 and 4 October 1964; *Berlin Wall* / *Mur de Berlin*. Context: a slip with a password and a house number.
+- **Story.** Berlin, October 1964. A tunnel comes up in an outhouse in the East, and the family waiting for tonight does not know that the password was sold.
+- **History.** *Tunnel 57*, 3 and 4 October 1964; *Berlin Wall* / *Mur de Berlin*. Context: a courier's slip, which gives a house number, says that the corner lamp is on the same line as the camera, and that the officer smokes in the yard.
+- **Map**, 72 × 48, night. Bakery and its oven west, death strip and Wall in the middle, the tunnel under them; in the East a backyard, a tenement of two levels and the street with its guard post.
+- **Team.** Spy, infiltrator, technician, marksman. **Wards**: a family of 5, then the courier, tied.
+- **Guards.** 18: strip patrols, two street pairs, a corner post, a plain-clothes officer, a jeep, 2 cameras.
+- **Objectives.** Take the list of the informer; bring the family to the bakery; bring the courier to the bakery.
+
+| Stage | Obstacle | Answer |
+|---|---|---|
+| 1. The outhouse | The exit of the tunnel is watched by a camera | The technician goes out first and blinds it from behind |
+| 2. The officer's yard | The list, which names the flat of the courier, is on the officer | The infiltrator takes the officer out of sight of the corner, the spy takes the coat |
+| 3. The family | Five people, a lit street, a corner post | The marksman shoots the corner sentry while the jeep is away; the family crosses in one file |
+| 4. The courier | Twist below | The technician opens the back door of the post; back to a tunnel now watched from the yard |
+
+- **Twist.** Family safe: a radio message says that the courier has been arrested and is held in the corner post, just passed. Escort objective revealed.
+- **Evolved.** List taken: a patrol now passes the outhouse. Courier freed: 4 reinforcements at the outhouse, the exit moves to the checkpoint side.
+- **To check.** A tunnel is a roofed corridor two cells wide: a file of 6 must pass it.
 
 ### The mining town
 
-- **Story.** Shaba, May 1978. Rebels hold a copper town and paratroopers land tomorrow. Gather three houses of foreigners at the school tonight.
-- **Map**, 80 × 60, dusk. Villas east, mission hospital south, company offices north, around the pit; school west.
-- **Wards.** 6 (villa), 5 (hospital), 4 (offices, tied).
-- **Guards.** 22 rebels: three posts, patrols of two, an officer with followers, two pickups and a jeep. 3 alarms, 6 reinforcements.
-- **Objectives.** Each house to the school; optional: destroy the fuel.
-- **Team and way.** Sapper, spy, infiltrator, marksman, technician. A charge at the fuel dump draws patrols north while the hospital leaves.
-- **Event.** At 6 min, reinforcements search around the villas; dropped if the proof cannot hold.
-- **Tone.** More African than European civilians died there: the context says so, and townspeople walk the streets.
-- **History.** *Battle of Kolwezi* / *Bataille de Kolwezi*. Context: a nurse's duty log.
+- **Story.** Shaba, May 1978. Rebels hold a copper town and paratroopers land at dawn. The hospital will not leave without its patients, and the road is mined by those who hold the town.
+- **History.** *Battle of Kolwezi* / *Bataille de Kolwezi*. Context: a nurse's duty log, which notes that the guard dogs of the company have not been fed.
+- **Map**, 80 × 60, dusk. The pit in the middle, which cannot be crossed by wards; company offices north, mission hospital south, rebel depot east, school west. Only two ways round the pit.
+- **Team.** Sapper, infiltrator, marksman, technician, handler. **Wards**: 6 nurses and patients, 4 engineers, tied.
+- **Guards.** 22 rebels: three posts, patrols of two, an officer with followers, two pickups, 3 dogs, 3 alarms. Townspeople walk the market.
+- **Objectives.** Take the plan of the mines; bring the engineers to the school; bring the hospital to the school; optional: the steaks of the company canteen.
+
+| Stage | Obstacle | Answer |
+|---|---|---|
+| 1. The depot | The plan is in a locked hut, with dogs | Steaks, then the technician |
+| 2. The offices | The engineers are upstairs, the stairs face the officer | The infiltrator climbs in; the marksman shoots the officer once the followers are away |
+| 3. The market | Four wards cross the open square | Cover of the passers-by, one round of the crowd at a time |
+| 4. The hospital | Its only way out is the southern road, held by a post and a pickup | The sapper blows the fuel of the depot, seen in stage 1: the post and the pickup crew go to look |
+
+- **Twist.** Engineers safe: they say that the southern road is mined past the post, and the file must go by the conveyor gallery of the pit, shown on the plan.
+- **Evolved.** Depot entered: the dog round changes. Engineers safe: 6 reinforcements from the east, the school is no longer the exit, the team leaves by the airstrip track north-west.
+- **Tone.** More African than European civilians died there: the context says so, and no townsperson is scenery to be shot at.
+- **To check.** That a blast really draws the guards away long enough for the file; if not, the pickup driver is a target of the marksman.
 
 ### The empty camp
 
-- **Story.** North Vietnam, November 1970, night. The cells of the camp are open and cold: the prisoners have been moved, and not far.
-- **Map**, 76 × 56. Compound west, a river with a footbridge and a ford, a farm with cellar and barn east.
-- **Flow.** Reach the cell block; an event then reveals two escort objectives at the farm and moves the extraction east. Optional: the camp's log.
-- **Wards.** Two groups of 4 prisoners of war, tied, at the farm from the start.
-- **Guards.** 5 in the compound, 4 on road and bridge, 10 at the farm, a jeep. 1 alarm per site, 4 reinforcements.
-- **Team and way.** Infiltrator, marksman, diver, technician.
-- **To check.** An original with events builds, saves, reloads and is proved; whether the map shows the groups before the message.
-- **History.** *Operation Ivory Coast* / *Raid de Son Tay*, 21 November 1970: the raiders found the camp empty. Context: scratches copied from a cell wall.
+- **Story.** North Vietnam, November 1970, night. The cells are open and cold. The prisoners have been moved, and not far: somebody here knows where.
+- **History.** *Operation Ivory Coast* / *Raid de Son Tay*, 21 November 1970. Context: scratches copied from a cell wall, counting the days and the strokes of a bell "across the water, from where the rice is kept".
+- **Map**, 76 × 56. Compound with its towers west, a river with a guarded footbridge and a ford, village in the south with a bell, a farm with barn and cellar east. The farm is visible from the start, across the river.
+- **Team.** Infiltrator, marksman, diver, technician. **Wards**: two groups of 4 prisoners, tied.
+- **Guards.** 20: 6 in the compound, 4 on bridge and bank, 10 at the farm, 1 jeep; 1 alarm a site.
+- **Objectives.** Reach the cell block; take the transfer order; bring both groups to the landing point; optional: the camp's log.
+
+| Stage | Obstacle | Answer |
+|---|---|---|
+| 1. The compound | Two towers cross their sight on the only gate | The marksman shoots one, the infiltrator climbs the wall on that side |
+| 2. The river | The bridge is lit and held | The diver drowns the sentry of the far bank, the infiltrator follows by the bridge |
+| 3. The farm | Barn and cellar both locked, one alarm | The technician takes the alarm first, which is why the technician must cross: the jeep's blind time |
+| 4. The way back | Wards do not swim | Silence the bridge from the farm side, behind, which was impossible from the west |
+
+- **Twist.** Cell block reached: empty. The transfer order, in the commander's office, reveals both escort objectives and moves the extraction to the fields east.
+- **Evolved.** Order taken: the jeep's road gets a foot patrol, `relief` of two men to the ford. First group out: 4 reinforcements at the compound, which the second file must not go near.
+- **To check.** Whether the map shows the groups before the message; that the bridge can be cleared from the east only.
+
+## Puzzle missions
+
+Built on [Writing a new scenario](#writing-a-new-scenario). All are open, and none needs engine work as far as the format says.
+
+### The ear on the cliff (*L'oreille de la falaise*)
+
+- **Story.** Channel coast, February 1942. A new radar stands above a villa. London wants its heart, not its ruin, and the boat will not wait.
+- **History.** *Operation Biting* / *Opération Biting*, the raid on Bruneval. Context: the letter of a farm girl about the soldiers billeted with them.
+- **Map**, 72 × 56, night, snow. Farm south-east where the garrison sleeps, villa and radar on the cliff, a gully down to the beach.
+- **Team.** Technician, infiltrator, sapper, diver. **Guards.** 19.
+- **Objectives.** Take the code book in the villa; take the part of the radar; destroy the beach machine gun post; optional: the technician's notes.
+- **Stages.** The farm (wire and dogless sentries: the sapper cuts where the hedge hides it) → the villa (locked study, officer) → the radar (alarm box to disable before the part is touched) → the beach (the post faces the gully: the diver swims round and takes it from the sea).
+- **Twist.** Part taken: a lamp on the cliff, the way down by the gully is held. The beach is reached by the cliff stairs passed on the way up.
+- **Evolved.** Villa entered: the farm wakes, two patrols change. Post destroyed: 5 reinforcements from the farm.
+
+### The second coffin (*Le second cercueil*)
+
+- **Story.** A French town, 1943. A wounded airman hides in the hospital, and the only thing that leaves town unsearched tomorrow is a funeral.
+- **History.** *Escape and evasion lines* / *Réseau Comète*. Context: the register of an undertaker.
+- **Map**, 64 × 56, day. Hospital, undertaker's yard, church square with its market, checkpoint on the bridge, cemetery across.
+- **Team.** Spy, infiltrator, technician, marksman. **Wards**: the airman, then the undertaker's family of 3. **Guards.** 18.
+- **Objectives.** Take the death certificate; take the stamp at the Kommandantur; bring the airman to the cemetery; bring the family there.
+- **Stages.** The hospital (locked ward) → the Kommandantur (the spy needs an officer's coat, taken in the alley behind the café) → the square (the procession is a crowd: walk in it) → the checkpoint (its officer sees through the crowd).
+- **Twist.** Airman at the cemetery: the undertaker has been denounced; go back for the family while the procession returns.
+- **Evolved.** Stamp taken: the officers change rounds. Family taken in charge: the bridge closes, the exit moves to the towpath.
+- **To check.** How long a crowd hides a ward and a specialist together.
+
+### On the rocks (*Sur les rochers*)
+
+- **Story.** Baltic coast, October 1981. A submarine which should not be there has run aground in a neutral bay. Its log must be read before the tugs come.
+- **History.** *Soviet submarine S-363* (en), the "Whisky on the rocks" affair. Context: the radio log of a fisherman.
+- **Map**, 80 × 56, night. Islets, the hull on the rocks, a trawler used as a command post, a fishing hamlet, footbridges.
+- **Team.** Diver, spy, technician, marksman. **Guards.** 20.
+- **Objectives.** Take the boarding list on the trawler; take the log aboard; bring the defecting radio officer to the boathouse; optional: the reading of the dosimeter.
+- **Stages.** The hamlet → the trawler (reached by water, its searchman drowned) → the hull (officers only: spy in uniform) → the footbridge back with a ward who cannot swim.
+- **Twist.** Log taken: the tugs arrive early, the officer to fetch is taken to the trawler, already visited and now manned again.
+- **Evolved.** Trawler boarded: lock of the chart room rearmed. Officer taken in charge: 4 reinforcements on the footbridge.
+
+### Lot forty-seven (*Lot quarante-sept*)
+
+- **Story.** Geneva, today. A stolen manuscript is sold at auction tonight. Exchange it for the copy before the hammer falls, and leave with nobody the wiser.
+- **History.** *Looted art* / *Spoliation d'œuvres d'art*. No real person nor house. Context: a catalogue note annotated by a porter.
+- **Map**, 60 × 48, two levels. Saleroom full of guests, cellar strongroom, security office, loading dock.
+- **Team.** Spy, infiltrator, technician, sapper. **Guards.** 19, 5 cameras, 1 drone over the dock.
+- **Objectives.** Take a badge at the dock; take the manuscript; lay the smoke charge on the generator; optional: the buyer's ledger.
+- **Stages.** The dock (drone: wait under roofs) → the security office (blind the cameras one at a time) → the strongroom (the lot has left it) → the saleroom.
+- **Twist.** Strongroom opened: the lot went up early. It is taken in the saleroom, among the guests, once the charge on the generator, seen at the dock, draws the room's guards.
+- **Evolved.** Office reached: alarm rearmed later. Manuscript taken: the dock closes, leave by the terrace.
+- **To check.** An item cannot be moved by an event: the twist is two `take` objectives, the second hidden. A copy left behind is only told.
+
+### Quarantine (*Quarantaine*)
+
+- **Story.** A station of the outer belt. The infirmary is sealed for a fever which nobody has, and those inside are witnesses.
+- **History.** None (2350). Context: a cleaner's maintenance ticket, which says that the door of the cold room has no record and that the guards never check it.
+- **Map**, 64 × 48, under a dome: wards are refused where there is a vacuum or an airlock. Ring of compartments: dock, quarters, security, infirmary, cold room.
+- **Team.** Technician, spy, infiltrator, marksman. **Wards**: 5 patients. **Guards.** 18 of two factions, 2 drones.
+- **Objectives.** Take the medical record; take the key of the seal in security; bring the patients to the ship.
+- **Stages.** The dock (drones, waited for under roofs) → security (the spy in the uniform of the other faction) → infirmary (locked doors, opened by the technician behind the patrols) → the ring back, the marksman's railgun clearing a guard behind an inner wall.
+- **Twist.** Record taken: the dock is sealed, the ship moves to the other end of the ring, by the cold room.
+- **Evolved.** Security entered: one lock rearmed. Patients out: 4 reinforcements.
+- **To check.** That two factions give the spy a real choice of uniform.
 
 ## Models
 
@@ -325,3 +443,4 @@ A ward look is a person model with the joints of `captive`, shared by a whole gr
 2. **Long files, the hardest to prove**: the mining town, the tunnel, the camp past the paddies.
 3. **Events in an original**: the empty camp.
 4. **New engine work**: before dawn, the midnight bridge and the breach at Amiens (built), decompression.
+5. **Puzzle missions**: the empty camp and the ear on the cliff first, without wards in long files; then on the rocks, the mining town and quarantine.
