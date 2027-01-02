@@ -3,6 +3,7 @@
   "id": "valkyrie",
   "name": { "fr": "La Walkyrie", "en": "The Valkyrie" },
   "era": "1943",
+  "assassination": true,
   "ground": "grass",
   "light": "day",
   "width": 80,

@@ -153,6 +153,8 @@ export const missionSchema = z.strictObject({
   name: text,
   era: z.enum(ERAS),
   faction: z.enum(FACTIONS).optional(),
+  // Aimed at someone's life, which the search filters on.
+  assassination: z.boolean().optional(),
   // In 2350 only: everything outside the rooms is in the vacuum.
   airless: z.boolean().optional(),
   // The air each specialist has for the vacuum, in seconds.
