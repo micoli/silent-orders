@@ -1,7 +1,8 @@
-import { execFileSync } from 'node:child_process'
 import { existsSync, readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { build } from 'vite'
+
+export { tidy } from './tidy.ts'
 
 export const REPO = resolve(import.meta.dirname, '../..')
 export const MISSIONS = join(REPO, 'src/shared/mission/missions')
@@ -37,10 +38,6 @@ export const filesOf = (id) =>
     : isDraft(id)
       ? { mission: fileOf(DRAFTS, id), walkthrough: fileOf(DRAFT_WALKTHROUGHS, id), solution: fileOf(DRAFT_SOLUTIONS, id) }
       : { mission: fileOf(MISSIONS, id), walkthrough: fileOf(WALKTHROUGHS, id), solution: fileOf(SOLUTIONS, id) }
-
-export const tidy = (files) => {
-  if (files.length) execFileSync(join(REPO, 'node_modules/.bin/biome'), ['format', '--write', ...files], { cwd: REPO, stdio: 'ignore' })
-}
 
 const ENTRY = 'virtual:game'
 

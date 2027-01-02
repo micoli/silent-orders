@@ -4,6 +4,7 @@ import { dirname, resolve } from 'node:path'
 import type { Plugin } from 'vite'
 import { formatMission } from '../../src/shared/mission/format.ts'
 import { type MissionJson, missionSchema } from '../../src/shared/mission/schema.ts'
+import { tidy } from '../missions/tidy.ts'
 
 const DIR = resolve(import.meta.dirname, '../../src/shared/mission/missions')
 // Missions not yet given to players.
@@ -78,6 +79,7 @@ export const missionServer = (): Plugin => {
           const file = fileOf(id, mission.era)
           mkdirSync(dirname(file), { recursive: true })
           writeFileSync(file, formatMission(mission))
+          tidy([file])
           answer(response, 200, {})
         } catch (error) {
           answer(response, 400, { error: String(error) })
