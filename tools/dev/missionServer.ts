@@ -37,7 +37,10 @@ const fileOf = (id: string, era?: MissionJson['era']) => {
   return published
 }
 
-const eraOf = (id: string): MissionJson['era'] => JSON.parse(readFileSync(resolve(DIR, `${id}.json`), 'utf8')).era
+const eraOf = (id: string, dir = DIR): MissionJson['era'] => JSON.parse(readFileSync(resolve(dir, `${id}.json`), 'utf8')).era
+
+const listing = () =>
+  [DIR, DRAFTS].flatMap((dir) => idsIn(dir).map((id) => ({ id, era: eraOf(id, dir) }))).sort((a, b) => a.id.localeCompare(b.id))
 
 const answer = (response: ServerResponse, status: number, body: unknown) => {
   response.statusCode = status
@@ -65,7 +68,7 @@ export const missionServer = (): Plugin => {
       })
       server.middlewares.use('/api/missions', async (request, response) => {
         const id = (request.url ?? '/').slice(1).split('?')[0]!
-        if (!id) return answer(response, 200, [...idsIn(DIR), ...idsIn(DRAFTS)].sort())
+        if (!id) return answer(response, 200, listing())
         if (!VALID_ID.test(id)) return answer(response, 400, { error: 'Invalid id' })
         try {
           if (request.method === 'GET') return answer(response, 200, JSON.parse(readFileSync(fileOf(id), 'utf8')))

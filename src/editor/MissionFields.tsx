@@ -66,6 +66,7 @@ export const MissionFields = ({ json, onChange }: Props) => {
       {json.objectives.map((objective, i) => (
         <ObjectiveFields
           key={i}
+          era={json.era}
           objective={objective}
           onChange={(next) => onChange({ ...json, objectives: json.objectives.map((each, k) => (k === i ? next : each)) })}
           onRemove={() => onChange({ ...json, objectives: json.objectives.filter((_, k) => k !== i) })}

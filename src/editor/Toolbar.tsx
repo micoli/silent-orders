@@ -3,14 +3,12 @@ import { ImportButton } from './ImportButton'
 
 interface Props {
   json: MissionJson
-  missions: string[]
   dirty: boolean
   canUndo: boolean
   canRedo: boolean
   level: number
   step: number
   previewed: boolean
-  onOpen: (id: string) => void
   onImport: (json: unknown) => void
   onSave: () => void
   onUndo: () => void
@@ -23,17 +21,13 @@ interface Props {
 }
 
 export const Toolbar = (props: Props) => {
-  const { json, missions, dirty, canUndo, canRedo, level, step, previewed } = props
+  const { json, dirty, canUndo, canRedo, level, step, previewed } = props
   return (
     <header>
-      <select value={missions.includes(json.id) ? json.id : ''} onChange={(event) => props.onOpen(event.target.value)}>
-        <option value="" disabled>
-          {json.id} (new)
-        </option>
-        {missions.map((id) => (
-          <option key={id}>{id}</option>
-        ))}
-      </select>
+      <strong>
+        {json.id}
+        {dirty && ' *'}
+      </strong>
       <ImportButton onImport={props.onImport} />
       <button disabled={!dirty} onClick={props.onSave}>
         Save

@@ -1,6 +1,6 @@
-import { ITEMS } from '../shared/mission/catalog'
 import { wallUnder } from '../shared/mission/compile'
-import type { ObjectiveJson } from '../shared/mission/schema'
+import type { MissionJson, ObjectiveJson } from '../shared/mission/schema'
+import { itemsFor } from './availability'
 import { CheckBox } from './CheckBox'
 import { Choice } from './Choice'
 import { NumberField } from './NumberField'
@@ -8,19 +8,25 @@ import { ShapeFields } from './ShapeFields'
 import { TextField } from './TextField'
 
 interface Props {
+  era: MissionJson['era']
   objective: ObjectiveJson
   onChange: (objective: ObjectiveJson) => void
   onRemove?: () => void
 }
 
-export const ObjectiveFields = ({ objective, onChange, onRemove }: Props) => {
+export const ObjectiveFields = ({ era, objective, onChange, onRemove }: Props) => {
   const { name, optional, kind } = objective
   return (
     <div className="objective">
       <TextField label={`French (${kind})`} value={name.fr} onChange={(fr) => onChange({ ...objective, name: { ...name, fr } })} />
       <TextField label="English" value={name.en} onChange={(en) => onChange({ ...objective, name: { ...name, en } })} />
       {kind === 'take' && (
-        <Choice label="Item" value={objective.item} values={ITEMS} onChange={(item) => onChange({ ...objective, item })} />
+        <Choice
+          label="Item"
+          value={objective.item}
+          values={[...new Set([...itemsFor(era), objective.item])]}
+          onChange={(item) => onChange({ ...objective, item })}
+        />
       )}
       {(kind === 'reach' || kind === 'escort') && (
         <ShapeFields shape={objective.shape} onChange={(shape) => onChange({ ...objective, shape })} />

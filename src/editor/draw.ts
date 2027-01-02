@@ -9,6 +9,7 @@ import { coneOf, type Guard, guardEye } from '../shared/world/guard'
 import { HEAT_CELL } from '../shared/world/patrols'
 import { CHEST } from '../shared/world/rules'
 import { type Element, elementsOf, hasPatrol, isShown, type ListName, pointsIn, type Selection, same } from './elements'
+import { isOfTool, type Tool } from './tools'
 import type { View } from './view'
 
 export const SURFACE_COLORS: Record<string, string> = {
@@ -36,6 +37,7 @@ export interface Picture {
   level: number
   view: View
   selections: Selection[]
+  tool: Tool
   ghost: { a: Point; b: Point; box: boolean } | null
   guards: Guard[]
   passers: Passer[]
@@ -217,6 +219,8 @@ const drawHeat = (pen: Pen, heat: Float32Array, width: number) => {
   })
 }
 
+const DIMMED = 0.5
+
 const CONE_RAYS = 24
 
 const drawWatch = (pen: Pen, mission: Mission, guard: Guard, level: number) => {
@@ -246,7 +250,7 @@ const drawWatch = (pen: Pen, mission: Mission, guard: Guard, level: number) => {
 }
 
 export const draw = (canvas: HTMLCanvasElement, picture: Picture): void => {
-  const { json, mission, level, view, selections, ghost, guards, passers, heat } = picture
+  const { json, mission, level, view, selections, tool, ghost, guards, passers, heat } = picture
   const pen = canvas.getContext('2d')!
   const ratio = devicePixelRatio
   pen.setTransform(1, 0, 0, 1, 0, 0)
@@ -268,14 +272,19 @@ export const draw = (canvas: HTMLCanvasElement, picture: Picture): void => {
   for (const list of ORDER) {
     elementsOf(json, level, list).forEach((element, index) => {
       if (!isShown(list, element, level)) return
+      pen.globalAlpha = isOfTool(tool, list, element) ? 1 : DIMMED
       PAINT[list](pen, element, pointsIn(list, element), level, selections.some((each) => same(each, { list, index }))) // biome-ignore format: a call
     })
   }
+  pen.globalAlpha = 1
   if (mission) drawCompartments(pen, mission, level)
   drawGrid(pen, picture)
   if (heat) drawHeat(pen, heat, json.width)
+  pen.globalAlpha = tool === 'select' || tool === 'guard' ? 1 : DIMMED
   if (mission) for (const guard of guards) drawWatch(pen, mission, guard, level)
+  pen.globalAlpha = tool === 'select' || tool === 'crowd' ? 1 : DIMMED
   for (const passer of passers) if (passer.level === level) dot(pen, passer, 0.28, CROWD_COLOR, '#1c1f1a')
+  pen.globalAlpha = 1
 
   for (const { list, index } of selections) {
     const element = elementsOf(json, level, list)[index]

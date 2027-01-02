@@ -1,8 +1,6 @@
-import { CATALOG, GROUPS, ITEMS } from '../shared/mission/catalog'
 import { GUARDS, type MissionJson } from '../shared/mission/schema'
-import { VEHICLES } from '../shared/mission/vehicles'
+import { itemsFor, vehiclesFor } from './availability'
 import { Choice } from './Choice'
-import { ModelPicker } from './ModelPicker'
 import { type Options, surfacesFor, type Tool } from './tools'
 
 interface Props {
@@ -48,13 +46,13 @@ export const ToolOptions = ({ json, tool, options, onChange }: Props) => (
       <Choice
         label="Model"
         value={options.vehicle}
-        values={Object.keys(VEHICLES)}
+        values={vehiclesFor(json.era)}
         onChange={(vehicle) => onChange({ ...options, vehicle })}
       />
     )}
-    {tool === 'take' && <Choice label="Item" value={options.item} values={ITEMS} onChange={(item) => onChange({ ...options, item })} />}
-    {(tool === 'furniture' || tool === 'destroy') && (
-      <ModelPicker groups={GROUPS} catalog={CATALOG} value={options.model} onChange={(model) => onChange({ ...options, model })} />
+    {tool === 'take' && (
+      <Choice label="Item" value={options.item} values={itemsFor(json.era)} onChange={(item) => onChange({ ...options, item })} />
     )}
+    {(tool === 'furniture' || tool === 'destroy') && <p>Model: {options.model}</p>}
   </section>
 )

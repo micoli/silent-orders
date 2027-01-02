@@ -1,20 +1,23 @@
 import { useEffect, useMemo, useState } from 'react'
 import { missionProblems } from '../shared/mission/check'
 import { compile } from '../shared/mission/compile'
-import { missionSchema } from '../shared/mission/schema'
+import { type MissionJson, missionSchema } from '../shared/mission/schema'
 import { passersAt } from '../shared/world/crowd'
-import { listMissions, loadMission, saveMission, shareDraft } from './api'
+import { listMissions, loadMission, type MissionEntry, saveMission, shareDraft } from './api'
+import { itemsFor, modelsFor, vehiclesFor } from './availability'
 import { addLevel, type Copied, copy, move, paste, remove, replace } from './edits'
 import { elementAt, type Selection } from './elements'
 import { Inspector } from './Inspector'
 import { MapCanvas } from './MapCanvas'
 import { MissionFields } from './MissionFields'
+import { MissionTree } from './MissionTree'
 import { Preview3D } from './Preview3D'
 import { Problems } from './Problems'
+import { SidePanel } from './SidePanel'
 import { Timeline } from './Timeline'
 import { Toolbar } from './Toolbar'
 import { ToolOptions } from './ToolOptions'
-import { ToolPalette } from './ToolPalette'
+import { ToolTree } from './ToolTree'
 import { TryPanel } from './TryPanel'
 import { drawn, isOffered, type Options, type Outcome, placed, surfacesFor, TOOLS, type Tool } from './tools'
 import { useDraft } from './useDraft'
@@ -36,10 +39,24 @@ const problemsIn = (json: ReturnType<typeof useDraft>['json']): string[] => {
   return parsed.success ? missionProblems(parsed.data) : parsed.error.issues.map(({ path, message }) => `${path.join('.')}: ${message}`)
 }
 
+// The era may have changed since a model or a surface was chosen.
+const offered = (json: MissionJson, options: Options): Options => {
+  const models = modelsFor(json.era)
+  const items = itemsFor(json.era)
+  const vehicles = vehiclesFor(json.era)
+  return {
+    ...options,
+    surface: surfacesFor(json).includes(options.surface) ? options.surface : 'road',
+    model: models.includes(options.model) ? options.model : 'crate',
+    item: items.includes(options.item) ? options.item : items[0]!,
+    vehicle: vehicles.includes(options.vehicle) ? options.vehicle : (vehicles[0] ?? options.vehicle),
+  }
+}
+
 export const Editor = () => {
   const draft = useDraft()
   const { json, load, change } = draft
-  const [missions, setMissions] = useState<string[]>([])
+  const [missions, setMissions] = useState<MissionEntry[]>([])
   const [level, setLevel] = useState(0)
   const [chosen, setTool] = useState<Tool>('select')
   const [options, setOptions] = useState<Options>({
@@ -59,9 +76,9 @@ export const Editor = () => {
   const mission = useMemo(() => compiled(json), [json])
   const problems = useMemo(() => problemsIn(json), [json])
   const patrols = usePatrols(mission, level)
-  // The mission may have changed since a tool or a surface was chosen.
+  // The mission may have changed since a tool was chosen.
   const tool = json && !isOffered(chosen, json) ? 'select' : chosen
-  const drawing = json && !surfacesFor(json).includes(options.surface) ? { ...options, surface: 'road' as const } : options
+  const drawing = json ? offered(json, options) : options
 
   const report = (work: Promise<unknown>, done = '') =>
     work.then(
@@ -144,14 +161,12 @@ export const Editor = () => {
     <div className="editor">
       <Toolbar
         json={json}
-        missions={missions}
         dirty={draft.dirty}
         canUndo={draft.canUndo}
         canRedo={draft.canRedo}
         level={level}
         step={step}
         previewed={previewed}
-        onOpen={(id) => (!draft.dirty || confirm('Drop the unsaved changes?')) && open(id)}
         onImport={(data) => report(Promise.resolve().then(() => load(missionSchema.parse(data))))}
         onSave={save}
         onUndo={draft.undo}
@@ -165,7 +180,25 @@ export const Editor = () => {
         onPreview={() => setPreviewed(!previewed)}
         onTry={() => report(shareDraft(json).then(() => setTrying(true)))}
       />
-      <ToolPalette json={json} tool={tool} onTool={choose} />
+      <SidePanel id="maps" side="left" title="Maps" initialWidth={200}>
+        <MissionTree
+          missions={missions}
+          current={json.id}
+          onOpen={(id) => (!draft.dirty || confirm('Drop the unsaved changes?')) && open(id)}
+        />
+      </SidePanel>
+      <SidePanel id="tools" side="left" title="Tools" initialWidth={200}>
+        <ToolTree
+          json={json}
+          tool={tool}
+          model={drawing.model}
+          onTool={choose}
+          onModel={(model) => {
+            setOptions({ ...drawing, model })
+            if (tool !== 'destroy') choose('furniture')
+          }}
+        />
+      </SidePanel>
       <main>
         {previewed && mission ? (
           <Preview3D mission={mission} viewed={level} />
@@ -183,11 +216,11 @@ export const Editor = () => {
             onSelect={setSelections}
             onMove={(dx, dy, part, continuing) => change(move(json, level, selections, dx, dy, part), continuing)}
             onDraw={(a, b) => keep(drawn(json, level, tool, a, b, drawing))}
-            onPlace={(at) => keep(placed(json, level, tool, at, options, only ?? null))}
+            onPlace={(at) => keep(placed(json, level, tool, at, drawing, only ?? null))}
           />
         )}
       </main>
-      <aside>
+      <SidePanel id="edit" side="right" title="Edit" initialWidth={300}>
         {message && <p className="hint">{message}</p>}
         <ToolOptions json={json} tool={tool} options={drawing} onChange={setOptions} />
         {element && (
@@ -202,7 +235,7 @@ export const Editor = () => {
         {selections.length > 1 && <p>{selections.length} elements selected</p>}
         {!selections.length && tool === 'select' && <MissionFields json={json} onChange={change} />}
         <Problems problems={problems} />
-      </aside>
+      </SidePanel>
       <Timeline
         time={patrols.time}
         length={PATROL_SECONDS}
