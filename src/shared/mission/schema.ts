@@ -27,7 +27,17 @@ export const LANGUAGES = ['fr', 'en'] as const
 export const LIGHTS = ['day', 'dusk', 'night'] as const
 // Only the infiltrator climbs a marked wall.
 export const LINKS = ['ladder', 'stairs', 'climb', 'airlock'] as const
-export const WARD_LOOKS = ['ambassador', 'banker', 'captive', 'resistant', 'deportee', 'prisoner-of-war', 'airman', 'mourner', 'expatriate'] as const
+export const WARD_LOOKS = [
+  'ambassador',
+  'banker',
+  'captive',
+  'resistant',
+  'deportee',
+  'prisoner-of-war',
+  'airman',
+  'mourner',
+  'expatriate',
+] as const
 export const WARD_VOICES = ['man', 'woman'] as const
 export const MAX_WARDS = 10
 export const MAX_PASSERS = 30
