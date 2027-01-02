@@ -13,7 +13,7 @@ Real-time co-op infiltration game: TypeScript, React, three.js, Vite, Vitest, Bi
 - `src/ui/` React; player strings in `src/i18n/texts.ts`
 - `src/playtest/` simulated player: `player.ts`, `planner.ts`
 - `src/sound/`, `src/editor/`, `src/releases/`, `src/monitoring/`, `src/pwa/`
-- `tools/` generators: `missions/` (see its README), `props/` (3D models), `sounds/`, `narration/`, `release/`
+- `tools/` generators: `missions/` (see its README), `props/` (3D models; new or changed models follow [docs/art-direction.md](docs/art-direction.md)), `sounds/`, `narration/`, `release/`
 
 ## Do not read or grep
 

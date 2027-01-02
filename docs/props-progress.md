@@ -8,12 +8,13 @@ One lot per `prop-modeler` agent; never two agents on the same file at once. Sty
 
 ## Lots
 
-- [x] vehicles.ts (pilot, 115k tokens, 3 min): jeep, truck, van, armoured, tank, forklift, pickup, motorcycle, scooter, bus
-- [ ] vehicles.ts: the 26 other vehicles, in lots of about 9
-- [x] vehiclesColdWar.ts (89k tokens), vehicles2020s.ts (101k), vehicles2350.ts (78k)
-- [ ] containers.ts, office.ts
-- [ ] industry.ts, military.ts
-- [ ] city.ts, outdoors.ts, tropics.ts
-- [ ] items.ts, fittings.ts, space.ts, variants.ts
+- [x] vehicles.ts: every vehicle, in the pilot and three lots
+- [x] vehiclesColdWar.ts, vehicles2020s.ts, vehicles2350.ts
+- [x] containers.ts, office.ts
+- [x] industry.ts, military.ts
+- [x] city.ts, outdoors.ts, tropics.ts, plants.ts, stones.ts (with variants.ts)
+- [x] items.ts, fittings.ts, space.ts
+
+Left as they were: `dromedary` and `llama`, drawn in `beasts.ts`.
 
 Out of scope: people, passers-by, guards and dogs.
