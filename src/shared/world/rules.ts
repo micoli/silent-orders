@@ -24,6 +24,12 @@ export const MEMORY_SECONDS = 4
 export const CONE = { near: 6, far: 12, degrees: 70 }
 // A driver looks at the road; machines see less far than people, and a drone sees widely.
 export const DRIVER_CONE = { near: 6, far: 13, degrees: 45 }
+// A dog sees someone lying down as far as a guard sees someone standing, and three cells further when upright.
+export const DOG_CONE = { near: 12, far: 15, degrees: 180 }
+// Beyond `quick`, a dog takes `farSeconds` to make someone out.
+export const DOG = { quick: 6, farSeconds: 4, bark: 10, barkSeconds: 4, speed: 3 }
+// Thrown up to `reach`, smelled up to `smell`.
+export const STEAK = { reach: 8, smell: 12, eatSeconds: 3, taken: 2 }
 export const CAMERA_CONE = { near: 5, far: 10, degrees: 50 }
 export const DRONE_CONE = { near: 5, far: 9, degrees: 100 }
 // All around a guard, someone walking is noticed as if in front of them.
@@ -85,7 +91,7 @@ export const PISTOL = { damage: 50, drawnSeconds: 3 }
 export const RIFLE = { damage: 100, drawnSeconds: 3, reach: 24, sight: 28 }
 export const DROWN_REACH = 1.5
 export const HEAL = 50
-export const SUPPLIES = { bullets: 8, medkits: 1, traps: 2, grenades: 2, cartridges: 4 }
+export const SUPPLIES = { bullets: 8, medkits: 1, traps: 2, grenades: 2, cartridges: 4, steaks: 3 }
 // What an era changes in them.
 export const suppliesOf = (era: string): typeof SUPPLIES => (era === '2350' ? { ...SUPPLIES, cartridges: 2 } : SUPPLIES)
 // What a body gives to whoever loots it, by kind of supply.

@@ -14,8 +14,9 @@ type Setting = Pick<Mission, 'era' | 'ground' | 'light' | 'levels'>
 export const ambienceOf = ({ era, ground, light, levels }: Setting): Ambience => {
   // No such life in orbit, nor any wind.
   if (era === '2350') return { calls: [], wind: false }
-  const wooded = levels.some(({ furniture }) => furniture.some(({ model }) => TREES.includes(model)))
-  const farmland = ground === 'grass' && era === '1943' && light !== 'night'
+  const stands = (models: string[]) => levels.some(({ furniture }) => furniture.some(({ model }) => models.includes(model)))
+  const wooded = stands(TREES)
+  const farmland = ground === 'grass' && era === '1943' && light !== 'night' && !stands(['jungle-tree'])
   const calls: [AnimalName, boolean][] = [
     ['bird', wooded && light === 'day'],
     ['owl', wooded && light !== 'day'],

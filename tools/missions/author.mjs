@@ -286,9 +286,15 @@ const build = (m, definition, salt = 0, thin = 1) => {
 }
 const GUARD_STEPS = ['stun', 'knife', 'uniform', 'hide', 'snipe', 'drown', 'railgun']
 
-// The steps of a walkthrough once some are left out: it names guards by their number in the game, where followers and crews count too.
+// Which guards of the game are left once some are left out, by their number, where followers and crews count too.
+const leftOf = (definition, drop) => watchersOf(definition).map((name) => !drop.includes(name))
+// Dogs come after all who watch, so theirs move down too.
+const numberAfter = (isLeft, id) => id - isLeft.slice(0, id).filter((left) => !left).length
+
+// The steps of a walkthrough once some are left out. Hiding names dogs too.
 const renumbered = (definition, drop) => {
-  const isLeft = watchersOf(definition).map((name) => !drop.includes(name))
+  const watchers = leftOf(definition, drop)
+  const isLeft = [...watchers, ...(definition.dogs ?? []).map(({ master }) => watchers[master] !== false)]
   return definition.walkthrough.map((step) => {
     const kind = GUARD_STEPS.find((each) => each in step)
     const device = ['disable', 'hack'].find((each) => step[each] && 'camera' in step[each])
@@ -296,8 +302,20 @@ const renumbered = (definition, drop) => {
       const before = Array.from({ length: step[device].camera }, (_, i) => `camera ${i}`)
       return { ...step, [device]: { camera: before.filter((name) => !drop.includes(name)).length } }
     }
-    return kind ? { ...step, [kind]: isLeft.slice(0, step[kind]).filter(Boolean).length } : step
+    return kind ? { ...step, [kind]: numberAfter(isLeft, step[kind]) } : step
   })
+}
+
+// A dog goes with its master.
+const kennelOf = (definition, drop) => {
+  const isLeft = leftOf(definition, drop)
+  return definition.dogs.filter(({ master }) => isLeft[master] !== false).map(({ master }) => ({ master: numberAfter(isLeft, master) }))
+}
+
+const eventsOf = (definition, drop) => {
+  const isLeft = leftOf(definition, drop)
+  const moved = (each) => (each.kind === 'guard' || each.kind === 'relief' ? { ...each, guard: numberAfter(isLeft, each.guard) } : each)
+  return definition.events.map((event) => ({ ...event, trigger: moved(event.trigger), effects: event.effects.map(moved) }))
 }
 
 // Without a stop, the change is made to the element itself.
@@ -325,6 +343,8 @@ export const tweaked = (definition, { moves = [], cover = [], drop = [], extract
       return added.length ? { ...level, furniture: [...(level.furniture ?? []), ...added] } : level
     }),
     ...Object.fromEntries(lists.map((kind) => [`${kind}s`, kept(kind)])),
+    ...(definition.dogs && { dogs: kennelOf(definition, drop) }),
+    ...(definition.events && { events: eventsOf(definition, drop) }),
     walkthrough: renumbered(definition, drop),
     extraction: extraction ?? definition.extraction,
   }
@@ -338,7 +358,11 @@ export const buildMission = (m, given, tweak) => {
     const problems = m.missionProblems(r.json)
     if (!problems.length) return { ...r, problems }
     last = { ...r, problems }
-    if (problems.some((p) => /no wall|does not exist|outside|on level|narrower|go up|There are|there is no|patrols in|seats for/.test(p)))
+    if (
+      problems.some((p) =>
+        /no wall|does not exist|outside|on level|narrower|go up|There are|there is no|patrols in|seats for|missing master/.test(p),
+      )
+    )
       break
   }
   return last

@@ -25,21 +25,36 @@ const waysOf = (element) => {
   return patrol.flatMap((stop, i) => along(stop, patrol[(i + 1) % patrol.length]))
 }
 
-// Whom the walkthrough counts on, who cannot be left out.
+// The guards who have a dog.
+const handlersOf = (definition) => {
+  const owners = watchersOf(definition)
+  return [...new Set((definition.dogs ?? []).map(({ master }) => owners[master]))]
+}
+
+// The guards the events name, by their number in the game.
+const namedByEvents = ({ events = [] }) =>
+  events.flatMap(({ trigger, effects }) => [trigger, ...effects].flatMap(({ kind, guard }) => (kind === 'guard' || kind === 'relief' ? [guard] : []))) // biome-ignore format: a list
+
+// Whom the walkthrough and the events count on, and the masters of the dogs, who cannot be left out.
 export const neededOf = (definition) => {
   const owners = watchersOf(definition)
-  return definition.walkthrough.flatMap((step) => {
+  const counted = definition.walkthrough.flatMap((step) => {
     const camera = (step.disable ?? step.hack)?.camera
     if (camera !== undefined) return [`camera ${camera}`]
-    return GUARD_STEPS.filter((kind) => kind in step).map((kind) => owners[step[kind]])
+    // A dog has no name here: its master is counted below.
+    return GUARD_STEPS.filter((kind) => kind in step).flatMap((kind) => owners[step[kind]] ?? [])
   })
+  return [...counted, ...namedByEvents(definition).map((id) => owners[id]), ...handlersOf(definition)]
 }
 
 // The names of those that stood in the way, the worst first, then the others by their distance to where the player was stopped.
 export const blamedOf = (definition, { watchers, barrages, at, goal }) => {
   const names = watchNames(definition)
   const shares = Object.fromEntries(names.map((name) => [name, 0]))
-  for (const { watch, share } of [...watchers, ...barrages.flatMap((each) => each.watchers)]) shares[watch] += share
+  const handlers = handlersOf(definition)
+  // A watcher with no name of its own is a dog: its masters answer for it, as moving them moves it.
+  for (const { watch, share } of [...watchers, ...barrages.flatMap((each) => each.watchers)])
+    for (const name of names.includes(watch) ? [watch] : handlers) shares[name] += share
   const spots = [at, goal].filter(Boolean)
   const gapTo = (name) => Math.min(...waysOf(elementOf(definition, name)).flatMap((on) => spots.map((spot) => gapOf(on, spot))))
   const gaps = Object.fromEntries(names.map((name) => [name, gapTo(name)]))

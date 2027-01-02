@@ -17,14 +17,16 @@ import {
   withUnlocked,
 } from '../mission/compile'
 import type { Effect } from '../mission/events'
+import { isTimed } from '../mission/events'
 import type { SpecialistKind, Spot } from '../mission/schema'
 import { groundNear, isInWater, nearestFree } from '../space/path'
 import { canSee, type Eye } from '../space/sight'
 import { advance, approach, type Body, halt, heightOf, inAirlock, isBoundFor, isTaken, near, sendTo, spotOf } from './body'
 import type { Ability, Command } from './commands'
 import { isBlended } from './crowd'
+import { type Steak, stepSteaks } from './dog'
 import { type EventState, isRevealed, isWinPending, movedExtraction, newEvents, stepEvents } from './events'
-import { type Guard, guardsOf, newGuard, zoneOf } from './guard'
+import { type Guard, guardsOf, isDog, newGuard, zoneOf } from './guard'
 import { hear, hearSteps, startSearch, stepGuard } from './guardMind'
 import { type Loot, lootOf } from './loot'
 import { stepMachine } from './machineMind'
@@ -118,6 +120,8 @@ export interface Charge extends Spot {
   left: number
   // Waits for the order to fire.
   held?: boolean
+  // Waits for an event to arm its fuse.
+  timed?: boolean
 }
 
 // A guard without a suit whose compartment was breached.
@@ -188,6 +192,7 @@ const newState = (mission: Mission, seed: number) => ({
   traps: [] as Spot[],
   charges: [] as Charge[],
   grenades: [] as Grenade[],
+  steaks: [] as Steak[],
   shots: [] as Shot[],
   noises: [] as Noise[],
   blasts: [] as Blast[],
@@ -236,6 +241,7 @@ export class World {
   traps!: Spot[]
   charges!: Charge[]
   grenades!: Grenade[]
+  steaks!: Steak[]
   shots!: Shot[]
   noises!: Noise[]
   blasts!: Blast[]
@@ -287,6 +293,7 @@ export class World {
     this.holograms = state.holograms ?? []
     this.pulses = state.pulses ?? []
     this.doomed = state.doomed ?? []
+    this.steaks = state.steaks ?? []
     // A save may predate events added to its mission since.
     this.events = newEvents(this.original).map((unfired, i) => state.events?.[i] ?? unfired)
     this.finds = state.finds ?? []
@@ -580,6 +587,7 @@ export class World {
     stepWards(this, seconds)
     this.stepNoise(seconds)
     this.stepDevices(seconds)
+    stepSteaks(this)
     for (const vehicle of this.vehicles) stepVehicle(this, vehicle, seconds)
     for (const guard of [...this.guards]) (guard.machine ? stepMachine : stepGuard)(this, guard, seconds)
     this.guards = this.guards.filter((guard) => !this.hasLeft(guard))
@@ -795,6 +803,8 @@ export class World {
     switch (command.do) {
       case 'carry':
       case 'tie':
+      case 'bind':
+      case 'haul':
       case 'uniform':
         return (!!guard && guard.condition !== 'up') || isPlanned(mayFell)
       case 'gag':
@@ -901,7 +911,8 @@ export class World {
   private stepDevices(seconds: number): void {
     this.traps = this.traps.filter((trap) => {
       const guard = this.guards.find(
-        (each) => each.condition === 'up' && !each.climbed && !each.machine && !each.ride?.aboard && near(each, trap, TRAP_REACH),
+        (each) =>
+          each.condition === 'up' && !each.climbed && !each.machine && !isDog(each) && !each.ride?.aboard && near(each, trap, TRAP_REACH),
       )
       if (guard) this.fell(guard, 'dead')
       return !guard
@@ -914,7 +925,7 @@ export class World {
     // Before the charges, so that whoever one of them dooms gets all of their time.
     this.stepDoomed(seconds)
     for (const charge of this.charges) {
-      if (charge.held) continue
+      if (charge.held || charge.timed) continue
       charge.left -= seconds
       if (charge.left > 0) continue
       if (charge.panel !== undefined) {
@@ -924,8 +935,15 @@ export class World {
       this.done[charge.objective!] = true
       this.mission = withBlown(this.mission, charge.objective!)
       this.explode(charge, CHARGE, false)
+      // Whoever the meeting loses is no news to a camp which has just heard it blow.
+      if (isTimed(this.mission.events, charge.objective!)) this.report(charge)
     }
     this.charges = this.charges.filter(({ left }) => left > 0)
+  }
+
+  private report(at: Spot): void {
+    for (const guard of this.guards)
+      if (guard.condition === 'dead' && guard.level === at.level && distance(at, guard) <= CHARGE.radius) guard.found = true
   }
 
   // Whether a convoy stands within reach of the blast of one of the charges waiting for the order.
@@ -1043,6 +1061,7 @@ export class World {
       }
       const seen =
         guard.carried ||
+        this.isAtFusedCharge(guard) ||
         eyes.some((eye) => this.isInSight(eye, guard, known ? Number.POSITIVE_INFINITY : eye.range)) ||
         cameras.some((camera) => camera !== guard && zoneOf(this.mission, camera, guard, guard.condition !== 'up') !== null)
       if (!seen && !known) continue
@@ -1055,6 +1074,18 @@ export class World {
       if (guard.condition === 'up' && guard.kind !== 'camera' && lost >= MEMORY_SECONDS) this.sightings.delete(guard.id)
     }
     for (const id of this.sightings.keys()) if (!this.guards.some((guard) => guard.id === id)) this.sightings.delete(id)
+  }
+
+  // Once the radio has told they are in, the player sees them, walls or not.
+  private isAtFusedCharge(guard: Guard): boolean {
+    return this.charges.some(
+      (charge) =>
+        charge.objective !== undefined &&
+        !charge.timed &&
+        isTimed(this.mission.events, charge.objective) &&
+        charge.level === guard.level &&
+        distance(charge, guard) <= CHARGE.radius * 2,
+    )
   }
 
   // A head or a shoulder that sticks out is enough.

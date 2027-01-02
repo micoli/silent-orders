@@ -147,6 +147,24 @@ export const technician = () =>
     ],
   })
 
+export const handler = () =>
+  person({
+    coat: 'olive',
+    trousers: 'wood_dark',
+    hands: 'wood_dark',
+    hair: 'wood_dark',
+    hat: cap('olive_dark'),
+    look: { mood: 'smile', beard: 'stubble' },
+    gear: [
+      neckline('khaki'),
+      ...openCollar('olive_dark'),
+      ...webbing('wood_dark'),
+      ...pouch(-30, 1, 'wood_dark'),
+      box(0.23, 0, 0.78, 0.14, 0.24, 0.24, 'wood'),
+      box(0.23, 0, 1.02, 0.14, 0.24, 0.03, 'red'),
+    ],
+  })
+
 export const guard1943 = () =>
   person({
     coat: 'field_grey',

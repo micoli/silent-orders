@@ -6,8 +6,8 @@ import { type MissionJson, SPECIALISTS, type SpecialistKind, type Spot } from '.
 const ELBOW_ROOM = 1
 
 // Who may come along: those the mission does not call for.
-export const extrasFor = ({ team }: Pick<MissionJson, 'team'>): SpecialistKind[] =>
-  SPECIALISTS.filter((kind) => !team.some(({ specialist }) => specialist === kind))
+export const extrasFor = ({ team, dogs }: Pick<MissionJson, 'team' | 'dogs'>): SpecialistKind[] =>
+  SPECIALISTS.filter((kind) => !team.some(({ specialist }) => specialist === kind) && (kind !== 'handler' || !!dogs?.length))
 
 // The closest place to a teammate from where one can walk to them, and which nobody takes.
 const startBeside = (json: MissionJson): Spot => {

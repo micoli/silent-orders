@@ -36,6 +36,11 @@ describe('mission kinds', () => {
     expect(isOfAllKinds(missionById('rome-ambassador')!, ['escort', 'take'])).toBe(true)
   })
 
+  it('finds the assassinations, which the mission declares', () => {
+    expect(isOfAllKinds(missionById('valkyrie')!, ['assassinate'])).toBe(true)
+    expect(isOfAllKinds(bank, ['assassinate'])).toBe(false)
+  })
+
   it('leaves out the optional objectives', () => {
     expect(isOfAllKinds(missionById('tin-mine')!, ['destroy'])).toBe(false)
   })

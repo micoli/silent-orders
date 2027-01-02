@@ -34,8 +34,10 @@ import { LocalDriver } from './localDriver'
 import { keepMedals } from './medalBox'
 import { heightsOf, type ShownStep } from './planMarks'
 import { PlanRoutes } from './planRoutes'
+import type { Progress } from './progressFile'
 import type { Replay } from './replay'
 import { kept, toggled } from './selection'
+import { onUnsaved } from './shelf'
 import { type Scene, Stage } from './stage'
 
 const SELECT_REACH = { touch: 26, mouse: 16 }
@@ -48,7 +50,7 @@ const NOTICE_SECONDS = 2.5
 // Alone, time slows down while choosing a target.
 const AIM_PACE = 0.3
 // Shown only when there is someone or something to use them on.
-const OCCASIONAL: Ability[] = ['tie', 'gag', 'take', 'loot', 'heal', 'revive', 'drown', 'refill', 'escort']
+const OCCASIONAL: Ability[] = ['tie', 'gag', 'bind', 'haul', 'take', 'loot', 'heal', 'revive', 'drown', 'refill', 'escort']
 
 // The pointer is not worked out at each frame, since it may look for a way.
 const POINTER_PERIOD = 0.1
@@ -121,6 +123,8 @@ export interface PlayState {
   selection: number[]
   abilities: { ability: Ability; able: boolean; left: number | null }[]
   armed: Ability | null
+  // The way of tying up last chosen, kept for the game.
+  tying: Ability
   // Whether the target is chosen and waits for a confirmation.
   confirming: boolean
   // Whether what the player asks is kept for the plan.
@@ -146,7 +150,7 @@ export interface PlayState {
   found: Loot | null
   alarm: boolean
   sealed: boolean
-  objectives: { index: number; done: boolean }[]
+  objectives: { index: number; done: boolean; laid: boolean }[]
   // What the radio announces, with the seconds left.
   radio: { index: number; seconds: number }[]
   outcome: Outcome
@@ -198,6 +202,7 @@ export class Play {
   // The only guard whose cone is shown, after a long press on them.
   private watched: number | null = null
   private armed: Ability | null = null
+  private tying: Ability = 'tie'
   private pending: Use | null = null
   private planning = false
   private chosen: number | null = null
@@ -243,6 +248,10 @@ export class Play {
 
   get world(): World {
     return this.driver.world
+  }
+
+  exportGame(): Progress | null {
+    return this.driver.exportGame?.() ?? null
   }
 
   get record(): Replay | null {
@@ -307,6 +316,11 @@ export class Play {
     // A page hidden beforehand gets no visibility change when it is reloaded.
     const unload = () => this.keep()
     addEventListener('pagehide', unload)
+    // The database tells late that a save did not reach it.
+    const unwatch = onUnsaved(() => {
+      this.say('notSaved')
+      this.refresh()
+    })
     let last = performance.now()
     let request = 0
     const draw = (now: number) => {
@@ -322,6 +336,7 @@ export class Play {
       document.removeEventListener('visibilitychange', hide)
       removeEventListener('pagehide', unload)
       this.keep()
+      unwatch()
       release()
       stage.dispose()
       this.stage = null
@@ -559,10 +574,17 @@ export class Play {
     this.refresh()
   }
 
+  chooseTying(way: Ability): void {
+    this.tying = way
+    if (this.armed !== way) this.use(way)
+    this.refresh()
+  }
+
   // For abilities that share a key: the one with the closest target, then the others each time it is pressed again.
   useClosest(abilities: [Ability, ...Ability[]]): void {
     const gapOf = (ability: Ability) => Math.min(...this.candidatesFor(ability).map((target) => distance(target, this.standing)))
-    const usable = abilities
+    const usable = [...abilities]
+      .sort((a, b) => Number(b === this.tying) - Number(a === this.tying))
       .filter((ability) => this.canUse(ability))
       .map((ability) => ({ ability, gap: gapOf(ability) }))
       .filter(({ gap }) => Number.isFinite(gap))
@@ -1094,7 +1116,8 @@ export class Play {
   }
 
   private hasCone({ id, condition, hacked, blind }: Guard): boolean {
-    // A hacked or blinded machine is no danger.
+    // A hacked or blinded machine is no danger, nor is a dog after a steak.
+    if (this.world.steaks.some(({ dog }) => dog === id)) return false
     if (condition !== 'up' || hacked || blind > 0 || !this.world.sightings.get(id)?.visible) return false
     return this.watched === null ? this.conesShown : id === this.watched
   }
@@ -1138,6 +1161,7 @@ export class Play {
           return { ability, able: this.driver.owns(own) && this.canUse(ability), left: supply ? supplies[supply] : null }
         }),
       armed: this.armed,
+      tying: this.tying,
       confirming: this.pending !== null && !!ABILITIES[this.pending.do].confirm,
       planning: this.planning,
       plan: this.describePlan(),
@@ -1157,7 +1181,11 @@ export class Play {
       notice: this.notice && this.clock < this.notice.until ? this.notice.text : null,
       alarm: alarmLeft > 0,
       sealed,
-      objectives: world.mission.objectives.flatMap((_, index) => (world.isShown(index) ? [{ index, done: world.isDone(index) }] : [])),
+      objectives: world.mission.objectives.flatMap((_, index) =>
+        world.isShown(index)
+          ? [{ index, done: world.isDone(index), laid: !world.isDone(index) && world.charges.some((charge) => charge.objective === index) }]
+          : [],
+      ),
       radio: announcedBy(world),
       outcome,
       replay: this.driver.replayed

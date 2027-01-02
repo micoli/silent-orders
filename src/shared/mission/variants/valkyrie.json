@@ -1,0 +1,287 @@
+{
+  "base": "valkyrie",
+  "briefing": {
+    "fr": "Été 1943. Même conférence, mais les officiers ont fermé leurs quartiers à clé et la garde bouge. Prenez la bombe, l’uniforme et le laissez-passer, coupez le central, posez la charge et repartez.",
+    "en": "Summer 1943. The same conference, but the officers have locked their quarters and the guard is on the move. Fetch the bomb, the uniform and the pass, cut the exchange, lay the charge and leave."
+  },
+  "par": 2000,
+  "guards": [
+    {
+      "kind": "sentry",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 37,
+          "y": 44,
+          "facing": 180
+        }
+      ]
+    }
+  ],
+  "locked": [
+    {
+      "level": 0,
+      "from": [33.5, 39],
+      "to": [35.5, 39]
+    }
+  ],
+  "reinforcements": {
+    "entry": {
+      "level": 0,
+      "x": 79,
+      "y": 30
+    },
+    "count": 2
+  },
+  "events": [
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 2
+      },
+      "warning": 5,
+      "message": {
+        "fr": "La réunion quitte le bunker : elle se tiendra dans la baraque en bois.",
+        "en": "The meeting is leaving the bunker: it will be held in the wooden hut."
+      },
+      "effects": [
+        {
+          "kind": "objective",
+          "objective": 3
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 2
+      },
+      "warning": 600,
+      "message": {
+        "fr": "La conférence commence dans dix minutes.",
+        "en": "The conference starts in ten minutes."
+      },
+      "effects": [
+        {
+          "kind": "relief",
+          "guard": 20,
+          "patrol": [
+            {
+              "level": 0,
+              "x": 68,
+              "y": 37,
+              "facing": 90
+            }
+          ]
+        },
+        {
+          "kind": "relief",
+          "guard": 22,
+          "patrol": [
+            {
+              "level": 0,
+              "x": 66,
+              "y": 38.5,
+              "facing": 0
+            }
+          ]
+        },
+        {
+          "kind": "relief",
+          "guard": 23,
+          "patrol": [
+            {
+              "level": 0,
+              "x": 66,
+              "y": 40.5,
+              "facing": 0
+            }
+          ]
+        },
+        {
+          "kind": "relief",
+          "guard": 24,
+          "patrol": [
+            {
+              "level": 0,
+              "x": 67,
+              "y": 37.2,
+              "facing": 45
+            }
+          ]
+        },
+        {
+          "kind": "relief",
+          "guard": 25,
+          "patrol": [
+            {
+              "level": 0,
+              "x": 69,
+              "y": 37.2,
+              "facing": 135
+            }
+          ]
+        },
+        {
+          "kind": "relief",
+          "guard": 26,
+          "patrol": [
+            {
+              "level": 0,
+              "x": 70,
+              "y": 38.5,
+              "facing": 180
+            }
+          ]
+        },
+        {
+          "kind": "relief",
+          "guard": 27,
+          "patrol": [
+            {
+              "level": 0,
+              "x": 70,
+              "y": 40.5,
+              "facing": 180
+            }
+          ]
+        },
+        {
+          "kind": "relief",
+          "guard": 28,
+          "patrol": [
+            {
+              "level": 0,
+              "x": 69,
+              "y": 41.8,
+              "facing": 270
+            }
+          ]
+        },
+        {
+          "kind": "relief",
+          "guard": 29,
+          "patrol": [
+            {
+              "level": 0,
+              "x": 68,
+              "y": 42,
+              "facing": 270
+            }
+          ]
+        },
+        {
+          "kind": "relief",
+          "guard": 30,
+          "patrol": [
+            {
+              "level": 0,
+              "x": 67,
+              "y": 41.8,
+              "facing": 270
+            }
+          ]
+        },
+        {
+          "kind": "relief",
+          "guard": 31,
+          "patrol": [
+            {
+              "level": 0,
+              "x": 68.9,
+              "y": 36.9,
+              "facing": 135
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "guard",
+        "guard": 20,
+        "level": 0,
+        "shape": {
+          "x": 64,
+          "y": 34.5,
+          "width": 8,
+          "height": 3.5
+        }
+      },
+      "warning": 20,
+      "message": {
+        "fr": "Les officiers sont entrés. La charge saute dans vingt secondes.",
+        "en": "The officers are in. The charge blows in twenty seconds."
+      },
+      "effects": [
+        {
+          "kind": "fuse",
+          "objective": 3
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 1
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Relève : la patrouille de la route va se poster près du central.",
+        "en": "Relief: the road patrol is moving to the telephone exchange."
+      },
+      "effects": [
+        {
+          "kind": "relief",
+          "guard": 6,
+          "patrol": [
+            {
+              "level": 0,
+              "x": 40,
+              "y": 30,
+              "wait": 5
+            },
+            {
+              "level": 0,
+              "x": 40,
+              "y": 15,
+              "wait": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 3
+      },
+      "warning": 5,
+      "message": {
+        "fr": "Le Führer a survécu. Le camp passe en alerte, et le point de repli est déplacé au nord.",
+        "en": "Le Führer has survived. The camp is on alert, and the pick-up point moves north."
+      },
+      "effects": [
+        {
+          "kind": "reinforcements",
+          "count": 3,
+          "focus": {
+            "level": 0,
+            "x": 66,
+            "y": 32
+          }
+        },
+        {
+          "kind": "extraction",
+          "level": 0,
+          "shape": {
+            "x": 57,
+            "y": 1,
+            "width": 6,
+            "height": 5
+          }
+        }
+      ]
+    }
+  ]
+}

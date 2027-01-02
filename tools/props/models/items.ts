@@ -1,4 +1,4 @@
-import { box, cyl, spread, tube } from '../kit.ts'
+import { box, cyl, oval, spread, tube } from '../kit.ts'
 
 export const documents = () => [
   box(0, 0, 0.02, 0.42, 0.32, 0.05, 'khaki'),
@@ -34,6 +34,12 @@ export const key = () => [
   tube(0, 0, 0.06, 0.04, 0.34, 'gold', 'X', 6),
   cyl(-0.2, 0, 0.03, 0.1, 0.06, 'gold', 8),
   box(0.14, -0.06, 0.04, 0.05, 0.1, 0.04, 'gold'),
+]
+export const steak = () => [oval(0, 0, 0, 0.18, 0.13, 0.06, 'red', 0.95), box(0.06, 0.02, 0.06, 0.06, 0.06, 0.012, 'cream')]
+export const steaks = () => [
+  box(0, 0, 0, 0.44, 0.32, 0.08, 'cream'),
+  oval(-0.08, 0, 0.08, 0.13, 0.1, 0.05, 'red'),
+  oval(0.1, 0.02, 0.08, 0.13, 0.1, 0.05, 'red'),
 ]
 // What the sapper leaves behind.
 export const trap = () => [

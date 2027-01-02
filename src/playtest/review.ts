@@ -2,8 +2,8 @@ import { insidePolygon } from '../shared/geometry/polygon'
 import { edgesOf, runsAlong } from '../shared/geometry/segment'
 import { compile, pointsOf, segmentOf } from '../shared/mission/compile'
 import type { MissionJson } from '../shared/mission/schema'
-import { type WatchName, watchersOf, watchNames } from '../shared/mission/watch'
 import { World } from '../shared/world/world'
+import { namesOf, type WatcherName } from './devices'
 import { Forecast } from './forecast'
 import { STEADY } from './player'
 import { routesOf } from './routes'
@@ -26,8 +26,8 @@ const closedRooms = ({ levels, links }: MissionJson): string[] =>
 export const weaknessesOf = (json: MissionJson, steps: Walkthrough): string[] => {
   const mission = compile(json)
   const forecast = new Forecast(mission, new World(mission), STEADY.caution)
-  const names = watchersOf(mission)
-  const useful = new Set<WatchName>()
+  const names = namesOf(mission)
+  const useful = new Set<WatcherName>()
   const unwatched = routesOf(mission, steps).flatMap(({ step, spots }) => {
     const watchers = new Set(spots.flatMap((spot) => [...forecast.watchersAt(spot, STANDING).keys()]).map((id) => names[id]!))
     for (const name of watchers) useful.add(name)
@@ -36,6 +36,6 @@ export const weaknessesOf = (json: MissionJson, steps: Walkthrough): string[] =>
       ? [`nobody watches the direct way of step ${step} ${JSON.stringify(order)}`]
       : []
   })
-  const idle = watchNames(mission).filter((name) => !useful.has(name))
+  const idle = [...new Set(names)].filter((name) => !useful.has(name))
   return [...closedRooms(json), ...unwatched, ...(idle.length ? [`these watch no direct way: ${idle.join(', ')}`] : [])]
 }

@@ -291,5 +291,6 @@ export const ITEMS = [
   'diamonds',
   'blueprints',
   'sweets',
+  'steaks',
 ] as const
 export type ItemName = (typeof ITEMS)[number]

@@ -8,4 +8,5 @@ export const PLAN_COLOURS: Record<SpecialistKind, string> = {
   diver: '#4fd8e0',
   spy: '#d3ef62',
   technician: '#f2eee2',
+  handler: '#ff6f61',
 }

@@ -33,10 +33,10 @@ const PLAYED = {
 }
 
 describe('the progress file', () => {
-  it('carries progress and settings to another device', () => {
+  it('carries progress and settings to another device', async () => {
     const progress = readProgress(writeProgress(collectProgress(deviceWith(PLAYED).storage)))!
     const other = deviceWith()
-    expect(restoreProgress(other.storage, progress)).toBe(true)
+    expect(await restoreProgress(other.storage, progress)).toBe(true)
     expect(other.content()).toEqual(PLAYED)
     expect(progressCounts(progress)).toEqual({ won: 1, saved: 1 })
   })
@@ -70,13 +70,13 @@ describe('the progress file', () => {
     expect(readProgress(writeProgress(progress))).toEqual({ name: 'Olga', 'saves/mill': treeOf(3) })
   })
 
-  it('adds medals, replaces the saves of the same mission and keeps the rest', () => {
+  it('adds medals, replaces the saves of the same mission and keeps the rest', async () => {
     const { storage, content } = deviceWith({
       'silent-orders/medals/mill': '["ghost"]',
       'silent-orders/medals/dam': '[]',
       'silent-orders/saves/mill': treeOf(3, 1),
     })
-    restoreProgress(storage, { 'medals/mill': '["fast"]', 'saves/mill': treeOf(3, 9) })
+    await restoreProgress(storage, { 'medals/mill': '["fast"]', 'saves/mill': treeOf(3, 9) })
     expect(content()).toEqual({
       'silent-orders/medals/mill': '["ghost","fast"]',
       'silent-orders/medals/dam': '[]',
@@ -84,10 +84,10 @@ describe('the progress file', () => {
     })
   })
 
-  it('changes nothing when the storage is full', () => {
+  it('changes nothing when the storage is full', async () => {
     const kept = { 'silent-orders/name': 'Olga' }
     const { storage, content } = deviceWith(kept, 40)
-    expect(restoreProgress(storage, { name: 'Tom', 'saves/mill': treeOf(3) })).toBe(false)
+    expect(await restoreProgress(storage, { name: 'Tom', 'saves/mill': treeOf(3) })).toBe(false)
     expect(content()).toEqual(kept)
   })
 })

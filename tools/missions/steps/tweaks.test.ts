@@ -16,6 +16,25 @@ it('blames the guards who watch before those who are close', () => {
   expect(blamedOf(definition, diagnosis)).toEqual(['guard 1', 'guard 0'])
 })
 
+it('keeps the masters of dogs, and blames them for what their dog sees', () => {
+  const kennel = { ...definition, walkthrough: [], dogs: [{ master: 0 }] }
+  expect(neededOf(kennel)).toEqual(['guard 0'])
+  const barked = { ...diagnosis, watchers: [{ watch: undefined, share: 1 }] }
+  expect(blamedOf(kennel, barked)).toEqual(['guard 0', 'guard 1'])
+})
+
+it('keeps the guards named by events, and takes a hidden dog for no guard', () => {
+  const events = [
+    { trigger: { kind: 'guard', guard: 1 }, effects: [{ kind: 'fuse', objective: 0 }] },
+    { trigger: { kind: 'time', seconds: 1 }, effects: [{ kind: 'relief', guard: 0 }] },
+  ]
+  const walkthrough = [
+    { who: 'handler', steak: 0 },
+    { who: 'handler', hide: 2 },
+  ]
+  expect(neededOf({ ...definition, dogs: [{ master: 0 }], events, walkthrough })).toEqual(['guard 1', 'guard 0', 'guard 0'])
+})
+
 it('never moves a guard out of their room, and names them as before any was left out', () => {
   const moves = gentleTweaks(definition, {}, diagnosis, originalNames(['guard 1', 'guard 2'])).flatMap(
     (tweak: { moves: { watch: string; change: { x?: number } }[] }) => tweak.moves,

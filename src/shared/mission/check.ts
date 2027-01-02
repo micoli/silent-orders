@@ -21,6 +21,7 @@ import {
   WALL_HALF,
   withBlown,
 } from './compile'
+import { isTimed } from './events'
 import {
   type LevelJson,
   MAX_GUARDS,
@@ -75,6 +76,8 @@ const problemsOfTargets = (json: MissionJson): string[] =>
   json.objectives.flatMap((objective) => {
     if (objective.kind !== 'destroy') return []
     if (!CATALOG.has(objective.target.model)) return [`There is no model named ${objective.target.model}`]
+    const { needs } = objective
+    if (needs !== undefined && json.objectives[needs]?.kind !== 'take') return ['A charge can only need an objective which is taken']
     return json.team.some(({ specialist }) => specialist === 'sapper') || objective.optional
       ? []
       : ['Only a sapper can destroy a target, and there is none']
@@ -431,7 +434,7 @@ const withLevels = (json: MissionJson, change: (level: LevelJson) => LevelJson):
 })
 
 // Everything that keeps a mission from being played, empty when it can be.
-const eventProblems = ({ events = [], objectives, levels, vehicles }: MissionJson): string[] => {
+const eventProblems = ({ events = [], objectives, levels, vehicles, guards }: MissionJson): string[] => {
   const revealed = events.flatMap(({ effects }) => effects.flatMap((each) => (each.kind === 'objective' ? [each.objective] : [])))
   const named = events.flatMap(({ trigger }) => (trigger.kind === 'objective' || trigger.kind === 'laid' ? [trigger.objective] : []))
   const due = events.flatMap(({ effects }) => effects.flatMap((each) => (each.kind === 'deadline' ? [each.objective] : [])))
@@ -440,14 +443,27 @@ const eventProblems = ({ events = [], objectives, levels, vehicles }: MissionJso
     const objective = objectives[i]
     return objective?.kind === 'destroy' && !!objective.detonator
   }
+  const fused = events.flatMap(({ effects }) => effects.flatMap((each) => (each.kind === 'fuse' ? [each.objective] : [])))
+  const watched = events.flatMap(({ trigger }) => (trigger.kind === 'guard' ? [trigger.guard] : []))
+  const masters = guards.reduce((sum, { followers }) => sum + 1 + followers, 0)
   const locks = levels.flatMap(({ doors }) => doors.filter(({ locked }) => locked)).length
   return [
-    ...[...revealed, ...named, ...due].filter((i) => !objectives[i]).map((i) => `An event names objective ${i}, which does not exist`),
+    ...[...revealed, ...named, ...due, ...fused]
+      .filter((i) => !objectives[i])
+      .map((i) => `An event names objective ${i}, which does not exist`),
     ...called.filter((i) => !vehicles[i]?.convoy).map((i) => `An event brings in vehicle ${i}, which is not a convoy`),
     ...vehicles.flatMap(({ convoy }, i) => (convoy && !called.includes(i) ? [`Convoy ${i + 1} never comes in`] : [])),
     ...events.flatMap(({ trigger }) =>
-      trigger.kind === 'laid' && !isHeld(trigger.objective) ? ['Only a detonator charge can be laid'] : [],
+      trigger.kind === 'laid' && !isHeld(trigger.objective) && !isTimed(events, trigger.objective)
+        ? ['Only a detonator or timed charge can be laid']
+        : [],
     ),
+    ...fused.flatMap((i) =>
+      objectives[i] && (objectives[i].kind !== 'destroy' || isHeld(i))
+        ? [`A fuse needs objective ${i + 1} to be destroyed, without a detonator`]
+        : [],
+    ),
+    ...watched.filter((guard) => guard >= masters).map((guard) => `An event watches guard ${guard}, who does not exist`),
     ...(objectives.some((_, i) => isHeld(i)) && !called.length ? ['A detonator needs a convoy to blow'] : []),
     ...objectives.flatMap(({ hidden }, i) => (hidden && !revealed.includes(i) ? [`Objective ${i + 1} is never revealed`] : [])),
     ...events
@@ -456,13 +472,19 @@ const eventProblems = ({ events = [], objectives, levels, vehicles }: MissionJso
   ]
 }
 
+const problemsOfDogs = ({ dogs = [], guards }: MissionJson): string[] => {
+  const masters = guards.reduce((sum, { followers }) => sum + 1 + followers, 0)
+  return dogs.flatMap(({ master }, i) => (master < masters ? [] : [`Dog ${i + 1} has a missing master`]))
+}
+
 export const missionProblems = (json: MissionJson): string[] => {
   const kinds = json.team.map(({ specialist }) => specialist)
   const twice = new Set(kinds).size < kinds.length ? ['A specialist is in the team twice'] : []
   const crews = json.vehicles.reduce((sum, { crew }) => sum + crew.length, json.reinforcements?.count ?? 0)
   const guards = json.guards.reduce((sum, { followers }) => sum + 1 + followers, crews)
   const machines = json.cameras.length + json.drones.length
-  const crowd = guards > MAX_GUARDS ? [`${guards} guards with the reinforcements, for at most ${MAX_GUARDS}`] : []
+  const most = json.maxGuards ?? MAX_GUARDS
+  const crowd = guards > most ? [`${guards} guards with the reinforcements, for at most ${most}`] : []
   const plan = [
     ...twice,
     ...crowd,
@@ -476,6 +498,7 @@ export const missionProblems = (json: MissionJson): string[] => {
     ...problemsOfLinks(json),
     ...problemsOfDoors(json),
     ...problemsOfTargets(json),
+    ...problemsOfDogs(json),
     ...problemsOfWards(json),
     ...eventProblems(json),
   ]

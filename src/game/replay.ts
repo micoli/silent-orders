@@ -3,6 +3,7 @@ import { packSnapshot, unpackSnapshot } from '../net/compressedTransport'
 import { missionById } from '../shared/mission/missions'
 import { SPECIALISTS } from '../shared/mission/schema'
 import { commandSchema } from '../shared/world/commands'
+import { keepKept, readKept } from './shelf'
 
 // Far beyond any real game.
 const MAX_LINK = 200_000
@@ -57,18 +58,15 @@ export const isKeptReplay = (value: string): boolean => {
 // The last game won, null when there is none this version can read.
 export const keptReplay = (game: string): Replay | null => {
   try {
-    return parse(JSON.parse(localStorage.getItem(keyOf(game)) ?? 'null'))
+    return parse(JSON.parse(readKept(keyOf(game)) ?? 'null'))
   } catch {
     return null
   }
 }
 
 export const keepReplay = (game: string, replay: Replay): void => {
-  try {
-    localStorage.setItem(keyOf(game), JSON.stringify(replay))
-  } catch {
-    // It can still be watched from the debrief.
-  }
+  // When it cannot be stored, it can still be watched from the debrief.
+  keepKept(keyOf(game), JSON.stringify(replay))
 }
 
 export const encodeReplay = async (replay: Replay): Promise<string> =>

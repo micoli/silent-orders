@@ -5,7 +5,7 @@ import { eventSchema } from './events.ts'
 export const ERAS = ['1943', 'cold-war', '2020s', '2350'] as const
 // Whose side the guards are on, in 2350 only.
 export const FACTIONS = ['alliance', 'tharsis'] as const
-export const SPECIALISTS = ['infiltrator', 'marksman', 'sapper', 'diver', 'spy', 'technician'] as const
+export const SPECIALISTS = ['infiltrator', 'marksman', 'sapper', 'diver', 'spy', 'technician', 'handler'] as const
 export const GUARDS = ['sentry', 'patroller', 'officer'] as const
 export const SURFACES = [
   'grass',
@@ -32,7 +32,10 @@ export const WARD_VOICES = ['man', 'woman'] as const
 export const MAX_WARDS = 10
 export const MAX_PASSERS = 30
 export const MAX_GUARDS = 25
+// What a mission may raise it to with `maxGuards`.
+export const MAX_CROWD = 35
 export const MAX_MACHINES = 12
+export const MAX_DOGS = 8
 export const MAX_WIDTH = 80
 export const MAX_HEIGHT = 60
 
@@ -61,6 +64,7 @@ const supplies = z.strictObject({
   traps: z.number().int().min(0).optional(),
   grenades: z.number().int().min(0).optional(),
   cartridges: z.number().int().min(0).optional(),
+  steaks: z.number().int().min(0).optional(),
 })
 
 // A place a guard stops at, for `wait` seconds. `facing` is in degrees, 0 to the right of the plan and 90 down it; absent, the guard looks ahead.
@@ -122,6 +126,8 @@ const objective = z.discriminatedUnion('kind', [
     item: z.string().min(1).optional(),
     // Its charge waits for the order to fire, which only counts with a convoy within reach of the blast.
     detonator: z.boolean().optional(),
+    // No charge is laid before that objective is done: what it is made of.
+    needs: z.number().int().min(0).optional(),
     // The stretch of wall the target stands on, which goes with it.
     opens: z.strictObject({ from: pair, to: pair }).optional(),
   }),
@@ -149,6 +155,9 @@ export const missionSchema = z.strictObject({
   name: text,
   era: z.enum(ERAS),
   faction: z.enum(FACTIONS).optional(),
+  // Aimed at someone's life, which the search filters on.
+  assassination: z.boolean().optional(),
+  maxGuards: z.number().int().min(MAX_GUARDS).max(MAX_CROWD).optional(),
   // In 2350 only: everything outside the rooms is in the vacuum.
   airless: z.boolean().optional(),
   // The air each specialist has for the vacuum, in seconds.
@@ -202,6 +211,11 @@ export const missionSchema = z.strictObject({
       }),
     )
     .default([]),
+  // Each follows its master, a guard by their number in the game, and starts where they do.
+  dogs: z
+    .array(z.strictObject({ master: z.number().int().min(0) }))
+    .max(MAX_DOGS)
+    .optional(),
   alarms: z.array(spot).default([]),
   airStations: z.array(spot).default([]),
   panels: z.array(panel).default([]),

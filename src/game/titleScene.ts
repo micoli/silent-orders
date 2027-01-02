@@ -27,7 +27,10 @@ const nextSet = () => {
   return shown
 }
 
-const crew = () => [...SPECIALISTS].sort(() => Math.random() - 0.5).slice(0, TEAM.length)
+const crew = () =>
+  SPECIALISTS.filter((kind) => kind !== 'handler')
+    .sort(() => Math.random() - 0.5)
+    .slice(0, TEAM.length)
 
 const bodyAt = (x: number, y: number, facing: number, moving = false): Body => ({
   level: 0,

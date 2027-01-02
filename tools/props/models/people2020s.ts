@@ -163,3 +163,20 @@ export const officer2020s = () =>
     hair: 'black',
     gear: [...plateCarrier('black', 'iron'), ...openCollar('white'), ...radio(-34, 1.18)],
   })
+
+export const handler2020s = () =>
+  person({
+    coat: 'olive_dark',
+    trousers: 'charcoal',
+    hands: 'wood_dark',
+    hat: [...headset('black')],
+    hair: 'wood_dark',
+    look: { mood: 'smile', beard: 'stubble' },
+    gear: [
+      neckline('khaki'),
+      ...openCollar('olive_dark'),
+      ...chestRig('olive'),
+      box(0.23, 0, 0.78, 0.14, 0.24, 0.24, 'wood'),
+      box(0.23, 0, 1.02, 0.14, 0.24, 0.03, 'red'),
+    ],
+  })

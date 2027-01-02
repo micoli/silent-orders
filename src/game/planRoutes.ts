@@ -5,7 +5,7 @@ import { findPath, type Leg, nearestFree, type Ways } from '../shared/space/path
 import { heightOf, spotOf } from '../shared/world/body'
 import { ABILITIES } from '../shared/world/commands'
 import { placeOf } from '../shared/world/orders'
-import { aheadUntil, type Step, stepsOf } from '../shared/world/plan'
+import { aheadUntil, type Step, stepsOf, takesBody } from '../shared/world/plan'
 import { type Specialist, waysOf } from '../shared/world/specialist'
 import type { World } from '../shared/world/world'
 import { type AirCost, airCostOf, airSpent, type Walker, walkerOf } from './air'
@@ -83,7 +83,7 @@ export class PlanRoutes {
   private breathe(world: World, who: Specialist, { id, command }: Step, walk: Walk, breath: Breath): AirCost | null {
     if (command.do === 'crawl') breath.crawling = !breath.crawling
     const running = command.do === 'walk' && command.running
-    const laden = command.do !== 'carry' && world.isLadenAfter(who.kind, id)
+    const laden = !takesBody(command.do) && world.isLadenAfter(who.kind, id)
     const walker = walkerOf({ kind: who.kind, crawling: breath.crawling, carrying: laden ? 0 : null }, running)
     if (running) breath.crawling = walker.crawling
     const seconds = walk ? this.spent(world.mission, walk, walker) : 0
@@ -123,7 +123,7 @@ export class PlanRoutes {
     if (!target) return { at: stand, route: [stand], stand, walk: null }
     const far = 'target' in command && ABILITIES[command.do].far && distance(stand, target) <= ABILITIES[command.do].reach
     if (far) return { at: target, route: [stand, target], stand, walk: null }
-    const laden = command.do !== 'carry' && world.isLadenAfter(kind, id)
+    const laden = !takesBody(command.do) && world.isLadenAfter(kind, id)
     const ways = waysOf({ kind, carrying: laden ? 0 : null })
     const moves = 'target' in command && 'guard' in command.target
     const goal = moves ? rounded(target) : target

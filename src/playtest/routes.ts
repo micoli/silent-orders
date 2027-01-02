@@ -16,9 +16,9 @@ import type { SpecialistKind, Spot } from '../shared/mission/schema'
 import { findPath, type Ways, watersAround } from '../shared/space/path'
 import { canPierce, canSee } from '../shared/space/sight'
 import { guardsOf } from '../shared/world/guard'
-import { ARM_REACH, DROWN_REACH, HACK, RIFLE } from '../shared/world/rules'
+import { ARM_REACH, DROWN_REACH, HACK, RIFLE, STEAK } from '../shared/world/rules'
 import { chestAt, waysOf } from '../shared/world/specialist'
-import { placeOf } from './devices'
+import { dogIdOf, placeOf } from './devices'
 import type { HackDevice, Step, Walkthrough } from './walkthrough'
 
 export interface Route {
@@ -78,6 +78,12 @@ export const goalsOf = (mission: Mission, step: Step | undefined): Spot[] => {
     )
   }
   if ('drown' in step) return patrolOf(mission, step.drown).flatMap((stop) => watersAround(mission, stop, DROWN_REACH))
+  // A dog keeps to its master.
+  if ('steak' in step) {
+    return patrolOf(mission, dogIdOf(mission, step.steak)).flatMap((stop) =>
+      nodesWhere(mission, stop.level, (each) => distance(each, stop) <= STEAK.reach && canSee(mission, chestAt(each), chestAt(stop))),
+    )
+  }
   if ('snipe' in step) {
     return patrolOf(mission, step.snipe).flatMap((stop) =>
       nodesWhere(mission, stop.level, (each) => distance(each, stop) <= RIFLE.reach && canSee(mission, chestAt(each), chestAt(stop))),

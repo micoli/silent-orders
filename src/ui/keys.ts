@@ -8,6 +8,8 @@ export const ABILITY_KEYS: Record<Ability, string> = {
   tie: 'n',
   // Shared with tying up, which comes first.
   gag: 'n',
+  bind: 'n',
+  haul: 'n',
   carry: 'g',
   shoot: 'f',
   take: 'x',
@@ -33,4 +35,5 @@ export const ABILITY_KEYS: Record<Ability, string> = {
   hologram: 'z',
   hack: 'o',
   escort: '.',
+  steak: 'a',
 }

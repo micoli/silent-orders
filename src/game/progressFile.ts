@@ -1,6 +1,7 @@
 import { z } from 'zod'
 import { isKeptReplay } from './replay'
 import { isKeptTree } from './saves'
+import { inDatabase, isShelved, keepAllInDatabase, keptKeys, readKept } from './shelf'
 
 const ROOT = 'silent-orders/'
 const GAME = 'silent-orders'
@@ -30,7 +31,10 @@ const usableOnly = (progress: Progress): Progress =>
 
 export const collectProgress = (storage: Storage): Progress => {
   const keys = Array.from({ length: storage.length }, (_, i) => storage.key(i)!).filter((key) => key.startsWith(ROOT))
-  return usableOnly(Object.fromEntries(keys.map((key) => [key.slice(ROOT.length), storage.getItem(key)!])))
+  const stored = keys.map((key) => [key, storage.getItem(key)!])
+  const shelved = inDatabase() ? keptKeys().map((key) => [key, readKept(key)!]) : []
+  const entries = [...stored, ...shelved].map(([key, value]) => [key!.slice(ROOT.length), value!])
+  return usableOnly(Object.fromEntries(entries))
 }
 
 export const writeProgress = (kept: Progress): string => JSON.stringify({ game: GAME, format: FORMAT, kept })
@@ -62,21 +66,37 @@ const medalsIn = (value: string | null): unknown[] => {
 const merged = (key: string, before: string | null, value: string): string =>
   key.startsWith(MEDALS) ? JSON.stringify([...new Set([...medalsIn(before), ...medalsIn(value)])]) : value
 
-// Everything or nothing: false when it does not fit, and the device keeps what it had.
-export const restoreProgress = (storage: Storage, progress: Progress): boolean => {
+// Puts back what was there, null when it does not all fit.
+const writeAll = (storage: Storage, entries: [string, string][]): (() => void) | null => {
   const before = new Map<string, string | null>()
-  try {
-    for (const [key, value] of Object.entries(progress)) {
-      const place = ROOT + key
-      const old = storage.getItem(place)
-      before.set(place, old)
-      storage.setItem(place, merged(key, old, value))
-    }
-    return true
-  } catch {
+  const undo = () => {
     // All removed first, so that the old values fit again.
     for (const place of before.keys()) storage.removeItem(place)
     for (const [place, old] of before) if (old !== null) storage.setItem(place, old)
-    return false
   }
+  try {
+    for (const [place, value] of entries) {
+      const old = storage.getItem(place)
+      before.set(place, old)
+      storage.setItem(place, merged(place.slice(ROOT.length), old, value))
+    }
+    return undo
+  } catch {
+    undo()
+    return null
+  }
+}
+
+// Everything or nothing: false when it does not fit, and the device keeps what it had.
+export const restoreProgress = async (storage: Storage, progress: Progress): Promise<boolean> => {
+  const entries = Object.entries(progress).map(([key, value]): [string, string] => [ROOT + key, value])
+  const forDatabase = (key: string) => inDatabase() && isShelved(key)
+  const undo = writeAll(
+    storage,
+    entries.filter(([key]) => !forDatabase(key)),
+  )
+  if (!undo) return false
+  if (await keepAllInDatabase(entries.filter(([key]) => forDatabase(key)))) return true
+  undo()
+  return false
 }

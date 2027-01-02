@@ -332,10 +332,47 @@
   gap: 6px 4px;
 }
 .action {
+  -webkit-touch-callout: none;
+  user-select: none;
   width: 72px;
   font-size: 15px;
   line-height: 1.1;
   text-shadow: 0 1px 4px #000;
+}
+.stack {
+  position: relative;
+}
+.stack .above {
+  position: absolute;
+  bottom: calc(100% + 12px);
+  left: 50%;
+  translate: -50% 0;
+  display: flex;
+  gap: 8px;
+}
+.stack .more {
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  translate: -50% 0;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 22px;
+  border-radius: 11px;
+  background: var(--night);
+}
+.stack .more::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  margin-top: 4px;
+  border: solid currentColor;
+  border-width: 2px 0 0 2px;
+  rotate: 45deg;
+}
+.stack .more:disabled {
+  opacity: 0.4;
 }
 .disc {
   position: relative;

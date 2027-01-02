@@ -44,6 +44,7 @@ const thingsOf = (world: World): Thing[] => [
     z: level * LEVEL_HEIGHT + 0.9,
     turn: 0,
   })),
+  ...world.steaks.map(({ level, x, y }) => ({ key: `steak-${x}-${y}`, model: 'steak', x, y, z: level * LEVEL_HEIGHT, turn: 0 })),
   // A cut wire hangs from an alarm that no longer rings.
   ...world.deadAlarms.map(({ alarm }) => {
     const { level, x, y } = world.mission.alarms[alarm]!

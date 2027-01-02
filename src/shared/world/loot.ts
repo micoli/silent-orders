@@ -10,6 +10,7 @@ const FAVOURITE: Partial<Record<SpecialistKind, Loot['supply']>> = {
   infiltrator: 'medkits',
   sapper: 'grenades',
   marksman: 'cartridges',
+  handler: 'medkits',
 }
 
 // What a specialist finds on a body. A mission that gives none of a supply does not let it be found either.

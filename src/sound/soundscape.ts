@@ -221,7 +221,13 @@ export class Soundscape {
 
   private chat(world: World, seconds: number): void {
     const talkers = world.guards.filter(
-      (guard) => guard.condition === 'up' && !guard.machine && guard.state === 'calm' && isHeard(world, guard) && this.isInReach(guard),
+      (guard) =>
+        guard.condition === 'up' &&
+        !guard.machine &&
+        guard.kind !== 'dog' &&
+        guard.state === 'calm' &&
+        isHeard(world, guard) &&
+        this.isInReach(guard),
     )
     const entertained = talkers.find((guard) => isListening(world, guard))
     this.untilChatter -= seconds

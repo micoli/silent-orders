@@ -4,12 +4,17 @@ import type { Command } from '../shared/world/commands'
 import { TICK_SECONDS } from '../shared/world/rules'
 import { World } from '../shared/world/world'
 import { leastAir } from './air'
-import { targetOf } from './devices'
+import { dogIdOf, targetOf } from './devices'
 import type { Step, Walkthrough } from './walkthrough'
 
 const LIMIT = 900
 
-const commandsOf = (mission: Mission, step: Step): Command[] => {
+const commandsOf = (world: World, step: Step): Command[] => {
+  const { mission } = world
+  if ('steak' in step) {
+    const dog = world.guards.find(({ id }) => id === dogIdOf(mission, step.steak))
+    return dog ? [{ do: 'steak', target: { at: { level: dog.level, x: dog.x, y: dog.y } } }] : []
+  }
   if ('go' in step) return [{ do: 'walk', to: { level: step.go[2] ?? 0, x: step.go[0], y: step.go[1] }, running: false }]
   if ('cut' in step) return [{ do: 'cut', target: { at: { level: step.cut[2] ?? 0, x: step.cut[0], y: step.cut[1] } } }]
   if ('take' in step) return [{ do: 'take', target: { objective: step.take } }]
@@ -48,7 +53,7 @@ export const rushThrough = (mission: Mission, steps: Walkthrough): World => {
   }
   const isIdle = (kind: SpecialistKind) => () => world.specialists.some((who) => who.kind === kind && !who.order && !who.legs.length)
   for (const step of steps) {
-    for (const command of commandsOf(mission, step)) world.order(step.who, command)
+    for (const command of commandsOf(world, step)) world.order(step.who, command)
     until(isIdle(step.who))
   }
   const { level, points } = mission.extraction

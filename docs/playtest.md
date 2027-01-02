@@ -220,6 +220,7 @@ What the simulated player of [ADR 0010](adr/0010-missions-are-proved-by-a-simula
 | The Woodpecker | cold-war | 20 | 5 | 3/4 | 1/6 | 9:05 | 19.9 |
 | The Kabul palace | cold-war | 19 | 7 | 1/4 | 1/6 | 9:11 | 18.7 |
 | The last ferry | 2020s | 24 | 6 | 2/4 | 0/6 | 9:29 | 23.4 |
+| The Valkyrie | 1943 | 22 | 6 | 4/4 | 0/6 | 11:23 | 18.3 |
 | The island summit | 2020s | 26 | 6 | 2/4 | 0/6 | 9:50 | 16.8 |
 
 Ranks follow these results together with the size of the mission and its number of guards; ten games are too few to separate neighbours. The simulated player foresees the patrols without having to watch them first, so a person takes longer, and a mission it loses often is not proved hard for a person, nor the other way round. It mostly sneaks: stealing uniforms, talking, traps and grenades are left for people to find.

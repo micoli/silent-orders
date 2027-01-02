@@ -125,6 +125,40 @@ What the first missions of the era taught:
 - A way that needs a hologram or a pulse is shown by a test of `src/playtest`, as [greenhouse.test.ts](../../src/playtest/greenhouse.test.ts) does.
 - A game has 300 s of computing, 200 when tuning, and is then lost as `out of time`: large maps take longer to search.
 
+## Dogs and the dog handler
+
+The rules are in [docs/dogs.md](../../docs/dogs.md).
+
+```json
+"team": [{ "specialist": "handler", "start": { "level": 0, "x": 4, "y": 26 }, "supplies": { "steaks": 5 } }, { "specialist": "infiltrator", "start": { "level": 0, "x": 6, "y": 27 } }],
+"guards": [{ "kind": "patroller", "patrol": [{ "level": 0, "x": 12, "y": 14, "wait": 4 }, { "level": 0, "x": 26, "y": 14, "wait": 4 }] }],
+"dogs": [{ "master": 0 }],
+"objectives": [{ "kind": "take", "name": { "fr": "Prendre les steaks de la cuisine", "en": "Take the steaks of the kitchen" }, "optional": true, "item": "steaks", "at": { "level": 0, "x": 4, "y": 4 } }]
+```
+
+- `master` is the number of a guard in the game, followers counted, as for `stun`; a vehicle crew cannot have a dog. The dog starts where its master does.
+- The `handler` is refused in a mission without dogs, and in 2350. Without `supplies`, 3 steaks.
+- Taking the `steaks` item gives 2 more.
+- 8 dogs at most. They do not count among the 25 guards, nor in the rank of the mission.
+- `missions:tune` moves a handler, and so their dog, but never leaves them out. A dog in the way is blamed on the handlers.
+- Walkthrough step `{ "who": "handler", "steak": 0 }`: throws a steak where the dog, by its place in `dogs` (not a guard number), eats it and falls asleep unseen. A sleeping dog is carried with `hide`, by its number in the game, which comes after all guards, crews, cameras and drones.
+
+## Timed charges and awaited guards
+
+```json
+"events": [{
+  "trigger": { "kind": "guard", "guard": 3, "level": 0, "shape": { "x": 30, "y": 10, "width": 8, "height": 6 } },
+  "warning": 20,
+  "message": { "fr": "Les officiers entrent", "en": "The officers are in" },
+  "effects": [{ "kind": "fuse", "objective": 2 }]
+}]
+```
+
+- A `guard` trigger fires when that guard, by their number in the game, walks into the zone on their own feet. Their patrol brings them there, or a `relief` effect of an earlier event.
+- A `fuse` effect names a `destroy` objective without `detonator`. The charge laid on it waits; the event arms it as the radio speaks, and it blows after `warning`. The mission is lost if no charge is laid by then.
+- With a `fuse` effect, the mission is also lost if the awaited guard is down (stunned, tied or dead) before reaching the zone: the meeting is cancelled.
+- The walkthrough only needs the `charge` step: the simulated player stands clear and does not wait for the blast.
+
 ## Passers-by
 
 ```json

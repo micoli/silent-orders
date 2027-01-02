@@ -10,6 +10,7 @@ const AT_WORK: Partial<Record<NonNullable<Specialist['order']>['do'], Stance>> =
   drown: 'crawl',
   grenade: 'throw',
   stone: 'throw',
+  steak: 'throw',
   railgun: 'aim',
   pulse: 'throw',
   hologram: 'throw',

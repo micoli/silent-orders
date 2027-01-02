@@ -15,7 +15,7 @@ The player whose machine runs the game that all others join.
 _Avoid_: Server
 
 **Specialist**:
-One of the six members of the team, each with abilities no other has. A specialist is never a bot.
+One of the seven members of the team, each with abilities no other has. A specialist is never a bot.
 _Avoid_: Commando, class, hero, unit
 
 **Team**:
@@ -59,6 +59,17 @@ _Avoid_: Breach alone, which is that of a hull
 
 **Crew**:
 The guards of a vehicle, the driver first.
+
+**Dog**:
+A watcher which follows its master, sees someone lying down from far and barks. It is never killed, only put to sleep with a steak, and can then be carried.
+
+**Master**:
+The guard a dog follows.
+_Avoid_: Handler, which is the specialist
+
+**Steak**:
+What the dog handler throws to draw a dog away and put it to sleep for good.
+_Avoid_: Bait, meat
 
 **Machine**:
 A camera or a drone: it watches and calls the guards, but does not fight.
@@ -108,6 +119,10 @@ _Avoid_: Marine, swimmer
 **Spy**:
 The specialist who wears disguises and distracts guards.
 _Avoid_: Infiltrator
+
+**Dog handler**:
+The specialist who puts dogs to sleep with steaks. They carry neither blade nor firearm.
+_Avoid_: Trainer, handler alone
 
 **Technician**:
 The specialist who disables alarms, cameras and locks.

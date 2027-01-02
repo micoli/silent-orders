@@ -16,6 +16,7 @@ const STRIDE = 9
 const OFFICER = 1
 const MACHINE = 2
 const ABOARD = 4
+const DOG = 8
 
 interface Around {
   poses: Pose[]
@@ -28,6 +29,8 @@ const SPARE = { cells: 0.5, steps: 0.4, angle: radians(6) }
 
 type Watcher = Pick<Guard, 'id' | 'kind' | 'level' | 'x' | 'y' | 'z' | 'facing' | 'condition' | 'state' | 'machine' | 'ride' | 'hacked'> & {
   blinded: boolean
+  // A dog on its way to a steak sees nobody.
+  feeding: boolean
   // The airlock they are going through, where they see nothing.
   airlock: string | null
 }
@@ -84,18 +87,45 @@ const airlockKey = ({ from, to }: Link): string =>
     .sort()
     .join()
 
-const openingsOf = ({ mission, done, breaches, lockedAirlocks, events, guards }: World): string =>
-  `${breaches.join()}/${lockedAirlocks.join()}/${events.map(({ fired }) => fired).join()}/${guards.length}/${blownOf(mission, done).join()}`
+const openingsOf = ({ mission, done, breaches, lockedAirlocks, events, guards, steaks, charges }: World): string =>
+  `${breaches.join()}/${lockedAirlocks.join()}/${events.map(({ fired }) => fired).join()}/${guards.length}/${blownOf(mission, done).join()}/${steaks.map(({ dog }) => dog).join()}/${charges.filter(({ timed }) => timed).length}`
 // A click lands beside a spot, where a corner may no longer hide anyone.
 const AROUND = [[0, 0], [-0.25, -0.25], [0.25, -0.25], [-0.25, 0.25], [0.25, 0.25]] // biome-ignore format: offsets
 
 // What is seen from each place does not change during a mission: fences never hide anything.
 const sightsIn = new WeakMap<Mission, Map<string, Pose['sight']>>()
 
-const watcherOf = (guard: Guard): Watcher => {
+const watcherOf = (guard: Guard, feeding: boolean): Watcher => {
   const { id, kind, level, x, y, z, facing, condition, state, machine, ride, hacked, blind } = guard
   const airlock = inAirlock(guard) ? airlockKey(guard.legs[0]!.link!) : null
-  return { id, kind, level, x, y, z, facing, condition, state, machine, ride: ride && { ...ride }, hacked, blinded: blind > 0, airlock }
+  return {
+    id,
+    kind,
+    level,
+    x,
+    y,
+    z,
+    facing,
+    condition,
+    state,
+    machine,
+    ride: ride && { ...ride },
+    hacked,
+    blinded: blind > 0,
+    airlock,
+    feeding,
+  }
+}
+
+// The world as it goes when nobody disturbs it.
+export const undisturbed = (original: Mission, world: World): World => {
+  const copy = World.restore(original, world.save())
+  // Nobody foresees an event: in the forecast, what has not happened never does.
+  for (const event of copy.events) if (!event.fired) Object.assign(event, { warned: Number.MAX_VALUE })
+  // Only someone talking to a guard changes what the guards do.
+  const speakers = copy.specialists.filter(({ order }) => order?.do === 'talk')
+  copy.specialists.splice(0, copy.specialists.length, ...speakers)
+  return copy
 }
 
 // Where guards will be if nobody disturbs them, which a player learns by watching them for a while.
@@ -123,9 +153,7 @@ export class Forecast {
     // In seconds, before and after a guard looks.
     private readonly caution: number,
   ) {
-    const copy = World.restore(original, world.save())
-    // Nobody foresees an event: in the forecast, what has not happened never does.
-    for (const event of copy.events) if (!event.fired) Object.assign(event, { warned: Number.MAX_VALUE })
+    const copy = undisturbed(original, world)
     // A cut fence hid nothing, a door did.
     const isChanged =
       world.unlocked.length ||
@@ -137,13 +165,17 @@ export class Forecast {
     this.unlocked = world.unlocked.length
     this.openings = openingsOf(world)
     this.panels = world.charges.flatMap(({ panel }) => panel ?? [])
-    // Only someone talking to a guard changes what the guards do.
-    const speakers = copy.specialists.filter(({ order }) => order?.do === 'talk')
-    copy.specialists.splice(0, copy.specialists.length, ...speakers)
     this.start = world.time
     this.charges = world.charges.flatMap(({ objective }) => objective ?? [])
     for (let i = 0; i <= HORIZON / FRAME; i++) {
-      this.frames.push(copy.guards.map(watcherOf))
+      this.frames.push(
+        copy.guards.map((guard) =>
+          watcherOf(
+            guard,
+            copy.steaks.some(({ dog }) => dog === guard.id),
+          ),
+        ),
+      )
       for (let k = 0; k < TICKS; k++) copy.step(TICK_SECONDS)
     }
     this.poses = this.posesOf()
@@ -163,7 +195,7 @@ export class Forecast {
     )
       return false
     return world.guards.every((guard, i) => {
-      const { condition, state, facing, hacked, blinded, ...at } = frame[i]!
+      const { condition, state, facing, hacked, blinded, feeding: _, ...at } = frame[i]!
       if (guard.hacked !== hacked || guard.blind > 0 !== blinded) return false
       const isAsExpected = distance(guard, at) < 0.45 && Math.abs(angleGap(guard.facing, facing)) < 0.6
       return guard.carried || (guard.condition === condition && guard.state === state && (condition !== 'up' || isAsExpected))
@@ -233,7 +265,7 @@ export class Forecast {
     sightsIn.set(this.mission, sights)
     this.frames.forEach((guards, frame) => {
       for (const guard of guards) {
-        if (guard.condition !== 'up' || guard.hacked || guard.blinded || guard.airlock) continue
+        if (guard.condition !== 'up' || guard.hacked || guard.blinded || guard.airlock || guard.feeding) continue
         const { id, z, facing } = guard
         const [x, y] = [Math.round(guard.x * EYE_GRID) / EYE_GRID, Math.round(guard.y * EYE_GRID) / EYE_GRID]
         const eye = `${x}/${y}/${z.toFixed(1)}`
@@ -284,7 +316,11 @@ export class Forecast {
     })
     const data = new Float64Array(poses.length * STRIDE)
     poses.forEach(({ guard, ahead, cone }, i) => {
-      const flags = (guard.kind === 'officer' ? OFFICER : 0) | (guard.machine ? MACHINE : 0) | (guard.ride?.aboard ? ABOARD : 0)
+      const flags =
+        (guard.kind === 'officer' ? OFFICER : 0) |
+        (guard.machine ? MACHINE : 0) |
+        (guard.ride?.aboard ? ABOARD : 0) |
+        (guard.kind === 'dog' ? DOG : 0)
       data.set([guard.x, guard.y, guard.z, ahead.x, ahead.y, cone.near, cone.far, cone.cosine, flags], i * STRIDE)
     })
     const around = { poses, data }
@@ -302,12 +338,14 @@ export class Forecast {
     const { poses, data } = this.posesAround(spot)
     for (let n = 0, at = 0; n < poses.length; n++, at += STRIDE) {
       const flags = data[at + 8]!
-      if (disguised && !(flags & OFFICER)) continue
-      const reach = (disguised ? OFFICER_EXPOSES.reach : data[at + (crawling ? 5 : 6)]!) + SPARE.cells
+      // Uniforms do not fool a dog.
+      const isFooled = disguised && !(flags & DOG)
+      if (isFooled && !(flags & OFFICER)) continue
+      const reach = (isFooled ? OFFICER_EXPOSES.reach : data[at + (crawling ? 5 : 6)]!) + SPARE.cells
       const dx = sx - data[at]!
       const dy = sy - data[at + 1]!
       const gap = dx * dx + dy * dy
-      const inEarshot = !(flags & (MACHINE | ABOARD)) && !crawling && !disguised && Math.abs(data[at + 2]! - sz) < 1 && gap <= earshot
+      const inEarshot = !(flags & (MACHINE | ABOARD | DOG)) && !crawling && !disguised && Math.abs(data[at + 2]! - sz) < 1 && gap <= earshot
       const heard = inEarshot && carries(this.mission, spot, poses[n]!.guard)
       if (
         gap > reach * reach ||
@@ -370,8 +408,9 @@ export class Forecast {
       spot,
       look,
       ({ guard, runs }) => {
-        // An officer close by sees through the crowd.
-        const isExposing = guard.kind === 'officer' && distance(guard, spot) <= OFFICER_EXPOSES.reach + SPARE.cells
+        // A dog, and an officer close by, see through the crowd.
+        const isExposing =
+          guard.kind === 'dog' || (guard.kind === 'officer' && distance(guard, spot) <= OFFICER_EXPOSES.reach + SPARE.cells)
         if (isHideable && !isExposing) isCovered ??= this.coverOf(spot, bold)
         for (const [first, last] of runs) {
           const [from, to] = [Math.max(0, first - spare), Math.min(watched.length, last + spare + 1)]

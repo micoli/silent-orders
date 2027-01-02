@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { DATED, inEra } from '../../src/game/eras'
+import { DATED, inEra, isDrawnIn } from '../../src/game/eras'
 import { JOINTS } from '../../src/game/pose'
 import { VARIANTS, variantName } from '../../src/game/variants'
 import { CATALOG, GROUPS, ITEMS } from '../../src/shared/mission/catalog'
@@ -52,7 +52,8 @@ describe('the catalogue', () => {
   })
 
   it('has a model of each dated one for every era', () => {
-    for (const name of DATED) for (const era of ERAS) expect(MODELS[inEra(name, era)], `${name} in ${era}`).toBeDefined()
+    for (const name of DATED)
+      for (const era of ERAS.filter((era) => isDrawnIn(name, era))) expect(MODELS[inEra(name, era)], `${name} in ${era}`).toBeDefined()
   })
 })
 
@@ -86,11 +87,11 @@ describe('the drawings of 2350', () => {
 describe('the people and vehicles of 2350', () => {
   const RANKS = ['guard', 'officer'].flatMap((rank) => ['alliance', 'tharsis'].map((faction) => `${rank}-${faction}`))
   const GUARDS = RANKS.flatMap((name) => [`${name}-2350`, `${name}-suit-2350`])
-  const PEOPLE = [...SPECIALISTS.map((kind) => inEra(kind, '2350')), ...GUARDS]
+  const PEOPLE = [...SPECIALISTS.filter((kind) => isDrawnIn(kind, '2350')).map((kind) => inEra(kind, '2350')), ...GUARDS]
   const nodes = (name: string) => new Set(MODELS[name]!().flatMap(({ node }) => (node ? [node.name] : [])))
 
   it('are within the budget', () => {
-    for (const name of [...PEOPLE, ...DATED.map((model) => inEra(model, '2350'))]) {
+    for (const name of [...PEOPLE, ...DATED.filter((model) => isDrawnIn(model, '2350')).map((model) => inEra(model, '2350'))]) {
       expect(triangleCount(MODELS[name]!()), name).toBeLessThanOrEqual(4000)
     }
   })
@@ -107,7 +108,8 @@ describe('the people and vehicles of 2350', () => {
 
   it('holds the same things as in the 2020s', () => {
     const held = (name: string) => ['rifle', 'pistol', 'knife'].filter((thing) => nodes(name).has(thing))
-    for (const kind of SPECIALISTS) expect(held(`${kind}-2350`), kind).toEqual(held(`${kind}-2020s`))
+    for (const kind of SPECIALISTS.filter((kind) => isDrawnIn(kind, '2350')))
+      expect(held(`${kind}-2350`), kind).toEqual(held(`${kind}-2020s`))
     for (const name of GUARDS) expect(held(name), name).toEqual(held(name.startsWith('guard') ? 'guard-2020s' : 'officer-2020s'))
   })
 

@@ -67,6 +67,17 @@
         "done": [["*Hauled* it in.", "eager"]]
       }
     },
+    "handler": {
+      "voice": "bm_lewis",
+      "lines": {
+        "select": [["*Easy*, now.", "firm"], ["I'm *with* you.", "ready"], ["*Aye*?", "ready"]],
+        "accept": [["Good as *done*.", "firm"], ["*Nice* and quiet.", "firm"], ["*Right* you are.", "eager"], ["*Heel*.", "firm"]],
+        "refuse": [["*Not* a chance.", "flat"], ["*Bad* idea.", "doubtful"], ["*No*.", "flat"]],
+        "hurt": [["*Ah!* I'm hit!", "hurt"], ["*Ouch!* That bites!", "hurt"]],
+        "down": [["I'm *down*... mind the dogs...", "fading"]],
+        "done": [["*Good* boy.", "playful"]]
+      }
+    },
     "technician": {
       "voice": "bm_fable",
       "lines": {

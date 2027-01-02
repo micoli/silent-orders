@@ -1,7 +1,7 @@
 import * as THREE from 'three'
 import { radians } from '../shared/geometry/angle'
 import type { Mission } from '../shared/mission/compile'
-import { MAX_GUARDS, MAX_MACHINES } from '../shared/mission/schema'
+import { MAX_CROWD, MAX_MACHINES } from '../shared/mission/schema'
 import { visibleStretches } from '../shared/space/stretches'
 import { coneOf, type Guard, guardEye, TOUCHING } from '../shared/world/guard'
 import { CHEST, CLOSE } from '../shared/world/rules'
@@ -10,7 +10,7 @@ const RAYS = 28
 // For the rest of the turn, where a guard only notices who is right beside them.
 const SIDE_RAYS = 116
 const FLOATS_PER_PIECE = 18
-const CAPACITY = (MAX_GUARDS + MAX_MACHINES) * (RAYS * 6 + SIDE_RAYS * 2) * FLOATS_PER_PIECE
+const CAPACITY = (MAX_CROWD + MAX_MACHINES) * (RAYS * 6 + SIDE_RAYS * 2) * FLOATS_PER_PIECE
 const LIFT = 0.05
 // With more cones than this, they are redrawn ten times a second instead of at every frame.
 const MANY = 6

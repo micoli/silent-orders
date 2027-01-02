@@ -10,6 +10,31 @@ const definition = {
   extraction: 'here',
 }
 
+const dogged = { ...definition, dogs: [{ master: 2 }, { master: 3 }] }
+
+it('keeps each dog with its master, and names the same dog, once others are left out', () => {
+  // Guards 0 and 1 are the first and its follower: guard 2 leaves, then the dog of the last is number 3.
+  const walkthrough = [{ who: 'infiltrator', stun: 5 }]
+  const left = tweaked({ ...dogged, dogs: [{ master: 3 }], walkthrough }, { drop: ['guard 1'] })
+  expect(left.dogs).toEqual([{ master: 2 }])
+  expect(left.walkthrough).toEqual([{ who: 'infiltrator', stun: 4 }])
+  expect(tweaked(dogged, { drop: ['guard 1'] }).dogs).toEqual([{ master: 2 }])
+  expect(tweaked(definition, {})).not.toHaveProperty('dogs')
+})
+
+it('renumbers the guards of the events and the hidden dog once others are left out', () => {
+  const events = [
+    { trigger: { kind: 'guard', guard: 3 }, effects: [{ kind: 'fuse', objective: 0 }] },
+    { trigger: { kind: 'time', seconds: 1 }, effects: [{ kind: 'relief', guard: 4 }] },
+  ]
+  // Dog 5 is the second of the two, after the four guards.
+  const walkthrough = [{ who: 'handler', hide: 5 }]
+  const left = tweaked({ ...dogged, events, walkthrough }, { drop: ['guard 0'] })
+  expect(left.events[0].trigger.guard).toBe(1)
+  expect(left.events[1].effects[0].guard).toBe(2)
+  expect(left.walkthrough).toEqual([{ who: 'handler', hide: 3 }])
+})
+
 it('still names the same guard once others are left out', () => {
   const { guards, walkthrough } = tweaked(definition, { drop: ['guard 0'] })
   expect(guards.map(({ patrol }: { patrol: { x: number }[] }) => patrol[0]!.x)).toEqual([2, 3])

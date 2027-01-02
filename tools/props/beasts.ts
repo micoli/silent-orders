@@ -6,7 +6,7 @@ import { limb, loft, type Ring } from './organic.ts'
 type Station = Parameters<typeof limb>[0][number]
 
 // A loft lying along Y: stations from the rump (+y) to the chest (-y).
-const lying = (stations: readonly (readonly [y: number, rx: number, rz: number, height: number])[], color: Color, sides = 14) =>
+export const lying = (stations: readonly (readonly [y: number, rx: number, rz: number, height: number])[], color: Color, sides = 14) =>
   rotate(
     loft(
       stations.map(([y, rx, rz, height]): Ring => [-y, rx, rz, 0, height]),

@@ -7,6 +7,7 @@ import type { Specialist } from '../shared/world/specialist'
 import type { Vehicle } from '../shared/world/vehicle'
 import type { Ward } from '../shared/world/ward'
 import type { World } from '../shared/world/world'
+import type { Progress } from './progressFile'
 import type { Replay } from './replay'
 
 export type Request =
@@ -52,6 +53,8 @@ export interface Driver {
   request: (request: Request) => boolean
   // Keeps the game for later. Absent when someone else does.
   leave?: () => void
+  // The game as it stands, alone, as a progress file holds it. Absent when not kept on this device.
+  exportGame?: () => Progress
   // Gives the game up: it is not gone on with next time.
   abandon?: () => void
 }

@@ -17,6 +17,10 @@ describe('ambience', () => {
     expect(heardIn('desert-depot')).toEqual({ calls: [], wind: true })
   })
 
+  it.each(['burma-bridge', 'burma-line'])('has no cattle in the jungle of %s', (mission) => {
+    expect(heardIn(mission).calls).toEqual(['bird'])
+  })
+
   it('has no distant cars in 2350', () => {
     expect(ambienceOf({ era: '2350', ground: 'concrete', light: 'day', levels: [] }).calls).toEqual([])
   })
