@@ -1,6 +1,5 @@
-import { CATALOG } from '../shared/mission/catalog'
 import { GUARDS, type MissionJson, SPECIALISTS } from '../shared/mission/schema'
-import { VEHICLES } from '../shared/mission/vehicles'
+import { modelsFor, vehiclesFor } from './availability'
 import { CheckBox } from './CheckBox'
 import { Choice } from './Choice'
 import { CrewFields } from './CrewFields'
@@ -36,7 +35,12 @@ export const Inspector = ({ json, selection: { list, index }, element, onChange,
       {list === 'rooms' && <Choice label="Floor" value={element.floor} values={floorsFor(json)} onChange={(floor) => set({ floor })} />}
       {list === 'surfaces' && <Choice label="Kind" value={element.kind} values={surfacesFor(json)} onChange={(kind) => set({ kind })} />}
       {list === 'furniture' && (
-        <Choice label="Model" value={element.model} values={[...CATALOG.keys()].sort()} onChange={(model) => set({ model })} />
+        <Choice
+          label="Model"
+          value={element.model}
+          values={[...new Set([...modelsFor(json.era), element.model])].sort()}
+          onChange={(model) => set({ model })}
+        />
       )}
       {list === 'furniture' && (
         <NumberField label="Quarter turns" step={1} value={element.turn} onChange={(turn = 0) => set({ turn: (turn + 4) % 4 })} />
@@ -49,7 +53,7 @@ export const Inspector = ({ json, selection: { list, index }, element, onChange,
         <Choice label="Specialist" value={element.specialist} values={SPECIALISTS} onChange={(specialist) => set({ specialist })} />
       )}
       {list === 'team' && <SuppliesFields era={json.era} supplies={element.supplies} onChange={(supplies) => set({ supplies })} />}
-      {list === 'objectives' && <ObjectiveFields objective={element} onChange={onChange} />}
+      {list === 'objectives' && <ObjectiveFields era={json.era} objective={element} onChange={onChange} />}
       {list === 'wards' && <WardFields group={element} onChange={onChange} />}
       {list === 'reinforcements' && <NumberField label="Count" step={1} value={element.count} onChange={(count = 1) => set({ count })} />}
       {['furniture', 'alarms', 'airStations', 'cameras', 'team', 'reinforcements'].includes(list) && (
@@ -84,7 +88,12 @@ export const Inspector = ({ json, selection: { list, index }, element, onChange,
       )}
       {list === 'vehicles' && (
         <>
-          <Choice label="Model" value={element.model} values={Object.keys(VEHICLES)} onChange={(model) => set({ model })} />
+          <Choice
+            label="Model"
+            value={element.model}
+            values={[...new Set([...vehiclesFor(json.era), element.model])]}
+            onChange={(model) => set({ model })}
+          />
           <CrewFields model={element.model} crew={element.crew} onChange={(crew) => set({ crew })} />
           <CheckBox label="Convoy" checked={element.convoy ?? false} onChange={(convoy) => set({ convoy: convoy || undefined })} />
         </>

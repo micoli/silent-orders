@@ -69,7 +69,7 @@ const reachOf = (ring: readonly Vec3[], angle: number) => {
   return Math.max(...reaches)
 }
 
-export const jawOf = ({ jaw }: Look, woman: boolean) => jaw ?? (woman ? 0.76 : 1)
+export const jawOf = ({ jaw }: Look, woman: boolean) => jaw ?? (woman ? 0.94 : 1)
 
 export const skinOf = (jaw: number): Skin => {
   const rings = ringsOf(jaw)

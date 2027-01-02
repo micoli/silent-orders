@@ -50,7 +50,7 @@ export const MapCanvas = ({ tool, step, onSelect, onMove, onDraw, onPlace, ...pi
 
   useEffect(() => {
     if (size.width) setView(fitted(json, size))
-  }, [json.id, size.width, size.height])
+  }, [json.id, size.width > 0])
 
   useEffect(() => {
     const element = canvas.current!
@@ -61,7 +61,7 @@ export const MapCanvas = ({ tool, step, onSelect, onMove, onDraw, onPlace, ...pi
   useEffect(() => {
     const ghost = drag?.kind === 'draw' || drag?.kind === 'box' ? drag : null
     const box = drag?.kind === 'box' || ['room', 'floor', 'surface', 'extraction'].includes(tool)
-    draw(canvas.current!, { ...picture, view, ghost: ghost && { a: ghost.a, b: ghost.b, box } })
+    draw(canvas.current!, { ...picture, tool, view, ghost: ghost && { a: ghost.a, b: ghost.b, box } })
   })
 
   const at = (event: PointerEvent): Point => {

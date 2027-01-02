@@ -12,8 +12,8 @@ body {
 .editor {
   display: grid;
   height: 100vh;
-  grid-template: auto 1fr auto / 128px 1fr 280px;
-  grid-template-areas: "head head head" "tools map side" "foot foot foot";
+  grid-template: auto minmax(0, 1fr) auto / auto auto minmax(0, 1fr) auto;
+  grid-template-areas: "head head head head" "maps tools map edit" "foot foot foot foot";
 }
 header,
 footer {
@@ -46,29 +46,84 @@ main {
 .map.select {
   cursor: default;
 }
-.tools {
-  grid-area: tools;
+.panel {
+  position: relative;
   display: flex;
   flex-direction: column;
-  gap: 3px;
-  padding: 8px;
-  overflow: auto;
+  min-height: 0;
+  background: #262b25;
 }
-.tools button {
-  white-space: nowrap;
-  overflow: hidden;
-  padding: 5px;
-  text-align: left;
+.panel.left {
+  border-right: 1px solid #4d574a;
 }
-.tools span {
-  display: inline-block;
-  width: 22px;
+.panel.right {
+  border-left: 1px solid #4d574a;
 }
-aside {
-  grid-area: side;
+.panel.edit {
+  grid-area: edit;
+}
+.panel.tools {
+  grid-area: tools;
+}
+.panel.maps {
+  grid-area: maps;
+}
+.panel > header {
+  grid-area: auto;
+  justify-content: space-between;
+}
+.panel > .body {
+  flex: 1;
   overflow: auto;
   padding: 10px;
-  background: #262b25;
+}
+.panel.closed {
+  width: 30px;
+}
+.panel.closed button {
+  height: 100%;
+  padding: 8px 4px;
+  writing-mode: vertical-rl;
+}
+.resizer {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 6px;
+  z-index: 1;
+  cursor: col-resize;
+  touch-action: none;
+}
+.left .resizer {
+  right: -3px;
+}
+.right .resizer {
+  left: -3px;
+}
+.tree,
+.tree ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.tree ul {
+  padding-left: 14px;
+}
+.tree button {
+  width: 100%;
+  padding: 2px 6px;
+  text-align: left;
+  background: none;
+  border-color: transparent;
+}
+.tree button[aria-expanded] {
+  text-transform: capitalize;
+}
+.tree button.on {
+  background: #d9a441;
+}
+.tree input {
+  width: 100%;
 }
 button,
 select,
@@ -129,14 +184,6 @@ h4 {
 .patrol li {
   margin-bottom: 10px;
   border-bottom: 1px solid #4d574a;
-}
-.models {
-  max-height: 50vh;
-  overflow: auto;
-}
-.models button {
-  margin: 2px;
-  padding: 3px 6px;
 }
 .problems h3 {
   color: #ff8a70;

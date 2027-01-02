@@ -177,7 +177,7 @@ The rules are in [docs/dogs.md](../../docs/dogs.md).
 "objectives": [{ "kind": "escort", "name": { "fr": "Escorter l'ambassadeur", "en": "Escort the ambassador" }, "group": 0, "level": 0, "shape": { "x": 2, "y": 14, "width": 6, "height": 6 } }]
 ```
 
-- `look` is `ambassador`, `banker`, `captive`, `resistant`, `deportee` or `prisoner-of-war`. `minimum` on the objective lets some of a group be lost.
+- `look` is `ambassador`, `banker`, `captive`, `resistant`, `deportee`, `prisoner-of-war`, `airman` or `mourner`. `minimum` on the objective lets some of a group be lost.
 - Passers-by hide wards as they hide specialists, except from an officer nearby: a crowd can cover a way out.
 - `"scatter": true` on an escort objective: once safe, the wards run off the nearest edge of the map and are seen no more.
 - `"passing": true` on an escort objective: a stop on the way. It is done once the group stands in the zone, and they can be led on. Their last escort objective only keeps them safe once every required stop is done.

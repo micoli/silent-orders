@@ -1,4 +1,4 @@
-import { box, spread, tube } from './kit.ts'
+import { box, type Color, spread, tube } from './kit.ts'
 
 export const wheels = (x: number, ys: number[], r = 0.36, w = 0.24) =>
   spread([-x, x], (side) => ys.map((y) => tube(side, y, r, r, w, 'tyre', 'X', 12)))
@@ -15,3 +15,15 @@ export const lightBars = (width: number, y: number, z: number) => [
   box(0, y, z, width, 0.05, 0.06, 'lamp'),
   box(0, -y, z, width, 0.05, 0.06, 'red'),
 ]
+// Tyres with a dished rim and a hub cap.
+export const roadWheels = (x: number, ys: readonly number[], r: number, w: number, rim: Color = 'iron') =>
+  spread([-1, 1], (side) =>
+    ys.flatMap((y) => {
+      const face = x + w / 2
+      return [
+        tube(side * x, y, r, r, w, 'tyre', 'X', 12),
+        tube(side * (face + 0.005), y, r, r * 0.6, 0.02, rim, 'X', 10),
+        tube(side * (face + 0.02), y, r, r * 0.24, 0.03, 'steel', 'X', 8),
+      ]
+    }),
+  )

@@ -1,0 +1,168 @@
+{
+  "base": "second-coffin",
+  "briefing": {
+    "fr": "Une ville de France, 1943. Un aviateur blessé est caché à l’hôpital, et demain seul un enterrement passera sans être fouillé. La Kommandantur a doublé sa garde et le cimetière est surveillé. Prenez le certificat, faites-le tamponner et traversez la rivière. Restez à l’écoute.",
+    "en": "A French town, 1943. A wounded airman hides in the hospital, and tomorrow only a funeral will get through unsearched. The Kommandantur has doubled its guard and the cemetery is watched. Take the certificate, get it stamped and cross the river. Stay by the radio."
+  },
+  "par": 720,
+  "guards": [
+    {
+      "kind": "sentry",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 58,
+          "y": 7,
+          "wait": 0,
+          "facing": 270
+        }
+      ]
+    },
+    {
+      "kind": "sentry",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 36,
+          "y": 54,
+          "wait": 0,
+          "facing": 180
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 1
+      },
+      "warning": 20,
+      "message": {
+        "fr": "Le tampon manque à la Kommandantur. Les officiers changent leurs rondes.",
+        "en": "The stamp is missed at the Kommandantur. The officers are changing their rounds."
+      },
+      "effects": [
+        {
+          "kind": "relief",
+          "guard": 3,
+          "patrol": [
+            {
+              "level": 0,
+              "x": 27,
+              "y": 14,
+              "wait": 6
+            },
+            {
+              "level": 0,
+              "x": 27,
+              "y": 2,
+              "wait": 6
+            }
+          ]
+        },
+        {
+          "kind": "relief",
+          "guard": 5,
+          "patrol": [
+            {
+              "level": 0,
+              "x": 46,
+              "y": 21,
+              "wait": 6
+            },
+            {
+              "level": 0,
+              "x": 61,
+              "y": 21,
+              "wait": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 2
+      },
+      "warning": 10,
+      "message": {
+        "fr": "Le croque-mort a été dénoncé. Sa famille attend chez lui : retournez la chercher.",
+        "en": "The undertaker has been informed on. His family is waiting at home: go back for them."
+      },
+      "effects": [
+        {
+          "kind": "objective",
+          "objective": 3
+        }
+      ]
+    },
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 3
+      },
+      "warning": 30,
+      "message": {
+        "fr": "Le pont va être fermé. Quittez le cimetière par le chemin de halage, à l’ouest.",
+        "en": "The bridge is about to close. Leave the cemetery by the towpath, to the west."
+      },
+      "effects": [
+        {
+          "kind": "reinforcements",
+          "count": 3,
+          "focus": {
+            "level": 0,
+            "x": 32,
+            "y": 40
+          }
+        },
+        {
+          "kind": "extraction",
+          "level": 0,
+          "shape": {
+            "x": 3,
+            "y": 47,
+            "width": 7,
+            "height": 6
+          }
+        }
+      ]
+    }
+  ],
+  "reinforcements": {
+    "entry": {
+      "level": 0,
+      "x": 62,
+      "y": 22
+    },
+    "count": 3
+  },
+  "team": [
+    {
+      "specialist": "infiltrator",
+      "start": {
+        "level": 0,
+        "x": 3,
+        "y": 28
+      }
+    },
+    {
+      "specialist": "spy",
+      "start": {
+        "level": 0,
+        "x": 5,
+        "y": 28
+      }
+    },
+    {
+      "specialist": "technician",
+      "start": {
+        "level": 0,
+        "x": 3,
+        "y": 30
+      }
+    }
+  ]
+}

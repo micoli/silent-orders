@@ -7,7 +7,12 @@ const read = async (response: Response) => {
 }
 const put = (path: string, mission: MissionJson) => fetch(path, { method: 'PUT', body: JSON.stringify(mission) }).then(read)
 
-export const listMissions = (): Promise<string[]> => fetch('/api/missions').then(read)
+export interface MissionEntry {
+  id: string
+  era: MissionJson['era']
+}
+
+export const listMissions = (): Promise<MissionEntry[]> => fetch('/api/missions').then(read)
 export const loadMission = (id: string): Promise<MissionJson> =>
   fetch(`/api/missions/${id}`)
     .then(read)

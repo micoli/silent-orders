@@ -3,8 +3,9 @@ import type { ItemName } from '../shared/mission/catalog'
 import type { GuardKind, MissionJson, SpecialistKind, SurfaceKind } from '../shared/mission/schema'
 import { LINKS, MAX_WARDS, SPECIALISTS, SURFACES } from '../shared/mission/schema'
 import { VEHICLES } from '../shared/mission/vehicles'
+import { vehiclesFor } from './availability'
 import { add, replace } from './edits'
-import { elementAt, type Selection } from './elements'
+import { type Element, elementAt, type ListName, type Selection } from './elements'
 
 export const TOOLS = {
   select: { label: 'Select', key: 'v', icon: '↖' },
@@ -55,8 +56,48 @@ export const isOffered = (tool: Tool, json: MissionJson): boolean => {
   if (tool === 'airlock' || tool === 'panel' || tool === 'airStation') return hasVacuum(json)
   if (tool === 'ward') return !hasVacuum(json)
   if (tool === 'escort') return !!json.wards?.length
-  if (tool === 'vehicle') return Object.values(VEHICLES).some(({ eras }) => eras.includes(json.era))
+  if (tool === 'vehicle') return vehiclesFor(json.era).length > 0
+  if (tool === 'camera') return json.era !== '1943'
+  if (tool === 'drone') return json.era === '2020s' || json.era === '2350'
   return true
+}
+
+const LIST_OF: Record<Exclude<Tool, 'select'>, ListName> = {
+  room: 'rooms',
+  floor: 'floors',
+  surface: 'surfaces',
+  wall: 'walls',
+  fence: 'fences',
+  door: 'doors',
+  furniture: 'furniture',
+  ladder: 'links',
+  stairs: 'links',
+  climb: 'links',
+  airlock: 'links',
+  guard: 'guards',
+  camera: 'cameras',
+  vehicle: 'vehicles',
+  drone: 'drones',
+  crowd: 'crowds',
+  alarm: 'alarms',
+  reinforcements: 'reinforcements',
+  start: 'team',
+  take: 'objectives',
+  destroy: 'objectives',
+  reach: 'objectives',
+  escort: 'objectives',
+  ward: 'wards',
+  restricted: 'restricted',
+  extraction: 'extraction',
+  panel: 'panels',
+  airStation: 'airStations',
+}
+
+// Whether an element is of the kind a tool draws; with the selection tool, all of them are.
+export const isOfTool = (tool: Tool, list: ListName, element: Element): boolean => {
+  if (tool === 'select') return true
+  if (LIST_OF[tool] !== list) return false
+  return (list !== 'links' && list !== 'objectives') || element.kind === tool
 }
 
 const OF_2350: SurfaceKind[] = ['regolith', 'deck']

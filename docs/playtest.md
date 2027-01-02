@@ -193,6 +193,7 @@ What the simulated player of [ADR 0010](adr/0010-missions-are-proved-by-a-simula
 | The Bastia maquis | 1943 | 16 | 6 | 4/4 | 2/6 | 6:44 | 17.7 |
 | The glass towers | 2020s | 18 | 7 | 2/2 | – | 6:12 | 19.0 |
 | Where the ocean talks | 2020s | 17 | 4 | 2/4 | 0/6 | 4:27 | 20.2 |
+| The second coffin | 1943 | 14 | 5 | 3/4 | 4/6 | 8:34 | 16.4 |
 | The last days of Tunis | 1943 | 18 | 7 | 2/4 | 4/6 | 6:34 | 21.5 |
 | The breach at Amiens | 1943 | 20 | 5 | 4/4 | 3/6 | 6:26 | 18.8 |
 | Before dawn | 1943 | 20 | 4 | 4/4 | 1/6 | 5:25 | 17.7 |
@@ -220,7 +221,7 @@ What the simulated player of [ADR 0010](adr/0010-missions-are-proved-by-a-simula
 | The Woodpecker | cold-war | 20 | 5 | 3/4 | 1/6 | 9:05 | 19.9 |
 | The Kabul palace | cold-war | 19 | 7 | 1/4 | 1/6 | 9:11 | 18.7 |
 | The last ferry | 2020s | 24 | 6 | 2/4 | 0/6 | 9:29 | 23.4 |
-| The Valkyrie | 1943 | 22 | 6 | 4/4 | 0/6 | 11:23 | 18.3 |
 | The island summit | 2020s | 26 | 6 | 2/4 | 0/6 | 9:50 | 16.8 |
+| Operation Valkyrie | 1943 | 32 | 6 | 3/4 | 0/6 | 16:02 | 11.7 |
 
 Ranks follow these results together with the size of the mission and its number of guards; ten games are too few to separate neighbours. The simulated player foresees the patrols without having to watch them first, so a person takes longer, and a mission it loses often is not proved hard for a person, nor the other way round. It mostly sneaks: stealing uniforms, talking, traps and grenades are left for people to find.

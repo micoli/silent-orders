@@ -1,0 +1,17 @@
+[
+  { "who": "handler", "steak": 0 },
+  { "who": "handler", "steak": 1 },
+  { "who": "technician", "disable": { "lock": 0 } },
+  { "who": "technician", "take": 0 },
+  { "who": "marksman", "snipe": 0 },
+  { "who": "marksman", "go": [18, 16] },
+  { "who": "infiltrator", "escort": 1 },
+  { "who": "infiltrator", "go": [7, 31] },
+  { "who": "sapper", "charge": 2 },
+  { "who": "marksman", "escort": 3 },
+  { "who": "marksman", "go": [7, 31] },
+  { "who": "infiltrator", "go": [4, 45] },
+  { "who": "sapper", "go": [6, 45] },
+  { "who": "handler", "go": [8, 45] },
+  { "who": "marksman", "go": [6, 47] }
+]
