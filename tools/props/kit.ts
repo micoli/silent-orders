@@ -43,6 +43,7 @@ export const palette = new Palette([
   ['lamp', '#ffe2a0', 0, 0.6, 1],
   ['screen', '#7fe0b0', 0, 0.5, 0.9],
   ['alert', '#ff5a40', 0, 0.5, 0.9],
+  ['pane', '#3b474d', 0.3, 0.25],
 ])
 
 export type Color = Parameters<typeof palette.index>[0]
