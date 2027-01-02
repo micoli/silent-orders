@@ -143,6 +143,8 @@ const ROWS: Record<Model['group'], Record<string, Row>> = {
     'mine-cart': [1.2, 1.7, 1.1],
     furnace: [3, 3, 2.8],
     'wind-blade': [1.4, 11.8, 1],
+    'ore-wagon': [2.2, 6.9, 2],
+    headframe: [3, 3, 0],
   },
   outdoors: {
     tree: [0.4, 0.4, 2],
@@ -182,6 +184,7 @@ const ROWS: Record<Model['group'], Record<string, Row>> = {
     'wall-rubble': [3, 1.4, 0.6],
     'prison-gate': [4, 0.6, 0, false],
     'mess-table': [2.7, 1, 0.8],
+    'colonial-villa-porch': [4, 1.2, 2.6],
     'phone-booth': [1, 1, 2.2],
     'bus-shelter': [3.6, 1.3, 0],
     'traffic-light': [0.3, 0.3, 0],
@@ -233,6 +236,8 @@ const ROWS: Record<Model['group'], Record<string, Row>> = {
     'ox-cart': [1.6, 3.4, 1],
     buffalo: [1, 2.2, 1.1],
     dike: [3, 1, 0.6],
+    'mango-tree': [1.2, 1.2, 2.8],
+    jacaranda: [0.4, 0.4, 0],
   },
   space: {
     dome: [3.6, 3.6, 2],
@@ -261,6 +266,11 @@ export const MODEL_NAMES: Partial<Record<string, { fr: string; en: string }>> = 
   shuttle: { fr: 'Navette', en: 'Shuttle' },
   greenhouse: { fr: 'Serre', en: 'Greenhouse' },
   'torus-reactor': { fr: 'Réacteur à fusion', en: 'Fusion reactor' },
+  'colonial-villa-porch': { fr: 'Véranda coloniale', en: 'Colonial porch' },
+  'ore-wagon': { fr: 'Wagon à minerai', en: 'Ore wagon' },
+  headframe: { fr: 'Chevalement', en: 'Headframe' },
+  'mango-tree': { fr: 'Manguier', en: 'Mango tree' },
+  jacaranda: { fr: 'Jacaranda', en: 'Jacaranda' },
   rover: { fr: 'Véhicule d’exploration', en: 'Rover' },
 }
 

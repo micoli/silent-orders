@@ -1041,3 +1041,54 @@ export const dike = () => [
   stone([0.35, -0.34, 0.24], [0.12, 0.1, 0.1], 'stone', 7),
   stone([1.15, 0.38, 0.16], [0.15, 0.11, 0.11], 'stone', 10),
 ]
+
+// A dense dome of dark leaves low on a short trunk, with its fruit.
+export const mangoTree = () => [
+  path([[0, 0, 0, 0.36], [0, 0, 0.35, 0.24], [0.06, 0.02, 1.5, 0.19]], 'wood_dark', 8), // biome-ignore format: a trunk
+  ...spread([30, 150, 270], (degrees) => {
+    const [c, s] = [Math.cos((degrees * Math.PI) / 180), Math.sin((degrees * Math.PI) / 180)]
+    return path([[0.04, 0, 1.3, 0.12], [c * 0.6, s * 0.6, 2.3, 0.07], [c * 1.05, s * 1.05, 2.9, 0.03]], 'wood_dark', 5) // biome-ignore format: a branch
+  }),
+  ...spread(
+    [
+      [[0, 0, 3], [1.35, 1.35, 0.85], 'leaf_dark'],
+      [[0.9, 0.35, 2.65], [0.8, 0.75, 0.55], 'leaf'],
+      [[-0.85, 0.5, 2.6], [0.82, 0.8, 0.55], 'leaf_dark'],
+      [[-0.2, -0.95, 2.7], [0.85, 0.75, 0.55], 'leaf'],
+      [[0.15, 0.15, 3.65], [0.85, 0.85, 0.52], 'leaf'],
+    ] as const,
+    ([at, radii, color], i) => blob(at, radii, color, i + 61, 0.2),
+  ),
+  ...spread(
+    [
+      [1.35, -0.4, 2.35],
+      [-1.2, -0.55, 2.3],
+      [-0.5, 1.3, 2.25],
+      [0.6, 1.1, 2.4],
+      [0.35, -1.5, 2.3],
+    ] as const,
+    ([x, y, z]) => [box(x, y, z + 0.14, 0.012, 0.012, 0.2, 'wood_dark'), oval(x, y, z, 0.07, 0.07, 0.15, 'orange', 0.6, 6)],
+  ),
+]
+// A light open crown in flower over a forked trunk.
+export const jacaranda = () => [
+  path([[0, 0, 0, 0.2], [0, 0, 0.3, 0.13], [0.05, 0, 1.6, 0.11]], 'wood_dark', 7), // biome-ignore format: a trunk
+  ...spread(
+    [
+      [20, 1.2, 3.1],
+      [95, 0.95, 3.5],
+      [170, 1.25, 3],
+      [245, 1, 3.45],
+      [315, 1.15, 3.2],
+    ] as const,
+    ([degrees, reach, top], i) => {
+      const [c, s] = [Math.cos((degrees * Math.PI) / 180), Math.sin((degrees * Math.PI) / 180)]
+      return [
+        path([[0.04, 0, 1.45, 0.08], [c * reach * 0.5, s * reach * 0.5, 2.5, 0.05], [c * reach, s * reach, top, 0.02]], 'wood_dark', 5), // biome-ignore format: a branch
+        blob([c * reach, s * reach, top + 0.08], [0.72, 0.68, 0.3], i % 2 ? 'navy' : 'blue', i + 71, 0.28),
+        blob([c * reach * 0.6, s * reach * 0.6, top - 0.28], [0.4, 0.4, 0.2], 'blue', i + 81, 0.28),
+      ]
+    },
+  ),
+  blob([0, 0, 3.7], [0.7, 0.7, 0.34], 'blue', 91, 0.28),
+]

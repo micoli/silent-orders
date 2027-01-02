@@ -274,3 +274,19 @@ export const prisonerOfWar = () => prisoner('khaki', 'khaki', 'wood_dark', [], '
 export const prisonerOfWar2 = () => prisoner('sand', 'olive_dark', 'black', beanie('olive_dark'), 'stubble')
 export const prisonerOfWar3 = () => prisoner('olive', 'khaki', 'iron', [], 'full')
 export const prisonerOfWar4 = () => prisoner('wood_light', 'khaki', 'copper', cap('khaki'), 'stubble')
+
+const abroad = (coat: Color, trousers: Color, hair: Color, gear: Part[], woman = false, hat: Part[] = []) =>
+  person({
+    coat,
+    trousers,
+    hair,
+    woman,
+    hat,
+    gear: [neckline('skin_shade'), ...openCollar(coat), ...gear],
+  })
+// A nurse, an engineer, a patient in pyjamas and a second nurse.
+export const expatriate = () =>
+  abroad('white', 'white', 'copper', [...buttons('iron', womanChest), box(0.1, -0.158, 1.2, 0.07, 0.012, 0.07, 'red')], true)
+export const expatriate2 = () => abroad('sand', 'khaki', 'wood_dark', [...chestPockets('sand')], false, cap('khaki'))
+export const expatriate3 = () => abroad('blue', 'blue', 'iron', [...buttons('white')])
+export const expatriate4 = () => abroad('white', 'navy', 'black', [...buttons('iron', womanChest)], true, [headscarf('white')])

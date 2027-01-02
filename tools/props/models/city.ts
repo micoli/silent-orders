@@ -1306,3 +1306,20 @@ export const messTable = () => [
   box(0.7, -0.06, 0.8, 0.36, 0.22, 0.015, 'wood_dark'),
   box(0.7, -0.06, 0.815, 0.24, 0.14, 0.09, 'wood_light', [0.7, 0.6]),
 ]
+
+// A veranda to set against a house front: tiled roof on slender posts, railing between them.
+export const colonialVillaPorch = () => [
+  box(0, 0, 0, 3.96, 1.16, 0.12, 'stone'),
+  ...spread([-1.86, -0.66, 0.66, 1.86], (x) => [
+    box(x, -0.5, 0.12, 0.18, 0.18, 0.12, 'stone_dark'),
+    cyl(x, -0.5, 0.24, 0.055, 2.08, 'cream', 8),
+    box(x, -0.5, 2.32, 0.16, 0.16, 0.08, 'cream'),
+  ]),
+  ...spread([-1.26, 1.26], (x) => [
+    box(x, -0.5, 0.92, 1.14, 0.08, 0.06, 'wood_dark'),
+    ...spread([-0.4, -0.2, 0, 0.2, 0.4], (along) => box(x + along, -0.5, 0.12, 0.04, 0.04, 0.8, 'cream')),
+  ]),
+  box(0, -0.5, 2.4, 3.9, 0.1, 0.12, 'wood_dark'),
+  box(0, 0, 2.52, 3.98, 1.18, 0.07, 'copper', [0.97, 0.72]),
+  ...spread([-1.6, -1.2, -0.8, -0.4, 0, 0.4, 0.8, 1.2, 1.6], (x) => box(x, 0, 2.59, 0.08, 0.84, 0.025, 'red')),
+]

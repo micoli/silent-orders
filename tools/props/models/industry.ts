@@ -1,5 +1,5 @@
 import { hull, strut } from '../hull.ts'
-import { box, type Color, corners, cyl, lathe, palette, shift, spread, tube, turned } from '../kit.ts'
+import { box, type Color, corners, cyl, lathe, oval, palette, shift, spread, tube, turned } from '../kit.ts'
 import { move, type Part, rotate } from '../mesh.ts'
 
 // Places copies of a part, built around the angle zero, all around the Z axis.
@@ -1338,3 +1338,63 @@ export const windBlade = () => {
     ...saddle(2.6, 0.72, 0.42),
   ]
 }
+
+// An open ore wagon on two bogies, heaped with copper ore.
+export const oreWagon = () => [
+  ...spread([-0.58, 0.58], (x) => box(x, 0, 0, 0.08, 6.8, 0.1, 'iron')),
+  ...spread([-2.3, 2.3], (y) => [
+    box(0, y, 0.42, 1.5, 1.5, 0.14, 'charcoal'),
+    ...spread([-0.62, 0.62], (x) =>
+      [-0.45, 0.45].flatMap((axle) => [
+        tube(x, y + axle, 0.4, 0.3, 0.1, 'iron', 'X', 12),
+        tube(x * 1.1, y + axle, 0.4, 0.1, 0.06, 'steel', 'X', 8),
+      ]),
+    ),
+  ]),
+  box(0, 0, 0.62, 2, 6.5, 0.14, 'charcoal'),
+  ...spread([-1, 1], (side) => [
+    box(side, 0, 0.76, 0.1, 6.4, 1.1, 'copper'),
+    box(side, 0, 1.86, 0.18, 6.52, 0.1, 'iron'),
+    ...spread([-2.6, -1.3, 0, 1.3, 2.6], (y) => box(side * 1.05, y, 0.72, 0.08, 0.14, 1.16, 'iron')),
+  ]),
+  ...spread([-3.2, 3.2], (y) => [
+    box(0, y, 0.76, 1.9, 0.1, 1.1, 'copper'),
+    box(0, y, 1.86, 2.1, 0.18, 0.1, 'iron'),
+    box(0, y * 1.05, 0.64, 0.26, 0.16, 0.12, 'steel'),
+  ]),
+  ...spread([-2.4, -1.2, 0, 1.2, 2.4], (y, i) => [
+    oval(i % 2 ? 0.2 : -0.18, y, 1.5, 0.78, 0.8, 0.52, i % 2 ? 'stone_dark' : 'wood_dark', 0.35, 7),
+    oval(i % 2 ? -0.5 : 0.45, y + 0.55, 1.55, 0.34, 0.38, 0.3, i % 2 ? 'copper' : 'stone_dark', 0.4, 6),
+  ]),
+]
+
+// The tower over a shaft: four raked legs, two sheave wheels and their cables.
+export const headframe = () => [
+  box(0, 0, 0, 2.2, 2.2, 0.2, 'stone_dark'),
+  box(0, 0, 0.2, 1.5, 1.5, 0.08, 'black'),
+  ...[-1, 1].flatMap((sx) =>
+    [-1, 1].flatMap((sy) => [
+      box(sx * 1.32, sy * 1.32, 0, 0.3, 0.3, 0.22, 'stone'),
+      strut([sx * 1.32, sy * 1.32, 0.2], [sx * 0.6, sy * 0.6, 5.4], 0.14, 'iron'),
+      strut([sx * 1.1, sy * 1.1, 1.7], [-sx * 0.88, sy * 0.88, 3.3], 0.05, 'iron'),
+    ]),
+  ),
+  ...[
+    [1.7, 1.1],
+    [3.4, 0.88],
+    [5.4, 0.62],
+  ].flatMap(([z, half]) => [
+    ...spread([-1, 1], (side) => [
+      box(0, side * half!, z!, 2 * half!, 0.08, 0.08, 'iron'),
+      box(side * half!, 0, z!, 0.08, 2 * half!, 0.08, 'iron'),
+    ]),
+  ]),
+  box(0, 0, 5.48, 1.5, 1.5, 0.1, 'charcoal'),
+  ...spread([-0.36, 0.36], (x) => [
+    tube(x, 0, 6.12, 0.52, 0.1, 'copper', 'X', 16),
+    tube(x, 0, 6.12, 0.38, 0.13, 'charcoal', 'X', 16),
+    tube(x, 0, 6.12, 0.08, 0.2, 'steel', 'X', 8),
+    box(x, 0, 5.58, 0.08, 0.3, 0.5, 'iron', [1, 0.4]),
+    box(x, -0.5, 0.28, 0.02, 0.02, 5.84, 'black'),
+  ]),
+]
