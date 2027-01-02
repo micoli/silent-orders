@@ -495,8 +495,8 @@
     },
     {
       "trigger": { "kind": "objective", "objective": 2 },
-      "warning": 300,
-      "message": { "fr": "La conférence commence dans cinq minutes.", "en": "The conference starts in five minutes." },
+      "warning": 600,
+      "message": { "fr": "La conférence commence dans dix minutes.", "en": "The conference starts in ten minutes." },
       "effects": [{ "kind": "relief", "guard": 20, "patrol": [{ "level": 0, "x": 68, "y": 35.5, "wait": 0, "facing": 90 }] }]
     },
     {
