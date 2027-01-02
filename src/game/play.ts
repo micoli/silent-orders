@@ -34,6 +34,7 @@ import { LocalDriver } from './localDriver'
 import { keepMedals } from './medalBox'
 import { heightsOf, type ShownStep } from './planMarks'
 import { PlanRoutes } from './planRoutes'
+import type { Progress } from './progressFile'
 import type { Replay } from './replay'
 import { kept, toggled } from './selection'
 import { onUnsaved } from './shelf'
@@ -149,7 +150,7 @@ export interface PlayState {
   found: Loot | null
   alarm: boolean
   sealed: boolean
-  objectives: { index: number; done: boolean }[]
+  objectives: { index: number; done: boolean; laid: boolean }[]
   // What the radio announces, with the seconds left.
   radio: { index: number; seconds: number }[]
   outcome: Outcome
@@ -247,6 +248,10 @@ export class Play {
 
   get world(): World {
     return this.driver.world
+  }
+
+  exportGame(): Progress | null {
+    return this.driver.exportGame?.() ?? null
   }
 
   get record(): Replay | null {
@@ -1176,7 +1181,11 @@ export class Play {
       notice: this.notice && this.clock < this.notice.until ? this.notice.text : null,
       alarm: alarmLeft > 0,
       sealed,
-      objectives: world.mission.objectives.flatMap((_, index) => (world.isShown(index) ? [{ index, done: world.isDone(index) }] : [])),
+      objectives: world.mission.objectives.flatMap((_, index) =>
+        world.isShown(index)
+          ? [{ index, done: world.isDone(index), laid: !world.isDone(index) && world.charges.some((charge) => charge.objective === index) }]
+          : [],
+      ),
       radio: announcedBy(world),
       outcome,
       replay: this.driver.replayed

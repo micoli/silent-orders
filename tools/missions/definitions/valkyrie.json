@@ -1,11 +1,12 @@
 {
   "id": "valkyrie",
   "name": {
-    "fr": "La Walkyrie",
-    "en": "The Valkyrie"
+    "fr": "Opération Walkyrie",
+    "en": "Operation Valkyrie"
   },
   "era": "1943",
   "assassination": true,
+  "maxGuards": 35,
   "ground": "grass",
   "light": "day",
   "width": 80,
@@ -708,6 +709,116 @@
         }
       ],
       "followers": 1
+    },
+    {
+      "kind": "officer",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 64,
+          "y": 14,
+          "facing": 90
+        }
+      ]
+    },
+    {
+      "kind": "officer",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 66.5,
+          "y": 14,
+          "facing": 90
+        }
+      ]
+    },
+    {
+      "kind": "officer",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 69,
+          "y": 14,
+          "facing": 90
+        }
+      ]
+    },
+    {
+      "kind": "officer",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 75,
+          "y": 14,
+          "facing": 90
+        }
+      ]
+    },
+    {
+      "kind": "officer",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 77.5,
+          "y": 14,
+          "facing": 90
+        }
+      ]
+    },
+    {
+      "kind": "officer",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 64,
+          "y": 18,
+          "facing": 90
+        }
+      ]
+    },
+    {
+      "kind": "officer",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 66.5,
+          "y": 18,
+          "facing": 90
+        }
+      ]
+    },
+    {
+      "kind": "officer",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 69,
+          "y": 18,
+          "facing": 90
+        }
+      ]
+    },
+    {
+      "kind": "officer",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 75,
+          "y": 18,
+          "facing": 90
+        }
+      ]
+    },
+    {
+      "kind": "officer",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 77.5,
+          "y": 18,
+          "facing": 90
+        }
+      ]
     }
   ],
   "dogs": [
@@ -874,8 +985,128 @@
             {
               "level": 0,
               "x": 68,
-              "y": 35.5,
+              "y": 37,
               "facing": 90
+            }
+          ]
+        },
+        {
+          "kind": "relief",
+          "guard": 22,
+          "patrol": [
+            {
+              "level": 0,
+              "x": 66,
+              "y": 38.5,
+              "facing": 0
+            }
+          ]
+        },
+        {
+          "kind": "relief",
+          "guard": 23,
+          "patrol": [
+            {
+              "level": 0,
+              "x": 66,
+              "y": 40.5,
+              "facing": 0
+            }
+          ]
+        },
+        {
+          "kind": "relief",
+          "guard": 24,
+          "patrol": [
+            {
+              "level": 0,
+              "x": 67,
+              "y": 37.2,
+              "facing": 45
+            }
+          ]
+        },
+        {
+          "kind": "relief",
+          "guard": 25,
+          "patrol": [
+            {
+              "level": 0,
+              "x": 69,
+              "y": 37.2,
+              "facing": 135
+            }
+          ]
+        },
+        {
+          "kind": "relief",
+          "guard": 26,
+          "patrol": [
+            {
+              "level": 0,
+              "x": 70,
+              "y": 38.5,
+              "facing": 180
+            }
+          ]
+        },
+        {
+          "kind": "relief",
+          "guard": 27,
+          "patrol": [
+            {
+              "level": 0,
+              "x": 70,
+              "y": 40.5,
+              "facing": 180
+            }
+          ]
+        },
+        {
+          "kind": "relief",
+          "guard": 28,
+          "patrol": [
+            {
+              "level": 0,
+              "x": 69,
+              "y": 41.8,
+              "facing": 270
+            }
+          ]
+        },
+        {
+          "kind": "relief",
+          "guard": 29,
+          "patrol": [
+            {
+              "level": 0,
+              "x": 68,
+              "y": 42,
+              "facing": 270
+            }
+          ]
+        },
+        {
+          "kind": "relief",
+          "guard": 30,
+          "patrol": [
+            {
+              "level": 0,
+              "x": 67,
+              "y": 41.8,
+              "facing": 270
+            }
+          ]
+        },
+        {
+          "kind": "relief",
+          "guard": 31,
+          "patrol": [
+            {
+              "level": 0,
+              "x": 68.9,
+              "y": 36.9,
+              "facing": 135
             }
           ]
         }
@@ -939,17 +1170,59 @@
     }
   ],
   "walkthrough": [
-    { "who": "sapper", "take": 0 },
-    { "who": "infiltrator", "knife": 9 },
-    { "who": "spy", "uniform": 9 },
-    { "who": "spy", "take": 1 },
-    { "who": "handler", "steak": 1 },
-    { "who": "technician", "disable": { "lock": 0 } },
-    { "who": "technician", "take": 2 },
-    { "who": "handler", "steak": 3 },
-    { "who": "sapper", "charge": 3 },
-    { "who": "handler", "go": [74, 55] },
-    { "who": "technician", "go": [76, 56] },
-    { "who": "infiltrator", "go": [76, 54] }
+    {
+      "who": "sapper",
+      "take": 0
+    },
+    {
+      "who": "infiltrator",
+      "knife": 9
+    },
+    {
+      "who": "spy",
+      "uniform": 9
+    },
+    {
+      "who": "spy",
+      "take": 1
+    },
+    {
+      "who": "handler",
+      "steak": 1
+    },
+    {
+      "who": "technician",
+      "disable": {
+        "lock": 0
+      }
+    },
+    {
+      "who": "technician",
+      "take": 2
+    },
+    {
+      "who": "handler",
+      "steak": 3
+    },
+    {
+      "who": "sapper",
+      "charge": 3
+    },
+    {
+      "who": "sapper",
+      "go": [76, 55]
+    },
+    {
+      "who": "handler",
+      "go": [74, 55]
+    },
+    {
+      "who": "technician",
+      "go": [76, 56]
+    },
+    {
+      "who": "infiltrator",
+      "go": [76, 54]
+    }
   ]
 }

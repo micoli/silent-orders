@@ -8,6 +8,7 @@
   { "who": "technician", "take": 2 },
   { "who": "handler", "steak": 3 },
   { "who": "sapper", "charge": 3 },
+  { "who": "sapper", "go": [76, 55] },
   { "who": "handler", "go": [74, 55] },
   { "who": "technician", "go": [76, 56] },
   { "who": "infiltrator", "go": [76, 54] }

@@ -7,6 +7,7 @@ import { TICK_SECONDS } from '../shared/world/rules'
 import {
   addAutomatic,
   addNamed,
+  EMPTY_TREE,
   hasProgress,
   isAutomaticDue,
   loadSave,
@@ -19,8 +20,9 @@ import {
 } from '../shared/world/saveTree'
 import { World } from '../shared/world/world'
 import { type Bodies, bodiesOf, type Driver, type Request } from './driver'
+import type { Progress } from './progressFile'
 import { keepReplay, type Replay } from './replay'
-import { keepTree, readTree } from './saves'
+import { keepTree, readTree, treeEntry } from './saves'
 
 // A player alone with the whole team, on this machine.
 export class LocalDriver implements Driver {
@@ -92,6 +94,10 @@ export class LocalDriver implements Driver {
 
   abandon(): void {
     this.keep({ ...this.tree, current: null })
+  }
+
+  exportGame(): Progress {
+    return treeEntry(this.game, addNamed(EMPTY_TREE, this.world, Date.now(), this.journal)!)
   }
 
   private save(): boolean {

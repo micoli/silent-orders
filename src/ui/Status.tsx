@@ -19,9 +19,9 @@ export const Status = ({ alarm, sealed, objectives, goals, radio, events = [] }:
         <RadioMessage key={index} event={events[index]!} seconds={seconds} />
       ))}
       <ul className="goals">
-        {objectives.map(({ index, done }) => (
+        {objectives.map(({ index, done, laid }) => (
           <li key={index} className={`${done ? 'done' : ''} ${goals[index]!.optional ? 'optional' : ''}`}>
-            {goals[index]!.name[language]}
+            {goals[index]!.name[language]} {laid && <small>({texts.chargeLaid})</small>}
           </li>
         ))}
         <li className={ready ? 'next' : ''}>{texts.objective}</li>

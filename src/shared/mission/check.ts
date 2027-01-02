@@ -483,7 +483,8 @@ export const missionProblems = (json: MissionJson): string[] => {
   const crews = json.vehicles.reduce((sum, { crew }) => sum + crew.length, json.reinforcements?.count ?? 0)
   const guards = json.guards.reduce((sum, { followers }) => sum + 1 + followers, crews)
   const machines = json.cameras.length + json.drones.length
-  const crowd = guards > MAX_GUARDS ? [`${guards} guards with the reinforcements, for at most ${MAX_GUARDS}`] : []
+  const most = json.maxGuards ?? MAX_GUARDS
+  const crowd = guards > most ? [`${guards} guards with the reinforcements, for at most ${most}`] : []
   const plan = [
     ...twice,
     ...crowd,

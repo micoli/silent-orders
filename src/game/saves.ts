@@ -12,6 +12,11 @@ export const gameOf = (mission: string, extra: SpecialistKind | null): string =>
 const write = (key: string, tree: SaveTree, onRefused?: () => void): boolean =>
   keepKept(key, JSON.stringify({ version: SAVE_VERSION, tree }), onRefused)
 
+// As a progress file holds it, for `restoreProgress` to put back.
+export const treeEntry = (game: string, tree: SaveTree) => ({
+  [`saves/${game}`]: JSON.stringify({ version: SAVE_VERSION, tree }),
+})
+
 // Without what was done to reach each save, which weighs the most: only the one played from keeps it.
 const lighten = (tree: SaveTree): SaveTree => ({
   ...tree,

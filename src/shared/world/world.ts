@@ -17,6 +17,7 @@ import {
   withUnlocked,
 } from '../mission/compile'
 import type { Effect } from '../mission/events'
+import { isTimed } from '../mission/events'
 import type { SpecialistKind, Spot } from '../mission/schema'
 import { groundNear, isInWater, nearestFree } from '../space/path'
 import { canSee, type Eye } from '../space/sight'
@@ -934,8 +935,15 @@ export class World {
       this.done[charge.objective!] = true
       this.mission = withBlown(this.mission, charge.objective!)
       this.explode(charge, CHARGE, false)
+      // Whoever the meeting loses is no news to a camp which has just heard it blow.
+      if (isTimed(this.mission.events, charge.objective!)) this.report(charge)
     }
     this.charges = this.charges.filter(({ left }) => left > 0)
+  }
+
+  private report(at: Spot): void {
+    for (const guard of this.guards)
+      if (guard.condition === 'dead' && guard.level === at.level && distance(at, guard) <= CHARGE.radius) guard.found = true
   }
 
   // Whether a convoy stands within reach of the blast of one of the charges waiting for the order.
@@ -1053,6 +1061,7 @@ export class World {
       }
       const seen =
         guard.carried ||
+        this.isAtFusedCharge(guard) ||
         eyes.some((eye) => this.isInSight(eye, guard, known ? Number.POSITIVE_INFINITY : eye.range)) ||
         cameras.some((camera) => camera !== guard && zoneOf(this.mission, camera, guard, guard.condition !== 'up') !== null)
       if (!seen && !known) continue
@@ -1065,6 +1074,18 @@ export class World {
       if (guard.condition === 'up' && guard.kind !== 'camera' && lost >= MEMORY_SECONDS) this.sightings.delete(guard.id)
     }
     for (const id of this.sightings.keys()) if (!this.guards.some((guard) => guard.id === id)) this.sightings.delete(id)
+  }
+
+  // Once the radio has told they are in, the player sees them, walls or not.
+  private isAtFusedCharge(guard: Guard): boolean {
+    return this.charges.some(
+      (charge) =>
+        charge.objective !== undefined &&
+        !charge.timed &&
+        isTimed(this.mission.events, charge.objective) &&
+        charge.level === guard.level &&
+        distance(charge, guard) <= CHARGE.radius * 2,
+    )
   }
 
   // A head or a shoulder that sticks out is enough.

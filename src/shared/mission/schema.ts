@@ -32,6 +32,8 @@ export const WARD_VOICES = ['man', 'woman'] as const
 export const MAX_WARDS = 10
 export const MAX_PASSERS = 30
 export const MAX_GUARDS = 25
+// What a mission may raise it to with `maxGuards`.
+export const MAX_CROWD = 35
 export const MAX_MACHINES = 12
 export const MAX_DOGS = 8
 export const MAX_WIDTH = 80
@@ -155,6 +157,7 @@ export const missionSchema = z.strictObject({
   faction: z.enum(FACTIONS).optional(),
   // Aimed at someone's life, which the search filters on.
   assassination: z.boolean().optional(),
+  maxGuards: z.number().int().min(MAX_GUARDS).max(MAX_CROWD).optional(),
   // In 2350 only: everything outside the rooms is in the vacuum.
   airless: z.boolean().optional(),
   // The air each specialist has for the vacuum, in seconds.

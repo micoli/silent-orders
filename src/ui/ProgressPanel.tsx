@@ -15,8 +15,11 @@ export const ProgressPanel = ({ onClose }: { onClose: () => void }) => {
   const [found, setFound] = useState<Progress | null>(null)
   const [problem, setProblem] = useState<string | null>(null)
 
+  const [usages, setUsages] = useState(storageUsage)
+
   const remove = async (mission: string, kind: StoredKind) => {
     const removed = await removeStored(mission, kind)
+    setUsages(storageUsage())
     setProblem(removed ? null : texts.deleteFailed)
   }
   const exportFile = () => {
@@ -41,7 +44,6 @@ export const ProgressPanel = ({ onClose }: { onClose: () => void }) => {
   }
 
   if (found) return <RestorePanel progress={found} onRestore={() => void restore(found)} onCancel={() => setFound(null)} />
-  const usages = storageUsage()
   return (
     <Panel
       title={texts.progress}
@@ -59,7 +61,11 @@ export const ProgressPanel = ({ onClose }: { onClose: () => void }) => {
             />
           </div>
           {problem && <p role="alert">{problem}</p>}
-          {usages.length > 0 && <h3>{texts.storageTitle}</h3>}
+          {usages.length > 0 && (
+            <h3>
+              {texts.storageTitle} · {texts.volume(usages.reduce((total, { saves }) => total + saves, 0))}
+            </h3>
+          )}
         </>
       }
     >

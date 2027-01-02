@@ -7,7 +7,9 @@ import { ABILITIES } from '../shared/world/commands'
 import { ActionBar } from './ActionBar'
 import { Briefing } from './Briefing'
 import { ConfirmMenu } from './ConfirmMenu'
+import { canExportGame } from './canExportGame'
 import { Debrief } from './Debrief'
+import { exportGame } from './exportGame'
 import { IntroOverlay } from './IntroOverlay'
 import { LeavePanel } from './LeavePanel'
 import { LevelSwitch } from './LevelSwitch'
@@ -53,7 +55,7 @@ export const MissionScreen = ({ play, onReplay, onQuit, onShow, players, extra, 
   const { summary } = state
   const { json } = play
   // Includes the hidden objectives once revealed.
-  const goals = state.objectives.map(({ index }) => ({ ...json.objectives[index]!, hidden: false }))
+  const goals = state.objectives.map(({ index, laid }) => ({ ...json.objectives[index]!, hidden: false, laid }))
   const [menu, setMenu] = useState(false)
   const pause = () => (state.shared ? setMenu(true) : play.pause())
   // Whether time goes on again once the saves are closed.
@@ -151,6 +153,9 @@ export const MissionScreen = ({ play, onReplay, onQuit, onShow, players, extra, 
             toFile,
             ...toSaves,
             ...(onShow ? [{ icon: 'play' as const, label: texts.showMe, onUse: onShow }] : []),
+            ...(canExportGame && state.started && !state.shared
+              ? [{ icon: 'save' as const, label: texts.exportGame, onUse: () => exportGame(play) }]
+              : []),
             ...(state.started && askRestart ? [{ icon: 'restart' as const, label: texts.restart, onUse: askRestart }] : []),
             {
               icon: state.started ? 'leave' : 'back',
