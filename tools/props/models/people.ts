@@ -226,6 +226,14 @@ export const resistant = () =>
     hat: beret('black'),
     gear: [neckline('cream'), ...openCollar('wood_dark'), ...buttons('wood_dark'), strap([26, 1.2], [44, 1.2], 'red', 0.03, 0.008)],
   })
+export const airman = () =>
+  person({
+    coat: 'wood_dark',
+    trousers: 'navy',
+    hair: 'copper',
+    hat: [],
+    gear: [neckline('cream'), ...openCollar('sand'), ...chestPockets('wood_dark'), strap([26, 1.2], [44, 1.2], 'cream', 0.05, 0.008)],
+  })
 // One drawing for each member of a group in turn, so that a file is not one coat repeated.
 const civilian = (coat: Color, trousers: Color, hair: Color, hat: Color, woman = false) =>
   person({
@@ -247,6 +255,10 @@ export const deportee = () => civilian('wood', 'navy', 'wood_dark', 'wood_dark')
 export const deportee2 = () => civilian('red', 'black', 'black', 'red', true)
 export const deportee3 = () => civilian('navy', 'wood_dark', 'iron', 'black')
 export const deportee4 = () => civilian('sand', 'wood_dark', 'copper', 'blue', true)
+
+export const mourner = () => civilian('black', 'black', 'iron', 'black')
+export const mourner2 = () => civilian('charcoal', 'black', 'wood_dark', 'black', true)
+export const mourner3 = () => civilian('navy', 'charcoal', 'copper', 'charcoal')
 
 const prisoner = (coat: Color, trousers: Color, hair: Color, hat: Part[], beard: 'full' | 'stubble') =>
   person({

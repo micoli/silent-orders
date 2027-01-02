@@ -129,7 +129,7 @@ A charge destroys only the target of a `destroy` objective. A vehicle cannot be 
 | The empty camp | `empty-camp` | Cold War | 4 | 20 | looks | open |
 | **Puzzle missions** | | | | | | |
 | The ear on the cliff | `cliff-radar` | 1943 | 4 | 19 | none | open |
-| The second coffin | `second-coffin` | 1943 | 4 | 18 | looks | open |
+| The second coffin | `second-coffin` | 1943 | 4 | 14 + 2 | none | built |
 | On the rocks | `stranded-submarine` | Cold War | 4 | 20 | none | open |
 | Lot forty-seven | `lot-47` | 2020s | 4 | 19 | none | open |
 | Quarantine | `quarantine` | 2350 | 4 | 18 | looks | open |
@@ -369,7 +369,7 @@ Built on [Writing a new scenario](#writing-a-new-scenario). All are open, and no
 - **Twist.** Part taken: a lamp on the cliff, the way down by the gully is held. The beach is reached by the cliff stairs passed on the way up.
 - **Evolved.** Villa entered: the farm wakes, two patrols change. Post destroyed: 5 reinforcements from the farm.
 
-### The second coffin (*Le second cercueil*)
+### The second coffin (*Le second cercueil*) (built)
 
 - **Story.** A French town, 1943. A wounded airman hides in the hospital, and the only thing that leaves town unsearched tomorrow is a funeral.
 - **History.** *Escape and evasion lines* / *Réseau Comète*. Context: the register of an undertaker.
@@ -379,7 +379,7 @@ Built on [Writing a new scenario](#writing-a-new-scenario). All are open, and no
 - **Stages.** The hospital (locked ward) → the Kommandantur (the spy needs an officer's coat, taken in the alley behind the café) → the square (the procession is a crowd: walk in it) → the checkpoint (its officer sees through the crowd).
 - **Twist.** Airman at the cemetery: the undertaker has been denounced; go back for the family while the procession returns.
 - **Evolved.** Stamp taken: the officers change rounds. Family taken in charge: the bridge closes, the exit moves to the towpath.
-- **To check.** How long a crowd hides a ward and a specialist together.
+- **As built.** 64 × 56, 14 guards, the items `documents` and `briefcase` stand for the certificate and the stamp. The infiltrator knifes the captain behind the café, the spy takes the coat and the stamp, the technician opens the registry, the marksman shoots a sentry of the cemetery, the infiltrator knifes the checkpoint and leads the airman, then the family, whose escort is revealed by the airman reaching the cemetery. A procession walks the square. The evolved version has no marksman, who could not be made necessary: a sentry in the Kommandantur and one in the cemetery, the officers change rounds after the stamp, the towpath replaces the extraction and 3 reinforcements come once the family is safe. Simulated player: original 3 of 4 steady games and 4 of 6 sloppy ones, 8 min 34 s; evolved 3 of 4 and 1 of 6, 8 min 27 s; the removal proof holds. The evolved game is no longer than the original.
 
 ### On the rocks (*Sur les rochers*)
 

@@ -1,0 +1,845 @@
+{
+  "id": "second-coffin",
+  "name": {
+    "fr": "Le second cercueil",
+    "en": "The second coffin"
+  },
+  "era": "1943",
+  "ground": "grass",
+  "light": "day",
+  "width": 64,
+  "height": 56,
+  "briefing": {
+    "fr": "Une ville de France, 1943. Un aviateur blessé est caché à l’hôpital. Demain, seul un enterrement quittera la ville sans être fouillé. Prenez un certificat de décès, faites-le tamponner à la Kommandantur et menez-le au cimetière, de l’autre côté de la rivière.",
+    "en": "A French town, 1943. A wounded airman is hiding in the hospital, and tomorrow only a funeral will leave town unsearched. Take a death certificate, have it stamped at the Kommandantur and walk him to the cemetery, over the river."
+  },
+  "context": {
+    "fr": "Registre d’un entrepreneur de pompes funèbres, feuillet de novembre.\n\n« Un cercueil en chêne, commandé pour jeudi. Aucun nom. Le client a payé d’avance et demandé qu’on n’ajuste pas le couvercle.\n\nL’infirmier ferme la salle du fond à midi et garde la clé sur lui. Le capitaine déjeune derrière le café, seul, le col ouvert. Son manteau pend à la chaise. »",
+    "en": "An undertaker’s register, a leaf from November.\n\n“One oak coffin, ordered for Thursday. No name. The client paid in advance and asked that the lid not be fitted.\n\nThe orderly locks the back ward at noon and keeps the key on him. The captain lunches behind the café, alone, collar open. His coat hangs on the chair.”"
+  },
+  "references": [
+    {
+      "article": {
+        "fr": "Réseau Comète",
+        "en": "Comet Line"
+      },
+      "note": {
+        "fr": "Un réseau qui a fait sortir d’Europe occupée des aviateurs alliés abattus. La mission s’en inspire ; la ville, l’enterrement et les personnages sont inventés.",
+        "en": "A line that brought downed Allied airmen out of occupied Europe. The mission draws on it; the town, the funeral and the people are invented."
+      }
+    }
+  ],
+  "team": [
+    {
+      "specialist": "infiltrator",
+      "start": {
+        "level": 0,
+        "x": 3,
+        "y": 28
+      }
+    },
+    {
+      "specialist": "spy",
+      "start": {
+        "level": 0,
+        "x": 5,
+        "y": 28
+      }
+    },
+    {
+      "specialist": "technician",
+      "start": {
+        "level": 0,
+        "x": 3,
+        "y": 30
+      }
+    },
+    {
+      "specialist": "marksman",
+      "start": {
+        "level": 0,
+        "x": 5,
+        "y": 30
+      }
+    }
+  ],
+  "levels": [
+    {
+      "rooms": [
+        {
+          "type": "ward",
+          "name": "ward",
+          "shape": {
+            "x": 3,
+            "y": 3,
+            "width": 12,
+            "height": 9
+          }
+        },
+        {
+          "type": "office",
+          "name": "registry",
+          "shape": {
+            "x": 15,
+            "y": 3,
+            "width": 8,
+            "height": 7
+          }
+        },
+        {
+          "type": "bar",
+          "name": "café",
+          "shape": {
+            "x": 28,
+            "y": 5,
+            "width": 9,
+            "height": 7
+          }
+        },
+        {
+          "type": "office",
+          "name": "kommandantur",
+          "shape": {
+            "x": 48,
+            "y": 3,
+            "width": 13,
+            "height": 8
+          }
+        },
+        {
+          "type": "temple",
+          "name": "church",
+          "shape": {
+            "x": 22,
+            "y": 26,
+            "width": 12,
+            "height": 8
+          }
+        },
+        {
+          "type": "home",
+          "name": "undertaker",
+          "shape": {
+            "x": 50,
+            "y": 30,
+            "width": 11,
+            "height": 8
+          }
+        }
+      ],
+      "surfaces": [
+        {
+          "kind": "road",
+          "shape": {
+            "x": 0,
+            "y": 20,
+            "width": 64,
+            "height": 4
+          }
+        },
+        {
+          "kind": "concrete",
+          "shape": {
+            "x": 16,
+            "y": 25,
+            "width": 30,
+            "height": 13
+          }
+        },
+        {
+          "kind": "water",
+          "shape": {
+            "x": 0,
+            "y": 41,
+            "width": 64,
+            "height": 4
+          }
+        },
+        {
+          "kind": "road",
+          "shape": {
+            "x": 30,
+            "y": 24,
+            "width": 4,
+            "height": 26
+          }
+        }
+      ],
+      "walls": [
+        {
+          "from": [44, 1],
+          "to": [44, 8]
+        },
+        {
+          "from": [44, 11],
+          "to": [44, 18]
+        },
+        {
+          "from": [44, 18],
+          "to": [52, 18]
+        },
+        {
+          "from": [55, 18],
+          "to": [63, 18]
+        },
+        {
+          "from": [63, 1],
+          "to": [63, 18]
+        },
+        {
+          "from": [44, 1],
+          "to": [63, 1]
+        },
+        {
+          "from": [44, 27],
+          "to": [44, 31]
+        },
+        {
+          "from": [44, 34],
+          "to": [44, 39]
+        },
+        {
+          "from": [44, 27],
+          "to": [63, 27]
+        },
+        {
+          "from": [44, 39],
+          "to": [63, 39]
+        },
+        {
+          "from": [63, 27],
+          "to": [63, 39]
+        }
+      ],
+      "fences": [
+        {
+          "from": [1, 18],
+          "to": [10, 18]
+        },
+        {
+          "from": [13, 18],
+          "to": [25, 18]
+        },
+        {
+          "from": [25, 1],
+          "to": [25, 18]
+        }
+      ],
+      "doors": [
+        {
+          "from": [15, 6],
+          "to": [15, 8],
+          "locked": true
+        },
+        {
+          "from": [18, 10],
+          "to": [20, 10]
+        },
+        {
+          "from": [31, 5],
+          "to": [33, 5]
+        },
+        {
+          "from": [52, 11],
+          "to": [54, 11]
+        },
+        {
+          "from": [34, 29],
+          "to": [34, 31]
+        },
+        {
+          "from": [50, 32],
+          "to": [50, 34]
+        }
+      ],
+      "furniture": [
+        {
+          "model": "fountain",
+          "x": 28,
+          "y": 37
+        },
+        {
+          "model": "market",
+          "x": 17,
+          "y": 30
+        },
+        {
+          "model": "market",
+          "x": 38,
+          "y": 28
+        },
+        {
+          "model": "market",
+          "x": 38,
+          "y": 35
+        },
+        {
+          "model": "graves",
+          "x": 22,
+          "y": 49
+        },
+        {
+          "model": "graves",
+          "x": 22,
+          "y": 52
+        },
+        {
+          "model": "graves",
+          "x": 26,
+          "y": 49
+        },
+        {
+          "model": "graves",
+          "x": 26,
+          "y": 52
+        },
+        {
+          "model": "graves",
+          "x": 38,
+          "y": 49
+        },
+        {
+          "model": "graves",
+          "x": 38,
+          "y": 52
+        },
+        {
+          "model": "graves",
+          "x": 42,
+          "y": 49
+        },
+        {
+          "model": "graves",
+          "x": 42,
+          "y": 52
+        }
+      ],
+      "scatter": [
+        {
+          "model": "tree",
+          "count": 18
+        },
+        {
+          "model": "bush",
+          "count": 16
+        },
+        {
+          "model": "hedge",
+          "count": 8
+        },
+        {
+          "model": "crate-stack",
+          "count": 6
+        },
+        {
+          "model": "barrels",
+          "count": 5
+        },
+        {
+          "model": "dustbin",
+          "count": 5
+        }
+      ]
+    }
+  ],
+  "crowds": [
+    {
+      "route": [
+        {
+          "level": 0,
+          "x": 40,
+          "y": 26,
+          "wait": 4
+        },
+        {
+          "level": 0,
+          "x": 40,
+          "y": 39
+        },
+        {
+          "level": 0,
+          "x": 33,
+          "y": 39,
+          "wait": 3
+        },
+        {
+          "level": 0,
+          "x": 33,
+          "y": 49
+        },
+        {
+          "level": 0,
+          "x": 31,
+          "y": 49,
+          "wait": 4
+        },
+        {
+          "level": 0,
+          "x": 31,
+          "y": 39
+        },
+        {
+          "level": 0,
+          "x": 20,
+          "y": 39
+        },
+        {
+          "level": 0,
+          "x": 20,
+          "y": 22,
+          "wait": 4
+        },
+        {
+          "level": 0,
+          "x": 40,
+          "y": 22
+        }
+      ],
+      "members": 22,
+      "gap": 1.3
+    }
+  ],
+  "wards": [
+    {
+      "name": {
+        "fr": "Aviateur",
+        "en": "Airman"
+      },
+      "look": "airman",
+      "voice": "man",
+      "members": [
+        {
+          "level": 0,
+          "x": 7,
+          "y": 8
+        }
+      ]
+    },
+    {
+      "name": {
+        "fr": "Famille du croque-mort",
+        "en": "The undertaker’s family"
+      },
+      "look": "mourner",
+      "voice": "woman",
+      "members": [
+        {
+          "level": 0,
+          "x": 57,
+          "y": 34
+        },
+        {
+          "level": 0,
+          "x": 58,
+          "y": 34
+        },
+        {
+          "level": 0,
+          "x": 59,
+          "y": 34
+        }
+      ]
+    }
+  ],
+  "guards": [
+    {
+      "kind": "patroller",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 3,
+          "y": 15,
+          "wait": 10
+        },
+        {
+          "level": 0,
+          "x": 7,
+          "y": 15,
+          "wait": 10
+        }
+      ]
+    },
+    {
+      "kind": "sentry",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 22,
+          "y": 14,
+          "facing": 90
+        }
+      ]
+    },
+    {
+      "kind": "officer",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 27,
+          "y": 2,
+          "wait": 8
+        },
+        {
+          "level": 0,
+          "x": 41,
+          "y": 2,
+          "wait": 8
+        }
+      ]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 27,
+          "y": 16,
+          "wait": 6
+        },
+        {
+          "level": 0,
+          "x": 41,
+          "y": 16,
+          "wait": 6
+        }
+      ]
+    },
+    {
+      "kind": "sentry",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 53,
+          "y": 16,
+          "facing": 90
+        }
+      ]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 46,
+          "y": 14,
+          "wait": 6
+        },
+        {
+          "level": 0,
+          "x": 61,
+          "y": 14,
+          "wait": 6
+        }
+      ]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 6,
+          "y": 25,
+          "wait": 6
+        },
+        {
+          "level": 0,
+          "x": 18,
+          "y": 25,
+          "wait": 6
+        }
+      ]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 38,
+          "y": 25,
+          "wait": 6
+        },
+        {
+          "level": 0,
+          "x": 38,
+          "y": 38,
+          "wait": 6
+        }
+      ]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 18,
+          "y": 37,
+          "wait": 10
+        },
+        {
+          "level": 0,
+          "x": 20,
+          "y": 29,
+          "wait": 10
+        }
+      ]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 54,
+          "y": 23,
+          "wait": 14
+        },
+        {
+          "level": 0,
+          "x": 54,
+          "y": 25,
+          "wait": 14
+        }
+      ]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 32,
+          "y": 47,
+          "wait": 10
+        },
+        {
+          "level": 0,
+          "x": 22,
+          "y": 47,
+          "wait": 10
+        }
+      ]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 6,
+          "y": 38,
+          "wait": 6
+        },
+        {
+          "level": 0,
+          "x": 14,
+          "y": 38,
+          "wait": 6
+        }
+      ]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 52,
+          "y": 51,
+          "wait": 6
+        },
+        {
+          "level": 0,
+          "x": 60,
+          "y": 51,
+          "wait": 6
+        }
+      ]
+    },
+    {
+      "kind": "patroller",
+      "patrol": [
+        {
+          "level": 0,
+          "x": 48,
+          "y": 23,
+          "wait": 6
+        },
+        {
+          "level": 0,
+          "x": 60,
+          "y": 23,
+          "wait": 6
+        }
+      ]
+    }
+  ],
+  "objectives": [
+    {
+      "kind": "take",
+      "name": {
+        "fr": "Prendre le certificat de décès",
+        "en": "Take the death certificate"
+      },
+      "item": "documents",
+      "at": {
+        "level": 0,
+        "x": 21,
+        "y": 4
+      }
+    },
+    {
+      "kind": "take",
+      "name": {
+        "fr": "Prendre le tampon à la Kommandantur",
+        "en": "Take the stamp at the Kommandantur"
+      },
+      "item": "briefcase",
+      "at": {
+        "level": 0,
+        "x": 59,
+        "y": 4
+      }
+    },
+    {
+      "kind": "escort",
+      "name": {
+        "fr": "Mener l’aviateur au cimetière",
+        "en": "Walk the airman to the cemetery"
+      },
+      "group": 0,
+      "level": 0,
+      "shape": {
+        "x": 28,
+        "y": 49,
+        "width": 9,
+        "height": 6
+      }
+    },
+    {
+      "kind": "escort",
+      "name": {
+        "fr": "Mener la famille au cimetière",
+        "en": "Walk the family to the cemetery"
+      },
+      "group": 1,
+      "level": 0,
+      "shape": {
+        "x": 28,
+        "y": 49,
+        "width": 9,
+        "height": 6
+      },
+      "hidden": true
+    }
+  ],
+  "events": [
+    {
+      "trigger": {
+        "kind": "objective",
+        "objective": 2
+      },
+      "warning": 10,
+      "message": {
+        "fr": "Le croque-mort a été dénoncé. Sa famille attend chez lui : retournez la chercher.",
+        "en": "The undertaker has been informed on. His family is waiting at home: go back for them."
+      },
+      "effects": [
+        {
+          "kind": "objective",
+          "objective": 3
+        }
+      ]
+    }
+  ],
+  "extraction": {
+    "level": 0,
+    "shape": {
+      "x": 38,
+      "y": 49,
+      "width": 7,
+      "height": 6
+    }
+  },
+  "walkthrough": [
+    {
+      "who": "infiltrator",
+      "knife": 2
+    },
+    {
+      "who": "spy",
+      "uniform": 2
+    },
+    {
+      "who": "infiltrator",
+      "hide": 2,
+      "at": [41, 3]
+    },
+    {
+      "who": "spy",
+      "take": 1
+    },
+    {
+      "who": "spy",
+      "go": [42, 2]
+    },
+    {
+      "who": "technician",
+      "disable": {
+        "lock": 0
+      }
+    },
+    {
+      "who": "technician",
+      "take": 0
+    },
+    {
+      "who": "technician",
+      "go": [5, 5]
+    },
+    {
+      "who": "marksman",
+      "snipe": 12
+    },
+    {
+      "who": "marksman",
+      "go": [2, 32]
+    },
+    {
+      "who": "infiltrator",
+      "knife": 10
+    },
+    {
+      "who": "infiltrator",
+      "hide": 10,
+      "at": [22, 47]
+    },
+    {
+      "who": "infiltrator",
+      "escort": 2
+    },
+    {
+      "who": "infiltrator",
+      "go": [32, 52]
+    },
+    {
+      "who": "infiltrator",
+      "escort": 3
+    },
+    {
+      "who": "infiltrator",
+      "go": [32, 52]
+    },
+    {
+      "who": "infiltrator",
+      "go": [40, 52]
+    },
+    {
+      "who": "spy",
+      "go": [41, 52]
+    },
+    {
+      "who": "technician",
+      "go": [42, 52]
+    },
+    {
+      "who": "marksman",
+      "go": [43, 53]
+    }
+  ]
+}
